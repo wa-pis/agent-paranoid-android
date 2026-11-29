@@ -215,7 +215,7 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Maintained stable guidance</strong> · Package 1.8.0
   <br>Package source b62bc17e49800e17f521cf5ea9f9043f55e0c5b8
-  <br>Documentation 07366b08cc432257d02e451ff3c783fe0e623df4
+  <br>Documentation 388cd05633b4ab6fb9dcf4b9b85ff20f8bc2398f
   <br><a href="../../../versions/stable/">Stable version selector</a> · <a href="../downloads/">Downloads</a>
 </aside>
 
@@ -2560,9 +2560,10 @@ docker build --target trino-mcp -t agent-paranoid-android:trino-mcp .
 </code></pre>
 <p>The Dockerfile uses digest-pinned Python and uv images, a frozen lockfile, and
 separate dependency sets. Final images run as UID/GID <code>65532</code> by default.
-The shared runtime layer installs fixed Bookworm PCRE2 and Perl packages and
-checks their versions during the build. Perl remains a Debian essential package;
-image scans continue to block fixable High and Critical findings.</p>
+The shared runtime layer pins Bookworm security fixes for APT, PCRE2, Perl,
+OpenSSL, PAM and zstd and checks their versions during the build. Perl remains a
+Debian essential package; image scans continue to block fixable High and Critical
+findings.</p>
 <h2 id="operations-containers-prepare-compose">Prepare Compose<a class="headerlink" href="#operations-containers-prepare-compose" title="Permanent link">&para;</a></h2>
 <p>Create writable workspace and audit folders plus a private audit key file:</p>
 <pre><code class="language-bash">umask 077
@@ -4529,6 +4530,9 @@ test-data-agent agent-status out/ru-agent --json
 docker build --target generator-mcp -t agent-paranoid-android:generator-mcp .
 docker build --target trino-mcp -t agent-paranoid-android:trino-mcp .
 </code></pre>
+<p>Общий runtime-слой закрепляет исправленные Bookworm-пакеты APT, PCRE2, Perl,
+OpenSSL, PAM и zstd и проверяет их версии при сборке. Сканирование образов
+блокирует исправимые уязвимости High и Critical.</p>
 <p>Compose использует non-root UID/GID (по умолчанию 65532), read-only root, dropped capabilities, no-new-privileges, конечные CPU/memory/process/tmp limits и не публикует ports. Writable workspace/audit mounts и отдельные owner-only secret files готовятся администратором. CONTAINER_UID/GID не могут быть нулевыми. Не коммитьте workspace, audit и secrets.</p>
 <p>Generator получает /workspace и /audit без network. Он подходит для synthetic/local-file работы и не может молча получить DB capture access. Trino worker имеет outbound network, узкие HTTPS allowlists и read-only роль; generator workspace ему не монтируется.</p>
 <p>MCP client запускает docker compose run --rm -T generator-mcp через stdio. Это не HTTP endpoint. Deadline TEST_DATA_AGENT_MCP_MAX_INVOCATION_SECONDS по умолчанию 120 секунд; остальные budgets остаются независимыми.</p>
