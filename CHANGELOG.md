@@ -11,6 +11,11 @@ All notable changes to this project are documented here.
 - Identify the English homepage correctly in the Russian homepage's language
   switch.
 
+### Security
+
+- Update the shared container runtime to fixed Bookworm PAM and zstd packages
+  for CVE-2025-6020 and CVE-2026-124851, retaining version checks and image scans.
+
 ## [1.8.0] - 2026-11-25
 
 Promotes the [publicly verified 1.8.0rc1](docs/release-evidence-1.8.0rc1.md)
