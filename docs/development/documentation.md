@@ -127,6 +127,8 @@ presented as translated content. `docs/ru/quality-report.md` records example and
 build evidence, including checks that were not run.
 
 The existing theme switches to the Russian navigation for `ru/` pages. Its
+bundled Russian catalog translates theme controls in each page's render context,
+including the Russian search page, without changing the shared theme locale.
 English / Русский links resolve within the current mike version; a missing
 counterpart falls back to the other language's home with an explicit label.
 Markdown language links also work in the repository. Built-in search indexes

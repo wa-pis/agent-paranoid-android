@@ -389,8 +389,22 @@ def test_russian_search_and_navigation_keep_the_language(tmp_path, monkeypatch):
     monkeypatch.delenv("DOCS_IDENTITY", raising=False)
     site = tmp_path / "site"
     build(load_config(str(docs.ROOT / "mkdocs.yml"), site_dir=str(site)))
+    for path, target, label in (
+        ("index.html", "ru/", "Русский"),
+        ("ru/index.html", "", "English"),
+        ("getting-started/first-csv/index.html", "ru/getting-started/first-csv/", "Русский"),
+        ("ru/getting-started/first-csv/index.html", "getting-started/first-csv/", "English"),
+        ("development/documentation/index.html", "ru/", "Русский (главная)"),
+    ):
+        page = BeautifulSoup((site / path).read_text(), "html.parser")
+        switch = page.select_one(".language-switch a")
+        assert switch.get_text() == label
+        for base in ("https://docs.invalid/", "https://docs.invalid/versions/stable/"):
+            assert urljoin(base + path, switch["href"]) == base + target
     for path, russian in (
+        ("index.html", False),
         ("ru/index.html", True),
+        ("getting-started/first-csv/index.html", False),
         ("ru/getting-started/first-csv/index.html", True),
         ("ru/search.html", True),
         ("search.html", False),
@@ -401,8 +415,17 @@ def test_russian_search_and_navigation_keep_the_language(tmp_path, monkeypatch):
         for form in page.select("#rtd-search-form, #content_search"):
             assert urljoin(base + path, form["action"]) == target
         assert ("Начало" in page.select_one(".wy-menu-vertical").get_text()) == russian
+        assert page.select_one(".wy-menu-vertical")["aria-label"] == (
+            "Навигационное меню" if russian else "Navigation menu"
+        )
         home = page.select_one(".wy-breadcrumbs li a")["href"]
         assert urljoin(base + path, home) == base + ("ru/" if russian else "")
+        labels = ("Назад", "Вперед") if russian else ("Previous", "Next")
+        for link in page.select(".rst-footer-buttons a, .rst-current-version span + span a"):
+            assert any(label in link.get_text() for label in labels)
+        edit = page.select_one(".wy-breadcrumbs-aside a")
+        if edit:
+            assert ("Редактировать" in edit.get_text()) == russian
     search = BeautifulSoup((site / "ru/search.html").read_text(), "html.parser")
     assert search.select_one("h1").get_text() == "Результаты поиска"
     assert search.select_one("#mkdocs-search-results")["data-no-results-text"] == "Ничего не найдено"

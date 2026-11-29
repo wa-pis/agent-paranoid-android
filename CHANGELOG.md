@@ -4,6 +4,13 @@ All notable changes to this project are documented here.
 
 ## Unreleased
 
+### Fixed
+
+- Show Russian navigation and editing controls on Russian documentation pages,
+  including search.
+- Identify the English homepage correctly in the Russian homepage's language
+  switch.
+
 ## [1.8.0] - 2026-11-25
 
 Promotes the [publicly verified 1.8.0rc1](docs/release-evidence-1.8.0rc1.md)
