@@ -230,7 +230,7 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Maintained stable guidance</strong> · Package 1.8.0
   <br>Package source b62bc17e49800e17f521cf5ea9f9043f55e0c5b8
-  <br>Documentation 07366b08cc432257d02e451ff3c783fe0e623df4
+  <br>Documentation 388cd05633b4ab6fb9dcf4b9b85ff20f8bc2398f
   <br><a href="../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
 </aside>
 
@@ -296,9 +296,10 @@ docker build --target trino-mcp -t agent-paranoid-android:trino-mcp .
 </code></pre>
 <p>The Dockerfile uses digest-pinned Python and uv images, a frozen lockfile, and
 separate dependency sets. Final images run as UID/GID <code>65532</code> by default.
-The shared runtime layer installs fixed Bookworm PCRE2 and Perl packages and
-checks their versions during the build. Perl remains a Debian essential package;
-image scans continue to block fixable High and Critical findings.</p>
+The shared runtime layer pins Bookworm security fixes for APT, PCRE2, Perl,
+OpenSSL, PAM and zstd and checks their versions during the build. Perl remains a
+Debian essential package; image scans continue to block fixable High and Critical
+findings.</p>
 <h2 id="prepare-compose">Prepare Compose<a class="headerlink" href="#prepare-compose" title="Permanent link">&para;</a></h2>
 <p>Create writable workspace and audit folders plus a private audit key file:</p>
 <pre><code class="language-bash">umask 077

@@ -43,7 +43,7 @@
 </div>
       </div>
 
-      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Навигационное меню">
 <div lang="ru">
 
   
@@ -164,7 +164,7 @@
     </nav>
 
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
-      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+      <nav class="wy-nav-top" role="navigation" aria-label="Мобильная версия навигации">
 <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
 <a href="../../">Agent Paranoid Android</a>
 
@@ -177,7 +177,7 @@
           <li class="breadcrumb-item">Интеграции</li>
       <li class="breadcrumb-item active">Контейнеры</li>
     <li class="wy-breadcrumbs-aside">
-          <a href="https://github.com/wa-pis/agent-paranoid-android/edit/main/docs/ru/operations/containers.md">Edit on wa-pis/agent-paranoid-android</a>
+          <a href="https://github.com/wa-pis/agent-paranoid-android/edit/main/docs/ru/operations/containers.md">Редактировать в wa-pis/agent-paranoid-android</a>
     </li>
   </ul>
   <hr/>
@@ -201,7 +201,7 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Maintained stable guidance</strong> · Package 1.8.0
   <br>Package source b62bc17e49800e17f521cf5ea9f9043f55e0c5b8
-  <br>Documentation 07366b08cc432257d02e451ff3c783fe0e623df4
+  <br>Documentation 388cd05633b4ab6fb9dcf4b9b85ff20f8bc2398f
   <br><a href="../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Скачать</a>
 </aside>
 
@@ -243,6 +243,9 @@
 docker build --target generator-mcp -t agent-paranoid-android:generator-mcp .
 docker build --target trino-mcp -t agent-paranoid-android:trino-mcp .
 </code></pre>
+<p>Общий runtime-слой закрепляет исправленные Bookworm-пакеты APT, PCRE2, Perl,
+OpenSSL, PAM и zstd и проверяет их версии при сборке. Сканирование образов
+блокирует исправимые уязвимости High и Critical.</p>
 <p>Compose использует non-root UID/GID (по умолчанию 65532), read-only root, dropped capabilities, no-new-privileges, конечные CPU/memory/process/tmp limits и не публикует ports. Writable workspace/audit mounts и отдельные owner-only secret files готовятся администратором. CONTAINER_UID/GID не могут быть нулевыми. Не коммитьте workspace, audit и secrets.</p>
 <p>Generator получает /workspace и /audit без network. Он подходит для synthetic/local-file работы и не может молча получить DB capture access. Trino worker имеет outbound network, узкие HTTPS allowlists и read-only роль; generator workspace ему не монтируется.</p>
 <p>MCP client запускает docker compose run --rm -T generator-mcp через stdio. Это не HTTP endpoint. Deadline TEST_DATA_AGENT_MCP_MAX_INVOCATION_SECONDS по умолчанию 120 секунд; остальные budgets остаются независимыми.</p>
@@ -254,9 +257,9 @@ docker build --target trino-mcp -t agent-paranoid-android:trino-mcp .
 
             </div>
           </div><footer>
-    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
-        <a href="../../ai_integration/" class="btn btn-neutral float-left" title="AI-клиент"><span class="icon icon-circle-arrow-left"></span> Previous</a>
-        <a href="../../reference/" class="btn btn-neutral float-right" title="Индекс справочника">Next <span class="icon icon-circle-arrow-right"></span></a>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Навигация по странице">
+        <a href="../../ai_integration/" class="btn btn-neutral float-left" title="AI-клиент"><span class="icon icon-circle-arrow-left"></span> Назад</a>
+        <a href="../../reference/" class="btn btn-neutral float-right" title="Индекс справочника">Вперед <span class="icon icon-circle-arrow-right"></span></a>
     </div>
 
   <hr/>
@@ -265,7 +268,7 @@ docker build --target trino-mcp -t agent-paranoid-android:trino-mcp .
     <!-- Copyright etc -->
   </div>
 
-  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+  Собрано в <a href="https://www.mkdocs.org/">MkDocs</a> с использованием <a href="https://github.com/readthedocs/sphinx_rtd_theme">темы</a> от <a href="https://readthedocs.org">Read the Docs</a>.
 </footer>
           
         </div>
@@ -275,7 +278,7 @@ docker build --target trino-mcp -t agent-paranoid-android:trino-mcp .
 
   </div>
 
-  <div class="rst-versions" role="note" aria-label="Versions">
+  <div class="rst-versions" role="note" aria-label="Версии">
   <span class="rst-current-version" data-toggle="rst-current-version">
     
         <span>
@@ -283,10 +286,10 @@ docker build --target trino-mcp -t agent-paranoid-android:trino-mcp .
         </span>
     
     
-      <span><a href="../../ai_integration/" style="color: #fcfcfc">&laquo; Previous</a></span>
+      <span><a href="../../ai_integration/" style="color: #fcfcfc">&laquo; Назад</a></span>
     
     
-      <span><a href="../../reference/" style="color: #fcfcfc">Next &raquo;</a></span>
+      <span><a href="../../reference/" style="color: #fcfcfc">Вперед &raquo;</a></span>
     
   </span>
 </div>
