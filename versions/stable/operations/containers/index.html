@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wa-pis.github.io/agent-paranoid-android/versions/1.8.0/operations/containers/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wa-pis.github.io/agent-paranoid-android/versions/1.8.1/operations/containers/" />
       <link rel="shortcut icon" href="../../img/favicon.ico" />
     <title>Containers - Agent Paranoid Android</title>
     <link rel="stylesheet" href="../../css/theme.css" />
@@ -17,7 +17,7 @@
         // Current page data
         var mkdocs_page_name = "Containers";
         var mkdocs_page_input_path = "operations/containers.md";
-        var mkdocs_page_url = "/agent-paranoid-android/versions/1.8.0/operations/containers/";
+        var mkdocs_page_url = "/agent-paranoid-android/versions/1.8.1/operations/containers/";
       </script>
     
     <!--[if lt IE 9]>
@@ -229,9 +229,9 @@
 <div lang="en">
 
 <aside class="documentation-identity" aria-label="Documentation version">
-  <strong>Maintained stable guidance</strong> · Package 1.8.0
-  <br>Package source b62bc17e49800e17f521cf5ea9f9043f55e0c5b8
-  <br>Documentation 388cd05633b4ab6fb9dcf4b9b85ff20f8bc2398f
+  <strong>Maintained stable guidance</strong> · Package 1.8.1
+  <br>Package source 4f3663ce2f6442def57f47185ed47c48cb545af8
+  <br>Documentation eba71285b941191f3c9e1f318a18a3c5ba43c855
   <br><a href="../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
 </aside>
 
@@ -242,11 +242,11 @@
 <p>Container images are an optional deployment path for isolated CLI and MCP
 workers. PyPI remains the normal installation path for local Python use.</p>
 <h2 id="release-status">Release Status<a class="headerlink" href="#release-status" title="Permanent link">&para;</a></h2>
-<p>Stable <code>1.8.0</code> images are published and verified; see the
-<a href="../../release-evidence-1.8.0/#artifacts">immutable digests and verification evidence</a>.
+<p>Stable <code>1.8.1</code> images are published and verified; see the
+<a href="../../release-evidence-1.8.1/#artifacts">immutable digests and verification evidence</a>.
 The <a href="../../release-evidence-1.6.0rc5/">RC5 container evidence</a> remains bound to RC5.</p>
 <p>Select an exact version tag such as
-<code>ghcr.io/wa-pis/agent-paranoid-android-cli:1.8.0</code>, then resolve and verify its
+<code>ghcr.io/wa-pis/agent-paranoid-android-cli:1.8.1</code>, then resolve and verify its
 immutable digest before use. The stable tag also updates the mutable <code>1.8</code>, <code>1</code>
 and <code>latest</code> aliases; none provides immutable version identity.</p>
 <h2 id="published-images">Published Images<a class="headerlink" href="#published-images" title="Permanent link">&para;</a></h2>
@@ -298,7 +298,7 @@ docker build --target trino-mcp -t agent-paranoid-android:trino-mcp .
 <p>The Dockerfile uses digest-pinned Python and uv images, a frozen lockfile, and
 separate dependency sets. Final images run as UID/GID <code>65532</code> by default.
 The shared runtime layer pins Bookworm security fixes for APT, PCRE2, Perl,
-OpenSSL, PAM and zstd and checks their versions during the build. Perl remains a
+OpenSSL, PAM, zstd and zlib and checks their versions during the build. Perl remains a
 Debian essential package; image scans continue to block fixable High and Critical
 findings.</p>
 <h2 id="prepare-compose">Prepare Compose<a class="headerlink" href="#prepare-compose" title="Permanent link">&para;</a></h2>

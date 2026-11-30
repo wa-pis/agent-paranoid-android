@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wa-pis.github.io/agent-paranoid-android/versions/1.8.0/reference/profiling/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wa-pis.github.io/agent-paranoid-android/versions/1.8.1/reference/profiling/" />
       <link rel="shortcut icon" href="../../img/favicon.ico" />
     <title>CSV Profiling Details - Agent Paranoid Android</title>
     <link rel="stylesheet" href="../../css/theme.css" />
@@ -17,7 +17,7 @@
         // Current page data
         var mkdocs_page_name = "CSV Profiling Details";
         var mkdocs_page_input_path = "reference/profiling.md";
-        var mkdocs_page_url = "/agent-paranoid-android/versions/1.8.0/reference/profiling/";
+        var mkdocs_page_url = "/agent-paranoid-android/versions/1.8.1/reference/profiling/";
       </script>
     
     <!--[if lt IE 9]>
@@ -208,9 +208,9 @@
 <div lang="en">
 
 <aside class="documentation-identity" aria-label="Documentation version">
-  <strong>Maintained stable guidance</strong> · Package 1.8.0
-  <br>Package source b62bc17e49800e17f521cf5ea9f9043f55e0c5b8
-  <br>Documentation 388cd05633b4ab6fb9dcf4b9b85ff20f8bc2398f
+  <strong>Maintained stable guidance</strong> · Package 1.8.1
+  <br>Package source 4f3663ce2f6442def57f47185ed47c48cb545af8
+  <br>Documentation eba71285b941191f3c9e1f318a18a3c5ba43c855
   <br><a href="../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
 </aside>
 
@@ -260,10 +260,10 @@ Censored distinct counts do not infer a pool; source identifiers are not preserv
 or source row mappings. Smaller output counts and nulls can leave pool members
 unused. Independent identifier domains remain separate; reviewed foreign keys
 bind generated child values to generated parent keys.</p>
-<p>Stable 1.8.0 counts every non-null CSV value within the
+<p>Stable 1.8.1 counts every non-null CSV value within the
 existing input and invocation budgets. Small profiles use private in-memory
 digest sets. Above 1,000,000 retained distinct digests it switches to bounded
-DuckDB/Arrow storage. Install the <a href="../../1.8.0-release-status/">stable release</a> with <code>pip install 'agent-paranoid-android[profiling]==1.8.0'</code>.
+DuckDB/Arrow storage. Install the <a href="../../1.8.1-release-status/">stable release</a> with <code>pip install 'agent-paranoid-android[profiling]==1.8.1'</code>.
 Published 1.7.1 does not include this extra.
 Missing dependencies or native resource exhaustion fail the profile rather than
 returning a trusted partial count. Bounded raw frequency samples remain
@@ -276,7 +276,7 @@ sensitive profiles omit ranges as well as source categories. Ambiguous financial
 columns require review; local category permission is not declassification.</p>
 <p>NaN, infinity and overflowing exponent text are not finite numeric evidence.
 A column containing them is not inferred as a complete numeric distribution.
-Stable 1.8.0 uses folder cache format 12 and recomputes older cached
+Stable 1.8.1 uses folder cache format 12 and recomputes older cached
 profiles. Reprofile saved standalone
 artifacts and review the new specification rather than trusting old nonfinite
 extrema; existing approved plans are not silently rewritten.</p>

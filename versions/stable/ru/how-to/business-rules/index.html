@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wa-pis.github.io/agent-paranoid-android/versions/1.8.0/ru/how-to/business-rules/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wa-pis.github.io/agent-paranoid-android/versions/1.8.1/ru/how-to/business-rules/" />
       <link rel="shortcut icon" href="../../../img/favicon.ico" />
     <title>Бизнес-правила - Agent Paranoid Android</title>
     <link rel="stylesheet" href="../../../css/theme.css" />
@@ -17,7 +17,7 @@
         // Current page data
         var mkdocs_page_name = "\u0411\u0438\u0437\u043d\u0435\u0441-\u043f\u0440\u0430\u0432\u0438\u043b\u0430";
         var mkdocs_page_input_path = "ru/how-to/business-rules.md";
-        var mkdocs_page_url = "/agent-paranoid-android/versions/1.8.0/ru/how-to/business-rules/";
+        var mkdocs_page_url = "/agent-paranoid-android/versions/1.8.1/ru/how-to/business-rules/";
       </script>
     
     <!--[if lt IE 9]>
@@ -224,9 +224,9 @@
 <div lang="ru">
 
 <aside class="documentation-identity" aria-label="Documentation version">
-  <strong>Maintained stable guidance</strong> · Package 1.8.0
-  <br>Package source b62bc17e49800e17f521cf5ea9f9043f55e0c5b8
-  <br>Documentation 388cd05633b4ab6fb9dcf4b9b85ff20f8bc2398f
+  <strong>Maintained stable guidance</strong> · Package 1.8.1
+  <br>Package source 4f3663ce2f6442def57f47185ed47c48cb545af8
+  <br>Documentation eba71285b941191f3c9e1f318a18a3c5ba43c855
   <br><a href="../../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Скачать</a>
 </aside>
 
@@ -293,7 +293,7 @@
 </tbody>
 </table>
 <h2 id="160">Переносимость и смысл правил в 1.6.0<a class="headerlink" href="#160" title="Permanent link">&para;</a></h2>
-<p>Эти контракты сохраняются в стабильной 1.8.0.</p>
+<p>Эти контракты сохраняются в стабильной 1.8.1.</p>
 <p><code>DatasetSpec.business_rules</code> переносит правила между Python, CLI, MCP, agent workspace и всеми форматами. <code>infer-spec --business-rules</code> сохраняет их в spec; generate, validate и export-postgres-sql также принимают отдельный --business-rules. Повторная валидация проверяет данные и не присваивает значения заново.</p>
 <p>У формул <code>mode: assign</code> по умолчанию задаёт результат; <code>mode: check</code> только проверяет. Отчёт содержит application и assigned_row_count: зелёный результат после присваивания не доказывает независимую верность бизнес-гипотезы. Поддерживаются явные equals: null / not_equals: null и числовые включительные gte/lte. DECIMAL-формулы и aggregate mappings используют точную арифметику с однократным HALF_UP округлением в scale целевого поля. Подробности: <a href="../../../rc4-external-feedback/">контракт правил 1.6</a>.</p>
 <h2 id="_7">Категории и ограничения<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
@@ -301,7 +301,7 @@
 <p>Пример контролируемых нарушений, проверенный существующими документационными тестами:</p>
 <pre><code class="language-bash">test-data-agent generate examples/negative_cases/dataset_spec.yaml --seed 1300 --mode mixed --invalid-ratio 0.5 --format json --business-rules examples/negative_cases/business_rules.yaml --output out/ru-negative
 </code></pre>
-<p>При намеренных нарушениях команда 1.8.0 возвращает exit code 1, хотя набор и validation evidence сохранены. Это ожидаемое поведение данного negative-примера. Держите такой набор отдельно. Успех отрицательного сценария — совпадение ожидаемых и наблюдаемых нарушений (<code>expectations_met=true</code>, ноль unexpected и missing expected), а не отсутствие нарушений. Режим <code>negative</code> и <code>mixed</code> не разрешает PII.</p>
+<p>При намеренных нарушениях команда 1.8.1 возвращает exit code 1, хотя набор и validation evidence сохранены. Это ожидаемое поведение данного negative-примера. Держите такой набор отдельно. Успех отрицательного сценария — совпадение ожидаемых и наблюдаемых нарушений (<code>expectations_met=true</code>, ноль unexpected и missing expected), а не отсутствие нарушений. Режим <code>negative</code> и <code>mixed</code> не разрешает PII.</p>
 <p>Точные поля и примеры всех категорий есть в
 <a href="https://github.com/wa-pis/agent-paranoid-android/tree/main/examples/business_rules">исполняемом справочнике правил — English</a>.
 <a href="https://github.com/wa-pis/agent-paranoid-android/blob/main/schemas/business_rules.schema.json">JSON Schema</a>

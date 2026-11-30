@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wa-pis.github.io/agent-paranoid-android/versions/1.8.0/ru/operations/containers/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wa-pis.github.io/agent-paranoid-android/versions/1.8.1/ru/operations/containers/" />
       <link rel="shortcut icon" href="../../../img/favicon.ico" />
     <title>Контейнеры - Agent Paranoid Android</title>
     <link rel="stylesheet" href="../../../css/theme.css" />
@@ -17,7 +17,7 @@
         // Current page data
         var mkdocs_page_name = "\u041a\u043e\u043d\u0442\u0435\u0439\u043d\u0435\u0440\u044b";
         var mkdocs_page_input_path = "ru/operations/containers.md";
-        var mkdocs_page_url = "/agent-paranoid-android/versions/1.8.0/ru/operations/containers/";
+        var mkdocs_page_url = "/agent-paranoid-android/versions/1.8.1/ru/operations/containers/";
       </script>
     
     <!--[if lt IE 9]>
@@ -200,9 +200,9 @@
 <div lang="ru">
 
 <aside class="documentation-identity" aria-label="Documentation version">
-  <strong>Maintained stable guidance</strong> · Package 1.8.0
-  <br>Package source b62bc17e49800e17f521cf5ea9f9043f55e0c5b8
-  <br>Documentation 388cd05633b4ab6fb9dcf4b9b85ff20f8bc2398f
+  <strong>Maintained stable guidance</strong> · Package 1.8.1
+  <br>Package source 4f3663ce2f6442def57f47185ed47c48cb545af8
+  <br>Documentation eba71285b941191f3c9e1f318a18a3c5ba43c855
   <br><a href="../../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Скачать</a>
 </aside>
 
@@ -210,7 +210,7 @@
 
                 <h1 id="_1">Работа в контейнерах<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
 <p><a href="../../../operations/containers/">English</a> · Русский</p>
-<p>Контейнеры — отдельный способ запуска CLI/MCP worker. Для локального Python обычный путь — PyPI. Образы 1.8.0 опубликованы с <a href="../../../release-evidence-1.8.0/#artifacts">проверяемыми digest и свидетельствами проверки</a>.</p>
+<p>Контейнеры — отдельный способ запуска CLI/MCP worker. Для локального Python обычный путь — PyPI. Образы 1.8.1 опубликованы с <a href="../../../release-evidence-1.8.1/#artifacts">проверяемыми digest и свидетельствами проверки</a>.</p>
 <table>
 <thead>
 <tr>
@@ -237,7 +237,7 @@
 </tr>
 </tbody>
 </table>
-<p>Выберите tag 1.8.0, затем разрешите и проверьте immutable digest. Latest, 1 и 1.8 — mutable aliases. Публикуются linux/amd64 и linux/arm64; PyArrow не входит, для Parquet используйте Python extra.</p>
+<p>Выберите tag 1.8.1, затем разрешите и проверьте immutable digest. Latest, 1 и 1.8 — mutable aliases. Публикуются linux/amd64 и linux/arm64; PyArrow не входит, для Parquet используйте Python extra.</p>
 <h2 id="_2">Локальная сборка<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <p>Из корня checkout можно собрать только нужный target; Docker-выполнение здесь не проверялось:</p>
 <pre><code class="language-bash">docker build --target cli -t agent-paranoid-android:cli .
@@ -245,7 +245,7 @@ docker build --target generator-mcp -t agent-paranoid-android:generator-mcp .
 docker build --target trino-mcp -t agent-paranoid-android:trino-mcp .
 </code></pre>
 <p>Общий runtime-слой закрепляет исправленные Bookworm-пакеты APT, PCRE2, Perl,
-OpenSSL, PAM и zstd и проверяет их версии при сборке. Сканирование образов
+OpenSSL, PAM, zstd и zlib и проверяет их версии при сборке. Сканирование образов
 блокирует исправимые уязвимости High и Critical.</p>
 <p>Compose использует non-root UID/GID (по умолчанию 65532), read-only root, dropped capabilities, no-new-privileges, конечные CPU/memory/process/tmp limits и не публикует ports. Writable workspace/audit mounts и отдельные owner-only secret files готовятся администратором. CONTAINER_UID/GID не могут быть нулевыми. Не коммитьте workspace, audit и secrets.</p>
 <p>Generator получает /workspace и /audit без network. Он подходит для synthetic/local-file работы и не может молча получить DB capture access. Trino worker имеет outbound network, узкие HTTPS allowlists и read-only роль; generator workspace ему не монтируется.</p>

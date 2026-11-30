@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wa-pis.github.io/agent-paranoid-android/1.8.0/handbook/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wa-pis.github.io/agent-paranoid-android/1.8.1/handbook/" />
       <link rel="shortcut icon" href="../img/favicon.ico" />
     <title>User Handbook / Руководство пользователя - Agent Paranoid Android</title>
     <link rel="stylesheet" href="../css/theme.css" />
@@ -17,7 +17,7 @@
         // Current page data
         var mkdocs_page_name = "User Handbook / \u0420\u0443\u043a\u043e\u0432\u043e\u0434\u0441\u0442\u0432\u043e \u043f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u0442\u0435\u043b\u044f";
         var mkdocs_page_input_path = "handbook.md";
-        var mkdocs_page_url = "/agent-paranoid-android/1.8.0/handbook/";
+        var mkdocs_page_url = "/agent-paranoid-android/1.8.1/handbook/";
       </script>
     
     <!--[if lt IE 9]>
@@ -213,9 +213,9 @@
 <div lang="en">
 
 <aside class="documentation-identity" aria-label="Documentation version">
-  <strong>Maintained stable guidance</strong> · Package 1.8.0
-  <br>Package source b62bc17e49800e17f521cf5ea9f9043f55e0c5b8
-  <br>Documentation 388cd05633b4ab6fb9dcf4b9b85ff20f8bc2398f
+  <strong>Maintained stable guidance</strong> · Package 1.8.1
+  <br>Package source 4f3663ce2f6442def57f47185ed47c48cb545af8
+  <br>Documentation eba71285b941191f3c9e1f318a18a3c5ba43c855
   <br><a href="../../../versions/stable/">Stable version selector</a> · <a href="../downloads/">Downloads</a>
 </aside>
 
@@ -255,12 +255,12 @@
 without copying source rows. Start with a file, safe database metadata, or an
 explicit specification, then review the plan before generating fresh values.</p>
 <p><a id="project-status"></a></p>
-<p>Stable <code>1.8.0</code> is the recommended release.
-Use the CLI below or the runnable
-<a href="https://github.com/wa-pis/agent-paranoid-android/tree/v1.8.0/examples/python_api">Python API example</a>.</p>
-<p>See <a href="#1.8.0-release-status">publication status</a> before installing.</p>
+<p>Stable <code>1.8.1</code> is the recommended release.</p>
+<p>Use the CLI below or the runnable
+<a href="https://github.com/wa-pis/agent-paranoid-android/tree/v1.8.1/examples/python_api">Python API example</a>.</p>
+<p>See <a href="#1.8.1-release-status">publication status</a> before installing.</p>
 <h2 id="index-five-minute-check">Five-Minute Check<a class="headerlink" href="#index-five-minute-check" title="Permanent link">&para;</a></h2>
-<pre><code class="language-bash">python3 -m pip install &quot;agent-paranoid-android==1.8.0&quot;
+<pre><code class="language-bash">python3 -m pip install &quot;agent-paranoid-android==1.8.1&quot;
 test-data-agent doctor
 test-data-agent demo --output out/demo
 </code></pre>
@@ -335,7 +335,7 @@ metadata, never raw PII, secrets or source rows. See the
 <a href="#versions">Documentation Versions</a>. Maintainer and release records live in
 <a href="#history">History And Maintenance</a>.</p></section><section class="print-page" id="getting-started-installation" heading-number="1.2"><h1 id="getting-started-installation-installation">Installation<a class="headerlink" href="#getting-started-installation-installation" title="Permanent link">&para;</a></h1>
 <p>English · <a href="#ru-getting-started-installation">Русский</a></p>
-<p>Stable <code>1.8.0</code> is the recommended default.</p>
+<p>Stable <code>1.8.1</code> is the recommended default.</p>
 <h2 id="getting-started-installation-requirements">Requirements<a class="headerlink" href="#getting-started-installation-requirements" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Python 3.11 or newer</li>
@@ -351,7 +351,7 @@ changing this matrix are defined in
 <a href="#reference-generation-contract-migration">migration notes</a> before
 regenerating existing fixtures.</p>
 <h2 id="getting-started-installation-install-from-pypi">Install From PyPI<a class="headerlink" href="#getting-started-installation-install-from-pypi" title="Permanent link">&para;</a></h2>
-<p>The stable release is <code>1.8.0</code>. Check <a href="#1.8.0-release-status">publication status</a> before installing.</p>
+<p>The stable release is <code>1.8.1</code>. Check <a href="#1.8.1-release-status">publication status</a> before installing.</p>
 <p>Streaming CSV generation needs only the base package. The optional <code>profiling</code>
 extra supplies DuckDB/Arrow for exact input distinct counting above the
 in-memory threshold; it does not select a generation engine. See
@@ -361,35 +361,35 @@ in-memory threshold; it does not select a generation engine. See
 <pre><code class="language-bash">python3 -m venv .venv
 source .venv/bin/activate
 python3 -m pip install --upgrade pip
-python3 -m pip install &quot;agent-paranoid-android==1.8.0&quot;
+python3 -m pip install &quot;agent-paranoid-android==1.8.1&quot;
 </code></pre>
 <p>The base package supports CSV, JSON, and deterministic PostgreSQL SQL export.
 Add only the source and format integrations you need:</p>
-<pre><code class="language-bash">python3 -m pip install &quot;agent-paranoid-android[parquet]==1.8.0&quot;
-python3 -m pip install &quot;agent-paranoid-android[profiling]==1.8.0&quot;
-python3 -m pip install &quot;agent-paranoid-android[mcp]==1.8.0&quot;
-python3 -m pip install &quot;agent-paranoid-android[mcp,trino]==1.8.0&quot;
-python3 -m pip install &quot;agent-paranoid-android[postgres]==1.8.0&quot;
-python3 -m pip install &quot;agent-paranoid-android[openai]==1.8.0&quot;
-python3 -m pip install &quot;agent-paranoid-android[gigachat]==1.8.0&quot;
+<pre><code class="language-bash">python3 -m pip install &quot;agent-paranoid-android[parquet]==1.8.1&quot;
+python3 -m pip install &quot;agent-paranoid-android[profiling]==1.8.1&quot;
+python3 -m pip install &quot;agent-paranoid-android[mcp]==1.8.1&quot;
+python3 -m pip install &quot;agent-paranoid-android[mcp,trino]==1.8.1&quot;
+python3 -m pip install &quot;agent-paranoid-android[postgres]==1.8.1&quot;
+python3 -m pip install &quot;agent-paranoid-android[openai]==1.8.1&quot;
+python3 -m pip install &quot;agent-paranoid-android[gigachat]==1.8.1&quot;
 </code></pre>
 <p>Dependency footprint budgets live in <a href="#reference-dependency-compatibility-installation-footprint">Dependency Compatibility</a>.</p>
 <p>The <code>all</code> extra remains available for development, demos, and container builds.
 It is not the recommended user installation. Use
 <code>test-data-agent doctor --require-extra all</code> to verify that full environment.</p>
-<p>The experimental GigaChat adapter is retained in <code>1.8.0</code> through its
+<p>The experimental GigaChat adapter is retained in <code>1.8.1</code> through its
 explicit <code>gigachat</code> extra. Follow
 <a href="#how-to-gigachat">Use The GigaChat Advisor</a> for authentication, mandatory
 TLS verification, and the review-first workflow. The default provider remains
 OpenAI.</p>
 <p><a id="accepted-candidate-baseline"></a></p>
-<p>Stable <code>1.8.0</code> is the recommended default. Add an optional extra to the same
+<p>Stable <code>1.8.1</code> is the recommended default. Add an optional extra to the same
 exact stable pin only when needed.</p>
 <h3 id="getting-started-installation-windows-powershell">Windows PowerShell<a class="headerlink" href="#getting-started-installation-windows-powershell" title="Permanent link">&para;</a></h3>
 <pre><code class="language-powershell">py -3.11 -m venv .venv
 .venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
-python -m pip install &quot;agent-paranoid-android==1.8.0&quot;
+python -m pip install &quot;agent-paranoid-android==1.8.1&quot;
 </code></pre>
 <p>Run the self-contained environment check:</p>
 <pre><code class="language-bash">test-data-agent doctor
@@ -921,7 +921,7 @@ source-key retention or duplicate merge occurs. Missing observations differ from
 nullable values. Declare entity/attribute uniqueness separately if required;
 the example intentionally permits repeated generated pairs.</p></section><section class="print-page" id="how-to-postgresql" heading-number="2.2"><h1 id="how-to-postgresql-profile-postgresql">Profile PostgreSQL<a class="headerlink" href="#how-to-postgresql-profile-postgresql" title="Permanent link">&para;</a></h1>
 <p>English · <a href="#ru-how-to-postgresql">Русский</a></p>
-<p>Database profiling is available in stable <code>1.8.0</code> and requires explicit
+<p>Database profiling is available in stable <code>1.8.1</code> and requires explicit
 read-only configuration, allowlists and resource budgets.</p>
 <p>Install the optional driver:</p>
 <pre><code class="language-bash">pip install &quot;agent-paranoid-android[postgres]&quot;
@@ -1103,13 +1103,13 @@ a placeholder JDBC-style URL, or <code>examples/local_postgres/run-wildcard.sh
 OUTPUT</code> for bounded table-qualified wildcard expansion. Run
 <code>examples/local_postgres/run-query.sh OUTPUT</code> for the reviewed query-file path.</p></section><section class="print-page" id="how-to-trino" heading-number="2.3"><h1 id="how-to-trino-profile-through-trino">Profile Through Trino<a class="headerlink" href="#how-to-trino-profile-through-trino" title="Permanent link">&para;</a></h1>
 <p>English · <a href="#ru-how-to-trino">Русский</a></p>
-<p>Database profiling is available in stable <code>1.8.0</code> and requires explicit
+<p>Database profiling is available in stable <code>1.8.1</code> and requires explicit
 read-only configuration, allowlists and resource budgets.</p>
 <p>Install the optional Trino client and, when using MCP, the MCP SDK:</p>
 <pre><code class="language-bash">pip install &quot;agent-paranoid-android[trino]&quot;
 pip install &quot;agent-paranoid-android[mcp,trino]&quot;
 </code></pre>
-<p>Stable <code>1.8.0</code> supports Basic, JWT, Kerberos, GSSAPI, OAuth2 and client
+<p>Stable <code>1.8.1</code> supports Basic, JWT, Kerberos, GSSAPI, OAuth2 and client
 certificates are documented in the
 <a href="#reference-configuration-trino-connection">configuration reference</a>. Follow its
 runtime secret-indirection, HTTPS verification and local OAuth opt-in rules.
@@ -1398,10 +1398,10 @@ confined and return metadata, not rows.</p>
 for formats and arguments, <a href="#reference-mcp-permissions">MCP permissions</a>
 for integration rights, and <a href="#reference-configuration">Configuration</a>
 for schemas and budgets. Historical RC anchors remain valid links.</p></section><section class="print-page" id="how-to-dataset-capacity" heading-number="2.5"><h1 id="how-to-dataset-capacity-forecast-and-generate-larger-synthetic-datasets">Forecast And Generate Larger Synthetic Datasets<a class="headerlink" href="#how-to-dataset-capacity-forecast-and-generate-larger-synthetic-datasets" title="Permanent link">&para;</a></h1>
-<p>This page describes stable <code>1.8.0</code>; see <a href="#1.8.0-release-status">publication status</a>.
+<p>This page describes stable <code>1.8.1</code>; see <a href="#1.8.1-release-status">publication status</a>.
 Capacity forecasts and independent scalable generation were introduced in
 <code>1.7.0rc2</code>; linked-table support followed in <code>1.7.0rc3</code>. Both are retained in
-stable <code>1.8.0</code>, the recommended release.</p>
+stable <code>1.8.1</code>, the recommended release.</p>
 <h2 id="how-to-dataset-capacity-preview-storage-and-time">Preview Storage And Time<a class="headerlink" href="#how-to-dataset-capacity-preview-storage-and-time" title="Permanent link">&para;</a></h2>
 <pre><code class="language-bash">test-data-agent estimate-capacity dataset_spec.yaml --json
 test-data-agent estimate-capacity dataset_spec.yaml --database postgresql --calibrate --json
@@ -1466,7 +1466,7 @@ profiling limits and all database read budgets remain separate and unchanged.
 Existing administrator output/disk and MCP invocation limits remain additional
 ceilings. The policy does not widen database or filesystem authority.</p>
 <p><code>scalable-v1</code> supports independent tables in valid/edge modes and CSV/JSON/Parquet.
-Use Linux or macOS for scalable execution in stable <code>1.8.0</code>; native Windows execution
+Use Linux or macOS for scalable execution in stable <code>1.8.1</code>; native Windows execution
 of this engine is unsupported.
 Relationships, global constraints, business rules, scenarios and negative/mixed
 modes reject before generation; use the legacy engine for those bounded cases.
@@ -1492,7 +1492,7 @@ bytes are identical; Parquet row-group/layout metadata can differ. Manifests
 record the policy/engine and include normal provenance/validation. Timing
 statistics and informational progress are not deterministic data artifacts.</p>
 <h2 id="how-to-dataset-capacity-recipe-750000-distinct-csv-rows">Recipe: 750,000 Distinct CSV Rows<a class="headerlink" href="#how-to-dataset-capacity-recipe-750000-distinct-csv-rows" title="Permanent link">&para;</a></h2>
-<p>Use the scalable engine with stable CLI version <code>1.8.0</code> on Linux or
+<p>Use the scalable engine with stable CLI version <code>1.8.1</code> on Linux or
 macOS. Start in a fresh working directory. The synthetic integer primary
 key makes every complete row distinct.</p>
 <pre><code class="language-bash">python3 - &lt;&lt;'PY'
@@ -1609,7 +1609,7 @@ process image, avoiding the parent memory history retained by <code>getrusage</c
 accounting; memory checks and finite policy ceilings remain enabled.</p>
 <p><a id="linked-tables-unreleased"></a></p>
 <h2 id="how-to-dataset-capacity-linked-tables-170rc3">Linked Tables (1.7.0rc3)<a class="headerlink" href="#how-to-dataset-capacity-linked-tables-170rc3" title="Permanent link">&para;</a></h2>
-<p>Introduced in <code>1.7.0rc3</code>, linked-table generation is included in stable <code>1.8.0</code>.</p>
+<p>Introduced in <code>1.7.0rc3</code>, linked-table generation is included in stable <code>1.8.1</code>.</p>
 <h3 id="how-to-dataset-capacity-recipe-customers-and-orders">Recipe: Customers And Orders<a class="headerlink" href="#how-to-dataset-capacity-recipe-customers-and-orders" title="Permanent link">&para;</a></h3>
 <p>Reuse the CSV recipe's execution policy with <code>scalable-relational-v1</code>.
 This example requests 150,000 customers and 600,000 orders, each with a
@@ -1678,8 +1678,8 @@ flag unsupported relational execution rather than certifying it.</p>
 recovery share this engine. Changing the engine changes the specification
 fingerprint and requires renewed human review. Automated SDK acceptance is
 technical evidence and does not represent manual client acceptance for a release.</p></section><section class="print-page" id="how-to-parallel-generation" heading-number="2.6"><h1 id="how-to-parallel-generation-parallel-generation-and-streaming-csv">Parallel Generation And Streaming CSV<a class="headerlink" href="#how-to-parallel-generation-parallel-generation-and-streaming-csv" title="Permanent link">&para;</a></h1>
-<p>This page describes <strong>stable 1.8.0 features</strong>; check
-<a href="#1.8.0-release-status">publication status</a> before installing.
+<p>This page describes <strong>stable 1.8.1 features</strong>; check
+<a href="#1.8.1-release-status">publication status</a> before installing.
 Published 1.7.1 does not include <code>--stream-csv</code> or the <code>tiled-v1</code> Python API.
 Existing ordinary generation and reviewed
 <code>scalable-v1</code>/<code>scalable-relational-v1</code> policies remain available; see
@@ -1720,7 +1720,7 @@ Existing ordinary generation and reviewed
 streaming writer uses Python's CSV encoder and needs neither Arrow nor DuckDB.
 The optional <code>profiling</code> extra serves large input distinct counting, not CSV
 generation. Install the exact stable version:</p>
-<pre><code class="language-bash">python -m pip install &quot;agent-paranoid-android==1.8.0&quot;
+<pre><code class="language-bash">python -m pip install &quot;agent-paranoid-android==1.8.1&quot;
 </code></pre>
 <h2 id="how-to-parallel-generation-export-a-reviewed-spec">Export A Reviewed Spec<a class="headerlink" href="#how-to-parallel-generation-export-a-reviewed-spec" title="Permanent link">&para;</a></h2>
 <p>Use a reviewed DatasetSpec, for example this independently authored synthetic
@@ -1835,7 +1835,7 @@ performance decision.</p></section></section>
                         </h1>
                     <section class="print-page" id="how-to-mcp" heading-number="3.1"><h1 id="how-to-mcp-connect-an-mcp-client">Connect An MCP Client<a class="headerlink" href="#how-to-mcp-connect-an-mcp-client" title="Permanent link">&para;</a></h1>
 <p>English · <a href="#ru-how-to-mcp">Русский</a></p>
-<p>Unless marked otherwise, these workflows describe stable <code>1.8.0</code>. Start with a workspace-confined
+<p>Unless marked otherwise, these workflows describe stable <code>1.8.1</code>. Start with a workspace-confined
 server and enable only tools required for your task. For local preservation
 approval use <a href="#how-to-transformation">Transform Local Data</a>; MCP cannot issue it.</p>
 <p>The project exposes two MCP servers with separate trust boundaries:</p>
@@ -2096,7 +2096,7 @@ provide <code>business_rules_path</code> or a bounded structured <code>business_
 Use one rule source: external rules cannot be combined with embedded rules.</p>
 <h3 id="how-to-mcp-local-parquet-profiles">Local Parquet profiles<a class="headerlink" href="#how-to-mcp-local-parquet-profiles" title="Permanent link">&para;</a></h3>
 <p><code>profile_parquet</code> has been available since stable <code>1.7.0</code> and is retained in
-stable <code>1.8.0</code>. Install <code>agent-paranoid-android[mcp,parquet]==1.8.0</code> in the
+stable <code>1.8.1</code>. Install <code>agent-paranoid-android[mcp,parquet]==1.8.1</code> in the
 server's Python environment. Put one regular Parquet file in the workspace and
 call the tool with
 <code>{"input_path":"customers.parquet","output_path":"reports/customers.json"}</code>.
@@ -2296,13 +2296,13 @@ deterministic generation, validates the output, and reports the result.</p>
 <pre><code class="language-bash">python3 -m pip install agent-paranoid-android
 </code></pre>
 <p>Add only the integrations the AI client needs. The exact pin below selects
-stable 1.8.0; see <a href="#1.8.0-release-status">publication status</a>.</p>
+stable 1.8.1; see <a href="#1.8.1-release-status">publication status</a>.</p>
 <pre><code class="language-bash">python3 -m pip install &quot;agent-paranoid-android[mcp,trino]&quot;
 python3 -m pip install &quot;agent-paranoid-android[openai]&quot;
-python3 -m pip install &quot;agent-paranoid-android[gigachat]==1.8.0&quot;
+python3 -m pip install &quot;agent-paranoid-android[gigachat]==1.8.1&quot;
 </code></pre>
 <p>The experimental GigaChat adapter is included in stable <code>1.5.0</code> as an explicit
-opt-in and retained in stable <code>1.8.0</code>. OpenAI remains the default
+opt-in and retained in stable <code>1.8.1</code>. OpenAI remains the default
 provider. Follow
 <a href="#how-to-gigachat">Use The GigaChat Advisor</a> before configuring credentials.</p>
 <h2 id="ai_integration-agent-mode">Agent Mode<a class="headerlink" href="#ai_integration-agent-mode" title="Permanent link">&para;</a></h2>
@@ -2505,11 +2505,11 @@ inference, deterministic CSV generation, validation, and manifest creation:</p>
 <p>Container images are an optional deployment path for isolated CLI and MCP
 workers. PyPI remains the normal installation path for local Python use.</p>
 <h2 id="operations-containers-release-status">Release Status<a class="headerlink" href="#operations-containers-release-status" title="Permanent link">&para;</a></h2>
-<p>Stable <code>1.8.0</code> images are published and verified; see the
-<a href="#release-evidence-1.8.0-artifacts">immutable digests and verification evidence</a>.
+<p>Stable <code>1.8.1</code> images are published and verified; see the
+<a href="#release-evidence-1.8.1-artifacts">immutable digests and verification evidence</a>.
 The <a href="#release-evidence-1.6.0rc5">RC5 container evidence</a> remains bound to RC5.</p>
 <p>Select an exact version tag such as
-<code>ghcr.io/wa-pis/agent-paranoid-android-cli:1.8.0</code>, then resolve and verify its
+<code>ghcr.io/wa-pis/agent-paranoid-android-cli:1.8.1</code>, then resolve and verify its
 immutable digest before use. The stable tag also updates the mutable <code>1.8</code>, <code>1</code>
 and <code>latest</code> aliases; none provides immutable version identity.</p>
 <h2 id="operations-containers-published-images">Published Images<a class="headerlink" href="#operations-containers-published-images" title="Permanent link">&para;</a></h2>
@@ -2561,7 +2561,7 @@ docker build --target trino-mcp -t agent-paranoid-android:trino-mcp .
 <p>The Dockerfile uses digest-pinned Python and uv images, a frozen lockfile, and
 separate dependency sets. Final images run as UID/GID <code>65532</code> by default.
 The shared runtime layer pins Bookworm security fixes for APT, PCRE2, Perl,
-OpenSSL, PAM and zstd and checks their versions during the build. Perl remains a
+OpenSSL, PAM, zstd and zlib and checks their versions during the build. Perl remains a
 Debian essential package; image scans continue to block fixable High and Critical
 findings.</p>
 <h2 id="operations-containers-prepare-compose">Prepare Compose<a class="headerlink" href="#operations-containers-prepare-compose" title="Permanent link">&para;</a></h2>
@@ -2710,7 +2710,7 @@ bounded CSV, PostgreSQL, or Trino evidence without copying source rows. Its
 primary interfaces are the CLI and Python library. Database clients, MCP, and
 AI providers are optional integrations around the same review and validation
 boundaries.</p>
-<p>The database workflows below are available in stable <code>1.8.0</code>.</p>
+<p>The database workflows below are available in stable <code>1.8.1</code>.</p>
 <h2 id="concepts-choosing-an-approach-quick-comparison">Quick Comparison<a class="headerlink" href="#concepts-choosing-an-approach-quick-comparison" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -2818,7 +2818,7 @@ literal:</p>
 <p>This authorization remains local. External advisors receive deterministic
 field-scoped labels, and default MCP responses do not receive the exact enum.</p>
 <h3 id="concepts-profiles-and-specs-sql-query-source">SQL Query Source<a class="headerlink" href="#concepts-profiles-and-specs-sql-query-source" title="Permanent link">&para;</a></h3>
-<p>This source type is available in stable <code>1.8.0</code>.</p>
+<p>This source type is available in stable <code>1.8.1</code>.</p>
 <p>One reviewed local query file can shape a PostgreSQL or Trino virtual entity:</p>
 <pre><code class="language-bash">test-data-agent profile-query query.sql \
   --adapter postgres \
@@ -3106,11 +3106,11 @@ package or a problem with deployment credentials.</p>
 <p><code>doctor --require-extra gigachat</code> uses a local fake SDK client to verify strict
 structured-response mapping and cleanup. It does not read
 <code>GIGACHAT_CREDENTIALS</code> or <code>GIGACHAT_ACCESS_TOKEN</code>, obtain a token, or contact
-GigaChat. Install stable <code>1.8.0</code> with the <code>gigachat</code> extra.
-See <a href="#1.8.0-release-status">release status</a>.</p>
+GigaChat. Install stable <code>1.8.1</code> with the <code>gigachat</code> extra.
+See <a href="#1.8.1-release-status">release status</a>.</p>
 <h2 id="operations-troubleshooting-jdbc-style-url-rejected">JDBC-Style URL Rejected<a class="headerlink" href="#operations-troubleshooting-jdbc-style-url-rejected" title="Permanent link">&para;</a></h2>
 <p>JDBC-style endpoint input, qualified column wildcards, and <code>profile-query</code> are
-available in stable <code>1.5.0</code> and retained in stable <code>1.8.0</code>.</p>
+available in stable <code>1.5.0</code> and retained in stable <code>1.8.1</code>.</p>
 <p>Use only the documented credential-free PostgreSQL or Trino shape. Keep users,
 password references, tokens, roles, headers, proxies, session properties,
 allowlists, and budgets in their existing settings. Remove duplicate or
@@ -3149,7 +3149,7 @@ profile. Errors intentionally omit SQL text, literals, endpoints, and backend
 messages; inspect the local reviewed file and allowlists instead.</p>
 <p><a id="transformation-candidate-rejected"></a></p>
 <h2 id="operations-troubleshooting-transformation-rejected">Transformation Rejected<a class="headerlink" href="#operations-troubleshooting-transformation-rejected" title="Permanent link">&para;</a></h2>
-<p>Stable <code>1.8.0</code> provides the common-profile CLI/MCP workflow. See the <a href="#reference-cli-common-profile-workflow-16-rc">CLI workflow</a>.
+<p>Stable <code>1.8.1</code> provides the common-profile CLI/MCP workflow. See the <a href="#reference-cli-common-profile-workflow-16-rc">CLI workflow</a>.
 Published <code>1.5.0</code> does not include this command. Registration grants no dataset
 permission. The finite fictional transformation/session campaign is recorded in
 <a href="#release-evidence-1.6.0">stable evidence</a>; it grants no blanket dataset consent.</p>
@@ -3356,7 +3356,7 @@ resource and artifact durability limits remain in their respective guides.</p>
                     <section class="print-page" id="ru" heading-number="8.1.1"><h1 id="ru-agent-paranoid-android">Agent Paranoid Android<a class="headerlink" href="#ru-agent-paranoid-android" title="Permanent link">&para;</a></h1>
 <p><a href="#.">English</a> · Русский</p>
 <p>Agent Paranoid Android создаёт воспроизводимые синтетические тестовые данные по структуре CSV, безопасному профилю или проверенному <code>DatasetSpec</code>. Он нужен, когда важны схема, связи и бизнес-правила, а исходные строки нельзя передавать разработчикам.</p>
-<p>Рекомендуемая стабильная версия после публикации — <strong>1.8.0</strong>. См. <a href="#1.8.0-release-status">статус выпуска</a>.</p>
+<p>Рекомендуемая стабильная версия после публикации — <strong>1.8.1</strong>. См. <a href="#1.8.1-release-status">статус выпуска</a>.</p>
 <h2 id="ru-_1">С чего начать<a class="headerlink" href="#ru-_1" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -3388,7 +3388,7 @@ resource and artifact durability limits remain in their respective guides.</p>
 </tr>
 </tbody>
 </table>
-<p>Для первого знакомства: <a href="#ru-getting-started-installation">установка и встроенное демо</a>. Демо не требует базы, AI или копии репозитория. Примерам с <code>examples/</code> нужен checkout версии 1.8.0.</p>
+<p>Для первого знакомства: <a href="#ru-getting-started-installation">установка и встроенное демо</a>. Демо не требует базы, AI или копии репозитория. Примерам с <code>examples/</code> нужен checkout версии 1.8.1.</p>
 <h2 id="ru-_2">Основной процесс<a class="headerlink" href="#ru-_2" title="Permanent link">&para;</a></h2>
 <ol>
 <li>Получите структуру и ограниченные агрегаты.</li>
@@ -3407,8 +3407,8 @@ resource and artifact durability limits remain in their respective guides.</p>
 <p>Это русская редакция существующих пользовательских разделов: пути после <code>ru/</code> соответствуют английским страницам. Переключатель <strong>English / Русский</strong> открывает соответствующую страницу; ссылки доступны и при чтении Markdown в репозитории. Техническая справка <code>--help</code>, имена API и ключи остаются в оригинале.</p>
 <p>Исторические release evidence, ADR и служебные записи сопровождающих доступны в оригинале и помечены <strong>English</strong>. Они не представлены как переведённые страницы. Проверенные локальные примеры перенесены из прежнего русского руководства без изменения команд; условия и ограничения приведены в <a href="#ru-quality-report">отчёте</a>.</p></section><section class="print-page" id="ru-getting-started-installation" heading-number="8.1.2"><h1 id="ru-getting-started-installation-_1">Установка<a class="headerlink" href="#ru-getting-started-installation-_1" title="Permanent link">&para;</a></h1>
 <p><a href="#getting-started-installation">English</a> · Русский</p>
-<p>Рекомендуемая стабильная версия — <strong>1.8.0</strong>. Нужны Python 3.11+, место для результата и отдельная рабочая папка. CI поддерживает CPython 3.11–3.15.</p>
-<p>Перед установкой проверьте <a href="#1.8.0-release-status">статус выпуска</a>.</p>
+<p>Рекомендуемая стабильная версия — <strong>1.8.1</strong>. Нужны Python 3.11+, место для результата и отдельная рабочая папка. CI поддерживает CPython 3.11–3.15.</p>
+<p>Перед установкой проверьте <a href="#1.8.1-release-status">статус выпуска</a>.</p>
 <p>Для <code>generate --stream-csv [--workers 1..4]</code> достаточно base. Дополнение
 <code>profiling</code> нужно для точного подсчёта distinct в больших входных CSV через
 DuckDB/Arrow, а не для генерации. Ограничения, fallback и отдельный seed stream
@@ -3417,25 +3417,25 @@ DuckDB/Arrow, а не для генерации. Ограничения, fallbac
 <p>На macOS/Linux откройте терминал в выбранной рабочей папке и выполните по очереди:</p>
 <pre><code class="language-bash">python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install &quot;agent-paranoid-android==1.8.0&quot;
+python -m pip install &quot;agent-paranoid-android==1.8.1&quot;
 test-data-agent --version
 test-data-agent doctor
 </code></pre>
-<p>Ожидается версия 1.8.0 и doctor passed. Если команда не найдена, активируйте окружение и проверьте путь команды. Doctor использует временную вымышленную фикстуру и не обращается к внешним сервисам. Ошибка TLS при установке требует исправления сертификатов/индекса, а не отключения проверки.</p>
+<p>Ожидается версия 1.8.1 и doctor passed. Если команда не найдена, активируйте окружение и проверьте путь команды. Doctor использует временную вымышленную фикстуру и не обращается к внешним сервисам. Ошибка TLS при установке требует исправления сертификатов/индекса, а не отключения проверки.</p>
 <p>Установка из индекса и загрузка зависимостей <strong>не проверялись выполнением</strong> этим аудитом. Локальный wheel 1.6.0 и доступные зависимости проверены отдельно; это не доказательство чистой PyPI installation.</p>
 <h2 id="ru-getting-started-installation-windows-powershell">Windows PowerShell<a class="headerlink" href="#ru-getting-started-installation-windows-powershell" title="Permanent link">&para;</a></h2>
 <p>Откройте PowerShell в рабочей папке; не используйте Bash activation. Отдельный маршрут без изменения ExecutionPolicy:</p>
 <pre><code class="language-powershell">py -3.11 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install &quot;agent-paranoid-android==1.8.0&quot;
+.\.venv\Scripts\python.exe -m pip install &quot;agent-paranoid-android==1.8.1&quot;
 .\.venv\Scripts\test-data-agent.exe --version
 .\.venv\Scripts\test-data-agent.exe doctor
 </code></pre>
-<p>Ожидается 1.8.0 и doctor passed. При отсутствии launcher установите поддерживаемый Python. Windows-выполнение здесь не проверено. В следующих инструкциях заменяйте python и test-data-agent этими путями; вводите Bash-команды с продолжением строки одной строкой.</p>
+<p>Ожидается 1.8.1 и doctor passed. При отсутствии launcher установите поддерживаемый Python. Windows-выполнение здесь не проверено. В следующих инструкциях заменяйте python и test-data-agent этими путями; вводите Bash-команды с продолжением строки одной строкой.</p>
 <h2 id="ru-getting-started-installation-extras">Необязательные extras<a class="headerlink" href="#ru-getting-started-installation-extras" title="Permanent link">&para;</a></h2>
-<p>Base поддерживает CSV, JSON и SQL export. Устанавливайте нужный extra с тем же точным pin: например, python -m pip install "agent-paranoid-android[parquet]==1.8.0". Доступны parquet, profiling, mcp, trino, postgres, openai и gigachat; all предназначен для разработки/демо/контейнеров.</p>
+<p>Base поддерживает CSV, JSON и SQL export. Устанавливайте нужный extra с тем же точным pin: например, python -m pip install "agent-paranoid-android[parquet]==1.8.1". Доступны parquet, profiling, mcp, trino, postgres, openai и gigachat; all предназначен для разработки/демо/контейнеров.</p>
 <p>Проверьте extra локально через test-data-agent doctor --require-extra parquet, заменив имя. Это не проверка сети, credentials или подключения БД/provider. GigaChat и OpenAI adapters остаются experimental. См. <a href="#ru-reference-support-policy">поддержку</a> и <a href="#reference-dependency-compatibility-installation-footprint">footprint — English</a>.</p>
 <h2 id="ru-getting-started-installation-_2">Когда нужна копия репозитория<a class="headerlink" href="#ru-getting-started-installation-_2" title="Permanent link">&para;</a></h2>
-<p>Демо ниже работает без Git. Примеры с examples/ требуют checkout 1.8.0, например отдельный clone тега v1.8.0. Не переключайте изменённую или старую рабочую копию автоматически. Разработка описана в <a href="https://github.com/wa-pis/agent-paranoid-android/blob/main/CONTRIBUTING.md">Contributing</a>, сборка сайта — в <a href="#development-documentation">Publishing Documentation — English</a>.</p>
+<p>Демо ниже работает без Git. Примеры с examples/ требуют checkout 1.8.1, например отдельный clone тега v1.8.1. Не переключайте изменённую или старую рабочую копию автоматически. Разработка описана в <a href="https://github.com/wa-pis/agent-paranoid-android/blob/main/CONTRIBUTING.md">Contributing</a>, сборка сайта — в <a href="#development-documentation">Publishing Documentation — English</a>.</p>
 <p>Перед обновлением существующих фикстур прочитайте <a href="#ru-reference-generation-contract-migration">миграцию</a>. Package version и DatasetSpec schema_version различаются.</p>
 <h2 id="ru-getting-started-installation-_3">Первый запуск без собственных данных<a class="headerlink" href="#ru-getting-started-installation-_3" title="Permanent link">&para;</a></h2>
 <h3 id="ru-getting-started-installation-_4">Для чего это нужно<a class="headerlink" href="#ru-getting-started-installation-_4" title="Permanent link">&para;</a></h3>
@@ -3957,7 +3957,7 @@ test-data-agent validate examples/output_formats/dataset_spec.yaml out/ru-format
 </tbody>
 </table>
 <h2 id="ru-how-to-business-rules-160">Переносимость и смысл правил в 1.6.0<a class="headerlink" href="#ru-how-to-business-rules-160" title="Permanent link">&para;</a></h2>
-<p>Эти контракты сохраняются в стабильной 1.8.0.</p>
+<p>Эти контракты сохраняются в стабильной 1.8.1.</p>
 <p><code>DatasetSpec.business_rules</code> переносит правила между Python, CLI, MCP, agent workspace и всеми форматами. <code>infer-spec --business-rules</code> сохраняет их в spec; generate, validate и export-postgres-sql также принимают отдельный --business-rules. Повторная валидация проверяет данные и не присваивает значения заново.</p>
 <p>У формул <code>mode: assign</code> по умолчанию задаёт результат; <code>mode: check</code> только проверяет. Отчёт содержит application и assigned_row_count: зелёный результат после присваивания не доказывает независимую верность бизнес-гипотезы. Поддерживаются явные equals: null / not_equals: null и числовые включительные gte/lte. DECIMAL-формулы и aggregate mappings используют точную арифметику с однократным HALF_UP округлением в scale целевого поля. Подробности: <a href="#rc4-external-feedback">контракт правил 1.6</a>.</p>
 <h2 id="ru-how-to-business-rules-_7">Категории и ограничения<a class="headerlink" href="#ru-how-to-business-rules-_7" title="Permanent link">&para;</a></h2>
@@ -3965,7 +3965,7 @@ test-data-agent validate examples/output_formats/dataset_spec.yaml out/ru-format
 <p>Пример контролируемых нарушений, проверенный существующими документационными тестами:</p>
 <pre><code class="language-bash">test-data-agent generate examples/negative_cases/dataset_spec.yaml --seed 1300 --mode mixed --invalid-ratio 0.5 --format json --business-rules examples/negative_cases/business_rules.yaml --output out/ru-negative
 </code></pre>
-<p>При намеренных нарушениях команда 1.8.0 возвращает exit code 1, хотя набор и validation evidence сохранены. Это ожидаемое поведение данного negative-примера. Держите такой набор отдельно. Успех отрицательного сценария — совпадение ожидаемых и наблюдаемых нарушений (<code>expectations_met=true</code>, ноль unexpected и missing expected), а не отсутствие нарушений. Режим <code>negative</code> и <code>mixed</code> не разрешает PII.</p>
+<p>При намеренных нарушениях команда 1.8.1 возвращает exit code 1, хотя набор и validation evidence сохранены. Это ожидаемое поведение данного negative-примера. Держите такой набор отдельно. Успех отрицательного сценария — совпадение ожидаемых и наблюдаемых нарушений (<code>expectations_met=true</code>, ноль unexpected и missing expected), а не отсутствие нарушений. Режим <code>negative</code> и <code>mixed</code> не разрешает PII.</p>
 <p>Точные поля и примеры всех категорий есть в
 <a href="https://github.com/wa-pis/agent-paranoid-android/tree/main/examples/business_rules">исполняемом справочнике правил — English</a>.
 <a href="https://github.com/wa-pis/agent-paranoid-android/blob/main/schemas/business_rules.schema.json">JSON Schema</a>
@@ -4328,7 +4328,7 @@ PYCODE
                         </h1>
                     <section class="print-page" id="ru-how-to-mcp" heading-number="8.3.1"><h1 id="ru-how-to-mcp-mcp-">Подключить MCP-клиент<a class="headerlink" href="#ru-how-to-mcp-mcp-" title="Permanent link">&para;</a></h1>
 <p><a href="#how-to-mcp">English</a> · Русский</p>
-<p>Ниже описаны возможности стабильной 1.8.0. Локальное подтверждение preservation
+<p>Ниже описаны возможности стабильной 1.8.1. Локальное подтверждение preservation
 выдаётся отдельно через CLI; MCP не может его выдать.</p>
 <p>Для подключения Trino по логину и паролю используйте
 <a href="#ru-how-to-trino-trino-mcp-basic">готовый пример настройки MCP</a>.</p>
@@ -4414,8 +4414,8 @@ PYCODE
 <p>Trino <strong>default aggregate-only</strong> инструменты возвращают метаданные без исходных литералов. Отдельный <strong>explicit opt-in</strong> <code>run_safe_select</code> включается через <code>TRINO_ENABLE_SAFE_SELECT</code>; он маскирует строки, но может сохранять нечувствительные нестроковые значения источника. Такой результат не является анонимным или source-free; его нельзя передавать LLM или использовать как сгенерированные данные. Не включайте этот инструмент для описанного workflow.</p>
 <p>Generator ограничивает пути workspace, но это не sandbox процесса. Используйте отдельного системного пользователя/контейнер для недоверенных клиентов. Значения по умолчанию: frame 1 MiB, response 4 MiB, 32 active requests; Trino дополнительно ограничивает работу и параллельность. См. <a href="#ru-how-to-mcp">границы MCP</a> и <a href="#operations-audit-logging">аудит</a>.</p>
 <h3 id="ru-how-to-mcp-local-parquet-profiles">Профиль локального Parquet<a class="headerlink" href="#ru-how-to-mcp-local-parquet-profiles" title="Permanent link">&para;</a></h3>
-<p><code>profile_parquet</code> доступен с версии 1.7.0 и сохраняется в стабильной 1.8.0.
-Установите <code>agent-paranoid-android[mcp,parquet]==1.8.0</code> в окружение сервера. Поместите один Parquet
+<p><code>profile_parquet</code> доступен с версии 1.7.0 и сохраняется в стабильной 1.8.1.
+Установите <code>agent-paranoid-android[mcp,parquet]==1.8.1</code> в окружение сервера. Поместите один Parquet
 в рабочую папку и передайте <code>{"input_path":"customers.parquet","output_path":"reports/customers.json"}</code>.
 Если не передать <code>table_name</code>, используется имя входного файла без расширения.</p>
 <p>Новый JSON содержит только метаданные профиля; ответ содержит относительный
@@ -4496,7 +4496,7 @@ test-data-agent agent-status out/ru-agent --json
 <h2 id="ru-ai_integration-_8">Следующий шаг<a class="headerlink" href="#ru-ai_integration-_8" title="Permanent link">&para;</a></h2>
 <p><a href="#ru-how-to-reference-agent">Workflow для агента</a>.</p></section><section class="print-page" id="ru-operations-containers" heading-number="8.3.3"><h1 id="ru-operations-containers-_1">Работа в контейнерах<a class="headerlink" href="#ru-operations-containers-_1" title="Permanent link">&para;</a></h1>
 <p><a href="#operations-containers">English</a> · Русский</p>
-<p>Контейнеры — отдельный способ запуска CLI/MCP worker. Для локального Python обычный путь — PyPI. Образы 1.8.0 опубликованы с <a href="#release-evidence-1.8.0-artifacts">проверяемыми digest и свидетельствами проверки</a>.</p>
+<p>Контейнеры — отдельный способ запуска CLI/MCP worker. Для локального Python обычный путь — PyPI. Образы 1.8.1 опубликованы с <a href="#release-evidence-1.8.1-artifacts">проверяемыми digest и свидетельствами проверки</a>.</p>
 <table>
 <thead>
 <tr>
@@ -4523,7 +4523,7 @@ test-data-agent agent-status out/ru-agent --json
 </tr>
 </tbody>
 </table>
-<p>Выберите tag 1.8.0, затем разрешите и проверьте immutable digest. Latest, 1 и 1.8 — mutable aliases. Публикуются linux/amd64 и linux/arm64; PyArrow не входит, для Parquet используйте Python extra.</p>
+<p>Выберите tag 1.8.1, затем разрешите и проверьте immutable digest. Latest, 1 и 1.8 — mutable aliases. Публикуются linux/amd64 и linux/arm64; PyArrow не входит, для Parquet используйте Python extra.</p>
 <h2 id="ru-operations-containers-_2">Локальная сборка<a class="headerlink" href="#ru-operations-containers-_2" title="Permanent link">&para;</a></h2>
 <p>Из корня checkout можно собрать только нужный target; Docker-выполнение здесь не проверялось:</p>
 <pre><code class="language-bash">docker build --target cli -t agent-paranoid-android:cli .
@@ -4531,7 +4531,7 @@ docker build --target generator-mcp -t agent-paranoid-android:generator-mcp .
 docker build --target trino-mcp -t agent-paranoid-android:trino-mcp .
 </code></pre>
 <p>Общий runtime-слой закрепляет исправленные Bookworm-пакеты APT, PCRE2, Perl,
-OpenSSL, PAM и zstd и проверяет их версии при сборке. Сканирование образов
+OpenSSL, PAM, zstd и zlib и проверяет их версии при сборке. Сканирование образов
 блокирует исправимые уязвимости High и Critical.</p>
 <p>Compose использует non-root UID/GID (по умолчанию 65532), read-only root, dropped capabilities, no-new-privileges, конечные CPU/memory/process/tmp limits и не публикует ports. Writable workspace/audit mounts и отдельные owner-only secret files готовятся администратором. CONTAINER_UID/GID не могут быть нулевыми. Не коммитьте workspace, audit и secrets.</p>
 <p>Generator получает /workspace и /audit без network. Он подходит для synthetic/local-file работы и не может молча получить DB capture access. Trino worker имеет outbound network, узкие HTTPS allowlists и read-only роль; generator workspace ему не монтируется.</p>
@@ -4964,7 +4964,7 @@ SQL-доступ или бюджеты работы. Подробности:
 <tr>
 <td>Версия установленной команды отличается от выбранного checkout</td>
 <td>Команда и исходники относятся к разным версиям</td>
-<td>Для текущего руководства используйте 1.8.0; при проверке исходников установите выбранный checkout в отдельное окружение</td>
+<td>Для текущего руководства используйте 1.8.1; при проверке исходников установите выбранный checkout в отдельное окружение</td>
 </tr>
 <tr>
 <td><code>unsafe filesystem path</code></td>
@@ -5258,7 +5258,7 @@ test-data-agent doctor --json
   </span>
 </div>
     <script src="../js/jquery-3.6.0.min.js"></script>
-    <script>var base_url = "/agent-paranoid-android/versions/1.8.0/";</script>
+    <script>var base_url = "/agent-paranoid-android/versions/1.8.1/";</script>
     <script src="../js/theme_extra.js"></script>
     <script src="../js/theme.js"></script>
       <script src="../js/print-site.js"></script>

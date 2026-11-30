@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wa-pis.github.io/agent-paranoid-android/versions/1.8.0/release/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wa-pis.github.io/agent-paranoid-android/versions/1.8.1/release/" />
       <link rel="shortcut icon" href="../img/favicon.ico" />
     <title>Release Process - Agent Paranoid Android</title>
     <link rel="stylesheet" href="../css/theme.css" />
@@ -17,7 +17,7 @@
         // Current page data
         var mkdocs_page_name = "Release Process";
         var mkdocs_page_input_path = "release.md";
-        var mkdocs_page_url = "/agent-paranoid-android/versions/1.8.0/release/";
+        var mkdocs_page_url = "/agent-paranoid-android/versions/1.8.1/release/";
       </script>
     
     <!--[if lt IE 9]>
@@ -208,9 +208,9 @@
 <div lang="en">
 
 <aside class="documentation-identity" aria-label="Documentation version">
-  <strong>Historical / maintainer material</strong> · Package 1.8.0
-  <br>Package source b62bc17e49800e17f521cf5ea9f9043f55e0c5b8
-  <br>Documentation 388cd05633b4ab6fb9dcf4b9b85ff20f8bc2398f
+  <strong>Historical / maintainer material</strong> · Package 1.8.1
+  <br>Package source 4f3663ce2f6442def57f47185ed47c48cb545af8
+  <br>Documentation eba71285b941191f3c9e1f318a18a3c5ba43c855
   <br><a href="../../../versions/stable/">Stable version selector</a> · <a href="../downloads/">Downloads</a>
 </aside>
 
@@ -225,6 +225,20 @@ checks. Advance the stable documentation pointer only after the package's public
 verification succeeds. Documentation revisions are separate from package source;
 historical evidence is retained unchanged; later guide corrections carry their
 own documentation revision.</p>
+<h2 id="181-corrective-release">1.8.1 Corrective Release<a class="headerlink" href="#181-corrective-release" title="Permanent link">&para;</a></h2>
+<p>The owner requested 1.8.1 for container PAM/zstd/zlib security fixes and EN/RU
+documentation corrections. Because the shared container runtime changes,
+the <a href="../release-evidence-1.8.1rc1/">1.8.1rc1 candidate</a> completed public
+acceptance before stable promotion. Stable 1.8.1 changes only version and
+release documentation; compare every hunk with signed <code>v1.8.1rc1</code>.
+See <a href="../1.8.1-release-status/">stable status</a> and
+<a href="../release-evidence-1.8.1/">stable evidence</a>.
+Both phases require fresh exact-main CI, Containers, Documentation and Security
+gates, independent technical AI review, Ubuntu preflight hashes, signed
+acceptance and public package/image verification. Retain stable documentation
+1.8.0 until the stable artifacts pass public verification.
+No dependency, generation, privacy, SQL or transformation activation change is
+included, and publication is not dataset authorization.</p>
 <h2 id="180-stable-promotion">1.8.0 Stable Promotion<a class="headerlink" href="#180-stable-promotion" title="Permanent link">&para;</a></h2>
 <p>Stable <a href="../1.8.0-release-status/">1.8.0</a> promotes the runtime of the
 <a href="../release-evidence-1.8.0rc1/">publicly verified 1.8.0rc1 candidate</a>.
