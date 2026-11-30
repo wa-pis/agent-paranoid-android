@@ -2,7 +2,7 @@
 
 English · [Русский](../ru/reference/cli.md)
 
-This reference describes stable `1.8.0`. For complete tasks start with
+This reference describes stable `1.8.1`. For complete tasks start with
 [the user guide](../index.md) or [Transform Local Data](../how-to/transformation.md).
 Historical anchors are retained so existing links keep working.
 
@@ -46,15 +46,15 @@ Use these focused references for task detail:
 | `generate` | Generate from a spec or safe profile | Data file or dataset bundle |
 | `validate` | Validate generated data against a `DatasetSpec` | Validation report |
 
-Stable 1.8.0 includes [`estimate-capacity`](../how-to/dataset-capacity.md), which
+Stable 1.8.1 includes [`estimate-capacity`](../how-to/dataset-capacity.md), which
 forecasts file/database bytes and optionally local generation time. The same
 guide describes opt-in `scalable-v1` policy settings and their existing bounds
 and calibration limits.
 
-Stable 1.8.0 additionally provides explicit
+Stable 1.8.1 additionally provides explicit
 `generate --stream-csv [--workers 1..4]` and `doctor --require-extra profiling`.
 These new options are absent from published 1.7.1; check
-[release status](../1.8.0-release-status.md) and see
+[release status](../1.8.1-release-status.md) and see
 [Parallel Generation And Streaming CSV](../how-to/parallel-generation.md) for
 eligibility, fallback, limits and the separate deterministic `tiled-v1` stream.
 
@@ -205,7 +205,7 @@ same digest and receipt. Editing an input, policy, mapping or output setting
 requires a fresh review; a receipt is not a reusable blanket approval. Agents
 can consume a matching receipt but cannot issue one.
 
-For these workflows install the recommended stable `1.8.0` release.
+For these workflows install the recommended stable `1.8.1` release.
 Installing `1.5.0` does not expose `transform-batch`. Keep ordinary source-free
 generation workflows separate and retain their existing schemas. A transformed
 bundle may deliberately contain preserved or explicitly mapped source values;

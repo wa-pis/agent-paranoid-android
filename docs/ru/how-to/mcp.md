@@ -2,7 +2,7 @@
 
 [English](../../how-to/mcp.md) · Русский
 
-Ниже описаны возможности стабильной 1.8.0. Локальное подтверждение preservation
+Ниже описаны возможности стабильной 1.8.1. Локальное подтверждение preservation
 выдаётся отдельно через CLI; MCP не может его выдать.
 
 Для подключения Trino по логину и паролю используйте
@@ -111,8 +111,8 @@ Generator ограничивает пути workspace, но это не sandbox 
 
 ### Профиль локального Parquet { #local-parquet-profiles }
 
-`profile_parquet` доступен с версии 1.7.0 и сохраняется в стабильной 1.8.0.
-Установите `agent-paranoid-android[mcp,parquet]==1.8.0` в окружение сервера. Поместите один Parquet
+`profile_parquet` доступен с версии 1.7.0 и сохраняется в стабильной 1.8.1.
+Установите `agent-paranoid-android[mcp,parquet]==1.8.1` в окружение сервера. Поместите один Parquet
 в рабочую папку и передайте `{"input_path":"customers.parquet","output_path":"reports/customers.json"}`.
 Если не передать `table_name`, используется имя входного файла без расширения.
 

@@ -6,10 +6,7 @@ Deterministic synthetic test data from CSV and database metadata, without
 copying source rows. Use the CLI or Python library to profile structure, review
 a `DatasetSpec`, generate reproducible datasets, and validate the result.
 
-Stable `1.8.0` is the recommended release. See [publication status](docs/1.8.0-release-status.md) before installing.
-
-Candidate `1.8.1rc1` contains container security and documentation corrections;
-see [candidate status](docs/1.8.1rc1-release-status.md) before installing.
+Stable `1.8.1` is the recommended release. See [publication status](docs/1.8.1-release-status.md) before installing.
 
 Read the [documentation](https://wa-pis.github.io/agent-paranoid-android/)
 for task guides, [offline downloads](docs/downloads.md), and
@@ -25,10 +22,10 @@ common reviewed DatasetSpec, field types, settings and business-rule contract.
 
 Python 3.11 or newer is required.
 
-Try the exact corrective candidate (use `1.8.0` for the recommended stable release):
+Install the exact stable release:
 
 ```bash
-python3 -m pip install "agent-paranoid-android==1.8.1rc1"
+python3 -m pip install "agent-paranoid-android==1.8.1"
 test-data-agent demo --output out/demo
 ```
 
@@ -92,7 +89,7 @@ before regenerating existing fixtures.
 For selective replacement and preservation, use
 [Transform Local Data](docs/how-to/transformation.md). Registration grants no
 dataset permission: preservation requires exact local approval, which agents
-cannot issue. Ordinary generation remains source-free. Stable `1.8.0` includes [capacity forecasts and bounded parallel generation](docs/how-to/dataset-capacity.md); see [publication status](docs/1.8.0-release-status.md).
+cannot issue. Ordinary generation remains source-free. Stable `1.8.1` includes [capacity forecasts and bounded parallel generation](docs/how-to/dataset-capacity.md); see [publication status](docs/1.8.1-release-status.md).
 
 ```bash
 python3 -m pip install "uv==0.11.23"
