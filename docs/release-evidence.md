@@ -4,12 +4,14 @@ Release evidence records exact commits, CI gates, published artifacts, and
 post-publication verification. The most recent accepted release appears first;
 historical releases remain available without occupying the main navigation.
 
-Stable `1.6.0` is published and publicly verified; see its
-[release status](1.6.0-release-status.md). RC5 remains the accepted historical
+Stable `1.8.1` is published; see its
+[release status](1.8.1-release-status.md) for public verification. RC5 remains the accepted historical
 runtime baseline with its original [campaign evidence](acceptance-evidence-1.6.0rc5.md).
 
 | Version | Evidence |
 | --- | --- |
+| `1.8.1` | [Stable corrective release, packages and images publicly verified](release-evidence-1.8.1.md) |
+| `1.8.1rc1` | [Container/documentation candidate, packages and images publicly verified](release-evidence-1.8.1rc1.md) |
 | `1.8.0` | [Stable promotion, packages and images publicly verified](release-evidence-1.8.0.md) |
 | `1.8.0rc1` | [Profiling/opt-in generation candidate, packages and images publicly verified](release-evidence-1.8.0rc1.md) |
 | `1.7.0rc2` | [Capacity/performance candidate, publicly verified](release-evidence-1.7.0rc2.md) |

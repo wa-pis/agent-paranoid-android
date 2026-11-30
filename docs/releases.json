@@ -1,5 +1,5 @@
 {
-  "stable": "1.8.0",
+  "stable": "1.8.1",
   "releases": [
     {
       "version": "1.6.0",
@@ -20,6 +20,11 @@
       "version": "1.8.0",
       "commit": "b62bc17e49800e17f521cf5ea9f9043f55e0c5b8",
       "verification_run": 45611255179
+    },
+    {
+      "version": "1.8.1",
+      "commit": "4f3663ce2f6442def57f47185ed47c48cb545af8",
+      "verification_run": 46501347627
     }
   ]
 }
