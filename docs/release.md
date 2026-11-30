@@ -15,8 +15,11 @@ own documentation revision.
 
 The owner requested 1.8.1 for container PAM/zstd/zlib security fixes and EN/RU
 documentation corrections. Because the shared container runtime changes,
-accept `1.8.1rc1` first, then promote its runtime with version/documentation
-changes only. See [candidate status](1.8.1rc1-release-status.md).
+the [1.8.1rc1 candidate](release-evidence-1.8.1rc1.md) completed public
+acceptance before stable promotion. Stable 1.8.1 changes only version and
+release documentation; compare every hunk with signed `v1.8.1rc1`.
+See [stable status](1.8.1-release-status.md) and
+[stable evidence](release-evidence-1.8.1.md).
 Both phases require fresh exact-main CI, Containers, Documentation and Security
 gates, independent technical AI review, Ubuntu preflight hashes, signed
 acceptance and public package/image verification. Retain stable documentation

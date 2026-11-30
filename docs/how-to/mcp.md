@@ -2,7 +2,7 @@
 
 English · [Русский](../ru/how-to/mcp.md)
 
-Unless marked otherwise, these workflows describe stable `1.8.0`. Start with a workspace-confined
+Unless marked otherwise, these workflows describe stable `1.8.1`. Start with a workspace-confined
 server and enable only tools required for your task. For local preservation
 approval use [Transform Local Data](transformation.md); MCP cannot issue it.
 
@@ -316,7 +316,7 @@ Use one rule source: external rules cannot be combined with embedded rules.
 ### Local Parquet profiles { #local-parquet-profiles }
 
 `profile_parquet` has been available since stable `1.7.0` and is retained in
-stable `1.8.0`. Install `agent-paranoid-android[mcp,parquet]==1.8.0` in the
+stable `1.8.1`. Install `agent-paranoid-android[mcp,parquet]==1.8.1` in the
 server's Python environment. Put one regular Parquet file in the workspace and
 call the tool with
 `{"input_path":"customers.parquet","output_path":"reports/customers.json"}`.

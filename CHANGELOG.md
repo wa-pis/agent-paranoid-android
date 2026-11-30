@@ -4,6 +4,15 @@ All notable changes to this project are documented here.
 
 ## Unreleased
 
+## [1.8.1] - 2026-11-30
+
+Promotes the [publicly verified 1.8.1rc1](docs/release-evidence-1.8.1rc1.md)
+with version and documentation changes only. Retains the candidate's shared
+Bookworm PAM/zstd/zlib security updates and EN/RU documentation corrections.
+Application behavior, locked dependencies, privacy and seeded generation are
+unchanged. See [release status](docs/1.8.1-release-status.md) for publication
+and exact-stable acceptance.
+
 ## [1.8.1rc1] - 2026-11-30
 
 Corrective candidate for container security updates and EN/RU documentation.
