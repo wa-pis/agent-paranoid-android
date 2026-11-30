@@ -9,6 +9,9 @@ explicit specification, then review the plan before generating fresh values.
 <a id="project-status"></a>
 
 Stable `1.8.0` is the recommended release.
+
+The `1.8.1rc1` corrective candidate updates container security packages and
+EN/RU navigation; check [candidate status](1.8.1rc1-release-status.md).
 Use the CLI below or the runnable
 [Python API example](https://github.com/wa-pis/agent-paranoid-android/tree/v1.8.0/examples/python_api).
 

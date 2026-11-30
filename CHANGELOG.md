@@ -4,6 +4,11 @@ All notable changes to this project are documented here.
 
 ## Unreleased
 
+## [1.8.1rc1] - 2026-11-30
+
+Corrective candidate for container security updates and EN/RU documentation.
+Stable 1.8.0 remains recommended while candidate acceptance completes.
+
 ### Fixed
 
 - Show Russian navigation and editing controls on Russian documentation pages,

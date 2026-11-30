@@ -8,6 +8,9 @@ a `DatasetSpec`, generate reproducible datasets, and validate the result.
 
 Stable `1.8.0` is the recommended release. See [publication status](docs/1.8.0-release-status.md) before installing.
 
+Candidate `1.8.1rc1` contains container security and documentation corrections;
+see [candidate status](docs/1.8.1rc1-release-status.md) before installing.
+
 Read the [documentation](https://wa-pis.github.io/agent-paranoid-android/)
 for task guides, [offline downloads](docs/downloads.md), and
 [versioned documentation](docs/versions.md). Historical evidence lives in
@@ -22,10 +25,10 @@ common reviewed DatasetSpec, field types, settings and business-rule contract.
 
 Python 3.11 or newer is required.
 
-Install the exact stable release:
+Try the exact corrective candidate (use `1.8.0` for the recommended stable release):
 
 ```bash
-python3 -m pip install "agent-paranoid-android==1.8.0"
+python3 -m pip install "agent-paranoid-android==1.8.1rc1"
 test-data-agent demo --output out/demo
 ```
 
