@@ -7,4 +7,4 @@
 - [x] Repeat exact-source review, gates and Ubuntu preflight for stable.
 - [x] Publish signed stable release and verify public artifacts.
 - [x] Advance the documentation catalog after artifact verification.
-- [ ] Verify published EN/RU documentation and full release acceptance.
+- [x] Verify published EN/RU documentation and full release acceptance.
