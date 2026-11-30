@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wa-pis.github.io/agent-paranoid-android/release-evidence-1.8.1/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>1.8.1 release evidence - Agent Paranoid Android</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link href="../css/print-site.css" rel="stylesheet" />
+        <link href="../css/print-site-readthedocs.css" rel="stylesheet" />
+        <link href="../stylesheets/handbook.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "1.8.1 release evidence";
+        var mkdocs_page_input_path = "release-evidence-1.8.1.md";
+        var mkdocs_page_url = "/agent-paranoid-android/release-evidence-1.8.1/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+ 
+<meta name="robots" content="noindex">
+
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+
+          <a href=".." class="icon icon-home"> Agent Paranoid Android
+        </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<div lang="en">
+
+  
+    
+
+<p class="caption"><span class="caption-text">Start Here</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="..">Overview</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../getting-started/installation/">Installation</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../getting-started/first-csv/">First CSV Dataset</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../getting-started/related-tables/">Related Tables</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../getting-started/review-output/">Review The Output</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">How-To Guides</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../how-to/business-rules/">Add Business Rules</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../how-to/postgresql/">Profile PostgreSQL</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../how-to/trino/">Profile Through Trino</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../how-to/transformation/">Transform Local Data</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../how-to/dataset-capacity/">Forecast And Scale Datasets</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../how-to/parallel-generation/">Parallel And Streaming CSV</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Integrations</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../how-to/mcp/">Connect An MCP Client</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../ai_integration/">Connect An AI Client</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../operations/containers/">Containers</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Reference</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../reference/">Reference Index</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../concepts/choosing-an-approach/">Choose An Approach</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../concepts/profiles-and-specs/">Profiles And Specs</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../concepts/safety-model/">Safety Model</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Help</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../operations/troubleshooting/">Troubleshooting</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../known-issues/">Known Issues</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Documentation</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../downloads/">Downloads</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../versions/">Versions</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../roadmap/">Roadmap</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<ul>
+  <li class="toctree-l1">
+    <a class="reference internal" href="../history/">History And Maintenance</a>
+  </li>
+</ul>
+
+  
+
+  
+    
+  
+
+</div>
+
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+<i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+<a href="..">Agent Paranoid Android</a>
+
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">1.8.1 release evidence</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/wa-pis/agent-paranoid-android/edit/main/docs/release-evidence-1.8.1.md">Edit on wa-pis/agent-paranoid-android</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+
+
+
+
+<nav class="language-switch" aria-label="Language / Язык">
+  
+    <strong lang="en" aria-current="true">English</strong> ·
+    <a href="../ru/" hreflang="ru" lang="ru">Русский (главная)</a>
+  
+</nav>
+
+<div lang="en">
+
+<aside class="documentation-identity" aria-label="Documentation version">
+  <strong>Historical / maintainer material</strong> · Package 1.8.1
+  <br>Package source 4f3663ce2f6442def57f47185ed47c48cb545af8
+  <br>Documentation eba71285b941191f3c9e1f318a18a3c5ba43c855
+  <br><a href="../versions/stable/">Stable version selector</a> · <a href="../downloads/">Downloads</a>
+</aside>
+
+
+
+                <h1 id="181-release-evidence">1.8.1 release evidence<a class="headerlink" href="#181-release-evidence" title="Permanent link">&para;</a></h1>
+<p>Stable 1.8.1 is published on <a href="https://github.com/wa-pis/agent-paranoid-android/releases/tag/v1.8.1">GitHub</a>
+and <a href="https://pypi.org/project/agent-paranoid-android/1.8.1/">PyPI</a>, with three signed
+multi-platform GHCR images. Public
+<a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/46501347627">artifacts-scope acceptance</a>
+passed <strong>13/13 jobs, with no skips or failures</strong>.</p>
+<p>The signed <code>v1.8.1</code> tag targets <code>4f3663ce2f6442def57f47185ed47c48cb545af8</code>
+(tree <code>f41e5b73f0c9df9e89dd6f4266f6396c20f68b59</code>); annotated tag object
+<code>253acb2fd94686f56f2c219f895c019cd56edb58</code>.
+Publication completed through <a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/46486959654">Release</a>,
+<a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/46489267972">PyPI</a> and
+<a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/46486959750">Containers</a>.</p>
+<h2 id="promotion-and-exact-source-gates">Promotion and exact-source gates<a class="headerlink" href="#promotion-and-exact-source-gates" title="Permanent link">&para;</a></h2>
+<p>This version/documentation-only promotion retains the
+<a href="../release-evidence-1.8.1rc1/">publicly accepted 1.8.1rc1 runtime</a>, including the
+shared Bookworm PAM/zstd/zlib fixes and EN/RU documentation corrections.
+Application code, dependencies, seeds, privacy/source-access boundaries and
+transformation registration retain the accepted candidate's behavior.</p>
+<p>Exact-source <a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/46484239807">CI</a>,
+<a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/46484239897">Containers</a>,
+<a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/46484239725">Documentation</a> and
+<a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/46484239997">Security</a>
+passed. The <a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/46484246427">Ubuntu preflight</a>
+passed the complete release gate: <strong>6,222 passed, 26 skipped, 92.25% coverage</strong>.
+Skipped tests were not executed; no live database/provider acceptance is inferred.
+The separate Documentation gate covered the MkDocs-dependent tests omitted
+from the preflight environment.</p>
+<p><a href="https://github.com/wa-pis/agent-paranoid-android/pull/732">Independent exact-source technical AI approval</a>
+was renewed for the exact stable main SHA at 2026-11-30 18:26 UTC by
+<code>codex-independent-release-scope-1.8.1</code>, with no authorship. Seventeen findings
+remain closed; RC6-S20 remains approved within explicit limits: current GitHub
+protection/environment settings were inspected, while private PyPI administrator
+publisher settings were not. AI review is not human or dataset approval.</p>
+<h2 id="artifacts">Artifacts<a class="headerlink" href="#artifacts" title="Permanent link">&para;</a></h2>
+<p>Accepted Ubuntu preflight SHA-256 and sizes:</p>
+<ul>
+<li>Wheel: <code>4f019ce898c9a7073f915e592dcfe149ce353e13e4489b2ee2bf55e596877003</code> (469,334 bytes)</li>
+<li>Sdist: <code>2dca01cf973176924fc7284de01cf88ad2b2e494f62153615ef2f2b25833e007</code> (3,097,879 bytes)</li>
+</ul>
+<p>The public verifier matched GitHub assets and PyPI distribution metadata to
+these accepted hashes, and installed the exact hash-bound public wheel.
+The <a href="https://github.com/wa-pis/agent-paranoid-android/releases/download/v1.8.1/independent-artifact-audit-1.8.1-4f3663ce.md">independent artifact audit</a>
+has SHA-256 <code>3168684622ee6b4d3bf2874ecbb462ad0099659d62e81d2e405785b22d31be04</code>.
+It checked the actual Ubuntu archives against exact source, including metadata,
+RECORD hashes and normalized RC/baseline payload and dependency parity, without
+executing artifact code. Public installed checks are a separate finite scope.</p>
+<table>
+<thead>
+<tr>
+<th>Signed image</th>
+<th>Published immutable digest</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CLI</td>
+<td><code>sha256:67cb927f34a0d0214164c4a704480507f13570ff6812f0348164b7c699404c2d</code></td>
+</tr>
+<tr>
+<td>Generator MCP</td>
+<td><code>sha256:a4577ba3a4cebd3a61e47da6eef19fd38138b7764fc577aff6b78d1fdbb7d8f5</code></td>
+</tr>
+<tr>
+<td>Trino MCP</td>
+<td><code>sha256:43a13e29e9ba2f569aefe2ab7d41f7b4563a894af0fb7105e3db131034d68c5a</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="finite-public-acceptance-scope">Finite public acceptance scope<a class="headerlink" href="#finite-public-acceptance-scope" title="Permanent link">&para;</a></h2>
+<p>The artifacts verifier checks GitHub/PyPI distribution identity and hashes,
+portable Sigstore provenance, public wheel installation, upgrade from public
+0.12.0, installed payload, doctor/demo, the fictional source-free agent approval
+route and audit-log verification. Its eight installation profiles are <code>base</code>,
+<code>trino</code>, <code>mcp</code>, <code>mcp-trino</code>, <code>parquet</code>, <code>profiling</code>, <code>openai</code> and <code>all</code>.
+These are smoke routes, not exhaustive option combinations.</p>
+<p>For each GHCR target it verifies AMD64/ARM64 manifests, the tag-bound Cosign
+signature, provenance and SBOM, then pulls AMD64 and checks the package version,
+non-root identity, health configuration and hardened network-isolated health.
+The exact-source Containers gate separately exercised installed workloads on
+both architectures and retained blocking image scans.</p>
+<p>Public acceptance completed with <strong>13/13 successful jobs, no skips or failures</strong>.
+Anonymous GHCR manifests independently confirmed both architectures and the
+<code>1.8</code>, <code>1</code> and <code>latest</code> aliases matching each exact <code>1.8.1</code> digest.
+No historical 600-route campaign, new capacity measurement, live source access,
+manual human acceptance or dataset approval is claimed.</p>
+<h2 id="documentation-and-retained-boundaries">Documentation and retained boundaries<a class="headerlink" href="#documentation-and-retained-boundaries" title="Permanent link">&para;</a></h2>
+<p>The stable catalog is advanced only after artifacts-scope acceptance succeeds.
+Published EN/RU guidance, exports and full-scope acceptance require a separate
+documentation revision and remain pending at this checkpoint.
+Historical evidence, ADRs and benchmarks retain their original source/artifact
+identities. Publication grants no new transformation activation or data access.</p>
+              
+</div>
+
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/wa-pis/agent-paranoid-android" class="fa fa-code-fork" style="color: #fcfcfc"> wa-pis/agent-paranoid-android</a>
+        </span>
+    
+    
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../js/print-site.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

@@ -207,9 +207,9 @@
 <div lang="en">
 
 <aside class="documentation-identity" aria-label="Documentation version">
-  <strong>Maintained stable guidance</strong> · Package 1.8.0
-  <br>Package source b62bc17e49800e17f521cf5ea9f9043f55e0c5b8
-  <br>Documentation 388cd05633b4ab6fb9dcf4b9b85ff20f8bc2398f
+  <strong>Maintained stable guidance</strong> · Package 1.8.1
+  <br>Package source 4f3663ce2f6442def57f47185ed47c48cb545af8
+  <br>Documentation eba71285b941191f3c9e1f318a18a3c5ba43c855
   <br><a href="../versions/stable/">Stable version selector</a> · <a href="../downloads/">Downloads</a>
 </aside>
 
@@ -341,10 +341,10 @@ the compact profile JSON, not a downloaded copy of the source table.</p>
 <h3 id="sql-query-source-profile">SQL Query Source Profile<a class="headerlink" href="#sql-query-source-profile" title="Permanent link">&para;</a></h3>
 <p>The query-source workflow introduced in stable <code>1.5.0</code> profiles one reviewed
 PostgreSQL or Trino query as a virtual entity. Its <code>source_type</code> is <code>postgres_query</code> or
-<code>trino_query</code>. It is retained in stable <code>1.8.0</code>; see <a href="../1.8.0-release-status/">release status</a>.
+<code>trino_query</code>. It is retained in stable <code>1.8.1</code>; see <a href="../1.8.1-release-status/">release status</a>.
 Since RC5, the profile records a stable <code>source_fingerprint</code>, a
 <code>source_policy_version</code>, and ordinary safe entity metadata and aggregates.
-Current stable 1.8.0 uses <code>source_policy_version: "1.2"</code>.
+Current stable 1.8.1 uses <code>source_policy_version: "1.2"</code>.
 This source-policy version is separate from DatasetSpec's schema version;
 older query fingerprints remain historical evidence.</p>
 <p>The fingerprint identifies the validated query shape without serializing the
