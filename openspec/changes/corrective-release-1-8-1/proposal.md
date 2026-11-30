@@ -2,7 +2,7 @@
 
 ## Why
 
-Publish the reviewed container PAM/zstd security corrections and EN/RU
+Publish the reviewed container PAM/zstd/zlib security corrections and EN/RU
 documentation fixes without changing synthetic generation or safety policy.
 
 ## What changes

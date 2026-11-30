@@ -13,7 +13,7 @@ own documentation revision.
 
 ## 1.8.1 Corrective Release
 
-The owner requested 1.8.1 for container PAM/zstd security fixes and EN/RU
+The owner requested 1.8.1 for container PAM/zstd/zlib security fixes and EN/RU
 documentation corrections. Because the shared container runtime changes,
 accept `1.8.1rc1` first, then promote its runtime with version/documentation
 changes only. See [candidate status](1.8.1rc1-release-status.md).
