@@ -11,6 +11,19 @@ verification succeeds. Documentation revisions are separate from package source;
 historical evidence is retained unchanged; later guide corrections carry their
 own documentation revision.
 
+## 1.8.1 Corrective Release
+
+The owner requested 1.8.1 for container PAM/zstd/zlib security fixes and EN/RU
+documentation corrections. Because the shared container runtime changes,
+accept `1.8.1rc1` first, then promote its runtime with version/documentation
+changes only. See [candidate status](1.8.1rc1-release-status.md).
+Both phases require fresh exact-main CI, Containers, Documentation and Security
+gates, independent technical AI review, Ubuntu preflight hashes, signed
+acceptance and public package/image verification. Retain stable documentation
+1.8.0 until the stable artifacts pass public verification.
+No dependency, generation, privacy, SQL or transformation activation change is
+included, and publication is not dataset authorization.
+
 ## 1.8.0 Stable Promotion
 
 Stable [1.8.0](1.8.0-release-status.md) promotes the runtime of the

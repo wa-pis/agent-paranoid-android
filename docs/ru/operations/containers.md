@@ -23,7 +23,7 @@ docker build --target trino-mcp -t agent-paranoid-android:trino-mcp .
 ```
 
 Общий runtime-слой закрепляет исправленные Bookworm-пакеты APT, PCRE2, Perl,
-OpenSSL, PAM и zstd и проверяет их версии при сборке. Сканирование образов
+OpenSSL, PAM, zstd и zlib и проверяет их версии при сборке. Сканирование образов
 блокирует исправимые уязвимости High и Critical.
 
 Compose использует non-root UID/GID (по умолчанию 65532), read-only root, dropped capabilities, no-new-privileges, конечные CPU/memory/process/tmp limits и не публикует ports. Writable workspace/audit mounts и отдельные owner-only secret files готовятся администратором. CONTAINER_UID/GID не могут быть нулевыми. Не коммитьте workspace, audit и secrets.

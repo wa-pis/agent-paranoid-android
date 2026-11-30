@@ -59,3 +59,19 @@ hardened workload checks SHALL remain enabled.
 - **THEN** both fixed OpenSSL packages are installed in the shared runtime
 - **AND** a missing fixed package or failed version assertion stops the build
 - **AND** the normal scanner and workload checks must pass before merge
+
+### Requirement: Shared Runtime PAM, zstd And zlib Security Floor
+
+All three final targets SHALL inherit Bookworm libpam-modules,
+libpam-modules-bin, libpam-runtime and libpam0g at least1.5.2-6+deb12u3,
+libzstd1 at least1.5.4+dfsg2-5+deb12u1, and zlib1g at
+least1:1.2.13.dfsg-1+deb12u1, with targeted installation and
+fail-closed version assertions. Existing vulnerability and workload gates SHALL
+remain enabled.
+
+#### Scenario: Base image predates a PAM, zstd or zlib correction
+
+- **WHEN** any final container target is built
+- **THEN** all six fixed packages are installed in its shared runtime
+- **AND** a missing correction or failed version assertion stops the build
+- **AND** HIGH/CRITICAL scanning and hardened workload checks still apply

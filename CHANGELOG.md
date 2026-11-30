@@ -4,6 +4,11 @@ All notable changes to this project are documented here.
 
 ## Unreleased
 
+## [1.8.1rc1] - 2026-11-30
+
+Corrective candidate for container security updates and EN/RU documentation.
+Stable 1.8.0 remains recommended while candidate acceptance completes.
+
 ### Fixed
 
 - Show Russian navigation and editing controls on Russian documentation pages,
@@ -15,6 +20,8 @@ All notable changes to this project are documented here.
 
 - Update the shared container runtime to fixed Bookworm PAM and zstd packages
   for CVE-2025-6020 and CVE-2026-124851, retaining version checks and image scans.
+- Update the shared container runtime to fixed Bookworm zlib for
+  CVE-2026-85091, with the same fail-closed package checks.
 
 ## [1.8.0] - 2026-11-25
 

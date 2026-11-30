@@ -4,6 +4,9 @@ English · [Русский](../ru/getting-started/installation.md)
 
 Stable `1.8.0` is the recommended default.
 
+The corrective candidate `1.8.1rc1` is separate from this stable recommendation;
+check [candidate status](../1.8.1rc1-release-status.md) before opting in.
+
 ## Requirements
 
 - Python 3.11 or newer
@@ -29,6 +32,7 @@ extra supplies DuckDB/Arrow for exact input distinct counting above the
 in-memory threshold; it does not select a generation engine. See
 [Parallel Generation And Streaming CSV](../how-to/parallel-generation.md).
 
+The commands below opt into `1.8.1rc1`; use `1.8.0` instead for stable.
 Create an isolated environment:
 
 ### macOS and Linux
@@ -37,20 +41,20 @@ Create an isolated environment:
 python3 -m venv .venv
 source .venv/bin/activate
 python3 -m pip install --upgrade pip
-python3 -m pip install "agent-paranoid-android==1.8.0"
+python3 -m pip install "agent-paranoid-android==1.8.1rc1"
 ```
 
 The base package supports CSV, JSON, and deterministic PostgreSQL SQL export.
 Add only the source and format integrations you need:
 
 ```bash
-python3 -m pip install "agent-paranoid-android[parquet]==1.8.0"
-python3 -m pip install "agent-paranoid-android[profiling]==1.8.0"
-python3 -m pip install "agent-paranoid-android[mcp]==1.8.0"
-python3 -m pip install "agent-paranoid-android[mcp,trino]==1.8.0"
-python3 -m pip install "agent-paranoid-android[postgres]==1.8.0"
-python3 -m pip install "agent-paranoid-android[openai]==1.8.0"
-python3 -m pip install "agent-paranoid-android[gigachat]==1.8.0"
+python3 -m pip install "agent-paranoid-android[parquet]==1.8.1rc1"
+python3 -m pip install "agent-paranoid-android[profiling]==1.8.1rc1"
+python3 -m pip install "agent-paranoid-android[mcp]==1.8.1rc1"
+python3 -m pip install "agent-paranoid-android[mcp,trino]==1.8.1rc1"
+python3 -m pip install "agent-paranoid-android[postgres]==1.8.1rc1"
+python3 -m pip install "agent-paranoid-android[openai]==1.8.1rc1"
+python3 -m pip install "agent-paranoid-android[gigachat]==1.8.1rc1"
 ```
 
 Dependency footprint budgets live in [Dependency Compatibility](../reference/dependency-compatibility.md#installation-footprint).
@@ -68,7 +72,7 @@ OpenAI.
 <a id="accepted-candidate-baseline"></a>
 
 Stable `1.8.0` is the recommended default. Add an optional extra to the same
-exact stable pin only when needed.
+exact package pin only when needed; the commands here select the candidate.
 
 ### Windows PowerShell
 
@@ -76,7 +80,7 @@ exact stable pin only when needed.
 py -3.11 -m venv .venv
 .venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
-python -m pip install "agent-paranoid-android==1.8.0"
+python -m pip install "agent-paranoid-android==1.8.1rc1"
 ```
 
 Run the self-contained environment check:
