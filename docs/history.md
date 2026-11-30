@@ -9,6 +9,8 @@ activate extensions or authorize a dataset.
 
 ## Releases And Migration
 
+- [Stable 1.8.1 publication evidence](release-evidence-1.8.1.md)
+- [1.8.1rc1 container/documentation candidate evidence](release-evidence-1.8.1rc1.md)
 - [Stable 1.8.0 publication evidence](release-evidence-1.8.0.md)
 - [1.8.0rc1 profiling/generation candidate evidence](release-evidence-1.8.0rc1.md)
 - [1.7.0rc2 capacity/performance candidate evidence](release-evidence-1.7.0rc2.md)
