@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from test_data_agent.core.constraint import Constraint
+from test_data_agent.core.constraint import Constraint, ConstraintStatus
 from test_data_agent.core.dataset import DatasetSpec
 from test_data_agent.core.entity import EntitySpec
 from test_data_agent.core.field import FieldSpec
@@ -88,7 +88,7 @@ def test_calculation_conflicts_do_not_publish(tmp_path: Path, conflict: str) -> 
 
 def test_rejected_aggregate_does_not_participate_in_dependencies() -> None:
     spec = calculated_spec()
-    spec.constraints[1].status = "rejected"
+    spec.constraints[1].status = ConstraintStatus.REJECTED
     rows = generate_dataset(spec, seed=1)
     assert validate_dataset(rows, spec).valid
 
