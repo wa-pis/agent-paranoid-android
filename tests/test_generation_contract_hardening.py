@@ -7,7 +7,7 @@ from typing import Any
 import pytest
 
 from test_data_agent.cli import main
-from test_data_agent.core.constraint import Constraint
+from test_data_agent.core.constraint import Constraint, ConstraintStatus
 from test_data_agent.core.dataset import DatasetProfile, DatasetSpec
 from test_data_agent.core.entity import EntitySpec
 from test_data_agent.core.field import FieldSpec
@@ -73,7 +73,7 @@ def test_formula_conflicts_fail_before_publication(tmp_path: Path, cycle: bool) 
 
 def test_rejected_formula_is_neither_applied_nor_validated() -> None:
     spec = formula_spec()
-    spec.constraints[0].status = "rejected"
+    spec.constraints[0].status = ConstraintStatus.REJECTED
     spec.constraints[0].expression = "b / 0"
     rows = generate_dataset(spec, seed=1)
     assert validate_dataset(rows, spec).valid
