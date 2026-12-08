@@ -11,6 +11,8 @@ Stable `1.5.0` retains the generation and validation corrections from `1.3.2`. R
 [migration notes](reference/generation-contract-migration.md) before regenerating
 existing fixtures.
 
+[Документация на русском языке](ru.md).
+
 ## Choose Your Starting Point
 
 | I have | Start here |

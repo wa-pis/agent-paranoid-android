@@ -61,8 +61,9 @@ Table profiling retains observed minimum/maximum bounds for non-sensitive
 generation uses those ranges; timestamp offsets are retained. Sensitive-name
 columns do not expose date bounds, and all-null columns have none. Invalid or
 inconsistently typed bounds fail profiling rather than silently inventing a
-period. Missing bounds elsewhere still require review; this table-profile
-behavior does not imply date-bound support for `profile-query`.
+period. Missing bounds elsewhere still require review. Query-source profiling retains
+bounds for validated direct non-sensitive date/timestamp projections; sensitive
+source fields, sensitive output names, and derived expressions suppress them.
 
 Create a safe profile, review a generation specification, generate, and
 validate. Output paths must not already exist unless the command explicitly

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 600 600" role="img" aria-labelledby="title desc">
+  <title id="title">Agent Paranoid Android — paired ravens</title>
+  <desc id="desc">A black raven and its identical white counterpart circle each other. The second bird is the same shape rotated by 180 degrees.</desc>
+  <defs>
+    <g id="raven">
+      <path fill="currentColor" d="M 390,240 Q 424,212 449,183
+        C 453,164 437,149 420,146
+        C 402,140 388,143 375,149
+        C 327,66 254,49 180,79
+        C 105,109 65,189 64,300
+        L 47,370 L 103,310 L 85,348
+        C 137,287 199,263 266,246
+        C 312,234 339,209 360,202
+        C 378,197 390,204 402,207 Z"/>
+      <path fill="inherit" d="M 418,165 L 430,167 Q 425,174 419,171 Z"/>
+      <path fill="inherit" d="M 432,193 L 401,228 L 414,210 Z"/>
+      <path fill="inherit" d="M 333,112 C 236,69 131,132 101,258 C 147,158 228,111 333,112 Z"/>
+      <path fill="inherit" d="M 315,151 C 230,142 154,205 112,284 C 177,209 242,171 315,151 Z"/>
+      <path fill="inherit" d="M 286,192 C 226,200 183,229 152,262 C 203,228 243,210 286,192 Z"/>
+    </g>
+  </defs>
+  <g transform="rotate(180 300 300)">
+    <use xlink:href="#raven" color="#111111" fill="#ffffff"/>
+    <use xlink:href="#raven" transform="rotate(180 300 300)" color="#ffffff" fill="#111111"/>
+  </g>
+</svg>

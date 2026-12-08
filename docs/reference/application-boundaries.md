@@ -192,7 +192,11 @@ The current dependencies after completed extraction increments are:
 | `trino_masking.py` | sensitive-value masking, synthetic category summaries, safe column completion, and opt-in safe-select masking |
 | Trino MCP server | audit, extracted Trino config/policy/query builders/client/profiling/masking, compatibility wrappers, Trino transport factory |
 | MCP transport modules | optional FastMCP and audit wrapping around supplied callables |
-| generation/profiling/validation/rules | core models and pure policy helpers |
+| `profiling/schema_profiler.py` | CSV streaming, existing sensitivity/type/sample policy and small distinct sets; optional keyed-digest counting after the per-entity handoff |
+| `profiling/duckdb_distinct.py` | local optional DuckDB/PyArrow I/O adapter; ordinal/keyed-token input, fixed exact-count SQL, resource/deadline limits, private scratch cleanup and value-free errors; no source values, unrestricted SQL or transport authority |
+| `adapters/parallel_generation.py` | explicit Python process orchestration with a typed policy, snapshot and workload bounds, bounded in-flight tiles, cleanup and value-free worker errors; delegates seeded row generation and global solving/validation; no CLI/MCP approval, manifest or publication authority |
+| `generation/tiled_generator.py` | deterministic `tiled-v1` logical tile streams, absolute row indices and existing field generation; no process pool, filesystem or transport dependencies |
+| generation/validation/rules and pure profiling helpers | core models and pure policy helpers |
 
 Exact local category values pass the shared `core.privacy` content validator
 before retention. The validator rejects sensitive fields, identifiers,
@@ -202,8 +206,8 @@ excess cardinality, and overlong values without echoing source content.
 The two server modules currently import their transport factory to assemble the
 executable server. `agent.py` and `cli.py` remain compatibility owners around
 their extracted services; `mcp_trino_server.py` retains responsibilities named
-in the active OpenSpec. These boundaries are not permission to reverse safety
-dependencies during extraction.
+in the archived application-boundaries OpenSpec. These boundaries are not
+permission to reverse safety dependencies during extraction.
 
 The target direction remains:
 
@@ -379,6 +383,6 @@ Each refactor pull request must:
 4. add or tighten an architecture dependency rule when a new boundary exists;
 5. run the focused tests plus the relevant public contract gates.
 
-See [Public Stability](stability.md) for change classification and the active
-[OpenSpec](https://github.com/wa-pis/agent-paranoid-android/blob/main/openspec/changes/application-boundaries-refactor/proposal.md)
-for the staged extraction plan.
+See [Public Stability](stability.md) for change classification and the archived
+[OpenSpec](https://github.com/wa-pis/agent-paranoid-android/blob/main/openspec/changes/archive/2026-08-01-application-boundaries-refactor/proposal.md)
+for the completed extraction plan.

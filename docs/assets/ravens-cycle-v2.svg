@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 600 600" role="img" aria-labelledby="title desc">
+  <title id="title">Agent Paranoid Android — ravens in a circle</title>
+  <desc id="desc">Two equal gothic ravens, black and white, follow each other in a circle. A single bird is reused with a half-turn.</desc>
+  <defs>
+    <g id="raven">
+      <path fill="currentColor" d="M 393,302
+        C 400,273 391,251 368,246
+        C 335,239 304,256 266,266
+        C 193,285 117,321 78,374
+        L 98,327 L 59,354
+        C 70,299 104,250 133,242
+        C 77,188 107,103 182,70
+        C 245,42 323,52 373,79
+        L 352,55 L 402,80 L 390,53 L 435,93 L 431,71
+        C 477,107 492,155 479,197
+        C 477,228 459,254 437,269
+        C 420,287 407,295 393,302 Z"/>
+      <path fill="inherit" d="M 419,191 Q 438,188 451,176 Q 451,200 435,205 Q 426,205 419,191 Z"/>
+      <path fill="currentColor" d="M 436,186 C 429,191 431,199 437,199 C 443,198 444,189 436,186 Z"/>
+      <path fill="inherit" d="M 343,108 C 241,80 146,125 144,213 C 168,158 240,117 343,108 Z"/>
+      <path fill="inherit" d="M 300,151 C 224,154 173,205 148,281 C 190,216 234,181 300,151 Z"/>
+      <path fill="inherit" d="M 440,230 Q 427,252 409,268 Q 420,245 440,230 Z"/>
+    </g>
+  </defs>
+  <g transform="rotate(180 300 300)">
+  <use xlink:href="#raven" color="#111111" fill="#ffffff"/>
+  <use xlink:href="#raven" transform="rotate(180 300 300)" color="#ffffff" fill="#111111"/>
+  </g>
+</svg>

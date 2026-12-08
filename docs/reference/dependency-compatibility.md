@@ -13,7 +13,8 @@ range in package metadata alone is not compatibility evidence.
 | Faker | Seeded semantic values and locale behavior | Base |
 | Pydantic | `DatasetSpec`, profile, manifest, and report parsing/validation | Base |
 | PyYAML | YAML spec and business-rule parsing | Base |
-| PyArrow | Parquet reading, writing, and schema conversion | `parquet` |
+| PyArrow | Parquet conversion and bounded digest batches for profiling | `parquet`, `profiling` |
+| DuckDB | Streaming exact distinct counts over keyed digests | `profiling` |
 | MCP | Generator and Trino transport schemas | `mcp` |
 | sqlglot | Read-only SQL parsing and policy enforcement | `postgres`, `trino` |
 | Trino client | Connection construction and bounded query execution | `trino` |
@@ -29,18 +30,20 @@ contract surfaces directly.
 
 Minimum candidates match the lower bounds in `pyproject.toml`. Latest versions
 are the versions in the reviewed `uv.lock` used by the release gate on
-2026-08-12.
+2026-08-12, with DuckDB 2.0.1 added for profiling on 2026-11-21. The profiling
+minimum remains a candidate until its isolated CI behavior checks pass.
 
 | Profile | Python | Direct dependency set |
 | --- | --- | --- |
 | `base-minimum` | 3.11 | Faker 25.0.0; Pydantic 2.7.0; PyYAML 6.0.0 |
 | `parquet-minimum` | 3.11 | Base minimum; PyArrow 15.0.0 |
+| `profiling-minimum` | 3.11 | Base minimum; DuckDB 2.0.1; PyArrow 15.0.0 |
 | `mcp-minimum` | 3.11 | Faker 25.0.0; Pydantic 2.11.0; PyYAML 6.0.0; MCP 1.28.1 |
 | `trino-minimum` | 3.11 | Base minimum; sqlglot 30.0.0; Trino 0.330.0 |
 | `openai-minimum` | 3.11 | Base minimum; OpenAI 2.46.0 |
 | `gigachat-minimum` | 3.11 | Base minimum; GigaChat 0.2.3 |
 | `postgres-minimum` | 3.11 | Base minimum; Psycopg 3.2.0; sqlglot 30.0.0 |
-| `latest-all` | 3.11–3.14 | Faker 40.35.0; Pydantic 2.13.4; PyYAML 6.0.3; PyArrow 25.0.0; MCP 2.2.0; sqlglot 30.13.0; Trino 0.338.0; OpenAI 3.18.0; GigaChat 0.2.3; Psycopg 3.3.4 |
+| `latest-all` | 3.11–3.14 | Faker 40.35.0; Pydantic 2.13.4; PyYAML 6.0.3; PyArrow 25.0.0; DuckDB 2.0.1; MCP 2.2.0; sqlglot 30.13.0; Trino 0.338.0; OpenAI 3.18.0; GigaChat 0.2.3; Psycopg 3.3.4 |
 
 MCP 1.28.1 requires Pydantic 2.11.0, so its minimum profile cannot reuse the
 base Pydantic 2.7.0 candidate. The minimum profiles otherwise isolate one
@@ -57,6 +60,7 @@ The minimum profiles run focused contracts instead of the full locked suite:
 | --- | --- | --- |
 | `base-minimum` | Deterministic generation and validation; Pydantic JSON and PyYAML parsing | `tests/test_io_workflows.py`, `tests/test_business_rules.py` |
 | `parquet-minimum` | Parquet serialization and loading | `tests/test_io_commands.py` |
+| `profiling-minimum` | Full-profile equality, bounded exact counts, keyed spill and cleanup on failure | `tests/test_duckdb_profiling.py`, `tests/test_duckdb_distinct_security.py`, `tests/test_schema_distinct_overflow.py` |
 | `mcp-minimum` | Generator and Trino MCP transport schemas and real bounded stdio | `tests/test_mcp_generator_transport.py`, `tests/test_mcp_trino_transport.py`, `tests/test_mcp_sdk_roundtrip.py` |
 | `trino-minimum` | SQL policy and Trino client construction | `tests/test_mcp_trino_server.py` |
 | `openai-minimum` | Provider request, response, and error contracts | `tests/test_openai_provider.py` |
@@ -103,6 +107,9 @@ lowercase distribution names and includes installed optional integrations;
   PyArrow, sqlglot, or Trino until minimum/latest matrix evidence justifies it.
 - GigaChat remains on `>=0.2.3,<0.2.4` because its SDK changed the chat API
   between 0.2.1 and 0.2.3; each later release needs a compatibility review.
+- The new profiling adapter initially accepts `duckdb>=2.0.1,<3.0.0`.
+  DuckDB 2.0.1 supplies native `max_execution_time` enforcement; the reviewed
+  query, Arrow streaming and spill controls are scoped to the 2.x API family.
 - A failing profile is unsupported until fixed or explicitly removed from the
   documented range with release notes.
 
@@ -122,6 +129,7 @@ hashed dependency evidence in a generated manifest.
 | MCP | Accept `<3.0.0` | MCP 2.2.0 transport contracts cover byte budgets, redaction and request context; MCP 1.28.1 remains the minimum. |
 | OpenAI | Accept `<4.0.0` | OpenAI 3.18.0 evaluated with offline real-SDK HTTP transport, provider privacy contracts and doctor checks; 2.46.0 minimum retained. |
 | GigaChat | Retain `<0.2.4` | The adapter is tested against the current 0.2.3 `chat.create` contract; earlier 0.2.x releases use an incompatible call shape. |
+| DuckDB | Initial reviewed range `>=2.0.1,<3.0.0` | Profiling relies on native query deadlines, single-pass Arrow input and controlled keyed-digest spill. A future major needs boundary review; this is not a claim of a known 3.x incompatibility. |
 | Faker, Pydantic, PyYAML, PyArrow, sqlglot, Trino, Psycopg | Add no upper bound | The minimum/latest profiles prove the documented candidates, but do not prove that a future major is incompatible. |
 
 A newly discovered incompatibility must first be reproduced by a focused

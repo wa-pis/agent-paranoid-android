@@ -81,15 +81,18 @@ def _parquet_metadata_as_csv_profile(path: Path, table_name: str | None = None) 
 
 
 def _csv_data_type_from_arrow(arrow_type: object) -> str:
-    name = str(arrow_type).lower()
-    if any(part in name for part in ("int", "uint")):
+    import pyarrow as pa
+
+    while isinstance(arrow_type, pa.DictionaryType):
+        arrow_type = arrow_type.value_type
+    if pa.types.is_integer(arrow_type):
         return "integer"
-    if any(part in name for part in ("float", "double", "decimal")):
+    if pa.types.is_floating(arrow_type) or pa.types.is_decimal(arrow_type):
         return "float"
-    if name == "bool":
+    if pa.types.is_boolean(arrow_type):
         return "boolean"
-    if "timestamp" in name:
+    if pa.types.is_timestamp(arrow_type):
         return "datetime"
-    if name == "date32[day]" or name == "date64[ms]":
+    if pa.types.is_date(arrow_type):
         return "date"
     return "string"

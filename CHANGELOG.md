@@ -4,14 +4,121 @@ All notable changes to this project are documented here.
 
 ## Unreleased
 
+### Added
+
+- Add explicit `generate --stream-csv` and Python bundle streaming policies for
+  large independent valid-mode CSV specifications, with no extra dependency.
+  Preserve mandatory checks, worker-independent `tiled-v1` results and atomic
+  bundles; relationships and business rules retain the existing path and limits.
+- Add an explicit Python-only parallel generation API with `tiled-v1` streams,
+  bounded process/row/cell/time execution and worker-count-independent results.
+  Legacy seed behavior and existing CLI/MCP workflows remain unchanged.
+- Add an optional `profiling` extra with DuckDB and PyArrow for large local CSV
+  profiles; `all` includes it. Base installations keep the small-profile path.
+
+### Changed
+
+- Select typed distributions only inside their relevant generation branches,
+  preserving values, random/Faker state, categorical and privacy/provider
+  priority, validation and bounded atomic export across source-derived specs.
+- Reduce repeated CSV encoding work while preserving exact formatting, header
+  and cell formula neutralization, validation/privacy boundaries, finite budgets
+  and atomic output. Existing seed behavior and dependencies remain unchanged.
+- Avoid redundant string-parser metadata work during value normalization while
+  retaining scalar/structure checks, exact decoding, ordered errors and
+  copy-on-write identities. Raw privacy and seeded output remain unchanged.
+- Prepare scalar schema checks and primary-key metadata once per entity and
+  invocation. Preserve existing parsing, mapping rows, ordered diagnostics,
+  privacy checks and seeded output; rebuild preparation after specification edits.
+- Apply shared source-scalar privacy, weighted semantic evidence and profile
+  safety to CSV, Parquet metadata, database table/query, legacy JSON and typed
+  profile/spec inputs. Source labels cannot bypass sensitive-summary guards;
+  conservative name risk adds supported words/key phrases without dropping
+  prior positives. Cache format 9 refreshes affected folder profiles.
+- Carry sensitive physical-input provenance through SQL output aliases and
+  expressions, rejecting unsafe local categories before value queries. Query
+  source policy `1.1` enters newly computed fingerprints; source rows and SQL
+  language permissions remain unchanged.
+- Extend exact set-to-DuckDB counting to single-file, byte-snapshot and
+  row-digest CSV profiling with the folder path's shared 1,000,000-fingerprint
+  handoff and private keyed scratch boundary. New single-CSV evidence is
+  explicitly `exact`; older payloads default to `unspecified`. Lower-bound
+  counts cannot create identifier pools or primary-key candidates.
+- Separate strong credential formats from weak SSN-digit, Luhn, entropy and
+  JWT-shape signals in CSV and weighted aggregate semantic inference. Require
+  compatible context for weak semantics while retaining sensitive flags,
+  suppressed exact summaries and strict privacy decisions. The current cache format recomputes earlier inference;
+  synthetic accuracy evidence distinguishes semantic errors from privacy caution.
+  Trino and legacy adapters reuse existing counts with validated full-population
+  coverage, preserve explicit semantics and add no queries or row access.
+- Infer CSV field semantics from detector counts over every nonempty value and
+  word-based name hints. Keep semantic decisions stable under row permutations,
+  preserve rare-value privacy protection and avoid contact semantics for numeric
+  counters such as `email_count`. Older inferred fields are recomputed under the
+  current cache format.
+- Skip impossible assignment and email regex calls when required literal
+  characters are absent, preserving recognizable-sensitive-value classification,
+  Unicode behavior, detector priority and all existing privacy policies.
+- Prepare row-privacy field metadata once per entity and call, and avoid
+  reclassifying actual non-string scalars. Preserve string detection, strict
+  generated-value privacy, value-free failures and mutable-spec revalidation.
+- Share mandatory checks and validation-report evaluation for valid-mode CSV
+  bundles without business-rule callbacks, including streaming tiles. Preserve
+  strict row privacy, report settings, seeded output and mutation boundaries.
+- Prepare typed field distributions once per entity in each generation and
+  schema-validation call, preserving seeded output and safety checks while
+  observing specification edits between calls.
+- Switch CSV-folder distinct counting from sets to streaming DuckDB when one
+  entity exceeds 1,000,000 tracked distinct fingerprints across its columns.
+  Preserve complete profile results and existing input/work budgets; the
+  threshold does not cap unique values or count source rows.
+
 ### Fixed
 
+- Keep Parquet profiling schema-only while interpreting dictionary, numeric,
+  boolean and temporal types through native Arrow predicates; no row-group
+  read or inferred value-level confidence is added.
+- Remove the single-file CSV distinct ceiling as well as the earlier folder
+  ceiling. Historical censored CSV metadata remains conservative; complete new
+  exact counts can define repeated-identifier pools above that former boundary.
+- Keep neutral numeric CSV columns numeric instead of inferring phone semantics
+  from ambiguous digit strings. Retain conservative sensitivity and suppressed
+  exact summaries; share existing numeric-content checks across single-file and
+  folder profiling. Older inferred profiles are recomputed under the current
+  cache format.
+- Remove the CSV-folder profiler's separate 10,000-distinct-value ceiling.
+  Complete profiles retain full normalized distinct counts using internal
+  fingerprints; existing input and work budgets remain enforced. Profile caches
+  recompute older counts and repeated-identifier pool sizes.
+- Validate CSV boolean/numeric values using declared types without changing caller
+  rows, and report malformed composite scalar values without unhandled errors.
+- Preserve integer comparison and sum/count precision above `2**53` across core
+  validation and business rules; reject non-finite numeric validation values.
+- Order formulas, aggregates and their temporal/conditional repairs by field
+  dependencies before publishing generated data.
 - Separate generated identifier domains across entities and fields, while
   retaining declared foreign-key assignments and seeded replay. Regenerate
   identifier fixtures: seeded values and string identifier format have changed.
 - Publish generated datasets into existing empty directories even when directory
   reads update access timestamps; retain path-replacement checks and file-change
   detection during publication and rollback.
+
+### Security
+
+- Keep large-profile spill under a private temporary directory and pass only
+  one-time keyed fingerprints to DuckDB. Bound native query time and temporary
+  disk, disable external I/O and extensions, and fail without partial trusted
+  evidence on counting or cleanup errors.
+
+### Migration
+
+- Install the new `profiling` extra before profiling local CSV inputs that cross the
+  in-memory handoff threshold; otherwise the operation fails with installation
+  guidance. Until publication, use the development-checkout instructions.
+- Revalidate affected artifacts: previously accepted invalid values may fail, and
+  corrected calculation ordering can change generated results under the same seed.
+  Static dependency cycles, including repair cycles that previously happened to
+  converge, now fail explicitly. See the generation-contract migration guide.
 
 ## [1.5.0] - 2026-09-23
 

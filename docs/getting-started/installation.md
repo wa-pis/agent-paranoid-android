@@ -18,6 +18,13 @@ regenerating existing fixtures.
 
 ## Install From PyPI
 
+The unreleased checkout also has an opt-in
+[`generate --stream-csv` option](../how-to/parallel-generation.md#export-large-csv-bundles)
+for large, independent valid-mode CSV specifications. It uses the base package
+and Python's CSV writer; it requires no extra, PyArrow or DuckDB installation.
+The commands below describe the published stable package, which does not yet
+include that option.
+
 The stable release is `1.5.0`; the commands below pin that exact version for
 reproducible installation.
 
@@ -140,6 +147,32 @@ python3 -m pip install "uv==0.11.23"
 uv sync --frozen --all-extras --no-install-project
 uv sync --frozen --all-extras --no-editable --no-build-isolation
 ```
+
+### Unreleased Large-Folder Profiling
+
+The development checkout adds a `profiling` extra for exact distinct counting
+in large CSV files, byte snapshots and folder profiles. It is not present in the published stable
+`1.5.0` package. From the checked-out repository, install and verify imports:
+
+```bash
+python3 -m pip install -e ".[profiling]"
+test-data-agent doctor --skip-smoke --require-extra profiling
+```
+
+The locked `--all-extras` development installation above includes it as well.
+Base installations still profile smaller files and folders without DuckDB or PyArrow.
+When one file profile or folder entity exceeds 1,000,000 distinct fingerprints across its columns,
+profiling switches to lazy DuckDB counting; an absent extra fails with a
+recovery hint at that point. Input-row, cell, byte, sample and deadline budgets
+remain in force. Single-file `profile-csv` uses the same exact counting policy;
+row and resource limits remain explicit.
+
+This extra has a CI budget of 12 installed distributions. Large profiles may
+use up to 2 GiB of private temporary disk. The 128 MiB DuckDB buffer setting is
+not a limit on total process memory. Read the
+[profiling guide](../agent-guides/profiling.md) for keyed spill, cleanup and
+unchanged profile semantics. The doctor command above checks importability;
+full profile equivalence and spill safety have separate focused tests.
 
 Run the release-quality checks:
 

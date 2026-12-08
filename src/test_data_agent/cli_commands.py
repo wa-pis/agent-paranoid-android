@@ -57,6 +57,9 @@ def run_dataset_command(
 ) -> int | None:
     """Run one dataset command, or return ``None`` when it is not dataset-owned."""
 
+    has_business_rules = (
+        business_rules_applier is not None or getattr(args, "business_rules", None) is not None
+    )
     business_rules_applier = business_rules_applier or apply_business_rules_from_args
 
     def apply_rules(
@@ -67,6 +70,13 @@ def run_dataset_command(
         return business_rules_applier(rows_by_entity, args, seed, spec)
 
     if args.command == "generate":
+        streaming = getattr(args, "stream_csv", False)
+        if getattr(args, "workers", None) is not None and not streaming:
+            raise ValueError("--workers requires --stream-csv")
+        if streaming and args.profile is not None:
+            raise ValueError("--stream-csv requires a DatasetSpec, not --profile")
+        if streaming and args.output_format not in (None, "csv"):
+            raise ValueError("--stream-csv requires CSV output")
         if args.profile is not None:
             return generate_dataset_from_profile_command(
                 args,
@@ -74,7 +84,7 @@ def run_dataset_command(
             )
         return generate_dataset_command(
             args,
-            business_rules_applier=apply_rules,
+            business_rules_applier=apply_rules if has_business_rules else None,
         )
 
     if args.command == "export-postgres-sql":

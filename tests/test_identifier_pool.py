@@ -6,7 +6,6 @@ from test_data_agent.core.dataset import DatasetSpec
 from test_data_agent.core.distribution import SyntheticIdentifierDistribution
 from test_data_agent.core.entity import EntitySpec
 from test_data_agent.core.field import FieldSpec
-from test_data_agent.csv_profiler import MAX_DISTINCT_DIGESTS
 from test_data_agent.generation import generate_dataset, infer_dataset_spec
 from test_data_agent.profiling.schema_profiler import profile_schema
 
@@ -78,10 +77,10 @@ def test_nearly_unique_folder_key_is_not_a_primary_key(tmp_path):
     assert profile.entities[0].fields[0].distribution["pool_size"] == 99
 
 
-def test_censored_csv_count_does_not_create_a_pool():
+def test_historical_censored_csv_count_does_not_create_a_pool():
     profile = legacy_profile_to_dataset_profile({
-        "table": "events", "row_count": MAX_DISTINCT_DIGESTS * 2,
+        "table": "events", "row_count": 200_000,
         "columns": [{"name": "run_id", "data_type": "integer",
-                     "approx_distinct_count": MAX_DISTINCT_DIGESTS - 1}],
+                     "approx_distinct_count": 99_999}],
     }, source_type="csv")
     assert "pool_size" not in profile.entities[0].fields[0].distribution

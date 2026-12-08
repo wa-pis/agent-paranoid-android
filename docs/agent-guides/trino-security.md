@@ -45,6 +45,11 @@ names, query text or literals. This does not broaden the permitted SQL subset.
 Boolean AND/OR predicates are permitted within that existing single-table
 subset; they do not authorize additional functions, tables, query shapes or
 larger work budgets.
+The unreleased query-source policy is `1.1`. It carries sensitive physical-input
+provenance through output aliases and supported expressions. A neutral alias
+cannot declassify a sensitive input. Reject local-category requests for those
+outputs before executing their category-value query. The policy version enters
+new source fingerprints; saved artifacts are not silently rewritten.
 Direct non-sensitive date/timestamp projections include validated min/max
 aggregates in their existing column-summary query. Any sensitive source field
 in the query, a sensitive output name, or a derived expression suppresses these
@@ -74,6 +79,21 @@ with compatible timezone metadata; malformed endpoints fail closed. All-null
 columns have no observed bounds. Query-source profiling applies the same
 temporal-bound guard to its derived output. Neither path certifies source-period
 utility when bounds are missing.
+
+Every database, file and JSON profile uses shared sensitivity and safety policy;
+`source_type` does not authorize exact sensitive numeric summaries. Screen
+existing category scalars and numeric extrema with the bounded source-content
+policy, including accepted native numeric representations. Unknown semantics
+still require privacy protection. Forward exact aggregate non-null counts to
+the shared weighted semantic resolver, without deriving coverage from rounded
+null ratios or adding queries. PostgreSQL/Trino aggregate-only profiling does
+not claim full content detection from every source row. Strict generated-row
+privacy remains a separate unchanged boundary.
+
+Conservative names recognize supported complete-word `cc`, `pan`, `passwd` and
+tax/key phrases across separators and camel case, preserving previous positive
+sensitivity decisions. Apply that policy before constructing queries and local
+category requests, as well as when interpreting returned metadata.
 
 ## Enforcement
 

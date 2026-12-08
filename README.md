@@ -10,6 +10,8 @@ Stable `1.5.0` is the recommended release. Read the
 [documentation](https://wa-pis.github.io/agent-paranoid-android/) for complete
 workflows and configuration.
 
+[Документация на русском языке](docs/README.md)
+
 ## Install And Try It
 
 Python 3.11 or newer is required.
@@ -32,6 +34,11 @@ The output contains synthetic CSV data, a safe profile, the effective
 `DatasetSpec`, a validation report, and a generation manifest. The demo has no
 relationship or business-rule evidence, so it makes no claim about preserving
 those properties.
+
+For a complete related-table workflow with formulas and validation, try the
+[relational example](examples/relational_csv/README.md). See the
+[performance evidence](docs/operations/performance.md) for measured workloads,
+resource costs and unsupported scale claims.
 
 ## Start With Your Data
 

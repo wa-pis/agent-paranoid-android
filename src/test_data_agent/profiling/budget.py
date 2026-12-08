@@ -101,6 +101,11 @@ class LocalProfileBudget:
                 stage=stage,
             )
 
+    def remaining_seconds(self) -> float:
+        """Pass the invocation's remaining time to bounded native operations."""
+        self.check_deadline("native work configuration")
+        return max(0.0, self.limits.max_seconds - (self._clock() - self._started_at))
+
     def check_sample_rows(self, requested: int) -> None:
         if requested > self.limits.max_sample_rows:
             raise LocalProfileLimitError(

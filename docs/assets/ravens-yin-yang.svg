@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Agent Paranoid Android — two ravens</title>
+  <desc id="desc">Equal black and white ravens flow into a circle. Both use the same silhouette, with the second rotated by 180 degrees.</desc>
+  <defs>
+    <!-- One half-disc. The second half of its inner curve is the rotated first half. -->
+    <path id="raven" d="M 256,36
+      A 220,220 0 0 1 256,476
+      C 324,476 365,436 358,389
+      L 400,342
+      Q 367,359 328,356
+      C 293,353 288,308 256,256
+      C 224,204 219,159 184,156
+      Q 145,153 112,170
+      L 154,123
+      C 147,76 188,36 256,36 Z"/>
+    <path id="eye" d="M 172,119 Q 185,117 199,126 Q 181,140 172,119 Z"/>
+    <path id="wing" d="M 419,223 C 439,310 388,413 294,439 C 369,398 407,321 419,223 Z"/>
+  </defs>
+  <!-- Rotating the complete mark keeps the approved black-below / white-above direction. -->
+  <g transform="rotate(180 256 256)">
+    <g fill="#111111">
+      <use xlink:href="#raven"/>
+    </g>
+    <g transform="rotate(180 256 256)" fill="#ffffff">
+      <use xlink:href="#raven"/>
+    </g>
+    <g fill="#ffffff">
+      <use xlink:href="#eye"/>
+      <use xlink:href="#wing"/>
+    </g>
+    <g transform="rotate(180 256 256)" fill="#111111">
+      <use xlink:href="#eye"/>
+      <use xlink:href="#wing"/>
+    </g>
+  </g>
+</svg>

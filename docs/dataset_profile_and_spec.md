@@ -112,30 +112,54 @@ Common distribution kinds:
 
 ### Large Input Behavior
 
-CSV-folder profiles are built with a streaming schema/distribution pass. The
-profiler can read large local files without keeping all source rows in memory.
-Only bounded samples are kept for row-level relationship and constraint mining.
+File, byte-snapshot, row-digest and folder CSV profiles use a streaming
+schema/distribution pass. Complete new counts carry `unique_ratio_kind: exact`;
+older single-file payloads default that additive field to `unspecified`.
+Distinct sets above a shared default of 1,000,000 fingerprints across fields
+hand off to the optional local DuckDB profiler without reopening the source.
+The former distinct ceilings do not constrain complete new profiles. DuckDB
+receives only field ordinals and one-time keyed digests under its existing
+private scratch, resource and cleanup policy. Install the `profiling` extra
+before crossing the handoff threshold; this is not a hard process-memory bound.
+Only bounded samples are kept for folder relationship and constraint mining.
 
 The optional profile cache stores the `DatasetProfile` wrapper only. It is keyed
 by CSV file names, sizes, and modification times and must remain metadata-only:
 no source rows, no real identifiers, and no raw PII.
+Current cache format 9 invalidates earlier entries after the richer shared
+name-risk policy. Saved profiles and specifications are not silently rewritten.
 
 Trino-derived profiles should follow the same artifact shape but should be
 computed with pushdown aggregate queries in Trino. The local agent should keep
 the compact profile JSON, not a downloaded copy of the source table.
+
+All sources use the same privacy and inference policy for the evidence they
+provide: CSV can inspect full field streams, database sources use existing safe
+aggregates, and Parquet currently supplies schema metadata and native Arrow
+types without reading row groups. JSON profiles/specifications pass shared typed
+safety gates. A source label or unknown semantic type cannot authorize raw
+sensitive categories or exact sensitive numeric summaries. Accepted source
+numeric scalars and available numeric extrema receive bounded content checks;
+strict generated-row classification retains its existing separate contract.
+Lower-bound cardinality cannot nominate primary keys or define fixed identifier
+pools, and historical censored CSV counts do not become exact automatically.
 
 ### SQL Query Source Profile
 
 Stable `1.5.0` can profile one reviewed PostgreSQL or Trino query as a
 virtual entity. The resulting `source_type` is `postgres_query` or
 `trino_query`; the profile records a stable `source_fingerprint` and
-`source_policy_version: "1.0"` alongside ordinary safe entity metadata and
-aggregates.
+`source_policy_version: "1.1"` in the unreleased implementation, alongside
+ordinary safe entity metadata and aggregates. Stable `1.5.0` used policy `1.0`.
 
 The fingerprint identifies the validated query shape without serializing the
 SQL. Query text, literals, physical endpoints, backend messages, and query
 result rows are excluded. Generation reads the reviewed inferred
 `DatasetSpec`, never query rows.
+Policy `1.1` preserves sensitive physical-input provenance through aliases and
+supported expressions, and rejects unsafe local-category requests before their
+value query. New query fingerprints include the new policy version; older
+saved artifacts are not silently rewritten.
 
 ### Relationship Profile
 

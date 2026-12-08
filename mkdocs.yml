@@ -29,10 +29,50 @@ validation:
     unrecognized_links: warn
 
 exclude_docs: |
+  README.md
   implementation_map.md
+  /assets/
 
 nav:
   - Home: index.md
+  - На русском:
+      - Начало: ru.md
+      - Введение:
+          - "Для чего нужен Agent Paranoid Android": 01-introduction/overview.md
+          - "Возможности и выбор способа работы": 01-introduction/capabilities.md
+          - "Термины": 01-introduction/terminology.md
+      - Первые шаги:
+          - "Требования перед установкой": 02-getting-started/requirements.md
+          - "Установка из копии проекта": 02-getting-started/installation.md
+          - "Первый запуск без собственных данных": 02-getting-started/first-run.md
+          - "Быстрый старт: CSV за один пример": 02-getting-started/quickstart.md
+      - Работа с данными:
+          - "От профиля до проверенного набора": 03-user-guide/basic-workflow.md
+          - "Настроить DatasetSpec": 03-user-guide/configuration.md
+          - "Сгенерировать одну таблицу CSV": 03-user-guide/csv-generation.md
+          - "Выбрать формат результата": 03-user-guide/output-formats.md
+          - "Проверить результат и принять набор": 03-user-guide/result-validation.md
+      - Расширенные сценарии:
+          - "Подготовить предложение AI без автоматической генерации": 04-advanced/ai-integration.md
+          - "Генерация с бизнес-правилами": 04-advanced/business-rules.md
+          - "Профилирование базы данных": 04-advanced/database-integration.md
+          - "Подключить MCP-клиент": 04-advanced/mcp-integration.md
+      - Справочник:
+          - "Архитектура и точки расширения": 05-reference/architecture.md
+          - "Справочник CLI": 05-reference/cli-reference.md
+          - "Справочник конфигурации": 05-reference/configuration-reference.md
+      - Решение проблем:
+          - "Распространённые ошибки": 06-troubleshooting/common-errors.md
+          - "Локальная диагностика": 06-troubleshooting/diagnostics.md
+          - "Вопросы и ответы": 06-troubleshooting/faq.md
+      - Безопасность:
+          - "Безопасность данных": 07-security/data-safety.md
+          - "Ограничения и неподтверждённые свойства": 07-security/limitations.md
+      - AI-агенты:
+          - "Операционная карта для AI-агента": 08-agent-guides/agent-instructions.md
+          - "Workflows для AI-агента": 08-agent-guides/agent-workflows.md
+          - "Правила безопасности AI-агента": 08-agent-guides/agent-safety-rules.md
+      - Отчёт о качестве: quality-report.md
   - Getting Started:
       - Installation: getting-started/installation.md
       - Product Validation Pilot: getting-started/product-validation-pilot.md
@@ -75,6 +115,9 @@ nav:
   - Operations:
       - Troubleshooting: operations/troubleshooting.md
       - Known Issues: known-issues.md
+      - Performance Evidence: operations/performance.md
+      - External Security Review: operations/external-review.md
+      - Repository Footprint: operations/repository-footprint.md
       - Resource Budgets: operations/resource-budgets.md
       - MCP Audit Logging: operations/audit-logging.md
       - Container Deployment: operations/containers.md

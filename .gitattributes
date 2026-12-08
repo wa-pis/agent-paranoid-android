@@ -1,0 +1,3 @@
+# Preserve significant context-line spaces in recorded patch artifacts.
+openspec/changes/generation-dispatch-performance/generation-dispatch.patch -whitespace
+openspec/changes/string-generation-performance/string-generation.patch -whitespace

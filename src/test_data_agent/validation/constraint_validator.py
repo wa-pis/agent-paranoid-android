@@ -8,7 +8,7 @@ from typing import Any
 from test_data_agent.core.constraint import ConstraintStatus, ConstraintType
 from test_data_agent.core.dataset import DatasetSpec
 from test_data_agent.rules.conditions import Condition, condition_matches
-from test_data_agent.rules.expressions import parse_datetime, safe_eval
+from test_data_agent.rules.expressions import comparable_number, numbers_close, parse_datetime, safe_eval
 
 
 def validate_constraints(rows_by_entity: dict[str, list[dict[str, Any]]], spec: DatasetSpec) -> list[str]:
@@ -34,7 +34,7 @@ def validate_formula(rows_by_entity: dict[str, list[dict[str, Any]]], constraint
     errors: list[str] = []
     for index, row in enumerate(rows_by_entity.get(constraint.entity, [])):
         try:
-            expected = safe_eval(constraint.expression, coerce_numeric_row(row))
+            expected = safe_eval(constraint.expression, row)
         except Exception:
             errors.append("formula evaluation failed")
             continue
@@ -85,7 +85,7 @@ def validate_aggregate_mapping(rows_by_entity: dict[str, list[dict[str, Any]]], 
         return []
     if constraint.aggregate != "count" and not constraint.target_field:
         return []
-    totals: dict[Any, float] = defaultdict(float)
+    totals: dict[Any, int | float] = defaultdict(int)
     counts: dict[Any, int] = defaultdict(int)
     errors: list[str] = []
     for index, child_row in enumerate(rows_by_entity.get(relationship.child_entity, [])):
@@ -95,9 +95,8 @@ def validate_aggregate_mapping(rows_by_entity: dict[str, list[dict[str, Any]]], 
         value = child_row.get(constraint.target_field)
         if value is None:
             continue
-        try:
-            numeric_value = float(value)
-        except (TypeError, ValueError):
+        numeric_value = comparable_number(value)
+        if numeric_value is None:
             errors.append(f"{relationship.child_entity}[{index}].{constraint.target_field} aggregate value is not numeric")
             continue
         key = child_row.get(relationship.child_field)
@@ -106,30 +105,9 @@ def validate_aggregate_mapping(rows_by_entity: dict[str, list[dict[str, Any]]], 
     parent_field = constraint.fields[0]
     for index, parent_row in enumerate(rows_by_entity.get(relationship.parent_entity, [])):
         key = parent_row.get(relationship.parent_field)
-        expected = totals.get(key, 0.0)
+        expected = totals.get(key, 0)
         if constraint.aggregate == "avg" and counts.get(key, 0):
             expected /= counts[key]
         if not numbers_close(parent_row.get(parent_field), expected):
             errors.append(f"{relationship.parent_entity}[{index}].{parent_field} aggregate mismatch")
     return errors
-
-def numbers_close(actual: Any, expected: Any, tolerance: float = 0.000001) -> bool:
-    try:
-        return abs(float(actual) - float(expected)) <= tolerance
-    except (TypeError, ValueError):
-        return False
-
-
-def coerce_numeric_row(row: dict[str, Any]) -> dict[str, Any]:
-    coerced: dict[str, Any] = {}
-    for key, value in row.items():
-        if isinstance(value, str):
-            try:
-                number = float(value)
-            except ValueError:
-                coerced[key] = value
-                continue
-            coerced[key] = int(number) if number.is_integer() else number
-        else:
-            coerced[key] = value
-    return coerced

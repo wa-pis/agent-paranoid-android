@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="45 45 510 510" role="img" aria-labelledby="title desc">
+<title id="title">Agent Paranoid Android — Gothic raven pair</title>
+<desc id="desc">Two equal ravens flow into a closed yin-yang circle. Matching forehead and beak contours distinguish both raven profiles within a closed circle. All paired elements use exact half-turn copies.</desc>
+<defs><g id="raven">
+
+<path fill="inherit" d="M205 287 C178 332 177 406 217 487 C202 412 220 341 259 300 C231 321 211 349 198 373 C193 342 198 311 205 287Z"/>
+<path fill="inherit" d="M238 177 C170 204 131 253 115 318 C147 278 181 248 222 228 Q196 232 174 239 C192 212 211 191 238 177Z"/>
+<path fill="inherit" d="M321 132 Q348 136 379 147 Q366 170 345 165 Q328 159 321 132Z"/>
+<circle cx="351" cy="147" r="9" fill="currentColor"/>
+<path fill="inherit" d="M399 204 C450 191 520 210 570 240 C516 214 458 201 399 204Z"/>
+</g><path id="flow-body" d="M300 60 A240 240 0 0 0 300 540 C460 540 430 338 402 355 C374 372 360 367 344 363 C357 353 368 338 375 322 C382 306 331 300 300 300 C269 300 218 294 225 278 C232 262 243 247 256 237 C240 233 226 228 198 245 C170 262 140 60 300 60Z"/><path id="forehead" d="M485 170 C515 242 488 300 432 338 C400 356 370 362 344 363 C370 351 398 337 420 318 C465 287 491 231 485 170Z"/></defs>
+<circle cx="300" cy="300" r="240" fill="#111111"/>
+<use xlink:href="#flow-body" fill="#111111"/>
+<use xlink:href="#flow-body" transform="rotate(180 300 300)" fill="#ffffff"/>
+<g transform="rotate(180 300 300)" color="#111111" fill="#ffffff">
+<g id="first" ><use xlink:href="#raven" transform="translate(442 264) rotate(105) scale(.47) translate(-350 -150)"/></g>
+<use xlink:href="#first" transform="rotate(180 300 300)" color="#ffffff" fill="#111111"/>
+</g>
+<use xlink:href="#forehead" fill="#111111"/>
+<use xlink:href="#forehead" transform="rotate(180 300 300)" fill="#ffffff"/>
+</svg>

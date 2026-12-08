@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Any, Callable
 
 from test_data_agent.adapters import load_profile_or_spec
+from test_data_agent.adapters.parallel_generation import ParallelGenerationPolicy
 from test_data_agent.cli_contract import CliExternalServiceError
 from test_data_agent.cli_text import display_untrusted_text
 from test_data_agent.core.dataset import DatasetProfile, DatasetSpec
@@ -67,8 +68,10 @@ def generate_dataset_from_spec_path(
     mode: str | None = None,
     invalid_ratio: float | None = None,
     business_rules_applier: BusinessRulesApplier | None = None,
+    streaming: ParallelGenerationPolicy | None = None,
 ) -> int:
     spec = load_dataset_spec(spec_path)
+    streaming_options: dict[str, Any] = {} if streaming is None else {"streaming": streaming}
     exit_code = generate_dataset_artifacts(
         spec,
         output_folder=output_folder,
@@ -78,6 +81,7 @@ def generate_dataset_from_spec_path(
         mode=mode,
         invalid_ratio=invalid_ratio,
         business_rules_applier=business_rules_applier,
+        **streaming_options,
     )
     write_generation_summary(output_folder)
     return exit_code
@@ -91,6 +95,16 @@ def generate_dataset_command(
     if args.output is None:
         raise SystemExit("dataset generation requires --output folder")
     output_format = None if args.output_format is None else OutputFormat(args.output_format)
+    if getattr(args, "stream_csv", False) and output_format is None:
+        output_format = OutputFormat.CSV
+    streaming_options: dict[str, Any] = {}
+    if getattr(args, "stream_csv", False):
+        workers = getattr(args, "workers", None)
+        streaming_options["streaming"] = ParallelGenerationPolicy(
+            workers=4 if workers is None else workers,
+            max_rows=1_000_000,
+            max_cells=25_000_000,
+        )
     return generate_dataset_from_spec_path(
         args.spec,
         output_folder=args.output,
@@ -100,6 +114,7 @@ def generate_dataset_command(
         mode=getattr(args, "mode", None),
         invalid_ratio=getattr(args, "invalid_ratio", None),
         business_rules_applier=business_rules_applier,
+        **streaming_options,
     )
 
 

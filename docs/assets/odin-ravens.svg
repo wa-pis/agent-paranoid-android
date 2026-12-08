@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="30 150 1388 895" role="img" aria-labelledby="title desc">
+  <title id="title">Odin and the two ravens</title>
+  <desc id="desc">A hooded Odin with one visible eye and a tapered beard, flanked by two identical raven silhouettes reflected across the center. The left raven is black and the right raven is white.</desc>
+  <defs>
+    <g id="raven">
+      <path fill="currentColor" stroke-width="9" stroke-linejoin="round" d="
+        M84 296 C96 251 157 236 232 227
+        C283 190 366 201 419 251 L396 244
+        C429 269 452 301 467 331 L448 318
+        C467 347 511 377 524 446
+        C545 543 490 630 412 697
+        C392 715 381 731 392 750
+        C400 765 416 763 429 767 C446 771 452 785 439 799
+        L378 799 Q357 790 378 774 L338 739
+        Q310 752 280 758 L101 971 Q76 998 84 964
+        L127 795 L88 836 C107 735 152 621 209 522
+        C248 460 303 423 360 412
+        C292 408 217 474 161 585
+        C164 518 192 445 235 397
+        Q262 367 249 332 Q244 347 231 354
+        Q239 333 225 309 C176 296 118 287 84 296 Z"/>
+      <circle cx="277" cy="250" r="9" stroke="none"/>
+      <path stroke="none" d="M385 557 C363 626 307 694 224 750 C291 690 346 628 385 557 Z"/>
+    </g>
+  </defs>
+  <path fill="#292725" stroke="#f3e8d7" stroke-width="9" stroke-linejoin="round" d="
+    M182 974 C244 863 307 820 385 791 Q493 760 576 715
+    Q526 688 541 641 C559 593 590 541 618 489
+    C648 435 686 394 724 386 C762 394 800 435 830 489
+    C858 541 889 593 907 641 Q922 688 872 715
+    Q955 760 1063 791 C1141 820 1204 863 1266 974 Z"/>
+  <path fill="#f3e8d7" d="
+    M539 653 C596 605 649 586 704 546
+    C746 516 781 517 812 535 C777 522 744 544 718 563
+    C657 603 599 626 540 664 Z
+    M750 572 Q769 556 792 561 Q778 587 750 572 Z
+    M724 603 C670 617 634 652 630 699
+    Q626 734 645 762 Q648 732 665 714
+    C650 772 681 813 698 854 C713 889 702 930 729 962
+    C719 921 746 882 767 843 C789 802 800 766 789 717
+    Q802 733 805 762 Q826 734 821 697 C815 650 777 616 724 603 Z"/>
+  <use xlink:href="#raven" color="#292725" fill="#f3e8d7" stroke="#f3e8d7"/>
+  <use xlink:href="#raven" transform="translate(1448 0) scale(-1 1)" color="#ffffff" fill="#292725" stroke="#292725"/>
+</svg>

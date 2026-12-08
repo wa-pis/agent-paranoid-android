@@ -453,16 +453,12 @@ def test_completed_openspec_changes_are_archived_and_baselined() -> None:
     tasks = (archive / "tasks.md").read_text()
 
     assert "- [ ]" not in tasks
-    active = {
-        path.name
-        for path in changes.iterdir()
-        if path.is_dir() and path.name != "archive"
-    }
-    assert active == {
-        "_template", "openai-3-sdk-compatibility", "mcp-2-sdk-compatibility",
-        "fix-csv-generation-pipeline",
-        "selective-source-transformation",
-    }
+    for change in changes.iterdir():
+        if not change.is_dir() or change.name in {"archive", "_template"}:
+            continue
+        assert (change / "proposal.md").is_file()
+        assert (change / "tasks.md").is_file()
+        assert list((change / "specs").glob("*/spec.md"))
 
     transformation = changes / "selective-source-transformation"
     assert "- [ ]" in (transformation / "tasks.md").read_text()
@@ -817,7 +813,10 @@ def test_resolved_low_findings_are_reconciled_in_public_docs() -> None:
         "MT-03": "2026-08-15-1-2-0-mcp-malformed-log-redaction",
     }
 
-    assert "No currently accepted product-level issues" in known_issues
+    assert "## Validation corrections in the current checkout" in known_issues
+    assert "release verification is pending" in known_issues
+    assert "installed PyPI wheel was not independently checked" in known_issues
+    assert "validation-consistency-hardening/proposal.md" in known_issues
     assert security_history.count(
         "**Status:** resolved in stable `1.2.0`."
     ) == len(archives)

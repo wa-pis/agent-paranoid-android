@@ -158,7 +158,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        profile: [parquet, mcp, openai, gigachat, postgres, trino]
+        profile: [parquet, profiling, mcp, openai, gigachat, postgres, trino]
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -269,6 +269,13 @@ jobs:
             project-spec: ".[dev,parquet]"
             constraint-file: dependency-minimum.txt
             test-paths: tests/test_io_commands.py
+          - profile: profiling
+            project-spec: ".[dev,profiling]"
+            constraint-file: dependency-minimum.txt
+            test-paths: >-
+              tests/test_duckdb_profiling.py
+              tests/test_duckdb_distinct_security.py
+              tests/test_schema_distinct_overflow.py
           - profile: mcp
             project-spec: ".[dev,mcp]"
             constraint-file: dependency-minimum-mcp.txt

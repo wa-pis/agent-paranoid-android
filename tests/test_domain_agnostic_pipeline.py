@@ -94,11 +94,11 @@ def test_folder_profile_replaces_source_categories_without_losing_conditions(
     source.mkdir()
     (source / "events.csv").write_text(
         "event_id,segment,detail,metric\n"
-        "1,opaque_alpha,filled,9.12345678e8\n"
-        "2,opaque_alpha,filled,9.12345679e8\n"
-        "3,opaque_alpha,filled,9.12345680e8\n"
-        "4,opaque_beta,,9.12345681e8\n"
-        "5,category_1,,9.12345682e8\n"
+        "1,opaque_alpha,filled,9.12e2\n"
+        "2,opaque_alpha,filled,9.13e2\n"
+        "3,opaque_alpha,filled,9.14e2\n"
+        "4,opaque_beta,,9.15e2\n"
+        "5,category_1,,9.16e2\n"
     )
     cache_dir = tmp_path / "cache"
     cache_file = cache_dir / f"{csv_folder_fingerprint(source)}.json"
@@ -133,10 +133,10 @@ def test_folder_profile_replaces_source_categories_without_losing_conditions(
     assert conditional.condition == {"field": "segment", "equals": "category_1_1"}
     assert profile.entity("events").field("metric").distribution == {
         "kind": "numeric",
-        "min_value": 912345678.0,
-        "max_value": 912345682.0,
-        "p05": 912345678.2,
-        "p95": 912345681.8,
+        "min_value": 912.0,
+        "max_value": 916.0,
+        "p05": 912.2,
+        "p95": 915.8,
         "scale_factor": 1.0,
     }
     assert rows_a == rows_b

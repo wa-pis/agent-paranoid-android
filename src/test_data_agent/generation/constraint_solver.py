@@ -15,18 +15,24 @@ from test_data_agent.core.distribution import (
     DateTimeRangeDistribution,
 )
 from test_data_agent.core.field import FieldSpec, FieldType
-from test_data_agent.core.relationship import RelationshipType
+from test_data_agent.core.relationship import Relationship, RelationshipType
 from test_data_agent.core.settings import GenerationMode
 from test_data_agent.rules.conditions import Condition, condition_matches
-from test_data_agent.rules.expressions import expression_references, parse_datetime, safe_eval
+from test_data_agent.rules.expressions import comparable_number, expression_references, parse_datetime, safe_eval
 
 
 def solve_constraints(rows_by_entity: dict[str, list[dict[str, Any]]], spec: DatasetSpec, seed: int) -> None:
+    ordered = ordered_constraints(spec)
     apply_relationships(rows_by_entity, spec)
-    apply_formula_constraints(rows_by_entity, spec)
-    apply_temporal_constraints(rows_by_entity, spec)
-    apply_conditional_required_constraints(rows_by_entity, spec)
-    apply_aggregate_mapping_constraints(rows_by_entity, spec)
+    for constraint in ordered:
+        if constraint.type == ConstraintType.FORMULA:
+            apply_formula_constraint(rows_by_entity, spec, constraint)
+        elif constraint.type == ConstraintType.AGGREGATE_MAPPING:
+            apply_aggregate_mapping_constraint(rows_by_entity, spec, constraint)
+        elif constraint.type == ConstraintType.TEMPORAL:
+            apply_temporal_constraint(rows_by_entity, constraint)
+        elif constraint.type == ConstraintType.CONDITIONAL_REQUIRED:
+            apply_conditional_required_constraint(rows_by_entity, spec, constraint)
 
 
 def apply_relationships(rows_by_entity: dict[str, list[dict[str, Any]]], spec: DatasetSpec) -> None:
@@ -82,121 +88,151 @@ def apply_relationships(rows_by_entity: dict[str, list[dict[str, Any]]], spec: D
                 child_row[relationship.child_field] = parent_values[index % len(parent_values)]
 
 
-def ordered_formula_constraints(spec: DatasetSpec) -> list[Constraint]:
-    formulas: dict[tuple[str, str], Constraint] = {}
-    for constraint in spec.constraints:
-        if constraint.type != ConstraintType.FORMULA or constraint.status == ConstraintStatus.REJECTED:
-            continue
-        key = (constraint.entity, constraint.fields[0])
-        if key in formulas:
-            raise ValueError("duplicate formula target")
-        formulas[key] = constraint
-    dependencies: dict[tuple[str, str], list[tuple[str, str]]] = {}
-    for key, constraint in formulas.items():
-        try:
-            names, _, _ = expression_references(constraint.expression or "")
-        except ValueError:
-            raise ValueError("formula expression is invalid") from None
-        dependencies[key] = sorted(
-            (constraint.entity, name) for name in names
-            if (constraint.entity, name) in formulas
+def aggregate_relationship(spec: DatasetSpec, constraint: Constraint) -> Relationship | None:
+    return next((
+        item for item in spec.relationships
+        if item.status != "rejected" and item.parent_entity == constraint.entity
+        and item.child_entity == constraint.target_entity
+    ), None)
+
+
+def ordered_constraints(spec: DatasetSpec) -> list[Constraint]:
+    active = [constraint for constraint in spec.constraints if constraint.status != ConstraintStatus.REJECTED]
+    calculations: dict[tuple[str, str], int] = {}
+    repairs: dict[tuple[str, str], list[int]] = defaultdict(list)
+    inputs: dict[int, set[tuple[str, str]]] = {}
+    outputs: dict[int, set[tuple[str, str]]] = {}
+    for index, constraint in enumerate(active):
+        reads: set[tuple[str, str]] = set()
+        if constraint.type in {ConstraintType.FORMULA, ConstraintType.AGGREGATE_MAPPING}:
+            key = (constraint.entity, constraint.fields[0])
+            if key in calculations:
+                if constraint.type == active[calculations[key]].type == ConstraintType.FORMULA:
+                    raise ValueError("duplicate formula target")
+                raise ValueError("duplicate calculated target")
+            calculations[key] = index
+            outputs[index] = {key}
+        elif constraint.type == ConstraintType.TEMPORAL:
+            outputs[index] = {(constraint.entity, constraint.fields[1])}
+            reads.add((constraint.entity, constraint.fields[0]))
+        else:
+            outputs[index] = {(constraint.entity, name) for name in constraint.fields}
+            assert constraint.condition is not None
+            reads.add((constraint.entity, constraint.condition["field"]))
+        if constraint.type in {ConstraintType.TEMPORAL, ConstraintType.CONDITIONAL_REQUIRED}:
+            for key in outputs[index]:
+                repairs[key].append(index)
+        if constraint.type == ConstraintType.FORMULA:
+            try:
+                names, _, _ = expression_references(constraint.expression or "")
+            except ValueError:
+                raise ValueError("formula expression is invalid") from None
+            reads.update((constraint.entity, name) for name in names)
+        elif constraint.type == ConstraintType.AGGREGATE_MAPPING:
+            relationship = aggregate_relationship(spec, constraint)
+            if relationship is not None:
+                reads.update({
+                    (relationship.parent_entity, relationship.parent_field),
+                    (relationship.child_entity, relationship.child_field),
+                })
+                if constraint.aggregate != "count" and constraint.target_field is not None:
+                    reads.add((relationship.child_entity, constraint.target_field))
+        inputs[index] = reads
+    dependencies: dict[int, set[int]] = {index: set() for index in inputs}
+    final_writers: dict[tuple[str, str], int] = {}
+    for key in calculations.keys() | repairs.keys():
+        writers = ([calculations[key]] if key in calculations else []) + sorted(
+            repairs.get(key, []), key=lambda index: (active[index].type != ConstraintType.TEMPORAL, index),
         )
+        for previous, following in zip(writers, writers[1:]):
+            dependencies[following].add(previous)
+        final_writers[key] = writers[-1]
+    for index, reads in inputs.items():
+        for key in reads:
+            if key not in final_writers:
+                continue
+            if active[index].type in {ConstraintType.TEMPORAL, ConstraintType.CONDITIONAL_REQUIRED} and key in outputs[index]:
+                continue
+            dependencies[index].add(final_writers[key])
     try:
         order = list(TopologicalSorter(dependencies).static_order())
     except CycleError:
-        raise ValueError("cyclic formula dependencies") from None
-    return [formulas[key] for key in order]
+        raise ValueError("cyclic formula/aggregate/repair dependencies") from None
+    return [active[index] for index in order]
 
 
-def apply_formula_constraints(rows_by_entity: dict[str, list[dict[str, Any]]], spec: DatasetSpec) -> None:
+def apply_formula_constraint(
+    rows_by_entity: dict[str, list[dict[str, Any]]], spec: DatasetSpec, constraint: Constraint,
+) -> None:
     allow_invalid_values = spec.generation_settings.mode in {GenerationMode.MIXED, GenerationMode.NEGATIVE}
-    for constraint in ordered_formula_constraints(spec):
-        assert constraint.expression is not None
-        target = constraint.fields[0]
-        for row in rows_by_entity.get(constraint.entity, []):
-            failed = False
-            try:
-                row[target] = safe_eval(constraint.expression, row)
-            except Exception:
-                if allow_invalid_values:
-                    continue
-                failed = True
-            if failed:
-                raise ValueError("formula evaluation failed")
-
-
-def apply_temporal_constraints(rows_by_entity: dict[str, list[dict[str, Any]]], spec: DatasetSpec) -> None:
-    for constraint in spec.constraints:
-        if constraint.status == ConstraintStatus.REJECTED:
-            continue
-        if constraint.type != ConstraintType.TEMPORAL or len(constraint.fields) < 2:
-            continue
-        start_field, end_field = constraint.fields[:2]
-        for row in rows_by_entity.get(constraint.entity, []):
-            start = parse_datetime(row.get(start_field))
-            end = parse_datetime(row.get(end_field))
-            if start is not None and (end is None or end < start):
-                row[end_field] = row[start_field]
-
-
-def apply_conditional_required_constraints(rows_by_entity: dict[str, list[dict[str, Any]]], spec: DatasetSpec) -> None:
-    for constraint in spec.constraints:
-        if constraint.status == ConstraintStatus.REJECTED:
-            continue
-        if constraint.type != ConstraintType.CONDITIONAL_REQUIRED or not constraint.condition:
-            continue
-        condition = Condition(**constraint.condition)
-        for row in rows_by_entity.get(constraint.entity, []):
-            if condition_matches(row, condition):
-                for field in constraint.fields:
-                    if row.get(field) in (None, ""):
-                        row[field] = default_value_for_field(spec.entity(constraint.entity).field(field))
-
-
-def apply_aggregate_mapping_constraints(rows_by_entity: dict[str, list[dict[str, Any]]], spec: DatasetSpec) -> None:
-    for constraint in spec.constraints:
-        if constraint.status == ConstraintStatus.REJECTED:
-            continue
-        if constraint.type != ConstraintType.AGGREGATE_MAPPING or not constraint.target_entity:
-            continue
-        relationship = next(
-            (
-                item for item in spec.relationships
-                if item.status != "rejected" and item.parent_entity == constraint.entity and item.child_entity == constraint.target_entity
-            ),
-            None,
-        )
-        if relationship is None:
-            continue
-        totals: dict[Any, float] = defaultdict(float)
-        counts: dict[Any, int] = defaultdict(int)
-        target_field = constraint.target_field
-        for child_row in rows_by_entity.get(relationship.child_entity, []):
-            key = child_row.get(relationship.child_field)
-            if constraint.aggregate == "count":
-                totals[key] += 1
+    assert constraint.expression is not None
+    target = constraint.fields[0]
+    for row in rows_by_entity.get(constraint.entity, []):
+        failed = False
+        try:
+            row[target] = safe_eval(constraint.expression, row)
+        except Exception:
+            if allow_invalid_values:
                 continue
-            if target_field is None:
-                continue
-            value = child_row.get(target_field)
-            if value is None:
-                continue
-            try:
-                totals[key] += float(value)
-            except (TypeError, ValueError):
-                continue
-            counts[key] += 1
-        parent_field = constraint.fields[0] if constraint.fields else None
-        if parent_field is None:
-            continue
-        for parent_row in rows_by_entity.get(relationship.parent_entity, []):
-            key = parent_row.get(relationship.parent_field)
-            aggregate_value = totals.get(key, 0.0)
-            if constraint.aggregate == "avg" and counts.get(key, 0):
-                aggregate_value /= counts[key]
-            parent_row[parent_field] = normalize_number(aggregate_value)
+            failed = True
+        if failed:
+            raise ValueError("formula evaluation failed")
 
-def normalize_number(value: float) -> int | float:
+
+def apply_temporal_constraint(rows_by_entity: dict[str, list[dict[str, Any]]], constraint: Constraint) -> None:
+    start_field, end_field = constraint.fields[:2]
+    for row in rows_by_entity.get(constraint.entity, []):
+        start = parse_datetime(row.get(start_field))
+        end = parse_datetime(row.get(end_field))
+        if start is not None and (end is None or end < start):
+            row[end_field] = row[start_field]
+
+
+def apply_conditional_required_constraint(
+    rows_by_entity: dict[str, list[dict[str, Any]]], spec: DatasetSpec, constraint: Constraint,
+) -> None:
+    assert constraint.condition is not None
+    condition = Condition(**constraint.condition)
+    for row in rows_by_entity.get(constraint.entity, []):
+        if condition_matches(row, condition):
+            for field in constraint.fields:
+                if row.get(field) in (None, ""):
+                    row[field] = default_value_for_field(spec.entity(constraint.entity).field(field))
+
+
+def apply_aggregate_mapping_constraint(
+    rows_by_entity: dict[str, list[dict[str, Any]]], spec: DatasetSpec, constraint: Constraint,
+) -> None:
+    relationship = aggregate_relationship(spec, constraint)
+    if relationship is None:
+        return
+    totals: dict[Any, int | float] = defaultdict(int)
+    counts: dict[Any, int] = defaultdict(int)
+    target_field = constraint.target_field
+    for child_row in rows_by_entity.get(relationship.child_entity, []):
+        key = child_row.get(relationship.child_field)
+        if constraint.aggregate == "count":
+            totals[key] += 1
+            continue
+        if target_field is None:
+            continue
+        value = comparable_number(child_row.get(target_field))
+        if value is None:
+            continue
+        totals[key] += value
+        counts[key] += 1
+    parent_field = constraint.fields[0]
+    for parent_row in rows_by_entity.get(relationship.parent_entity, []):
+        key = parent_row.get(relationship.parent_field)
+        aggregate_value = totals.get(key, 0)
+        if constraint.aggregate == "avg" and counts.get(key, 0):
+            aggregate_value /= counts[key]
+        parent_row[parent_field] = normalize_number(aggregate_value)
+
+
+def normalize_number(value: int | float) -> int | float:
+    if isinstance(value, int):
+        return value
     rounded = round(value, 6)
     return int(rounded) if float(rounded).is_integer() else rounded
 

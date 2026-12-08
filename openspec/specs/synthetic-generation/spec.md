@@ -339,6 +339,12 @@ Nullable non-primary-key foreign keys SHALL preserve generated nulls and accept
 them during validation. Required identifiers SHALL reject missing values.
 String-pattern bounds SHALL include the complete generated string.
 
+#### Scenario: A nullable child reference is generated
+
+- **WHEN** a non-primary-key child field is nullable and receives a null value
+- **THEN** generation preserves that null reference
+- **AND** required identifiers and complete generated-string bounds remain enforced.
+
 ### Requirement: Valid Publication And Row Privacy
 Non-negative generation SHALL validate all schema, relationship, and constraint
 invariants regardless of report toggles, before returning or publishing rows.

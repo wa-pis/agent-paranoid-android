@@ -34,4 +34,6 @@ Categorical constraint predicates are part of the same provider-bound data as
 their distributions. Replace every string, number, boolean, or null category
 and matching `equals`, `not_equals`, or `in_values` value with field-scoped
 labels before serialization. Reject values outside that field's categorical
-domain; numeric distribution bounds remain unchanged.
+domain. Numeric bounds in an already-safe profile remain unchanged; reject
+sensitive-looking source numeric categories or summaries before constructing
+the provider request, regardless of the profile's source label.

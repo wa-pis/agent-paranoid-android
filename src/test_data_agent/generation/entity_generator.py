@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import random
 import string
+from collections.abc import Mapping
 from datetime import datetime, timedelta
 from typing import Any
 
@@ -15,6 +16,7 @@ from test_data_agent.core.distribution import (
     CategoricalDistribution,
     DateRangeDistribution,
     DateTimeRangeDistribution,
+    FieldDistribution,
     NumericDistribution,
     NumericShapeDistribution,
     StringPatternDistribution,
@@ -45,6 +47,21 @@ def generate_dataset(
     budget: GenerationBudget | None = None,
     semantic_provider: SemanticValueProvider | None = None,
 ) -> dict[str, list[dict[str, Any]]]:
+    rows_by_entity = _generate_dataset_candidates(
+        spec, seed, budget=budget, semantic_provider=semantic_provider,
+    )
+    assert_generated_dataset_valid(rows_by_entity, spec)
+    return rows_by_entity
+
+
+def _generate_dataset_candidates(
+    spec: DatasetSpec,
+    seed: int,
+    *,
+    budget: GenerationBudget | None = None,
+    semantic_provider: SemanticValueProvider | None = None,
+) -> dict[str, list[dict[str, Any]]]:
+    """Private candidates: consumers must validate before callbacks or external I/O."""
     assert_spec_safe(spec)
     budget = budget or GenerationBudget()
     rows_by_entity: dict[str, list[dict[str, Any]]] = {}
@@ -62,6 +79,7 @@ def generate_dataset(
     for entity_index, entity in enumerate(spec.entities):
         budget.check(f"entity {entity.name!r} setup")
         enforce_row_count_limit(entity.row_count)
+        distributions = {field.name: field.typed_distribution for field in entity.fields}
         rng = random.Random(seed + entity_index)
         rows: list[dict[str, Any]] = []
         for row_index in range(entity.row_count):
@@ -77,13 +95,13 @@ def generate_dataset(
                     invalid_ratio=invalid_ratio,
                     semantic_provider=semantic_provider,
                     identifier_domains=identifier_domains,
+                    distributions=distributions,
                 )
             )
         rows_by_entity[entity.name] = rows
     budget.check("constraint solving")
     solve_constraints(rows_by_entity, spec, seed=seed)
     budget.check("constraint solving")
-    assert_generated_dataset_valid(rows_by_entity, spec)
     return rows_by_entity
 
 
@@ -105,6 +123,7 @@ def generate_row(
     invalid_ratio: float,
     semantic_provider: SemanticValueProvider | None = None,
     identifier_domains: dict[tuple[str, str], int] | None = None,
+    distributions: Mapping[str, FieldDistribution | None] | None = None,
 ) -> dict[str, Any]:
     return {
         field.name: generate_field_value(
@@ -120,6 +139,7 @@ def generate_row(
             allow_null=field.name != entity.primary_key,
             identifier_domain=(identifier_domains or {}).get((entity.name, field.name), 0),
             identifier_domain_count=max(1, len(identifier_domains or {})),
+            distributions=distributions,
         )
         for field in entity.fields
     }
@@ -139,6 +159,7 @@ def generate_field_value(
     allow_null: bool = True,
     identifier_domain: int = 0,
     identifier_domain_count: int = 1,
+    distributions: Mapping[str, FieldDistribution | None] | None = None,
 ) -> Any:
     if allow_null and field.nullable and rng.random() < field.null_ratio:
         return None
@@ -148,6 +169,7 @@ def generate_field_value(
         return synthetic_identifier(
             entity_name, field, row_index, seed,
             domain=identifier_domain, domain_count=identifier_domain_count,
+            distributions=distributions,
         )
     if field.sensitive and field.data_type == FieldType.STRING:
         return synthetic_sensitive_value(field, faker)
@@ -170,34 +192,48 @@ def generate_field_value(
         if provider_value is not None:
             return provider_value
     distribution = field.distribution or {}
-    typed_distribution = field.typed_distribution
+    typed_distribution = distributions[field.name] if distributions is not None else field.typed_distribution
     if isinstance(typed_distribution, CategoricalDistribution) and typed_distribution.categories:
         return weighted_choice(typed_distribution.categories, rng)
-    numeric_distribution = typed_distribution if isinstance(typed_distribution, NumericDistribution) else None
-    numeric_shape = typed_distribution if isinstance(typed_distribution, NumericShapeDistribution) else None
-    boolean_distribution = typed_distribution if isinstance(typed_distribution, BooleanDistribution) else None
-    date_distribution = typed_distribution if isinstance(typed_distribution, DateRangeDistribution) else None
-    datetime_distribution = typed_distribution if isinstance(typed_distribution, DateTimeRangeDistribution) else None
-    string_distribution = typed_distribution if isinstance(typed_distribution, StringPatternDistribution) else None
     if field.data_type == FieldType.INTEGER:
-        return int(round(ranged_number(numeric_distribution, numeric_shape, distribution, rng, default_min=0, default_max=1000)))
+        return int(round(ranged_number(
+            typed_distribution if isinstance(typed_distribution, NumericDistribution) else None,
+            typed_distribution if isinstance(typed_distribution, NumericShapeDistribution) else None,
+            distribution, rng, default_min=0, default_max=1000,
+        )))
     if field.data_type == FieldType.FLOAT:
-        return round(ranged_number(numeric_distribution, numeric_shape, distribution, rng, default_min=0.0, default_max=1000.0), 6)
+        return round(ranged_number(
+            typed_distribution if isinstance(typed_distribution, NumericDistribution) else None,
+            typed_distribution if isinstance(typed_distribution, NumericShapeDistribution) else None,
+            distribution, rng, default_min=0.0, default_max=1000.0,
+        ), 6)
     if field.data_type == FieldType.BOOLEAN:
-        return boolean_value(boolean_distribution, distribution, rng)
+        return boolean_value(
+            typed_distribution if isinstance(typed_distribution, BooleanDistribution) else None,
+            distribution, rng,
+        )
     if field.data_type == FieldType.DATE:
-        return ranged_datetime(date_distribution, distribution, rng, date_only=True)
+        return ranged_datetime(
+            typed_distribution if isinstance(typed_distribution, DateRangeDistribution) else None,
+            distribution, rng, date_only=True,
+        )
     if field.data_type == FieldType.DATETIME:
-        return ranged_datetime(datetime_distribution, distribution, rng, date_only=False)
-    return synthetic_string(field, string_distribution, rng)
+        return ranged_datetime(
+            typed_distribution if isinstance(typed_distribution, DateTimeRangeDistribution) else None,
+            distribution, rng, date_only=False,
+        )
+    return synthetic_string(
+        field, typed_distribution if isinstance(typed_distribution, StringPatternDistribution) else None, rng,
+    )
 
 
 def synthetic_identifier(
     entity_name: str, field: FieldSpec, row_index: int, seed: int,
     *, domain: int = 0, domain_count: int = 1,
+    distributions: Mapping[str, FieldDistribution | None] | None = None,
 ) -> Any:
     # Disjoint residue classes avoid hash collisions and fixed-size row blocks.
-    distribution = field.typed_distribution
+    distribution = distributions[field.name] if distributions is not None else field.typed_distribution
     if isinstance(distribution, SyntheticIdentifierDistribution) and distribution.pool_size is not None:
         row_index %= distribution.pool_size
     value = (seed * 1_000_000 + row_index) * domain_count + domain + 1

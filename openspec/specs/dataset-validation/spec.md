@@ -25,6 +25,12 @@ SHALL pass only for nullable child fields. Required identifiers SHALL reject nul
 or empty values even when they are not the primary key. String-pattern bounds
 SHALL be checked against the complete supplied value.
 
+#### Scenario: A nullable reference and a rejected rule are supplied
+
+- **WHEN** the child field is nullable and its reference is null
+- **THEN** relationship validation accepts the null reference
+- **AND** rejected rules are skipped while required identifiers and complete string bounds remain checked.
+
 ### Requirement: Schema Validation
 
 Dataset validation SHALL check generated rows against the effective

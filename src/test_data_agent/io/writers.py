@@ -57,6 +57,8 @@ def neutralize_csv_cell(value: Any) -> Any:
     """Prevent string cells from being interpreted as spreadsheet formulas."""
     if not isinstance(value, str) or not value:
         return value
+    if type(value) is str and value[0] not in " \t\r\n=+-@":
+        return value
     stripped = value.lstrip(" \t\r\n")
     if value[0] in "\t\r\n" or (stripped and stripped[0] in "=+-@"):
         return "'" + value

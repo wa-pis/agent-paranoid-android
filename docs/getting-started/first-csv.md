@@ -121,7 +121,10 @@ Distinct counting retains at most 100,000 SHA-256 fingerprints per column,
 separately from the bounded raw frequency sample. Below that limit it detects
 duplicates even beyond 1,000 categories. At the limit it reports a conservative
 lower bound and does not certify a primary key. Review inferred keys for larger
-files. Fingerprints are internal and are not written to the profile.
+files. Fingerprints are internal and are not written to the profile. This is the
+single-file CSV profiler. Folder profiling (`profile-example`) counts all distinct
+normalized values within its existing input and time budgets, without a separate
+10,000-value ceiling; it retains only internal fingerprints for that count.
 
 Negative decimal amounts with a nonzero fractional part do not acquire phone
 semantics solely from punctuation. Positive phone-shaped decimals and integral

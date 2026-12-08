@@ -13,6 +13,7 @@ from test_data_agent.adapters import (
     csv_file_to_dataset_profile,
     csv_profile_to_dataset_profile,
 )
+from test_data_agent.adapters.parallel_generation import ParallelGenerationPolicy
 from test_data_agent.csv_profiler import profile_csv_with_row_digests
 from test_data_agent.core.dataset import DatasetProfile, DatasetSpec
 from test_data_agent.core.limits import (
@@ -25,8 +26,9 @@ from test_data_agent.core.limits import (
 )
 from test_data_agent.core.privacy import LocalCategoryField
 from test_data_agent.core.settings import GenerationMode, OutputFormat
-from test_data_agent.generation.entity_generator import generate_dataset
+from test_data_agent.generation.entity_generator import _generate_dataset_candidates, generate_dataset
 from test_data_agent.generation.planner import infer_dataset_spec
+from test_data_agent.generation.tiled_generator import ENGINE_VERSION
 from test_data_agent.io.artifacts import (
     write_dataset_generation_artifacts,
     write_dataset_profile_artifact,
@@ -47,13 +49,18 @@ from test_data_agent.io.path_policy import (
     replace_path,
 )
 from test_data_agent.io.writers import write_dataset_rows, write_single_entity_rows
+from test_data_agent.io.streaming_csv import can_stream_csv, write_streaming_csv
 from test_data_agent.safety import (
     assert_no_csv_folder_source_rows,
     assert_no_profiled_csv_rows,
     assert_profile_safe,
 )
 from test_data_agent.validation import DatasetValidationReport, validate_dataset
-from test_data_agent.validation.reconciliation import GenerationValidationError, assert_generated_dataset_valid
+from test_data_agent.validation.reconciliation import (
+    GenerationValidationError,
+    _validate_generated_dataset,
+    assert_generated_dataset_valid,
+)
 
 
 BusinessRulesApplier = Callable[..., Any | None]
@@ -80,6 +87,7 @@ def generate_dataset_bundle(
     mode: str | None = None,
     invalid_ratio: float | None = None,
     business_rules_applier: BusinessRulesApplier | None = None,
+    streaming: ParallelGenerationPolicy | None = None,
 ) -> DatasetGenerationResult:
     effective_spec = spec.model_copy(deep=True)
     if mode is not None or invalid_ratio is not None:
@@ -94,7 +102,18 @@ def generate_dataset_bundle(
     if not effective_spec.entities:
         raise ValueError("dataset spec must contain at least one entity")
     effective_output_format = output_format or effective_spec.generation_settings.output_format
-    max_count = max_generation_count()
+    if streaming is not None and effective_output_format != OutputFormat.CSV:
+        raise ValueError("streaming generation requires CSV output")
+    use_streaming = streaming is not None and business_rules_applier is None and can_stream_csv(effective_spec)
+    combine_csv_validation = (
+        effective_output_format == OutputFormat.CSV
+        and effective_spec.generation_settings.mode == GenerationMode.VALID
+        and business_rules_applier is None
+    )
+    max_count = (
+        streaming.max_rows if use_streaming and streaming is not None and streaming.max_rows is not None
+        else max_generation_count()
+    )
     if count is not None:
         if count < 1:
             raise ValueError("count must be positive")
@@ -111,29 +130,52 @@ def generate_dataset_bundle(
     effective_spec.generation_settings.seed = effective_seed
     effective_spec.generation_settings.output_format = effective_output_format
 
-    budget = prepare_generation_budget(effective_spec, output_folder)
-    rows_by_entity = generate_dataset(effective_spec, seed=effective_seed, budget=budget)
-    budget.check("dataset generation")
-    business_report = (
-        invoke_business_rules_applier(
-            business_rules_applier,
-            rows_by_entity,
-            effective_seed,
-            effective_spec,
+    rows_by_entity: dict[str, list[dict[str, Any]]] = {}
+    business_report = None
+    report: DatasetValidationReport | None = None
+    if use_streaming:
+        # Streaming enforces actual bytes incrementally instead of a full-dataset estimate.
+        enforce_output_capacity(output_folder.parent)
+        budget = GenerationBudget()
+    else:
+        budget = prepare_generation_budget(effective_spec, output_folder)
+        generator = _generate_dataset_candidates if combine_csv_validation else generate_dataset
+        rows_by_entity = generator(effective_spec, seed=effective_seed, budget=budget)
+        budget.check("dataset generation")
+        business_report = (
+            invoke_business_rules_applier(
+                business_rules_applier,
+                rows_by_entity,
+                effective_seed,
+                effective_spec,
+            )
+            if business_rules_applier is not None
+            else None
         )
-        if business_rules_applier is not None
-        else None
-    )
-    budget.check("business rule application")
-    assert_generated_dataset_valid(rows_by_entity, effective_spec)
-    assert_business_report_valid(business_report, effective_spec.generation_settings.mode)
+        budget.check("business rule application")
+        if combine_csv_validation:
+            report, _ = _validate_generated_dataset(rows_by_entity, effective_spec)
+        else:
+            assert_generated_dataset_valid(rows_by_entity, effective_spec)
+        assert_business_report_valid(business_report, effective_spec.generation_settings.mode)
     temp_folder = make_temp_output_folder(output_folder)
     temp_identity = path_identity(temp_folder)
     try:
-        write_dataset_rows(rows_by_entity, effective_output_format, temp_folder, spec=effective_spec)
-        budget.check("dataset export")
-        report = validate_dataset(rows_by_entity, effective_spec)
+        if use_streaming:
+            assert streaming is not None
+            report = write_streaming_csv(
+                effective_spec, output_folder=temp_folder, seed=effective_seed,
+                policy=streaming, budget=budget,
+            )
+            row_counts = {entity.name: entity.row_count for entity in effective_spec.entities}
+        else:
+            write_dataset_rows(rows_by_entity, effective_output_format, temp_folder, spec=effective_spec)
+            budget.check("dataset export")
+            if not combine_csv_validation:
+                report = validate_dataset(rows_by_entity, effective_spec)
+            row_counts = {name: len(rows) for name, rows in rows_by_entity.items()}
         budget.check("dataset validation")
+        assert report is not None
         generation_valid = report.valid and business_report_is_valid(
             business_report,
             effective_spec.generation_settings.mode,
@@ -142,7 +184,6 @@ def generate_dataset_bundle(
         write_dataset_validation_report(report, temp_folder)
         if business_report is not None:
             write_json_artifact(business_report, temp_folder / "business_validation_report.json")
-        row_counts = {name: len(rows) for name, rows in rows_by_entity.items()}
         write_generation_manifest(
             effective_spec,
             seed=effective_seed,
@@ -151,6 +192,7 @@ def generate_dataset_bundle(
             validation_valid=generation_valid,
             business_report=business_report,
             output_folder=temp_folder,
+            **({"generator_algorithm_version": ENGINE_VERSION} if use_streaming else {}),
         )
         enforce_output_folder_size(temp_folder)
         budget.check("artifact publication")
@@ -158,7 +200,6 @@ def generate_dataset_bundle(
     except BaseException:
         cleanup_failed_folder_publication(temp_folder, output_folder, temp_identity)
         raise
-    row_counts = {name: len(rows) for name, rows in rows_by_entity.items()}
     return DatasetGenerationResult(
         seed=effective_seed,
         output_format=effective_output_format,
@@ -179,6 +220,7 @@ def generate_dataset_artifacts(
     mode: str | None = None,
     invalid_ratio: float | None = None,
     business_rules_applier: BusinessRulesApplier | None = None,
+    streaming: ParallelGenerationPolicy | None = None,
 ) -> int:
     result = generate_dataset_bundle(
         spec,
@@ -189,6 +231,7 @@ def generate_dataset_artifacts(
         mode=mode,
         invalid_ratio=invalid_ratio,
         business_rules_applier=business_rules_applier,
+        **({"streaming": streaming} if streaming is not None else {}),
     )
     return 0 if result_is_valid(result) else 1
 

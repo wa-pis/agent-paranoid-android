@@ -1,8 +1,8 @@
 # Generation Contract Corrections
 
-These corrections are planned for `1.3.2rc1`, followed by stable `1.3.2` after
-candidate acceptance. Until public release verification completes, use the
-existing stable release for the published installation instructions.
+The baseline corrections below were introduced for `1.3.2`. They remain
+relevant when regenerating older fixtures. The current-checkout changes are
+listed separately and make no claim about a new published release.
 
 ## Changed Results
 
@@ -22,6 +22,21 @@ existing stable release for the published installation instructions.
 Regenerate affected fixtures and review resulting differences. A fixed seed
 remains reproducible within the recorded generator version and environment;
 it does not promise identical bytes across this upgrade.
+
+## Current Checkout: Validation Consistency
+
+Validation interprets CSV scalar values using the declared field types without
+mutating caller rows. Integer comparisons and integer sum/count calculations
+preserve precision, and malformed composite keys produce validation errors.
+Formula and aggregate calculations follow their combined dependencies; cycles
+and multiple calculations writing the same target fail before publication.
+Temporal and conditional repairs participate in that dependency graph. Static
+cycles are rejected even when an old sequence happened to converge (for example,
+opposing temporal repairs requiring both `a <= b` and `b <= a`). Replace such
+cycles with an acyclic specification; there is no fixed-point search.
+Previously accepted invalid datasets may now fail, and corrected calculation
+ordering may change generated values under the same seed. Revalidate affected
+artifacts and review regenerated fixtures.
 
 ## Publication And Validation
 
@@ -47,9 +62,10 @@ These checks detect recognizable sensitive strings using the existing synthetic
 namespace policy. They do not certify anonymity or prove that data has never
 come from a source. Keep the source-row checks and organization-specific review.
 
-The solver does not search for a solution to arbitrary interacting rules. If
-later temporal, conditional, or aggregate changes invalidate an earlier rule,
-the operation fails; revise the specification rather than consuming partial
-output. Numeric sampling remains uniform between configured bounds and foreign
-key assignment remains round-robin among non-null child rows. These are not
+The solver does not search for a solution to arbitrary interacting rules.
+Formula/aggregate dependency ordering does not resolve every interaction with
+temporal or conditional rules. If those changes invalidate another rule, the
+operation fails; revise the specification rather than consuming partial output.
+Numeric sampling remains uniform between configured bounds and foreign key
+assignment remains round-robin among non-null child rows. These are not
 claims of preserving correlations or source fan-out distributions.

@@ -21,6 +21,23 @@ This is a map of the codebase for the domain-agnostic generator.
 - `dataset.py`
   Top-level `DatasetProfile` and versioned `DatasetSpec` contract validation.
 
+- `privacy.py`
+  Conservative content classification, shared name words/risk and fixed signal
+  reasons. Bounded source-scalar checks protect category and numeric-summary
+  inputs; the raw generated-value API retains strict existing behavior. Signal
+  reasons carry no matched value.
+
+- `semantics.py`
+  Pure column semantic evidence and name-token resolution. Receives
+  signal reasons, retains counts only, requires context for weak semantics and
+  leaves privacy enforcement to the existing safety policy. Existing aggregate
+  adapters reuse the policy with validated weights and full non-null coverage.
+
+`safety.py` applies profile/spec safety below transports for every source label;
+source provenance cannot authorize exact sensitive numeric summaries. Legacy
+adapters suppress those summaries while retaining safe shape/mask/identifier
+metadata. Explicit reviewed specification scaling keeps its existing contract.
+
 ## Profiling
 
 `src/test_data_agent/profiling/`
@@ -28,11 +45,23 @@ This is a map of the codebase for the domain-agnostic generator.
 - `schema_profiler.py`
   Streams a folder of CSV files and infers entities, fields, primary-key
   candidates, null ratios, types, sensitivity, distributions, and
-  identifier-like columns without keeping the full dataset in memory.
+  identifier-like columns without keeping the full dataset in memory. Keeps
+  small distinct sets and hands an entity above 1,000,000 tracked fingerprints
+  to the optional DuckDB path without reopening the source.
+
+- `duckdb_distinct.py`
+  Owns the optional local exact-distinct I/O boundary: bounded lazy Arrow
+  batches of one-time keyed digests, fixed internal SQL, native deadlines,
+  private bounded spill and value-free cleanup/error handling. It receives no
+  source values or field names and returns only per-field counts.
+  Single-file, byte-snapshot and row-digest CSV entry points reuse this same
+  boundary and shared 1,000,000-fingerprint handoff default; they do not reopen
+  the source or retain the former single-file uniqueness ceiling.
 
 - `cache.py`
   Stores and loads safe profile JSON for large local CSV folders. The cache is
   metadata-only and keyed by file names, sizes, and modification times.
+  Current format 9 invalidates earlier sensitivity/name-risk inference.
 
 - `relationship_profiler.py`
   Infers parent/child relationships by checking whether child identifier values
@@ -53,6 +82,10 @@ This is a map of the codebase for the domain-agnostic generator.
   Generates synthetic rows per entity from distributions and seed, then runs
   post-solve privacy and type checks before returning a dataset.
 
+- `tiled_generator.py`
+  Generates fixed logical tiles with versioned RNG/Faker streams and absolute
+  row indices; worker scheduling does not own seed semantics.
+
 - `semantic_provider.py`
   Isolates optional synchronous semantic providers behind a fixed deadline,
   verifies same-request replay, and restricts string output to the
@@ -62,6 +95,42 @@ This is a map of the codebase for the domain-agnostic generator.
   Reconciles rows after initial generation:
   foreign keys, formulas, temporal ordering, conditional required fields, and
   aggregate mappings.
+
+## Parallel Generation Adapter
+
+`src/test_data_agent/adapters/parallel_generation.py` owns the explicit Python
+`generate_dataset_parallel` API and `ParallelGenerationPolicy`. It snapshots the
+specification, bounds workers/in-flight tiles/rows/cells/time, manages spawned
+processes and cancellation, then invokes existing global solving and validation.
+It returns a complete in-memory dataset and does not publish files or modify
+CLI/MCP approval or manifest contracts. See [parallel generation](how-to/parallel-generation.md).
+Its private ordered tile visitor is also used by the benchmark-only
+`scripts/streaming_generation.py`; consumers validate candidate batches before
+I/O. `src/test_data_agent/io/streaming_csv.py` also consumes that visitor for
+explicit eligible CSV bundle exports through `generate_dataset_bundle` and
+`generate --stream-csv`. It owns batch validation, global key/count checks and
+standard-library CSV writing; `io/workflows.py` retains atomic bundle publication
+and legacy fallback for relationships or business rules. No optional backend
+dependency, source-profile route or MCP execution route is introduced.
+
+Generation, validation and eligible explicit specification streaming depend on
+`DatasetSpec`, not the source adapter that inferred it. Source-profile,
+review/approval and MCP opt-in boundaries remain in place.
+
+## Source Adapter Evidence
+
+`adapters/csv_file.py`, `csv_folder.py`, `parquet_dataset.py`, `trino_profile.py`,
+`json_profile.py` and `legacy_profile.py` normalize supported inputs into common
+typed profiles/specifications. File/folder/snapshot CSV paths inspect streamed
+values; PostgreSQL/Trino table/query paths forward existing authorized aggregate
+evidence; Parquet uses only metadata and native Arrow type predicates. Missing
+content evidence is not replaced with additional row reads. Legacy and typed
+JSON use the same safety boundary, including custom source labels.
+
+Complete CSV counts carry `unique_ratio_kind: exact`; older single-CSV payloads
+default to `unspecified`. Legacy adaptation preserves the kind, and lower-bound
+counts cannot nominate primary keys or create fixed identifier pools. Only
+older non-exact CSV metadata retains its historical 99,999 censor treatment.
 
 ## Selective Transformation Preparation (Private)
 
@@ -156,6 +225,9 @@ explicit wildcard expansion, and source-free fingerprint. The paired
 `sql_query_profiling.py` and `sql_query_adapters.py` modules perform no-row
 derived schema inspection and aggregate-only virtual profile composition
 through the existing clients and budgets. They expose no query-row result.
+Query-source policy `1.1` binds sensitive input provenance to aliases and
+supported expressions, rejects unsafe local categories before value queries,
+and includes the policy version in the source-free fingerprint.
 
 ## Trino MCP
 
@@ -289,3 +361,11 @@ workflow.
 
 `tests/test_agent.py` covers the review-first agent workflow and confirms that
 planning does not write generated data.
+
+`tests/test_duckdb_profiling.py` and
+`tests/test_duckdb_distinct_security.py` cover complete-profile equivalence at
+the handoff and the keyed spill, deadline, failure and cleanup boundaries.
+
+`tests/test_privacy_semantic_accuracy.py` evaluates the independently labeled
+synthetic corpus in `tests/fixtures/privacy_semantic_accuracy.json`, separating
+semantic precision/recall from conservative privacy protection.

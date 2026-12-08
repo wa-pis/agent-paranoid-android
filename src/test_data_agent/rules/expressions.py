@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 import ast
+import math
 import operator
 from collections.abc import Callable
 from datetime import datetime
+from fractions import Fraction
 from typing import Any
 
 
@@ -24,17 +26,29 @@ MAX_EXPRESSION_CHARS = 1_024
 MAX_EXPRESSION_NODES = 128
 
 
-def comparable_number(value: Any) -> float | None:
+def comparable_number(value: Any) -> int | float | None:
+    if isinstance(value, int):
+        return value
+    if isinstance(value, str):
+        try:
+            return int(value)
+        except ValueError:
+            pass
     try:
-        return float(value)
-    except (TypeError, ValueError):
+        number = float(value)
+    except (TypeError, ValueError, OverflowError):
         return None
+    return number if math.isfinite(number) else None
 
 
-def numbers_close(actual: Any, expected: Any, tolerance: float) -> bool:
+def numbers_close(actual: Any, expected: Any, tolerance: float = 0.000001) -> bool:
     actual_number = comparable_number(actual)
     expected_number = comparable_number(expected)
-    return actual_number is not None and expected_number is not None and abs(actual_number - expected_number) <= tolerance
+    if actual_number is None or expected_number is None:
+        return False
+    if isinstance(actual_number, int) != isinstance(expected_number, int):
+        return abs(Fraction(actual_number) - Fraction(expected_number)) <= tolerance
+    return abs(actual_number - expected_number) <= tolerance
 
 
 def parse_datetime(value: Any) -> datetime | None:
@@ -48,10 +62,19 @@ def parse_datetime(value: Any) -> datetime | None:
         return None
 
 
-def aggregate(field: str, rows: list[dict[str, Any]]) -> float:
+def aggregate(field: str, rows: list[dict[str, Any]]) -> int | float:
     if field == "*":
-        return float(len(rows))
-    return sum(comparable_number(row.get(field)) or 0.0 for row in rows)
+        return len(rows)
+    total: int | float = 0
+    for row in rows:
+        value = row.get(field)
+        if value is None:
+            continue
+        number = comparable_number(value)
+        if number is None:
+            return math.nan
+        total += number
+    return total
 
 
 def safe_eval(expression: str, row: dict[str, Any]) -> Any:
@@ -140,7 +163,7 @@ def eval_node(node: ast.AST, row: dict[str, Any]) -> Any:
             field = expect_field_name(node.args[0])
             return aggregate(field, row.get("rows", []))
         if node.func.id == "count":
-            return float(len(row.get("rows", [])))
+            return len(row.get("rows", []))
     raise ValueError("unsupported expression")
 
 
