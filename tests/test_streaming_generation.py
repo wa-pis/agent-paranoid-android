@@ -296,6 +296,10 @@ def observed_duckdb(monkeypatch: pytest.MonkeyPatch):
             return self.connection.execute(sql, *args, **kwargs)
 
         def register(self, name, batch):
+            assert self.queries[0][0] == "SET enable_external_access = false"
+            assert self.connection.execute(
+                "SELECT current_setting('enable_external_access')"
+            ).fetchall() == [(False,)]
             if batch.num_rows and state.fail_at == "register":
                 raise duckdb.Error(CANARY)
             return self.connection.register(name, batch)
@@ -329,11 +333,12 @@ def test_duckdb_configuration_is_private_bounded_and_disables_external_access(
     assert record.closed
     assert record.config["memory_limit"] == "128MiB"
     assert record.config["threads"] == record.config["async_threads"] == "1"
-    for setting in ("enable_external_access", "autoinstall_known_extensions",
+    for setting in ("autoinstall_known_extensions",
                     "autoload_known_extensions", "python_enable_replacements"):
         assert record.config[setting] == "false"
     assert Path(record.config["temp_directory"]).parent == scratch
     queries = [sql for sql, _ in record.queries]
+    assert queries[0] == "SET enable_external_access = false"
     assert "SET enable_logging = false" in queries
     assert "SET max_temp_directory_size = '2GiB'" in queries
     assert any(sql == "SET max_execution_time = ?" and args[0][0] > 0

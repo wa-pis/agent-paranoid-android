@@ -87,6 +87,9 @@ def test_streaming_duckdb_consumes_lazy_input_once(
 
         def register(self, name, reader):
             assert produced_batches == 0
+            assert self.connection.execute(
+                "SELECT current_setting('enable_external_access')"
+            ).fetchall() == [(False,)]
             readers.append(reader)
             return self.connection.register(name, reader)
 

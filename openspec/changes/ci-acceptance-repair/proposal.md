@@ -18,6 +18,7 @@ false positives. These must be resolved before release-candidate acceptance.
 - Set DuckDB scratch configuration before disabling external access, and
   disable it before registering or consuming digests. Native constructor option
   iteration differs across platforms. Preserve all remaining backend controls.
+  Apply the same setup order to the two isolated benchmark-script connections.
 
 ## Compatibility
 

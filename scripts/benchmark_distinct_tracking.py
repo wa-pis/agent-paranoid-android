@@ -74,8 +74,12 @@ def run_worker(args: argparse.Namespace) -> dict[str, object]:
             "temp_directory": str(scratch / "spill"),
             "autoinstall_known_extensions": "false",
             "autoload_known_extensions": "false",
-            "enable_external_access": "false",
         })
+        try:
+            connection.execute("SET enable_external_access = false")
+        except BaseException:
+            connection.close()
+            raise
         connection.execute("SET max_temp_directory_size='4GiB'")
         connection.execute("SET preserve_insertion_order=false")
         if not streaming:

@@ -62,3 +62,10 @@ minimum-profiling job on native Linux AMD64, live Trino integration, CodeQL,
 secret-history scanning and documentation. Container builds and health checks
 passed before Trivy exposed the remaining base-package issues. Container
 acceptance remains pending the subsequent system-package update.
+
+The full Python matrix exposed the same constructor-order problem in the two
+benchmark-only connections (`streaming_generation` and
+`benchmark_distinct_tracking`). Both now disable access immediately after
+configuring scratch. Regression checks query the actual native access setting
+before registering the synthetic Arrow stream; no benchmark data is read
+before isolation. Historical benchmark measurements remain unchanged.
