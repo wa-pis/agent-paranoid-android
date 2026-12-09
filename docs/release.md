@@ -2,6 +2,10 @@
 
 Use this process before merging release candidates or creating tags.
 
+The [project-feedback handoff](development/project-feedback-review.md) records
+the proposed 1.8.2rc1 scope and remaining acceptance gates. It does not bump the
+package version, replace exact-commit approval or authorize publication.
+
 ## Versioned Documentation
 
 Follow [Publishing Documentation](development/documentation.md) for mike version

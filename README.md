@@ -16,6 +16,10 @@ for task guides, [offline downloads](docs/downloads.md), and
 See the [source/output matrix](docs/reference/source-output-matrix.md) for the
 common reviewed DatasetSpec, field types, settings and business-rule contract.
 
+Try the [three-table CSV and ETL example](examples/relational_csv/README.md).
+Review [performance evidence](docs/operations/performance.md) and its measured
+source boundaries before planning larger workloads.
+
 [Русская документация](docs/ru/index.md)
 
 ## Install And Try It

@@ -9,6 +9,7 @@ activate extensions or authorize a dataset.
 
 ## Releases And Migration
 
+- [Project-feedback review and proposed 1.8.2rc1 preparation](development/project-feedback-review.md)
 - [Stable 1.8.1 publication evidence](release-evidence-1.8.1.md)
 - [1.8.1rc1 container/documentation candidate evidence](release-evidence-1.8.1rc1.md)
 - [Stable 1.8.0 publication evidence](release-evidence-1.8.0.md)

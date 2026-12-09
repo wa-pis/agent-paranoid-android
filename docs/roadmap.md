@@ -11,6 +11,13 @@ stronger planning and recovery integrity. See the [release history](history.md).
 
 ## Now
 
+- Review the [project-feedback handoff](development/project-feedback-review.md)
+  against the current 1.8.1 baseline. The three-table onboarding/SQLite rehearsal
+  and bounded experiment drivers are prepared; historical 100k/1M/10M results
+  retain their older source identity and do not certify 1.8.1 capacity.
+  Independent security review and a participant ETL pilot remain open; use the
+  [review scope](operations/external-review.md) and
+  [pilot scorecard](getting-started/product-validation-pilot.md#pilot-scorecard).
 - Maintain [stable 1.8.1](1.8.1-release-status.md) while
   retaining released configurable inference, exact DECIMAL, reviewed
   transformation and scalable generation contracts. The

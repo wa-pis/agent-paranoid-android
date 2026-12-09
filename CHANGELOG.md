@@ -4,6 +4,12 @@ All notable changes to this project are documented here.
 
 ## Unreleased
 
+### Added
+
+- Extend the fictional relational CSV example to customers, orders and order
+  items, with an in-memory SQLite ETL rehearsal that checks relationships,
+  calculated totals and temporal constraints using generated data only.
+
 ## [1.8.1] - 2026-11-30
 
 Promotes the [publicly verified 1.8.1rc1](docs/release-evidence-1.8.1rc1.md)

@@ -500,6 +500,8 @@ def test_completed_openspec_changes_are_archived_and_baselined() -> None:
         "artifact-integrity-refactor",
         "port-local-improvements-1-7-1",
         "corrective-release-1-8-1",
+        "project-evidence-and-onboarding",
+        "bounded-capacity-evidence",
     } == active
 
     for change_id, capability in (
