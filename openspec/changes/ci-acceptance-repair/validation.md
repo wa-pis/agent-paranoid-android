@@ -41,8 +41,11 @@ constructed synthetic test string and prose. No path, rule or commit range was
 excluded. Existing inventory and benchmark files remain historical snapshots;
 they do not fingerprint this repair or constitute an independent audit.
 
-PCRE2 installation now selects the available Bookworm revision and explicitly
-checks the existing fixed floor. Trivy remains enabled. Both database query
+PCRE2 installation selects the available Bookworm revision and explicitly
+checks the existing fixed floor. The first repaired build then reached Trivy,
+which reported fixed issues in apt, libpam-modules, libssl3, libzstd1, openssl,
+perl-base and zlib1g. Builds now apply available Bookworm updates to all installed
+base packages. No scanner exclusions were added. Both database query
 examples now assert policy 1.1; the Trino integration test already expects it.
 
 ## Final acceptance
@@ -53,3 +56,9 @@ OpenSpec validation passed all 42 items. Exact-commit remote reruns must pass
 before acceptance.
 Remote results are recorded after pushing this repair. No release, tag,
 deployment or publication is authorized by this validation record.
+
+Commit `cfd184e8cbb3a09bf10c63528f6c6218920e732e` passed the remote
+minimum-profiling job on native Linux AMD64, live Trino integration, CodeQL,
+secret-history scanning and documentation. Container builds and health checks
+passed before Trivy exposed the remaining base-package issues. Container
+acceptance remains pending the subsequent system-package update.

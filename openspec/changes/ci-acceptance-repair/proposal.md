@@ -9,7 +9,9 @@ false positives. These must be resolved before release-candidate acceptance.
 ## What changes
 
 - Refresh only the six dependency packages reported by the hash-locked audit.
-- Accept newer PCRE2 security revisions while retaining the fixed version floor.
+- Apply available Bookworm updates to installed base-image packages, retaining
+  the PCRE2 fixed version floor. A second scan exposed fixed base-package issues
+  beyond PCRE2 after builds resumed.
 - Align both database query examples with source policy 1.1.
 - Ignore only eight reviewed historical scanner fingerprints; annotate the
   synthetic fixture inline. Keep all scanner rules and history scanning enabled.

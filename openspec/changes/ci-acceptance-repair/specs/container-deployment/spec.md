@@ -4,7 +4,8 @@
 
 Runtime image builds SHALL accept available newer Bookworm security revisions
 of PCRE2 while enforcing the fixed minimum version and retaining vulnerability
-scanning without package exclusions.
+scanning without package exclusions. Builds SHALL apply available Bookworm
+updates to installed base-image packages before scanning.
 
 #### Scenario: An older fixed revision leaves the package repository
 

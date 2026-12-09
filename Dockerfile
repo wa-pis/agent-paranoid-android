@@ -32,9 +32,9 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 
 FROM ${PYTHON_IMAGE} AS runtime-base
 
-# Accept newer Bookworm security revisions while enforcing the fixed floor.
+# Apply available Bookworm security fixes to the pinned base before scanning.
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends --only-upgrade libpcre2-8-0 \
+    && apt-get upgrade -y --no-install-recommends \
     && dpkg --compare-versions "$(dpkg-query -W -f='${Version}' libpcre2-8-0)" ge 10.42-1+deb12u1 \
     && rm -rf /var/lib/apt/lists/*
 

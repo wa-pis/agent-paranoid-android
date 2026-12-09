@@ -36,7 +36,8 @@ Treat these privacy-adjacent changes as release-candidate work.
 PR container scanning found release-blocking PCRE2 vulnerabilities inherited
 from the pinned Python Bookworm base. All three runtime targets install the
 fixed Debian package `libpcre2-8-0` from the configured Bookworm repositories
-and verify a minimum version of `10.42-1+deb12u1` at build time. Newer security
+and verify a minimum version of `10.42-1+deb12u1` at build time. Builds also apply
+available Bookworm updates to the other installed base packages. Newer security
 revisions remain accepted after older revisions leave those repositories.
 Trivy remains enabled without exclusions. APT indexes are removed
 in the same layer. Container CI must build, smoke-test and scan this change

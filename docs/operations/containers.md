@@ -3,6 +3,12 @@
 Container images are an optional deployment path for isolated CLI and MCP
 workers. PyPI remains the normal installation path for local Python use.
 
+Builds pin the Python base-image digest, then apply available Bookworm updates
+to installed system packages. The PCRE2 fixed-version floor and release-blocking
+Trivy scan remain enforced. Repository updates can therefore change package
+versions between builds; the pinned base alone does not promise identical
+image bytes.
+
 ## Published Images
 
 | Image | Entrypoint | Installed surface |
