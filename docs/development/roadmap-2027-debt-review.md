@@ -81,3 +81,22 @@ proposal rather than treating a progress note as refactor approval.
 existing architecture, public-contract and documentation gates. Ruff, focused
 mypy, strict MkDocs and all **34** active/baseline OpenSpec items passed.
 These are local evidence; the next draft PR records its own CI separately.
+
+
+## Next bounded change: workspace resolver
+
+PR #741 merged as `08fb87c57d6d4f7c04c709c3345f1d3c77e9b2bd` after independent
+technical review of `3a6affd9e3818f992e766a220459e90d86746a65` and 51 successful
+checks (5 conditional skips). The merge tree matches that reviewed head.
+
+The active OpenSpec change `extract-workspace-path-policy` proposes moving the
+shared resolver below MCP composition while keeping operator-selected workspace
+authority separate from requested session roots. Investigation found 27 direct
+resolver calls and two runtime session-construction sites. Existing fictional
+MCP/session/workflow/architecture/activation regressions pass (121 tests). Ten
+additional characterization cases cover root refusal, traversal, symlinks,
+helper flags, value-free error identity and dynamic wrapper configuration.
+
+This step adds a proposal and tests only. Runtime extraction, exact-SHA review
+and baseline reconciliation remain open. Session budget coupling is separate
+debt; no public registration, dataset authorization or release changes follow.
