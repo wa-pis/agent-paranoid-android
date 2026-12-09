@@ -127,3 +127,13 @@ fictional regression cases reproduced acceptance at wrapper, helper and session
 construction boundaries. The resolver now rejects any canonicalization that
 differs from the already selected trusted root. Exact-source re-review and final
 gates apply to the corrected commit, not the rejected initial candidate.
+
+
+Corrected implementation evidence (`d6fe9b97bee6b65f12dff4c78921b91ff063770f`):
+6327 tests passed, 25 conditional/environment-dependent tests skipped; coverage
+92.29% passed the 85% gate. Fictional controlling-TTY tests ran with local PTY
+access; no real approvals were issued. Independent technical/safety review
+approved that complete runtime/policy SHA after the root-retarget fix, with
+113 focused and 59 contract/MCP tests passing (6 conditional skips). This is an
+agent review, not human acceptance or authorization of a dataset. Final delivery
+metadata and remote CI are recorded in the implementation PR.
