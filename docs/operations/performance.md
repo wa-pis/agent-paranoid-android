@@ -5,7 +5,7 @@ dependencies and host. These are local experiments, not capacity guarantees or
 independent competitive benchmarks. All workloads use fictional specifications;
 no database, source rows or external AI service is needed.
 
-All measurements below were collected on the historical 1.5.0-based development
+The historical measurements below were collected on the 1.5.0-based development
 checkout preserved at `fcd2790b`. They are not measurements of stable 1.8.1 or
 the new main-based review branch. Ported drivers have fresh correctness checks;
 new performance claims require new measurements. See the
@@ -111,3 +111,44 @@ with artifact audits, cleanup and identical within-engine CSV hashes. The
 [raw smoke report](https://github.com/wa-pis/agent-paranoid-android/blob/fcd2790b7b78cb9e79df33d5a4fc5de3ee7f3ed4/openspec/changes/project-evidence-and-onboarding/smoke-results.json)
 records environment and source fingerprints. This verifies the harness on the
 local development tree; its small workload is not a throughput or scale claim.
+
+
+## 2027 Roadmap: Current-Source Smoke
+
+On 2026-12-09, clean development commit
+`bac0a60644785540a1e1e8a154ebe7be2366dd4e` passed six bounded smoke runs:
+
+| Workload | Repeats | API time range | Verification |
+| --- | ---: | --- | --- |
+| 1,000 rows × 25 fields, legacy CSV | 2 | 0.07599–0.07603 s | Full artifact audit, identical repeated CSV bytes, scratch removed |
+| 1,000 rows × 25 fields, four-worker tiled CSV | 2 | 0.31144–0.31215 s | Full artifact audit, identical repeated CSV bytes, scratch removed |
+| 1,000 rows per entity, customers/orders/order_items | 2 | 0.49771–0.50225 s | Saved-row rules/FKs, broken-formula rejection, hashes, permissions and cleanup |
+
+Raw reports: [CSV](../development/evidence/2027-smoke-csv.json) and
+[relational](../development/evidence/2027-smoke-relational.json). They retain
+source fingerprints, dependencies, budgets and outcomes. Only machine-specific
+interpreter and temporary-root locations are replaced with placeholders. Python
+3.13.14 and 14 logical CPUs were reported on macOS ARM64; 43 GiB free disk was
+observed before measurement. Installed package metadata is 1.8.2rc1; these runs
+measure the recorded development sources, not a new release artifact.
+
+The first CSV invocation could not start because the execution sandbox denied
+`ps`, before a report or workload was created. It is an environment-admission
+failure, not a generator failure. The successful invocation allowed the existing
+process-statistics collector without changing the harness or runtime budgets.
+
+CSV sampled process-tree peaks were at most 74,792,960 / 387,481,600 bytes for
+legacy / tiled CSV. Relational RSS uses serial process high-water measurement
+including preparation/audit and is not directly comparable. Sampled RSS is not
+a hard memory cap; brief peaks may be missed and shared pages counted repeatedly.
+At this small size worker startup dominates; these times are not capacity,
+speedup, regression or external-pilot evidence. No 100k/1M/10M rerun is claimed.
+The historical reports above remain unchanged.
+
+```sh
+python scripts/benchmark_public_csv.py --rows 1000 --repeats 2 --output /tmp/apa-current-csv.json
+python scripts/benchmark_relational_csv.py --rows 1000 --repeats 2 --output /tmp/apa-current-relational.json
+```
+
+Use new report paths, enabled assertions and system process statistics. Preserve
+failed or budget-rejected attempts; review available disk/RSS before larger runs.

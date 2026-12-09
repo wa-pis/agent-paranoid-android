@@ -13,3 +13,7 @@ ac7f76f9a435c3c5f637b3940ee0ff782b1eddc8:openspec/changes/selective-source-trans
 b9703784ee5c30a2e6964045a000b1fe2ca47a39:openspec/changes/port-local-improvements-1-7-1/final-runtime-policy.json:generic-api-key:162
 # Fixed fictional detector input; no credential or external-service consumer.
 47543ce3e1703a351ea653ba221e3bcb1103c8ca:tests/test_privacy_detector_equivalence.py:generic-api-key:136
+
+# Verified SHA-256 of tracked trino_auth.py in immutable smoke source inventories.
+972ff801a5473692237acbfd033837a462e5c33f:docs/development/evidence/2027-smoke-relational.json:generic-api-key:187
+972ff801a5473692237acbfd033837a462e5c33f:docs/development/evidence/2027-smoke-csv.json:generic-api-key:194

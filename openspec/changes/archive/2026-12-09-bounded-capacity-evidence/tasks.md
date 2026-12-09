@@ -26,3 +26,9 @@
 
 - [x] Pass the full suite/coverage gate after the OpenSpec documentation correction and final harness changes.
 - [x] Pass focused lint/type checks, strict documentation and both OpenSpec validations.
+
+
+## Current-source roadmap follow-up (2026-12-09)
+
+- [x] Run bounded public CSV and relational harness smoke on clean `bac0a6064`.
+- [x] Retain source hashes, outcomes, admission failure and measurement limits in `docs/operations/performance.md`; historical experiments remain unchanged.
