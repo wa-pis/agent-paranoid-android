@@ -210,17 +210,19 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Release candidate / not stable</strong> · Package 1.8.2rc1
   <br>Package source a05609d476872f9cd2f40a85863e0317792df1f1
-  <br>Documentation a05609d476872f9cd2f40a85863e0317792df1f1
+  <br>Documentation 7eeab54a1e5b308b0ffe4e579604d01ab83fb4a2
   <br><a href="../../../versions/stable/">Stable version selector</a> · <a href="../downloads/">Downloads</a>
 </aside>
 
 
 
                 <h1 id="182rc1-release-status">1.8.2rc1 release status<a class="headerlink" href="#182rc1-release-status" title="Permanent link">&para;</a></h1>
-<p>Status on 2026-12-09: candidate preparation, not publication or acceptance.
-Stable <strong>1.8.1 remains recommended</strong>. The owner requested review of PR #738
-and preparation of this candidate. See the <a href="../development/pr-738-review/">review</a>
-and <a href="../development/project-feedback-review/">feedback handoff</a>.</p>
+<p>Published and publicly verified on GitHub, PyPI and all three signed
+multi-platform GHCR targets on 2026-12-09. All <strong>13/13 artifacts-scope public
+acceptance jobs passed</strong>, with no skips or failures. See
+<a href="../release-evidence-1.8.2rc1/">exact-source reviews, gates, hashes and image digests</a>.
+Stable <strong>1.8.1 remains recommended</strong>. A later stable 1.8.2 requires separate
+acceptance; the roadmap does not authorize promotion.</p>
 <h2 id="scope">Scope<a class="headerlink" href="#scope" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Fictional customers/orders/order_items example, generated-row verification
@@ -235,24 +237,19 @@ Locked third-party dependencies and application behavior remain unchanged;
 only the Python version constant changes in production source. Source-row,
 privacy, read-only SQL, approval, seed and transformation boundaries remain.
 The ETL rehearsal is not a participant pilot or external database adapter.</p>
-<h2 id="acceptance-gates">Acceptance gates<a class="headerlink" href="#acceptance-gates" title="Permanent link">&para;</a></h2>
-<ul>
-<li>[x] Review PR #738 at 8894b2324; correct the missing security changelog entry.</li>
-<li>[x] Prepare version metadata, Beta classifier, changelog, OpenSpec and guidance.</li>
-<li>[ ] Pass renewed CI, Security, Documentation and Containers on final candidate.</li>
-<li>[ ] Pass no-publish Ubuntu artifact preflight; retain exact wheel/sdist hashes.</li>
-<li>[ ] Obtain independent technical AI review on the final immutable source
-  and artifact bytes; self-review is not that approval.</li>
-<li>[ ] Merge the reviewed preparation and repeat all required gates on exact main.</li>
-<li>[ ] Record approvals/findings and artifact hashes in signed acceptance.</li>
-<li>[ ] Only after acceptance, authorize the exact commit and push its signed tag.</li>
-<li>[ ] Verify public GitHub/PyPI distributions and all signed amd64/ARM64 images.</li>
-</ul>
-<p>Candidate guidance belongs at <code>versions/1.8.2rc1/</code> after the reviewed docs build;
-root and stable catalog retain 1.8.1. Never advance <code>docs/releases.json</code> merely
-because candidate metadata exists. A future stable promotion requires separate
-acceptance. This preparation does not tag, publish, merge, approve a dataset or
-change the release approval variable.</p>
+<h2 id="acceptance">Acceptance<a class="headerlink" href="#acceptance" title="Permanent link">&para;</a></h2>
+<p>Signed <code>v1.8.2rc1</code> identifies exact main
+<code>a05609d476872f9cd2f40a85863e0317792df1f1</code>. Separate independent technical AI
+source and artifact reviews approved this identity with explicit limits.
+Fresh CI, Security, Documentation, Containers and Ubuntu preflight passed;
+the signed acceptance manifest binds these gates, approvals and artifact hashes.
+GitHub/PyPI publication and all three image publications passed. Public
+artifacts-scope verification then passed 13/13 jobs.</p>
+<p>Candidate guidance belongs at <code>versions/1.8.2rc1/</code>; root and stable catalog retain
+1.8.1. The main Documentation workflow publishes and verifies candidate EN/RU
+pages and exports. Later documentation revisions record their own source and
+must not be presented as the release-era snapshot or a new package acceptance.
+Publication does not approve a dataset or activate a new transformation route.</p>
 <h2 id="remaining-external-evidence">Remaining external evidence<a class="headerlink" href="#remaining-external-evidence" title="Permanent link">&para;</a></h2>
 <p>Independent human security audit, real participant ETL pilot, independent
 competitor comparison and large relational capacity remain open. No enterprise

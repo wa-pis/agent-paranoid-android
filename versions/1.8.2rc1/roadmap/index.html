@@ -151,6 +151,18 @@
     <ul class="current">
     <li class="toctree-l2"><a class="reference internal" href="#now">Now</a>
     </li>
+    <li class="toctree-l2"><a class="reference internal" href="#2027-product-direction">2027 Product Direction</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#delivery-order-and-exit-criteria">Delivery Order And Exit Criteria</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#next-30-days-2026-12-09-to-2027-01-08">Next 30 Days: 2026-12-09 To 2027-01-08</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#capability-and-scale-backlog">Capability And Scale Backlog</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#reliability-effort-and-product-measures">Reliability, Effort And Product Measures</a>
+    </li>
+        </ul>
+    </li>
     <li class="toctree-l2"><a class="reference internal" href="#next">Next</a>
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#later">Later</a>
@@ -219,7 +231,7 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Release candidate / not stable</strong> · Package 1.8.2rc1
   <br>Package source a05609d476872f9cd2f40a85863e0317792df1f1
-  <br>Documentation a05609d476872f9cd2f40a85863e0317792df1f1
+  <br>Documentation 7eeab54a1e5b308b0ffe4e579604d01ab83fb4a2
   <br><a href="../../../versions/stable/">Stable version selector</a> · <a href="../downloads/">Downloads</a>
 </aside>
 
@@ -227,20 +239,22 @@
 
                 <h1 id="roadmap">Roadmap<a class="headerlink" href="#roadmap" title="Permanent link">&para;</a></h1>
 <p>English · <a href="../ru/roadmap/">Русский</a></p>
-<p>These are directions, not committed dates. The <a href="../release-evidence-1.7.1/">1.7.1 corrective release</a>
-shipped the CLI and MCP inference fixes. Stable <a href="../release-evidence-1.7.0/">1.7.0</a>
-is published and publicly verified. It includes capacity forecasts, bounded
-generation for independent and eligible linked tables, CPython 3.15,
-configurable inference with evidence, generator MCP Parquet profiling, and
-stronger planning and recovery integrity. See the <a href="../history/">release history</a>.</p>
+<p>These are directions, not committed dates. Stable <a href="../1.8.1-release-status/">1.8.1</a>
+remains recommended. <a href="../1.8.2rc1-release-status/">1.8.2rc1</a> packages relational
+onboarding and container security updates as a separate preview.
+Released capabilities include bounded parallel/streaming generation, capacity
+forecasts, CPython 3.11–3.15, MCP, configurable inference and shared profiling
+privacy. See the <a href="../history/">release history</a> and supported scope before
+planning new features.</p>
 <h2 id="now">Now<a class="headerlink" href="#now" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Review the <a href="../development/project-feedback-review/">project-feedback handoff</a>
-  against the current 1.8.1 baseline. The three-table onboarding/SQLite rehearsal
-  and bounded experiment drivers are prepared; historical 100k/1M/10M results
-  retain their older source identity and do not certify 1.8.1 capacity.
-  Independent security review and a participant ETL pilot remain open; use the
-  <a href="../operations/external-review/">review scope</a> and
+<li>Use the three-table onboarding/SQLite rehearsal from
+  <a href="../development/project-feedback-review/">the feedback handoff</a> and track
+  <a href="../1.8.2rc1-release-status/">1.8.2rc1 acceptance</a> separately from a future stable
+  1.8.2 decision. Historical 100k/1M/10M results retain their original source
+  identity; they do not certify current-release capacity. Independent technical
+  AI reviews are recorded in the PR; a human security audit and participant ETL
+  pilot remain open. Use the <a href="../operations/external-review/">review scope</a> and
   <a href="../getting-started/product-validation-pilot/#pilot-scorecard">pilot scorecard</a>.</li>
 <li>Maintain <a href="../1.8.1-release-status/">stable 1.8.1</a> while
   retaining released configurable inference, exact DECIMAL, reviewed
@@ -267,6 +281,160 @@ stronger planning and recovery integrity. See the <a href="../history/">release 
 <li>Address confirmed client defects, migration feedback and dependency maintenance.</li>
 <li>Monitor source/output consistency, portable business rules and MCP permissions.</li>
 </ul>
+<h2 id="2027-product-direction">2027 Product Direction<a class="headerlink" href="#2027-product-direction" title="Permanent link">&para;</a></h2>
+<p>Reviewed on 2026-12-09 against the release evidence, public stability map,
+source/output matrix and pilot guide. Focus on useful, deterministic test data
+for developers, data engineers and AI clients. Enterprise adoption is an aim,
+not an audited product status. Keep the local deterministic core independent
+of AI providers; AI remains an optional advisor.</p>
+<p>The supplied strategy is planning input, not a feature specification or release
+approval. Dates, version numbers and targets below are provisional for one
+maintainer with AI assistance; funding and external participant availability
+are unconfirmed. Prefer pilot results and repeat use over stars or feature count.</p>
+<h3 id="delivery-order-and-exit-criteria">Delivery Order And Exit Criteria<a class="headerlink" href="#delivery-order-and-exit-criteria" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Window</th>
+<th>Proposed line</th>
+<th>Outcome and evidence required</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>December 2026–March 2027</td>
+<td>1.8.x</td>
+<td>Close candidate/stable acceptance separately, triage active OpenSpec changes, fix confirmed client defects and retain signed/public artifact verification. A stable release needs no known blocking defect or confirmed unremediated critical vulnerability in supported routes.</td>
+</tr>
+<tr>
+<td>January–June 2027</td>
+<td>1.9.x</td>
+<td>Validate onboarding and schema-only demand with pilots. Target a first useful validated dataset in under 15 minutes on the standard fictional scenario; record timing, help and actual client version.</td>
+</tr>
+<tr>
+<td>April–September 2027</td>
+<td>1.10.x</td>
+<td>Measure current-source linked-table/business-rule workloads and resource forecast error before widening supported limits.</td>
+</tr>
+<tr>
+<td>July–December 2027</td>
+<td>1.x or 2.0 candidate</td>
+<td>Complete independent human audit and compatibility review. Use 2.0 only for necessary incompatible public-contract changes, with migration guidance; a calendar or enterprise label alone does not justify it.</td>
+</tr>
+</tbody>
+</table>
+<p>Release windows overlap because maintenance continues. Each release still needs
+its own OpenSpec scope, executable checks, exact-source independent review and
+artifact acceptance. No new source access or transformation activation follows
+from this roadmap.</p>
+<h3 id="next-30-days-2026-12-09-to-2027-01-08">Next 30 Days: 2026-12-09 To 2027-01-08<a class="headerlink" href="#next-30-days-2026-12-09-to-2027-01-08" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>P0 — release evidence:</strong> use <a href="../release-evidence-1.8.2rc1/">verified 1.8.2rc1 evidence</a>
+  before a separate stable 1.8.2 decision; retain the stable 1.8.1 recommendation.</li>
+<li><strong>P0 — reconcile work:</strong> inventory top-level active OpenSpec proposals and
+  distinguish shipped-but-unarchived work, unresolved evidence and proposed
+  capabilities. Archive only after baseline/spec reconciliation. Keep a debt
+  register with impact, owner, evidence and revisit trigger; inspect architecture
+  cycles, public API boundaries, duplicated adapter logic and measured hotspots.
+  Use the existing <a href="../reference/stability/">stability map</a>,
+  <a href="../reference/application-boundaries/">application boundaries</a> and
+  <a href="../operations/repository-footprint/">repository footprint diagnosis</a>.</li>
+<li><strong>P1 — pilot usefulness:</strong> use the existing three-table/SQLite rehearsal,
+  clean-environment installation and <a href="../getting-started/product-validation-pilot/#pilot-scorecard">pilot scorecard</a>.
+  Recruit external participants; record failed attempts and required help. A
+  maintainer-run demo is not a participant pilot. Prioritize recurring errors.</li>
+<li><strong>P1 — one scenario first:</strong> propose a bounded fictional banking scenario
+  with accounts, transactions and balance checks. Require a reviewed DatasetSpec,
+  structured rules, expected validation and seeded launcher. Add e-commerce,
+  warehouse/SCD2, telecom and ERP scenarios only when useful to actual pilots.</li>
+<li><strong>P1 — fresh measurements:</strong> smoke-test the current harness, then select an
+  affordable current-source benchmark after reviewing resource/disk limits.
+  Retain failures and budget refusals; do not relabel historical 100k/1M/10M
+  evidence as current capacity. Use <a href="../operations/performance/">the evidence register</a>.</li>
+<li><strong>P2 — next minor proposal:</strong> scope SQL DDL and JSON Schema import as local,
+  metadata-only parsers, without executing SQL or connecting to a source. Record
+  supported dialect/schema subsets, unsupported constructs, limits and mapping
+  to DatasetSpec before implementation. SQL query files, SQL output and the
+  DatasetSpec JSON Schema are not generic DDL/JSON Schema importers.</li>
+<li><strong>P2 — explain and validate:</strong> draft a practical article/demo and collect
+  feedback before publishing or submitting directory listings. Improve README
+  positioning using measured outcomes, not enterprise or anonymity claims.</li>
+</ul>
+<h3 id="capability-and-scale-backlog">Capability And Scale Backlog<a class="headerlink" href="#capability-and-scale-backlog" title="Permanent link">&para;</a></h3>
+<p>SQL DDL and JSON Schema import are first candidates for usability work; ORM
+models and dbt schema.yml follow confirmed demand. OpenAPI, registry/diff tools
+and a plugin SDK require concrete integration cases. REST, a Web UI and
+remote/distributed generation are deferred until demand justifies their attack
+surface and operating cost. Existing CLI/Python/MCP adapters must keep shared
+safety, generation and validation semantics.</p>
+<p>Research target matrix, <strong>not supported capacity or a benchmark result</strong>. Rows
+mean total generated rows across the dataset; each proposal must also state
+per-entity counts, relationship shape, rules and output format.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Total rows</th>
+<th style="text-align: right;">Fields per row</th>
+<th style="text-align: right;">Tables</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">10,000</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">1</td>
+<td>Candidate smoke workload</td>
+</tr>
+<tr>
+<td style="text-align: right;">100,000</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">5</td>
+<td>Proposed relational workload</td>
+</tr>
+<tr>
+<td style="text-align: right;">1,000,000</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">10</td>
+<td>Proposed bounded scale workload</td>
+</tr>
+<tr>
+<td style="text-align: right;">10,000,000</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">20</td>
+<td>Research; review resources first</td>
+</tr>
+<tr>
+<td style="text-align: right;">100,000,000</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">50</td>
+<td>Exploratory only; not a release condition</td>
+</tr>
+</tbody>
+</table>
+<p>Record hardware, exact source/artifacts, seed/workers, profile/generate/validate
+wall times, process-tree RSS method, output/scratch bytes and forecast error.
+Use hard limits where available and state sampled-RSS limitations. Reject an
+unsupported or unaffordable case instead of silently increasing runtime budgets.
+Cycles, shared/composite PK/FK, global streaming rules, Parquet optimization and
+Windows scalability each need explicit bounded contracts and determinism,
+resource and integrity tests. Distributed generation remains low priority.</p>
+<h3 id="reliability-effort-and-product-measures">Reliability, Effort And Product Measures<a class="headerlink" href="#reliability-effort-and-product-measures" title="Permanent link">&para;</a></h3>
+<p>Maintain threat-model boundaries and regression tests for SQL/allowlist,
+filesystem, MCP/metadata injection, disclosure, parsers and resource exhaustion.
+Schedule a human audit when a reviewer and budget are secured; AI reviews and
+CI do not count as that audit. Measure PII false-positive/false-negative rates
+on approved fictional corpora with stated labels and limits. Formal privacy,
+re-identification guarantees and differential privacy remain separate research.</p>
+<p>Indicative effort split: reliability/security 25%, pilots/workflows 25%,
+performance 20%, new features 15%, communication/community 15%. Rebalance from
+actual maintenance cost and pilot evidence; these percentages are not staffing
+or funding commitments.</p>
+<p>Proposed 2027 targets: 5–10 external pilots, three repeat-using teams, five
+reviewed fictional scenarios, one independent human audit and at least 90%
+release coverage. Baseline adoption and scenario totals are not established;
+create a dated evidence register before claiming progress. 100 stars/10 forks
+are secondary outreach aspirations, not release gates or evidence of adoption.</p>
 <h2 id="next">Next<a class="headerlink" href="#next" title="Permanent link">&para;</a></h2>
 <ul>
 <li>
