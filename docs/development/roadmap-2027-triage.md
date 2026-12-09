@@ -17,7 +17,7 @@ checklist line; read the original document for continuations. Evidence filenames
 are discovery hints, not verification of their contents. An all-checked checklist
 means **baseline review required**, never automatic acceptance or archive authority.
 
-## Disposition and next actions
+## Initial disposition (before baseline reconciliation)
 
 | Changes | Impact / disposition | Next action and evidence | Owner / revisit condition |
 | --- | --- | --- | --- |
@@ -43,7 +43,7 @@ bounded proposed change before implementation.
 | Performance | Historical timings mistaken for current capacity | Resource-admitted current harness smoke, SHA/seed/budget/results including failures | Next benchmark pass; no limit increases inferred from smoke |
 
 No new source access, dataset approval, external outreach or public activation is
-part of this inventory. No change has been archived in this pass. The [banking scenario](https://github.com/wa-pis/agent-paranoid-android/tree/main/examples/banking)
+part of this inventory. Six confirmed-complete changes were subsequently [reconciled with baseline and archived](roadmap-2027-archive-review.md); external evidence tasks remain open. The [banking scenario](https://github.com/wa-pis/agent-paranoid-android/tree/main/examples/banking)
 is implemented as a separate P1 slice with fictional inputs and saved-row checks.
 The [current-source smoke](../operations/performance.md#2027-roadmap-current-source-smoke)
 records six successful bounded runs on `bac0a6064`. Larger resource-admitted
