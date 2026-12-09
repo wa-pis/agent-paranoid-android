@@ -36,3 +36,11 @@ def test_missing_or_empty_task_metadata_never_looks_complete(tmp_path):
     row, = inventory(tmp_path)
     assert row.missing_documents == ("proposal.md",)
     assert row.disposition == "incomplete-metadata"
+
+
+def test_shorter_fence_inside_example_cannot_hide_actual_open_work(tmp_path):
+    change(tmp_path, "pending", "````md\n```python\n- [x] Example\n````\n- [ ] Actual work\n")
+    row, = inventory(tmp_path)
+    assert row.completed == 0
+    assert row.open_tasks == ("Actual work",)
+    assert row.disposition == "open-work-or-evidence"

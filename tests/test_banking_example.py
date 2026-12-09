@@ -2,6 +2,7 @@
 import csv
 from decimal import Decimal
 from pathlib import Path
+from types import SimpleNamespace
 import subprocess
 import sys
 
@@ -28,8 +29,10 @@ def test_banking_saved_rows_are_exact_and_reproducible(tmp_path):
     assert (first / "accounts.csv").read_bytes() == before
 
 
-@pytest.mark.parametrize("mutation", ["balance", "orphan", "amount", "duplicate", "count"])
-def test_banking_rejects_corrupted_saved_rows(tmp_path, mutation):
+@pytest.mark.parametrize(("mutation", "independent_only"), [
+    (mutation, False) for mutation in ("balance", "orphan", "amount", "duplicate", "count")
+] + [(mutation, True) for mutation in ("balance", "orphan", "amount", "count")])
+def test_banking_rejects_corrupted_saved_rows(tmp_path, mutation, independent_only, monkeypatch):
     bundle = tmp_path / "bundle"
     run(bundle)
     table = "accounts" if mutation == "balance" else "transactions"
@@ -52,6 +55,8 @@ def test_banking_rejects_corrupted_saved_rows(tmp_path, mutation):
         writer = csv.DictWriter(handle, fieldnames=fields)
         writer.writeheader()
         writer.writerows(rows)
+    if independent_only:
+        monkeypatch.setattr("examples.banking.run.validate_dataset", lambda *_: SimpleNamespace(valid=True))
     with pytest.raises(ValueError, match="banking"):
         verify_bundle(bundle)
 

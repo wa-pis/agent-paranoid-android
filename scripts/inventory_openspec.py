@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 import re
 
+FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
 TASK = re.compile(r"^\s*[-*] \[([ xX])\] (.+)$")
 
 
@@ -38,12 +39,13 @@ def inventory(root: Path) -> list[ChangeInventory]:
             # Fenced examples are not workflow tasks.
             fence = None
             for line in task_file.read_text(encoding="utf-8").splitlines():
-                stripped = line.lstrip()
-                if stripped.startswith(("```", "~~~")):
-                    delimiter = stripped[:3]
+                marker = FENCE.match(line)
+                if marker:
+                    delimiter, suffix = marker.groups()
                     if fence is None:
                         fence = delimiter
-                    elif delimiter == fence:
+                    elif (delimiter[0] == fence[0] and len(delimiter) >= len(fence)
+                          and not suffix.strip()):
                         fence = None
                     continue
                 if fence is None and (match := TASK.match(line)):
