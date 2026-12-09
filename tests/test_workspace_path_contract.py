@@ -13,7 +13,7 @@ def test_session_requested_root_cannot_authorize_itself(tmp_path, monkeypatch):
     outside.mkdir()
     monkeypatch.setenv("TEST_DATA_AGENT_WORKSPACE_ROOT", str(trusted))
     with pytest.raises(WorkspacePathError, match="escapes"):
-        _ConfiguredQuerySessions(outside, max_active=1, max_cumulative_bytes=1024, max_seconds=1)
+        _ConfiguredQuerySessions(outside, confinement_root=trusted, max_active=1, max_cumulative_bytes=1024, max_seconds=1)
     assert list(outside.iterdir()) == []
 
 
@@ -29,7 +29,7 @@ def test_session_requested_root_escape_forms_reject(tmp_path, monkeypatch, form)
     else:
         requested = Path("../outside")
     with pytest.raises(WorkspacePathError, match="escapes"):
-        _ConfiguredQuerySessions(requested, max_active=1, max_cumulative_bytes=1024, max_seconds=1)
+        _ConfiguredQuerySessions(requested, confinement_root=trusted, max_active=1, max_cumulative_bytes=1024, max_seconds=1)
 
 
 @pytest.mark.parametrize(("name", "flags", "message"), [
@@ -73,3 +73,62 @@ def test_server_wrapper_reads_root_at_call_boundary(tmp_path, monkeypatch):
     monkeypatch.delenv("TEST_DATA_AGENT_WORKSPACE_ROOT")
     monkeypatch.chdir(first)
     assert workspace_root() == first
+
+
+@pytest.mark.parametrize("value,error", [
+    (None, WorkspacePathError), (False, WorkspacePathError), (0, WorkspacePathError),
+    (True, TypeError), (1, TypeError), (b"x", TypeError), (Path("x"), TypeError),
+])
+def test_invalid_input_precedes_invalid_operator_root(tmp_path, monkeypatch, value, error):
+    monkeypatch.setenv("TEST_DATA_AGENT_WORKSPACE_ROOT", str(tmp_path / "missing"))
+    with pytest.raises(error) as failure:
+        resolve_workspace_path(value)
+    if error is WorkspacePathError:
+        assert "non-empty" in str(failure.value)
+
+
+@pytest.mark.parametrize("kind", ["missing", "file"])
+def test_operator_root_validation_is_compatible(tmp_path, monkeypatch, kind):
+    root = tmp_path / kind
+    if kind == "file":
+        root.write_text("fictional")
+    monkeypatch.setenv("TEST_DATA_AGENT_WORKSPACE_ROOT", str(root))
+    with pytest.raises(WorkspacePathError):
+        workspace_root()
+
+
+def test_explicit_policy_and_session_ignore_ambient_root(tmp_path, monkeypatch):
+    from test_data_agent.io.workspace_paths import (
+        WorkspacePathError as SharedError, resolve_confined_path,
+    )
+    assert SharedError is WorkspacePathError
+    trusted, ambient = tmp_path / "trusted", tmp_path / "ambient"
+    trusted.mkdir()
+    ambient.mkdir()
+    monkeypatch.setenv("TEST_DATA_AGENT_WORKSPACE_ROOT", str(ambient))
+    assert resolve_confined_path("new", confinement_root=trusted) == trusted / "new"
+    with pytest.raises(WorkspacePathError, match="escapes"):
+        resolve_confined_path(str(ambient), confinement_root=trusted)
+    sessions = _ConfiguredQuerySessions(trusted, confinement_root=trusted,
+        max_active=1, max_cumulative_bytes=1024, max_seconds=1)
+    try:
+        assert sessions._root == trusted
+        monkeypatch.setenv("TEST_DATA_AGENT_WORKSPACE_ROOT", str(tmp_path / "missing"))
+        assert sessions._root == trusted
+    finally:
+        sessions.close()
+
+
+def test_session_construction_does_not_import_server(tmp_path, monkeypatch):
+    import builtins
+    original_import = builtins.__import__
+
+    def without_server(name, *args, **kwargs):
+        if name == "test_data_agent.mcp_generator_server":
+            raise AssertionError("session construction imported MCP composition")
+        return original_import(name, *args, **kwargs)
+
+    monkeypatch.setattr(builtins, "__import__", without_server)
+    sessions = _ConfiguredQuerySessions(tmp_path, confinement_root=tmp_path,
+        max_active=1, max_cumulative_bytes=1024, max_seconds=1)
+    sessions.close()

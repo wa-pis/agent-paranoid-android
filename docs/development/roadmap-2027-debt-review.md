@@ -100,3 +100,22 @@ helper flags, value-free error identity and dynamic wrapper configuration.
 This step adds a proposal and tests only. Runtime extraction, exact-SHA review
 and baseline reconciliation remain open. Session budget coupling is separate
 debt; no public registration, dataset authorization or release changes follow.
+
+
+## Workspace resolver implementation
+
+Following merged PR #742 (`13bfeee613c8ace6af8f4758c42910ba6139f465`), the
+internal `io/workspace_paths.py` now owns canonical confinement, root validation
+and the shared error class. Server wrappers retain operator configuration and
+input-refusal precedence. Both runtime compositions pass a distinct trusted
+confinement root to the private session constructor. Contract fixture tooling
+and direct fictional constructors were updated; checked-in public fixtures did
+not change. A separate additive overlay preserves complete historical activation
+patch composition and reversibility.
+
+Focused evidence: 120 tests passed, including explicit-root isolation, existing
+session/workflow/activation regressions, architecture and public contract
+fixtures; Ruff and mypy passed. Final full-suite and exact-SHA review evidence
+belongs in the implementation PR. This entry does not assert release acceptance,
+new registration, external pilot evidence or dataset authorization. The broader
+late session-budget dependency on MCP composition remains open.

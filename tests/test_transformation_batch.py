@@ -1136,7 +1136,7 @@ def test_isolated_common_contract_inventory(tmp_path, monkeypatch):
     assert {key: value for key, value in actual.items() if key != "commands"} == {
         key: value for key, value in expected.items() if key != "commands"}
     sessions = _ConfiguredQuerySessions(
-        tmp_path, max_active=1, max_cumulative_bytes=64 * 1024 * 1024, max_seconds=300,
+        tmp_path, confinement_root=tmp_path, max_active=1, max_cumulative_bytes=64 * 1024 * 1024, max_seconds=300,
     )
     try:
         mcp = create_generator_mcp(
