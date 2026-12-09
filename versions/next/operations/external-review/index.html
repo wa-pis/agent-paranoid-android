@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wa-pis.github.io/agent-paranoid-android/versions/1.8.2rc1/operations/external-review/" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>External Security Review Preparation - Agent Paranoid Android</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link href="../../css/print-site.css" rel="stylesheet" />
+        <link href="../../css/print-site-readthedocs.css" rel="stylesheet" />
+        <link href="../../stylesheets/handbook.css" rel="stylesheet" />
+        <link href="../../css/version-select.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "External Security Review Preparation";
+        var mkdocs_page_input_path = "operations/external-review.md";
+        var mkdocs_page_url = "/agent-paranoid-android/versions/1.8.2rc1/operations/external-review/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+ 
+
+
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+
+          <a href="../.." class="icon icon-home"> Agent Paranoid Android
+        </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<div lang="en">
+
+  
+    
+
+<p class="caption"><span class="caption-text">Start Here</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../..">Overview</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/installation/">Installation</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/first-csv/">First CSV Dataset</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/related-tables/">Related Tables</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/review-output/">Review The Output</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">How-To Guides</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/business-rules/">Add Business Rules</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/postgresql/">Profile PostgreSQL</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/trino/">Profile Through Trino</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/transformation/">Transform Local Data</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/dataset-capacity/">Forecast And Scale Datasets</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/parallel-generation/">Parallel And Streaming CSV</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Integrations</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/mcp/">Connect An MCP Client</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../ai_integration/">Connect An AI Client</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../containers/">Containers</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Reference</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../reference/">Reference Index</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../concepts/choosing-an-approach/">Choose An Approach</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../concepts/profiles-and-specs/">Profiles And Specs</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../concepts/safety-model/">Safety Model</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Help</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../troubleshooting/">Troubleshooting</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../known-issues/">Known Issues</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Documentation</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../downloads/">Downloads</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../versions/">Versions</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../roadmap/">Roadmap</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<ul>
+  <li class="toctree-l1">
+    <a class="reference internal" href="../../history/">History And Maintenance</a>
+  </li>
+</ul>
+
+  
+
+  
+    
+  
+
+</div>
+
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+<i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+<a href="../..">Agent Paranoid Android</a>
+
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">External Security Review Preparation</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/wa-pis/agent-paranoid-android/edit/main/docs/operations/external-review.md">Edit on wa-pis/agent-paranoid-android</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+
+
+
+
+<nav class="language-switch" aria-label="Language / Язык">
+  
+    <strong lang="en" aria-current="true">English</strong> ·
+    <a href="../../ru/" hreflang="ru" lang="ru">Русский (главная)</a>
+  
+</nav>
+
+<div lang="en">
+
+<aside class="documentation-identity" aria-label="Documentation version">
+  <strong>Release candidate / not stable</strong> · Package 1.8.2rc1
+  <br>Package source a05609d476872f9cd2f40a85863e0317792df1f1
+  <br>Documentation a05609d476872f9cd2f40a85863e0317792df1f1
+  <br><a href="../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
+</aside>
+
+
+
+                <h1 id="external-security-review-preparation">External Security Review Preparation<a class="headerlink" href="#external-security-review-preparation" title="Permanent link">&para;</a></h1>
+<p>This is a review scope, not an audit result or a security certification.
+Use a fixed commit plus a patch/hash inventory when the checkout is dirty.
+Record Python/dependency versions, enabled extras and policy configuration.
+Use only fictional fixtures, local temporary workspaces and stubbed providers;
+never send production values or secrets to a reviewer or AI service.</p>
+<h2 id="scope-and-acceptance-evidence">Scope And Acceptance Evidence<a class="headerlink" href="#scope-and-acceptance-evidence" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Boundary</th>
+<th>Review question</th>
+<th>Required evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SQL access</td>
+<td>Can a request escape allowlists, read-only policy or resource budgets?</td>
+<td>Denied query/identifier variants; bounded fake-driver timeout and result-limit tests; no live source needed</td>
+</tr>
+<tr>
+<td>MCP authority</td>
+<td>Can untrusted metadata invoke extra tools or expose source values?</td>
+<td>Default aggregate-only tool inventory, malformed request tests, metadata-only responses and provider payload checks</td>
+</tr>
+<tr>
+<td>Approval</td>
+<td>Does execution use exactly the reviewed specification and rules?</td>
+<td>Changed spec/rules, stale fingerprints, replay and interrupted-run tests</td>
+</tr>
+<tr>
+<td>Filesystem</td>
+<td>Can paths or symlinks escape the workspace or replace existing output?</td>
+<td>Traversal/symlink tests, private staging permissions, atomic publication and failure cleanup</td>
+</tr>
+<tr>
+<td>Data exposure</td>
+<td>Can values escape through errors, logs, artifacts or nested payloads?</td>
+<td>Synthetic sentinel tests across CSV, aggregate and schema-only adapters; unknown semantics remain unknown</td>
+</tr>
+</tbody>
+</table>
+<p>Start with <a href="../../concepts/safety-model/">Safety Model</a>,
+<a href="../../concepts/threat-model/">Threat Model</a> and
+<a href="../../reference/application-boundaries/">Application Boundaries</a>.
+The matching implementation guides are in <code>docs/agent-guides/</code>; read only the
+ones needed for the selected boundary. Run focused tests before expanding scope.</p>
+<h2 id="deliverable">Deliverable<a class="headerlink" href="#deliverable" title="Permanent link">&para;</a></h2>
+<p>For each candidate record the immutable revision, affected public entry point,
+preconditions, synthetic reproduction, expected/observed behavior and impact.
+Distinguish confirmed defects from untested hypotheses. Retain summaries and
+value-free diagnostics; report no source rows, credentials or provider secrets.
+Track confirmed fixes with executable regressions and update OpenSpec and public
+documentation when behavior changes. Rerun the same reproduction after the fix.</p>
+<p>A maintainer-run test suite does not establish independent review. An external
+reviewer and review date must be recorded before describing this as audited.</p>
+<h2 id="local-handoff-inventory">Local Handoff Inventory<a class="headerlink" href="#local-handoff-inventory" title="Permanent link">&para;</a></h2>
+<p>The current inventory is
+<code>openspec/changes/project-evidence-and-onboarding/review-inventory-current.json</code>.
+It records the main 1.8.1 baseline and SHA-256 fingerprints of selected runtime,
+tests, policies, examples and review evidence. Its identity is the signed Git
+commit containing it; it excludes itself and does not claim that checksums
+authenticate their own delivery. It contains relative paths and hashes only.
+New unlisted files are outside its coverage. Review the matching PR head.</p>
+<p>The <a href="https://github.com/wa-pis/agent-paranoid-android/blob/fcd2790b7b78cb9e79df33d5a4fc5de3ee7f3ed4/openspec/changes/project-evidence-and-onboarding/review-inventory.json">historical inventory</a>
+and benchmark reports retain their original dirty-checkout identity. They are
+not inventories or capacity evidence for the new main-based branch.</p>
+<p>From the trusted checkout root, verify the supplied inventory before review:</p>
+<pre><code class="language-bash">python3 - &lt;&lt;'PY'
+import hashlib
+import json
+from pathlib import Path
+
+root = Path.cwd().resolve()
+manifest = json.loads((root / &quot;openspec/changes/project-evidence-and-onboarding/review-inventory-current.json&quot;).read_text())
+changed = 0
+for entry in manifest[&quot;files&quot;]:
+    name, expected = entry[&quot;path&quot;], entry[&quot;sha256&quot;]
+    path = root / name
+    if path.is_symlink() or not path.resolve().is_relative_to(root):
+        raise SystemExit(&quot;Unsafe inventory path&quot;)
+    if not path.is_file():
+        changed += 1
+        continue
+    with path.open(&quot;rb&quot;) as handle:
+        changed += hashlib.file_digest(handle, &quot;sha256&quot;).hexdigest() != expected
+print(f&quot;Checked {len(manifest['files'])} files; changed or missing: {changed}&quot;)
+raise SystemExit(bool(changed))
+PY
+</code></pre>
+<p>Trust the delivery of the inventory separately; replacing both a file and its
+hash defeats unauthenticated checksums. A mismatch requires a new reviewed
+snapshot, not silently replacing historical benchmark evidence.</p>
+<h2 id="native-scan-launch-limitation">Native Scan Launch Limitation<a class="headerlink" href="#native-scan-launch-limitation" title="Permanent link">&para;</a></h2>
+<p>On 2026-12-08 the native Standard security scan refused to start because the
+checkout did not match its recorded scan history. No scan ID, completed scan,
+security findings or reviewed-code coverage were produced. No history was reset,
+replacement scan created or target-validation guard bypassed.</p>
+<p>Resolve the checkout/recorded-target identity through the security workbench
+before retrying a native scan. This handoff inventory does not repair or override
+that guard. The independent fixed-revision review remains an open task.</p>
+              
+</div>
+
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/wa-pis/agent-paranoid-android" class="fa fa-code-fork" style="color: #fcfcfc"> wa-pis/agent-paranoid-android</a>
+        </span>
+    
+    
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../js/print-site.js"></script>
+      <script src="../../search/main.js"></script>
+      <script src="../../js/version-select.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

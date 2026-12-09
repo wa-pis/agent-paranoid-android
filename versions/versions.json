@@ -1,5 +1,12 @@
 [
   {
+    "version": "1.8.2rc1",
+    "title": "1.8.2rc1 (release candidate)",
+    "aliases": [
+      "next"
+    ]
+  },
+  {
     "version": "1.8.1",
     "title": "1.8.1",
     "aliases": [

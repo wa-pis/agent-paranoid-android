@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wa-pis.github.io/agent-paranoid-android/versions/1.8.2rc1/development/project-feedback-review/" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>Project Feedback: Review And Candidate Handoff - Agent Paranoid Android</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link href="../../css/print-site.css" rel="stylesheet" />
+        <link href="../../css/print-site-readthedocs.css" rel="stylesheet" />
+        <link href="../../stylesheets/handbook.css" rel="stylesheet" />
+        <link href="../../css/version-select.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Project Feedback: Review And Candidate Handoff";
+        var mkdocs_page_input_path = "development/project-feedback-review.md";
+        var mkdocs_page_url = "/agent-paranoid-android/versions/1.8.2rc1/development/project-feedback-review/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+ 
+
+
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+
+          <a href="../.." class="icon icon-home"> Agent Paranoid Android
+        </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<div lang="en">
+
+  
+    
+
+<p class="caption"><span class="caption-text">Start Here</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../..">Overview</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/installation/">Installation</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/first-csv/">First CSV Dataset</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/related-tables/">Related Tables</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/review-output/">Review The Output</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">How-To Guides</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/business-rules/">Add Business Rules</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/postgresql/">Profile PostgreSQL</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/trino/">Profile Through Trino</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/transformation/">Transform Local Data</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/dataset-capacity/">Forecast And Scale Datasets</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/parallel-generation/">Parallel And Streaming CSV</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Integrations</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/mcp/">Connect An MCP Client</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../ai_integration/">Connect An AI Client</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../operations/containers/">Containers</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Reference</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../reference/">Reference Index</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../concepts/choosing-an-approach/">Choose An Approach</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../concepts/profiles-and-specs/">Profiles And Specs</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../concepts/safety-model/">Safety Model</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Help</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../operations/troubleshooting/">Troubleshooting</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../known-issues/">Known Issues</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Documentation</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../downloads/">Downloads</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../versions/">Versions</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../roadmap/">Roadmap</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<ul>
+  <li class="toctree-l1">
+    <a class="reference internal" href="../../history/">History And Maintenance</a>
+  </li>
+</ul>
+
+  
+
+  
+    
+  
+
+</div>
+
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+<i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+<a href="../..">Agent Paranoid Android</a>
+
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Project Feedback: Review And Candidate Handoff</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/wa-pis/agent-paranoid-android/edit/main/docs/development/project-feedback-review.md">Edit on wa-pis/agent-paranoid-android</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+
+
+
+
+<nav class="language-switch" aria-label="Language / Язык">
+  
+    <strong lang="en" aria-current="true">English</strong> ·
+    <a href="../../ru/" hreflang="ru" lang="ru">Русский (главная)</a>
+  
+</nav>
+
+<div lang="en">
+
+<aside class="documentation-identity" aria-label="Documentation version">
+  <strong>Release candidate / not stable</strong> · Package 1.8.2rc1
+  <br>Package source a05609d476872f9cd2f40a85863e0317792df1f1
+  <br>Documentation a05609d476872f9cd2f40a85863e0317792df1f1
+  <br><a href="../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
+</aside>
+
+
+
+                <h1 id="project-feedback-review-and-candidate-handoff">Project Feedback: Review And Candidate Handoff<a class="headerlink" href="#project-feedback-review-and-candidate-handoff" title="Permanent link">&para;</a></h1>
+<p>Status on 2026-12-09: PR #738 reviewed and 1.8.2rc1 preparation requested;
+see <a href="../../1.8.2rc1-release-status/">candidate status</a> and <a href="../pr-738-review/">review</a>.
+This remains preparation, not release acceptance.
+Stable <strong>1.8.1 remains recommended</strong>. No tag, release, approval variable,
+deployment or publication is changed by this handoff.</p>
+<h2 id="source-and-scope">Source And Scope<a class="headerlink" href="#source-and-scope" title="Permanent link">&para;</a></h2>
+<p>The original development branch <code>codex/1-6-parquet-typed</code> remains frozen at
+<code>fcd2790b7b78cb9e79df33d5a4fc5de3ee7f3ed4</code>. It is based on 1.5.0 and is
+576 commits behind the current main baseline. A trial merge produced 101
+conflicted paths. Its isolated CI is not evidence that it can safely merge.</p>
+<p>The review branch <code>codex/project-feedback-review</code> starts instead from main
+<code>13bafa3125aee338d7444124a23d297ea7bebbbe</code> (1.8.1). It carries only the new evidence documents, pilot/review
+checklists, three-table synthetic example, SQLite rehearsal, bounded benchmark
+drivers and their focused tests. Existing production modules, Python support,
+dependency lock, runtime budgets, database policies and release workflows
+are inherited from current main. The runtime base additionally receives the
+container security updates described below. No old runtime changes are replayed wholesale.</p>
+<p>Secret scanning retains all rules and history coverage. Two exact fingerprints
+from the retained development branch are added to the existing exceptions:
+one verified file digest and one deliberately constructed fictional detector
+fixture. No file, rule, commit range or new unknown finding is excluded.</p>
+<p>OpenSpec metadata marks the already published 1.8.1 corrective release as
+having no new capability delta, so strict validation can distinguish its
+release bookkeeping from application-contract changes.</p>
+<p>The existing public-CSV benchmark worker accepts explicit experiment-only row
+and worker bounds; its defaults remain 750,000 rows and four workers. These
+arguments do not change production defaults or source-access permissions.</p>
+<h2 id="completed-feedback-work">Completed Feedback Work<a class="headerlink" href="#completed-feedback-work" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Evidence and scope</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Onboarding</td>
+<td>Customers, orders and order items; two foreign keys, formulas and temporal rules; saved-row checks</td>
+</tr>
+<tr>
+<td>ETL rehearsal</td>
+<td>In-memory SQLite imports and four rejected mutations, using generated fictional rows only</td>
+</tr>
+<tr>
+<td>Performance</td>
+<td><a href="../../operations/performance/">Evidence register</a>: bounded 100k/1M and separate 10M experiments, with original hashes and limitations</td>
+</tr>
+<tr>
+<td>Repository size</td>
+<td><a href="../../operations/repository-footprint/">Footprint diagnosis</a>: history ZIPs distinguished from distribution size; no history rewrite</td>
+</tr>
+<tr>
+<td>Audit preparation</td>
+<td><a href="../../operations/external-review/">Review boundaries and current inventory</a>; no audit certification</td>
+</tr>
+<tr>
+<td>Product validation</td>
+<td><a href="../../getting-started/product-validation-pilot/#pilot-scorecard">Participant scorecard</a>; no external participant result</td>
+</tr>
+</tbody>
+</table>
+<p>The old branch's final commit passed <a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/48254304402">CI</a>,
+<a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/48254309904">Security</a>,
+<a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/48254314831">Documentation</a>
+and <a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/48254319607">Containers</a>.
+These close its CI repair, including Linux initialization and container scans.
+They do not approve this new main-based branch or reproduce its performance.
+New branch checks must be evaluated on the pull request's exact head.</p>
+<h2 id="local-preparation-checks">Local Preparation Checks<a class="headerlink" href="#local-preparation-checks" title="Permanent link">&para;</a></h2>
+<p>The main-based checkout passed the full <code>scripts/check_release.sh</code> gate on
+2026-12-09 with CPython 3.13.14: <strong>6279 passed, 25 skipped</strong>, 92% coverage,
+lint, strict source typing, compile, license/compatibility policy, schema
+freshness, operational budgets and quickstart. The gate required execution
+outside the macOS sandbox: the first restricted run rejected existing
+controlling-TTY approval tests; the same isolated test and the complete rerun
+passed without changing the approval implementation.</p>
+<p>The combined focused example/benchmark/documentation checks passed <strong>112
+tests</strong>. Strict MkDocs build and OpenSpec validation (<strong>38/38</strong>) passed.
+Gitleaks 8.24.3 scanned all 1539 locally reachable commits with redacted output,
+and separately scanned the staged patch, with no findings after the precise
+historical exceptions. The preparation inventory verified 535 selected
+files before the version bump; the refreshed manifest records its new count; it is not a security certification or an independent review.</p>
+<p>Local checks precede the final documentation commit. Remote pull-request checks
+must run on its exact head; neither these local results nor historical branch
+gates substitute for them or for later version-bump acceptance.</p>
+<h2 id="container-gate-follow-up">Container Gate Follow-up<a class="headerlink" href="#container-gate-follow-up" title="Permanent link">&para;</a></h2>
+<p>The first main-based PR container scan reported ten installed packages affected
+by <a href="https://security-tracker.debian.org/tracker/CVE-2026-53613">CVE-2026-53613</a>
+and <a href="https://security-tracker.debian.org/tracker/CVE-2026-136270">CVE-2026-136270</a>.
+All three targets share the runtime base. It now pins the eight installed
+util-linux binaries to Debian Bookworm <code>2.38.1-5+deb12u4</code> (including the
+<code>bsdutils</code> epoch) and <code>libc-bin</code>/<code>libc6</code> to <code>2.36-9+deb12u15</code>, with explicit
+installed-version checks. The non-root user and fail-closed scanner are retained.
+The package-lock and production Python code are unchanged. Fresh amd64/ARM64
+container builds, health checks and scans must pass on the final PR head.</p>
+<h2 id="review-order">Review Order<a class="headerlink" href="#review-order" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Compare the PR against the recorded main baseline. Confirm that <code>src/</code>,
+   package versions, lock, workflow permissions and source-safety settings are
+   unchanged. Review the two exact scanner fingerprints separately.</li>
+<li>Run the synthetic relational example and its ETL rehearsal. Check both valid
+   imports and rejection of the two FK, formula and temporal mutations.</li>
+<li>Check experiment limits, subprocess termination, value-free reports and
+   scratch cleanup. Historical measurements retain their original source hashes;
+   the newly ported drivers require fresh measurements for new capacity claims.</li>
+<li>Verify the current inventory, CI results and the remaining evidence gaps.</li>
+<li>Record reviewer identity, date, immutable SHA, scope and findings. Material
+   AI assistance was used to prepare the code and documents; this is not an
+   independent human security review.</li>
+</ol>
+<h2 id="release-candidate-decision">Release-Candidate Decision<a class="headerlink" href="#release-candidate-decision" title="Permanent link">&para;</a></h2>
+<p>The proposed next version, if this limited scope is accepted for packaging, is
+<strong>1.8.2rc1</strong>. The proposal adds examples, evidence and developer experiments to
+the existing 1.8.1 runtime; it does not justify replaying a 1.6 prerelease or
+claiming a new runtime feature release. The owner subsequently requested candidate preparation. Version metadata is
+1.8.2rc1 with the Beta classifier, while recommended stable installation stays
+on 1.8.1. The candidate changelog contains onboarding and container security
+impact; internal CI and historical evidence stay here.</p>
+<p>Before a candidate can be tagged:</p>
+<ul>
+<li>Obtain exact-SHA review and the approval required by the current
+  <a href="../../release/">release process</a>. CI is not that approval.</li>
+<li>Bump package metadata and <code>version.py</code> together, use the Beta classifier,
+  move reviewed changelog entries and update candidate-specific guidance while
+  retaining the recommended stable pin.</li>
+<li>Run the full release gate, wheel/sdist and Ubuntu artifact preflight, every
+  applicable exact-commit CI/security/documentation/container gate, and the
+  signed acceptance-manifest checks. A version bump requires renewed evidence.</li>
+<li>Only after acceptance set the approved commit and create the signed tag.
+  Published package/image verification remains a post-publication gate.</li>
+</ul>
+<h2 id="open-external-evidence">Open External Evidence<a class="headerlink" href="#open-external-evidence" title="Permanent link">&para;</a></h2>
+<p>Independent security audit, participant ETL pilot, independent competitor
+comparison and large relational capacity remain open. No formal anonymity
+guarantee, customer adoption or enterprise-readiness certification is added.
+The historical native security scan failed to launch; workbench target identity
+must be resolved before retrying it. CodeQL and secret scanning are separate
+checks and do not close that limitation.</p>
+              
+</div>
+
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/wa-pis/agent-paranoid-android" class="fa fa-code-fork" style="color: #fcfcfc"> wa-pis/agent-paranoid-android</a>
+        </span>
+    
+    
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../js/print-site.js"></script>
+      <script src="../../search/main.js"></script>
+      <script src="../../js/version-select.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
