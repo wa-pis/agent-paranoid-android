@@ -49,3 +49,11 @@ The [current-source smoke](../operations/performance.md#2027-roadmap-current-sou
 records six successful bounded runs on `bac0a6064`. Larger resource-admitted
 measurements and baseline/spec reconciliation remain open; the smoke establishes
 harness correctness rather than capacity.
+
+
+## First technical debt investigation
+
+[Import/API investigation](roadmap-2027-debt-review.md) records the current-source
+174-module inventory, explicit graph limits, supported API check and next resolver
+ownership/adapter evidence tasks. It does not declare every deferred cycle a bug
+or close the whole architecture/debt audit.

@@ -1,0 +1,83 @@
+# 2027 roadmap: first technical debt investigation
+
+2026-12-09, production-source base
+`213b0232fa8783bca9dc0f49af4ee1f2defa96d9` (merged PR #740).
+This pass inventories dependency structure and public API checks. It is not a
+whole-repository security audit, import-execution proof or completed adapter
+refactor. No production module, public export, activation or dataset permission
+changes. The new script is repository tooling; its exact hash is in the report.
+
+## Reproduction and scope
+
+```sh
+python3 scripts/inventory_imports.py > /tmp/apa-imports.json
+python3 -m pytest -q tests/test_import_inventory.py tests/test_application_architecture.py tests/test_contract_fixtures.py
+```
+
+[Raw inventory](evidence/2027-debt-imports.json) binds the source tree and tool by
+SHA-256. The tree digest frames sorted relative UTF-8 filenames with an 8-byte
+big-endian name length, followed by filename and the SHA-256 digest bytes of the
+file content. The script parses source with `ast`; it does not execute/import
+the package or load optional providers. Synthetic tests include source that
+would raise if executed.
+
+Internal absolute and relative imports, package re-exports and submodule imports
+are resolved against checked-in `.py` modules, including `__init__.py`. Function
+and async-function imports are kept separate from eager imports. Imports under
+exact `if TYPE_CHECKING` / `if typing.TYPE_CHECKING` guards are a third group;
+the corresponding `else` branch retains its enclosing scope.
+
+This is an approximate explicit-source graph: dynamic imports, implicit parent
+package initialization, runtime rebinding and arbitrary condition evaluation are
+not modeled. Other conditional imports are conservatively included. Therefore
+an empty eager-cycle list is not proof that every import order works, and lazy
+cycles are not automatically defects. The existing 28-module boundary gate
+remains unchanged and has a narrower, documented purpose.
+
+## Observations
+
+- **174 modules**, **955 eager edges**, **135 function-deferred edges** and
+  **14 typing-only edges**. No cyclic components in the explicit eager graph.
+- Combining eager and deferred imports exposes **eight** cyclic components.
+  These are review candidates, not eight reproduced runtime failures.
+- All **67** supported package-root exports resolve and exactly match
+  `public-python-api.json`. The fixture/signature gate passed; internal module
+  paths in this report do not become supported public imports.
+- The first naive graph counted `from test_data_agent.profiling import
+  duckdb_distinct` as an attribute read from the package and invented a package/
+  schema-profiler cycle. Correct submodule resolution removes it; a synthetic
+  regression preserves that distinction. No runtime change was justified.
+
+| Dependency group | Disposition / next evidence |
+| --- | --- |
+| `advisor` ↔ `providers.category_privacy` | Deferred privacy-helper path; confirm optional-provider ownership before any extraction. No import failure reproduced |
+| `cli_parser`, `cli_presenter`, `cli_transformation_candidate` | Delayed command composition; preserve existing registrations and error presentation |
+| `core.dataset`, `core.fingerprints`, `core.inference` | Deferred model/fingerprint binding; retain exact review identity and circular-import avoidance |
+| `generation.constraint_solver`, `generation.relational_scenarios` | Deferred scenario integration; any extraction needs rule-budget and exact-count regressions |
+| `io.scalable`, `io.workflows` | Deferred writer/workflow composition; preserve publication and generation-budget ownership |
+| Eight `io.transformation_*` modules | Private/shared execution composition, not a new activation finding; changes require the applicable exact-source safety gates |
+| `io.transformation_query_sessions`, `mcp_generator_server`, `mcp_transformation_candidate` | Confirmed maintenance coupling already documented in application boundaries; see next action below |
+| `trino_auth`, `trino_config`, `trino_work_budget` | Deferred auth/config/error-budget dependencies; preserve sanitized errors and optional dependencies |
+
+## Prioritized debt ledger
+
+| Priority / item | Impact and concrete evidence | Owner / smallest next action / revisit condition |
+| --- | --- | --- |
+| P1: configured-session resolver ownership | `_ConfiguredQuerySessions.__init__` imports `resolve_workspace_path` from `mcp_generator_server`; the service reaches back into composition. Existing [application boundaries](../reference/application-boundaries.md) already disclose this exception; it is maintenance coupling, not evidence of unauthorized access | Maintainer; first trace every resolver caller and write an extraction proposal with workspace confinement, symlink, no-overwrite and expiry regressions. Revisit before altering configured-session composition; do not move a security boundary solely to erase a graph edge |
+| P2: import-order coverage | Static boundary tests cover 28 named modules and exclude package initializers; whole-package static analysis cannot prove runtime initialization order | Maintainer; add a fresh-process import-order regression only when a specific order fails. No broad module rewrite without a reproduced failure |
+| Verified checkpoint: public Python API | 67 names and signatures match the supported fixture; no incompatible change found in this pass | Maintainer; rerun contract gate on intentional public API changes. Do not regenerate fixtures merely to clear failures |
+| Open: adapter duplication | PostgreSQL and Trino query routes both call `authorize_query_source` / `profile_validated_query`; source-specific session and acquisition logic differs. Named policy-owner checks pass, but this is not a full clone or semantic-equivalence audit | Maintainer; next compare actual duplicated acquisition/normalization paths and existing source/output parity tests. Retain unknown metadata and per-source read budgets; no unification based only on similar names |
+
+The completed smoke remains separate capacity-limited evidence. Human security
+review, external pilots, historical Trino configuration and profile provenance
+remain open in their existing OpenSpec changes. This investigation changes no ADR
+or accepted architectural decision; it supplies evidence for the next scoped
+proposal rather than treating a progress note as refactor approval.
+
+
+## Local verification
+
+**95 tests passed** across the new synthetic import-inventory regressions and
+existing architecture, public-contract and documentation gates. Ruff, focused
+mypy, strict MkDocs and all **34** active/baseline OpenSpec items passed.
+These are local evidence; the next draft PR records its own CI separately.
