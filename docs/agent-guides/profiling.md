@@ -28,6 +28,13 @@ first resolve to a deterministic explicit-column snapshot.
 
 ## Allowed evidence
 
+The DuckDB distinct backend sets its private scratch directory while opening an
+empty connection, with extension loading and Python replacements disabled.
+It then disables external access before registering the digest stream or
+executing any query. Passing scratch and external-access settings together to
+the constructor is unsafe for portability because native option order varies.
+Failure to disable access must close the connection without consuming digests.
+
 - column names and inferred data types;
 - null ratios and approximate distinct counts;
 - bounded values and counts for explicitly allowlisted non-sensitive business

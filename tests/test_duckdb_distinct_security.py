@@ -60,6 +60,7 @@ def engine(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
             return self.connection.execute(query, *args, **kwargs)
 
         def register(self, name, reader):
+            assert self.queries[0][0] == "SET enable_external_access = false"
             self.reader = reader
             if state.on_register is not None:
                 reader = state.on_register(self, reader)
@@ -133,14 +134,41 @@ def test_arrow_receives_only_ordinals_and_fresh_keyed_digests(
         assert all(token not in {first, second, key} for _, token in tokens)
     for record in engine.records:
         assert record.config["threads"] == record.config["async_threads"] == "1"
-        for setting in ("enable_external_access", "autoinstall_known_extensions",
+        for setting in ("autoinstall_known_extensions",
                         "autoload_known_extensions", "python_enable_replacements"):
             assert record.config[setting] == "false"
         query_names = [query for query, _ in record.queries]
+        assert query_names[0] == "SET enable_external_access = false"
         assert "SET enable_logging = false" in query_names
         assert query_names.index("SET lock_configuration = true") < len(query_names) - 1
         assert any(query == "SET max_execution_time = ?" and args[0][0] > 0
                    for query, args in record.queries)
+    assert_clean(engine)
+
+
+def test_access_is_disabled_before_any_digest_is_consumed(engine, monkeypatch) -> None:
+    original_connect = engine.duckdb.connect
+
+    def reject_access_setting(database, *, config):
+        record = original_connect(database, config=config)
+        execute = record.execute
+
+        def guarded(query, *args, **kwargs):
+            if query == "SET enable_external_access = false":
+                raise engine.duckdb.Error(CANARY)
+            return execute(query, *args, **kwargs)
+
+        record.execute = guarded
+        return record
+
+    monkeypatch.setattr(engine.duckdb, "connect", reject_access_setting)
+    initial = [{digest("synthetic")}]
+    with pytest.raises(engine.module.DistinctTrackingError):
+        engine.module.count_distinct_stream(
+            initial, iter(()), LocalProfileBudget(LocalProfileLimits()),
+        )
+    assert len(initial[0]) == 1
+    assert all(record.reader is None for record in engine.records)
     assert_clean(engine)
 
 

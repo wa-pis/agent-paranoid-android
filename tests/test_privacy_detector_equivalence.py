@@ -133,7 +133,7 @@ def _helper_outcome(helper: Callable[[str], bool], text: str) -> tuple[str, bool
 
 def _targeted_cases() -> Iterator[tuple[str, str]]:
     email = "fictional" + "@" + "example.test"
-    token = "aB3dE5fG7hJ9" + "kL2mN4pQ6rS8" + "tU0vW1xY"
+    token = "aB3dE5fG7hJ9" + "kL2mN4pQ6rS8" + "tU0vW1xY"  # gitleaks:allow -- synthetic
     yield from (
         ("empty", ""), ("ordinary_word", "cancelled"),
         ("ordinary_sentence", "the synthetic parcel arrived"),

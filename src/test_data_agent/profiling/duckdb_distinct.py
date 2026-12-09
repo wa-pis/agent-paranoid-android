@@ -97,11 +97,13 @@ def count_distinct_stream(
                     "threads": "1",
                     "async_threads": "1",
                     "temp_directory": scratch,
-                    "enable_external_access": "false",
                     "autoinstall_known_extensions": "false",
                     "autoload_known_extensions": "false",
                     "python_enable_replacements": "false",
                 })
+                # Native config iteration order varies by platform; secure the
+                # scratch path before disabling access, before registering data.
+                connection.execute("SET enable_external_access = false")
                 connection.execute("SET enable_logging = false")
                 connection.execute("SET max_temp_directory_size = ?", [TEMP_LIMIT])
                 connection.execute("SET preserve_insertion_order = false")

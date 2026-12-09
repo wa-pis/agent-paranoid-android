@@ -356,6 +356,15 @@ def test_container_validation_blocks_fixable_high_severity_vulnerabilities() -> 
     assert 'exit-code: "1"' in workflow
 
 
+def test_container_accepts_new_security_revisions_with_a_fixed_floor() -> None:
+    dockerfile = (ROOT / "Dockerfile").read_text()
+
+    assert "--only-upgrade libpcre2-8-0 \\" in dockerfile
+    assert "libpcre2-8-0=10.42-1+deb12u1" not in dockerfile
+    assert "dpkg --compare-versions" in dockerfile
+    assert "ge 10.42-1+deb12u1" in dockerfile
+
+
 def test_release_workflow_builds_sbom_and_attests_packages() -> None:
     workflow = (ROOT / ".github" / "workflows" / "release.yml").read_text()
 
