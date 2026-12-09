@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wa-pis.github.io/agent-paranoid-android/versions/1.8.2rc1/development/roadmap-2027-debt-review/" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>2027 roadmap: first technical debt investigation - Agent Paranoid Android</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link href="../../css/print-site.css" rel="stylesheet" />
+        <link href="../../css/print-site-readthedocs.css" rel="stylesheet" />
+        <link href="../../stylesheets/handbook.css" rel="stylesheet" />
+        <link href="../../css/version-select.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "2027 roadmap: first technical debt investigation";
+        var mkdocs_page_input_path = "development/roadmap-2027-debt-review.md";
+        var mkdocs_page_url = "/agent-paranoid-android/versions/1.8.2rc1/development/roadmap-2027-debt-review/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+ 
+
+
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+
+          <a href="../.." class="icon icon-home"> Agent Paranoid Android
+        </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<div lang="en">
+
+  
+    
+
+<p class="caption"><span class="caption-text">Start Here</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../..">Overview</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/installation/">Installation</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/first-csv/">First CSV Dataset</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/related-tables/">Related Tables</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/review-output/">Review The Output</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">How-To Guides</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/business-rules/">Add Business Rules</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/postgresql/">Profile PostgreSQL</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/trino/">Profile Through Trino</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/transformation/">Transform Local Data</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/dataset-capacity/">Forecast And Scale Datasets</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/parallel-generation/">Parallel And Streaming CSV</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Integrations</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/mcp/">Connect An MCP Client</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../ai_integration/">Connect An AI Client</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../operations/containers/">Containers</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Reference</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../reference/">Reference Index</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../concepts/choosing-an-approach/">Choose An Approach</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../concepts/profiles-and-specs/">Profiles And Specs</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../concepts/safety-model/">Safety Model</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Help</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../operations/troubleshooting/">Troubleshooting</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../known-issues/">Known Issues</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Documentation</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../downloads/">Downloads</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../versions/">Versions</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../roadmap/">Roadmap</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<ul>
+  <li class="toctree-l1">
+    <a class="reference internal" href="../../history/">History And Maintenance</a>
+  </li>
+</ul>
+
+  
+
+  
+    
+  
+
+</div>
+
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+<i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+<a href="../..">Agent Paranoid Android</a>
+
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">2027 roadmap: first technical debt investigation</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/wa-pis/agent-paranoid-android/edit/main/docs/development/roadmap-2027-debt-review.md">Edit on wa-pis/agent-paranoid-android</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+
+
+
+
+<nav class="language-switch" aria-label="Language / Язык">
+  
+    <strong lang="en" aria-current="true">English</strong> ·
+    <a href="../../ru/" hreflang="ru" lang="ru">Русский (главная)</a>
+  
+</nav>
+
+<div lang="en">
+
+<aside class="documentation-identity" aria-label="Documentation version">
+  <strong>Release candidate / not stable</strong> · Package 1.8.2rc1
+  <br>Package source a05609d476872f9cd2f40a85863e0317792df1f1
+  <br>Documentation 08fb87c57d6d4f7c04c709c3345f1d3c77e9b2bd
+  <br><a href="../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
+</aside>
+
+
+
+                <h1 id="2027-roadmap-first-technical-debt-investigation">2027 roadmap: first technical debt investigation<a class="headerlink" href="#2027-roadmap-first-technical-debt-investigation" title="Permanent link">&para;</a></h1>
+<p>2026-12-09, production-source base
+<code>213b0232fa8783bca9dc0f49af4ee1f2defa96d9</code> (merged PR #740).
+This pass inventories dependency structure and public API checks. It is not a
+whole-repository security audit, import-execution proof or completed adapter
+refactor. No production module, public export, activation or dataset permission
+changes. The new script is repository tooling; its exact hash is in the report.</p>
+<h2 id="reproduction-and-scope">Reproduction and scope<a class="headerlink" href="#reproduction-and-scope" title="Permanent link">&para;</a></h2>
+<pre><code class="language-sh">python3 scripts/inventory_imports.py &gt; /tmp/apa-imports.json
+python3 -m pytest -q tests/test_import_inventory.py tests/test_application_architecture.py tests/test_contract_fixtures.py
+</code></pre>
+<p><a href="../evidence/2027-debt-imports.json">Raw inventory</a> binds the source tree and tool by
+SHA-256. The tree digest frames sorted relative UTF-8 filenames with an 8-byte
+big-endian name length, followed by filename and the SHA-256 digest bytes of the
+file content. The script parses source with <code>ast</code>; it does not execute/import
+the package or load optional providers. Synthetic tests include source that
+would raise if executed.</p>
+<p>Internal absolute and relative imports, package re-exports and submodule imports
+are resolved against checked-in <code>.py</code> modules, including <code>__init__.py</code>. Function
+and async-function imports are kept separate from eager imports. Imports under
+exact <code>if TYPE_CHECKING</code> / <code>if typing.TYPE_CHECKING</code> guards are a third group;
+the corresponding <code>else</code> branch retains its enclosing scope.</p>
+<p>This is an approximate explicit-source graph: dynamic imports, implicit parent
+package initialization, runtime rebinding and arbitrary condition evaluation are
+not modeled. Other conditional imports are conservatively included. Therefore
+an empty eager-cycle list is not proof that every import order works, and lazy
+cycles are not automatically defects. The existing 28-module boundary gate
+remains unchanged and has a narrower, documented purpose.</p>
+<h2 id="observations">Observations<a class="headerlink" href="#observations" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>174 modules</strong>, <strong>955 eager edges</strong>, <strong>135 function-deferred edges</strong> and
+  <strong>14 typing-only edges</strong>. No cyclic components in the explicit eager graph.</li>
+<li>Combining eager and deferred imports exposes <strong>eight</strong> cyclic components.
+  These are review candidates, not eight reproduced runtime failures.</li>
+<li>All <strong>67</strong> supported package-root exports resolve and exactly match
+  <code>public-python-api.json</code>. The fixture/signature gate passed; internal module
+  paths in this report do not become supported public imports.</li>
+<li>The first naive graph counted <code>from test_data_agent.profiling import
+  duckdb_distinct</code> as an attribute read from the package and invented a package/
+  schema-profiler cycle. Correct submodule resolution removes it; a synthetic
+  regression preserves that distinction. No runtime change was justified.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Dependency group</th>
+<th>Disposition / next evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>advisor</code> ↔ <code>providers.category_privacy</code></td>
+<td>Deferred privacy-helper path; confirm optional-provider ownership before any extraction. No import failure reproduced</td>
+</tr>
+<tr>
+<td><code>cli_parser</code>, <code>cli_presenter</code>, <code>cli_transformation_candidate</code></td>
+<td>Delayed command composition; preserve existing registrations and error presentation</td>
+</tr>
+<tr>
+<td><code>core.dataset</code>, <code>core.fingerprints</code>, <code>core.inference</code></td>
+<td>Deferred model/fingerprint binding; retain exact review identity and circular-import avoidance</td>
+</tr>
+<tr>
+<td><code>generation.constraint_solver</code>, <code>generation.relational_scenarios</code></td>
+<td>Deferred scenario integration; any extraction needs rule-budget and exact-count regressions</td>
+</tr>
+<tr>
+<td><code>io.scalable</code>, <code>io.workflows</code></td>
+<td>Deferred writer/workflow composition; preserve publication and generation-budget ownership</td>
+</tr>
+<tr>
+<td>Eight <code>io.transformation_*</code> modules</td>
+<td>Private/shared execution composition, not a new activation finding; changes require the applicable exact-source safety gates</td>
+</tr>
+<tr>
+<td><code>io.transformation_query_sessions</code>, <code>mcp_generator_server</code>, <code>mcp_transformation_candidate</code></td>
+<td>Confirmed maintenance coupling already documented in application boundaries; see next action below</td>
+</tr>
+<tr>
+<td><code>trino_auth</code>, <code>trino_config</code>, <code>trino_work_budget</code></td>
+<td>Deferred auth/config/error-budget dependencies; preserve sanitized errors and optional dependencies</td>
+</tr>
+</tbody>
+</table>
+<h2 id="prioritized-debt-ledger">Prioritized debt ledger<a class="headerlink" href="#prioritized-debt-ledger" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Priority / item</th>
+<th>Impact and concrete evidence</th>
+<th>Owner / smallest next action / revisit condition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P1: configured-session resolver ownership</td>
+<td><code>_ConfiguredQuerySessions.__init__</code> imports <code>resolve_workspace_path</code> from <code>mcp_generator_server</code>; the service reaches back into composition. Existing <a href="../../reference/application-boundaries/">application boundaries</a> already disclose this exception; it is maintenance coupling, not evidence of unauthorized access</td>
+<td>Maintainer; first trace every resolver caller and write an extraction proposal with workspace confinement, symlink, no-overwrite and expiry regressions. Revisit before altering configured-session composition; do not move a security boundary solely to erase a graph edge</td>
+</tr>
+<tr>
+<td>P2: import-order coverage</td>
+<td>Static boundary tests cover 28 named modules and exclude package initializers; whole-package static analysis cannot prove runtime initialization order</td>
+<td>Maintainer; add a fresh-process import-order regression only when a specific order fails. No broad module rewrite without a reproduced failure</td>
+</tr>
+<tr>
+<td>Verified checkpoint: public Python API</td>
+<td>67 names and signatures match the supported fixture; no incompatible change found in this pass</td>
+<td>Maintainer; rerun contract gate on intentional public API changes. Do not regenerate fixtures merely to clear failures</td>
+</tr>
+<tr>
+<td>Open: adapter duplication</td>
+<td>PostgreSQL and Trino query routes both call <code>authorize_query_source</code> / <code>profile_validated_query</code>; source-specific session and acquisition logic differs. Named policy-owner checks pass, but this is not a full clone or semantic-equivalence audit</td>
+<td>Maintainer; next compare actual duplicated acquisition/normalization paths and existing source/output parity tests. Retain unknown metadata and per-source read budgets; no unification based only on similar names</td>
+</tr>
+</tbody>
+</table>
+<p>The completed smoke remains separate capacity-limited evidence. Human security
+review, external pilots, historical Trino configuration and profile provenance
+remain open in their existing OpenSpec changes. This investigation changes no ADR
+or accepted architectural decision; it supplies evidence for the next scoped
+proposal rather than treating a progress note as refactor approval.</p>
+<h2 id="local-verification">Local verification<a class="headerlink" href="#local-verification" title="Permanent link">&para;</a></h2>
+<p><strong>95 tests passed</strong> across the new synthetic import-inventory regressions and
+existing architecture, public-contract and documentation gates. Ruff, focused
+mypy, strict MkDocs and all <strong>34</strong> active/baseline OpenSpec items passed.
+These are local evidence; the next draft PR records its own CI separately.</p>
+              
+</div>
+
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/wa-pis/agent-paranoid-android" class="fa fa-code-fork" style="color: #fcfcfc"> wa-pis/agent-paranoid-android</a>
+        </span>
+    
+    
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../js/print-site.js"></script>
+      <script src="../../search/main.js"></script>
+      <script src="../../js/version-select.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
