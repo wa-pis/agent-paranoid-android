@@ -105,6 +105,8 @@ from this roadmap.
   feedback before publishing or submitting directory listings. Improve README
   positioning using measured outcomes, not enterprise or anonymity claims.
 
+First P0 inventory slice: [dated OpenSpec triage and debt follow-up](development/roadmap-2027-triage.md). The report does not archive changes or close external evidence gaps.
+
 ### Capability And Scale Backlog
 
 SQL DDL and JSON Schema import are first candidates for usability work; ORM
