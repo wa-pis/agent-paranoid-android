@@ -1,6 +1,8 @@
 # Project Feedback: Review And Candidate Handoff
 
-Status on 2026-12-09: prepared for draft review, not release acceptance.
+Status on 2026-12-09: PR #738 reviewed and 1.8.2rc1 preparation requested;
+see [candidate status](../1.8.2rc1-release-status.md) and [review](pr-738-review.md).
+This remains preparation, not release acceptance.
 Stable **1.8.1 remains recommended**. No tag, release, approval variable,
 deployment or publication is changed by this handoff.
 
@@ -65,8 +67,8 @@ The combined focused example/benchmark/documentation checks passed **112
 tests**. Strict MkDocs build and OpenSpec validation (**38/38**) passed.
 Gitleaks 8.24.3 scanned all 1539 locally reachable commits with redacted output,
 and separately scanned the staged patch, with no findings after the precise
-historical exceptions. The current review inventory verifies 535 selected
-files; it is not a security certification or an independent review.
+historical exceptions. The preparation inventory verified 535 selected
+files before the version bump; the refreshed manifest records its new count; it is not a security certification or an independent review.
 
 Local checks precede the final documentation commit. Remote pull-request checks
 must run on its exact head; neither these local results nor historical branch
@@ -104,9 +106,10 @@ container builds, health checks and scans must pass on the final PR head.
 The proposed next version, if this limited scope is accepted for packaging, is
 **1.8.2rc1**. The proposal adds examples, evidence and developer experiments to
 the existing 1.8.1 runtime; it does not justify replaying a 1.6 prerelease or
-claiming a new runtime feature release. Version metadata remains 1.8.1 until a
-reviewed release-preparation change is accepted. `Unreleased` contains only the
-observable onboarding addition; internal CI and historical evidence stay here.
+claiming a new runtime feature release. The owner subsequently requested candidate preparation. Version metadata is
+1.8.2rc1 with the Beta classifier, while recommended stable installation stays
+on 1.8.1. The candidate changelog contains onboarding and container security
+impact; internal CI and historical evidence stay here.
 
 Before a candidate can be tagged:
 

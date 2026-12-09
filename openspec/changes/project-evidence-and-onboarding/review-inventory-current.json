@@ -3,7 +3,7 @@
   "date": "2026-12-09",
   "purpose": "Main-based review handoff, not independent audit or release acceptance",
   "base_commit": "13bafa3125aee338d7444124a23d297ea7bebbbe",
-  "package_version": "1.8.1",
+  "package_version": "1.8.2rc1",
   "identity": "The signed Git commit containing this inventory identifies the review snapshot. This inventory excludes itself.",
   "historical_measurement_commit": "fcd2790b7b78cb9e79df33d5a4fc5de3ee7f3ed4",
   "limitations": [
@@ -11,7 +11,7 @@
     "Historical benchmark reports do not measure this snapshot.",
     "No independent audit, participant pilot or new release acceptance is claimed."
   ],
-  "file_count": 535,
+  "file_count": 544,
   "files": [
     {
       "path": ".gitleaksignore",
@@ -23,7 +23,7 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "a3cf70ff71e9b385bcfa141aa922f8b2b21561861f940de464cfc65a4dc8d79c"
+      "sha256": "b24bb9db8380a2b672236dd53c37844a556bdb914842302b925e4922a431af9a"
     },
     {
       "path": "CONTRIBUTING.md",
@@ -35,19 +35,35 @@
     },
     {
       "path": "README.md",
-      "sha256": "265555d862fbd43bb4f76d12575312d4d640247105f55a583b2dbd87810bb84a"
+      "sha256": "f9893d1da835970a0a5e974d345caa01dbbe5acb8b29c15d1d0136357354a8ef"
     },
     {
       "path": "SECURITY.md",
       "sha256": "9b584887354b1b2dce24bbdfaa355873330f4b0a7715649f4fdf5f1121cf0d21"
     },
     {
+      "path": "docs/1.8.2rc1-release-status.md",
+      "sha256": "aa4daac9e4f95ad6e4a620281a1b65b1294a0a9ac12de16003619705b22512b2"
+    },
+    {
+      "path": "docs/development/pr-738-review.md",
+      "sha256": "8a1a117ddb945fc58604d44948c05fdb1e8cccbfe1caa3dbd8fcf32a6d642b35"
+    },
+    {
       "path": "docs/development/project-feedback-review.md",
-      "sha256": "577b3c739ea0cb13298133b77923705e8c6b0d1f1ca095cc3aa8ceb734d86d06"
+      "sha256": "495594244b36726f8ecfa83632a3589ef4f61ba5219742c6963b954ec4dab4a6"
+    },
+    {
+      "path": "docs/getting-started/installation.md",
+      "sha256": "7336adf99b6754448ed0f17f643e04f23b524000e6bb86cf1bd5b05326565524"
     },
     {
       "path": "docs/getting-started/product-validation-pilot.md",
       "sha256": "25e41afeb201a00479a0ca3ee626ac3f817b3da75ab9a2b57825b98fa2ff92d6"
+    },
+    {
+      "path": "docs/index.md",
+      "sha256": "c0eeec91665e92db7553f50bbdf632f3abd74b28c28039e9ef41019ca686b3a0"
     },
     {
       "path": "docs/operations/external-review.md",
@@ -67,11 +83,19 @@
     },
     {
       "path": "docs/release.md",
-      "sha256": "d6c6f44561ce488922d5e189b70f7e5b18f11616e61c8a84ebf91a087673ce53"
+      "sha256": "98788e83a496f51795757a8b5bfffd23e7dab708cc55684955ef99f9d7c1505a"
     },
     {
       "path": "docs/roadmap.md",
       "sha256": "fdf7cca67af699342cd63bda3873c351de4d5e724db1dccd881576706419e5b4"
+    },
+    {
+      "path": "docs/ru/getting-started/installation.md",
+      "sha256": "e06d629a354eb5a6c8b23adae2c52e2ccc4e7eb5d8ae23e6226d8d49c60ea572"
+    },
+    {
+      "path": "docs/ru/index.md",
+      "sha256": "de17158b868a5091ce9b3da8ae08923503fb51fc656cf55a967961642414665a"
     },
     {
       "path": "docs/ru/reference/index.md",
@@ -166,6 +190,18 @@
       "sha256": "dc3dfa95657e29789c7057ae15f67058bb55f315e89ebbccb6d1763dde1ae1c8"
     },
     {
+      "path": "openspec/changes/feedback-release-1-8-2/.openspec.yaml",
+      "sha256": "dc3dfa95657e29789c7057ae15f67058bb55f315e89ebbccb6d1763dde1ae1c8"
+    },
+    {
+      "path": "openspec/changes/feedback-release-1-8-2/proposal.md",
+      "sha256": "52af405afd3ae3e65cb5bf5350bb1bdfd44d2ac9a0682addb5862b83010db788"
+    },
+    {
+      "path": "openspec/changes/feedback-release-1-8-2/tasks.md",
+      "sha256": "0bddcaba84780946b56fd1081ac95d62bb564a8ecce87b4744d2b1eeb3384560"
+    },
+    {
       "path": "openspec/changes/project-evidence-and-onboarding/.openspec.yaml",
       "sha256": "85b53dd24fbe7d19c8b0f0ddccf5e82600c5c372c76b57a2a89dc34dfb0fc5b9"
     },
@@ -195,7 +231,7 @@
     },
     {
       "path": "pyproject.toml",
-      "sha256": "b35d4cc62e0a7d1959e4e209c8a85c1b3bba1281809d2257500526533ba8fc8a"
+      "sha256": "f36f987ef2f4fab7beafd03a5a143b93c3dcabddb52f4c9343dc37ad2c60c6df"
     },
     {
       "path": "schemas/business_rules.schema.json",
@@ -1067,7 +1103,7 @@
     },
     {
       "path": "src/test_data_agent/version.py",
-      "sha256": "bd5c57f1b6fb3594c192305257ce7b739a821ba2c294f4f9ddadc5e306c1cd7e"
+      "sha256": "7dca08473c4d18225f960120cbb6453ca57cd6e6f88706ac4012b384fa18a463"
     },
     {
       "path": "src/test_data_agent/workspace_store.py",
@@ -1459,7 +1495,7 @@
     },
     {
       "path": "tests/test_documentation.py",
-      "sha256": "86d4c76869548cf1e02273348a84386b228d801e968061e3b691c0a99b88d243"
+      "sha256": "db322e6fceb06dbea3e7fe5e11655bcdc70ef872b5330d985ead02a734489e7e"
     },
     {
       "path": "tests/test_documentation_build.py",
@@ -2151,7 +2187,7 @@
     },
     {
       "path": "uv.lock",
-      "sha256": "464687b8a7d9c32df2cf9856523d15b0b150f110cfc58b5464efbe1e299e2294"
+      "sha256": "3a7fe8bd27156d338565e70865d1773258f2cf463ef40c7813167533220e0c1f"
     }
   ]
 }
