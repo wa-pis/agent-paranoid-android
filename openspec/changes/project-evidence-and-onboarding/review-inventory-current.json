@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
   "date": "2026-12-09",
-  "purpose": "Main-based review handoff, not independent audit or release acceptance",
-  "base_commit": "13bafa3125aee338d7444124a23d297ea7bebbbe",
+  "purpose": "Post-release documentation handoff; package acceptance remains signed v1.8.2rc1",
+  "base_commit": "a05609d476872f9cd2f40a85863e0317792df1f1",
   "package_version": "1.8.2rc1",
   "identity": "The signed Git commit containing this inventory identifies the review snapshot. This inventory excludes itself.",
   "historical_measurement_commit": "fcd2790b7b78cb9e79df33d5a4fc5de3ee7f3ed4",
@@ -11,7 +11,7 @@
     "Historical benchmark reports do not measure this snapshot.",
     "No independent audit, participant pilot or new release acceptance is claimed."
   ],
-  "file_count": 544,
+  "file_count": 546,
   "files": [
     {
       "path": ".gitleaksignore",
@@ -35,7 +35,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "f9893d1da835970a0a5e974d345caa01dbbe5acb8b29c15d1d0136357354a8ef"
+      "sha256": "956a4f6f83cbc293e627982b0259406d0366fe627733c5bcf894c8f761f7890f"
     },
     {
       "path": "SECURITY.md",
@@ -43,7 +43,7 @@
     },
     {
       "path": "docs/1.8.2rc1-release-status.md",
-      "sha256": "aa4daac9e4f95ad6e4a620281a1b65b1294a0a9ac12de16003619705b22512b2"
+      "sha256": "aba872f430476b7a66ea26c99513caccc3c067f956218c871a9a5089af4f9e70"
     },
     {
       "path": "docs/development/pr-738-review.md",
@@ -51,23 +51,27 @@
     },
     {
       "path": "docs/development/project-feedback-review.md",
-      "sha256": "495594244b36726f8ecfa83632a3589ef4f61ba5219742c6963b954ec4dab4a6"
+      "sha256": "8c39b5ea44ddc8f9985e3a920a24157309b6b212382508571ebd0dbc31166dd4"
     },
     {
       "path": "docs/getting-started/installation.md",
-      "sha256": "7336adf99b6754448ed0f17f643e04f23b524000e6bb86cf1bd5b05326565524"
+      "sha256": "eab2a9d2c0ec5455adecfbf8ddf0465c06a880b0d9b938894dc3d5d886fdc183"
     },
     {
       "path": "docs/getting-started/product-validation-pilot.md",
       "sha256": "25e41afeb201a00479a0ca3ee626ac3f817b3da75ab9a2b57825b98fa2ff92d6"
     },
     {
+      "path": "docs/history.md",
+      "sha256": "80000a5bf968ae42f541ed9f1ed91756d7b0ef4748b171cba7a840314805ed15"
+    },
+    {
       "path": "docs/index.md",
-      "sha256": "c0eeec91665e92db7553f50bbdf632f3abd74b28c28039e9ef41019ca686b3a0"
+      "sha256": "d970029355e8565e9552d892ef7e1a5bc15a6b6e7e37f80bbfda2fd41c6cc7b6"
     },
     {
       "path": "docs/operations/external-review.md",
-      "sha256": "806df6aa90d3bd1268b3cd91cbef118956bb90b27b9b48a3595567cf6fc580e3"
+      "sha256": "9989ac1301f7704b323a496bd285592390cbe7afbea84bc8a00383cbcbe1a598"
     },
     {
       "path": "docs/operations/performance.md",
@@ -82,20 +86,24 @@
       "sha256": "de80c6cdbf17a02d26035d621ac87ecdcf523933b4a1afc7d6c5767db437b643"
     },
     {
+      "path": "docs/release-evidence-1.8.2rc1.md",
+      "sha256": "aafe0d2164ebef00ea51a6f41d1ca2175a3207873cb7acaed96807617d98b9ae"
+    },
+    {
       "path": "docs/release.md",
-      "sha256": "98788e83a496f51795757a8b5bfffd23e7dab708cc55684955ef99f9d7c1505a"
+      "sha256": "01f39a078352c1c649fb1975be20367dd5f736497cf9f0c3992e795a5103860c"
     },
     {
       "path": "docs/roadmap.md",
-      "sha256": "fdf7cca67af699342cd63bda3873c351de4d5e724db1dccd881576706419e5b4"
+      "sha256": "381f9547b39c3f7093e7d6e3e7d31b33e1c7f6158a1c0f4d2acadee9d1813d8d"
     },
     {
       "path": "docs/ru/getting-started/installation.md",
-      "sha256": "e06d629a354eb5a6c8b23adae2c52e2ccc4e7eb5d8ae23e6226d8d49c60ea572"
+      "sha256": "79c667a6995ee827d5baa16dc13c1a9568306474fcecdf9d27130ce055eb9880"
     },
     {
       "path": "docs/ru/index.md",
-      "sha256": "de17158b868a5091ce9b3da8ae08923503fb51fc656cf55a967961642414665a"
+      "sha256": "0857fb6b8b5f5f04ff7ed1618f0810f2b03ddd277c06018983541f173abfef4e"
     },
     {
       "path": "docs/ru/reference/index.md",
@@ -103,7 +111,7 @@
     },
     {
       "path": "docs/ru/roadmap.md",
-      "sha256": "3231ec62cc5d542a397e37feac927b47addf75933f4b18b3f15d9757f243e1a0"
+      "sha256": "0ada42bdc7bd8a553ccc236c3c7cd1c7d1043bc546b3544e6ac61c1fff384030"
     },
     {
       "path": "examples/relational_csv/README.md",
@@ -199,7 +207,7 @@
     },
     {
       "path": "openspec/changes/feedback-release-1-8-2/tasks.md",
-      "sha256": "0bddcaba84780946b56fd1081ac95d62bb564a8ecce87b4744d2b1eeb3384560"
+      "sha256": "010fba9cac1ba9344e8f704e5dbe8f22d2cb6b016d3811bffabfe2182868a5bf"
     },
     {
       "path": "openspec/changes/project-evidence-and-onboarding/.openspec.yaml",
