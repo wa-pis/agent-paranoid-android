@@ -4,7 +4,7 @@ English · [Русский](../ru/getting-started/installation.md)
 
 Stable `1.8.1` is the recommended default.
 
-Candidate `1.8.2rc1` is in preparation; [check its status](../1.8.2rc1-release-status.md)
+Candidate `1.8.2rc1` is published and publicly verified; [check its status](../1.8.2rc1-release-status.md)
 before attempting a separate candidate installation.
 
 ## Requirements

@@ -8,7 +8,7 @@ a `DatasetSpec`, generate reproducible datasets, and validate the result.
 
 Stable `1.8.1` is the recommended release. See [publication status](docs/1.8.1-release-status.md) before installing.
 
-Preview `1.8.2rc1`: [candidate status](docs/1.8.2rc1-release-status.md); after publication, install separately with `python3 -m pip install "agent-paranoid-android==1.8.2rc1"`.
+Candidate `1.8.2rc1` is published; see [acceptance evidence](docs/release-evidence-1.8.2rc1.md). Test separately with `python3 -m pip install "agent-paranoid-android==1.8.2rc1"`.
 
 Read the [documentation](https://wa-pis.github.io/agent-paranoid-android/)
 for task guides, [offline downloads](docs/downloads.md), and
