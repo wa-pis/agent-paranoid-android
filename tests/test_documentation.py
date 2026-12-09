@@ -501,6 +501,7 @@ def test_completed_openspec_changes_are_archived_and_baselined() -> None:
         "port-local-improvements-1-7-1",
         "corrective-release-1-8-1",
         "feedback-release-1-8-2",
+        "fictional-banking-scenario",
         "project-evidence-and-onboarding",
         "bounded-capacity-evidence",
     } == active

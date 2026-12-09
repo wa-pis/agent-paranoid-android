@@ -107,6 +107,8 @@ from this roadmap.
 
 First P0 inventory slice: [dated OpenSpec triage and debt follow-up](development/roadmap-2027-triage.md). The report does not archive changes or close external evidence gaps.
 
+First P1 scenario implemented: [fictional banking reconciliation](https://github.com/wa-pis/agent-paranoid-android/tree/main/examples/banking), with a fixed seed, exact DECIMAL postings and independent saved-row balance checks. This is a repository example, not participant-pilot evidence.
+
 ### Capability And Scale Backlog
 
 SQL DDL and JSON Schema import are first candidates for usability work; ORM

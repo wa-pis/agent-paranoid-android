@@ -43,6 +43,7 @@ bounded proposed change before implementation.
 | Performance | Historical timings mistaken for current capacity | Resource-admitted current harness smoke, SHA/seed/budget/results including failures | Next benchmark pass; no limit increases inferred from smoke |
 
 No new source access, dataset approval, external outreach or public activation is
-part of this inventory. No change has been archived in this pass. Banking scenario
-implementation and fresh benchmark smoke are the next independent P1 slices after
-this P0 report; neither is claimed complete here.
+part of this inventory. No change has been archived in this pass. The [banking scenario](https://github.com/wa-pis/agent-paranoid-android/tree/main/examples/banking)
+is implemented as a separate P1 slice with fictional inputs and saved-row checks.
+Fresh benchmark smoke remains the next independent P1 measurement; this inventory
+does not claim performance evidence.
