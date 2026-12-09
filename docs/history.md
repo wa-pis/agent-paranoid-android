@@ -45,3 +45,5 @@ activate extensions or authorize a dataset.
 
 All existing page URLs and anchors are retained. Moving a link into this index
 does not rewrite, delete or broaden the authority of its evidence.
+
+- [1.8.2rc1 public acceptance](release-evidence-1.8.2rc1.md).

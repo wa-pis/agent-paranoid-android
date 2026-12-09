@@ -1,6 +1,10 @@
 # Project Feedback: Review And Candidate Handoff
 
-Status on 2026-12-09: PR #738 reviewed and 1.8.2rc1 preparation requested;
+Historical preparation checkpoint on 2026-12-09;
+[1.8.2rc1 public acceptance](../release-evidence-1.8.2rc1.md) now records the
+completed release. The text below preserves preparation-time scope and gates.
+
+At that checkpoint, PR #738 was reviewed and 1.8.2rc1 preparation requested;
 see [candidate status](../1.8.2rc1-release-status.md) and [review](pr-738-review.md).
 This remains preparation, not release acceptance.
 Stable **1.8.1 remains recommended**. No tag, release, approval variable,

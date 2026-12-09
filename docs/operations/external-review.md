@@ -88,3 +88,11 @@ replacement scan created or target-validation guard bypassed.
 Resolve the checkout/recorded-target identity through the security workbench
 before retrying a native scan. This handoff inventory does not repair or override
 that guard. The independent fixed-revision review remains an open task.
+
+## Independent Technical AI Review Checkpoint
+
+The [1.8.2rc1 evidence](../release-evidence-1.8.2rc1.md) records independent
+exact-main technical AI source and artifact reviews, including unchanged-boundary
+regression scope and observable GitHub-side control limits. These do not close
+the independent human audit or the native scan launch limitation above. Later
+documentation inventories do not replace the signed package acceptance snapshot.
