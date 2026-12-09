@@ -2,6 +2,20 @@
 
 Use this process before merging release candidates or creating tags.
 
+The [project-feedback handoff](development/project-feedback-review.md) records
+the proposed 1.8.2rc1 scope and remaining acceptance gates. It does not bump the
+package version, replace exact-commit approval or authorize publication.
+
+## 1.8.2rc1 Feedback Candidate
+
+The owner requested review and preparation on 2026-12-09. See
+[candidate status](1.8.2rc1-release-status.md) and
+[the PR review](development/pr-738-review.md). This packages the three-table
+fictional example and shared Bookworm glibc/util-linux security updates.
+Stable 1.8.1 remains recommended. Exact-final-source independent technical AI
+review, all four main gates, Ubuntu preflight hashes and signed acceptance
+remain mandatory before any tag. No publication is performed by preparation.
+
 ## Versioned Documentation
 
 Follow [Publishing Documentation](development/documentation.md) for mike version

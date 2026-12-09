@@ -4,6 +4,24 @@ All notable changes to this project are documented here.
 
 ## Unreleased
 
+## [1.8.2rc1] - 2026-12-09
+
+Candidate for relational onboarding and shared container security updates.
+Stable 1.8.1 remains recommended. See
+[candidate status](docs/1.8.2rc1-release-status.md) for acceptance and publication.
+
+### Added
+
+- Extend the fictional relational CSV example to customers, orders and order
+  items, with an in-memory SQLite ETL rehearsal that checks relationships,
+  calculated totals and temporal constraints using generated data only.
+
+### Security
+
+- Update all affected shared Bookworm glibc and util-linux binaries for
+  CVE-2026-136270 and CVE-2026-53613, retaining exact package checks, non-root
+  execution and vulnerability scans for all three container targets.
+
 ## [1.8.1] - 2026-11-30
 
 Promotes the [publicly verified 1.8.1rc1](docs/release-evidence-1.8.1rc1.md)

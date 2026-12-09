@@ -1,4 +1,7 @@
 # False positive in historical authentication-test prose; no credential.
+# Reviewed file digest and synthetic fixture on the retained development branch.
+f0dfd39c62c0a87acb460047b24412cc3f4d6337:openspec/changes/project-evidence-and-onboarding/review-inventory.json:generic-api-key:188
+f0dfd39c62c0a87acb460047b24412cc3f4d6337:tests/test_privacy_detector_equivalence.py:generic-api-key:136
 # Scope only this immutable commit/file/rule/line, not authentication code.
 6dec03860fb2cbb7150e93253519e12c3e3c595a:openspec/changes/selective-source-transformation/progress.md:generic-api-key:5461
 # Same prose repeated in the first explanation, removed in the next commit.

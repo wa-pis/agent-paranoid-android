@@ -203,3 +203,51 @@ security review, or deterministic validation.
 
 Next read [Review The Output](review-output.md) for the artifact checks that must
 follow generation.
+
+## Pilot Scorecard
+
+Agree thresholds with the task owner before the session. Use one concrete ETL
+integration task and the [related-table example](related-tables.md) as the
+fictional rehearsal; a real pilot additionally requires an actual participant
+and target pipeline. Do not label the rehearsal as customer adoption.
+
+| Measure | Record | Acceptance |
+| --- | --- | --- |
+| Time to useful bundle | Installation, review and generation minutes separately | Agreed target; initial suggestion under 30 minutes total |
+| Manual work | Spec/rule edits and unresolved assumptions | Every material edit explained and reviewed |
+| Correctness | Required FK, formula and temporal checks | Zero unresolved required-rule failures |
+| Cost | Rows per entity, elapsed time, peak RSS method, output bytes | Within the agreed time, memory and disk budgets |
+| Reproducibility | Seed, package/dependency versions, engine and CSV hashes | Same environment and configuration reproduce data hashes |
+| Task fit | Actual ETL import/test outcome | Target task completes; remaining blockers recorded |
+
+Publish only an approved, anonymized summary: task, safe input type, dimensions,
+environment, measurements, pass/fail criteria and limitations. Keep participant
+identity and protected source details local. A failed pilot is useful evidence;
+retain failures rather than relaxing the agreed criteria after the run.
+
+## Executable ETL Rehearsal
+
+Before a participant session, verify the bundled fictional workflow against a
+local target database from an installed development checkout:
+
+```bash
+examples/relational_csv/run.sh out/apa-pilot-rehearsal
+.venv/bin/python examples/relational_csv/check_etl.py \
+  out/apa-pilot-rehearsal/generated
+```
+
+Choose a new output directory. The second command loads three generated CSVs
+into in-memory SQLite tables, checks row counts and verifies that the target
+rejects two foreign-key violations, an incorrect item total and a reversed date
+range. It returns counts only and closes the database; it never opens or changes
+an external source database. Existing bundle/schema checks remain enabled.
+
+This rehearsal establishes that this particular generated fixture can be loaded
+into an enforcing target. A participant must still try their actual ETL task and
+complete the scorecard; the rehearsal does not demonstrate adoption or production
+fitness. The schema deliberately does not reconcile order totals to item sums.
+
+The local [rehearsal result](https://github.com/wa-pis/agent-paranoid-android/blob/fcd2790b7b78cb9e79df33d5a4fc5de3ee7f3ed4/openspec/changes/project-evidence-and-onboarding/etl-rehearsal-results.json)
+records counts, seed, versions, CSV hashes and temporary-output cleanup. It is
+historical rehearsal evidence from the 1.5.0-based development checkout, not
+a new measurement of 1.8.1 or participant feedback.
