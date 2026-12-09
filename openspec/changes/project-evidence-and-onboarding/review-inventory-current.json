@@ -11,7 +11,7 @@
     "Historical benchmark reports do not measure this snapshot.",
     "No independent audit, participant pilot or new release acceptance is claimed."
   ],
-  "file_count": 534,
+  "file_count": 535,
   "files": [
     {
       "path": ".gitleaksignore",
@@ -30,6 +30,10 @@
       "sha256": "48676393f54a2d127a635d6fac4d070fbc2755ce345c39b8c92ebc122aa6fd70"
     },
     {
+      "path": "Dockerfile",
+      "sha256": "80edd4ca7bec624d9b783f0dee3cdf6b31834b1ed0385193b39353bcc390f46a"
+    },
+    {
       "path": "README.md",
       "sha256": "265555d862fbd43bb4f76d12575312d4d640247105f55a583b2dbd87810bb84a"
     },
@@ -39,7 +43,7 @@
     },
     {
       "path": "docs/development/project-feedback-review.md",
-      "sha256": "8626126b2476f0bcafac170f0c9bb2fd67035976b55c4671a79c82fccfa916a3"
+      "sha256": "577b3c739ea0cb13298133b77923705e8c6b0d1f1ca095cc3aa8ceb734d86d06"
     },
     {
       "path": "docs/getting-started/product-validation-pilot.md",
@@ -183,7 +187,7 @@
     },
     {
       "path": "openspec/changes/project-evidence-and-onboarding/specs/public-documentation/spec.md",
-      "sha256": "48a3b0670932136f41d5784552cc2a9503965894df3665a8c543d286e1837e6e"
+      "sha256": "bfda40c08471ba2e4825906c994dd9fb155ff1fde741f6e27ffddd88d1192b77"
     },
     {
       "path": "openspec/changes/project-evidence-and-onboarding/tasks.md",
@@ -1379,7 +1383,7 @@
     },
     {
       "path": "tests/test_containers.py",
-      "sha256": "514c91821fe3a5827f29c0119f2bb20081df2f38c291b0a980b988b034cde411"
+      "sha256": "4d8c26b144a61874efa60450ce941f15d11131d29fcf452840c5dc09fe2c2ac4"
     },
     {
       "path": "tests/test_contract_fixtures.py",

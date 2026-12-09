@@ -15,8 +15,9 @@ The review branch `codex/project-feedback-review` starts instead from main
 `13bafa3125aee338d7444124a23d297ea7bebbbe` (1.8.1). It carries only the new evidence documents, pilot/review
 checklists, three-table synthetic example, SQLite rehearsal, bounded benchmark
 drivers and their focused tests. Existing production modules, Python support,
-dependency lock, runtime budgets, database policies and release infrastructure
-are inherited from current main. No old runtime changes are replayed wholesale.
+dependency lock, runtime budgets, database policies and release workflows
+are inherited from current main. The runtime base additionally receives the
+container security updates described below. No old runtime changes are replayed wholesale.
 
 Secret scanning retains all rules and history coverage. Two exact fingerprints
 from the retained development branch are added to the existing exceptions:
@@ -64,12 +65,24 @@ The combined focused example/benchmark/documentation checks passed **112
 tests**. Strict MkDocs build and OpenSpec validation (**38/38**) passed.
 Gitleaks 8.24.3 scanned all 1539 locally reachable commits with redacted output,
 and separately scanned the staged patch, with no findings after the precise
-historical exceptions. The current review inventory verifies 534 selected
+historical exceptions. The current review inventory verifies 535 selected
 files; it is not a security certification or an independent review.
 
 Local checks precede the final documentation commit. Remote pull-request checks
 must run on its exact head; neither these local results nor historical branch
 gates substitute for them or for later version-bump acceptance.
+
+## Container Gate Follow-up
+
+The first main-based PR container scan reported ten installed packages affected
+by [CVE-2026-53613](https://security-tracker.debian.org/tracker/CVE-2026-53613)
+and [CVE-2026-136270](https://security-tracker.debian.org/tracker/CVE-2026-136270).
+All three targets share the runtime base. It now pins the eight installed
+util-linux binaries to Debian Bookworm `2.38.1-5+deb12u4` (including the
+`bsdutils` epoch) and `libc-bin`/`libc6` to `2.36-9+deb12u15`, with explicit
+installed-version checks. The non-root user and fail-closed scanner are retained.
+The package-lock and production Python code are unchanged. Fresh amd64/ARM64
+container builds, health checks and scans must pass on the final PR head.
 
 ## Review Order
 

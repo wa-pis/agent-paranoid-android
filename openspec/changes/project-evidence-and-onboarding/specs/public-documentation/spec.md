@@ -39,3 +39,15 @@ participant pilot and SHALL NOT connect to an external source database.
 - **THEN** exact row counts import and four invalid target mutations are rejected
 - **AND** corrupted input cases return fixed CLI failures without values
 - **AND** the in-memory target is closed without persisting a database.
+
+### Requirement: Candidate container gate retains fixed system packages
+
+All container targets SHALL install the fixed Bookworm glibc and util-linux
+packages from the common runtime base and SHALL fail if the required versions
+are unavailable. Security scans and the non-root runtime SHALL remain enabled.
+
+#### Scenario: Candidate preparation discovers fixed system-package alerts
+
+- **WHEN** the candidate container gate reports CVE-2026-53613 or CVE-2026-136270
+- **THEN** all affected installed binaries are pinned and checked at fixed versions
+- **AND** amd64 and ARM64 targets pass existing health and vulnerability gates.
