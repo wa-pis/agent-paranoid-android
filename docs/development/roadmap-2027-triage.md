@@ -45,5 +45,7 @@ bounded proposed change before implementation.
 No new source access, dataset approval, external outreach or public activation is
 part of this inventory. No change has been archived in this pass. The [banking scenario](https://github.com/wa-pis/agent-paranoid-android/tree/main/examples/banking)
 is implemented as a separate P1 slice with fictional inputs and saved-row checks.
-Fresh benchmark smoke remains the next independent P1 measurement; this inventory
-does not claim performance evidence.
+The [current-source smoke](../operations/performance.md#2027-roadmap-current-source-smoke)
+records six successful bounded runs on `bac0a6064`. Larger resource-admitted
+measurements and baseline/spec reconciliation remain open; the smoke establishes
+harness correctness rather than capacity.
