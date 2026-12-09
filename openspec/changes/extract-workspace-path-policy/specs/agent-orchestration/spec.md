@@ -23,3 +23,11 @@ receipt and capture-once controls SHALL remain enforced.
 - **THEN** wrapper signatures, error identity and configured root behavior remain compatible
 - **AND** publication and session-lifecycle safety checks continue at their existing layers
 - **AND** no new MCP tool, approval issuer or transformation extension is activated
+
+
+#### Scenario: Selected canonical root is replaced before resolution
+
+- **GIVEN** composition has selected a canonical trusted root
+- **WHEN** that path is replaced with a symlink outside the selected root
+- **THEN** resolution rejects rather than retargeting confinement to the link target
+- **AND** session construction performs no capture or publication

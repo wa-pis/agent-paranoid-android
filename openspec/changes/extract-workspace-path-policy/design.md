@@ -69,7 +69,9 @@ not activation authority.
 
 ## Implementation notes
 
-The shared helper validates an explicit root without reading environment state.
+The shared helper requires an explicitly selected canonical absolute root; it
+never reads the operator root environment setting. A subsequent canonicalization
+that differs from that selected root is refused rather than retargeting authority.
 The server retains its invalid-input preflight before configuration selection to
 preserve refusal precedence. `_ConfiguredQuerySessions` requires a separate
 `confinement_root` keyword, supplied by both runtime compositions; contract fixture

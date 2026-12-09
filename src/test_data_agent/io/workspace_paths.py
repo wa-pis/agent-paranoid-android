@@ -31,6 +31,9 @@ def resolve_confined_path(
     if not raw_path or "\x00" in raw_path:
         raise WorkspacePathError("path must be a non-empty workspace path")
     root = validate_workspace_root(confinement_root)
+    # A selected canonical root must not acquire authority through a later symlink.
+    if root != confinement_root:
+        raise WorkspacePathError(f"path escapes {WORKSPACE_ROOT_ENV}")
     candidate = Path(raw_path).expanduser()
     if not candidate.is_absolute():
         candidate = root / candidate

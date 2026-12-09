@@ -119,3 +119,11 @@ fixtures; Ruff and mypy passed. Final full-suite and exact-SHA review evidence
 belongs in the implementation PR. This entry does not assert release acceptance,
 new registration, external pilot evidence or dataset authorization. The broader
 late session-budget dependency on MCP composition remains open.
+
+
+Independent review of the initial extraction found that a second root
+canonicalization could retarget confinement after a symlink replacement. Three
+fictional regression cases reproduced acceptance at wrapper, helper and session
+construction boundaries. The resolver now rejects any canonicalization that
+differs from the already selected trusted root. Exact-source re-review and final
+gates apply to the corrected commit, not the rejected initial candidate.

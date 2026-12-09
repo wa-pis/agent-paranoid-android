@@ -132,3 +132,28 @@ def test_session_construction_does_not_import_server(tmp_path, monkeypatch):
     sessions = _ConfiguredQuerySessions(tmp_path, confinement_root=tmp_path,
         max_active=1, max_cumulative_bytes=1024, max_seconds=1)
     sessions.close()
+
+
+@pytest.mark.parametrize("surface", ["wrapper", "helper", "session"])
+def test_selected_root_replaced_by_outside_symlink_cannot_retarget_authority(
+    tmp_path, monkeypatch, surface,
+):
+    from test_data_agent import mcp_generator_server as server
+    from test_data_agent.io.workspace_paths import resolve_confined_path
+
+    trusted, outside = tmp_path / "trusted", tmp_path / "outside"
+    trusted.mkdir()
+    outside.mkdir()
+    selected = trusted.resolve(strict=True)
+    trusted.rename(tmp_path / "old")
+    trusted.symlink_to(outside, target_is_directory=True)
+    monkeypatch.setattr(server, "workspace_root", lambda: selected)
+    with pytest.raises(WorkspacePathError, match="escapes"):
+        if surface == "wrapper":
+            resolve_workspace_path("new")
+        elif surface == "helper":
+            resolve_confined_path("new", confinement_root=selected)
+        else:
+            _ConfiguredQuerySessions(selected, confinement_root=selected,
+                max_active=1, max_cumulative_bytes=1024, max_seconds=1)
+    assert list(outside.iterdir()) == []

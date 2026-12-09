@@ -156,7 +156,7 @@
          self._max_cumulative_bytes = max_cumulative_bytes
 --- /dev/null
 +++ b/src/test_data_agent/io/workspace_paths.py
-@@ -0,0 +1,48 @@
+@@ -0,0 +1,51 @@
 +"""Internal workspace confinement; publication identity checks remain separate."""
 +from pathlib import Path
 +
@@ -190,6 +190,9 @@
 +    if not raw_path or "\x00" in raw_path:
 +        raise WorkspacePathError("path must be a non-empty workspace path")
 +    root = validate_workspace_root(confinement_root)
++    # A selected canonical root must not acquire authority through a later symlink.
++    if root != confinement_root:
++        raise WorkspacePathError(f"path escapes {WORKSPACE_ROOT_ENV}")
 +    candidate = Path(raw_path).expanduser()
 +    if not candidate.is_absolute():
 +        candidate = root / candidate
@@ -225,7 +228,7 @@
 
 
  @pytest.mark.parametrize(("name", "flags", "message"), [
-@@ -73,3 +73,62 @@
+@@ -73,3 +73,87 @@
      monkeypatch.delenv("TEST_DATA_AGENT_WORKSPACE_ROOT")
      monkeypatch.chdir(first)
      assert workspace_root() == first
@@ -288,6 +291,31 @@
 +    sessions = _ConfiguredQuerySessions(tmp_path, confinement_root=tmp_path,
 +        max_active=1, max_cumulative_bytes=1024, max_seconds=1)
 +    sessions.close()
++
++
++@pytest.mark.parametrize("surface", ["wrapper", "helper", "session"])
++def test_selected_root_replaced_by_outside_symlink_cannot_retarget_authority(
++    tmp_path, monkeypatch, surface,
++):
++    from test_data_agent import mcp_generator_server as server
++    from test_data_agent.io.workspace_paths import resolve_confined_path
++
++    trusted, outside = tmp_path / "trusted", tmp_path / "outside"
++    trusted.mkdir()
++    outside.mkdir()
++    selected = trusted.resolve(strict=True)
++    trusted.rename(tmp_path / "old")
++    trusted.symlink_to(outside, target_is_directory=True)
++    monkeypatch.setattr(server, "workspace_root", lambda: selected)
++    with pytest.raises(WorkspacePathError, match="escapes"):
++        if surface == "wrapper":
++            resolve_workspace_path("new")
++        elif surface == "helper":
++            resolve_confined_path("new", confinement_root=selected)
++        else:
++            _ConfiguredQuerySessions(selected, confinement_root=selected,
++                max_active=1, max_cumulative_bytes=1024, max_seconds=1)
++    assert list(outside.iterdir()) == []
 --- a/tests/test_transformation_query_sessions.py
 +++ b/tests/test_transformation_query_sessions.py
 @@ -47,7 +47,7 @@
