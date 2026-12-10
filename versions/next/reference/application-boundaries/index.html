@@ -210,7 +210,7 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Historical / maintainer material</strong> · Package 1.8.2rc1
   <br>Package source a05609d476872f9cd2f40a85863e0317792df1f1
-  <br>Documentation b5182cffe9ad22aec1630fa3eb0e8fb3c464ad9d
+  <br>Documentation 3b33a4a00fd5890a43dc534168f059e874c1ef9a
   <br><a href="../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
 </aside>
 
@@ -600,8 +600,9 @@ The server retains compatible helpers and operator configuration selection;
 configured query sessions receive that trusted confinement root separately from
 the requested session root. Construction no longer imports the server resolver.
 Descriptor-based publication, path identity and lifecycle controls remain in
-existing owners. Late session budget imports from MCP composition remain separate
-debt, so this is not complete transport independence. The architecture gate checks
+existing owners. Configured sessions now receive a typed per-operation budget factory from
+composition and no longer import MCP adapters. This is a scoped session
+boundary improvement, not a package-wide transport-independence claim. The architecture gate checks
 the shared policy owner and forbids the session resolver reverse import; its cycle
 check still covers named modules rather than every transformation/session import.</p>
 <p>The target direction remains:</p>

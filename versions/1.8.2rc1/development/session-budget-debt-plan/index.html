@@ -210,7 +210,7 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Release candidate / not stable</strong> · Package 1.8.2rc1
   <br>Package source a05609d476872f9cd2f40a85863e0317792df1f1
-  <br>Documentation b5182cffe9ad22aec1630fa3eb0e8fb3c464ad9d
+  <br>Documentation 3b33a4a00fd5890a43dc534168f059e874c1ef9a
   <br><a href="../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
 </aside>
 
@@ -321,6 +321,19 @@ suite acceptance. New cross-request injection tests, runtime implementation,
 OpenSpec, final independent review and any merge remain future work. No live
 DB/provider, production data, real approval or release was exercised. The
 maintainer owns the follow-up; revisit before changing session budget ownership.</p>
+<h2 id="implementation-follow-up">Implementation follow-up<a class="headerlink" href="#implementation-follow-up" title="Permanent link">&para;</a></h2>
+<p>The active <code>inject-session-budget-factory</code> change implements the scoped injection.
+Both compositions explicitly pass the existing MCP factory; the context-manager
+and deadline/error behavior remain unchanged. The service calls its factory
+separately for open/consume work; close creates no work budget. Tests verify two
+distinct request contexts and budget instances on one frozen session. Public
+contracts and historical overlay composition remain checked. Full checks and
+independent exact-source review gate delivery; this does not authorize a release.</p>
+<p>Implementation validation: full suite <strong>6329 passed, 25 skipped</strong>, coverage
+<strong>92.28%</strong> (85% gate). Both prerequisite PRs #743 and #745 are merged. Independent
+agent review approved runtime/policy SHA <code>02d10ec57d39594751169da52b8d77f57fdfa46d</code>;
+main integration retained its exact tree. Final delivery metadata and remote CI
+remain separate in the implementation PR. No new public contract was introduced.</p>
               
 </div>
 
