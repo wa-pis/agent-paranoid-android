@@ -500,6 +500,7 @@ def test_completed_openspec_changes_are_archived_and_baselined() -> None:
         "extract-workspace-path-policy",
         "inject-session-budget-factory",
         "project-evidence-and-onboarding",
+        "detach-postgres-query-failures",
     } == active
 
     for change_id, capability in (

@@ -1,0 +1,68 @@
+# Query adapter acquisition: bounded debt review and corrective fix
+
+Snapshot: 2026-12-11 (Europe/Samara), fetched main
+`3b33a4a00fd5890a43dc534168f059e874c1ef9a`. The source branch was clean and
+synchronized before investigation. This examines PostgreSQL/Trino query-source
+profiling acquisition and existing parity evidence; it is not a whole-adapter
+audit or proof that every source path is equivalent.
+
+## Existing policy ownership
+
+| Area | Shared owner or necessary adapter difference |
+| --- | --- |
+| SQL and physical-column authorization | `sql_query_source.py`: bounded local query inspection, AST subset, explicit wildcard expansion, alias/sensitivity/category/temporal guards |
+| Profile normalization | `sql_query_profiling.py`: no-row schema checks, row-count/summary/category validation, aggregate batching and profile metadata |
+| PostgreSQL acquisition | One bounded read-only session, filtered column metadata and optional wildcard discovery into a frozen explicit config; Boolean nullability |
+| Trino acquisition | Table metadata then allowlisted selector filtering; YES/NO nullability and driver-description conversion; request budget across per-statement work |
+
+The shared policy already has clear owners. Similar orchestration names do not
+justify combining these different session and metadata-acquisition mechanisms.
+No broad acquisition abstraction is proposed. Query profiles intentionally use
+no-row schema inspection and aggregate evidence; missing content evidence remains
+unknown. No additional row read, SQL shape or resource allowance follows from
+this comparison.
+
+## Confirmed exception-context defect
+
+The PostgreSQL adapter converted unexpected acquisition errors with a fixed
+`SqlQueryProfileError` raised inside its handler. `from None` kept displayed
+chaining suppressed and the public message clean, but the direct Python error
+still retained `PostgresQueryError` and the original driver object through
+`__context__`. A fictional real-client/driver-shaped reproduction confirmed the
+chain without a live database. The corresponding Trino adapter already raises
+its fixed generic error outside the handler and retains no such context.
+
+The correction moves only that generic PostgreSQL raise outside its handler.
+The public type/message, recognized policy/profile-error propagation, session
+cleanup, query policy and budgets are unchanged. It removes the retained chain
+at the query-adapter boundary; it does not claim every lower-level client error
+is detached when called in isolation, or that driver content was previously
+shown in CLI/MCP output.
+
+Three acquisition regressions failed before the fix and passed afterward:
+connect, first metadata execute and first metadata fetch. They use actual client
+code and fictional driver objects, assert both cause and context are absent,
+check fixed output/traceback and verify acquired resources close. Two additional
+checks preserve known policy/profile exception identity.
+
+## Evidence and scope
+
+Two separate read-only agents independently confirmed the same retention chain
+and advised the small boundary correction. One compared the source-specific
+acquisition/normalization owners; the other ran 510 existing query/client/privacy,
+category, batching and budget checks on the baseline. Many shared cases
+parameterize both adapters, including source-label privacy, unknown semantics
+and temporal sensitivity. This is bounded evidence rather than a clone audit.
+
+Initial corrected focused checks: **351 passed** across adapter/source/profiler,
+temporal, authentication, actual clients, privacy provenance and Trino budgets.
+Ruff and mypy passed. The matching active change
+`detach-postgres-query-failures` and SQL-query baseline record the same detached
+backend-failure contract. Final full-suite and independent exact-source review
+belong to the implementation PR. No live source, real approval, provider,
+dependency upgrade, version, release or new registration was exercised.
+
+Separate archival PR #747 is based on the same main and was not folded into this
+fix. Its moved files and current-inventory update are independent of this runtime
+correction. Other metadata-wiring coverage and wider adapter duplication remain
+investigation items, not asserted defects or authorization for a rewrite.
