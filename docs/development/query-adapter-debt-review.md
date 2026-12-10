@@ -66,3 +66,16 @@ Separate archival PR #747 is based on the same main and was not folded into this
 fix. Its moved files and current-inventory update are independent of this runtime
 correction. Other metadata-wiring coverage and wider adapter duplication remain
 investigation items, not asserted defects or authorization for a rewrite.
+
+
+## Corrected implementation validation
+
+Full Python 3.13 suite: **6334 passed, 25 skipped**, coverage **92.29%**
+(85% gate), 313.16 seconds. Documentation/overlay checks: **56 passed**; Ruff,
+mypy, compileall, strict MkDocs, all **37** OpenSpec validations, diff checks
+and committed-range gitleaks passed. Independent read-only technical/privacy
+review approved runtime/contract SHA `9cebc3841091c285ee9b6a592ac3f0abcd865446`,
+ran **205** focused tests and separately demonstrated that all three acquisition
+regressions fail against the original function. This is agent review, not human
+acceptance or permission to access data. Final delivery metadata and remote CI
+are recorded in the draft implementation PR.
