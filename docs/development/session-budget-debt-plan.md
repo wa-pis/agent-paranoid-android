@@ -1,5 +1,9 @@
 # Configured-session budget ownership: bounded investigation
 
+Current status (2026-12-11): implemented in merged PR #746 and
+[reconciled for archival](session-boundary-archive-review.md). The investigation
+below retains its original source-bound snapshot.
+
 Snapshot: 2026-12-09; fetched development base
 `13bfeee613c8ace6af8f4758c42910ba6139f465`. This is a read-only investigation
 and implementation plan, not an implemented extraction or a new defect report.
@@ -89,7 +93,7 @@ maintainer owns the follow-up; revisit before changing session budget ownership.
 
 ## Implementation follow-up
 
-The active `inject-session-budget-factory` change implements the scoped injection.
+The now archived `inject-session-budget-factory` change implements the scoped injection.
 Both compositions explicitly pass the existing MCP factory; the context-manager
 and deadline/error behavior remain unchanged. The service calls its factory
 separately for open/consume work; close creates no work budget. Tests verify two

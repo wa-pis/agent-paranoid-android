@@ -63,7 +63,7 @@ or close the whole architecture/debt audit.
 
 The [debt investigation](roadmap-2027-debt-review.md#workspace-resolver-implementation)
 now includes an internal explicit-root resolver implementation and retained
-compatibility/lifecycle gates. The active `extract-workspace-path-policy` change
-tracks final validation and independent exact-source review. Session budget
-transport coupling remains a separate open item; this does not close the whole
-cyclic-component inventory or publish a release.
+compatibility/lifecycle gates. Both resolver and budget-factory changes are now merged and
+[reconciled for archival](session-boundary-archive-review.md), with complete
+baseline coverage and retained exact-source review evidence. This closes those
+two ownership items, not the whole cyclic-component inventory or a release.

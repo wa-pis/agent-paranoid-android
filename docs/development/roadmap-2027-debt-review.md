@@ -83,13 +83,13 @@ mypy, strict MkDocs and all **34** active/baseline OpenSpec items passed.
 These are local evidence; the next draft PR records its own CI separately.
 
 
-## Next bounded change: workspace resolver
+## Next bounded change: workspace resolver (historical proposal)
 
 PR #741 merged as `08fb87c57d6d4f7c04c709c3345f1d3c77e9b2bd` after independent
 technical review of `3a6affd9e3818f992e766a220459e90d86746a65` and 51 successful
 checks (5 conditional skips). The merge tree matches that reviewed head.
 
-The active OpenSpec change `extract-workspace-path-policy` proposes moving the
+At the proposal snapshot, OpenSpec change `extract-workspace-path-policy` proposed moving the
 shared resolver below MCP composition while keeping operator-selected workspace
 authority separate from requested session roots. Investigation found 27 direct
 resolver calls and two runtime session-construction sites. Existing fictional
@@ -137,3 +137,13 @@ approved that complete runtime/policy SHA after the root-retarget fix, with
 113 focused and 59 contract/MCP tests passing (6 conditional skips). This is an
 agent review, not human acceptance or authorization of a dataset. Final delivery
 metadata and remote CI are recorded in the implementation PR.
+
+
+## Merged ownership follow-up
+
+Both the resolver (#743) and per-request budget factory (#746) are merged.
+Their complete requirements and scenarios already match baseline. The
+[2026-12-11 reconciliation](session-boundary-archive-review.md) archives these two
+completed changes and preserves all historical source-bound evidence. Session
+resolver and budget reverse imports are closed in this scope; the broader
+module-cycle, adapter-duplication and performance investigations remain open.
