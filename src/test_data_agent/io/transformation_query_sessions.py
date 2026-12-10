@@ -16,6 +16,7 @@ from typing import Literal
 
 from test_data_agent.core.transformation_limits import InputDimension, resolve_input_limit
 from test_data_agent.core.transformation_yaml import _load_private_yaml
+from test_data_agent.io.workspace_paths import resolve_confined_path
 from test_data_agent.io.path_policy import path_identity, _parent_descriptor, _stat_at
 from test_data_agent.io.transformation_batch import TransformationBatch, TransformationBatchError, review_batch, temporary_batch_publication, _publish_retained_test_batch
 from test_data_agent.io.transformation_batch_profile import BatchProfile, capture_batch_profile
@@ -42,15 +43,15 @@ class _ConfiguredQuerySessions:
     contexts; active operations share their finite remaining session deadline.
     Cumulative allocation admission is never refunded, even after close/expiry.
     """
-    def __init__(self, root: Path, *, max_active: int, max_cumulative_bytes: int,
+    def __init__(self, root: Path, *, confinement_root: Path, max_active: int, max_cumulative_bytes: int,
                  max_seconds: float):
-        from test_data_agent.mcp_generator_server import resolve_workspace_path
         if (type(max_active) is not int or not 1 <= max_active <= 32
                 or type(max_cumulative_bytes) is not int or not 0 < max_cumulative_bytes <= 2**63 - 1
                 or type(max_seconds) not in {int, float} or not math.isfinite(max_seconds)
                 or not 0.1 <= max_seconds <= 3600):
             raise TransformationBatchError("invalid SQL session bounds") from None
-        self._root = resolve_workspace_path(str(root), must_exist=True, expect_directory=True)
+        self._root = resolve_confined_path(str(root), confinement_root=confinement_root,
+            must_exist=True, expect_directory=True)
         self._identity = path_identity(self._root)
         self._max_active = max_active
         self._max_cumulative_bytes = max_cumulative_bytes

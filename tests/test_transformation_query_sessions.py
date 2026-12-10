@@ -47,7 +47,7 @@ def open_session(tool):
 
 def test_cross_request_review_validate_execute_retains_parent_output(tmp_path, monkeypatch):
     calls = prepare(tmp_path, monkeypatch)
-    sessions = _ConfiguredQuerySessions(tmp_path, max_active=2, max_cumulative_bytes=131072, max_seconds=10)
+    sessions = _ConfiguredQuerySessions(tmp_path, confinement_root=tmp_path, max_active=2, max_cumulative_bytes=131072, max_seconds=10)
     tool = _configured_query_session_tool(sessions)
     try:
         opened = open_session(tool)
@@ -71,7 +71,7 @@ def test_cross_request_review_validate_execute_retains_parent_output(tmp_path, m
 
 def test_local_cli_receipt_is_consumed_without_mcp_issuer(tmp_path, monkeypatch):
     calls = prepare(tmp_path, monkeypatch, preserve=True)
-    sessions = _ConfiguredQuerySessions(tmp_path, max_active=1, max_cumulative_bytes=65536, max_seconds=10)
+    sessions = _ConfiguredQuerySessions(tmp_path, confinement_root=tmp_path, max_active=1, max_cumulative_bytes=65536, max_seconds=10)
     tool = _configured_query_session_tool(sessions)
     try:
         opened = open_session(tool)
@@ -100,7 +100,7 @@ def test_local_cli_receipt_is_consumed_without_mcp_issuer(tmp_path, monkeypatch)
 @pytest.mark.parametrize("fault", ["digest", "destination", "missing_receipt"])
 def test_session_refusal_closes_owned_context_without_reconnect(tmp_path, monkeypatch, fault):
     calls = prepare(tmp_path, monkeypatch, preserve=fault == "missing_receipt")
-    sessions = _ConfiguredQuerySessions(tmp_path, max_active=1, max_cumulative_bytes=65536, max_seconds=10)
+    sessions = _ConfiguredQuerySessions(tmp_path, confinement_root=tmp_path, max_active=1, max_cumulative_bytes=65536, max_seconds=10)
     tool = _configured_query_session_tool(sessions)
     try:
         opened = open_session(tool)
@@ -119,7 +119,7 @@ def test_session_refusal_closes_owned_context_without_reconnect(tmp_path, monkey
 
 def test_active_and_lifetime_byte_admission_is_not_reset_by_close(tmp_path, monkeypatch):
     calls = prepare(tmp_path, monkeypatch)
-    sessions = _ConfiguredQuerySessions(tmp_path, max_active=1, max_cumulative_bytes=65536, max_seconds=10)
+    sessions = _ConfiguredQuerySessions(tmp_path, confinement_root=tmp_path, max_active=1, max_cumulative_bytes=65536, max_seconds=10)
     tool = _configured_query_session_tool(sessions)
     try:
         opened = open_session(tool)
@@ -151,7 +151,7 @@ def test_expiry_timer_removes_owned_files_without_polling(tmp_path, monkeypatch)
         return Timer(0.01, expire)
 
     monkeypatch.setattr("test_data_agent.io.transformation_query_sessions.Timer", short_timer)
-    sessions = _ConfiguredQuerySessions(tmp_path, max_active=1, max_cumulative_bytes=65536, max_seconds=10)
+    sessions = _ConfiguredQuerySessions(tmp_path, confinement_root=tmp_path, max_active=1, max_cumulative_bytes=65536, max_seconds=10)
     tool = _configured_query_session_tool(sessions)
     try:
         opened = open_session(tool)
@@ -171,7 +171,7 @@ def test_expiry_timer_removes_owned_files_without_polling(tmp_path, monkeypatch)
 def test_expired_deadline_refuses_and_cleans_without_timer_callback(tmp_path, monkeypatch):
     calls = prepare(tmp_path, monkeypatch)
     monkeypatch.setattr(Timer, "start", lambda self: None)
-    sessions = _ConfiguredQuerySessions(tmp_path, max_active=1, max_cumulative_bytes=65536, max_seconds=10)
+    sessions = _ConfiguredQuerySessions(tmp_path, confinement_root=tmp_path, max_active=1, max_cumulative_bytes=65536, max_seconds=10)
     tool = _configured_query_session_tool(sessions)
     try:
         opened = open_session(tool)
@@ -190,7 +190,7 @@ def test_expired_deadline_refuses_and_cleans_without_timer_callback(tmp_path, mo
 @pytest.mark.parametrize("timer", [False, True])
 def test_cleanup_failure_latches_safe_error_and_attempts_other_shutdowns(tmp_path, monkeypatch, timer):
     calls = prepare(tmp_path, monkeypatch)
-    sessions = _ConfiguredQuerySessions(tmp_path, max_active=2, max_cumulative_bytes=131072, max_seconds=10)
+    sessions = _ConfiguredQuerySessions(tmp_path, confinement_root=tmp_path, max_active=2, max_cumulative_bytes=131072, max_seconds=10)
     tool = _configured_query_session_tool(sessions)
     first, second = open_session(tool), open_session(tool)
     owner = sessions._sessions[first["handle"]].owner

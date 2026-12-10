@@ -100,3 +100,40 @@ helper flags, value-free error identity and dynamic wrapper configuration.
 This step adds a proposal and tests only. Runtime extraction, exact-SHA review
 and baseline reconciliation remain open. Session budget coupling is separate
 debt; no public registration, dataset authorization or release changes follow.
+
+
+## Workspace resolver implementation
+
+Following merged PR #742 (`13bfeee613c8ace6af8f4758c42910ba6139f465`), the
+internal `io/workspace_paths.py` now owns canonical confinement, root validation
+and the shared error class. Server wrappers retain operator configuration and
+input-refusal precedence. Both runtime compositions pass a distinct trusted
+confinement root to the private session constructor. Contract fixture tooling
+and direct fictional constructors were updated; checked-in public fixtures did
+not change. A separate additive overlay preserves complete historical activation
+patch composition and reversibility.
+
+Focused evidence: 120 tests passed, including explicit-root isolation, existing
+session/workflow/activation regressions, architecture and public contract
+fixtures; Ruff and mypy passed. Final full-suite and exact-SHA review evidence
+belongs in the implementation PR. This entry does not assert release acceptance,
+new registration, external pilot evidence or dataset authorization. The broader
+late session-budget dependency on MCP composition remains open.
+
+
+Independent review of the initial extraction found that a second root
+canonicalization could retarget confinement after a symlink replacement. Three
+fictional regression cases reproduced acceptance at wrapper, helper and session
+construction boundaries. The resolver now rejects any canonicalization that
+differs from the already selected trusted root. Exact-source re-review and final
+gates apply to the corrected commit, not the rejected initial candidate.
+
+
+Corrected implementation evidence (`d6fe9b97bee6b65f12dff4c78921b91ff063770f`):
+6327 tests passed, 25 conditional/environment-dependent tests skipped; coverage
+92.29% passed the 85% gate. Fictional controlling-TTY tests ran with local PTY
+access; no real approvals were issued. Independent technical/safety review
+approved that complete runtime/policy SHA after the root-retarget fix, with
+113 focused and 59 contract/MCP tests passing (6 conditional skips). This is an
+agent review, not human acceptance or authorization of a dataset. Final delivery
+metadata and remote CI are recorded in the implementation PR.
