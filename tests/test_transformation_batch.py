@@ -1,4 +1,5 @@
 """Fictional closed multi-input execution; no product monkeypatch or I/O."""
+from test_data_agent.mcp_transformation_candidate import _mcp_transformation_budget
 from dataclasses import replace
 import json
 import errno
@@ -1136,7 +1137,7 @@ def test_isolated_common_contract_inventory(tmp_path, monkeypatch):
     assert {key: value for key, value in actual.items() if key != "commands"} == {
         key: value for key, value in expected.items() if key != "commands"}
     sessions = _ConfiguredQuerySessions(
-        tmp_path, confinement_root=tmp_path, max_active=1, max_cumulative_bytes=64 * 1024 * 1024, max_seconds=300,
+        tmp_path, budget_factory=_mcp_transformation_budget, confinement_root=tmp_path, max_active=1, max_cumulative_bytes=64 * 1024 * 1024, max_seconds=300,
     )
     try:
         mcp = create_generator_mcp(

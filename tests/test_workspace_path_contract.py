@@ -1,4 +1,5 @@
 """Fictional characterization before extracting shared workspace path policy."""
+from test_data_agent.mcp_transformation_candidate import _mcp_transformation_budget
 from pathlib import Path
 
 import pytest
@@ -13,7 +14,7 @@ def test_session_requested_root_cannot_authorize_itself(tmp_path, monkeypatch):
     outside.mkdir()
     monkeypatch.setenv("TEST_DATA_AGENT_WORKSPACE_ROOT", str(trusted))
     with pytest.raises(WorkspacePathError, match="escapes"):
-        _ConfiguredQuerySessions(outside, confinement_root=trusted, max_active=1, max_cumulative_bytes=1024, max_seconds=1)
+        _ConfiguredQuerySessions(outside, budget_factory=_mcp_transformation_budget, confinement_root=trusted, max_active=1, max_cumulative_bytes=1024, max_seconds=1)
     assert list(outside.iterdir()) == []
 
 
@@ -29,7 +30,7 @@ def test_session_requested_root_escape_forms_reject(tmp_path, monkeypatch, form)
     else:
         requested = Path("../outside")
     with pytest.raises(WorkspacePathError, match="escapes"):
-        _ConfiguredQuerySessions(requested, confinement_root=trusted, max_active=1, max_cumulative_bytes=1024, max_seconds=1)
+        _ConfiguredQuerySessions(requested, budget_factory=_mcp_transformation_budget, confinement_root=trusted, max_active=1, max_cumulative_bytes=1024, max_seconds=1)
 
 
 @pytest.mark.parametrize(("name", "flags", "message"), [
@@ -109,7 +110,7 @@ def test_explicit_policy_and_session_ignore_ambient_root(tmp_path, monkeypatch):
     assert resolve_confined_path("new", confinement_root=trusted) == trusted / "new"
     with pytest.raises(WorkspacePathError, match="escapes"):
         resolve_confined_path(str(ambient), confinement_root=trusted)
-    sessions = _ConfiguredQuerySessions(trusted, confinement_root=trusted,
+    sessions = _ConfiguredQuerySessions(trusted, budget_factory=_mcp_transformation_budget, confinement_root=trusted,
         max_active=1, max_cumulative_bytes=1024, max_seconds=1)
     try:
         assert sessions._root == trusted
@@ -129,7 +130,7 @@ def test_session_construction_does_not_import_server(tmp_path, monkeypatch):
         return original_import(name, *args, **kwargs)
 
     monkeypatch.setattr(builtins, "__import__", without_server)
-    sessions = _ConfiguredQuerySessions(tmp_path, confinement_root=tmp_path,
+    sessions = _ConfiguredQuerySessions(tmp_path, budget_factory=_mcp_transformation_budget, confinement_root=tmp_path,
         max_active=1, max_cumulative_bytes=1024, max_seconds=1)
     sessions.close()
 
@@ -154,6 +155,6 @@ def test_selected_root_replaced_by_outside_symlink_cannot_retarget_authority(
         elif surface == "helper":
             resolve_confined_path("new", confinement_root=selected)
         else:
-            _ConfiguredQuerySessions(selected, confinement_root=selected,
+            _ConfiguredQuerySessions(selected, budget_factory=_mcp_transformation_budget, confinement_root=selected,
                 max_active=1, max_cumulative_bytes=1024, max_seconds=1)
     assert list(outside.iterdir()) == []

@@ -85,3 +85,14 @@ suite acceptance. New cross-request injection tests, runtime implementation,
 OpenSpec, final independent review and any merge remain future work. No live
 DB/provider, production data, real approval or release was exercised. The
 maintainer owns the follow-up; revisit before changing session budget ownership.
+
+
+## Implementation follow-up
+
+The active `inject-session-budget-factory` change implements the scoped injection.
+Both compositions explicitly pass the existing MCP factory; the context-manager
+and deadline/error behavior remain unchanged. The service calls its factory
+separately for open/consume work; close creates no work budget. Tests verify two
+distinct request contexts and budget instances on one frozen session. Public
+contracts and historical overlay composition remain checked. Full checks and
+independent exact-source review gate delivery; this does not authorize a release.

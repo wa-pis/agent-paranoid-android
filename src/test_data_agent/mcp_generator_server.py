@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from test_data_agent.mcp_transformation_candidate import _mcp_transformation_budget
 import json
 import os
 import sys
@@ -888,7 +889,7 @@ def main() -> int:
     from test_data_agent.io.transformation_query_sessions import _ConfiguredQuerySessions
     try:
         configured_workspace = workspace_root()
-        sessions = _ConfiguredQuerySessions(configured_workspace, confinement_root=configured_workspace,
+        sessions = _ConfiguredQuerySessions(configured_workspace, budget_factory=_mcp_transformation_budget, confinement_root=configured_workspace,
             max_active=int(os.environ.get("TEST_DATA_AGENT_QUERY_SESSION_MAX_ACTIVE", "4")),
             max_cumulative_bytes=int(os.environ.get("TEST_DATA_AGENT_QUERY_SESSION_MAX_CUMULATIVE_BYTES", str(64 * 1024**2))),
             max_seconds=float(os.environ.get("TEST_DATA_AGENT_QUERY_SESSION_MAX_SECONDS", "300")))

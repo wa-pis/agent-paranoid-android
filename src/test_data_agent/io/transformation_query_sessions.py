@@ -3,7 +3,9 @@
 Sessions return metadata, reuse frozen captures and consume local receipts only;
 MCP cannot issue approval. Finite expiry and server shutdown clean owned inputs.
 """
-from contextlib import ExitStack
+from collections.abc import Callable
+from contextlib import AbstractContextManager, ExitStack
+from test_data_agent.core.limits import GenerationBudget
 from dataclasses import dataclass
 import json
 import math
@@ -43,7 +45,7 @@ class _ConfiguredQuerySessions:
     contexts; active operations share their finite remaining session deadline.
     Cumulative allocation admission is never refunded, even after close/expiry.
     """
-    def __init__(self, root: Path, *, confinement_root: Path, max_active: int, max_cumulative_bytes: int,
+    def __init__(self, root: Path, *, budget_factory: Callable[[], AbstractContextManager[GenerationBudget]], confinement_root: Path, max_active: int, max_cumulative_bytes: int,
                  max_seconds: float):
         if (type(max_active) is not int or not 1 <= max_active <= 32
                 or type(max_cumulative_bytes) is not int or not 0 < max_cumulative_bytes <= 2**63 - 1
@@ -53,6 +55,7 @@ class _ConfiguredQuerySessions:
         self._root = resolve_confined_path(str(root), confinement_root=confinement_root,
             must_exist=True, expect_directory=True)
         self._identity = path_identity(self._root)
+        self._budget_factory = budget_factory
         self._max_active = max_active
         self._max_cumulative_bytes = max_cumulative_bytes
         self._max_seconds = max_seconds
@@ -108,7 +111,6 @@ class _ConfiguredQuerySessions:
 
     def open(self, profile_path: str, references_path: str, *, max_total_bytes: int,
              max_review_bytes: int, max_output_bytes: int) -> dict[str, object]:
-        from test_data_agent.mcp_transformation_candidate import _mcp_transformation_budget
         import os
         with self._lock:
             self._require_cleanup_health()
@@ -125,7 +127,7 @@ class _ConfiguredQuerySessions:
             self._charged_bytes += max_total_bytes
             owner = ExitStack()
             try:
-                with _mcp_transformation_budget() as budget:
+                with self._budget_factory() as budget:
                     budget.max_seconds = min(budget.max_seconds, self._max_seconds)
                     deadline = monotonic() + self._max_seconds
                     data = capture_batch_profile(self._root, profile_path,
@@ -182,14 +184,13 @@ class _ConfiguredQuerySessions:
 
     def consume(self, handle: str, operation: Literal["review", "validate", "execute", "close"],
                 *, snapshot_sha256: str | None = None, destination: str | None = None) -> dict[str, object]:
-        from test_data_agent.mcp_transformation_candidate import _mcp_transformation_budget
         with self._lock:
             session = self._get(handle)
             try:
                 if operation == "close":
                     self._discard(handle)
                     return {"status": "closed"}
-                with _mcp_transformation_budget() as budget:
+                with self._budget_factory() as budget:
                     budget.max_seconds = min(budget.max_seconds, session.deadline - monotonic())
                     if operation == "review" and destination is None:
                         return {"status": "review_only", "snapshot_sha256": session.batch.snapshot_sha256,

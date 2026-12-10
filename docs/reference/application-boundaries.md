@@ -259,8 +259,9 @@ The server retains compatible helpers and operator configuration selection;
 configured query sessions receive that trusted confinement root separately from
 the requested session root. Construction no longer imports the server resolver.
 Descriptor-based publication, path identity and lifecycle controls remain in
-existing owners. Late session budget imports from MCP composition remain separate
-debt, so this is not complete transport independence. The architecture gate checks
+existing owners. Configured sessions now receive a typed per-operation budget factory from
+composition and no longer import MCP adapters. This is a scoped session
+boundary improvement, not a package-wide transport-independence claim. The architecture gate checks
 the shared policy owner and forbids the session resolver reverse import; its cycle
 check still covers named modules rather than every transformation/session import.
 
