@@ -221,7 +221,8 @@ The current dependencies after completed extraction increments are:
 | `mcp_transformation_candidate.py` | registered transformation, common-profile and configured-session adapters, workspace confinement and budget composition; no receipt issuer |
 | `io/transformation_batch_workflow.py` | typed common-profile review/validate/execute orchestration and metadata serialization |
 | `io/transformation_query_workflow.py` | administrator-configured PostgreSQL/Trino capture into owned frozen snapshots, then common-profile composition without recapture |
-| `io/transformation_query_sessions.py` | instance-owned frozen captures, bounded admission/expiry/cleanup, common execution and the existing generator workspace-path resolver |
+| `io/workspace_paths.py` | explicit-root canonical confinement, root validation and shared error type; no environment or transport imports |
+| `io/transformation_query_sessions.py` | instance-owned frozen captures, bounded admission/expiry/cleanup, common execution and explicit-root I/O workspace confinement |
 | `trino_config.py` | environment parsing, credential-free JDBC-style endpoint normalization, validated catalog/schema defaults, typed exact/table-wildcard column selectors, connection settings, allowlist inputs, and resource budgets |
 | `trino_auth.py` | runtime secret references, six authenticated driver methods, fixed authentication diagnostics, and origin/deadline-guarded OAuth HTTP adapter; no CLI/browser ownership |
 | `io/commands.py` | source command orchestration, including the explicitly registered local-terminal Trino OAuth browser callback |
@@ -253,11 +254,15 @@ their extracted services; `mcp_trino_server.py` retains the responsibilities
 recorded in the archived boundary plan. These boundaries are not permission to
 reverse safety dependencies during extraction.
 
-Configured query sessions currently import the workspace-path resolver from
-`mcp_generator_server.py` during construction. This composition dependency is
-recorded here rather than treated as a completed transport-independent
-extraction. The architecture gate below covers its named agent/Trino boundary
-modules, not every transformation/session import.
+`io/workspace_paths.py` owns canonical workspace resolution and `WorkspacePathError`.
+The server retains compatible helpers and operator configuration selection;
+configured query sessions receive that trusted confinement root separately from
+the requested session root. Construction no longer imports the server resolver.
+Descriptor-based publication, path identity and lifecycle controls remain in
+existing owners. Late session budget imports from MCP composition remain separate
+debt, so this is not complete transport independence. The architecture gate checks
+the shared policy owner and forbids the session resolver reverse import; its cycle
+check still covers named modules rather than every transformation/session import.
 
 The target direction remains:
 
