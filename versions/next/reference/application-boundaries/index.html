@@ -210,7 +210,7 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Historical / maintainer material</strong> · Package 1.8.2rc1
   <br>Package source a05609d476872f9cd2f40a85863e0317792df1f1
-  <br>Documentation 13bfeee613c8ace6af8f4758c42910ba6139f465
+  <br>Documentation ba956f6cdd4a35c5132a037b0452aa1baf718dae
   <br><a href="../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
 </aside>
 
@@ -501,8 +501,12 @@ the existing contract review; rename or removal is breaking.</p>
 <td>administrator-configured PostgreSQL/Trino capture into owned frozen snapshots, then common-profile composition without recapture</td>
 </tr>
 <tr>
+<td><code>io/workspace_paths.py</code></td>
+<td>explicit-root canonical confinement, root validation and shared error type; no environment or transport imports</td>
+</tr>
+<tr>
 <td><code>io/transformation_query_sessions.py</code></td>
-<td>instance-owned frozen captures, bounded admission/expiry/cleanup, common execution and the existing generator workspace-path resolver</td>
+<td>instance-owned frozen captures, bounded admission/expiry/cleanup, common execution and explicit-root I/O workspace confinement</td>
 </tr>
 <tr>
 <td><code>trino_config.py</code></td>
@@ -591,11 +595,15 @@ executable server. <code>agent.py</code> and <code>cli.py</code> remain compatib
 their extracted services; <code>mcp_trino_server.py</code> retains the responsibilities
 recorded in the archived boundary plan. These boundaries are not permission to
 reverse safety dependencies during extraction.</p>
-<p>Configured query sessions currently import the workspace-path resolver from
-<code>mcp_generator_server.py</code> during construction. This composition dependency is
-recorded here rather than treated as a completed transport-independent
-extraction. The architecture gate below covers its named agent/Trino boundary
-modules, not every transformation/session import.</p>
+<p><code>io/workspace_paths.py</code> owns canonical workspace resolution and <code>WorkspacePathError</code>.
+The server retains compatible helpers and operator configuration selection;
+configured query sessions receive that trusted confinement root separately from
+the requested session root. Construction no longer imports the server resolver.
+Descriptor-based publication, path identity and lifecycle controls remain in
+existing owners. Late session budget imports from MCP composition remain separate
+debt, so this is not complete transport independence. The architecture gate checks
+the shared policy owner and forbids the session resolver reverse import; its cycle
+check still covers named modules rather than every transformation/session import.</p>
 <p>The target direction remains:</p>
 <pre><code class="language-text">CLI/MCP composition -&gt; application services -&gt; policy/core -&gt; typed ports
                                               -&gt; filesystem/database adapters
