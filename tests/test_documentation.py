@@ -498,6 +498,7 @@ def test_completed_openspec_changes_are_archived_and_baselined() -> None:
         "port-local-improvements-1-7-1",
         "fictional-banking-scenario",
         "extract-workspace-path-policy",
+        "inject-session-budget-factory",
         "project-evidence-and-onboarding",
     } == active
 

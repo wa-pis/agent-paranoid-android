@@ -217,3 +217,8 @@ def test_query_session_resolver_stays_below_mcp_composition() -> None:
     imports = imported_modules("test_data_agent.io.transformation_query_sessions")
     assert "test_data_agent.io.workspace_paths" in imports
     assert "test_data_agent.mcp_generator_server" not in imports
+
+
+def test_sessions_do_not_import_mcp_budget_composition() -> None:
+    assert not any(name.startswith("test_data_agent.mcp_") for name in
+        imported_modules("test_data_agent.io.transformation_query_sessions"))
