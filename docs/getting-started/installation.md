@@ -4,6 +4,9 @@ English · [Русский](../ru/getting-started/installation.md)
 
 Stable `1.8.1` is the recommended default.
 
+Candidate `1.8.2rc1` is published and publicly verified; [check its status](../1.8.2rc1-release-status.md)
+before attempting a separate candidate installation.
+
 ## Requirements
 
 - Python 3.11 or newer
@@ -118,3 +121,21 @@ The package name is `agent-paranoid-android`. The command remains
 Use [First CSV Dataset](first-csv.md) for one table,
 [Related Tables](related-tables.md) for a folder containing one CSV per table,
 or [Profile PostgreSQL](../how-to/postgresql.md) for an allowlisted database.
+
+## Candidate Evaluation
+
+Stable 1.8.1 remains the recommended default. Only after candidate publication
+is confirmed in [candidate status](../1.8.2rc1-release-status.md), choose one
+exact installation in a separate environment:
+
+```bash
+python3 -m pip install "agent-paranoid-android==1.8.2rc1"
+python3 -m pip install "agent-paranoid-android[parquet]==1.8.2rc1"
+python3 -m pip install "agent-paranoid-android[mcp]==1.8.2rc1"
+python3 -m pip install "agent-paranoid-android[mcp,trino]==1.8.2rc1"
+python3 -m pip install "agent-paranoid-android[openai]==1.8.2rc1"
+python3 -m pip install "agent-paranoid-android[gigachat]==1.8.2rc1"
+```
+
+These are alternative profiles, not sequential setup steps. The candidate does
+not authorize source-row access or replace specification and dataset approval.

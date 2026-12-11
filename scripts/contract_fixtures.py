@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from test_data_agent.mcp_transformation_candidate import _mcp_transformation_budget
 import argparse
 import asyncio
 import json
@@ -119,7 +120,7 @@ def build_contract_fixtures(workspace_root: Path) -> dict[str, Any]:
             with patch.dict(os.environ, {"TRINO_ENABLE_SAFE_SELECT": "false"}):
                 trino_mcp = create_trino_mcp(trino_mcp_tools())
             sessions = _ConfiguredQuerySessions(
-                workspace_root, max_active=1,
+                workspace_root, budget_factory=_mcp_transformation_budget, confinement_root=workspace_root, max_active=1,
                 max_cumulative_bytes=64 * 1024 * 1024, max_seconds=300,
             )
             try:

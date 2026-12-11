@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import csv
+from copy import deepcopy
+from decimal import Decimal
 import json
 import os
 import subprocess
@@ -91,10 +93,79 @@ def test_relational_csv_example_preserves_generated_relationships_and_rules(tmp_
     with (output / "generated/orders.csv").open(newline="") as handle:
         orders = list(csv.DictReader(handle))
 
+    with (output / "generated/order_items.csv").open(newline="") as handle:
+        items = list(csv.DictReader(handle))
+    order_ids = {row["order_id"] for row in orders}
+    assert len(items) == 12
+    assert {row["order_id"] for row in items} <= order_ids
+    for rows, total in ((orders, "amount"), (items, "line_total")):
+        for row in rows:
+            assert abs(Decimal(row[total]) - Decimal(row["quantity"]) * Decimal(row["unit_price"])) < Decimal("0.000001")
+
+    # Independently recheck saved CSV rules, then prove a broken total is rejected.
+    from test_data_agent.io.readers import load_dataset_rows, load_dataset_spec
+    from test_data_agent.validation.values import normalize_dataset_values
+    from test_data_agent.rules import load_business_rules
+    from test_data_agent.rules.validation import validate_business_rules
+
+    rules = load_business_rules(REPOSITORY_ROOT / "examples/relational_csv/rules.yaml")
+    saved_rows, errors = normalize_dataset_values(
+        load_dataset_rows(output / "generated"),
+        load_dataset_spec(output / "dataset_spec.yaml"),
+    )
+    assert not errors
+    assert validate_business_rules(saved_rows, rules).valid
+    broken = deepcopy(saved_rows)
+    broken["order_items"][0]["line_total"] = -1
+    rejected = validate_business_rules(broken, rules)
+    assert not rejected.valid
+    assert any(result.rule_type == "formula" and result.failed > 0 for result in rejected.results)
+
     customer_ids = {row["customer_id"] for row in customers}
     assert len(customers) == 12
     assert len(orders) == 12
     assert {row["customer_id"] for row in orders} <= customer_ids
+    etl = subprocess.run(
+        [sys.executable, REPOSITORY_ROOT / "examples/relational_csv/check_etl.py",
+         output / "generated"],
+        cwd=tmp_path, env=environment, check=True, capture_output=True, text=True,
+    )
+    etl_summary = json.loads(etl.stdout)
+    assert etl_summary["target"] == "sqlite_memory"
+    assert etl_summary["row_counts"] == {"customers": 12, "orders": 12, "order_items": 12}
+    assert etl_summary["rejected_invalid_mutations"] == 4
+
+    for filename, field, invalid in (
+        ("orders.csv", "customer_id", "synthetic_missing_customer"),
+        ("order_items.csv", "order_id", "synthetic_missing_order"),
+        ("order_items.csv", "line_total", "-1"),
+        ("orders.csv", "fulfilled_at", "1900-01-01T00:00:00"),
+    ):
+        csv_path = output / "generated" / filename
+        original = csv_path.read_bytes()
+        try:
+            with csv_path.open(newline="") as handle:
+                reader = csv.DictReader(handle)
+                fields = reader.fieldnames
+                damaged = list(reader)
+            assert fields is not None
+            damaged[0][field] = invalid
+            with csv_path.open("w", newline="") as handle:
+                writer = csv.DictWriter(handle, fieldnames=fields)
+                writer.writeheader()
+                writer.writerows(damaged)
+            failure = subprocess.run(
+                [sys.executable, REPOSITORY_ROOT / "examples/relational_csv/check_etl.py",
+                 output / "generated"],
+                cwd=tmp_path, env=environment, capture_output=True, text=True,
+            )
+            assert failure.returncode == 1
+            assert failure.stdout.startswith("ETL rehearsal failed;")
+            assert not failure.stderr
+            assert invalid not in failure.stdout
+        finally:
+            csv_path.write_bytes(original)
+
     assert manifest["source_rows_copied"] is False
     assert manifest["validation_valid"] is True
     assert report["valid"] is True

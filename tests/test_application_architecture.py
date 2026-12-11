@@ -10,6 +10,7 @@ import pytest
 PACKAGE_ROOT = Path(__file__).parents[1] / "src" / "test_data_agent"
 
 LOWER_LAYER_MODULES = {
+    "test_data_agent.io.workspace_paths",
     "test_data_agent.agent_contracts",
     "test_data_agent.agent_planning",
     "test_data_agent.agent_review",
@@ -57,6 +58,9 @@ REQUIRED_POLICY_IMPORTS = {
 }
 
 POLICY_SYMBOL_OWNERS = {
+    "resolve_confined_path": "test_data_agent.io.workspace_paths",
+    "validate_workspace_root": "test_data_agent.io.workspace_paths",
+    "WorkspacePathError": "test_data_agent.io.workspace_paths",
     "assert_profile_safe": "test_data_agent.safety",
     "assert_spec_safe": "test_data_agent.safety",
     "check_allowlist": "test_data_agent.trino_sql_policy",
@@ -207,3 +211,14 @@ def find_cycle(graph: dict[str, set[str]]) -> tuple[str, ...] | None:
         if cycle is not None:
             return cycle
     return None
+
+
+def test_query_session_resolver_stays_below_mcp_composition() -> None:
+    imports = imported_modules("test_data_agent.io.transformation_query_sessions")
+    assert "test_data_agent.io.workspace_paths" in imports
+    assert "test_data_agent.mcp_generator_server" not in imports
+
+
+def test_sessions_do_not_import_mcp_budget_composition() -> None:
+    assert not any(name.startswith("test_data_agent.mcp_") for name in
+        imported_modules("test_data_agent.io.transformation_query_sessions"))

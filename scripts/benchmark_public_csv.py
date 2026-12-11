@@ -158,13 +158,15 @@ def instrument(phases: Phases) -> Iterator[None]:
         yield
 
 
-def worker(rows: int, mode: str, output: Path) -> dict[str, Any]:
+def worker(
+    rows: int, mode: str, output: Path, *, workers: int = 4, max_rows: int = 750_000,
+) -> dict[str, Any]:
     from test_data_agent.adapters.parallel_generation import ParallelGenerationPolicy
     from test_data_agent.core.settings import OutputFormat
     from test_data_agent.io.workflows import estimate_dataset_output_bytes, generate_dataset_bundle
 
     spec = fictional_spec(rows)
-    policy = ParallelGenerationPolicy(workers=4, max_rows=750_000, max_cells=750_000 * 25)
+    policy = ParallelGenerationPolicy(workers=workers, max_rows=max_rows, max_cells=max_rows * 25)
     estimated = estimate_dataset_output_bytes(spec)
     phases = Phases()
     with instrument(phases):

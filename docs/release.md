@@ -2,6 +2,21 @@
 
 Use this process before merging release candidates or creating tags.
 
+The [project-feedback handoff](development/project-feedback-review.md) preserves
+the preparation context. [1.8.2rc1 acceptance](release-evidence-1.8.2rc1.md)
+records the actual signed release, exact-source gates and public artifacts.
+
+## 1.8.2rc1 Feedback Candidate
+
+Candidate [1.8.2rc1](1.8.2rc1-release-status.md) is published and publicly verified.
+It packages the fictional three-table onboarding/SQLite example and shared
+Bookworm glibc/util-linux security corrections. Exact-main independent technical
+AI source/artifact review, all four gates, Ubuntu hashes, signed acceptance and
+13/13 public artifacts-scope jobs passed. Stable 1.8.1 remains recommended.
+See [release evidence](release-evidence-1.8.2rc1.md) for source and artifact
+identities, observable external-control limits and remaining human audit/pilot
+gaps. Publication is not dataset authorization or changed activation authority.
+
 ## Versioned Documentation
 
 Follow [Publishing Documentation](development/documentation.md) for mike version

@@ -416,3 +416,114 @@ proposal affects generation.
 - **WHEN** the proposal is normalized
 - **THEN** it remains rejected or requires explicit human review
 - **AND** it cannot silently become a generation constraint
+
+### Requirement: Reviewed source and completion integrity
+
+CSV planning SHALL fingerprint the bytes consumed by profiling. The row-reuse
+check SHALL compare the bytes it consumes to the reviewed digest.
+
+#### Scenario: Source changes during profiling
+
+- **WHEN** bytes consumed during profiling differ from the source at plan publication
+- **THEN** the system SHALL reject the plan before publication
+
+#### Scenario: Completion recovery
+
+- **WHEN** a user recovers an interrupted generated bundle
+- **THEN** recovery SHALL verify its checkpoint-bound manifest and complete artifact inventory
+- **AND** recovery SHALL reject modified bundles and checkpoints without manifest binding
+
+### Requirement: Configurable deterministic inference
+
+Inference SHALL support a validated, versioned declarative configuration for
+extending built-in heuristics with user rules and supported settings. The same
+metadata and effective configuration SHALL produce equivalent proposals across
+supported source adapters and Python, CLI and MCP, independently of export format.
+
+#### Scenario: Domain-specific identifier rule
+
+- **GIVEN** equivalent safe profiles and a rule matching a domain identifier name
+- **WHEN** inference runs through different supported interfaces
+- **THEN** it proposes the same typed field interpretation with rule provenance
+- **AND** absent configuration preserves existing inference behavior
+- **AND** missing metadata is reported rather than invented
+
+### Requirement: Reviewable precedence and configuration identity
+
+Explicit reviewed specification choices SHALL remain authoritative. User rules
+SHALL precede built-in heuristic defaults; incompatible equal-priority proposals
+SHALL require a diagnostic and review. Effective configuration SHALL be included
+in inference evidence and cache/review identity without exposing sensitive values.
+
+#### Scenario: Conflicting custom rules
+
+- **GIVEN** two equal-priority rules propose incompatible field interpretations
+- **WHEN** inference evaluates them
+- **THEN** it reports the conflict without silently selecting a winner
+- **AND** changing configuration invalidates stale inference and approval bindings
+
+### Requirement: Custom heuristics preserve enforcement boundaries
+
+Custom heuristics SHALL remain bounded inference proposals, subject to existing
+deterministic validation, privacy, access, resource and approval controls. They
+SHALL NOT execute arbitrary code or SQL, copy source rows, grant preservation
+authority or replace generation business-rule enforcement.
+
+#### Scenario: Unsafe or invalid customization
+
+- **GIVEN** configuration requests unsupported executable behavior or exceeds limits
+- **WHEN** configuration is loaded
+- **THEN** it is rejected before inference with a redacted diagnostic
+- **AND** no access, preservation or approval authority is granted
+
+#### Scenario: Valid configuration using escaped selectors
+
+- **GIVEN** a valid version 1 configuration with maximum-length Unicode selectors
+- **WHEN** the configuration is supplied inline or in a normally encoded CLI options file
+- **THEN** the CLI file limit SHALL accommodate that encoding under default input limits
+- **AND** inference SHALL produce equivalent evidence across Python, CLI and MCP
+
+
+### Requirement: Explicit workspace confinement below MCP composition
+
+The internal configured-session workspace resolver SHALL use shared I/O policy
+with an explicitly supplied operator-selected confinement root, independently
+from the requested session root. MCP composition SHALL retain root-selection and
+compatibility wrappers without granting callers a new root-authority field.
+Existing workspace refusal, publication identity, no-overwrite, session expiry,
+receipt and capture-once controls SHALL remain enforced.
+
+#### Scenario: Requested session root is outside operator confinement
+
+- **GIVEN** a trusted configured workspace and a requested session root outside it
+- **WHEN** a configured session owner is constructed
+- **THEN** construction rejects before capture or session admission
+- **AND** the requested root cannot authorize itself by being reused as confinement
+
+#### Scenario: Existing supported helper and lifecycle behavior
+
+- **GIVEN** fictional workspace inputs and existing server helper callers
+- **WHEN** shared path policy replaces the composition-owned implementation
+- **THEN** wrapper signatures, error identity and configured root behavior remain compatible
+- **AND** publication and session-lifecycle safety checks continue at their existing layers
+- **AND** no new MCP tool, approval issuer or transformation extension is activated
+
+
+#### Scenario: Selected canonical root is replaced before resolution
+
+- **GIVEN** composition has selected a canonical trusted root
+- **WHEN** that path is replaced with a symlink outside the selected root
+- **THEN** resolution rejects rather than retargeting confinement to the link target
+- **AND** session construction performs no capture or publication
+
+
+### Requirement: Explicit per-request session budget factory
+
+Configured SQL sessions SHALL receive an explicit typed context-manager factory from trusted composition. Each open or consume work operation SHALL obtain a fresh budget capturing its current request and preserving generation, invocation and remaining session deadlines. Close SHALL NOT create a work budget. This SHALL NOT grant caller authority or change receipt, capture or publication controls.
+
+#### Scenario: Requests change between session operations
+
+- **GIVEN** a frozen session opened under one request
+- **WHEN** another request consumes it
+- **THEN** a fresh budget captures the consuming request
+- **AND** no cached opening request or renewed session lifetime replaces its deadline
