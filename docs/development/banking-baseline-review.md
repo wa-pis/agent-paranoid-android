@@ -48,9 +48,14 @@ items passed on the reviewed integration snapshot that also contained PR #748.
 Post-archive checks and independent review of this patch are recorded in its PR;
 those numbers are separate evidence and must not be inferred from this checklist.
 
-Main's post-#747 dependency audit currently reports four orjson advisories through
-the unchanged Trino dependency. This documentation change does not remediate that
-separate CI blocker or claim that main is green. No audit bypass is introduced.
+At the reconciliation source, main's post-#747 dependency audit reported four
+orjson advisories through the unchanged Trino dependency. The separate correction
+in PR #748 subsequently merged as `03763875c7754a0a974dc717f196297da2d58bf8`
+after final independent review and 51 successful checks with 5 conditional skips.
+That main is integrated here without rewriting branch history. Both new active
+changes are retained and the current inventory is regenerated. This archival
+patch introduces no dependency change or audit bypass; main's new post-merge CI
+and this branch's final CI remain separate delivery evidence.
 No live source, provider, real approval, dependency, version, release or runtime
 registration changes are part of this reconciliation. Human review, external
 pilots, historical Trino configuration and profile provenance remain open in
