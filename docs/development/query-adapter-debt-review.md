@@ -62,10 +62,12 @@ backend-failure contract. Final full-suite and independent exact-source review
 belong to the implementation PR. No live source, real approval, provider,
 dependency upgrade, version, release or new registration was exercised.
 
-Separate archival PR #747 is based on the same main and was not folded into this
-fix. Its moved files and current-inventory update are independent of this runtime
-correction. Other metadata-wiring coverage and wider adapter duplication remain
-investigation items, not asserted defects or authorization for a rewrite.
+Archival PR #747 was developed separately and merged as
+`bcdafacf47f0047363889b9623c24db0e1e55e9f`. That main was then merged into this
+fix before final integration checks. Its moved files and inventory update remain
+independent of this runtime correction. Other metadata-wiring coverage and wider
+adapter duplication remain investigation items, not asserted defects or
+authorization for a rewrite.
 
 
 ## Corrected implementation validation
