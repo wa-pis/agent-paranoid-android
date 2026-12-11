@@ -44,7 +44,9 @@ jobs:
           prune-cache: true
 
       - name: Install locked documentation environment
-        run: uv sync --frozen --group docs --extra dev --python python --no-install-project
+        run: |
+          uv lock --check
+          uv sync --frozen --group docs --extra dev --python python --no-install-project
 
       - name: Verify documentation dependency licenses
         run: uv run --no-sync python scripts/check_dependency_licenses.py
