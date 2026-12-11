@@ -4,6 +4,7 @@ import os
 import selectors
 import subprocess
 import sys
+from contextlib import ExitStack
 from pathlib import Path
 
 
@@ -86,6 +87,9 @@ run_bounded_mcp(server, max_payload_bytes=DEFAULT_QUERY_WORK_LIMITS.raw_transpor
             assert "synthetic-private-os-marker" not in logs
             assert "synthetic-private-value-marker" not in logs
         finally:
-            if process.poll() is None:
-                process.kill()
-                process.wait(timeout=10)
+            with ExitStack() as cleanup:
+                cleanup.callback(process.stdout.close)
+                cleanup.callback(process.stdin.close)
+                if process.poll() is None:
+                    process.kill()
+                    process.wait(timeout=10)

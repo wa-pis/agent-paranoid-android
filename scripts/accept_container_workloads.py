@@ -129,13 +129,18 @@ class StdioClient:
         return payload
 
     def close(self) -> None:
-        if self.process.stdin is not None:
-            self.process.stdin.close()
         try:
-            self.process.wait(timeout=15)
-        except subprocess.TimeoutExpired:
-            self.process.kill()
-            self.process.wait(timeout=10)
+            if self.process.stdin is not None:
+                self.process.stdin.close()
+        finally:
+            try:
+                self.process.wait(timeout=15)
+            except subprocess.TimeoutExpired:
+                self.process.kill()
+                self.process.wait(timeout=10)
+            finally:
+                if self.process.stdout is not None:
+                    self.process.stdout.close()
 
 
 def mcp_workload(arguments: list[str], target: str) -> dict[str, Any]:
