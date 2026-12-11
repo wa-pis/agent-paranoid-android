@@ -109,6 +109,9 @@ First P0 inventory slice: [dated OpenSpec triage and debt follow-up](development
 
 First P1 scenario implemented: [fictional banking reconciliation](https://github.com/wa-pis/agent-paranoid-android/tree/main/examples/banking), with a fixed seed, exact DECIMAL postings and independent saved-row balance checks. This is a repository example, not participant-pilot evidence.
 
+The [banking baseline reconciliation](development/banking-baseline-review.md)
+records complete requirement/scenario coverage and retained archival bytes.
+
 ### Capability And Scale Backlog
 
 SQL DDL and JSON Schema import are first candidates for usability work; ORM
