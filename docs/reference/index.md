@@ -5,6 +5,10 @@ English · [Русский](../ru/reference/index.md)
 Start with a [task guide](../index.md) when you need a complete workflow. Use
 these references for exact options, schemas and integration contracts.
 
+For evaluation, see the [performance evidence](../operations/performance.md),
+[external review scope](../operations/external-review.md) and
+[repository footprint](../operations/repository-footprint.md).
+
 ## Commands And Automation
 
 - [CLI command index](cli.md) and [workflow recipes](cli-workflows.md)

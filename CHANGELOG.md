@@ -4,6 +4,35 @@ All notable changes to this project are documented here.
 
 ## Unreleased
 
+### Security
+
+- Exclude the vulnerable orjson backend from Trino installations by temporarily
+  constraining the `trino` and `all` extras to Trino `>=0.330.0,<0.336.0` and
+  Requests `>=2.32.4`. The reviewed Trino 0.335.0 client uses standard-library
+  JSON and negotiates uncompressed results for safe concurrent queries; see the
+  [compatibility policy](docs/reference/dependency-compatibility.md)
+  before upgrading an existing Trino environment.
+- Detach unexpected PostgreSQL query-profiling failures from driver exception
+  objects while retaining the fixed public error message and cleanup behavior.
+
+## [1.8.2rc1] - 2026-12-09
+
+Candidate for relational onboarding and shared container security updates.
+Stable 1.8.1 remains recommended. See
+[candidate status](docs/1.8.2rc1-release-status.md) for acceptance and publication.
+
+### Added
+
+- Extend the fictional relational CSV example to customers, orders and order
+  items, with an in-memory SQLite ETL rehearsal that checks relationships,
+  calculated totals and temporal constraints using generated data only.
+
+### Security
+
+- Update all affected shared Bookworm glibc and util-linux binaries for
+  CVE-2026-136270 and CVE-2026-53613, retaining exact package checks, non-root
+  execution and vulnerability scans for all three container targets.
+
 ## [1.8.1] - 2026-11-30
 
 Promotes the [publicly verified 1.8.1rc1](docs/release-evidence-1.8.1rc1.md)

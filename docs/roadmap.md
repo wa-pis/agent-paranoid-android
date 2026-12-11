@@ -2,15 +2,24 @@
 
 English · [Русский](ru/roadmap.md)
 
-These are directions, not committed dates. The [1.7.1 corrective release](release-evidence-1.7.1.md)
-shipped the CLI and MCP inference fixes. Stable [1.7.0](release-evidence-1.7.0.md)
-is published and publicly verified. It includes capacity forecasts, bounded
-generation for independent and eligible linked tables, CPython 3.15,
-configurable inference with evidence, generator MCP Parquet profiling, and
-stronger planning and recovery integrity. See the [release history](history.md).
+These are directions, not committed dates. Stable [1.8.1](1.8.1-release-status.md)
+remains recommended. [1.8.2rc1](1.8.2rc1-release-status.md) packages relational
+onboarding and container security updates as a separate preview.
+Released capabilities include bounded parallel/streaming generation, capacity
+forecasts, CPython 3.11–3.15, MCP, configurable inference and shared profiling
+privacy. See the [release history](history.md) and supported scope before
+planning new features.
 
 ## Now
 
+- Use the three-table onboarding/SQLite rehearsal from
+  [the feedback handoff](development/project-feedback-review.md) and track
+  [1.8.2rc1 acceptance](1.8.2rc1-release-status.md) separately from a future stable
+  1.8.2 decision. Historical 100k/1M/10M results retain their original source
+  identity; they do not certify current-release capacity. Independent technical
+  AI reviews are recorded in the PR; a human security audit and participant ETL
+  pilot remain open. Use the [review scope](operations/external-review.md) and
+  [pilot scorecard](getting-started/product-validation-pilot.md#pilot-scorecard).
 - Maintain [stable 1.8.1](1.8.1-release-status.md) while
   retaining released configurable inference, exact DECIMAL, reviewed
   transformation and scalable generation contracts. The
@@ -35,6 +44,119 @@ stronger planning and recovery integrity. See the [release history](history.md).
 - Run product-validation pilots on development and analytics workflows.
 - Address confirmed client defects, migration feedback and dependency maintenance.
 - Monitor source/output consistency, portable business rules and MCP permissions.
+
+## 2027 Product Direction
+
+Reviewed on 2026-12-09 against the release evidence, public stability map,
+source/output matrix and pilot guide. Focus on useful, deterministic test data
+for developers, data engineers and AI clients. Enterprise adoption is an aim,
+not an audited product status. Keep the local deterministic core independent
+of AI providers; AI remains an optional advisor.
+
+The supplied strategy is planning input, not a feature specification or release
+approval. Dates, version numbers and targets below are provisional for one
+maintainer with AI assistance; funding and external participant availability
+are unconfirmed. Prefer pilot results and repeat use over stars or feature count.
+
+### Delivery Order And Exit Criteria
+
+| Window | Proposed line | Outcome and evidence required |
+| --- | --- | --- |
+| December 2026–March 2027 | 1.8.x | Close candidate/stable acceptance separately, triage active OpenSpec changes, fix confirmed client defects and retain signed/public artifact verification. A stable release needs no known blocking defect or confirmed unremediated critical vulnerability in supported routes. |
+| January–June 2027 | 1.9.x | Validate onboarding and schema-only demand with pilots. Target a first useful validated dataset in under 15 minutes on the standard fictional scenario; record timing, help and actual client version. |
+| April–September 2027 | 1.10.x | Measure current-source linked-table/business-rule workloads and resource forecast error before widening supported limits. |
+| July–December 2027 | 1.x or 2.0 candidate | Complete independent human audit and compatibility review. Use 2.0 only for necessary incompatible public-contract changes, with migration guidance; a calendar or enterprise label alone does not justify it. |
+
+Release windows overlap because maintenance continues. Each release still needs
+its own OpenSpec scope, executable checks, exact-source independent review and
+artifact acceptance. No new source access or transformation activation follows
+from this roadmap.
+
+### Next 30 Days: 2026-12-09 To 2027-01-08
+
+- **P0 — release evidence:** use [verified 1.8.2rc1 evidence](release-evidence-1.8.2rc1.md)
+  before a separate stable 1.8.2 decision; retain the stable 1.8.1 recommendation.
+- **P0 — reconcile work:** inventory top-level active OpenSpec proposals and
+  distinguish shipped-but-unarchived work, unresolved evidence and proposed
+  capabilities. Archive only after baseline/spec reconciliation. Keep a debt
+  register with impact, owner, evidence and revisit trigger; inspect architecture
+  cycles, public API boundaries, duplicated adapter logic and measured hotspots.
+  Use the existing [stability map](reference/stability.md),
+  [application boundaries](reference/application-boundaries.md) and
+  [repository footprint diagnosis](operations/repository-footprint.md).
+- **P1 — pilot usefulness:** use the existing three-table/SQLite rehearsal,
+  clean-environment installation and [pilot scorecard](getting-started/product-validation-pilot.md#pilot-scorecard).
+  Recruit external participants; record failed attempts and required help. A
+  maintainer-run demo is not a participant pilot. Prioritize recurring errors.
+- **P1 — one scenario first:** propose a bounded fictional banking scenario
+  with accounts, transactions and balance checks. Require a reviewed DatasetSpec,
+  structured rules, expected validation and seeded launcher. Add e-commerce,
+  warehouse/SCD2, telecom and ERP scenarios only when useful to actual pilots.
+- **P1 — fresh measurements:** smoke-test the current harness, then select an
+  affordable current-source benchmark after reviewing resource/disk limits.
+  Retain failures and budget refusals; do not relabel historical 100k/1M/10M
+  evidence as current capacity. Use [the evidence register](operations/performance.md).
+- **P2 — next minor proposal:** scope SQL DDL and JSON Schema import as local,
+  metadata-only parsers, without executing SQL or connecting to a source. Record
+  supported dialect/schema subsets, unsupported constructs, limits and mapping
+  to DatasetSpec before implementation. SQL query files, SQL output and the
+  DatasetSpec JSON Schema are not generic DDL/JSON Schema importers.
+- **P2 — explain and validate:** draft a practical article/demo and collect
+  feedback before publishing or submitting directory listings. Improve README
+  positioning using measured outcomes, not enterprise or anonymity claims.
+
+First P0 inventory slice: [dated OpenSpec triage and debt follow-up](development/roadmap-2027-triage.md). The report does not archive changes or close external evidence gaps.
+
+First P1 scenario implemented: [fictional banking reconciliation](https://github.com/wa-pis/agent-paranoid-android/tree/main/examples/banking), with a fixed seed, exact DECIMAL postings and independent saved-row balance checks. This is a repository example, not participant-pilot evidence.
+
+### Capability And Scale Backlog
+
+SQL DDL and JSON Schema import are first candidates for usability work; ORM
+models and dbt schema.yml follow confirmed demand. OpenAPI, registry/diff tools
+and a plugin SDK require concrete integration cases. REST, a Web UI and
+remote/distributed generation are deferred until demand justifies their attack
+surface and operating cost. Existing CLI/Python/MCP adapters must keep shared
+safety, generation and validation semantics.
+
+Research target matrix, **not supported capacity or a benchmark result**. Rows
+mean total generated rows across the dataset; each proposal must also state
+per-entity counts, relationship shape, rules and output format.
+
+| Total rows | Fields per row | Tables | Status |
+| ---: | ---: | ---: | --- |
+| 10,000 | 20 | 1 | Candidate smoke workload |
+| 100,000 | 50 | 5 | Proposed relational workload |
+| 1,000,000 | 50 | 10 | Proposed bounded scale workload |
+| 10,000,000 | 100 | 20 | Research; review resources first |
+| 100,000,000 | 100 | 50 | Exploratory only; not a release condition |
+
+Record hardware, exact source/artifacts, seed/workers, profile/generate/validate
+wall times, process-tree RSS method, output/scratch bytes and forecast error.
+Use hard limits where available and state sampled-RSS limitations. Reject an
+unsupported or unaffordable case instead of silently increasing runtime budgets.
+Cycles, shared/composite PK/FK, global streaming rules, Parquet optimization and
+Windows scalability each need explicit bounded contracts and determinism,
+resource and integrity tests. Distributed generation remains low priority.
+
+### Reliability, Effort And Product Measures
+
+Maintain threat-model boundaries and regression tests for SQL/allowlist,
+filesystem, MCP/metadata injection, disclosure, parsers and resource exhaustion.
+Schedule a human audit when a reviewer and budget are secured; AI reviews and
+CI do not count as that audit. Measure PII false-positive/false-negative rates
+on approved fictional corpora with stated labels and limits. Formal privacy,
+re-identification guarantees and differential privacy remain separate research.
+
+Indicative effort split: reliability/security 25%, pilots/workflows 25%,
+performance 20%, new features 15%, communication/community 15%. Rebalance from
+actual maintenance cost and pilot evidence; these percentages are not staffing
+or funding commitments.
+
+Proposed 2027 targets: 5–10 external pilots, three repeat-using teams, five
+reviewed fictional scenarios, one independent human audit and at least 90%
+release coverage. Baseline adoption and scenario totals are not established;
+create a dated evidence register before claiming progress. 100 stars/10 forks
+are secondary outreach aspirations, not release gates or evidence of adoption.
 
 ## Next
 

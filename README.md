@@ -8,6 +8,8 @@ a `DatasetSpec`, generate reproducible datasets, and validate the result.
 
 Stable `1.8.1` is the recommended release. See [publication status](docs/1.8.1-release-status.md) before installing.
 
+Candidate `1.8.2rc1` is published; see [acceptance evidence](docs/release-evidence-1.8.2rc1.md). Test separately with `python3 -m pip install "agent-paranoid-android==1.8.2rc1"`.
+
 Read the [documentation](https://wa-pis.github.io/agent-paranoid-android/)
 for task guides, [offline downloads](docs/downloads.md), and
 [versioned documentation](docs/versions.md). Historical evidence lives in
@@ -15,6 +17,9 @@ for task guides, [offline downloads](docs/downloads.md), and
 
 See the [source/output matrix](docs/reference/source-output-matrix.md) for the
 common reviewed DatasetSpec, field types, settings and business-rule contract.
+
+Try the [three-table CSV and ETL example](examples/relational_csv/README.md).
+Review [performance evidence](docs/operations/performance.md) and its measured source boundaries before planning larger workloads.
 
 [Русская документация](docs/ru/index.md)
 
