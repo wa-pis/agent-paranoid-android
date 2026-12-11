@@ -198,7 +198,9 @@ def _configured_query_session_server(root: Path, *, max_active: int,
     from test_data_agent.io.transformation_query_sessions import _ConfiguredQuerySessions
     from test_data_agent.mcp_generator_transport import create_generator_mcp
 
-    sessions = _ConfiguredQuerySessions(root, max_active=max_active,
+    from test_data_agent.mcp_generator_server import workspace_root
+
+    sessions = _ConfiguredQuerySessions(root, budget_factory=_mcp_transformation_budget, confinement_root=workspace_root(), max_active=max_active,
         max_cumulative_bytes=max_cumulative_bytes, max_seconds=max_seconds)
     try:
         yield create_generator_mcp([_configured_query_session_tool(sessions)], strict_arguments=True)

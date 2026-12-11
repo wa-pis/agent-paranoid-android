@@ -1,4 +1,5 @@
 """Synthetic cross-request owned SQL session and local receipt lifecycle."""
+from test_data_agent.mcp_transformation_candidate import _mcp_transformation_budget
 import json
 import os
 from pathlib import Path
@@ -47,7 +48,7 @@ def open_session(tool):
 
 def test_cross_request_review_validate_execute_retains_parent_output(tmp_path, monkeypatch):
     calls = prepare(tmp_path, monkeypatch)
-    sessions = _ConfiguredQuerySessions(tmp_path, max_active=2, max_cumulative_bytes=131072, max_seconds=10)
+    sessions = _ConfiguredQuerySessions(tmp_path, budget_factory=_mcp_transformation_budget, confinement_root=tmp_path, max_active=2, max_cumulative_bytes=131072, max_seconds=10)
     tool = _configured_query_session_tool(sessions)
     try:
         opened = open_session(tool)
@@ -71,7 +72,7 @@ def test_cross_request_review_validate_execute_retains_parent_output(tmp_path, m
 
 def test_local_cli_receipt_is_consumed_without_mcp_issuer(tmp_path, monkeypatch):
     calls = prepare(tmp_path, monkeypatch, preserve=True)
-    sessions = _ConfiguredQuerySessions(tmp_path, max_active=1, max_cumulative_bytes=65536, max_seconds=10)
+    sessions = _ConfiguredQuerySessions(tmp_path, budget_factory=_mcp_transformation_budget, confinement_root=tmp_path, max_active=1, max_cumulative_bytes=65536, max_seconds=10)
     tool = _configured_query_session_tool(sessions)
     try:
         opened = open_session(tool)
@@ -100,7 +101,7 @@ def test_local_cli_receipt_is_consumed_without_mcp_issuer(tmp_path, monkeypatch)
 @pytest.mark.parametrize("fault", ["digest", "destination", "missing_receipt"])
 def test_session_refusal_closes_owned_context_without_reconnect(tmp_path, monkeypatch, fault):
     calls = prepare(tmp_path, monkeypatch, preserve=fault == "missing_receipt")
-    sessions = _ConfiguredQuerySessions(tmp_path, max_active=1, max_cumulative_bytes=65536, max_seconds=10)
+    sessions = _ConfiguredQuerySessions(tmp_path, budget_factory=_mcp_transformation_budget, confinement_root=tmp_path, max_active=1, max_cumulative_bytes=65536, max_seconds=10)
     tool = _configured_query_session_tool(sessions)
     try:
         opened = open_session(tool)
@@ -119,7 +120,7 @@ def test_session_refusal_closes_owned_context_without_reconnect(tmp_path, monkey
 
 def test_active_and_lifetime_byte_admission_is_not_reset_by_close(tmp_path, monkeypatch):
     calls = prepare(tmp_path, monkeypatch)
-    sessions = _ConfiguredQuerySessions(tmp_path, max_active=1, max_cumulative_bytes=65536, max_seconds=10)
+    sessions = _ConfiguredQuerySessions(tmp_path, budget_factory=_mcp_transformation_budget, confinement_root=tmp_path, max_active=1, max_cumulative_bytes=65536, max_seconds=10)
     tool = _configured_query_session_tool(sessions)
     try:
         opened = open_session(tool)
@@ -151,7 +152,7 @@ def test_expiry_timer_removes_owned_files_without_polling(tmp_path, monkeypatch)
         return Timer(0.01, expire)
 
     monkeypatch.setattr("test_data_agent.io.transformation_query_sessions.Timer", short_timer)
-    sessions = _ConfiguredQuerySessions(tmp_path, max_active=1, max_cumulative_bytes=65536, max_seconds=10)
+    sessions = _ConfiguredQuerySessions(tmp_path, budget_factory=_mcp_transformation_budget, confinement_root=tmp_path, max_active=1, max_cumulative_bytes=65536, max_seconds=10)
     tool = _configured_query_session_tool(sessions)
     try:
         opened = open_session(tool)
@@ -171,7 +172,7 @@ def test_expiry_timer_removes_owned_files_without_polling(tmp_path, monkeypatch)
 def test_expired_deadline_refuses_and_cleans_without_timer_callback(tmp_path, monkeypatch):
     calls = prepare(tmp_path, monkeypatch)
     monkeypatch.setattr(Timer, "start", lambda self: None)
-    sessions = _ConfiguredQuerySessions(tmp_path, max_active=1, max_cumulative_bytes=65536, max_seconds=10)
+    sessions = _ConfiguredQuerySessions(tmp_path, budget_factory=_mcp_transformation_budget, confinement_root=tmp_path, max_active=1, max_cumulative_bytes=65536, max_seconds=10)
     tool = _configured_query_session_tool(sessions)
     try:
         opened = open_session(tool)
@@ -190,7 +191,7 @@ def test_expired_deadline_refuses_and_cleans_without_timer_callback(tmp_path, mo
 @pytest.mark.parametrize("timer", [False, True])
 def test_cleanup_failure_latches_safe_error_and_attempts_other_shutdowns(tmp_path, monkeypatch, timer):
     calls = prepare(tmp_path, monkeypatch)
-    sessions = _ConfiguredQuerySessions(tmp_path, max_active=2, max_cumulative_bytes=131072, max_seconds=10)
+    sessions = _ConfiguredQuerySessions(tmp_path, budget_factory=_mcp_transformation_budget, confinement_root=tmp_path, max_active=2, max_cumulative_bytes=131072, max_seconds=10)
     tool = _configured_query_session_tool(sessions)
     first, second = open_session(tool), open_session(tool)
     owner = sessions._sessions[first["handle"]].owner
@@ -237,3 +238,35 @@ def test_closed_server_composition_owns_shutdown_cleanup(tmp_path, monkeypatch):
     with pytest.raises(TransformationBatchError):
         tool("review", handle=opened["handle"])
     assert len(calls) == 2
+
+
+def test_injected_factory_captures_each_request_and_close_creates_no_budget(tmp_path, monkeypatch):
+    from contextlib import contextmanager
+    from test_data_agent.trino_work_budget import (
+        DEFAULT_QUERY_WORK_LIMITS, QueryWorkBudget, current_query_work_budget,
+        with_query_work_budget,
+    )
+    prepare(tmp_path, monkeypatch)
+    observed = []
+
+    @contextmanager
+    def factory():
+        with _mcp_transformation_budget() as budget:
+            observed.append((current_query_work_budget(), budget))
+            yield budget
+
+    sessions = _ConfiguredQuerySessions(tmp_path, budget_factory=factory,
+        confinement_root=tmp_path, max_active=1, max_cumulative_bytes=65536, max_seconds=10)
+    first, second = QueryWorkBudget(DEFAULT_QUERY_WORK_LIMITS), QueryWorkBudget(DEFAULT_QUERY_WORK_LIMITS)
+    tool = _configured_query_session_tool(sessions)
+    try:
+        opened = open_session(with_query_work_budget(tool, DEFAULT_QUERY_WORK_LIMITS,
+            budget_provider=lambda: first))
+        request = with_query_work_budget(tool, DEFAULT_QUERY_WORK_LIMITS,
+            budget_provider=lambda: second)
+        assert request('review', handle=opened['handle'])['status'] == 'review_only'
+        request('close', handle=opened['handle'])
+        assert [item[0] for item in observed] == [first, second]
+        assert observed[0][1] is not observed[1][1]
+    finally:
+        sessions.close()

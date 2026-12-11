@@ -83,13 +83,13 @@ mypy, strict MkDocs and all **34** active/baseline OpenSpec items passed.
 These are local evidence; the next draft PR records its own CI separately.
 
 
-## Next bounded change: workspace resolver
+## Next bounded change: workspace resolver (historical proposal)
 
 PR #741 merged as `08fb87c57d6d4f7c04c709c3345f1d3c77e9b2bd` after independent
 technical review of `3a6affd9e3818f992e766a220459e90d86746a65` and 51 successful
 checks (5 conditional skips). The merge tree matches that reviewed head.
 
-The active OpenSpec change `extract-workspace-path-policy` proposes moving the
+At the proposal snapshot, OpenSpec change `extract-workspace-path-policy` proposed moving the
 shared resolver below MCP composition while keeping operator-selected workspace
 authority separate from requested session roots. Investigation found 27 direct
 resolver calls and two runtime session-construction sites. Existing fictional
@@ -100,3 +100,59 @@ helper flags, value-free error identity and dynamic wrapper configuration.
 This step adds a proposal and tests only. Runtime extraction, exact-SHA review
 and baseline reconciliation remain open. Session budget coupling is separate
 debt; no public registration, dataset authorization or release changes follow.
+
+
+## Workspace resolver implementation
+
+Following merged PR #742 (`13bfeee613c8ace6af8f4758c42910ba6139f465`), the
+internal `io/workspace_paths.py` now owns canonical confinement, root validation
+and the shared error class. Server wrappers retain operator configuration and
+input-refusal precedence. Both runtime compositions pass a distinct trusted
+confinement root to the private session constructor. Contract fixture tooling
+and direct fictional constructors were updated; checked-in public fixtures did
+not change. A separate additive overlay preserves complete historical activation
+patch composition and reversibility.
+
+Focused evidence: 120 tests passed, including explicit-root isolation, existing
+session/workflow/activation regressions, architecture and public contract
+fixtures; Ruff and mypy passed. Final full-suite and exact-SHA review evidence
+belongs in the implementation PR. This entry does not assert release acceptance,
+new registration, external pilot evidence or dataset authorization. The broader
+late session-budget dependency on MCP composition remains open.
+
+
+Independent review of the initial extraction found that a second root
+canonicalization could retarget confinement after a symlink replacement. Three
+fictional regression cases reproduced acceptance at wrapper, helper and session
+construction boundaries. The resolver now rejects any canonicalization that
+differs from the already selected trusted root. Exact-source re-review and final
+gates apply to the corrected commit, not the rejected initial candidate.
+
+
+Corrected implementation evidence (`d6fe9b97bee6b65f12dff4c78921b91ff063770f`):
+6327 tests passed, 25 conditional/environment-dependent tests skipped; coverage
+92.29% passed the 85% gate. Fictional controlling-TTY tests ran with local PTY
+access; no real approvals were issued. Independent technical/safety review
+approved that complete runtime/policy SHA after the root-retarget fix, with
+113 focused and 59 contract/MCP tests passing (6 conditional skips). This is an
+agent review, not human acceptance or authorization of a dataset. Final delivery
+metadata and remote CI are recorded in the implementation PR.
+
+
+## Query adapter acquisition follow-up
+
+The [bounded PostgreSQL/Trino comparison](query-adapter-debt-review.md) found
+shared authorization and profile normalization already centralized, with genuine
+source-specific session differences. It confirmed one PostgreSQL query-adapter
+exception-context defect and scopes a detached generic-error correction with
+fictional acquisition regressions. This is not a broad adapter rewrite or an
+assertion that every acquisition path has been audited.
+
+## Merged ownership follow-up
+
+Both the resolver (#743) and per-request budget factory (#746) are merged.
+Their complete requirements and scenarios already match baseline. The
+[2026-12-11 reconciliation](session-boundary-archive-review.md) archives these two
+completed changes and preserves all historical source-bound evidence. Session
+resolver and budget reverse imports are closed in this scope; the broader
+module-cycle, adapter-duplication and performance investigations remain open.

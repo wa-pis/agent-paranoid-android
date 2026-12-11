@@ -1,12 +1,12 @@
 # Workspace resolver extraction design
 
-Status: proposed internal extraction under accepted ADR-0003. Existing runtime
-and public activation remain unchanged. No successor ADR is needed to implement
+Status: internal extraction implemented under accepted ADR-0003; delivery remains
+subject to applicable validation and exact-SHA review. Public activation is unchanged. No successor ADR is needed to implement
 the existing dependency direction; any changed decision requires its own ADR.
 
-## Observed ownership
+## Observed baseline ownership before extraction
 
-The current owner is `mcp_generator_server.py`: `WorkspacePathError`,
+The baseline owner was `mcp_generator_server.py`: `WorkspacePathError`,
 `WORKSPACE_ROOT_ENV`, `workspace_root`, `resolve_workspace_path` and
 `workspace_path_label`. The static direct-call inventory has 27 resolver calls:
 21 in the server, five in `mcp_transformation_candidate`, and one in
@@ -14,7 +14,7 @@ The current owner is `mcp_generator_server.py`: `WorkspacePathError`,
 call tracing. Details and the exact source identity are in the linked debt record.
 
 Runtime session construction occurs in server `main` and the closed
-`_configured_query_session_server` composition. The constructor validates its
+`_configured_query_session_server` composition. The baseline constructor validated its
 requested root against the ambient operator-configured workspace, captures the
 root identity and then reuses that owned root. It must not be changed into
 `resolve(requested_root, root=requested_root)`.
@@ -65,3 +65,16 @@ live database, provider, dataset approval or receipt fabrication for real inputs
 New or changed public activation still requires the matching policy/interface
 and independent exact-SHA gates; passing the proposal's documentation checks is
 not activation authority.
+
+
+## Implementation notes
+
+The shared helper requires an explicitly selected canonical absolute root; it
+never reads the operator root environment setting. A subsequent canonicalization
+that differs from that selected root is refused rather than retargeting authority.
+The server retains its invalid-input preflight before configuration selection to
+preserve refusal precedence. `_ConfiguredQuerySessions` requires a separate
+`confinement_root` keyword, supplied by both runtime compositions; contract fixture
+tooling and fictional constructors supply their own trusted temporary roots.
+An additive `public-contract-overlay.patch` preserves complete historical activation
+composition and reversibility without rewriting the archived patches.
