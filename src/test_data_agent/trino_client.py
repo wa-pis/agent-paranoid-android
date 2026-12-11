@@ -159,6 +159,9 @@ class TrinoClient:
                     "query_max_scan_physical_bytes": self.config.query_max_scan_physical_bytes,
                 },
             )
+            # Older spooling clients share a non-thread-safe zstd decoder.
+            if hasattr(getattr(self.driver, "constants", None), "HEADER_ENCODING"):
+                connection_options["encoding"] = "json"
             if self.config.default_catalog is not None:
                 connection_options["catalog"] = self.config.default_catalog
             if self.config.default_schema is not None:

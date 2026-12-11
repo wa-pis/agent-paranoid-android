@@ -115,3 +115,19 @@ response and rejects malformed JSON. No native memory-corruption payload is
 executed. Matching OpenSpec and baseline define the temporary boundary. Final
 full-suite, dependency audit, exact-SHA review and remote CI results are recorded
 in PR #748; earlier evidence above retains its original source identity.
+
+Independent review found a further downgrade compatibility defect: Trino 0.335
+shares one non-thread-safe Zstandard decompressor between spooled results. A
+safe Python spy confirmed overlapping use by two actual-driver queries without
+executing concurrent native decompression. The shared connection boundary now
+negotiates only plain JSON when the driver exposes its spooling encoding
+capability. Pre-spooling 0.330/0.331 clients receive no unsupported option;
+existing query concurrency, SQL and budgets remain unchanged. A real-driver,
+offline concurrent regression verifies the JSON header and decoded results with
+a forbidden compressed-decoder spy. This addresses conforming negotiated
+responses, not malicious backend protocol violations or a hard memory/wire cap.
+
+Full-suite validation also identified the expected additive `requests` entry in
+the normalized manifest contract fixture. That single key is explicitly reviewed
+and updated; fixture structure, signatures and all other fixture files remain
+unchanged. The failed candidate run is retained separately from final evidence.

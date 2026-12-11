@@ -116,6 +116,11 @@ lowercase distribution names and includes installed optional integrations;
   dependency remediation and compatibility review are complete. Direct
   `requests>=2.32.4` in the `trino` and `all` extras preserves the HTTP transport
   security floor while the client is capped; the lock retains Requests 2.34.2.
+  Spooling-capable clients negotiate uncompressed `json` results to avoid the
+  older client's shared non-thread-safe Zstandard decoder. Pre-spooling clients
+  receive no unsupported encoding option; the existing query concurrency and
+  resource budgets are retained. This does not certify malicious backend
+  protocol handling or a hard wire/memory bound.
 - GigaChat accepts `>=0.2.3,<0.2.5` after offline SDK contract checks for 0.2.4.
   Its SDK changed the chat API between 0.2.1 and 0.2.3; the 0.2.3 minimum
   remains, and each later release needs a compatibility review.
