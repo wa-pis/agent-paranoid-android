@@ -68,3 +68,11 @@ The original inventory is retained as a historical snapshot; the
 - Only examples, tooling, tests, baseline specifications and documentation change;
   no production implementation, dependency, budget, release identity or policy
   activation changes.
+
+## Subsequent banking reconciliation: 2026-12-11
+
+The earlier active banking disposition above describes the PR #740 review point.
+After that PR merged, a [separate reconciliation](banking-baseline-review.md)
+confirmed the implemented full delta, materialized it in baseline and archived
+the three original files without changing their bytes. This does not re-date the
+historical verification above or close external pilot work.

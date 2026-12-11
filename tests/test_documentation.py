@@ -496,7 +496,6 @@ def test_completed_openspec_changes_are_archived_and_baselined() -> None:
         "external-feedback-1-6",
         "trino-authenticated-profiling", "bounded-profile-statistics",
         "port-local-improvements-1-7-1",
-        "fictional-banking-scenario",
         "project-evidence-and-onboarding",
         "detach-postgres-query-failures",
         "remove-orjson-trino-dependency",
@@ -1728,6 +1727,23 @@ def test_archived_session_boundaries_retain_complete_baseline_and_bytes() -> Non
 
     manifest = json.loads((ROOT / "docs/development/evidence/2027-session-archive-bytes.json").read_text())
     assert len(manifest["files"]) == 9
+    for entry in manifest["files"]:
+        assert not (ROOT / entry["previous_path"]).exists()
+        assert hashlib.sha256((ROOT / entry["archive_path"]).read_bytes()).hexdigest() == entry["sha256"]
+
+
+def test_archived_banking_retains_complete_baseline_and_bytes() -> None:
+    import hashlib
+
+    archived = ROOT / "openspec/changes/archive/2026-12-11-fictional-banking-scenario"
+    assert "- [ ]" not in (archived / "tasks.md").read_text()
+    delta = (archived / "specs/public-documentation/spec.md").read_text()
+    body = delta.split("## ADDED Requirements\n\n", 1)[1].strip()
+    baseline = (ROOT / "openspec/specs/public-documentation/spec.md").read_text()
+    assert body in baseline
+
+    manifest = json.loads((ROOT / "docs/development/evidence/2027-banking-archive-bytes.json").read_text())
+    assert len(manifest["files"]) == 3
     for entry in manifest["files"]:
         assert not (ROOT / entry["previous_path"]).exists()
         assert hashlib.sha256((ROOT / entry["archive_path"]).read_bytes()).hexdigest() == entry["sha256"]

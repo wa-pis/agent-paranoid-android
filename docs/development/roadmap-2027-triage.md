@@ -67,3 +67,11 @@ compatibility/lifecycle gates. Both resolver and budget-factory changes are now 
 [reconciled for archival](session-boundary-archive-review.md), with complete
 baseline coverage and retained exact-source review evidence. This closes those
 two ownership items, not the whole cyclic-component inventory or a release.
+
+### Fictional banking baseline follow-up
+
+The implemented banking example is now [reconciled with its complete baseline
+contract](banking-baseline-review.md): one requirement and both scenarios, with
+saved-row regressions and byte-preserving archival. This closes the repository
+example change only; external participant pilots and capacity evidence remain
+separate work.
