@@ -21,8 +21,8 @@ def _compose_activation_patches(root: Path, destination: Path) -> None:
         archive / "2026-11-09-scalable-relational-generation/public-contract-overlay.patch",
         archive / "2026-12-09-configurable-inference-heuristics/public-contract-overlay.patch",
     ])
-    patches.append(root / "openspec/changes/extract-workspace-path-policy/public-contract-overlay.patch")
-    patches.append(root / "openspec/changes/inject-session-budget-factory/public-contract-overlay.patch")
+    patches.append(root / "openspec/changes/archive/2026-12-11-extract-workspace-path-policy/public-contract-overlay.patch")
+    patches.append(root / "openspec/changes/archive/2026-12-11-inject-session-budget-factory/public-contract-overlay.patch")
     # Handle both Git-style and unified patches, including newly created files.
     targets = {line[6:] for patch in patches for line in patch.read_text().splitlines()
         if line.startswith("+++ b/")}
