@@ -48,7 +48,14 @@ latest = "30.13.0"
 requirement = "trino"
 extra = "trino"
 minimum = "0.330.0"
-latest = "0.338.0"
+latest = "0.335.0"
+upper = "0.336.0"
+
+[dependencies.requests]
+requirement = "requests"
+extra = "trino"
+minimum = "2.32.4"
+latest = "2.34.2"
 
 [dependencies.openai]
 requirement = "openai"

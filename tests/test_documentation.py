@@ -497,6 +497,8 @@ def test_completed_openspec_changes_are_archived_and_baselined() -> None:
         "trino-authenticated-profiling", "bounded-profile-statistics",
         "port-local-improvements-1-7-1",
         "project-evidence-and-onboarding",
+        "detach-postgres-query-failures",
+        "remove-orjson-trino-dependency",
     } == active
 
     for change_id, capability in (
