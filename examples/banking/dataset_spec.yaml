@@ -1,0 +1,81 @@
+# yaml-language-server: $schema=../../schemas/dataset_spec.schema.json
+# Independently authored fictional metadata; no source rows or bank identifiers.
+schema_version: "1.1"
+entities:
+  - name: accounts
+    row_count: 4
+    primary_key: account_id
+    fields:
+      - {name: account_id, data_type: integer, is_identifier: true}
+      - name: opening_balance
+        data_type: decimal
+        semantic_type: numeric_measure
+        distribution: {kind: decimal_range, precision: 8, scale: 2, min: "1000.00", max: "2000.00"}
+      - name: net_change
+        data_type: decimal
+        semantic_type: numeric_measure
+        distribution: {kind: decimal_range, precision: 8, scale: 2, min: "-240.00", max: "240.00"}
+      - name: closing_balance
+        data_type: decimal
+        semantic_type: numeric_measure
+        distribution: {kind: decimal_range, precision: 8, scale: 2, min: "760.00", max: "2240.00"}
+  - name: transactions
+    row_count: 24
+    primary_key: transaction_id
+    fields:
+      - {name: transaction_id, data_type: integer, is_identifier: true}
+      - {name: account_id, data_type: integer, is_identifier: true}
+      - name: amount
+        data_type: decimal
+        semantic_type: numeric_measure
+        distribution: {kind: decimal_range, precision: 8, scale: 2, min: "-10.00", max: "10.00"}
+relationships:
+  - parent_entity: accounts
+    parent_field: account_id
+    child_entity: transactions
+    child_field: account_id
+    relationship_type: many_to_one
+    confidence: 1.0
+    status: confirmed
+constraints:
+  - type: aggregate_mapping
+    entity: accounts
+    fields: [net_change]
+    target_entity: transactions
+    target_field: amount
+    aggregate: sum
+    confidence: 1.0
+    status: confirmed
+  - type: formula
+    entity: accounts
+    fields: [closing_balance]
+    expression: opening_balance + net_change
+    confidence: 1.0
+    status: confirmed
+business_rules:
+  field_rules:
+    - {table: accounts, field: closing_balance, required: true, min_value: "0.00"}
+  row_rules:
+    - type: formula
+      table: accounts
+      field: closing_balance
+      expression: opening_balance + net_change
+      mode: check
+      tolerance: 0
+  cross_table_rules:
+    - type: foreign_key
+      child_table: transactions
+      child_field: account_id
+      parent_table: accounts
+      parent_field: account_id
+    - type: aggregate_formula
+      table: transactions
+      field: "*"
+      expression: count()
+      expected: 24
+      tolerance: 0
+generation_settings:
+  seed: 2027
+  mode: valid
+  invalid_ratio: 0
+  output_format: csv

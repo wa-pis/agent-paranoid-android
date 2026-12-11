@@ -1,4 +1,5 @@
 """Fictional owned SQL snapshots through the same closed CLI/MCP common consumer."""
+from test_data_agent.mcp_transformation_candidate import _mcp_transformation_budget
 import io
 import multiprocessing
 import os
@@ -101,7 +102,7 @@ def test_configured_session_uses_owned_worker_and_frozen_capture(tmp_path, monke
         monkeypatch.setattr("test_data_agent.io.transformation_trino_stream._configured_trino_driver",
             partial(_fictional_trino, None, connections=connections))
     children = {child.pid for child in multiprocessing.active_children()}
-    sessions = _ConfiguredQuerySessions(tmp_path, max_active=1, max_cumulative_bytes=65536, max_seconds=30)
+    sessions = _ConfiguredQuerySessions(tmp_path, budget_factory=_mcp_transformation_budget, confinement_root=tmp_path, max_active=1, max_cumulative_bytes=65536, max_seconds=30)
     tool = _configured_query_session_tool(sessions)
     try:
         opened = tool("open", profile="profile.yaml", references="references.yaml",

@@ -93,7 +93,7 @@ malformed or unsupported declared shapes fail closed rather than rounding.
 
 ## Enforcement
 
-SQL source policy 1.2 in stable 1.8.0 retains 1.1's aliased
+SQL source policy 1.2 in stable 1.8.1 retains 1.1's aliased
 SUM/COUNT/MIN/MAX/AVG projections and
 optional GROUP BY on explicit authorized source columns of one physical table.
 COUNT(*) is a row count, never a projection wildcard. Non-aggregate projections
@@ -219,3 +219,11 @@ retain at most 72 aggregate cells per batch. Do not combine category literals
 into these summaries. Actual statement/scan-estimate charges, cumulative
 projection/profiled-column work, result bytes/cells and deadlines remain separate
 and unchanged. Table profiling is not batched by this query-source optimization.
+
+
+PostgreSQL SQL-query profiling also detaches generic acquisition failures at its
+query-adapter boundary: raise the fixed error after leaving the handler so
+`__cause__`/`__context__` cannot retain the driver response chain. Retain known
+policy/profile-error propagation and close acquired resources. This matches the
+existing Trino query-adapter boundary; it does not change session, query or row
+access policy, or certify every lower-level client exception in isolation.
