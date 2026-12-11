@@ -81,3 +81,37 @@ ran **205** focused tests and separately demonstrated that all three acquisition
 regressions fail against the original function. This is agent review, not human
 acceptance or permission to access data. Final delivery metadata and remote CI
 are recorded in the draft implementation PR.
+
+## Dependency-audit correction after integration
+
+The post-integration CI on `36cc84720a8aaf2a375919d0edc50e2fa34c00a2` and
+main `bcdafacf47f0047363889b9623c24db0e1e55e9f` failed the unchanged dependency
+audit: `trino 0.338.0 -> orjson 3.13.0` matched PYSEC-2026-4403, 4404, 4405 and
+4406. The [primary disclosure](https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/)
+reports no patched upstream release at this investigation point. Trino's JSON
+decoder is reached before application validation; this does not assert that
+every reported exploit is reachable in this project.
+
+The owner explicitly authorized the bounded remediation: both `trino` and `all`
+extras now accept `trino>=0.330.0,<0.336.0` and `requests>=2.32.4`. The lock
+changes only Trino 0.338.0 to 0.335.0 and removes orjson. All other package pins,
+including Requests 2.34.2, are retained. The explicit Requests floor preserves the
+transport security constraint for fresh unlocked installs too. There is no
+import shim, audit exclusion or new source access.
+
+The 0.335.0 client uses standard-library JSON. The temporary cap removes later
+upstream impersonation, spool/heartbeat, NUMBER, typing-marker and codec-fallback
+changes; the project's existing fixed-user, read-only adapters retain their
+own policy. Compatibility still requires the auth, driver, SQL, temporal,
+budget, configured-capture and installed-artifact gates, not just resolution.
+See the [reviewed dependency profiles](../reference/dependency-compatibility.md).
+The now-explicit optional Requests version is included in normalized manifest
+evidence; the base installation remains independent of this extra.
+
+Four new regressions failed before the change and passed after it: both extra
+ranges, the locked graph and the actual installed JSON backend. The backend
+regression retains distinct fictional colliding keys, accepts an ordinary
+response and rejects malformed JSON. No native memory-corruption payload is
+executed. Matching OpenSpec and baseline define the temporary boundary. Final
+full-suite, dependency audit, exact-SHA review and remote CI results are recorded
+in PR #748; earlier evidence above retains its original source identity.

@@ -57,12 +57,29 @@ def test_manifest_dependency_evidence_must_be_complete_and_hashed(
         check_manifest(manifest, {"faker": "40.35.0", "pyyaml": "6.0.3"})
 
 
-def test_manifest_dependency_discovery_includes_installed_psycopg(
+@pytest.mark.parametrize("distribution", ["psycopg", "requests"])
+def test_manifest_dependency_discovery_includes_installed_optional_transport(
     monkeypatch: pytest.MonkeyPatch,
+    distribution: str,
 ) -> None:
     monkeypatch.setattr(artifacts_module.importlib.metadata, "version", lambda name: name)
 
-    assert artifacts_module.normalized_dependency_versions()["psycopg"] == "psycopg"
+    assert artifacts_module.normalized_dependency_versions()[distribution] == distribution
+
+
+def test_manifest_dependency_discovery_allows_missing_requests(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    def installed_version(name: str) -> str:
+        if name == "requests":
+            raise artifacts_module.importlib.metadata.PackageNotFoundError(name)
+        return name
+
+    monkeypatch.setattr(artifacts_module.importlib.metadata, "version", installed_version)
+
+    dependencies = artifacts_module.normalized_dependency_versions()
+    assert "requests" not in dependencies
+    assert dependencies["faker"] == "Faker"
 
 
 @pytest.mark.parametrize("algorithm", ["tiled-v1", "unknown-engine", None])

@@ -47,14 +47,14 @@ EXPECTED_EXTRAS = {
     "trino",
 }
 EXPECTED_RUNTIME_EXTRA_DEPENDENCIES = {
-    "all": {"duckdb", "gigachat", "mcp", "openai", "psycopg", "pyarrow", "sqlglot", "trino"},
+    "all": {"duckdb", "gigachat", "mcp", "openai", "psycopg", "pyarrow", "requests", "sqlglot", "trino"},
     "gigachat": {"gigachat"},
     "mcp": {"mcp"},
     "openai": {"openai"},
     "parquet": {"pyarrow"},
     "profiling": {"duckdb", "pyarrow"},
     "postgres": {"psycopg", "sqlglot"},
-    "trino": {"sqlglot", "trino"},
+    "trino": {"requests", "sqlglot", "trino"},
 }
 OPTIONAL_MODULES = {
     "gigachat": {"gigachat"},

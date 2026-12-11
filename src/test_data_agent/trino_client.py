@@ -30,9 +30,9 @@ from test_data_agent.trino_work_budget import (
 )
 
 try:  # pragma: no cover - live Trino is not used in unit tests.
-    import trino as trino
+    import trino as trino  # type: ignore[import-untyped]
 except ImportError:  # pragma: no cover
-    trino = None  # type: ignore[assignment]
+    trino = None
 
 
 class TrinoResultLimitError(ValueError):
