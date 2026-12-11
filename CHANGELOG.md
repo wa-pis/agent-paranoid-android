@@ -4,6 +4,16 @@ All notable changes to this project are documented here.
 
 ## Unreleased
 
+### Security
+
+- Exclude the vulnerable orjson backend from Trino installations by temporarily
+  constraining the `trino` and `all` extras to Trino `>=0.330.0,<0.336.0` and
+  Requests `>=2.32.4`. The reviewed Trino 0.335.0 client uses standard-library
+  JSON; see the [compatibility policy](docs/reference/dependency-compatibility.md)
+  before upgrading an existing Trino environment.
+- Detach unexpected PostgreSQL query-profiling failures from driver exception
+  objects while retaining the fixed public error message and cleanup behavior.
+
 ## [1.8.2rc1] - 2026-12-09
 
 Candidate for relational onboarding and shared container security updates.
