@@ -172,7 +172,7 @@ serialize as absent. See the relational synthesis contract for conflicts/limits.
 
 ## 1.8.0 generation and CSV optimizations
 
-Stable 1.8.0 provides an explicit `tiled-v1` process API and
+Stable 1.8.1 provides an explicit `tiled-v1` process API and
 `generate --stream-csv [--workers 1..4]`. These coexist with ordinary generation
 and the released `scalable-v1`/`scalable-relational-v1` execution policies; no
 engine is selected automatically by row count. See

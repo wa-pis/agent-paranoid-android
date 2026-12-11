@@ -18,3 +18,7 @@ row_rules:
     table: orders
     field: amount
     expression: quantity * unit_price
+  - type: formula
+    table: order_items
+    field: line_total
+    expression: quantity * unit_price

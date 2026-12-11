@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-08",
+  "kind": "fictional_local_etl_rehearsal",
+  "completed": true,
+  "result": {
+    "rejected_invalid_mutations": 4,
+    "row_counts": {
+      "customers": 12,
+      "order_items": 12,
+      "orders": 12
+    },
+    "target": "sqlite_memory"
+  },
+  "seed": 24680,
+  "synthetic": true,
+  "source_rows_copied": false,
+  "validation_valid": true,
+  "generated_csv_sha256": {
+    "customers.csv": "fb9b9cfef953ff1a191c49a27bf34febe3f04e77180ab07cd7cedd855e7237d1",
+    "orders.csv": "d8f7894c5f68ab6f088328c3902ef51d1e237804b666664d58b7aebd9ce56828",
+    "order_items.csv": "afa82aed85f23299d89e46b46b2eb9a33747219c3c11d6424c880543fb92704b"
+  },
+  "environment": {
+    "python": "3.11.2 (v3.11.2:878ead1ac1, Feb  7 2023, 10:02:41) [Clang 13.0.0 (clang-1300.0.29.30)]",
+    "sqlite": "3.39.4",
+    "dependencies": {
+      "agent-paranoid-android": "1.5.0",
+      "pydantic": "2.13.4",
+      "Faker": "40.35.0"
+    }
+  },
+  "limitations": [
+    "Local fictional rehearsal only; no real participant, external database or independent security review."
+  ],
+  "temporary_output_removed": true
+}

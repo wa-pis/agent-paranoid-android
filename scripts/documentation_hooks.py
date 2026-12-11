@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import gettext
 import hashlib
 import json
 import os
@@ -93,6 +94,27 @@ def on_nav(nav, config, files):
     config.extra["page_urls"] = {
         get_page_key(file.url): file.url for file in files.documentation_pages()
     }
+
+
+def localized_theme_context(context, config, source):
+    if not source.startswith("ru/"):
+        return context
+    for directory in config.theme.dirs:
+        catalog = Path(directory) / "locales/ru/LC_MESSAGES/messages.mo"
+        if catalog.is_file():
+            with catalog.open("rb") as stream:
+                translations = gettext.GNUTranslations(stream)
+            context.update(gettext=translations.gettext, ngettext=translations.ngettext)
+            return context
+    raise RuntimeError("Russian documentation theme translation is missing")
+
+
+def on_page_context(context, page, config, nav):
+    return localized_theme_context(context, config, page.file.src_uri)
+
+
+def on_template_context(context, template_name, config):
+    return localized_theme_context(context, config, template_name)
 
 
 def on_page_markdown(markdown, page, config, files):

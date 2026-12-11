@@ -28,7 +28,7 @@
 {% endblock %}
 {% block content %}
 {% if page %}
-{% set english_url = page.url[3:] if russian else page.url %}
+{% set english_url = (page.url[3:] or './') if russian else page.url %}
 {% set russian_url = 'ru/' ~ english_url %}
 {% set translated = russian_url in config.extra.page_urls.values() %}
 <nav class="language-switch" aria-label="Language / Язык">

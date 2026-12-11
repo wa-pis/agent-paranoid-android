@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from test_data_agent.mcp_transformation_candidate import _mcp_transformation_budget
 import json
 import os
 import sys
@@ -55,6 +56,12 @@ from test_data_agent.mcp_generator_transport import (
     create_generator_mcp,
     run_bounded_generator_mcp,
 )
+from test_data_agent.io.workspace_paths import (
+    WORKSPACE_ROOT_ENV as WORKSPACE_ROOT_ENV,
+    WorkspacePathError as WorkspacePathError,
+    resolve_confined_path,
+    validate_workspace_root,
+)
 from test_data_agent.io.artifacts import (
     business_validation_manifest,
     validate_generation_bundle,
@@ -77,12 +84,7 @@ from test_data_agent.trino_work_budget import (
 from test_data_agent.version import __version__
 
 
-WORKSPACE_ROOT_ENV = "TEST_DATA_AGENT_WORKSPACE_ROOT"
 MCP_MAX_INVOCATION_SECONDS_ENV = "TEST_DATA_AGENT_MCP_MAX_INVOCATION_SECONDS"
-
-
-class WorkspacePathError(ValueError):
-    """Raised when an MCP path escapes the configured workspace root."""
 
 
 def review_transformation(input_path: str, policy_path: str, table_name: str | None = None) -> dict[str, Any]:
@@ -598,36 +600,20 @@ def resolve_workspace_path(
     expect_directory: bool = False,
     reject_symlink: bool = False,
 ) -> Path:
+    # Keep invalid-input refusal ahead of ambient configuration validation.
     if not raw_path or "\x00" in raw_path:
         raise WorkspacePathError("path must be a non-empty workspace path")
-    root = workspace_root()
-    candidate = Path(raw_path).expanduser()
-    if not candidate.is_absolute():
-        candidate = root / candidate
-    resolved = candidate.resolve(strict=False)
-    if not resolved.is_relative_to(root):
-        raise WorkspacePathError(f"path escapes {WORKSPACE_ROOT_ENV}")
-    if reject_symlink and candidate.is_symlink():
-        raise WorkspacePathError("workspace output path must not be a symbolic link")
-    if must_exist and not resolved.exists():
-        raise WorkspacePathError("workspace input path does not exist")
-    if expect_file and resolved.exists() and not resolved.is_file():
-        raise WorkspacePathError("workspace input path must be a file")
-    if expect_directory and resolved.exists() and not resolved.is_dir():
-        raise WorkspacePathError("workspace input path must be a directory")
-    return resolved
+    return resolve_confined_path(
+        raw_path, confinement_root=workspace_root(), must_exist=must_exist,
+        expect_file=expect_file, expect_directory=expect_directory,
+        reject_symlink=reject_symlink,
+    )
 
 
 def workspace_root() -> Path:
     configured = os.environ.get(WORKSPACE_ROOT_ENV)
     root = Path(configured).expanduser() if configured else Path.cwd()
-    try:
-        resolved = root.resolve(strict=True)
-    except FileNotFoundError as exc:
-        raise WorkspacePathError(f"{WORKSPACE_ROOT_ENV} does not exist") from exc
-    if not resolved.is_dir():
-        raise WorkspacePathError(f"{WORKSPACE_ROOT_ENV} must be a directory")
-    return resolved
+    return validate_workspace_root(root)
 
 
 def workspace_path_label(path: Path) -> str:
@@ -903,7 +889,7 @@ def main() -> int:
     from test_data_agent.io.transformation_query_sessions import _ConfiguredQuerySessions
     try:
         configured_workspace = workspace_root()
-        sessions = _ConfiguredQuerySessions(configured_workspace,
+        sessions = _ConfiguredQuerySessions(configured_workspace, budget_factory=_mcp_transformation_budget, confinement_root=configured_workspace,
             max_active=int(os.environ.get("TEST_DATA_AGENT_QUERY_SESSION_MAX_ACTIVE", "4")),
             max_cumulative_bytes=int(os.environ.get("TEST_DATA_AGENT_QUERY_SESSION_MAX_CUMULATIVE_BYTES", str(64 * 1024**2))),
             max_seconds=float(os.environ.get("TEST_DATA_AGENT_QUERY_SESSION_MAX_SECONDS", "300")))

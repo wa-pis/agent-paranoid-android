@@ -1,0 +1,5 @@
+item_id,order_id,quantity,unit_price,line_total
+I1,O1,2,10,20
+I2,O2,3,10,30
+I3,O3,1,60,60
+I4,O4,2,15,30
