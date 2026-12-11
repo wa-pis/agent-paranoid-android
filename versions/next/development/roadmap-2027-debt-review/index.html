@@ -210,7 +210,7 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Release candidate / not stable</strong> · Package 1.8.2rc1
   <br>Package source a05609d476872f9cd2f40a85863e0317792df1f1
-  <br>Documentation bcdafacf47f0047363889b9623c24db0e1e55e9f
+  <br>Documentation 03763875c7754a0a974dc717f196297da2d58bf8
   <br><a href="../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
 </aside>
 
@@ -385,6 +385,13 @@ approved that complete runtime/policy SHA after the root-retarget fix, with
 113 focused and 59 contract/MCP tests passing (6 conditional skips). This is an
 agent review, not human acceptance or authorization of a dataset. Final delivery
 metadata and remote CI are recorded in the implementation PR.</p>
+<h2 id="query-adapter-acquisition-follow-up">Query adapter acquisition follow-up<a class="headerlink" href="#query-adapter-acquisition-follow-up" title="Permanent link">&para;</a></h2>
+<p>The <a href="../query-adapter-debt-review/">bounded PostgreSQL/Trino comparison</a> found
+shared authorization and profile normalization already centralized, with genuine
+source-specific session differences. It confirmed one PostgreSQL query-adapter
+exception-context defect and scopes a detached generic-error correction with
+fictional acquisition regressions. This is not a broad adapter rewrite or an
+assertion that every acquisition path has been audited.</p>
 <h2 id="merged-ownership-follow-up">Merged ownership follow-up<a class="headerlink" href="#merged-ownership-follow-up" title="Permanent link">&para;</a></h2>
 <p>Both the resolver (#743) and per-request budget factory (#746) are merged.
 Their complete requirements and scenarios already match baseline. The

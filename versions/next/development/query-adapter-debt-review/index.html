@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wa-pis.github.io/agent-paranoid-android/versions/1.8.2rc1/development/query-adapter-debt-review/" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>Query adapter acquisition: bounded debt review and corrective fix - Agent Paranoid Android</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link href="../../css/print-site.css" rel="stylesheet" />
+        <link href="../../css/print-site-readthedocs.css" rel="stylesheet" />
+        <link href="../../stylesheets/handbook.css" rel="stylesheet" />
+        <link href="../../css/version-select.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Query adapter acquisition: bounded debt review and corrective fix";
+        var mkdocs_page_input_path = "development/query-adapter-debt-review.md";
+        var mkdocs_page_url = "/agent-paranoid-android/versions/1.8.2rc1/development/query-adapter-debt-review/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+ 
+
+
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+
+          <a href="../.." class="icon icon-home"> Agent Paranoid Android
+        </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<div lang="en">
+
+  
+    
+
+<p class="caption"><span class="caption-text">Start Here</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../..">Overview</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/installation/">Installation</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/first-csv/">First CSV Dataset</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/related-tables/">Related Tables</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/review-output/">Review The Output</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">How-To Guides</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/business-rules/">Add Business Rules</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/postgresql/">Profile PostgreSQL</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/trino/">Profile Through Trino</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/transformation/">Transform Local Data</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/dataset-capacity/">Forecast And Scale Datasets</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/parallel-generation/">Parallel And Streaming CSV</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Integrations</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/mcp/">Connect An MCP Client</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../ai_integration/">Connect An AI Client</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../operations/containers/">Containers</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Reference</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../reference/">Reference Index</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../concepts/choosing-an-approach/">Choose An Approach</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../concepts/profiles-and-specs/">Profiles And Specs</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../concepts/safety-model/">Safety Model</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Help</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../operations/troubleshooting/">Troubleshooting</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../known-issues/">Known Issues</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Documentation</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../downloads/">Downloads</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../versions/">Versions</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../roadmap/">Roadmap</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<ul>
+  <li class="toctree-l1">
+    <a class="reference internal" href="../../history/">History And Maintenance</a>
+  </li>
+</ul>
+
+  
+
+  
+    
+  
+
+</div>
+
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+<i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+<a href="../..">Agent Paranoid Android</a>
+
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Query adapter acquisition: bounded debt review and corrective fix</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/wa-pis/agent-paranoid-android/edit/main/docs/development/query-adapter-debt-review.md">Edit on wa-pis/agent-paranoid-android</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+
+
+
+
+<nav class="language-switch" aria-label="Language / Язык">
+  
+    <strong lang="en" aria-current="true">English</strong> ·
+    <a href="../../ru/" hreflang="ru" lang="ru">Русский (главная)</a>
+  
+</nav>
+
+<div lang="en">
+
+<aside class="documentation-identity" aria-label="Documentation version">
+  <strong>Release candidate / not stable</strong> · Package 1.8.2rc1
+  <br>Package source a05609d476872f9cd2f40a85863e0317792df1f1
+  <br>Documentation 03763875c7754a0a974dc717f196297da2d58bf8
+  <br><a href="../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
+</aside>
+
+
+
+                <h1 id="query-adapter-acquisition-bounded-debt-review-and-corrective-fix">Query adapter acquisition: bounded debt review and corrective fix<a class="headerlink" href="#query-adapter-acquisition-bounded-debt-review-and-corrective-fix" title="Permanent link">&para;</a></h1>
+<p>Snapshot: 2026-12-11 (Europe/Samara), fetched main
+<code>3b33a4a00fd5890a43dc534168f059e874c1ef9a</code>. The source branch was clean and
+synchronized before investigation. This examines PostgreSQL/Trino query-source
+profiling acquisition and existing parity evidence; it is not a whole-adapter
+audit or proof that every source path is equivalent.</p>
+<h2 id="existing-policy-ownership">Existing policy ownership<a class="headerlink" href="#existing-policy-ownership" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Shared owner or necessary adapter difference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SQL and physical-column authorization</td>
+<td><code>sql_query_source.py</code>: bounded local query inspection, AST subset, explicit wildcard expansion, alias/sensitivity/category/temporal guards</td>
+</tr>
+<tr>
+<td>Profile normalization</td>
+<td><code>sql_query_profiling.py</code>: no-row schema checks, row-count/summary/category validation, aggregate batching and profile metadata</td>
+</tr>
+<tr>
+<td>PostgreSQL acquisition</td>
+<td>One bounded read-only session, filtered column metadata and optional wildcard discovery into a frozen explicit config; Boolean nullability</td>
+</tr>
+<tr>
+<td>Trino acquisition</td>
+<td>Table metadata then allowlisted selector filtering; YES/NO nullability and driver-description conversion; request budget across per-statement work</td>
+</tr>
+</tbody>
+</table>
+<p>The shared policy already has clear owners. Similar orchestration names do not
+justify combining these different session and metadata-acquisition mechanisms.
+No broad acquisition abstraction is proposed. Query profiles intentionally use
+no-row schema inspection and aggregate evidence; missing content evidence remains
+unknown. No additional row read, SQL shape or resource allowance follows from
+this comparison.</p>
+<h2 id="confirmed-exception-context-defect">Confirmed exception-context defect<a class="headerlink" href="#confirmed-exception-context-defect" title="Permanent link">&para;</a></h2>
+<p>The PostgreSQL adapter converted unexpected acquisition errors with a fixed
+<code>SqlQueryProfileError</code> raised inside its handler. <code>from None</code> kept displayed
+chaining suppressed and the public message clean, but the direct Python error
+still retained <code>PostgresQueryError</code> and the original driver object through
+<code>__context__</code>. A fictional real-client/driver-shaped reproduction confirmed the
+chain without a live database. The corresponding Trino adapter already raises
+its fixed generic error outside the handler and retains no such context.</p>
+<p>The correction moves only that generic PostgreSQL raise outside its handler.
+The public type/message, recognized policy/profile-error propagation, session
+cleanup, query policy and budgets are unchanged. It removes the retained chain
+at the query-adapter boundary; it does not claim every lower-level client error
+is detached when called in isolation, or that driver content was previously
+shown in CLI/MCP output.</p>
+<p>Three acquisition regressions failed before the fix and passed afterward:
+connect, first metadata execute and first metadata fetch. They use actual client
+code and fictional driver objects, assert both cause and context are absent,
+check fixed output/traceback and verify acquired resources close. Two additional
+checks preserve known policy/profile exception identity.</p>
+<h2 id="evidence-and-scope">Evidence and scope<a class="headerlink" href="#evidence-and-scope" title="Permanent link">&para;</a></h2>
+<p>Two separate read-only agents independently confirmed the same retention chain
+and advised the small boundary correction. One compared the source-specific
+acquisition/normalization owners; the other ran 510 existing query/client/privacy,
+category, batching and budget checks on the baseline. Many shared cases
+parameterize both adapters, including source-label privacy, unknown semantics
+and temporal sensitivity. This is bounded evidence rather than a clone audit.</p>
+<p>Initial corrected focused checks: <strong>351 passed</strong> across adapter/source/profiler,
+temporal, authentication, actual clients, privacy provenance and Trino budgets.
+Ruff and mypy passed. The matching active change
+<code>detach-postgres-query-failures</code> and SQL-query baseline record the same detached
+backend-failure contract. Final full-suite and independent exact-source review
+belong to the implementation PR. No live source, real approval, provider,
+dependency upgrade, version, release or new registration was exercised.</p>
+<p>Archival PR #747 was developed separately and merged as
+<code>bcdafacf47f0047363889b9623c24db0e1e55e9f</code>. That main was then merged into this
+fix before final integration checks. Its moved files and inventory update remain
+independent of this runtime correction. Other metadata-wiring coverage and wider
+adapter duplication remain investigation items, not asserted defects or
+authorization for a rewrite.</p>
+<h2 id="corrected-implementation-validation">Corrected implementation validation<a class="headerlink" href="#corrected-implementation-validation" title="Permanent link">&para;</a></h2>
+<p>Full Python 3.13 suite: <strong>6334 passed, 25 skipped</strong>, coverage <strong>92.29%</strong>
+(85% gate), 313.16 seconds. Documentation/overlay checks: <strong>56 passed</strong>; Ruff,
+mypy, compileall, strict MkDocs, all <strong>37</strong> OpenSpec validations, diff checks
+and committed-range gitleaks passed. Independent read-only technical/privacy
+review approved runtime/contract SHA <code>9cebc3841091c285ee9b6a592ac3f0abcd865446</code>,
+ran <strong>205</strong> focused tests and separately demonstrated that all three acquisition
+regressions fail against the original function. This is agent review, not human
+acceptance or permission to access data. Final delivery metadata and remote CI
+are recorded in the draft implementation PR.</p>
+<h2 id="dependency-audit-correction-after-integration">Dependency-audit correction after integration<a class="headerlink" href="#dependency-audit-correction-after-integration" title="Permanent link">&para;</a></h2>
+<p>The post-integration CI on <code>36cc84720a8aaf2a375919d0edc50e2fa34c00a2</code> and
+main <code>bcdafacf47f0047363889b9623c24db0e1e55e9f</code> failed the unchanged dependency
+audit: <code>trino 0.338.0 -&gt; orjson 3.13.0</code> matched PYSEC-2026-4403, 4404, 4405 and
+4406. The <a href="https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/">primary disclosure</a>
+reports no patched upstream release at this investigation point. Trino's JSON
+decoder is reached before application validation; this does not assert that
+every reported exploit is reachable in this project.</p>
+<p>The owner explicitly authorized the bounded remediation: both <code>trino</code> and <code>all</code>
+extras now accept <code>trino&gt;=0.330.0,&lt;0.336.0</code> and <code>requests&gt;=2.32.4</code>. The lock
+changes only Trino 0.338.0 to 0.335.0 and removes orjson. All other package pins,
+including Requests 2.34.2, are retained. The explicit Requests floor preserves the
+transport security constraint for fresh unlocked installs too. There is no
+import shim, audit exclusion or new source access.</p>
+<p>The 0.335.0 client uses standard-library JSON. The temporary cap removes later
+upstream impersonation, spool/heartbeat, NUMBER, typing-marker and codec-fallback
+changes; the project's existing fixed-user, read-only adapters retain their
+own policy. Compatibility still requires the auth, driver, SQL, temporal,
+budget, configured-capture and installed-artifact gates, not just resolution.
+See the <a href="../../reference/dependency-compatibility/">reviewed dependency profiles</a>.
+The now-explicit optional Requests version is included in normalized manifest
+evidence; the base installation remains independent of this extra.</p>
+<p>Four new regressions failed before the change and passed after it: both extra
+ranges, the locked graph and the actual installed JSON backend. The backend
+regression retains distinct fictional colliding keys, accepts an ordinary
+response and rejects malformed JSON. No native memory-corruption payload is
+executed. Matching OpenSpec and baseline define the temporary boundary. Final
+full-suite, dependency audit, exact-SHA review and remote CI results are recorded
+in PR #748; earlier evidence above retains its original source identity.</p>
+<p>Independent review found a further downgrade compatibility defect: Trino 0.335
+shares one non-thread-safe Zstandard decompressor between spooled results. A
+safe Python spy confirmed overlapping use by two actual-driver queries without
+executing concurrent native decompression. The shared connection boundary now
+negotiates only plain JSON when the driver exposes its spooling encoding
+capability. Pre-spooling 0.330/0.331 clients receive no unsupported option;
+existing query concurrency, SQL and budgets remain unchanged. A real-driver,
+offline concurrent regression verifies the JSON header and decoded results with
+a forbidden compressed-decoder spy. This addresses conforming negotiated
+responses, not malicious backend protocol violations or a hard memory/wire cap.</p>
+<p>Full-suite validation also identified the expected additive <code>requests</code> entry in
+the normalized manifest contract fixture. That single key is explicitly reviewed
+and updated; fixture structure, signatures and all other fixture files remain
+unchanged. The failed candidate run is retained separately from final evidence.</p>
+              
+</div>
+
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/wa-pis/agent-paranoid-android" class="fa fa-code-fork" style="color: #fcfcfc"> wa-pis/agent-paranoid-android</a>
+        </span>
+    
+    
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../js/print-site.js"></script>
+      <script src="../../search/main.js"></script>
+      <script src="../../js/version-select.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
