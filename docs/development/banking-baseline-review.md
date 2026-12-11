@@ -61,10 +61,18 @@ registration changes are part of this reconciliation. Human review, external
 pilots, historical Trino configuration and profile provenance remain open in
 their existing changes.
 
-Post-archive local checks on the main-based reconciliation branch: **72 passed**
+Initial post-archive checks before #748 integration, at
+`57192cc1c817546c12a6a688a759334d40ac66da`: **72 passed**
 across banking, documentation, inventory and complete activation-overlay tests.
 Focused Ruff, strict MkDocs, all **33** remaining OpenSpec items and diff checks
 passed. The three archived files were also compared directly with their fetched
 Git bytes. No production module, example, dependency, public fixture or runtime
 policy changed; the full runtime suite is not repeated for this archival patch.
 Remote CI and independent exact-source patch review remain separate PR evidence.
+
+After integrating main `03763875c7754a0a974dc717f196297da2d58bf8`, the focused
+banking, documentation, inventory, overlays, public-contract and dependency
+regressions passed: **80 tests**. Focused Ruff, strict MkDocs, all **35** remaining
+OpenSpec items and diff checks passed. These final integration results are
+separate from the initial 72-test/33-item snapshot above. Final exact-head review
+and remote CI are recorded in PR #749; archival alone does not establish them.
