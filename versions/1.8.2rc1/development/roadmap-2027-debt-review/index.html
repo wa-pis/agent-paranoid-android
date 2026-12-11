@@ -210,7 +210,7 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Release candidate / not stable</strong> · Package 1.8.2rc1
   <br>Package source a05609d476872f9cd2f40a85863e0317792df1f1
-  <br>Documentation 3b33a4a00fd5890a43dc534168f059e874c1ef9a
+  <br>Documentation bcdafacf47f0047363889b9623c24db0e1e55e9f
   <br><a href="../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
 </aside>
 
@@ -342,11 +342,11 @@ proposal rather than treating a progress note as refactor approval.</p>
 existing architecture, public-contract and documentation gates. Ruff, focused
 mypy, strict MkDocs and all <strong>34</strong> active/baseline OpenSpec items passed.
 These are local evidence; the next draft PR records its own CI separately.</p>
-<h2 id="next-bounded-change-workspace-resolver">Next bounded change: workspace resolver<a class="headerlink" href="#next-bounded-change-workspace-resolver" title="Permanent link">&para;</a></h2>
+<h2 id="next-bounded-change-workspace-resolver-historical-proposal">Next bounded change: workspace resolver (historical proposal)<a class="headerlink" href="#next-bounded-change-workspace-resolver-historical-proposal" title="Permanent link">&para;</a></h2>
 <p>PR #741 merged as <code>08fb87c57d6d4f7c04c709c3345f1d3c77e9b2bd</code> after independent
 technical review of <code>3a6affd9e3818f992e766a220459e90d86746a65</code> and 51 successful
 checks (5 conditional skips). The merge tree matches that reviewed head.</p>
-<p>The active OpenSpec change <code>extract-workspace-path-policy</code> proposes moving the
+<p>At the proposal snapshot, OpenSpec change <code>extract-workspace-path-policy</code> proposed moving the
 shared resolver below MCP composition while keeping operator-selected workspace
 authority separate from requested session roots. Investigation found 27 direct
 resolver calls and two runtime session-construction sites. Existing fictional
@@ -385,6 +385,13 @@ approved that complete runtime/policy SHA after the root-retarget fix, with
 113 focused and 59 contract/MCP tests passing (6 conditional skips). This is an
 agent review, not human acceptance or authorization of a dataset. Final delivery
 metadata and remote CI are recorded in the implementation PR.</p>
+<h2 id="merged-ownership-follow-up">Merged ownership follow-up<a class="headerlink" href="#merged-ownership-follow-up" title="Permanent link">&para;</a></h2>
+<p>Both the resolver (#743) and per-request budget factory (#746) are merged.
+Their complete requirements and scenarios already match baseline. The
+<a href="../session-boundary-archive-review/">2026-12-11 reconciliation</a> archives these two
+completed changes and preserves all historical source-bound evidence. Session
+resolver and budget reverse imports are closed in this scope; the broader
+module-cycle, adapter-duplication and performance investigations remain open.</p>
               
 </div>
 

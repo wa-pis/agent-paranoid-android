@@ -210,13 +210,16 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Release candidate / not stable</strong> · Package 1.8.2rc1
   <br>Package source a05609d476872f9cd2f40a85863e0317792df1f1
-  <br>Documentation 3b33a4a00fd5890a43dc534168f059e874c1ef9a
+  <br>Documentation bcdafacf47f0047363889b9623c24db0e1e55e9f
   <br><a href="../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
 </aside>
 
 
 
                 <h1 id="configured-session-budget-ownership-bounded-investigation">Configured-session budget ownership: bounded investigation<a class="headerlink" href="#configured-session-budget-ownership-bounded-investigation" title="Permanent link">&para;</a></h1>
+<p>Current status (2026-12-11): implemented in merged PR #746 and
+<a href="../session-boundary-archive-review/">reconciled for archival</a>. The investigation
+below retains its original source-bound snapshot.</p>
 <p>Snapshot: 2026-12-09; fetched development base
 <code>13bfeee613c8ace6af8f4758c42910ba6139f465</code>. This is a read-only investigation
 and implementation plan, not an implemented extraction or a new defect report.
@@ -322,7 +325,7 @@ OpenSpec, final independent review and any merge remain future work. No live
 DB/provider, production data, real approval or release was exercised. The
 maintainer owns the follow-up; revisit before changing session budget ownership.</p>
 <h2 id="implementation-follow-up">Implementation follow-up<a class="headerlink" href="#implementation-follow-up" title="Permanent link">&para;</a></h2>
-<p>The active <code>inject-session-budget-factory</code> change implements the scoped injection.
+<p>The now archived <code>inject-session-budget-factory</code> change implements the scoped injection.
 Both compositions explicitly pass the existing MCP factory; the context-manager
 and deadline/error behavior remain unchanged. The service calls its factory
 separately for open/consume work; close creates no work budget. Tests verify two
