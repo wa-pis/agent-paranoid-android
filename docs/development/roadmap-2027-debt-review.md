@@ -139,6 +139,15 @@ agent review, not human acceptance or authorization of a dataset. Final delivery
 metadata and remote CI are recorded in the implementation PR.
 
 
+## Query adapter acquisition follow-up
+
+The [bounded PostgreSQL/Trino comparison](query-adapter-debt-review.md) found
+shared authorization and profile normalization already centralized, with genuine
+source-specific session differences. It confirmed one PostgreSQL query-adapter
+exception-context defect and scopes a detached generic-error correction with
+fictional acquisition regressions. This is not a broad adapter rewrite or an
+assertion that every acquisition path has been audited.
+
 ## Merged ownership follow-up
 
 Both the resolver (#743) and per-request budget factory (#746) are merged.

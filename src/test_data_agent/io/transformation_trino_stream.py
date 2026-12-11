@@ -276,7 +276,7 @@ def _capture_trino_isolated(capture: _TrinoCapture, *, driver_factory: Callable[
 
 
 def _configured_trino_driver() -> Any:
-    import trino
+    import trino  # type: ignore[import-untyped]
 
     return trino
 

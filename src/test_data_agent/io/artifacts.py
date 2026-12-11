@@ -294,6 +294,7 @@ def normalized_dependency_versions() -> dict[str, str]:
         "mcp",
         "sqlglot",
         "trino",
+        "requests",
         "openai",
         "gigachat",
         "psycopg",
