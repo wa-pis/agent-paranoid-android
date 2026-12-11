@@ -57,3 +57,13 @@ harness correctness rather than capacity.
 174-module inventory, explicit graph limits, supported API check and next resolver
 ownership/adapter evidence tasks. It does not declare every deferred cycle a bug
 or close the whole architecture/debt audit.
+
+
+### Workspace resolver follow-up
+
+The [debt investigation](roadmap-2027-debt-review.md#workspace-resolver-implementation)
+now includes an internal explicit-root resolver implementation and retained
+compatibility/lifecycle gates. Both resolver and budget-factory changes are now merged and
+[reconciled for archival](session-boundary-archive-review.md), with complete
+baseline coverage and retained exact-source review evidence. This closes those
+two ownership items, not the whole cyclic-component inventory or a release.

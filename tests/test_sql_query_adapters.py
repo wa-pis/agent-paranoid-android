@@ -289,3 +289,58 @@ def test_backend_error_is_redacted_by_adapter(
 
     assert secret not in str(exc_info.value)
     assert exc_info.value.__cause__ is None
+    assert exc_info.value.__context__ is None
+
+
+@pytest.mark.parametrize("stage", ["connect", "metadata_execute", "metadata_fetch"])
+def test_postgres_query_adapter_detaches_backend_context_and_closes_resources(tmp_path, stage):
+    import traceback
+    from tests.test_postgres_client import FakeConnection, FakeCursor, FakeDriver
+
+    marker = "fictional-query-driver-context-marker"
+    failure = RuntimeError(marker)
+
+    fetch_attempts = []
+
+    class Cursor(FakeCursor):
+        def fetchmany(self, size):
+            fetch_attempts.append(size)
+            if stage == "metadata_fetch":
+                raise failure
+            return super().fetchmany(size)
+
+    cursor = Cursor([], error=failure if stage == "metadata_execute" else None)
+    connection = FakeConnection([cursor])
+    driver = FakeDriver(failure if stage == "connect" else connection)
+    query = tmp_path / "query.sql"
+    query.write_text("SELECT order_id FROM public.orders")
+    with pytest.raises(SqlQueryProfileError, match="^SQL query source profiling failed$") as caught:
+        profile_postgres_query_source(request(query, SqlQueryAdapter.POSTGRES),
+            config=postgres_config(), driver=driver)
+    assert caught.value.__cause__ is None
+    assert caught.value.__context__ is None
+    assert marker not in ''.join(traceback.format_exception(caught.value))
+    if stage != "connect":
+        assert cursor.closed and connection.closed
+        assert len(cursor.executions) == 1
+        assert fetch_attempts == ([1] if stage == "metadata_fetch" else [])
+
+
+@pytest.mark.parametrize("error_type", [SqlQuerySourceError, SqlQueryProfileError])
+def test_postgres_query_adapter_preserves_known_policy_errors(tmp_path, monkeypatch, error_type):
+    failure = error_type("fixed fictional policy refusal")
+
+    class Client:
+        def __init__(self, **kwargs):
+            pass
+
+        def session(self):
+            raise failure
+
+    query = tmp_path / "query.sql"
+    query.write_text("SELECT order_id FROM public.orders")
+    monkeypatch.setattr(adapters_module, "PostgresClient", Client)
+    with pytest.raises(error_type) as caught:
+        profile_postgres_query_source(request(query, SqlQueryAdapter.POSTGRES),
+            config=postgres_config(), driver=object())
+    assert caught.value is failure

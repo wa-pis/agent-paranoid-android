@@ -14,10 +14,11 @@ MCP compatibility wrappers/error identity, and pass an operator-selected
 confinement root separately from the requested session root. Inventory all direct
 callers and characterize refusal/publication/lifecycle behavior first.
 
-This change is a proposal and baseline investigation only. No runtime, tool
-registration, root selection, approvals, dataset access, budgets or file writes
-are changed by these documents. Implementation and exact-source review remain
-unchecked tasks. No package version or release publication follows.
+The implementation extracts the internal resolver and updates both composition
+sites plus fictional tests and contract tooling. Tool registration, operator root
+selection, approvals, dataset access, budgets and publication are unchanged.
+Independent exact-source review and full validation gate delivery. No package
+version or release publication follows.
 
 ## Boundaries
 
