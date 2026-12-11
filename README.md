@@ -6,7 +6,9 @@ Deterministic synthetic test data from CSV and database metadata, without
 copying source rows. Use the CLI or Python library to profile structure, review
 a `DatasetSpec`, generate reproducible datasets, and validate the result.
 
-Stable `1.8.0` is the recommended release. See [publication status](docs/1.8.0-release-status.md) before installing.
+Stable `1.8.1` is the recommended release. See [publication status](docs/1.8.1-release-status.md) before installing.
+
+Candidate `1.8.2rc1` is published; see [acceptance evidence](docs/release-evidence-1.8.2rc1.md). Test separately with `python3 -m pip install "agent-paranoid-android==1.8.2rc1"`.
 
 Read the [documentation](https://wa-pis.github.io/agent-paranoid-android/)
 for task guides, [offline downloads](docs/downloads.md), and
@@ -15,6 +17,9 @@ for task guides, [offline downloads](docs/downloads.md), and
 
 See the [source/output matrix](docs/reference/source-output-matrix.md) for the
 common reviewed DatasetSpec, field types, settings and business-rule contract.
+
+Try the [three-table CSV and ETL example](examples/relational_csv/README.md).
+Review [performance evidence](docs/operations/performance.md) and its measured source boundaries before planning larger workloads.
 
 [Русская документация](docs/ru/index.md)
 
@@ -25,7 +30,7 @@ Python 3.11 or newer is required.
 Install the exact stable release:
 
 ```bash
-python3 -m pip install "agent-paranoid-android==1.8.0"
+python3 -m pip install "agent-paranoid-android==1.8.1"
 test-data-agent demo --output out/demo
 ```
 
@@ -89,7 +94,7 @@ before regenerating existing fixtures.
 For selective replacement and preservation, use
 [Transform Local Data](docs/how-to/transformation.md). Registration grants no
 dataset permission: preservation requires exact local approval, which agents
-cannot issue. Ordinary generation remains source-free. Candidate `1.7.0rc3` adds [capacity forecasts and bounded parallel generation](docs/how-to/dataset-capacity.md); see [release evidence](docs/release-evidence-1.7.0rc3.md) and candidate status.
+cannot issue. Ordinary generation remains source-free. Stable `1.8.1` includes [capacity forecasts and bounded parallel generation](docs/how-to/dataset-capacity.md); see [publication status](docs/1.8.1-release-status.md).
 
 ```bash
 python3 -m pip install "uv==0.11.23"

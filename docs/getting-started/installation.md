@@ -2,7 +2,10 @@
 
 English · [Русский](../ru/getting-started/installation.md)
 
-Stable `1.8.0` is the recommended release after publication.
+Stable `1.8.1` is the recommended default.
+
+Candidate `1.8.2rc1` is published and publicly verified; [check its status](../1.8.2rc1-release-status.md)
+before attempting a separate candidate installation.
 
 ## Requirements
 
@@ -10,7 +13,7 @@ Stable `1.8.0` is the recommended release after publication.
 - enough local disk space for the requested output
 - a dedicated working directory for inputs and generated artifacts
 
-The supported CI matrix covers CPython 3.11, 3.12, 3.13, and 3.14. Python 3.11
+The supported CI matrix covers CPython 3.11, 3.12, 3.13, 3.14, and 3.15. Python 3.11
 remains the minimum so users can adopt newer interpreters without forcing
 existing environments to upgrade. The notice and release-gate rules for
 changing this matrix are defined in
@@ -22,7 +25,7 @@ regenerating existing fixtures.
 
 ## Install From PyPI
 
-The stable release is `1.8.0`. Check [publication status](../1.8.0-release-status.md) before installing.
+The stable release is `1.8.1`. Check [publication status](../1.8.1-release-status.md) before installing.
 
 Streaming CSV generation needs only the base package. The optional `profiling`
 extra supplies DuckDB/Arrow for exact input distinct counting above the
@@ -37,20 +40,20 @@ Create an isolated environment:
 python3 -m venv .venv
 source .venv/bin/activate
 python3 -m pip install --upgrade pip
-python3 -m pip install "agent-paranoid-android==1.8.0"
+python3 -m pip install "agent-paranoid-android==1.8.1"
 ```
 
 The base package supports CSV, JSON, and deterministic PostgreSQL SQL export.
 Add only the source and format integrations you need:
 
 ```bash
-python3 -m pip install "agent-paranoid-android[parquet]==1.8.0"
-python3 -m pip install "agent-paranoid-android[profiling]==1.8.0"
-python3 -m pip install "agent-paranoid-android[mcp]==1.8.0"
-python3 -m pip install "agent-paranoid-android[mcp,trino]==1.8.0"
-python3 -m pip install "agent-paranoid-android[postgres]==1.8.0"
-python3 -m pip install "agent-paranoid-android[openai]==1.8.0"
-python3 -m pip install "agent-paranoid-android[gigachat]==1.8.0"
+python3 -m pip install "agent-paranoid-android[parquet]==1.8.1"
+python3 -m pip install "agent-paranoid-android[profiling]==1.8.1"
+python3 -m pip install "agent-paranoid-android[mcp]==1.8.1"
+python3 -m pip install "agent-paranoid-android[mcp,trino]==1.8.1"
+python3 -m pip install "agent-paranoid-android[postgres]==1.8.1"
+python3 -m pip install "agent-paranoid-android[openai]==1.8.1"
+python3 -m pip install "agent-paranoid-android[gigachat]==1.8.1"
 ```
 
 Dependency footprint budgets live in [Dependency Compatibility](../reference/dependency-compatibility.md#installation-footprint).
@@ -59,7 +62,7 @@ The `all` extra remains available for development, demos, and container builds.
 It is not the recommended user installation. Use
 `test-data-agent doctor --require-extra all` to verify that full environment.
 
-The experimental GigaChat adapter is retained in `1.8.0` through its
+The experimental GigaChat adapter is retained in `1.8.1` through its
 explicit `gigachat` extra. Follow
 [Use The GigaChat Advisor](../how-to/gigachat.md) for authentication, mandatory
 TLS verification, and the review-first workflow. The default provider remains
@@ -67,7 +70,7 @@ OpenAI.
 
 <a id="accepted-candidate-baseline"></a>
 
-Stable `1.8.0` is the recommended default. Add an optional extra to the same
+Stable `1.8.1` is the recommended default. Add an optional extra to the same
 exact stable pin only when needed.
 
 ### Windows PowerShell
@@ -76,7 +79,7 @@ exact stable pin only when needed.
 py -3.11 -m venv .venv
 .venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
-python -m pip install "agent-paranoid-android==1.8.0"
+python -m pip install "agent-paranoid-android==1.8.1"
 ```
 
 Run the self-contained environment check:
@@ -118,3 +121,21 @@ The package name is `agent-paranoid-android`. The command remains
 Use [First CSV Dataset](first-csv.md) for one table,
 [Related Tables](related-tables.md) for a folder containing one CSV per table,
 or [Profile PostgreSQL](../how-to/postgresql.md) for an allowlisted database.
+
+## Candidate Evaluation
+
+Stable 1.8.1 remains the recommended default. Only after candidate publication
+is confirmed in [candidate status](../1.8.2rc1-release-status.md), choose one
+exact installation in a separate environment:
+
+```bash
+python3 -m pip install "agent-paranoid-android==1.8.2rc1"
+python3 -m pip install "agent-paranoid-android[parquet]==1.8.2rc1"
+python3 -m pip install "agent-paranoid-android[mcp]==1.8.2rc1"
+python3 -m pip install "agent-paranoid-android[mcp,trino]==1.8.2rc1"
+python3 -m pip install "agent-paranoid-android[openai]==1.8.2rc1"
+python3 -m pip install "agent-paranoid-android[gigachat]==1.8.2rc1"
+```
+
+These are alternative profiles, not sequential setup steps. The candidate does
+not authorize source-row access or replace specification and dataset approval.

@@ -7,13 +7,13 @@ workers. PyPI remains the normal installation path for local Python use.
 
 ## Release Status
 
-Stable `1.6.0` images are published and verified; see the
-[immutable digests and signatures](../release-evidence-1.6.0.md).
+Stable `1.8.1` images are published and verified; see the
+[immutable digests and verification evidence](../release-evidence-1.8.1.md#artifacts).
 The [RC5 container evidence](../release-evidence-1.6.0rc5.md) remains bound to RC5.
 
 Select an exact version tag such as
-`ghcr.io/wa-pis/agent-paranoid-android-cli:1.6.0`, then resolve and verify its
-immutable digest before use. The stable tag also updates the mutable `1.6`, `1`
+`ghcr.io/wa-pis/agent-paranoid-android-cli:1.8.1`, then resolve and verify its
+immutable digest before use. The stable tag also updates the mutable `1.8`, `1`
 and `latest` aliases; none provides immutable version identity.
 
 ## Published Images
@@ -51,9 +51,10 @@ docker build --target trino-mcp -t agent-paranoid-android:trino-mcp .
 
 The Dockerfile uses digest-pinned Python and uv images, a frozen lockfile, and
 separate dependency sets. Final images run as UID/GID `65532` by default.
-The shared runtime layer installs fixed Bookworm PCRE2 and Perl packages and
-checks their versions during the build. Perl remains a Debian essential package;
-image scans continue to block fixable High and Critical findings.
+The shared runtime layer pins Bookworm security fixes for APT, PCRE2, Perl,
+OpenSSL, PAM, zstd and zlib and checks their versions during the build. Perl remains a
+Debian essential package; image scans continue to block fixable High and Critical
+findings.
 
 ## Prepare Compose
 

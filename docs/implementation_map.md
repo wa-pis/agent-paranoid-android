@@ -494,3 +494,13 @@ reports are disabled. See the [relational synthesis contract](concepts/relationa
 
 See [usage and limits](how-to/dataset-capacity.md). Capacity and independent streaming shipped in 1.7.0rc2; linked-table streaming
 is a separate unreleased change.
+
+
+### Internal workspace confinement
+
+`io/workspace_paths.py` owns explicit-root resolution and root validation. MCP
+server helpers preserve their import paths, error identity and configuration
+selection; configured SQL sessions receive a separate operator-selected
+confinement root. Publication identity/no-overwrite and frozen-session lifecycle
+controls remain with their current I/O owners. Configured sessions receive an explicit context-manager factory from composition;
+each work operation captures a fresh request budget while retaining session limits.

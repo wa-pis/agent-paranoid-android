@@ -2,6 +2,21 @@
 
 Use this process before merging release candidates or creating tags.
 
+The [project-feedback handoff](development/project-feedback-review.md) preserves
+the preparation context. [1.8.2rc1 acceptance](release-evidence-1.8.2rc1.md)
+records the actual signed release, exact-source gates and public artifacts.
+
+## 1.8.2rc1 Feedback Candidate
+
+Candidate [1.8.2rc1](1.8.2rc1-release-status.md) is published and publicly verified.
+It packages the fictional three-table onboarding/SQLite example and shared
+Bookworm glibc/util-linux security corrections. Exact-main independent technical
+AI source/artifact review, all four gates, Ubuntu hashes, signed acceptance and
+13/13 public artifacts-scope jobs passed. Stable 1.8.1 remains recommended.
+See [release evidence](release-evidence-1.8.2rc1.md) for source and artifact
+identities, observable external-control limits and remaining human audit/pilot
+gaps. Publication is not dataset authorization or changed activation authority.
+
 ## Versioned Documentation
 
 Follow [Publishing Documentation](development/documentation.md) for mike version
@@ -10,6 +25,22 @@ checks. Advance the stable documentation pointer only after the package's public
 verification succeeds. Documentation revisions are separate from package source;
 historical evidence is retained unchanged; later guide corrections carry their
 own documentation revision.
+
+## 1.8.1 Corrective Release
+
+The owner requested 1.8.1 for container PAM/zstd/zlib security fixes and EN/RU
+documentation corrections. Because the shared container runtime changes,
+the [1.8.1rc1 candidate](release-evidence-1.8.1rc1.md) completed public
+acceptance before stable promotion. Stable 1.8.1 changes only version and
+release documentation; compare every hunk with signed `v1.8.1rc1`.
+See [stable status](1.8.1-release-status.md) and
+[stable evidence](release-evidence-1.8.1.md).
+Both phases require fresh exact-main CI, Containers, Documentation and Security
+gates, independent technical AI review, Ubuntu preflight hashes, signed
+acceptance and public package/image verification. Retain stable documentation
+1.8.0 until the stable artifacts pass public verification.
+No dependency, generation, privacy, SQL or transformation activation change is
+included, and publication is not dataset authorization.
 
 ## 1.8.0 Stable Promotion
 

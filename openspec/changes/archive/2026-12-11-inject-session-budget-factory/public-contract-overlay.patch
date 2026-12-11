@@ -1,0 +1,319 @@
+--- a/docs/reference/application-boundaries.md
++++ b/docs/reference/application-boundaries.md
+@@ -259,8 +259,9 @@
+ configured query sessions receive that trusted confinement root separately from
+ the requested session root. Construction no longer imports the server resolver.
+ Descriptor-based publication, path identity and lifecycle controls remain in
+-existing owners. Late session budget imports from MCP composition remain separate
+-debt, so this is not complete transport independence. The architecture gate checks
++existing owners. Configured sessions now receive a typed per-operation budget factory from
++composition and no longer import MCP adapters. This is a scoped session
++boundary improvement, not a package-wide transport-independence claim. The architecture gate checks
+ the shared policy owner and forbids the session resolver reverse import; its cycle
+ check still covers named modules rather than every transformation/session import.
+
+--- a/scripts/contract_fixtures.py
++++ b/scripts/contract_fixtures.py
+@@ -2,6 +2,7 @@
+
+ from __future__ import annotations
+
++from test_data_agent.mcp_transformation_candidate import _mcp_transformation_budget
+ import argparse
+ import asyncio
+ import json
+@@ -119,7 +120,7 @@
+             with patch.dict(os.environ, {"TRINO_ENABLE_SAFE_SELECT": "false"}):
+                 trino_mcp = create_trino_mcp(trino_mcp_tools())
+             sessions = _ConfiguredQuerySessions(
+-                workspace_root, confinement_root=workspace_root, max_active=1,
++                workspace_root, budget_factory=_mcp_transformation_budget, confinement_root=workspace_root, max_active=1,
+                 max_cumulative_bytes=64 * 1024 * 1024, max_seconds=300,
+             )
+             try:
+--- a/src/test_data_agent/io/transformation_query_sessions.py
++++ b/src/test_data_agent/io/transformation_query_sessions.py
+@@ -3,7 +3,9 @@
+ Sessions return metadata, reuse frozen captures and consume local receipts only;
+ MCP cannot issue approval. Finite expiry and server shutdown clean owned inputs.
+ """
+-from contextlib import ExitStack
++from collections.abc import Callable
++from contextlib import AbstractContextManager, ExitStack
++from test_data_agent.core.limits import GenerationBudget
+ from dataclasses import dataclass
+ import json
+ import math
+@@ -43,7 +45,7 @@
+     contexts; active operations share their finite remaining session deadline.
+     Cumulative allocation admission is never refunded, even after close/expiry.
+     """
+-    def __init__(self, root: Path, *, confinement_root: Path, max_active: int, max_cumulative_bytes: int,
++    def __init__(self, root: Path, *, budget_factory: Callable[[], AbstractContextManager[GenerationBudget]], confinement_root: Path, max_active: int, max_cumulative_bytes: int,
+                  max_seconds: float):
+         if (type(max_active) is not int or not 1 <= max_active <= 32
+                 or type(max_cumulative_bytes) is not int or not 0 < max_cumulative_bytes <= 2**63 - 1
+@@ -53,6 +55,7 @@
+         self._root = resolve_confined_path(str(root), confinement_root=confinement_root,
+             must_exist=True, expect_directory=True)
+         self._identity = path_identity(self._root)
++        self._budget_factory = budget_factory
+         self._max_active = max_active
+         self._max_cumulative_bytes = max_cumulative_bytes
+         self._max_seconds = max_seconds
+@@ -108,7 +111,6 @@
+
+     def open(self, profile_path: str, references_path: str, *, max_total_bytes: int,
+              max_review_bytes: int, max_output_bytes: int) -> dict[str, object]:
+-        from test_data_agent.mcp_transformation_candidate import _mcp_transformation_budget
+         import os
+         with self._lock:
+             self._require_cleanup_health()
+@@ -125,7 +127,7 @@
+             self._charged_bytes += max_total_bytes
+             owner = ExitStack()
+             try:
+-                with _mcp_transformation_budget() as budget:
++                with self._budget_factory() as budget:
+                     budget.max_seconds = min(budget.max_seconds, self._max_seconds)
+                     deadline = monotonic() + self._max_seconds
+                     data = capture_batch_profile(self._root, profile_path,
+@@ -182,14 +184,13 @@
+
+     def consume(self, handle: str, operation: Literal["review", "validate", "execute", "close"],
+                 *, snapshot_sha256: str | None = None, destination: str | None = None) -> dict[str, object]:
+-        from test_data_agent.mcp_transformation_candidate import _mcp_transformation_budget
+         with self._lock:
+             session = self._get(handle)
+             try:
+                 if operation == "close":
+                     self._discard(handle)
+                     return {"status": "closed"}
+-                with _mcp_transformation_budget() as budget:
++                with self._budget_factory() as budget:
+                     budget.max_seconds = min(budget.max_seconds, session.deadline - monotonic())
+                     if operation == "review" and destination is None:
+                         return {"status": "review_only", "snapshot_sha256": session.batch.snapshot_sha256,
+--- a/src/test_data_agent/mcp_generator_server.py
++++ b/src/test_data_agent/mcp_generator_server.py
+@@ -2,6 +2,7 @@
+
+ from __future__ import annotations
+
++from test_data_agent.mcp_transformation_candidate import _mcp_transformation_budget
+ import json
+ import os
+ import sys
+@@ -888,7 +889,7 @@
+     from test_data_agent.io.transformation_query_sessions import _ConfiguredQuerySessions
+     try:
+         configured_workspace = workspace_root()
+-        sessions = _ConfiguredQuerySessions(configured_workspace, confinement_root=configured_workspace,
++        sessions = _ConfiguredQuerySessions(configured_workspace, budget_factory=_mcp_transformation_budget, confinement_root=configured_workspace,
+             max_active=int(os.environ.get("TEST_DATA_AGENT_QUERY_SESSION_MAX_ACTIVE", "4")),
+             max_cumulative_bytes=int(os.environ.get("TEST_DATA_AGENT_QUERY_SESSION_MAX_CUMULATIVE_BYTES", str(64 * 1024**2))),
+             max_seconds=float(os.environ.get("TEST_DATA_AGENT_QUERY_SESSION_MAX_SECONDS", "300")))
+--- a/src/test_data_agent/mcp_transformation_candidate.py
++++ b/src/test_data_agent/mcp_transformation_candidate.py
+@@ -200,7 +200,7 @@
+
+     from test_data_agent.mcp_generator_server import workspace_root
+
+-    sessions = _ConfiguredQuerySessions(root, confinement_root=workspace_root(), max_active=max_active,
++    sessions = _ConfiguredQuerySessions(root, budget_factory=_mcp_transformation_budget, confinement_root=workspace_root(), max_active=max_active,
+         max_cumulative_bytes=max_cumulative_bytes, max_seconds=max_seconds)
+     try:
+         yield create_generator_mcp([_configured_query_session_tool(sessions)], strict_arguments=True)
+--- a/tests/test_transformation_batch.py
++++ b/tests/test_transformation_batch.py
+@@ -1,4 +1,5 @@
+ """Fictional closed multi-input execution; no product monkeypatch or I/O."""
++from test_data_agent.mcp_transformation_candidate import _mcp_transformation_budget
+ from dataclasses import replace
+ import json
+ import errno
+@@ -1136,7 +1137,7 @@
+     assert {key: value for key, value in actual.items() if key != "commands"} == {
+         key: value for key, value in expected.items() if key != "commands"}
+     sessions = _ConfiguredQuerySessions(
+-        tmp_path, confinement_root=tmp_path, max_active=1, max_cumulative_bytes=64 * 1024 * 1024, max_seconds=300,
++        tmp_path, budget_factory=_mcp_transformation_budget, confinement_root=tmp_path, max_active=1, max_cumulative_bytes=64 * 1024 * 1024, max_seconds=300,
+     )
+     try:
+         mcp = create_generator_mcp(
+--- a/tests/test_transformation_query_sessions.py
++++ b/tests/test_transformation_query_sessions.py
+@@ -1,4 +1,5 @@
+ """Synthetic cross-request owned SQL session and local receipt lifecycle."""
++from test_data_agent.mcp_transformation_candidate import _mcp_transformation_budget
+ import json
+ import os
+ from pathlib import Path
+@@ -47,7 +48,7 @@
+
+ def test_cross_request_review_validate_execute_retains_parent_output(tmp_path, monkeypatch):
+     calls = prepare(tmp_path, monkeypatch)
+-    sessions = _ConfiguredQuerySessions(tmp_path, confinement_root=tmp_path, max_active=2, max_cumulative_bytes=131072, max_seconds=10)
++    sessions = _ConfiguredQuerySessions(tmp_path, budget_factory=_mcp_transformation_budget, confinement_root=tmp_path, max_active=2, max_cumulative_bytes=131072, max_seconds=10)
+     tool = _configured_query_session_tool(sessions)
+     try:
+         opened = open_session(tool)
+@@ -71,7 +72,7 @@
+
+ def test_local_cli_receipt_is_consumed_without_mcp_issuer(tmp_path, monkeypatch):
+     calls = prepare(tmp_path, monkeypatch, preserve=True)
+-    sessions = _ConfiguredQuerySessions(tmp_path, confinement_root=tmp_path, max_active=1, max_cumulative_bytes=65536, max_seconds=10)
++    sessions = _ConfiguredQuerySessions(tmp_path, budget_factory=_mcp_transformation_budget, confinement_root=tmp_path, max_active=1, max_cumulative_bytes=65536, max_seconds=10)
+     tool = _configured_query_session_tool(sessions)
+     try:
+         opened = open_session(tool)
+@@ -100,7 +101,7 @@
+ @pytest.mark.parametrize("fault", ["digest", "destination", "missing_receipt"])
+ def test_session_refusal_closes_owned_context_without_reconnect(tmp_path, monkeypatch, fault):
+     calls = prepare(tmp_path, monkeypatch, preserve=fault == "missing_receipt")
+-    sessions = _ConfiguredQuerySessions(tmp_path, confinement_root=tmp_path, max_active=1, max_cumulative_bytes=65536, max_seconds=10)
++    sessions = _ConfiguredQuerySessions(tmp_path, budget_factory=_mcp_transformation_budget, confinement_root=tmp_path, max_active=1, max_cumulative_bytes=65536, max_seconds=10)
+     tool = _configured_query_session_tool(sessions)
+     try:
+         opened = open_session(tool)
+@@ -119,7 +120,7 @@
+
+ def test_active_and_lifetime_byte_admission_is_not_reset_by_close(tmp_path, monkeypatch):
+     calls = prepare(tmp_path, monkeypatch)
+-    sessions = _ConfiguredQuerySessions(tmp_path, confinement_root=tmp_path, max_active=1, max_cumulative_bytes=65536, max_seconds=10)
++    sessions = _ConfiguredQuerySessions(tmp_path, budget_factory=_mcp_transformation_budget, confinement_root=tmp_path, max_active=1, max_cumulative_bytes=65536, max_seconds=10)
+     tool = _configured_query_session_tool(sessions)
+     try:
+         opened = open_session(tool)
+@@ -151,7 +152,7 @@
+         return Timer(0.01, expire)
+
+     monkeypatch.setattr("test_data_agent.io.transformation_query_sessions.Timer", short_timer)
+-    sessions = _ConfiguredQuerySessions(tmp_path, confinement_root=tmp_path, max_active=1, max_cumulative_bytes=65536, max_seconds=10)
++    sessions = _ConfiguredQuerySessions(tmp_path, budget_factory=_mcp_transformation_budget, confinement_root=tmp_path, max_active=1, max_cumulative_bytes=65536, max_seconds=10)
+     tool = _configured_query_session_tool(sessions)
+     try:
+         opened = open_session(tool)
+@@ -171,7 +172,7 @@
+ def test_expired_deadline_refuses_and_cleans_without_timer_callback(tmp_path, monkeypatch):
+     calls = prepare(tmp_path, monkeypatch)
+     monkeypatch.setattr(Timer, "start", lambda self: None)
+-    sessions = _ConfiguredQuerySessions(tmp_path, confinement_root=tmp_path, max_active=1, max_cumulative_bytes=65536, max_seconds=10)
++    sessions = _ConfiguredQuerySessions(tmp_path, budget_factory=_mcp_transformation_budget, confinement_root=tmp_path, max_active=1, max_cumulative_bytes=65536, max_seconds=10)
+     tool = _configured_query_session_tool(sessions)
+     try:
+         opened = open_session(tool)
+@@ -190,7 +191,7 @@
+ @pytest.mark.parametrize("timer", [False, True])
+ def test_cleanup_failure_latches_safe_error_and_attempts_other_shutdowns(tmp_path, monkeypatch, timer):
+     calls = prepare(tmp_path, monkeypatch)
+-    sessions = _ConfiguredQuerySessions(tmp_path, confinement_root=tmp_path, max_active=2, max_cumulative_bytes=131072, max_seconds=10)
++    sessions = _ConfiguredQuerySessions(tmp_path, budget_factory=_mcp_transformation_budget, confinement_root=tmp_path, max_active=2, max_cumulative_bytes=131072, max_seconds=10)
+     tool = _configured_query_session_tool(sessions)
+     first, second = open_session(tool), open_session(tool)
+     owner = sessions._sessions[first["handle"]].owner
+@@ -237,3 +238,35 @@
+     with pytest.raises(TransformationBatchError):
+         tool("review", handle=opened["handle"])
+     assert len(calls) == 2
++
++
++def test_injected_factory_captures_each_request_and_close_creates_no_budget(tmp_path, monkeypatch):
++    from contextlib import contextmanager
++    from test_data_agent.trino_work_budget import (
++        DEFAULT_QUERY_WORK_LIMITS, QueryWorkBudget, current_query_work_budget,
++        with_query_work_budget,
++    )
++    prepare(tmp_path, monkeypatch)
++    observed = []
++
++    @contextmanager
++    def factory():
++        with _mcp_transformation_budget() as budget:
++            observed.append((current_query_work_budget(), budget))
++            yield budget
++
++    sessions = _ConfiguredQuerySessions(tmp_path, budget_factory=factory,
++        confinement_root=tmp_path, max_active=1, max_cumulative_bytes=65536, max_seconds=10)
++    first, second = QueryWorkBudget(DEFAULT_QUERY_WORK_LIMITS), QueryWorkBudget(DEFAULT_QUERY_WORK_LIMITS)
++    tool = _configured_query_session_tool(sessions)
++    try:
++        opened = open_session(with_query_work_budget(tool, DEFAULT_QUERY_WORK_LIMITS,
++            budget_provider=lambda: first))
++        request = with_query_work_budget(tool, DEFAULT_QUERY_WORK_LIMITS,
++            budget_provider=lambda: second)
++        assert request('review', handle=opened['handle'])['status'] == 'review_only'
++        request('close', handle=opened['handle'])
++        assert [item[0] for item in observed] == [first, second]
++        assert observed[0][1] is not observed[1][1]
++    finally:
++        sessions.close()
+--- a/tests/test_transformation_query_workflow.py
++++ b/tests/test_transformation_query_workflow.py
+@@ -1,4 +1,5 @@
+ """Fictional owned SQL snapshots through the same closed CLI/MCP common consumer."""
++from test_data_agent.mcp_transformation_candidate import _mcp_transformation_budget
+ import io
+ import multiprocessing
+ import os
+@@ -101,7 +102,7 @@
+         monkeypatch.setattr("test_data_agent.io.transformation_trino_stream._configured_trino_driver",
+             partial(_fictional_trino, None, connections=connections))
+     children = {child.pid for child in multiprocessing.active_children()}
+-    sessions = _ConfiguredQuerySessions(tmp_path, confinement_root=tmp_path, max_active=1, max_cumulative_bytes=65536, max_seconds=30)
++    sessions = _ConfiguredQuerySessions(tmp_path, budget_factory=_mcp_transformation_budget, confinement_root=tmp_path, max_active=1, max_cumulative_bytes=65536, max_seconds=30)
+     tool = _configured_query_session_tool(sessions)
+     try:
+         opened = tool("open", profile="profile.yaml", references="references.yaml",
+--- a/tests/test_workspace_path_contract.py
++++ b/tests/test_workspace_path_contract.py
+@@ -1,4 +1,5 @@
+ """Fictional characterization before extracting shared workspace path policy."""
++from test_data_agent.mcp_transformation_candidate import _mcp_transformation_budget
+ from pathlib import Path
+
+ import pytest
+@@ -13,7 +14,7 @@
+     outside.mkdir()
+     monkeypatch.setenv("TEST_DATA_AGENT_WORKSPACE_ROOT", str(trusted))
+     with pytest.raises(WorkspacePathError, match="escapes"):
+-        _ConfiguredQuerySessions(outside, confinement_root=trusted, max_active=1, max_cumulative_bytes=1024, max_seconds=1)
++        _ConfiguredQuerySessions(outside, budget_factory=_mcp_transformation_budget, confinement_root=trusted, max_active=1, max_cumulative_bytes=1024, max_seconds=1)
+     assert list(outside.iterdir()) == []
+
+
+@@ -29,7 +30,7 @@
+     else:
+         requested = Path("../outside")
+     with pytest.raises(WorkspacePathError, match="escapes"):
+-        _ConfiguredQuerySessions(requested, confinement_root=trusted, max_active=1, max_cumulative_bytes=1024, max_seconds=1)
++        _ConfiguredQuerySessions(requested, budget_factory=_mcp_transformation_budget, confinement_root=trusted, max_active=1, max_cumulative_bytes=1024, max_seconds=1)
+
+
+ @pytest.mark.parametrize(("name", "flags", "message"), [
+@@ -109,7 +110,7 @@
+     assert resolve_confined_path("new", confinement_root=trusted) == trusted / "new"
+     with pytest.raises(WorkspacePathError, match="escapes"):
+         resolve_confined_path(str(ambient), confinement_root=trusted)
+-    sessions = _ConfiguredQuerySessions(trusted, confinement_root=trusted,
++    sessions = _ConfiguredQuerySessions(trusted, budget_factory=_mcp_transformation_budget, confinement_root=trusted,
+         max_active=1, max_cumulative_bytes=1024, max_seconds=1)
+     try:
+         assert sessions._root == trusted
+@@ -129,7 +130,7 @@
+         return original_import(name, *args, **kwargs)
+
+     monkeypatch.setattr(builtins, "__import__", without_server)
+-    sessions = _ConfiguredQuerySessions(tmp_path, confinement_root=tmp_path,
++    sessions = _ConfiguredQuerySessions(tmp_path, budget_factory=_mcp_transformation_budget, confinement_root=tmp_path,
+         max_active=1, max_cumulative_bytes=1024, max_seconds=1)
+     sessions.close()
+
+@@ -154,6 +155,6 @@
+         elif surface == "helper":
+             resolve_confined_path("new", confinement_root=selected)
+         else:
+-            _ConfiguredQuerySessions(selected, confinement_root=selected,
++            _ConfiguredQuerySessions(selected, budget_factory=_mcp_transformation_budget, confinement_root=selected,
+                 max_active=1, max_cumulative_bytes=1024, max_seconds=1)
+     assert list(outside.iterdir()) == []
