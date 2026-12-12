@@ -156,3 +156,39 @@ Their complete requirements and scenarios already match baseline. The
 completed changes and preserves all historical source-bound evidence. Session
 resolver and budget reverse imports are closed in this scope; the broader
 module-cycle, adapter-duplication and performance investigations remain open.
+
+## Scalable publication follow-up
+
+The 2026-12-12 bounded investigation used fetched main
+`03763875c7754a0a974dc717f196297da2d58bf8` and source-bound investigation HEAD
+`2e660b21bdd00117da2cfc49c8af42231315569c`, whose runtime modules match that
+main. `io.workflows` defers loading the scalable engine until an explicit
+execution policy selects it; `io.scalable` defers loading the common typed result.
+Both requested fresh-process import orders passed. No import-order failure was
+reproduced, and this work proposes no lazy-cycle refactor.
+
+A P2 publication defect was reproduced with three fictional JSON rows, seed 12,
+one worker and batch size two in a bounded temporary directory. Injecting an I/O
+failure at the parent-directory fsync after the actual no-overwrite rename left
+the new scalable bundle published while raising an error; retry then refused the
+nonempty destination. The ordinary workflow removed its owned output under the
+same failure. Existing overwrite rollback restored a fictional marker. A
+completed-progress callback failure after successful publication retained the
+new bundle in both overwrite modes, so broadening the outer exception cleanup
+would change an unrelated post-commit behavior.
+
+Eight existing focused regressions passed: output-limit preservation, progress
+ordering, serial and later-entity deadlines, graph-cycle admission, ordinary
+post-rename rollback and replacement-identity cleanup refusal. Existing scalable
+disk/worker/cancellation cases cover failures before publication; they do not
+exercise this post-rename failure. This bounded evidence does not establish a
+privacy, SQL-authority or budget bypass, or whole-engine import/publication
+coverage.
+
+OpenSpec `rollback-scalable-publication` scopes cleanup to a failed no-overwrite
+publication call and the original staging identity, retaining a replacement
+directory/symlink, existing overwrite rollback and successfully committed output
+after a completed-progress callback error. Final implementation SHA, new
+regression results, applicable gates, independent exact-head review and remote CI
+are separate implementation-PR evidence. No public activation, API-signature, artifact
+fixture, dependency pin, budget, source access or release changes follow.
