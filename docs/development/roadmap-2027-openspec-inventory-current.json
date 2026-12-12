@@ -19,6 +19,17 @@
       "disposition": "open-work-or-evidence"
     },
     {
+      "change": "detach-postgres-query-failures",
+      "completed": 5,
+      "open_tasks": [],
+      "missing_documents": [],
+      "spec_files": [
+        "specs/sql-query-source-profiling/spec.md"
+      ],
+      "evidence_files": [],
+      "disposition": "baseline-review-required"
+    },
+    {
       "change": "external-feedback-1-6",
       "completed": 18,
       "open_tasks": [
@@ -83,6 +94,31 @@
         "smoke-results.json"
       ],
       "disposition": "open-work-or-evidence"
+    },
+    {
+      "change": "redact-abbreviated-transformation-flags",
+      "completed": 6,
+      "open_tasks": [
+        "Complete independent review of the exact final SHA and remote CI.",
+        "Complete delivery after review and checks; retain draft status and await separate user merge authorization."
+      ],
+      "missing_documents": [],
+      "spec_files": [
+        "specs/selective-source-transformation/spec.md"
+      ],
+      "evidence_files": [],
+      "disposition": "open-work-or-evidence"
+    },
+    {
+      "change": "remove-orjson-trino-dependency",
+      "completed": 7,
+      "open_tasks": [],
+      "missing_documents": [],
+      "spec_files": [
+        "specs/python-runtime-support/spec.md"
+      ],
+      "evidence_files": [],
+      "disposition": "baseline-review-required"
     },
     {
       "change": "trino-authenticated-profiling",
