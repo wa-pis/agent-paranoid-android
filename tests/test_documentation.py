@@ -500,6 +500,7 @@ def test_completed_openspec_changes_are_archived_and_baselined() -> None:
         "project-evidence-and-onboarding",
         "detach-postgres-query-failures",
         "remove-orjson-trino-dependency",
+        "rollback-scalable-publication",
     } == active
 
     for change_id, capability in (

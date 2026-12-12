@@ -19,6 +19,17 @@
       "disposition": "open-work-or-evidence"
     },
     {
+      "change": "detach-postgres-query-failures",
+      "completed": 5,
+      "open_tasks": [],
+      "missing_documents": [],
+      "spec_files": [
+        "specs/sql-query-source-profiling/spec.md"
+      ],
+      "evidence_files": [],
+      "disposition": "baseline-review-required"
+    },
+    {
       "change": "external-feedback-1-6",
       "completed": 18,
       "open_tasks": [
@@ -82,6 +93,30 @@
         "review-inventory-current.json",
         "smoke-results.json"
       ],
+      "disposition": "open-work-or-evidence"
+    },
+    {
+      "change": "remove-orjson-trino-dependency",
+      "completed": 7,
+      "open_tasks": [],
+      "missing_documents": [],
+      "spec_files": [
+        "specs/python-runtime-support/spec.md"
+      ],
+      "evidence_files": [],
+      "disposition": "baseline-review-required"
+    },
+    {
+      "change": "rollback-scalable-publication",
+      "completed": 6,
+      "open_tasks": [
+        "Deliver the candidate only after applicable full checks, independent exact-head review, remote CI and separate maintainer merge authorization."
+      ],
+      "missing_documents": [],
+      "spec_files": [
+        "specs/dataset-capacity/spec.md"
+      ],
+      "evidence_files": [],
       "disposition": "open-work-or-evidence"
     },
     {
