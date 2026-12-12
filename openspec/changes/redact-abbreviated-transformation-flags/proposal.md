@@ -22,6 +22,11 @@ The registered command inventory and deferred CLI component ownership remain
 unchanged. This is a scoped argument-diagnostic correction, with no cycle
 extraction or new transformation capability.
 
+A separate test-only CLI overlay preserves the historical activation patch
+bytes. Composition applies the routing correction last and removes it first
+on reverse, retaining the complete historical round trip and byte equality
+between the composed CLI and current source. This fixture grants no activation.
+
 ## Safety and compatibility
 
 Rejected transformation arguments stay out of diagnostics. Tests use fictional

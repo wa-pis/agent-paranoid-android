@@ -1,0 +1,57 @@
+diff --git a/src/test_data_agent/cli.py b/src/test_data_agent/cli.py
+index 1272b7d78..d32a6ebd4 100644
+--- a/src/test_data_agent/cli.py
++++ b/src/test_data_agent/cli.py
+@@ -184,16 +184,35 @@ one output file and requires --count and --seed.
+ """
+
+
++def _common_runtime_option(argument: str) -> str | None:
++    """Recognize the long-option prefixes already accepted at the root."""
++    if not argument.startswith("--") or len(argument) <= 2:
++        return None
++    return next((option for option in ("--json", "--debug")
++                 if option.startswith(argument)), None)
++
++
++def _root_runtime_options(arguments: list[str]) -> tuple[set[str], str | None]:
++    options: set[str] = set()
++    for argument in arguments:
++        option = _common_runtime_option(argument)
++        if option is None:
++            return options, argument
++        options.add(option)
++    return options, None
++
++
+ def build_parser(argv: list[str] | None = None) -> HelpfulArgumentParser:
+     """Build the public CLI parser for the requested output mode."""
+     arguments = list(sys.argv[1:] if argv is None else argv)
+-    json_errors = "--json" in arguments or arguments[:1] == ["agent-advisor-request"]
++    option_arguments = arguments[:arguments.index("--")] if "--" in arguments else arguments
++    json_errors = (any(_common_runtime_option(argument) == "--json" for argument in option_arguments)
++                   or arguments[:1] == ["agent-advisor-request"])
+     from functools import partial
+     from typing import cast
+     from test_data_agent.cli_transformation_candidate import _CandidateArgumentParser
+
+-    selected_command = next((argument for argument in arguments
+-                             if argument not in {"--json", "--debug"}), None)
++    _, selected_command = _root_runtime_options(arguments)
+     transformation = selected_command in {"transform-execute", "transform-approve", "transform-batch"}
+     parser_type = _CandidateArgumentParser if transformation else HelpfulArgumentParser
+     command_parser_type = (cast(type[HelpfulArgumentParser],
+@@ -258,8 +277,11 @@ def main(argv: list[str] | None = None) -> int:
+         from test_data_agent.cli_transformation_candidate import _candidate_common_main
+         return _candidate_common_main(args.arguments, versioned_output=True)
+
+-    args.json_output = "--json" in arguments or getattr(args, "json_output", False)
+-    args.debug = "--debug" in arguments or getattr(args, "debug", False)
++    # Subparser defaults may overwrite flags parsed before the command. Restore
++    # only root options; later option prefixes belong to the selected subparser.
++    root_options, _ = _root_runtime_options(arguments)
++    args.json_output = "--json" in root_options or getattr(args, "json_output", False)
++    args.debug = "--debug" in root_options or getattr(args, "debug", False)
+
+     if args.command is None:
+         parser.print_help()
