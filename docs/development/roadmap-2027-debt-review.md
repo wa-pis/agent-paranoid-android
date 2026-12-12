@@ -156,3 +156,37 @@ Their complete requirements and scenarios already match baseline. The
 completed changes and preserves all historical source-bound evidence. Session
 resolver and budget reverse imports are closed in this scope; the broader
 module-cycle, adapter-duplication and performance investigations remain open.
+
+## Relational scenario key-cell follow-up
+
+The bounded investigation used fetched main
+`03763875c7754a0a974dc717f196297da2d58bf8` and investigation source
+`d32d774ece4e424e68e234d572f1c231861af272`, whose solver/scenario modules match
+that main. `constraint_solver` defers explicit scenario allocation, and the
+allocator reuses relationship ordering and assignment for unselected edges.
+The shared invocation budget, bounded key preview, seed/spec/size binding,
+count-only reconciliation and rollback retain their existing owners.
+
+A P2 in-memory integrity defect was reproduced with three fictional parent
+dictionaries, six child positions, explicit fan-out `(1,2,3)`, seed 7 and a
+one-second GenerationBudget. With six references to one child dictionary, the
+helper returned successful preview evidence `(1,2,3)` while actual committed
+fan-out was `(0,6,0)`. Separate dictionaries satisfy the same declaration.
+Preview creates separate projected dictionaries, but commit follows repeated
+references to the same original mutable key cell.
+
+`solve_constraints` is a supported package-root export in the frozen Python
+fixture and stability map; its identity matches the examined solver. The
+reproduction therefore reaches the supported Python mutation surface. Ordinary
+generation creates distinct dictionaries, and mandatory validation rejected the
+divergent result before writer publication. Incorrect publication, PII disclosure
+and a budget bypass were not established. No suite was duplicated for this
+in-memory probe, and no external source or output destination was used.
+
+OpenSpec `reject-aliased-relational-key-cells` scopes rejection to repeated
+projected `(row identity, field name)` cells before mutation. Distinct equal-value
+rows, shared dictionaries with disjoint projected fields and omitted-scenario
+behavior remain compatible. Final implementation SHA, new regressions,
+applicable checks, independent exact-head review and CI belong to its own draft
+PR. This changes no accepted architecture, API signature, public fixture,
+registration, activation, dependency pin, default budget or release.
