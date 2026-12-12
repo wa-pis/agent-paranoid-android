@@ -24,7 +24,12 @@ def publication_spec(request: pytest.FixtureRequest) -> DatasetSpec:
         }],
         "generation_settings": {
             "seed": 12, "output_format": "json",
-            "execution_policy": {"engine": request.param, "workers": 1, "batch_size": 2},
+            "execution_policy": {
+                "engine": request.param, "workers": 1, "batch_size": 2,
+                # The full coverage process retains earlier tests' RSS high-water.
+                # Match the linked-engine fixture; these cases generate only 3 rows.
+                "max_memory_bytes": 4 * 1024**3,
+            },
         },
     })
 
