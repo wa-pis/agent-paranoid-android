@@ -23,6 +23,9 @@ def _compose_activation_patches(root: Path, destination: Path) -> None:
     ])
     patches.append(root / "openspec/changes/archive/2026-12-11-extract-workspace-path-policy/public-contract-overlay.patch")
     patches.append(root / "openspec/changes/archive/2026-12-11-inject-session-budget-factory/public-contract-overlay.patch")
+    # Keep historical registration patches immutable. Unwind this later parser
+    # correction first, then reapply it after the complete historical sequence.
+    patches.append(root / "tests/fixtures/activation/cli-runtime-flags-overlay.patch")
     # Handle both Git-style and unified patches, including newly created files.
     targets = {line[6:] for patch in patches for line in patch.read_text().splitlines()
         if line.startswith("+++ b/")}
@@ -81,4 +84,7 @@ def test_common_mcp_patch_enables_strict_arguments_at_both_factories(tmp_path):
 
 
 def test_activation_patches_compose_with_current_contracts(tmp_path):
-    _compose_activation_patches(Path(__file__).resolve().parents[1], tmp_path)
+    root = Path(__file__).resolve().parents[1]
+    _compose_activation_patches(root, tmp_path)
+    cli = Path("src/test_data_agent/cli.py")
+    assert (tmp_path / cli).read_bytes() == (root / cli).read_bytes()

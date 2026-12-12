@@ -156,3 +156,32 @@ Their complete requirements and scenarios already match baseline. The
 completed changes and preserves all historical source-bound evidence. Session
 resolver and budget reverse imports are closed in this scope; the broader
 module-cycle, adapter-duplication and performance investigations remain open.
+
+## CLI runtime-flag routing follow-up
+
+The 2026-12-12 read-only investigation used fetched main
+`03763875c7754a0a974dc717f196297da2d58bf8` and investigation HEAD
+`8252b4ed806e2dc847f4609ca53f75d062bc7030`, whose CLI modules match that main.
+The parser composes shared command registrars and the common-profile adapter;
+candidate handlers defer presenter imports, and the presenter shares the parser's
+versioned error writer. All six requested fresh-process import orders passed.
+The public parser matched 30 fixture commands and both existing aliases. No
+import-order or registration defect was reproduced.
+
+A P2 argument-diagnostic defect was reproduced through
+`build_parser(...).parse_args(...)` only. Argparse accepted root `--deb` and
+`--js`, but early routing skipped only exact `--debug` / `--json`. A malformed
+transformation cap therefore reflected a fictional rejected marker under either
+abbreviation; `--js` also produced human stderr instead of JSON. Exact flags
+retained the fixed transformation diagnostic and exact `--json` retained the
+versioned response. No issuer, execution handler, source read or receipt was used.
+
+All 31 existing focused parser/presenter/dispatch/help/completion regressions
+passed before the fix. Their direct candidate-parser rejection checks do not
+exercise this public-parser selection failure. OpenSpec
+`redact-abbreviated-transformation-flags` scopes a correction that preserves
+accepted unambiguous abbreviations, fixed transformation diagnostics and JSON
+argument errors. Final implementation SHA, new regression results, independent
+exact-head review and remote CI are separate draft-PR evidence. No cycle
+refactor, activation, public fixture, budget, dependency pin or release changes
+follow from this investigation.
