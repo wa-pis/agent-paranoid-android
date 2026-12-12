@@ -965,6 +965,14 @@ def test_application_boundary_inventory_matches_frozen_contracts() -> None:
     trino_tools = json.loads((contracts / "mcp-trino-tools.json").read_text())
     catalog = json.loads((contracts / "contract-catalog.json").read_text())
 
+    cli_surface = inventory.split("## CLI Surface\n", 1)[1].split("\n## ", 1)[0]
+    for name in {*cli["commands"], *cli["aliases"]}:
+        assert f"`{name}`" in cli_surface
+    command_count = len(cli["commands"])
+    assert f"tracks these {command_count} commands" in cli_surface
+    implementation_map = (ROOT / "docs" / "implementation_map.md").read_text()
+    assert f"The complete {command_count}-command inventory" in implementation_map
+
     names = {
         *python_api["exports"],
         *cli["commands"],

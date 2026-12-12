@@ -97,7 +97,7 @@ Public operations:
 
 ## CLI Surface
 
-`cli-parser-surface.json` tracks these 29 commands, including the transformation
+`cli-parser-surface.json` tracks these 30 commands, including the transformation
 entrances added after the original 1.0 baseline:
 
 - `generate`, `export-postgres-sql`, `profile-example`, `infer-spec`, `discover-relationships`, `profile-csv`, `profile-parquet`,
@@ -105,7 +105,7 @@ entrances added after the original 1.0 baseline:
   `profile-postgres`, `profile-query`
 - `transform-batch` (create, review, approve, validate, execute and configured
   `query-execute`; receipt issuance remains local controlling-TTY only)
-- `generate-from-csv`, `validate`, `generate-from-example`
+- `generate-from-csv`, `validate`, `generate-from-example`, `estimate-capacity`
 - `demo`, `doctor`, `audit-verify`, `completion`
 - `agent-plan`, `agent-approve`, `agent-recover`
 - `agent-advise`, `agent-advisor-request`

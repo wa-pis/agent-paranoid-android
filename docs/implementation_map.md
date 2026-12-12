@@ -286,7 +286,7 @@ Public dataset-oriented commands:
   `query-execute`; only local controlling-TTY approval can issue a receipt)
 - `generate-from-csv`
 
-The complete 28-command inventory and compatibility aliases are recorded in
+The complete 30-command inventory and compatibility aliases are recorded in
 [Application Boundaries](reference/application-boundaries.md#cli-surface) and
 `tests/fixtures/contracts/cli-parser-surface.json`.
 
