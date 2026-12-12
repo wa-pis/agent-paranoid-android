@@ -26,8 +26,17 @@ generation/publication/budget, contract, documentation, inventory and complete
 activation-overlay checks passed 238 tests with one existing conditional skip.
 Ruff, focused mypy, strict MkDocs and all 37 OpenSpec validations passed.
 
+The first full run at `571e2183c4a352788f41ef36cdbc476599810959` had
+6342 passed, 16 failed and 25 skipped (92.29% coverage). All 16 new cases stopped
+at the existing worker-memory admission before reaching publication because
+macOS retained the full test process's earlier RSS high-water. This is not a
+passing full-suite result. The publication fixture now uses the same finite
+4 GiB policy as the existing linked-engine fixture, still generating only three
+rows with one worker. Production/default limits are unchanged; final full-suite
+results belong to the implementation PR.
+
 These are investigation and local results, not final delivery gates. Final source
 SHA, regression results, independent review and remote CI are recorded in the
 implementation PR. No live database, provider, source rows, real destination,
-dataset approval or resource-limit increase was used.
+dataset approval or production/default resource-limit increase was used.
 This change remains active until reviewed delivery and baseline reconciliation.
