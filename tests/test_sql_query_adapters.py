@@ -181,6 +181,60 @@ def test_postgres_query_source_uses_metadata_then_aggregates(
     assert len(session.sql) == 4  # metadata, no-row schema, row count, one batch
 
 
+@pytest.mark.parametrize(
+    "metadata_case,expected_status",
+    [("missing", "incomplete"), ("duplicate", "incomplete"), ("nullability", "invalid")],
+)
+def test_postgres_query_source_rejects_malformed_metadata_before_profiling(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    metadata_case: str,
+    expected_status: str,
+) -> None:
+    query = tmp_path / "query.sql"
+    query.write_text("SELECT order_id, state, amount FROM public.orders", encoding="utf-8")
+
+    class Session(FakePostgresSession):
+        def __init__(self) -> None:
+            super().__init__()
+            self.closed = False
+
+        def __exit__(self, *_args: object) -> None:
+            self.closed = True
+
+        def fetch_aggregate_dicts(self, query: object) -> list[dict[str, object]]:
+            rows = super().fetch_aggregate_dicts(query)
+            if metadata_case == "missing":
+                return rows[1:]
+            if metadata_case == "duplicate":
+                return [*rows, rows[0].copy()]
+            rows[0]["is_nullable"] = "UNKNOWN"
+            return rows
+
+    session = Session()
+
+    class Client:
+        def __init__(self, **_kwargs: object) -> None:
+            pass
+
+        def session(self) -> Session:
+            return session
+
+    monkeypatch.setattr(adapters_module, "PostgresClient", Client)
+
+    with pytest.raises(SqlQuerySourceError) as caught:
+        profile_postgres_query_source(
+            request(query, SqlQueryAdapter.POSTGRES),
+            config=postgres_config(),
+            driver=object(),
+        )
+
+    assert str(caught.value) == f"SQL query source metadata is {expected_status}"
+    assert session.closed
+    assert len(session.sql) == 1
+    assert session.sql[0].startswith("SELECT a.attname AS column_name")
+
+
 class FakeTrinoClient:
     sql: list[str] = []
 
@@ -240,6 +294,55 @@ def test_trino_query_source_requires_and_uses_table_column_allowlist(
     assert all("SELECT *" not in sql.upper() for sql in FakeTrinoClient.sql)
 
     assert len(FakeTrinoClient.sql) == 4  # includes source authorization metadata
+
+
+@pytest.mark.parametrize(
+    "metadata_case,expected_status",
+    [("missing", "incomplete"), ("duplicate", "invalid"), ("nullability", "invalid")],
+)
+def test_trino_query_source_rejects_malformed_metadata_before_profiling(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    metadata_case: str,
+    expected_status: str,
+) -> None:
+    query = tmp_path / "query.sql"
+    query.write_text("SELECT order_id, state, amount FROM lake.safe.orders", encoding="utf-8")
+
+    class Client(FakeTrinoClient):
+        def fetch_dicts(
+            self,
+            sql: str,
+            _parameters: object = None,
+        ) -> list[dict[str, object]]:
+            rows = super().fetch_dicts(sql, _parameters)
+            if metadata_case == "missing":
+                return rows[1:]
+            if metadata_case == "duplicate":
+                return [*rows, rows[0].copy()]
+            rows[0]["is_nullable"] = "UNKNOWN"
+            return rows
+
+    config = TrinoConfig(
+        **{
+            **trino_config().__dict__,
+            "allowed_table_columns": frozenset(
+                {f"lake.safe.orders.{name}" for name in ("order_id", "state", "amount")}
+            ),
+        }
+    )
+    monkeypatch.setattr(adapters_module, "TrinoClient", Client)
+
+    with pytest.raises(SqlQuerySourceError) as caught:
+        profile_trino_query_source(
+            request(query, SqlQueryAdapter.TRINO),
+            config=config,
+            driver=object(),
+        )
+
+    assert str(caught.value) == f"SQL query source metadata is {expected_status}"
+    assert len(Client.sql) == 1
+    assert "information_schema.columns" in Client.sql[0]
 
 
 def test_trino_query_source_rejects_missing_column_allowlist_before_client(
