@@ -1,0 +1,37 @@
+{
+  "source_commit": "03763875c7754a0a974dc717f196297da2d58bf8",
+  "archive_date": "2026-12-12",
+  "timezone": "Europe/Samara",
+  "files": [
+    {
+      "previous_path": "openspec/changes/detach-postgres-query-failures/proposal.md",
+      "archive_path": "openspec/changes/archive/2026-12-12-detach-postgres-query-failures/proposal.md",
+      "sha256": "23e1026f68d5a590ac61ef70e8d0be57fcfb6875f371c8d776772e8a44d4f0ab"
+    },
+    {
+      "previous_path": "openspec/changes/detach-postgres-query-failures/specs/sql-query-source-profiling/spec.md",
+      "archive_path": "openspec/changes/archive/2026-12-12-detach-postgres-query-failures/specs/sql-query-source-profiling/spec.md",
+      "sha256": "2a9d4f4807f9aa5d2869061794d937a6d3b7d51d0fb121ba17cd5f0efd91fe72"
+    },
+    {
+      "previous_path": "openspec/changes/detach-postgres-query-failures/tasks.md",
+      "archive_path": "openspec/changes/archive/2026-12-12-detach-postgres-query-failures/tasks.md",
+      "sha256": "e6be260c149907e3f2fcd228bd2794e5d90ca01c07034a2759346b37ffec5e0b"
+    },
+    {
+      "previous_path": "openspec/changes/remove-orjson-trino-dependency/proposal.md",
+      "archive_path": "openspec/changes/archive/2026-12-12-remove-orjson-trino-dependency/proposal.md",
+      "sha256": "7ebe5e118efd0c198343799a15b374ba6cd4e9b956a6c946ccd397bda13f082a"
+    },
+    {
+      "previous_path": "openspec/changes/remove-orjson-trino-dependency/specs/python-runtime-support/spec.md",
+      "archive_path": "openspec/changes/archive/2026-12-12-remove-orjson-trino-dependency/specs/python-runtime-support/spec.md",
+      "sha256": "2251608cbd36604b3d46f60cd9baf523123d4289d78fae806c2429983ae3bcaf"
+    },
+    {
+      "previous_path": "openspec/changes/remove-orjson-trino-dependency/tasks.md",
+      "archive_path": "openspec/changes/archive/2026-12-12-remove-orjson-trino-dependency/tasks.md",
+      "sha256": "9ea7e4a3d32e8a5bfef8e9206296e9b1f64a33c61f1692daa6ebb89e8e09d539"
+    }
+  ]
+}

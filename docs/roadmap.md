@@ -107,6 +107,8 @@ from this roadmap.
 
 First P0 inventory slice: [dated OpenSpec triage and debt follow-up](development/roadmap-2027-triage.md). The report does not archive changes or close external evidence gaps.
 
+2026-12-12 P0 follow-up: [query-boundary baseline reconciliation](development/query-boundary-archive-review.md) archives the two merged PR #748 changes with complete baseline coverage and preserved source bytes. External evidence and the separate banking reconciliation remain open.
+
 First P1 scenario implemented: [fictional banking reconciliation](https://github.com/wa-pis/agent-paranoid-android/tree/main/examples/banking), with a fixed seed, exact DECIMAL postings and independent saved-row balance checks. This is a repository example, not participant-pilot evidence.
 
 ### Capability And Scale Backlog

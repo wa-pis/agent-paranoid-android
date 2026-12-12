@@ -498,8 +498,6 @@ def test_completed_openspec_changes_are_archived_and_baselined() -> None:
         "port-local-improvements-1-7-1",
         "fictional-banking-scenario",
         "project-evidence-and-onboarding",
-        "detach-postgres-query-failures",
-        "remove-orjson-trino-dependency",
     } == active
 
     for change_id, capability in (
@@ -1729,5 +1727,38 @@ def test_archived_session_boundaries_retain_complete_baseline_and_bytes() -> Non
     manifest = json.loads((ROOT / "docs/development/evidence/2027-session-archive-bytes.json").read_text())
     assert len(manifest["files"]) == 9
     for entry in manifest["files"]:
+        assert not (ROOT / entry["previous_path"]).exists()
+        assert hashlib.sha256((ROOT / entry["archive_path"]).read_bytes()).hexdigest() == entry["sha256"]
+
+
+def test_archived_query_boundaries_retain_complete_baseline_and_bytes() -> None:
+    import hashlib
+
+    expected = set()
+    for change_id, capability, scenarios in (
+        ("detach-postgres-query-failures", "sql-query-source-profiling", 2),
+        ("remove-orjson-trino-dependency", "python-runtime-support", 3),
+    ):
+        archived = ROOT / "openspec/changes/archive" / f"2026-12-12-{change_id}"
+        assert "- [ ]" not in (archived / "tasks.md").read_text()
+        assert (archived / "disposition.md").is_file()
+        delta = (archived / "specs" / capability / "spec.md").read_text()
+        body = delta.split("## ADDED Requirements\n\n", 1)[1].strip()
+        assert body.count("### Requirement:") == 1
+        assert body.count("#### Scenario:") == scenarios
+        assert body in (ROOT / "openspec/specs" / capability / "spec.md").read_text()
+        expected.update(
+            f"openspec/changes/{change_id}/{name}"
+            for name in ("proposal.md", "tasks.md", f"specs/{capability}/spec.md")
+        )
+
+    manifest = json.loads((ROOT / "docs/development/evidence/2027-query-archive-bytes.json").read_text())
+    assert manifest["source_commit"] == "03763875c7754a0a974dc717f196297da2d58bf8"
+    assert len(manifest["files"]) == len(expected)
+    assert {entry["previous_path"] for entry in manifest["files"]} == expected
+    for entry in manifest["files"]:
+        assert entry["archive_path"] == entry["previous_path"].replace(
+            "openspec/changes/", "openspec/changes/archive/2026-12-12-", 1
+        )
         assert not (ROOT / entry["previous_path"]).exists()
         assert hashlib.sha256((ROOT / entry["archive_path"]).read_bytes()).hexdigest() == entry["sha256"]
