@@ -19,6 +19,17 @@
       "disposition": "open-work-or-evidence"
     },
     {
+      "change": "detach-postgres-query-failures",
+      "completed": 5,
+      "open_tasks": [],
+      "missing_documents": [],
+      "spec_files": [
+        "specs/sql-query-source-profiling/spec.md"
+      ],
+      "evidence_files": [],
+      "disposition": "baseline-review-required"
+    },
+    {
       "change": "external-feedback-1-6",
       "completed": 18,
       "open_tasks": [
@@ -32,17 +43,6 @@
         "verification.md"
       ],
       "disposition": "open-work-or-evidence"
-    },
-    {
-      "change": "fictional-banking-scenario",
-      "completed": 6,
-      "open_tasks": [],
-      "missing_documents": [],
-      "spec_files": [
-        "specs/public-documentation/spec.md"
-      ],
-      "evidence_files": [],
-      "disposition": "baseline-review-required"
     },
     {
       "change": "port-local-improvements-1-7-1",
@@ -83,6 +83,17 @@
         "smoke-results.json"
       ],
       "disposition": "open-work-or-evidence"
+    },
+    {
+      "change": "remove-orjson-trino-dependency",
+      "completed": 7,
+      "open_tasks": [],
+      "missing_documents": [],
+      "spec_files": [
+        "specs/python-runtime-support/spec.md"
+      ],
+      "evidence_files": [],
+      "disposition": "baseline-review-required"
     },
     {
       "change": "trino-authenticated-profiling",

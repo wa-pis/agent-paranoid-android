@@ -342,6 +342,9 @@ def test_container_stdio_deadline_covers_partial_frames() -> None:
     finally:
         client.process.kill()
         client.close()
+    assert client.process.stdin is not None and client.process.stdin.closed
+    assert client.process.stdout is not None and client.process.stdout.closed
+    assert client.process.poll() is not None
 
 
 def test_container_stdio_rejects_oversized_frames() -> None:
@@ -356,3 +359,6 @@ def test_container_stdio_rejects_oversized_frames() -> None:
             client.request("fixture", {})
     finally:
         client.close()
+    assert client.process.stdin is not None and client.process.stdin.closed
+    assert client.process.stdout is not None and client.process.stdout.closed
+    assert client.process.poll() is not None
