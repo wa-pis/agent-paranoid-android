@@ -239,13 +239,17 @@ examples/relational_csv/run.sh out/apa-pilot-rehearsal
 Choose a new output directory. The second command loads three generated CSVs
 into in-memory SQLite tables, checks row counts and verifies that the target
 rejects two foreign-key violations, an incorrect item total and a reversed date
-range. It returns counts only and closes the database; it never opens or changes
-an external source database. Existing bundle/schema checks remain enabled.
+range. Before loading, it independently checks saved item arithmetic and each
+order total against its item sum using exact decimal money. SQLite stores cents
+as integers and repeats the grouped-sum check, including orders without items.
+It returns counts and a reconciliation flag, closes the database and never opens
+or changes an external source database. Existing bundle/schema checks remain enabled.
 
 This rehearsal establishes that this particular generated fixture can be loaded
 into an enforcing target. A participant must still try their actual ETL task and
 complete the scorecard; the rehearsal does not demonstrate adoption or production
-fitness. The schema deliberately does not reconcile order totals to item sums.
+fitness. The example uses its existing native per-order aggregate constraint;
+this is not new support for global rules in scalable generation routes.
 
 The local [rehearsal result](https://github.com/wa-pis/agent-paranoid-android/blob/fcd2790b7b78cb9e79df33d5a4fc5de3ee7f3ed4/openspec/changes/project-evidence-and-onboarding/etl-rehearsal-results.json)
 records counts, seed, versions, CSV hashes and temporary-output cleanup. It is

@@ -527,7 +527,7 @@ def register_dataset_commands(
         epilog=(
             "Example:\n"
             "  test-data-agent validate dataset_spec.yaml out/generated "
-            "--output out/generated/validation_report.json\n\n"
+            "--output out/generated/revalidation_report.json\n\n"
             "The rows argument must be the generated dataset folder, not one data file."
         ),
         formatter_class=PublicHelpFormatter,

@@ -11,8 +11,10 @@ fi
 
 if [[ -n "${TDA_PYTHON:-}" ]]; then
   CLI=("$TDA_PYTHON" -m test_data_agent.cli)
+  PYTHON=("$TDA_PYTHON")
 else
   CLI=(test-data-agent)
+  PYTHON=(python)
 fi
 
 "${CLI[@]}" profile-example "$ROOT/input" \
@@ -21,7 +23,11 @@ fi
 
 "${CLI[@]}" infer-spec "$OUTPUT/profile.json" \
   --count 12 \
-  --output "$OUTPUT/dataset_spec.yaml"
+  --decimal-fields "$ROOT/decimal-fields.yaml" \
+  --output "$OUTPUT/inferred_dataset_spec.yaml"
+
+"${PYTHON[@]}" "$ROOT/configure_spec.py" \
+  "$OUTPUT/inferred_dataset_spec.yaml" "$OUTPUT/dataset_spec.yaml"
 
 "${CLI[@]}" generate "$OUTPUT/dataset_spec.yaml" \
   --seed 24680 \
@@ -30,6 +36,7 @@ fi
   --output "$OUTPUT/generated"
 
 "${CLI[@]}" validate "$OUTPUT/dataset_spec.yaml" "$OUTPUT/generated" \
+  --business-rules "$ROOT/rules.yaml" \
   --output "$OUTPUT/revalidation_report.json"
 
 echo "Relational CSV example complete: $OUTPUT"

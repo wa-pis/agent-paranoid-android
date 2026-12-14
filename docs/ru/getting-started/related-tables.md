@@ -8,7 +8,7 @@
 
 ## Что получится в результате
 
-В `out/ru-workflow` появятся профиль, проверенная спецификация и набор таблиц customers/orders.
+В `out/ru-workflow` появятся профиль, проверенная спецификация и три таблицы: `customers`, `orders`, `order_items`.
 
 ## Предварительные требования
 
@@ -28,7 +28,7 @@
 test-data-agent profile-example examples/relational_csv/input --no-cache --output out/ru-workflow/profile.json
 ```
 
-**Что должно произойти:** Записаны метаданные двух сущностей и кандидаты зависимостей.
+**Что должно произойти:** Записаны метаданные трёх сущностей и кандидаты зависимостей.
 
 **Как проверить:** В JSON есть entities; исходные строки не возвращаются.
 
@@ -36,17 +36,20 @@ test-data-agent profile-example examples/relational_csv/input --no-cache --outpu
 
 ### Шаг 2. Составьте спецификацию
 
-**Что сделать:** Задайте по 12 строк на сущность.
+**Что сделать:** Задайте по 12 строк на сущность и примените независимо заданные границы денежных полей из вымышленного примера.
 
 **Где выполнить:** Корень checkout.
 
 **Команда или пример:**
 
 ```bash
-test-data-agent infer-spec out/ru-workflow/profile.json --count 12 --output out/ru-workflow/dataset_spec.yaml
+test-data-agent infer-spec out/ru-workflow/profile.json \
+  --count 12 \
+  --decimal-fields examples/relational_csv/decimal-fields.yaml \
+  --output out/ru-workflow/inferred_dataset_spec.yaml
 ```
 
-**Что должно произойти:** Создан редактируемый контракт генерации.
+**Что должно произойти:** Создан исходный контракт генерации с точными десятичными денежными полями. Их границы заданы для этого вымышленного сценария; они не выводятся из исходных сумм.
 
 **Как проверить:** Файл YAML читается; сущности и поля совпадают с профилем.
 
@@ -54,21 +57,23 @@ test-data-agent infer-spec out/ru-workflow/profile.json --count 12 --output out/
 
 ### Шаг 3. Проверьте контракт
 
-**Что сделать:** Откройте YAML в текстовом редакторе; проверьте row_count, primary_key, sensitive, распределения, relationships и constraints.
+**Что сделать:** Примените проверенные настройки этого примера, затем откройте итоговый YAML в текстовом редакторе; проверьте row_count, primary_key, sensitive, распределения, relationships и constraints.
 
 **Где выполнить:** Локальный редактор; файл out/ru-workflow/dataset_spec.yaml.
 
 **Команда или пример:**
 
-```yaml
-row_count: 12
+```bash
+python examples/relational_csv/configure_spec.py \
+  out/ru-workflow/inferred_dataset_spec.yaml \
+  out/ru-workflow/dataset_spec.yaml
 ```
 
-**Что должно произойти:** Вы понимаете, какие поля и связи будут созданы.
+**Что должно произойти:** Сохранены кандидаты вывода, отклонены кандидат с `order_items` в роли родительской таблицы для `orders` и прежняя формула суммы заказа. Подтверждённое ограничение `aggregate_mapping` задаёт `orders.amount` как сумму `order_items.line_total` отдельно для каждого заказа.
 
-**Как проверить:** У каждой связи существуют оба поля; категории не содержат чувствительных значений; даты соответствуют задаче.
+**Как проверить:** Должны быть две активные связи: `orders.customer_id` ссылается на `customers.customer_id`, а `order_items.order_id` — на `orders.order_id`. У каждой связи существуют оба поля; категории не содержат чувствительных значений; даты соответствуют задаче.
 
-**Если не получилось:** Если смысл связи неизвестен, остановитесь и уточните у владельца домена. Не считайте confidence доказательством.
+**Если не получилось:** Если смысл связи неизвестен, остановитесь и уточните у владельца домена. Скрипт настройки относится только к этому вымышленному примеру. Не считайте confidence доказательством.
 
 ### Шаг 4. Сгенерируйте новые значения
 
@@ -79,10 +84,14 @@ row_count: 12
 **Команда или пример:**
 
 ```bash
-test-data-agent generate out/ru-workflow/dataset_spec.yaml --seed 24680 --format csv --output out/ru-workflow/generated
+test-data-agent generate out/ru-workflow/dataset_spec.yaml \
+  --seed 24680 \
+  --format csv \
+  --business-rules examples/relational_csv/rules.yaml \
+  --output out/ru-workflow/generated
 ```
 
-**Что должно произойти:** Появятся customers.csv, orders.csv и отчёты.
+**Что должно произойти:** Появятся `customers.csv`, `orders.csv`, `order_items.csv` и отчёты.
 
 **Как проверить:** В manifest synthetic=true, source_rows_copied=false, validation_valid=true.
 
@@ -97,10 +106,12 @@ test-data-agent generate out/ru-workflow/dataset_spec.yaml --seed 24680 --format
 **Команда или пример:**
 
 ```bash
-test-data-agent validate out/ru-workflow/dataset_spec.yaml out/ru-workflow/generated --output out/ru-workflow/revalidation.json
+test-data-agent validate out/ru-workflow/dataset_spec.yaml out/ru-workflow/generated \
+  --business-rules examples/relational_csv/rules.yaml \
+  --output out/ru-workflow/revalidation_report.json
 ```
 
-**Что должно произойти:** Выполнена независимая валидация по тому же контракту.
+**Что должно произойти:** Выполнена независимая валидация по той же спецификации и внешним бизнес-правилам. Новый отчёт сохраняет исходный `generated/validation_report.json`.
 
 **Как проверить:** Код 0 и valid=true в отчёте.
 
@@ -108,7 +119,15 @@ test-data-agent validate out/ru-workflow/dataset_spec.yaml out/ru-workflow/gener
 
 ## Проверка результата
 
-Убедитесь, что обе таблицы содержат по 12 строк. Повторная валидация должна включать schema, relationships, constraints и privacy. Совпадение отчёта с контрактом не доказывает, что автоматически выведенный контракт верно отражает бизнес.
+Убедитесь, что все три таблицы содержат по 12 строк и оба внешних ключа ссылаются на созданные родительские записи. Для каждой позиции `line_total = quantity * unit_price`; для каждого заказа `amount` равен сумме его позиций. Повторная валидация должна включать schema, relationships, constraints, privacy и business_rules; правила также проверяют допустимые статусы, неотрицательные суммы и порядок дат.
+
+Выполните независимую ETL-сверку вымышленного результата:
+
+```bash
+python examples/relational_csv/check_etl.py out/ru-workflow/generated
+```
+
+Ожидаются по 12 строк в трёх таблицах, `financial_totals_reconciled=true` и `rejected_invalid_mutations=4`. Проверка использует временную SQLite в памяти и точную денежную арифметику. Совпадение отчёта с контрактом не доказывает, что автоматически выведенный контракт верно отражает бизнес.
 
 ## Типичные ошибки
 
@@ -119,7 +138,14 @@ test-data-agent validate out/ru-workflow/dataset_spec.yaml out/ru-workflow/gener
 
 ## Упрощённые способы
 
-`generate-from-example` (синоним `generate-from-csv-folder`) выполняет весь процесс для папки: `test-data-agent generate-from-example examples/relational_csv/input --count 12 --seed 24680 --format csv --no-cache --output out/ru-folder`. Он создаёт `profile.json`, `dataset_spec.yaml`, файлы сущностей и отчёты. Этот сокращённый пример сверён с parser, но отдельно не запускался в аудите; для нового домена предпочтительны отдельные этапы с review.
+Для этого вымышленного сценария все этапы, включая настройки денежных полей и суммы заказа, повторяет готовый скрипт:
+
+```bash
+bash examples/relational_csv/run.sh out/ru-folder
+python examples/relational_csv/check_etl.py out/ru-folder/generated
+```
+
+Папка `out/ru-folder` должна быть новой. Для нового домена проверьте автоматически выведенный контракт и задайте собственные бизнес-правила до генерации.
 
 Кеш папочных профилей хранит метаданные и учитывает имена, размеры, время изменения файлов, sampling и нормализованную local-category политику; при чтении разрешения перепроверяются. Это не криптографическое доказательство неизменности: после изменения входов используйте `--no-cache`. `--rule-sample-rows` по умолчанию 50 000; найденные правила описывают ограниченную выборку. См. [профилирование](../../agent-guides/profiling.md).
 

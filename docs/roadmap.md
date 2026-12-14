@@ -47,7 +47,7 @@ planning new features.
 
 ## 2027 Product Direction
 
-Reviewed on 2026-12-09 against the release evidence, public stability map,
+Reviewed on 2026-12-14 against the release evidence, public stability map,
 source/output matrix and pilot guide. Focus on useful, deterministic test data
 for developers, data engineers and AI clients. Enterprise adoption is an aim,
 not an audited product status. Keep the local deterministic core independent
@@ -62,45 +62,52 @@ are unconfirmed. Prefer pilot results and repeat use over stars or feature count
 
 | Window | Proposed line | Outcome and evidence required |
 | --- | --- | --- |
-| December 2026–March 2027 | 1.8.x | Close candidate/stable acceptance separately, triage active OpenSpec changes, fix confirmed client defects and retain signed/public artifact verification. A stable release needs no known blocking defect or confirmed unremediated critical vulnerability in supported routes. |
-| January–June 2027 | 1.9.x | Validate onboarding and schema-only demand with pilots. Target a first useful validated dataset in under 15 minutes on the standard fictional scenario; record timing, help and actual client version. |
-| April–September 2027 | 1.10.x | Measure current-source linked-table/business-rule workloads and resource forecast error before widening supported limits. |
-| July–December 2027 | 1.x or 2.0 candidate | Complete independent human audit and compatibility review. Use 2.0 only for necessary incompatible public-contract changes, with migration guidance; a calendar or enterprise label alone does not justify it. |
+| December 2026–January 2027 | 1.8.x | Close candidate/stable acceptance separately, triage active OpenSpec changes, fix confirmed client defects and retain signed/public artifact verification. A stable release needs no known blocking defect or confirmed unremediated critical vulnerability in supported routes. |
+| February–March 2027 | 1.9.x | Propose bounded PostgreSQL DDL import and validate onboarding with external pilots. Target a first useful validated dataset in under 15 minutes on the standard fictional scenario; record timing, help and actual client version. |
+| April–June 2027 | 1.10.x | Measure current-source linked-table/business-rule workloads and resource forecast error before widening supported limits. |
+| July–September 2027 | 1.11.x | Choose integrations from repeated pilot needs; record successful target loads and repeat use. |
+| October–December 2027 | 1.x or 2.0 candidate | Complete independent human audit and compatibility review. Use 2.0 only for necessary incompatible public-contract changes, with migration guidance; a calendar or enterprise label alone does not justify it. |
 
-Release windows overlap because maintenance continues. Each release still needs
+Maintenance continues throughout these provisional windows. Each release needs
 its own OpenSpec scope, executable checks, exact-source independent review and
 artifact acceptance. No new source access or transformation activation follows
 from this roadmap.
 
-### Next 30 Days: 2026-12-09 To 2027-01-08
+### Next 30 Days: 2026-12-14 To 2027-01-13
 
 - **P0 — release evidence:** use [verified 1.8.2rc1 evidence](release-evidence-1.8.2rc1.md)
   before a separate stable 1.8.2 decision; retain the stable 1.8.1 recommendation.
-- **P0 — reconcile work:** inventory top-level active OpenSpec proposals and
-  distinguish shipped-but-unarchived work, unresolved evidence and proposed
-  capabilities. Archive only after baseline/spec reconciliation. Keep a debt
-  register with impact, owner, evidence and revisit trigger; inspect architecture
-  cycles, public API boundaries, duplicated adapter logic and measured hotspots.
-  Use the existing [stability map](reference/stability.md),
-  [application boundaries](reference/application-boundaries.md) and
-  [repository footprint diagnosis](operations/repository-footprint.md).
-- **P1 — pilot usefulness:** use the existing three-table/SQLite rehearsal,
+- **P0 — first run:** correct report-path collisions, keep EN/RU instructions
+  executable and retain reviewed rules during generation and repeat validation.
+  Rehearse a clean installation and the existing three-table/SQLite workflow.
+  Plan simpler access to the existing banking/e-commerce examples; packaged
+  scenario demo commands are proposed, not shipped.
+- **P0 — pilot usefulness:** use the existing three-table/SQLite rehearsal,
   clean-environment installation and [pilot scorecard](getting-started/product-validation-pilot.md#pilot-scorecard).
-  Recruit external participants; record failed attempts and required help. A
-  maintainer-run demo is not a participant pilot. Prioritize recurring errors.
-- **P1 — one scenario first:** propose a bounded fictional banking scenario
-  with accounts, transactions and balance checks. Require a reviewed DatasetSpec,
-  structured rules, expected validation and seeded launcher. Add e-commerce,
-  warehouse/SCD2, telecom and ERP scenarios only when useful to actual pilots.
-- **P1 — fresh measurements:** smoke-test the current harness, then select an
-  affordable current-source benchmark after reviewing resource/disk limits.
-  Retain failures and budget refusals; do not relabel historical 100k/1M/10M
-  evidence as current capacity. Use [the evidence register](operations/performance.md).
-- **P2 — next minor proposal:** scope SQL DDL and JSON Schema import as local,
-  metadata-only parsers, without executing SQL or connecting to a source. Record
-  supported dialect/schema subsets, unsupported constructs, limits and mapping
-  to DatasetSpec before implementation. SQL query files, SQL output and the
-  DatasetSpec JSON Schema are not generic DDL/JSON Schema importers.
+  Recruit external participants; record failed attempts, required help, target
+  loads and repeat use. A maintainer-run demo is not a participant pilot.
+- **P0 — PostgreSQL DDL proposal:** define a local metadata-only parser without
+  executing SQL or connecting to a database. Specify bounded types, PK/FK,
+  UNIQUE, NOT NULL, simple CHECK, unsupported-construct diagnostics, input limits
+  and DatasetSpec mapping before implementation. SQL query files, SQL output and
+  the DatasetSpec JSON Schema are not generic importers.
+- **P0 — relational usefulness:** independently reconcile saved order/item
+  totals and banking balances beyond foreign-key validity. Use existing ordinary
+  generation rules; new cross-table or scalable behavior needs its own contract.
+- **P1 — fresh measurements:** start with an affordable current-source 100k-total-row
+  workload, then consider 1M total rows, 5–10 related tables and 30–50 fields.
+  Include multilevel relationships, exact DECIMAL, aggregates and CSV/Parquet on
+  supported routes. Independently validate saved output and record unsupported
+  cases, failures, budget refusals and forecast error. Scalable routes do not
+  support global rules; do not silently widen budgets or relabel historical
+  100k/1M/10M evidence as current capacity. Use [the evidence register](operations/performance.md).
+- **P1 — maintenance after the existing PR queue:** use the generated
+  [OpenSpec inventory](development/roadmap-2027-openspec-inventory-current.json)
+  and its CI freshness check. Archive only after baseline/spec reconciliation.
+  Replace the duplicated manual active-ID roster after the queued integrations,
+  preserving archive hashes, semantic checks and approval guards. Follow the
+  [debt register](development/roadmap-2027-triage.md) when evidence identifies a
+  concrete problem; do not repeat the completed finite architecture sweep.
 - **P2 — explain and validate:** draft a practical article/demo and collect
   feedback before publishing or submitting directory listings. Improve README
   positioning using measured outcomes, not enterprise or anonymity claims.
@@ -114,12 +121,16 @@ records complete requirement/scenario coverage and retained archival bytes.
 
 ### Capability And Scale Backlog
 
-SQL DDL and JSON Schema import are first candidates for usability work; ORM
-models and dbt schema.yml follow confirmed demand. OpenAPI, registry/diff tools
-and a plugin SDK require concrete integration cases. REST, a Web UI and
-remote/distributed generation are deferred until demand justifies their attack
-surface and operating cost. Existing CLI/Python/MCP adapters must keep shared
-safety, generation and validation semantics.
+| Priority | Proposed work | Entry condition |
+| --- | --- | --- |
+| P0 | PostgreSQL DDL; first run; useful relational scenarios; pilots | Bounded proposal and executable acceptance criteria; no SQL execution for import |
+| P1 | JSON Schema, dbt schema.yml, composite PK/FK, pytest integration | Confirm pilot needs, supported subsets and safety/compatibility contracts |
+| P2 | ORM models, Web UI, REST | Demonstrated demand that justifies maintenance and attack surface |
+| P3 | Distributed generation | Local supported workflows and measured resource limits first |
+
+These are proposals unless linked to shipped evidence. OpenAPI, registry/diff
+and a plugin SDK also need concrete cases. Existing CLI/Python/MCP adapters keep
+shared safety, generation and validation semantics.
 
 Research target matrix, **not supported capacity or a benchmark result**. Rows
 mean total generated rows across the dataset; each proposal must also state
@@ -128,10 +139,10 @@ per-entity counts, relationship shape, rules and output format.
 | Total rows | Fields per row | Tables | Status |
 | ---: | ---: | ---: | --- |
 | 10,000 | 20 | 1 | Candidate smoke workload |
-| 100,000 | 50 | 5 | Proposed relational workload |
-| 1,000,000 | 50 | 10 | Proposed bounded scale workload |
+| 100,000 | 30–50 | 5 | First proposed current-source relational benchmark |
+| 1,000,000 | 30–50 | 5–10 | Next bounded benchmark, conditional on resources and supported rules |
 | 10,000,000 | 100 | 20 | Research; review resources first |
-| 100,000,000 | 100 | 50 | Exploratory only; not a release condition |
+| 100,000,000 | 100 | 50 | Deferred exploration; not a 2027 release condition |
 
 Record hardware, exact source/artifacts, seed/workers, profile/generate/validate
 wall times, process-tree RSS method, output/scratch bytes and forecast error.
@@ -157,7 +168,13 @@ or funding commitments.
 
 Proposed 2027 targets: 5–10 external pilots, three repeat-using teams, five
 reviewed fictional scenarios, one independent human audit and at least 90%
-release coverage. Baseline adoption and scenario totals are not established;
+release coverage. Product targets are a first successful demo within 3 minutes,
+a useful validated scenario within 15 minutes, successful target ETL loads in at least 80% of pilots
+and repeat use after 30 days in at least 50%. Require zero unresolved mandatory
+rule violations in an accepted scenario. These are targets, not achieved results;
+record absolute counts, denominators, timing conditions and required help,
+especially for small samples. Baseline adoption and scenario totals are not
+established;
 create a dated evidence register before claiming progress. 100 stars/10 forks
 are secondary outreach aspirations, not release gates or evidence of adoption.
 

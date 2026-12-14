@@ -4,6 +4,14 @@ All notable changes to this project are documented here.
 
 ## Unreleased
 
+### Fixed
+
+- Preserve the generation report when repeating the documented validation command
+  and align the Russian relational guide with its three-table fixture.
+- Revalidate the fictional e-commerce example with its business rules and
+  independently reconcile exact order totals against saved item totals before
+  the SQLite ETL rehearsal.
+
 ### Security
 
 - Exclude the vulnerable orjson backend from Trino installations by temporarily

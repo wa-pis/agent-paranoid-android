@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Measure the bundled fictional three-table workflow with independent rules."""
+"""Measure the historical fictional five-rule workflow without grouped order totals."""
 
 from __future__ import annotations
 
@@ -21,6 +21,7 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 EXAMPLE = ROOT / "examples/relational_csv"
+BENCHMARK_RULES = EXAMPLE / "benchmark-rules.yaml"
 CAPS = {"TEST_DATA_AGENT_MAX_GENERATION_COUNT": "10000",
         "TEST_DATA_AGENT_MAX_OUTPUT_BYTES": str(128 * 1024**2),
         "TEST_DATA_AGENT_MAX_GENERATION_SECONDS": "60"}
@@ -46,7 +47,7 @@ def worker(rows: int, output: Path) -> dict[str, Any]:
     started = time.perf_counter()
     profile = profile_example_folder(EXAMPLE / "input", cache_dir=None)
     spec = infer_dataset_spec(profile, count=rows)
-    rules = load_business_rules(EXAMPLE / "rules.yaml")
+    rules = load_business_rules(BENCHMARK_RULES)
     prepared = time.perf_counter()
     result = generate_dataset_bundle(spec, output_folder=output, output_format=OutputFormat.CSV,
                                      seed=24680, business_rules_applier=make_business_rules_applier(rules))
@@ -103,7 +104,7 @@ def main() -> int:
     from test_data_agent.io.path_policy import atomic_write_bytes
 
     sources = [*sorted((ROOT / "src/test_data_agent").rglob("*.py")), Path(__file__).resolve(),
-               *sorted((EXAMPLE / "input").glob("*.csv")), EXAMPLE / "rules.yaml"]
+               *sorted((EXAMPLE / "input").glob("*.csv")), BENCHMARK_RULES]
     hashes = {str(p.relative_to(ROOT)): digest(p) for p in sources}
     report: dict[str, Any] = {
         "completed": False, "started_at_utc": datetime.now(timezone.utc).isoformat(),

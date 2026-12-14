@@ -33,6 +33,9 @@ def test_relational_failure_retained_without_worker_diagnostics(
     assert report["runs"][0]["status"] == "failed"
     assert report["runs"][0]["scratch_removed"]
     assert "synthetic private diagnostic" not in output.read_text()
+    rules_key = "examples/relational_csv/benchmark-rules.yaml"
+    assert report["source_sha256"][rules_key] == relational.digest(relational.BENCHMARK_RULES)
+    assert "examples/relational_csv/rules.yaml" not in report["source_sha256"]
 
 
 def test_relational_existing_evidence_is_preserved(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:

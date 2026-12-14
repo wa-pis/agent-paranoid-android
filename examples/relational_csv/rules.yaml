@@ -15,10 +15,7 @@ row_rules:
     end_field: fulfilled_at
     allow_equal: true
   - type: formula
-    table: orders
-    field: amount
-    expression: quantity * unit_price
-  - type: formula
     table: order_items
     field: line_total
     expression: quantity * unit_price
+    tolerance: 0

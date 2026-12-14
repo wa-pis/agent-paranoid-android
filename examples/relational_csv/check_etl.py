@@ -6,8 +6,10 @@ from __future__ import annotations
 import argparse
 import csv
 from dataclasses import asdict, dataclass
+from decimal import Decimal, localcontext
 import json
 from pathlib import Path
+import re
 import sqlite3
 
 from test_data_agent.io.readers import load_dataset_rows, load_dataset_spec
@@ -20,6 +22,50 @@ class EtlResult:
     row_counts: dict[str, int]
     rejected_invalid_mutations: int
     target: str = "sqlite_memory"
+    financial_totals_reconciled: bool = True
+
+
+def money(value: object) -> Decimal:
+    """Require bounded exact cents rather than recovering money from binary floats."""
+    if isinstance(value, str):
+        if re.fullmatch(r"[0-9]{1,6}(?:\.[0-9]{1,2})?", value) is None:
+            raise ValueError("expected bounded decimal money text")
+        value = Decimal(value)
+    if (not isinstance(value, Decimal) or not value.is_finite()
+            or not Decimal("0.00") <= value <= Decimal("999999.99")
+            or not isinstance(value.as_tuple().exponent, int)
+            or not -2 <= value.as_tuple().exponent <= 6):
+        raise ValueError("expected bounded nonnegative decimal money")
+    return value
+
+
+def quantity(value: object) -> int:
+    if type(value) is not int or not 1 <= value <= 10_000:
+        raise ValueError("expected a bounded positive item quantity")
+    return value
+
+
+def reconcile_financial_totals(rows: dict[str, list[dict[str, object]]]) -> None:
+    """Independently verify saved line arithmetic and each order, including empty ones."""
+    # At most 10,000 rows, 8-digit money and 5-digit quantities fit this context.
+    with localcontext() as context:
+        context.prec = 32
+        totals = {row["order_id"]: Decimal("0.00") for row in rows["orders"]}
+        for row in rows["order_items"]:
+            if row["order_id"] not in totals:
+                raise ValueError("item references an unknown order")
+            line_total = money(row["line_total"])
+            if line_total != quantity(row["quantity"]) * money(row["unit_price"]):
+                raise ValueError("line total reconciliation failed")
+            totals[row["order_id"]] += line_total
+        for row in rows["orders"]:
+            if money(row["amount"]) != totals[row["order_id"]]:
+                raise ValueError("order total reconciliation failed")
+
+
+def cents(value: object) -> int:
+    numerator, denominator = money(value).as_integer_ratio()
+    return numerator * 100 // denominator
 
 
 def verify_etl(bundle: Path) -> EtlResult:
@@ -31,6 +77,7 @@ def verify_etl(bundle: Path) -> EtlResult:
         not 1 <= len(records) <= 10_000 for records in rows.values()
     ):
         raise ValueError("expected a bounded fictional three-table bundle")
+    reconcile_financial_totals(rows)
 
     connection = sqlite3.connect(":memory:")
     try:
@@ -41,32 +88,33 @@ def verify_etl(bundle: Path) -> EtlResult:
                 order_id TEXT PRIMARY KEY NOT NULL,
                 customer_id TEXT NOT NULL REFERENCES customers(customer_id),
                 quantity INTEGER NOT NULL,
-                unit_price REAL NOT NULL,
-                amount REAL NOT NULL CHECK (amount >= 0),
+                unit_price INTEGER NOT NULL,
+                amount INTEGER NOT NULL CHECK (amount >= 0),
                 status TEXT NOT NULL CHECK (status IN ('paid', 'cancelled')),
                 created_at TEXT NOT NULL,
-                fulfilled_at TEXT NOT NULL CHECK (created_at <= fulfilled_at),
-                CHECK (abs(amount - quantity * unit_price) < 0.000001)
+                fulfilled_at TEXT NOT NULL CHECK (created_at <= fulfilled_at)
             );
             CREATE TABLE order_items (
                 item_id TEXT PRIMARY KEY NOT NULL,
                 order_id TEXT NOT NULL REFERENCES orders(order_id),
                 quantity INTEGER NOT NULL,
-                unit_price REAL NOT NULL,
-                line_total REAL NOT NULL,
-                CHECK (abs(line_total - quantity * unit_price) < 0.000001)
+                unit_price INTEGER NOT NULL,
+                line_total INTEGER NOT NULL,
+                CHECK (line_total = quantity * unit_price)
             );
         """)
         connection.executemany("INSERT INTO customers VALUES (?)", [
             (row["customer_id"],) for row in rows["customers"]
         ])
         connection.executemany("INSERT INTO orders VALUES (?, ?, ?, ?, ?, ?, ?, ?)", [
-            tuple(row[field] for field in ("order_id", "customer_id", "quantity", "unit_price",
-                                          "amount", "status", "created_at", "fulfilled_at"))
+            (row["order_id"], row["customer_id"], quantity(row["quantity"]),
+             cents(row["unit_price"]), cents(row["amount"]), row["status"],
+             row["created_at"], row["fulfilled_at"])
             for row in rows["orders"]
         ])
         connection.executemany("INSERT INTO order_items VALUES (?, ?, ?, ?, ?)", [
-            tuple(row[field] for field in ("item_id", "order_id", "quantity", "unit_price", "line_total"))
+            (row["item_id"], row["order_id"], quantity(row["quantity"]),
+             cents(row["unit_price"]), cents(row["line_total"]))
             for row in rows["order_items"]
         ])
         connection.commit()
@@ -79,6 +127,12 @@ def verify_etl(bundle: Path) -> EtlResult:
             raise ValueError("ETL row counts differ")
         if connection.execute("PRAGMA foreign_key_check").fetchall():
             raise ValueError("ETL foreign keys differ")
+        if connection.execute("""
+            SELECT 1 FROM orders LEFT JOIN order_items USING (order_id)
+            GROUP BY orders.order_id
+            HAVING orders.amount != coalesce(sum(order_items.line_total), 0)
+        """).fetchone():
+            raise ValueError("ETL order totals differ")
         rejected = 0
         for mutation in (
             "UPDATE orders SET customer_id = 'synthetic_missing_customer'",
