@@ -79,8 +79,11 @@ test-data-agent generate out/dataset_spec.yaml \
   --output out/generated
 
 test-data-agent validate out/dataset_spec.yaml out/generated \
-  --output out/generated/validation_report.json
+  --output out/generated/revalidation_report.json
 ```
+
+Generation already writes `validation_report.json`; the separate report keeps that
+original result available for comparison.
 
 Do not generate until a reviewer accepts inferred relationships and
 constraints for a new domain.

@@ -96,6 +96,19 @@
       "disposition": "baseline-review-required"
     },
     {
+      "change": "repair-relational-onboarding",
+      "completed": 8,
+      "open_tasks": [
+        "Complete applicable remote checks and merge through the normal PR process."
+      ],
+      "missing_documents": [],
+      "spec_files": [
+        "specs/public-documentation/spec.md"
+      ],
+      "evidence_files": [],
+      "disposition": "open-work-or-evidence"
+    },
+    {
       "change": "trino-authenticated-profiling",
       "completed": 7,
       "open_tasks": [
