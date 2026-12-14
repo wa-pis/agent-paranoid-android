@@ -18,6 +18,8 @@ omits the external business rules.
 - Retain all four target refusal controls and value-free result summaries.
 - Keep the historical relational benchmark on its original separate five-rule
   fixture; preserve its source hashes and no-grouped-total limitation.
+- Keep housekeeping synchronous in the documentation builder's disposable Git
+  repositories so their lifecycle ends before temporary cleanup.
 - Check the generated OpenSpec inventory snapshot in the existing Docs CI job.
 - Update the bilingual roadmap toward first-run usefulness, external pilots and
   a bounded PostgreSQL DDL proposal; keep proposed features separate from shipped.

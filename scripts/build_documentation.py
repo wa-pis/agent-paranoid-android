@@ -241,6 +241,9 @@ def build(
                 )
         shutil.copyfile(root / "mkdocs.yml", repository / "mkdocs.yml")
         command(["git", "init", "--initial-branch=build"], cwd=repository)
+        # Owned repositories must finish housekeeping before temporary cleanup.
+        command(["git", "config", "maintenance.autoDetach", "false"], cwd=repository)
+        command(["git", "config", "gc.autoDetach", "false"], cwd=repository)
         command(["git", "config", "user.name", "Documentation builder"], cwd=repository)
         command(["git", "config", "user.email", "docs@invalid.example"], cwd=repository)
         command(["git", "add", "."], cwd=repository)
