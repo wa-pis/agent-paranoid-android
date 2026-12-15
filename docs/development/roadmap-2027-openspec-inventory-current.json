@@ -19,17 +19,6 @@
       "disposition": "open-work-or-evidence"
     },
     {
-      "change": "detach-postgres-query-failures",
-      "completed": 5,
-      "open_tasks": [],
-      "missing_documents": [],
-      "spec_files": [
-        "specs/sql-query-source-profiling/spec.md"
-      ],
-      "evidence_files": [],
-      "disposition": "baseline-review-required"
-    },
-    {
       "change": "external-feedback-1-6",
       "completed": 18,
       "open_tasks": [
@@ -43,17 +32,6 @@
         "verification.md"
       ],
       "disposition": "open-work-or-evidence"
-    },
-    {
-      "change": "fictional-banking-scenario",
-      "completed": 6,
-      "open_tasks": [],
-      "missing_documents": [],
-      "spec_files": [
-        "specs/public-documentation/spec.md"
-      ],
-      "evidence_files": [],
-      "disposition": "baseline-review-required"
     },
     {
       "change": "port-local-improvements-1-7-1",
@@ -96,6 +74,20 @@
       "disposition": "open-work-or-evidence"
     },
     {
+      "change": "redact-abbreviated-transformation-flags",
+      "completed": 6,
+      "open_tasks": [
+        "Complete independent review of the exact final SHA and remote CI.",
+        "Complete delivery after review and checks; retain draft status and await separate user merge authorization."
+      ],
+      "missing_documents": [],
+      "spec_files": [
+        "specs/selective-source-transformation/spec.md"
+      ],
+      "evidence_files": [],
+      "disposition": "open-work-or-evidence"
+    },
+    {
       "change": "reject-aliased-relational-key-cells",
       "completed": 6,
       "open_tasks": [
@@ -110,15 +102,17 @@
       "disposition": "open-work-or-evidence"
     },
     {
-      "change": "remove-orjson-trino-dependency",
-      "completed": 7,
-      "open_tasks": [],
+      "change": "rollback-scalable-publication",
+      "completed": 6,
+      "open_tasks": [
+        "Deliver the candidate only after applicable full checks, independent exact-head review, remote CI and separate maintainer merge authorization."
+      ],
       "missing_documents": [],
       "spec_files": [
-        "specs/python-runtime-support/spec.md"
+        "specs/dataset-capacity/spec.md"
       ],
       "evidence_files": [],
-      "disposition": "baseline-review-required"
+      "disposition": "open-work-or-evidence"
     },
     {
       "change": "trino-authenticated-profiling",
