@@ -497,9 +497,9 @@ def test_completed_openspec_changes_are_archived_and_baselined() -> None:
         "trino-authenticated-profiling", "bounded-profile-statistics",
         "port-local-improvements-1-7-1",
         "project-evidence-and-onboarding",
-        "rollback-scalable-publication",
-        "redact-abbreviated-transformation-flags",
-        "reject-aliased-relational-key-cells",
+        "separate-application-preparation",
+        "decompose-transformation-execution",
+        "share-transformation-final-validation-budget",
     } == active
 
     for change_id, capability in (
@@ -1789,3 +1789,62 @@ def test_archived_banking_retains_complete_baseline_and_bytes() -> None:
     for entry in manifest["files"]:
         assert not (ROOT / entry["previous_path"]).exists()
         assert hashlib.sha256((ROOT / entry["archive_path"]).read_bytes()).hexdigest() == entry["sha256"]
+
+
+def test_archived_corrective_changes_retain_complete_baseline_and_original_bytes() -> None:
+    import hashlib
+
+    expected = set()
+    for change_id, capability, scenarios, head, merge in (
+        ("rollback-scalable-publication", "dataset-capacity", 4,
+         "4b9e52d95e190f25ad03d608408f6660bed1db08", "6ae04cd7b86c9a2595797cd59f15a32797e8134d"),
+        ("redact-abbreviated-transformation-flags", "selective-source-transformation", 4,
+         "a2e87a01ddd6ae44648e4e5066a571e2f85338ad", "36f6d7b6e2343271a63f85d73cebadf042293bac"),
+        ("reject-aliased-relational-key-cells", "synthetic-generation", 5,
+         "adddcf110005965fb0f833e71bf5316f09a273ad", "6b20ab6c1efe5fac495e15262673e87275086e1b"),
+    ):
+        archived = ROOT / "openspec/changes/archive" / f"2026-12-15-{change_id}"
+        disposition = (archived / "disposition.md").read_text()
+        assert "# Disposition: Completed and baselined" in disposition
+        assert head in disposition and merge in disposition
+        # Original task checkboxes retain their source-bound checkpoint; closure
+        # belongs in disposition rather than a rewrite of historical evidence.
+        assert "historical" in disposition.lower()
+        delta = (archived / "specs" / capability / "spec.md").read_text()
+        body = delta.split("## ADDED Requirements\n\n", 1)[1].strip()
+        assert body.count("### Requirement:") == 1
+        assert body.count("#### Scenario:") == scenarios
+        assert body in (ROOT / "openspec/specs" / capability / "spec.md").read_text()
+        expected.update(
+            f"openspec/changes/{change_id}/{name}"
+            for name in ("proposal.md", "tasks.md", f"specs/{capability}/spec.md")
+        )
+
+    manifest = json.loads((ROOT / "docs/development/evidence/2027-corrective-archive-bytes.json").read_text())
+    assert manifest["source_commit"] == "6b20ab6c1efe5fac495e15262673e87275086e1b"
+    assert len(manifest["files"]) == len(expected) == 9
+    assert {entry["previous_path"] for entry in manifest["files"]} == expected
+    for entry in manifest["files"]:
+        assert entry["archive_path"] == entry["previous_path"].replace(
+            "openspec/changes/", "openspec/changes/archive/2026-12-15-", 1
+        )
+        assert not (ROOT / entry["previous_path"]).exists()
+        assert hashlib.sha256((ROOT / entry["archive_path"]).read_bytes()).hexdigest() == entry["sha256"]
+    patches = manifest["retained_activation_patches"]
+    assert len(patches) == 14
+    assert {entry["path"] for entry in patches if entry["path"].startswith("tests/")} == {
+        "tests/fixtures/activation/cli-inventory-overlay.patch",
+        "tests/fixtures/activation/cli-runtime-flags-overlay.patch",
+    }
+    for entry in patches:
+        assert hashlib.sha256((ROOT / entry["path"]).read_bytes()).hexdigest() == entry["sha256"]
+
+
+def test_current_openspec_inventory_matches_remaining_active_changes() -> None:
+    from dataclasses import asdict
+
+    from scripts.inventory_openspec import inventory
+
+    expected = {"schema_version": 1, "changes": [asdict(row) for row in inventory(ROOT)]}
+    actual = json.loads((ROOT / "docs/development/roadmap-2027-openspec-inventory-current.json").read_text())
+    assert actual == json.loads(json.dumps(expected))

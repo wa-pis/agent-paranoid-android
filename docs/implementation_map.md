@@ -83,6 +83,15 @@ running MCP composition do. Registration grants no dataset approval. The
 [published evidence](release-evidence-1.6.0rc5.md) still leaves the broader
 transformation/session acceptance campaign open.
 
+`src/test_data_agent/io/transformation_execute.py` keeps its existing public
+snapshot consumer and private batch handoff. Private typed helpers prepare the
+admitted configuration, transform one row and finalize the restricted result;
+ordered reading, output-byte admission, accumulation and sanitized failures
+remain in the executor. Configuration/row fields are excluded from representations.
+Publication and receipt issuance remain separate owners. The local candidate's
+[scope and verification limits](development/transformation-execution-refactor-plan.md)
+do not grant new execution authority.
+
 `src/test_data_agent/core/transformation_policy.py` validates reviewable
 per-field behavior decisions and field coverage. `transformation_mapping.py`,
 `transformation_csv.py`, and `transformation_yaml.py` validate inline/CSV
@@ -229,8 +238,11 @@ snapshot-bound before execution. Source-free generation/export stays separate.
 ## Dataset artifacts
 
 `src/test_data_agent/io/workflows.py` owns the common reviewed-spec bundle,
-profile handoff, validation and staged publication. `io/writers.py` and
-`io/readers.py` handle output representations and bounded reloading.
+profile handoff, validation and staged publication. Its private typed
+`_prepare_dataset_generation` derives a copied effective spec and admission
+flags before allocation; shared budgets, engine invocation and publication
+remain in the bundle workflow. `io/writers.py` and `io/readers.py` handle
+output representations and bounded reloading.
 `io/csv_encoding.py` declares reversible manifest-bound CSV scalars;
 `io/parquet_encoding.py` declares marked Parquet scalar encodings;
 `io/sql_rows.py` decodes only generated INSERT data and never executes SQL.
@@ -243,7 +255,9 @@ The [source/output matrix](reference/source-output-matrix.md) records coverage.
 
 Owns the public `main` entry point, parser composition, compatibility wrappers
 and the common-profile dispatch. `cli_application.py` composes the other
-command handlers; `cli_commands.py` owns dataset/utility dispatch,
+command handlers; `cli_commands.py` owns dataset/utility dispatch. Its private
+helpers retain shared path/rule preflight before dispatch and group profiling
+and transformation handling without changing registration or dependency lookup.
 `cli_agent.py` owns review-first agent dispatch and provider loading, and
 `cli_doctor.py` owns doctor execution. Optional dependency discovery belongs to
 `cli_dependencies.py`.
@@ -299,7 +313,9 @@ typed exact/table-wildcard column selectors, allowlists, and resource budgets.
 They discard the input URL before returning
 the existing typed Python client configuration. `postgres_client.py` and
 `trino_client.py` remain unaware of JDBC syntax; Trino receives only validated
-allowlisted catalog/schema defaults.
+allowlisted catalog/schema defaults. The private `_jdbc.py` shares only bounded
+text and unique-query-property checks; URL byte limits and adapter-specific
+policy remain in each configuration module.
 
 Configured authentication composes six authenticated driver methods through
 `trino_auth.py` and `trino_client.py`, resolving runtime secret references without
@@ -356,7 +372,8 @@ business-rule files or inline payloads. Tool responses contain summaries and
 artifact paths, not rows. Workspace resolution is enforced by the server;
 `src/test_data_agent/safety.py` enforces safe distributions and source-row reuse
 checks, while `src/test_data_agent/rules/contract.py` enforces rule references
-and literal privacy.
+and literal privacy. Its private field, row, cross-table and scenario validators
+run in the existing order after conditional-writer and total-work preflight.
 
 `plan_dataset` gives AI clients one review-first entry point for a workspace
 CSV file, CSV folder, or safe profile. It delegates to the same agent state
@@ -425,8 +442,10 @@ Maps the safe exchange to the optional OpenAI Responses API adapter.
 Maps the same safe exchange to one bounded non-streaming strict-schema request
 through the official `gigachat` SDK. It owns GigaChat authentication, fixed
 verified-TLS endpoints, request/response budgets, redacted failures, and local
-field-label restoration. It has no source, workspace, generation, approval,
-database, SQL, or MCP authority.
+field-label restoration. Private response normalization checks shape, finish
+reason and UTF-8 byte admission before proposal parsing; SDK retries, metadata
+and restoration remain in the client. It has no source, workspace, generation,
+approval, database, SQL, or MCP authority.
 
 `examples/reference_agent.py`
 

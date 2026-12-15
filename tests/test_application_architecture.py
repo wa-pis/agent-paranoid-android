@@ -10,6 +10,7 @@ import pytest
 PACKAGE_ROOT = Path(__file__).parents[1] / "src" / "test_data_agent"
 
 LOWER_LAYER_MODULES = {
+    "test_data_agent._jdbc",
     "test_data_agent.io.workspace_paths",
     "test_data_agent.agent_contracts",
     "test_data_agent.agent_planning",
@@ -19,6 +20,9 @@ LOWER_LAYER_MODULES = {
     "test_data_agent.agent_advising",
     "test_data_agent.agent_status",
     "test_data_agent.workspace_store",
+    "test_data_agent.postgres_config",
+    "test_data_agent.sql_query_source",
+    "test_data_agent.sql_query_profiling",
     "test_data_agent.trino_config",
     "test_data_agent.trino_sql_policy",
     "test_data_agent.trino_query_builders",
@@ -58,6 +62,8 @@ REQUIRED_POLICY_IMPORTS = {
 }
 
 POLICY_SYMBOL_OWNERS = {
+    "authorize_query_source": "test_data_agent.sql_query_source",
+    "profile_validated_query": "test_data_agent.sql_query_profiling",
     "resolve_confined_path": "test_data_agent.io.workspace_paths",
     "validate_workspace_root": "test_data_agent.io.workspace_paths",
     "WorkspacePathError": "test_data_agent.io.workspace_paths",

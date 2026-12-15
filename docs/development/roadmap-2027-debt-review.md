@@ -255,3 +255,56 @@ behavior remain compatible. Final implementation SHA, new regressions,
 applicable checks, independent exact-head review and CI belong to its own draft
 PR. This changes no accepted architecture, API signature, public fixture,
 registration, activation, dependency pin, default budget or release.
+
+## Merged corrective changes and archival follow-up
+
+The three corrective changes above were subsequently delivered and merged as
+PRs #753–755. The [2026-12-15 reconciliation](corrective-boundary-archive-review.md)
+records their exact independently reviewed delivery/merge identities, remote
+CI and complete baseline coverage: three requirements and thirteen scenarios.
+Their original proposal/tasks/delta files are archived byte-for-byte; separate
+dispositions record closure without rewriting the source-bound investigation
+sections above or claiming human acceptance. The current inventory retains the
+other evidence gaps and the new local refactor proposals as active work.
+
+The accompanying architecture guards cover the existing PostgreSQL/JDBC and
+shared SQL-query owners without moving runtime policy. Resolver and session
+budget ownership remain closed. No reproduced lazy import-order failure or
+new evidence for combining adapter acquisition follows from this bookkeeping.
+
+
+## 2026-12-15: final transformation validation budget delegation
+
+The local executor decomposition exposed an existing implementation gap: final
+synthesis reconciliation calls `assert_generated_dataset_valid(..., spec)` without
+forwarding its caller's budget, then checks the original budget after return.
+The nested validator creates a default allowance. This is a discrepancy against
+the shared-budget target, not a changed ADR or authority to reset work.
+
+The mechanical extraction preserves the original call and checkpoint order so
+its old/new evidence remains interpretable. A separate corrective scope must
+forward the budget with direct/shared-consumer accounting, deadline and failure
+precedence regressions. It remains open and is not certified away by the
+[decomposition candidate](transformation-execution-refactor-plan.md). No limit,
+policy, source authority or public activation changes in this observation.
+
+
+## 2026-12-15: local correction of final validation budget delegation
+
+The separate corrective candidate forwards the existing caller budget into
+`assert_generated_dataset_valid` at final transformation projection validation.
+Multiple projections and shared batch inputs retain the original counter and
+clock. Previously omitted final work can now exhaust the remaining allowance.
+No capacity ceiling, accepted ADR, receipt authority or error/publication owner
+changes. The earlier decomposition-stage open-gap statement describes its saved
+snapshot, not this subsequent candidate.
+
+New fictional regressions reproduced sixteen failures before the one-keyword
+correction and all eighteen pass afterward. The combined focused set passed
+362 tests. Independent old/new comparisons preserve all result fields with
+ample budgets; controlled work/deadline and publication cases verify the
+intentional earlier refusal. Full final checks and complete-snapshot evidence
+are recorded separately under
+`openspec/changes/share-transformation-final-validation-budget/local-verification.md`.
+The implementation gap is corrected locally; remote CI/reviewed delivery remain
+open and no release, dataset approval or new activation is claimed.

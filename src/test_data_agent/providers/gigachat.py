@@ -6,7 +6,7 @@ import json
 import os
 import time
 from collections.abc import Callable, Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Literal, Protocol, cast
 
@@ -170,6 +170,20 @@ class GigaChatCompletionResult:
 
     value: AdvisorProposal
     metadata: GigaChatAdvisorRunMetadata
+
+
+@dataclass(frozen=True, slots=True)
+class _GigaChatResponseContent:
+    text: str = field(repr=False)
+    response_bytes: int
+
+
+@dataclass(frozen=True, slots=True)
+class _GigaChatResponseRejection:
+    message: str
+    status: GigaChatAdvisorRunStatus = "invalid_response"
+    finish_category: GigaChatFinishCategory | None = None
+    response_bytes: int | None = None
 
 
 class GigaChatAdvisorCallError(AdvisorContractError):
@@ -344,71 +358,30 @@ class GigaChatAdvisorClient:
             provider_error = None
             raise GigaChatAdvisorCallError(message, metadata=metadata) from None
 
-        messages = getattr(response, "messages", None)
-        if type(messages) is not list or len(messages) != 1:
-            return self._reject_response(
-                request_bytes=request_bytes,
-                started_at=started_at,
-                response=response,
-                message="GigaChat advisor response did not contain one message",
-            )
-        finish_reason = getattr(response, "finish_reason", None)
-        if finish_reason != "stop":
-            if finish_reason in {"blacklist", "content_filter"}:
-                response_status: GigaChatAdvisorRunStatus = "filtered"
-                finish_category: GigaChatFinishCategory = "filtered"
-                message = "GigaChat advisor response was filtered"
-            elif finish_reason == "length":
-                response_status = "incomplete"
-                finish_category = "incomplete"
-                message = "GigaChat advisor response did not complete"
-            else:
-                response_status = "invalid_response"
-                finish_category = "unknown"
-                message = "GigaChat advisor response had an invalid finish reason"
+        normalized = _normalize_response(
+            response, max_response_bytes=self._settings.max_response_bytes,
+        )
+        if isinstance(normalized, _GigaChatResponseRejection):
+            if normalized.finish_category in {None, "stop"}:
+                return self._reject_response(
+                    request_bytes=request_bytes,
+                    started_at=started_at,
+                    response=response,
+                    message=normalized.message,
+                    response_bytes=normalized.response_bytes,
+                    finish_category=normalized.finish_category,
+                )
             metadata = self._record_metadata(
                 request_bytes=request_bytes,
                 started_at=started_at,
-                status=response_status,
-                finish_category=finish_category,
+                status=normalized.status,
+                finish_category=normalized.finish_category,
                 response=response,
+                response_bytes=normalized.response_bytes,
             )
-            raise GigaChatAdvisorCallError(message, metadata=metadata)
-
-        message = messages[0]
-        role = getattr(message, "role", None)
-        content_parts = getattr(message, "content", None)
-        if (
-            role != "assistant"
-            or type(content_parts) is not list
-            or len(content_parts) != 1
-        ):
-            return self._reject_response(
-                request_bytes=request_bytes,
-                started_at=started_at,
-                response=response,
-                message="GigaChat advisor response did not contain a structured proposal",
-                finish_category="stop",
-            )
-        content = getattr(content_parts[0], "text", None)
-        if type(content) is not str or not content:
-            return self._reject_response(
-                request_bytes=request_bytes,
-                started_at=started_at,
-                response=response,
-                message="GigaChat advisor response did not contain a structured proposal",
-                finish_category="stop",
-            )
-        response_bytes = len(content.encode("utf-8"))
-        if response_bytes > self._settings.max_response_bytes:
-            return self._reject_response(
-                request_bytes=request_bytes,
-                started_at=started_at,
-                response=response,
-                response_bytes=response_bytes,
-                message="GigaChat advisor response exceeds the configured byte limit",
-                finish_category="stop",
-            )
+            raise GigaChatAdvisorCallError(normalized.message, metadata=metadata)
+        content = normalized.text
+        response_bytes = normalized.response_bytes
 
         parsed = _parse_provider_proposal(
             content,
@@ -490,6 +463,60 @@ class GigaChatAdvisorClient:
         )
         self._last_run_metadata = metadata
         return metadata
+
+
+def _normalize_response(
+    response: Any, *, max_response_bytes: int,
+) -> _GigaChatResponseContent | _GigaChatResponseRejection:
+    """Check SDK response shape and byte admission without parsing its payload."""
+
+    messages = getattr(response, "messages", None)
+    if type(messages) is not list or len(messages) != 1:
+        return _GigaChatResponseRejection(
+            "GigaChat advisor response did not contain one message",
+        )
+    finish_reason = getattr(response, "finish_reason", None)
+    if finish_reason != "stop":
+        if finish_reason in {"blacklist", "content_filter"}:
+            return _GigaChatResponseRejection(
+                "GigaChat advisor response was filtered",
+                status="filtered", finish_category="filtered",
+            )
+        if finish_reason == "length":
+            return _GigaChatResponseRejection(
+                "GigaChat advisor response did not complete",
+                status="incomplete", finish_category="incomplete",
+            )
+        return _GigaChatResponseRejection(
+            "GigaChat advisor response had an invalid finish reason",
+            finish_category="unknown",
+        )
+
+    message = messages[0]
+    role = getattr(message, "role", None)
+    content_parts = getattr(message, "content", None)
+    if (
+        role != "assistant"
+        or type(content_parts) is not list
+        or len(content_parts) != 1
+    ):
+        return _GigaChatResponseRejection(
+            "GigaChat advisor response did not contain a structured proposal",
+            finish_category="stop",
+        )
+    content = getattr(content_parts[0], "text", None)
+    if type(content) is not str or not content:
+        return _GigaChatResponseRejection(
+            "GigaChat advisor response did not contain a structured proposal",
+            finish_category="stop",
+        )
+    response_bytes = len(content.encode("utf-8"))
+    if response_bytes > max_response_bytes:
+        return _GigaChatResponseRejection(
+            "GigaChat advisor response exceeds the configured byte limit",
+            response_bytes=response_bytes, finish_category="stop",
+        )
+    return _GigaChatResponseContent(content, response_bytes)
 
 
 def _build_sdk_client(

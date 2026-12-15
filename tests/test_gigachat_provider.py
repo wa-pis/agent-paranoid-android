@@ -994,3 +994,106 @@ def test_gigachat_settings_do_not_serialize_ca_bundle_path(tmp_path: Path) -> No
 
     assert str(ca_bundle) not in repr(settings)
     assert str(ca_bundle) not in settings.model_dump_json()
+
+
+@pytest.mark.parametrize(
+    ("messages", "finish_reason", "role", "content", "status", "category", "message"),
+    [
+        (0, "content_filter", "assistant", "secret-response-canary",
+         "invalid_response", None, "did not contain one message"),
+        (1, "length", "tool", "secret-response-canary",
+         "incomplete", "incomplete", "did not complete"),
+        (1, "content_filter", "tool", "secret-response-canary",
+         "filtered", "filtered", "was filtered"),
+        (1, "stop", "tool", "secret-response-canary",
+         "invalid_response", "stop", "did not contain a structured proposal"),
+        (1, "stop", "assistant", None,
+         "invalid_response", "stop", "did not contain a structured proposal"),
+        (1, "stop", "assistant", "",
+         "invalid_response", "stop", "did not contain a structured proposal"),
+    ],
+)
+def test_gigachat_response_checks_keep_first_refusal_and_redacted_metadata(
+    messages: int, finish_reason: str, role: str, content: Any,
+    status: str, category: str | None, message: str,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    def forbidden_parse(*args: Any, **kwargs: Any) -> None:
+        pytest.fail("rejected response must not reach proposal parsing")
+
+    monkeypatch.setattr(
+        "test_data_agent.providers.gigachat._parse_provider_proposal", forbidden_parse,
+    )
+    client = GigaChatAdvisorClient(client=FakeGigaChat(completion(
+        content, messages=messages, finish_reason=finish_reason, role=role,
+    )))
+    with pytest.raises(GigaChatAdvisorCallError, match=message) as error:
+        client.complete(safe_exchange())
+
+    assert error.value.metadata.status == status
+    assert error.value.metadata.finish_category == category
+    assert error.value.metadata.response_bytes is None
+    assert error.value.__context__ is None
+    assert "secret-response-canary" not in "".join(traceback.format_exception(error.value))
+    assert "secret-response-canary" not in error.value.metadata.model_dump_json()
+
+
+def test_gigachat_utf8_byte_limit_precedes_parsing(monkeypatch: pytest.MonkeyPatch) -> None:
+    content = "Ж" * 10 + "secret-response-canary"
+    encoded_size = len(content.encode("utf-8"))
+
+    def forbidden_parse(*args: Any, **kwargs: Any) -> None:
+        pytest.fail("over-limit UTF-8 response must not be parsed")
+
+    monkeypatch.setattr(
+        "test_data_agent.providers.gigachat._parse_provider_proposal", forbidden_parse,
+    )
+    client = GigaChatAdvisorClient(
+        client=FakeGigaChat(completion(content)),
+        settings=GigaChatAdvisorSettings(max_response_bytes=encoded_size - 1),
+    )
+    with pytest.raises(GigaChatAdvisorCallError, match="response exceeds") as error:
+        client.complete(safe_exchange())
+
+    assert error.value.metadata.response_bytes == encoded_size
+    assert error.value.metadata.finish_category == "stop"
+    assert error.value.metadata.status == "invalid_response"
+    assert "secret-response-canary" not in "".join(traceback.format_exception(error.value))
+    assert "secret-response-canary" not in error.value.metadata.model_dump_json()
+
+
+@pytest.mark.parametrize("rejection", ["messages", "role", "content", "bytes"])
+def test_gigachat_body_rejection_suppresses_active_exception_context(rejection: str) -> None:
+    response = completion("fictional-response")
+    settings = GigaChatAdvisorSettings()
+    if rejection == "messages":
+        response.messages = []
+    elif rejection == "role":
+        response.messages[0].role = "tool"
+    elif rejection == "content":
+        response.messages[0].content[0].text = None
+    else:
+        settings = GigaChatAdvisorSettings(max_response_bytes=1)
+    client = GigaChatAdvisorClient(client=FakeGigaChat(response), settings=settings)
+
+    try:
+        raise RuntimeError("fictional-outer-canary")
+    except RuntimeError:
+        with pytest.raises(GigaChatAdvisorCallError) as error:
+            client.complete(safe_exchange())
+
+    assert error.value.__suppress_context__ is True
+    assert "fictional-outer-canary" not in "".join(traceback.format_exception(error.value))
+
+
+def test_gigachat_finish_rejection_retains_existing_exception_context_policy() -> None:
+    client = GigaChatAdvisorClient(client=FakeGigaChat(completion("", finish_reason="length")))
+    try:
+        raise RuntimeError("fictional-outer-failure")
+    except RuntimeError:
+        with pytest.raises(GigaChatAdvisorCallError) as error:
+            client.complete(safe_exchange())
+
+    assert error.value.metadata.status == "incomplete"
+    assert error.value.__suppress_context__ is False
+    assert isinstance(error.value.__context__, RuntimeError)

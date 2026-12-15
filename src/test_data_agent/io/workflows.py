@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import inspect
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Callable, Literal, cast
 
@@ -87,26 +88,32 @@ class DatasetGenerationResult(BaseModel):
     source_rows_copied: Literal[False] = False
 
 
-def generate_dataset_bundle(
+@dataclass(frozen=True)
+class _PreparedDatasetGeneration:
+    spec: DatasetSpec
+    seed: int
+    output_format: OutputFormat
+    use_streaming: bool
+    combine_csv_validation: bool
+
+
+def _prepare_dataset_generation(
     spec: DatasetSpec,
     *,
-    output_folder: Path,
-    output_format: OutputFormat | None = None,
-    seed: int | None = None,
-    count: int | None = None,
-    mode: str | None = None,
-    invalid_ratio: float | None = None,
-    business_rules_applier: BusinessRulesApplier | None = None,
-    overwrite: bool = False,
-    profile: DatasetProfile | None = None,
-    source_folder: Path | None = None,
-    progress: Callable[[GenerationProgress], None] | None = None,
-    streaming: ParallelGenerationPolicy | None = None,
-) -> DatasetGenerationResult:
-    if profile is not None:
-        assert_profile_safe(profile)
-    if source_folder is not None:
-        ensure_folders_distinct(source_folder, output_folder)
+    output_format: OutputFormat | None,
+    seed: int | None,
+    count: int | None,
+    mode: str | None,
+    invalid_ratio: float | None,
+    has_business_rules_applier: bool,
+    has_source_folder: bool,
+    streaming: ParallelGenerationPolicy | None,
+) -> _PreparedDatasetGeneration:
+    """Normalize a private spec copy before allocation or artifact I/O.
+
+    Eligibility and row limits deliberately precede count/seed overrides and
+    configured-rule embedding, retaining the existing admission order.
+    """
     effective_spec = spec.model_copy(deep=True)
     if mode is not None or invalid_ratio is not None:
         apply_dataset_mode_options(
@@ -127,13 +134,13 @@ def generate_dataset_bundle(
     if streaming is not None and execution_policy is not None:
         raise ValueError("select either tiled CSV streaming or a reviewed execution policy")
     use_streaming = bool(
-        streaming is not None and business_rules_applier is None
-        and source_folder is None and can_stream_csv(effective_spec)
+        streaming is not None and not has_business_rules_applier
+        and not has_source_folder and can_stream_csv(effective_spec)
     )
     combine_csv_validation = (
         effective_output_format == OutputFormat.CSV
         and effective_spec.generation_settings.mode == GenerationMode.VALID
-        and business_rules_applier is None and effective_spec.business_rules is None
+        and not has_business_rules_applier and effective_spec.business_rules is None
         and not effective_spec.relational_scenarios
     )
     max_count = (
@@ -161,6 +168,48 @@ def generate_dataset_bundle(
         raise ValueError("seed must be non-negative")
     effective_spec.generation_settings.seed = effective_seed
     effective_spec.generation_settings.output_format = effective_output_format
+
+    return _PreparedDatasetGeneration(
+        spec=effective_spec,
+        seed=effective_seed,
+        output_format=effective_output_format,
+        use_streaming=use_streaming,
+        combine_csv_validation=combine_csv_validation,
+    )
+
+
+def generate_dataset_bundle(
+    spec: DatasetSpec,
+    *,
+    output_folder: Path,
+    output_format: OutputFormat | None = None,
+    seed: int | None = None,
+    count: int | None = None,
+    mode: str | None = None,
+    invalid_ratio: float | None = None,
+    business_rules_applier: BusinessRulesApplier | None = None,
+    overwrite: bool = False,
+    profile: DatasetProfile | None = None,
+    source_folder: Path | None = None,
+    progress: Callable[[GenerationProgress], None] | None = None,
+    streaming: ParallelGenerationPolicy | None = None,
+) -> DatasetGenerationResult:
+    if profile is not None:
+        assert_profile_safe(profile)
+    if source_folder is not None:
+        ensure_folders_distinct(source_folder, output_folder)
+    prepared = _prepare_dataset_generation(
+        spec, output_format=output_format, seed=seed, count=count,
+        mode=mode, invalid_ratio=invalid_ratio,
+        has_business_rules_applier=business_rules_applier is not None,
+        has_source_folder=source_folder is not None, streaming=streaming,
+    )
+    effective_spec = prepared.spec
+    effective_seed = prepared.seed
+    effective_output_format = prepared.output_format
+    use_streaming = prepared.use_streaming
+    combine_csv_validation = prepared.combine_csv_validation
+    execution_policy = effective_spec.generation_settings.execution_policy
 
     if embed_configured_business_rules(effective_spec, business_rules_applier):
         business_rules_applier = None
