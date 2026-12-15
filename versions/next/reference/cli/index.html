@@ -210,7 +210,7 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Release candidate / not stable</strong> · Package 1.8.2rc1
   <br>Package source a05609d476872f9cd2f40a85863e0317792df1f1
-  <br>Documentation 6ae04cd7b86c9a2595797cd59f15a32797e8134d
+  <br>Documentation 36f6d7b6e2343271a63f85d73cebadf042293bac
   <br><a href="../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
 </aside>
 
@@ -361,6 +361,14 @@ be a new bundle, never an existing directory or an input file. Success reports
 digest, provenance counts and output-budget metadata, not rows. The consumer
 uses <code>transformation_completed</code> inside the existing JSON <code>result</code> envelope;
 errors retain the existing <code>error</code> envelope and exit code.</p>
+<p>The development correction for runtime-flag routing preserves accepted
+unambiguous abbreviations of <code>--json</code> and <code>--debug</code>. Invalid arguments for
+<code>transform-execute</code>, <code>transform-approve</code> and <code>transform-batch</code> retain the fixed
+transformation diagnostic without reflecting rejected values; requesting JSON
+retains one versioned error document on stdout, no human stderr and exit code 2.
+Arguments after <code>--</code> keep their literal meaning, ambiguous abbreviations remain
+errors, and <code>transform-batch</code> operation arguments pass through unchanged. This
+parser correction adds no approval or execution authority.</p>
 <p>Preservation additionally requires a matching restricted local receipt.
 Explicit <code>substitute</code> and <code>replace_text</code> use one contract for all fields:
 mapped values may equal other source values, including sensitive permutations.
