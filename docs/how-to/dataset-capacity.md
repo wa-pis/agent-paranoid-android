@@ -201,6 +201,15 @@ and retry with the same spec and seed in a new output directory. Use a smaller
 batch if the process reaches its memory budget. Hard termination can leave
 staging files. Check that generation has stopped before removing them.
 
+The development correction for failed no-overwrite scalable publication removes
+the destination after a publication exception only if it still has the original
+staging-directory identity. Once the filesystem failure is resolved, that cleaned
+path can be retried with the same spec and seed. A replacement directory or
+symlink and its target remain untouched. Existing overwrite rollback is retained;
+if publication succeeds and the completed-progress callback then raises, the
+committed output remains. Hard termination and power loss can still require
+separate recovery.
+
 For a review-first workspace, run `agent-status`. If it reports
 `recovery_required`, run `agent-recover` with the reviewed spec fingerprint
 to verify the published bundle and finish completion. See
