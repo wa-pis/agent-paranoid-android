@@ -210,7 +210,7 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Historical / maintainer material</strong> · Package 1.8.2rc1
   <br>Package source a05609d476872f9cd2f40a85863e0317792df1f1
-  <br>Documentation 6b20ab6c1efe5fac495e15262673e87275086e1b
+  <br>Documentation 26bf4e65697aa08015ae33fe50a1282d464fee2f
   <br><a href="../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
 </aside>
 
@@ -319,6 +319,11 @@ Writers and the PostgreSQL SQL renderer accept the caller's keyword-only
 <code>budget</code>; standalone writer calls
 create a bounded allowance when none is supplied. An adapter must not restart
 the invocation allowance or deadline at the export boundary.
+Transformation synthesis also passes that original budget into final projection
+validation, across generation-policy references and inputs sharing a batch.
+Final validation charges the remaining rule-work allowance and checks the
+original cooperative deadline; an outer check after return cannot replace this
+delegation. Previously uncharged final work can now exhaust a tight allowance.
 Deadline admission and publication checks also apply without business rules or
 optional validation reports, including stdout, Parquet and PostgreSQL SQL export.
 Inner row, field, expression and relationship-graph loops check the
