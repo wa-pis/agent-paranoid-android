@@ -1551,11 +1551,13 @@ generation_settings:
     )
 
     first_exit = main(["generate", str(spec_path), "--format", "csv", "--output", str(output_path)])
-    first_rows = list(csv.DictReader((output_path / "customers.csv").open()))
+    with (output_path / "customers.csv").open() as handle:
+        first_rows = list(csv.DictReader(handle))
 
     second_output = tmp_path / "generated_again"
     second_exit = main(["generate", str(spec_path), "--format", "csv", "--output", str(second_output)])
-    second_rows = list(csv.DictReader((second_output / "customers.csv").open()))
+    with (second_output / "customers.csv").open() as handle:
+        second_rows = list(csv.DictReader(handle))
 
     assert first_exit == 0
     assert second_exit == 0
@@ -1970,7 +1972,8 @@ def test_generate_from_csv_overwrite_replaces_existing_output(tmp_path, capsys) 
     assert exit_code == 0
     assert "Generated synthetic dataset:" in captured.err
     assert "source rows copied: no" in captured.err
-    assert len(list(csv.DictReader(output_path.open()))) == 3
+    with output_path.open() as handle:
+        assert len(list(csv.DictReader(handle))) == 3
 
 
 def load_csv_folder(folder: Path) -> dict[str, list[dict[str, str]]]:

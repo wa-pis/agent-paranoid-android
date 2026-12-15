@@ -34,17 +34,6 @@
       "disposition": "open-work-or-evidence"
     },
     {
-      "change": "fictional-banking-scenario",
-      "completed": 6,
-      "open_tasks": [],
-      "missing_documents": [],
-      "spec_files": [
-        "specs/public-documentation/spec.md"
-      ],
-      "evidence_files": [],
-      "disposition": "baseline-review-required"
-    },
-    {
       "change": "port-local-improvements-1-7-1",
       "completed": 14,
       "open_tasks": [
