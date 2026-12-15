@@ -210,7 +210,7 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Release candidate / not stable</strong> · Package 1.8.2rc1
   <br>Package source a05609d476872f9cd2f40a85863e0317792df1f1
-  <br>Documentation 36f6d7b6e2343271a63f85d73cebadf042293bac
+  <br>Documentation 6b20ab6c1efe5fac495e15262673e87275086e1b
   <br><a href="../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
 </aside>
 
@@ -440,6 +440,13 @@ failed or stale allocation publishes no partial bundle. Native constraints,
 compatible business rules, schema and privacy remain mandatory. Writers reconcile
 the actual final rows again; disabling optional validation settings cannot bypass
 these checks for a spec with explicit scenarios.</p>
+<p>The development correction for in-memory scenario allocation rejects repeated
+references to the same projected mutable key cell before changing caller rows.
+Cell identity combines the original dictionary identity and field name, including
+overlaps across entities. Separate dictionaries with equal values and shared
+dictionaries with disjoint projected fields remain compatible. Omitted scenarios
+retain legacy behavior. Ordinary generation creates distinct row dictionaries,
+and the mandatory writer reconciliation above remains enforced.</p>
 <p>The validation report adds <code>relational_scenarios</code> with effective <code>spec_sha256</code>,
 resolved <code>sizes_sha256</code>, aggregate <code>expectations_met</code>, and count-only observations:
 requested/observed orphans, requested/observed fan-out, eligible and null children.
