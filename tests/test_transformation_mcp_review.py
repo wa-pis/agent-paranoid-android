@@ -5,6 +5,7 @@ import os
 import selectors
 import subprocess
 import sys
+from contextlib import ExitStack
 
 import pytest
 import yaml
@@ -74,9 +75,12 @@ def test_review_matches_shared_request_and_never_writes(tmp_path, monkeypatch):
             errors.seek(0)
             assert "fictional-private-marker" not in errors.read()
         finally:
-            if process.poll() is None:
-                process.kill()
-                process.wait(timeout=10)
+            with ExitStack() as cleanup:
+                cleanup.callback(process.stdout.close)
+                cleanup.callback(process.stdin.close)
+                if process.poll() is None:
+                    process.kill()
+                    process.wait(timeout=10)
     assert {name: (tmp_path / name).read_bytes() for name in before} == before
 
 

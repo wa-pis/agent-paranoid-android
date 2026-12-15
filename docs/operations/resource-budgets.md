@@ -153,8 +153,10 @@ same spec and seed remains deterministic.
 ## Interrupted Publication
 
 Folder and review bundles use an atomic directory rename. If publication is
-interrupted after that rename but before the caller receives success, the new
-destination is removed. Single-entity publication may update several files in
+interrupted after that rename, the new destination is removed only while it
+retains the original staging identity. Scalable completed-progress callbacks
+run after successful publication; their errors retain the committed output.
+Single-entity publication may update several files in
 an existing directory; it keeps temporary backups and rolls every moved file
 back, restoring replaced files while leaving unrelated files untouched. It
 publishes `generation_manifest.json` last and reports completion only after

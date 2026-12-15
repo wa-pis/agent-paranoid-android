@@ -23,8 +23,9 @@ def _compose_activation_patches(root: Path, destination: Path) -> None:
     ])
     patches.append(root / "openspec/changes/archive/2026-12-11-extract-workspace-path-policy/public-contract-overlay.patch")
     patches.append(root / "openspec/changes/archive/2026-12-11-inject-session-budget-factory/public-contract-overlay.patch")
-    # Keep historical registration patches immutable. Unwind this later parser
-    # correction first, then reapply it after the complete historical sequence.
+    # Keep historical registration patches unchanged when correcting their docs.
+    patches.append(root / "tests/fixtures/activation/cli-inventory-overlay.patch")
+    # Unwind the later parser correction first, then reapply it last.
     patches.append(root / "tests/fixtures/activation/cli-runtime-flags-overlay.patch")
     # Handle both Git-style and unified patches, including newly created files.
     targets = {line[6:] for patch in patches for line in patch.read_text().splitlines()

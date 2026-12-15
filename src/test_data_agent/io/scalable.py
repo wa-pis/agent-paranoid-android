@@ -21,7 +21,7 @@ from test_data_agent.validation.relationship_validator import RelationshipMetric
 from test_data_agent.generation.scalable import RowTask, RowBatch, check_scalable_spec, generate_task, resident_high_water_bytes
 from test_data_agent.io.artifacts import write_dataset_spec_artifact, write_dataset_profile_artifact, write_dataset_validation_report, write_generation_manifest, write_json_artifact
 from test_data_agent.io.csv_encoding import encode_csv_cell
-from test_data_agent.io.path_policy import make_staging_directory, discard_staging_directory, publish_directory
+from test_data_agent.io.path_policy import make_staging_directory, discard_staging_directory, path_identity, publish_directory, remove_tree_if_identity
 from test_data_agent.io.writers import safe_entity_artifact_path, typed_parquet_table, json_decimal
 from test_data_agent.validation.reconciliation import DatasetValidationReport, ValidationSection, ValidationUtilityEvidence
 from test_data_agent.core.fingerprints import model_fingerprint
@@ -114,6 +114,7 @@ def generate_scalable_bundle(
     started = time.monotonic()
     enforce_output_capacity(output_folder.parent)
     stage = make_staging_directory(output_folder)
+    stage_identity = path_identity(stage)
     counts: dict[str, int] = {}
     peak_workers = 0
     actual_bytes = 0
@@ -236,7 +237,14 @@ def generate_scalable_bundle(
         if size > min(policy.max_output_bytes, policy.max_temporary_bytes):
             raise GenerationLimitError("bundle exceeds output or temporary-disk policy")
         budget.check("scalable publication")
-        publish_directory(stage, output_folder, overwrite=overwrite)
+        try:
+            publish_directory(stage, output_folder, overwrite=overwrite)
+        except BaseException:
+            # A failed parent fsync can follow the no-overwrite rename.
+            # Overwrite owns its rollback; completed notifications are post-commit.
+            if not overwrite:
+                remove_tree_if_identity(output_folder, stage_identity)
+            raise
         if progress is not None:
             progress(GenerationProgress(spec_sha256=fingerprint, phase='completed', rows_completed=total_rows,
                 rows_total=total_rows, elapsed_seconds=time.monotonic()-started,
