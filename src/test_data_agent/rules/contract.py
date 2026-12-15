@@ -22,6 +22,10 @@ from test_data_agent.rules.expressions import (
 from test_data_agent.rules.models import (
     AggregateFormulaRule,
     BusinessRules,
+    FieldRule,
+    RowRule,
+    CrossTableRule,
+    ScenarioRule,
     ConditionalAllowedValuesRule,
     ConditionalRequiredRule,
     ForeignKeyRule,
@@ -48,7 +52,17 @@ def validate_business_rules_for_spec(
         estimate_business_rule_evaluations(rules, spec)
     )
 
-    for field_rule in rules.field_rules:
+    _validate_field_rules(rules.field_rules, entities)
+    _validate_row_rules(rules.row_rules, entities)
+    _validate_cross_table_rules(rules.cross_table_rules, entities)
+    _validate_scenarios(rules.scenarios, entities)
+
+
+def _validate_field_rules(
+    field_rules: list[FieldRule],
+    entities: dict[str, EntitySpec],
+) -> None:
+    for field_rule in field_rules:
         field = _require_field(entities, field_rule.table, field_rule.field)
         _validate_literals(
             [value for value in (field_rule.min_value, field_rule.max_value) if value is not None],
@@ -71,7 +85,12 @@ def validate_business_rules_for_spec(
                 f"{field_rule.table}.{field_rule.field}"
             )
 
-    for row_rule in rules.row_rules:
+
+def _validate_row_rules(
+    row_rules: list[RowRule],
+    entities: dict[str, EntitySpec],
+) -> None:
+    for row_rule in row_rules:
         entity = _require_entity(entities, row_rule.table)
         if isinstance(row_rule, ConditionalRequiredRule):
             condition_field = _require_field(
@@ -147,7 +166,12 @@ def validate_business_rules_for_spec(
                 decimal_shape=False,
             )
 
-    for cross_table_rule in rules.cross_table_rules:
+
+def _validate_cross_table_rules(
+    cross_table_rules: list[CrossTableRule],
+    entities: dict[str, EntitySpec],
+) -> None:
+    for cross_table_rule in cross_table_rules:
         if isinstance(cross_table_rule, ForeignKeyRule):
             _require_field(
                 entities,
@@ -191,8 +215,13 @@ def validate_business_rules_for_spec(
                         f"{cross_table_rule.table}.{field_name}"
                     )
 
+
+def _validate_scenarios(
+    scenarios: list[ScenarioRule],
+    entities: dict[str, EntitySpec],
+) -> None:
     scenario_names: set[str] = set()
-    for scenario in rules.scenarios:
+    for scenario in scenarios:
         if scenario.name in scenario_names:
             raise BusinessRuleContractError(
                 f"duplicate business-rule scenario: {scenario.name!r}"
@@ -203,7 +232,6 @@ def validate_business_rules_for_spec(
             for field_name, value in field_values.items():
                 field = _require_field(entities, table, field_name)
                 _validate_literals([value], field, f"{table}.{field_name} scenario value")
-
 
 def validate_business_rule_literals(rules: BusinessRules) -> None:
     validate_conditional_formula_writers(rules.row_rules)

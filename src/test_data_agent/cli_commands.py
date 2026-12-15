@@ -40,7 +40,12 @@ from test_data_agent.io import (
     write_generation_summary,
 )
 from test_data_agent.rules.business_config import apply_and_validate_business_rules_from_path, load_business_rules, make_business_rules_applier
-from test_data_agent.io.workflows import ensure_input_outside_output_folder, ensure_paths_distinct, ensure_rules_distinct_from_single_entity_output
+from test_data_agent.io.workflows import (
+    BusinessRulesApplier as DatasetBusinessRulesApplier,
+    ensure_input_outside_output_folder,
+    ensure_paths_distinct,
+    ensure_rules_distinct_from_single_entity_output,
+)
 from test_data_agent.io.transformation_source import (
     prepare_csv_review_from_paths, trace_csv_review_request,
 )
@@ -68,34 +73,7 @@ def run_dataset_command(
 ) -> int | None:
     """Run one dataset command, or return ``None`` when it is not dataset-owned."""
 
-    has_business_rules = business_rules_applier is not None or getattr(args, "business_rules", None) is not None
-    business_rules_applier = business_rules_applier or apply_business_rules_from_args
-    rules_path = getattr(args, "business_rules", None)
-    output = getattr(args, "output", None)
-    if rules_path is not None and output is not None:
-        ensure_paths_distinct(rules_path, output)
-        if args.command == "generate-from-csv":
-            ensure_rules_distinct_from_single_entity_output(
-                rules_path, output, profile_artifact_name="csv_profile.json",
-            )
-        elif (
-            args.command == "generate" and args.profile is None
-            or args.command in {"generate-from-example", "generate-from-csv-folder"}
-        ):
-            ensure_input_outside_output_folder(rules_path, output)
-
-    def apply_rules(
-        rows_by_entity: dict[str, list[dict[str, Any]]],
-        seed: int,
-        spec: DatasetSpec | None,
-    ) -> Any | None:
-        return business_rules_applier(rows_by_entity, args, seed, spec)
-
-    configured_applier = (
-        make_business_rules_applier(load_business_rules(args.business_rules))
-        if args.command in {"generate", "generate-from-csv"} and getattr(args, "business_rules", None) is not None
-        else apply_rules if has_business_rules else None
-    )
+    configured_applier = _prepare_dataset_business_rules(args, business_rules_applier)
 
     if args.command == "estimate-capacity":
         from test_data_agent.io.capacity import estimate_dataset_capacity
@@ -127,6 +105,75 @@ def run_dataset_command(
     if args.command == "export-postgres-sql":
         return export_postgres_sql_command(args)
 
+    profile_result = _run_profile_command(args)
+    if profile_result is not None:
+        return profile_result
+    transformation_result = _run_transformation_command(args)
+    if transformation_result is not None:
+        return transformation_result
+
+    if args.command == "generate-from-csv":
+        return generate_dataset_from_csv_command(
+            args,
+            business_rules_applier=configured_applier,
+        )
+
+    if args.command == "validate":
+        report = validate_dataset_artifacts(
+            args.spec,
+            args.rows,
+            output_path=args.output,
+            overwrite=args.overwrite,
+            business_rules_path=getattr(args, "business_rules", None),
+        )
+        return write_validation_result(report, args.output)
+
+    if args.command in {"generate-from-example", "generate-from-csv-folder"}:
+        return generate_dataset_from_example_command(args)
+
+    return None
+
+
+def _prepare_dataset_business_rules(
+    args: argparse.Namespace,
+    business_rules_applier: BusinessRulesApplier | None,
+) -> DatasetBusinessRulesApplier | None:
+    """Retain shared path preflight before dispatch and bind the CLI callback."""
+
+    has_business_rules = business_rules_applier is not None or getattr(args, "business_rules", None) is not None
+    business_rules_applier = business_rules_applier or apply_business_rules_from_args
+    rules_path = getattr(args, "business_rules", None)
+    output = getattr(args, "output", None)
+    if rules_path is not None and output is not None:
+        ensure_paths_distinct(rules_path, output)
+        if args.command == "generate-from-csv":
+            ensure_rules_distinct_from_single_entity_output(
+                rules_path, output, profile_artifact_name="csv_profile.json",
+            )
+        elif (
+            args.command == "generate" and args.profile is None
+            or args.command in {"generate-from-example", "generate-from-csv-folder"}
+        ):
+            ensure_input_outside_output_folder(rules_path, output)
+
+    def apply_rules(
+        rows_by_entity: dict[str, list[dict[str, Any]]],
+        seed: int,
+        spec: DatasetSpec | None,
+    ) -> Any | None:
+        return business_rules_applier(rows_by_entity, args, seed, spec)
+
+    configured_applier = (
+        make_business_rules_applier(load_business_rules(args.business_rules))
+        if args.command in {"generate", "generate-from-csv"} and getattr(args, "business_rules", None) is not None
+        else apply_rules if has_business_rules else None
+    )
+    return configured_applier
+
+
+def _run_profile_command(args: argparse.Namespace) -> int | None:
+    """Resolve optional profiling dependencies only for their owning command."""
+
     if args.command in {"profile-example", "profile-csv-folder"}:
         return profile_example_command(args)
 
@@ -139,6 +186,43 @@ def run_dataset_command(
 
     if args.command == "profile-csv":
         return profile_csv_command(args)
+
+    if args.command == "profile-parquet":
+        from test_data_agent.io.commands import profile_parquet_command
+        DEFAULT_CLI_DEPENDENCY_RESOLVER.require_module(
+            "pyarrow", extra="parquet", purpose="Parquet profiling",
+        )
+        return profile_parquet_command(args)
+
+    if args.command == "profile-postgres":
+        driver = DEFAULT_CLI_DEPENDENCY_RESOLVER.require_module(
+            "psycopg",
+            extra="postgres",
+            purpose="PostgreSQL profiling",
+        )
+        return profile_postgres_command(args, driver=driver)
+
+    if args.command == "profile-query":
+        adapter = str(args.adapter)
+        extra = "postgres" if adapter == "postgres" else "trino"
+        DEFAULT_CLI_DEPENDENCY_RESOLVER.require_module(
+            "sqlglot",
+            extra=extra,
+            purpose="SQL query source profiling",
+        )
+        driver_module = "psycopg" if adapter == "postgres" else "trino"
+        driver = DEFAULT_CLI_DEPENDENCY_RESOLVER.require_module(
+            driver_module,
+            extra=extra,
+            purpose="SQL query source profiling",
+        )
+        return profile_query_command(args, driver=driver)
+
+    return None
+
+
+def _run_transformation_command(args: argparse.Namespace) -> int | None:
+    """Route existing transformation handlers and bounded local review requests."""
 
     if args.command == "transform-execute":
         from test_data_agent.cli_transformation_candidate import _execute_candidate_namespace
@@ -190,56 +274,6 @@ def run_dataset_command(
             ))
         print(json.dumps(result, ensure_ascii=True, indent=2))
         return 0
-
-    if args.command == "profile-parquet":
-        from test_data_agent.io.commands import profile_parquet_command
-        DEFAULT_CLI_DEPENDENCY_RESOLVER.require_module(
-            "pyarrow", extra="parquet", purpose="Parquet profiling",
-        )
-        return profile_parquet_command(args)
-
-    if args.command == "profile-postgres":
-        driver = DEFAULT_CLI_DEPENDENCY_RESOLVER.require_module(
-            "psycopg",
-            extra="postgres",
-            purpose="PostgreSQL profiling",
-        )
-        return profile_postgres_command(args, driver=driver)
-
-    if args.command == "profile-query":
-        adapter = str(args.adapter)
-        extra = "postgres" if adapter == "postgres" else "trino"
-        DEFAULT_CLI_DEPENDENCY_RESOLVER.require_module(
-            "sqlglot",
-            extra=extra,
-            purpose="SQL query source profiling",
-        )
-        driver_module = "psycopg" if adapter == "postgres" else "trino"
-        driver = DEFAULT_CLI_DEPENDENCY_RESOLVER.require_module(
-            driver_module,
-            extra=extra,
-            purpose="SQL query source profiling",
-        )
-        return profile_query_command(args, driver=driver)
-
-    if args.command == "generate-from-csv":
-        return generate_dataset_from_csv_command(
-            args,
-            business_rules_applier=configured_applier,
-        )
-
-    if args.command == "validate":
-        report = validate_dataset_artifacts(
-            args.spec,
-            args.rows,
-            output_path=args.output,
-            overwrite=args.overwrite,
-            business_rules_path=getattr(args, "business_rules", None),
-        )
-        return write_validation_result(report, args.output)
-
-    if args.command in {"generate-from-example", "generate-from-csv-folder"}:
-        return generate_dataset_from_example_command(args)
 
     return None
 

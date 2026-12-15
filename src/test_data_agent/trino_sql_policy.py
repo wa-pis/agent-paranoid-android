@@ -179,14 +179,6 @@ def parse_select_ast(sql: str) -> exp.Expression:
     return tree
 
 
-def consume_projected_column_work(sql: str) -> None:
-    """Charge every explicit SELECT projection before database access."""
-    budget = current_query_work_budget()
-    if budget is None:
-        return
-
-    _consume_projected_columns(parse_trino_statements(sql), budget)
-
 
 def consume_query_execution_work(
     sql: str,

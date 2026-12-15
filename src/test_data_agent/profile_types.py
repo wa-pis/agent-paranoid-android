@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 from enum import StrEnum
-from typing import Any
 
 
 class ProfileDataType(StrEnum):
@@ -44,19 +43,3 @@ def coerce_profile_type(raw_type: str) -> ProfileDataType:
     if "uuid" in type_name:
         return ProfileDataType.UUID
     return ProfileDataType.STRING
-
-
-def infer_profile_data_type(column: dict[str, Any]) -> ProfileDataType:
-    semantic_type = str(column.get("semantic_type", "")).lower()
-    if semantic_type in {"email", "phone", "name", "address"}:
-        return ProfileDataType(semantic_type)
-    name = str(column.get("name", "")).lower()
-    if "email" in name or "mail" in name:
-        return ProfileDataType.EMAIL
-    if "phone" in name:
-        return ProfileDataType.PHONE
-    if "address" in name:
-        return ProfileDataType.ADDRESS
-    if name in {"name", "full_name"} or name.endswith("_name"):
-        return ProfileDataType.NAME
-    return coerce_profile_type(str(column.get("data_type", "string")))

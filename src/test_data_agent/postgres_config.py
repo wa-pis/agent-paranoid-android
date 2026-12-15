@@ -6,7 +6,9 @@ import os
 import re
 from collections.abc import Callable
 from dataclasses import dataclass, field, replace
-from urllib.parse import parse_qsl, unquote, urlsplit
+from urllib.parse import unquote, urlsplit
+
+from test_data_agent._jdbc import unique_jdbc_properties, validate_jdbc_url_text
 
 
 DEFAULT_POSTGRES_PORT = 5432
@@ -193,7 +195,7 @@ def parse_postgres_jdbc_url(value: str) -> PostgresJdbcEndpoint:
     """Parse a credential-free PostgreSQL JDBC-style endpoint."""
 
     try:
-        _validate_jdbc_url_text(value)
+        validate_jdbc_url_text(value, MAX_JDBC_URL_BYTES)
         if not value.startswith("jdbc:postgresql://"):
             raise ValueError
         parsed = urlsplit(value.removeprefix("jdbc:"))
@@ -210,7 +212,7 @@ def parse_postgres_jdbc_url(value: str) -> PostgresJdbcEndpoint:
         host = parsed.hostname
         port = parsed.port
         database = _single_jdbc_path_component(parsed.path)
-        properties = _unique_jdbc_properties(parsed.query)
+        properties = unique_jdbc_properties(parsed.query)
         if set(properties) - {"sslmode"}:
             raise ValueError
         sslmode = properties.get("sslmode")
@@ -405,48 +407,12 @@ def _resolved_text_env(
     return value
 
 
-def _validate_jdbc_url_text(value: str) -> None:
-    if (
-        not value
-        or len(value.encode("utf-8")) > MAX_JDBC_URL_BYTES
-        or value != value.strip()
-        or any(character in value for character in "\r\n\t\\")
-    ):
-        raise ValueError
-    index = 0
-    while index < len(value):
-        if value[index] == "%":
-            if index + 2 >= len(value) or not re.fullmatch(
-                r"[0-9A-Fa-f]{2}", value[index + 1 : index + 3]
-            ):
-                raise ValueError
-            index += 3
-            continue
-        index += 1
-
 
 def _single_jdbc_path_component(path: str) -> str:
     if not path.startswith("/") or path.count("/") != 1 or len(path) == 1:
         raise ValueError
     return unquote(path[1:], errors="strict")
 
-
-def _unique_jdbc_properties(query: str) -> dict[str, str]:
-    if not query:
-        return {}
-    pairs = parse_qsl(
-        query,
-        keep_blank_values=True,
-        strict_parsing=True,
-        encoding="utf-8",
-        errors="strict",
-    )
-    properties: dict[str, str] = {}
-    for name, value in pairs:
-        if name in properties:
-            raise ValueError
-        properties[name] = value
-    return properties
 
 
 def _optional_env_name(name: str) -> str | None:

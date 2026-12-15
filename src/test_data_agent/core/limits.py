@@ -348,9 +348,6 @@ def _json_row_values(row: Any) -> list[Any]:
     return [row]
 
 
-def configure_csv_field_limit(csv_module: Any) -> None:
-    csv_module.field_size_limit(max_input_cell_chars())
-
 
 def read_limited_text(
     path: Path,

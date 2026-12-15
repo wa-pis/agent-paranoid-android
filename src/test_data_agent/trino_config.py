@@ -8,7 +8,9 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 from enum import StrEnum
 from typing import TYPE_CHECKING
-from urllib.parse import parse_qsl, unquote, urlsplit
+from urllib.parse import unquote, urlsplit
+
+from test_data_agent._jdbc import unique_jdbc_properties, validate_jdbc_url_text
 
 if TYPE_CHECKING:
     from test_data_agent.trino_auth import TrinoAuthConfig
@@ -260,7 +262,7 @@ def parse_trino_jdbc_url(value: str) -> TrinoJdbcEndpoint:
     """Parse a credential-free Trino JDBC-style endpoint."""
 
     try:
-        _validate_jdbc_url_text(value)
+        validate_jdbc_url_text(value, MAX_JDBC_URL_BYTES)
         if not value.startswith("jdbc:trino://"):
             raise ValueError
         parsed = urlsplit(value.removeprefix("jdbc:"))
@@ -277,7 +279,7 @@ def parse_trino_jdbc_url(value: str) -> TrinoJdbcEndpoint:
         host = parsed.hostname
         port = parsed.port
         catalog, schema = _trino_jdbc_path(parsed.path)
-        properties = _unique_jdbc_properties(parsed.query)
+        properties = unique_jdbc_properties(parsed.query)
         if set(properties) - {"SSL"}:
             raise ValueError
         ssl_value = properties.get("SSL")
@@ -414,25 +416,6 @@ def _resolved_optional_text_env(name: str, jdbc_value: str | None) -> str | None
     return value
 
 
-def _validate_jdbc_url_text(value: str) -> None:
-    if (
-        not value
-        or len(value.encode("utf-8")) > MAX_JDBC_URL_BYTES
-        or value != value.strip()
-        or any(character in value for character in "\r\n\t\\")
-    ):
-        raise ValueError
-    index = 0
-    while index < len(value):
-        if value[index] == "%":
-            if index + 2 >= len(value) or not re.fullmatch(
-                r"[0-9A-Fa-f]{2}", value[index + 1 : index + 3]
-            ):
-                raise ValueError
-            index += 3
-            continue
-        index += 1
-
 
 def _trino_jdbc_path(path: str) -> tuple[str | None, str | None]:
     if path in {"", "/"}:
@@ -445,23 +428,6 @@ def _trino_jdbc_path(path: str) -> tuple[str | None, str | None]:
     decoded = [unquote(part, errors="strict") for part in parts]
     return decoded[0], decoded[1] if len(decoded) == 2 else None
 
-
-def _unique_jdbc_properties(query: str) -> dict[str, str]:
-    if not query:
-        return {}
-    pairs = parse_qsl(
-        query,
-        keep_blank_values=True,
-        strict_parsing=True,
-        encoding="utf-8",
-        errors="strict",
-    )
-    properties: dict[str, str] = {}
-    for name, value in pairs:
-        if name in properties:
-            raise ValueError
-        properties[name] = value
-    return properties
 
 
 _DATABASE_IDENTIFIER_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")

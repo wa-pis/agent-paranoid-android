@@ -636,9 +636,6 @@ def _numeric_storage_type(
     return "integer" if all_integer else "float" if all_float else None
 
 
-def infer_semantic_type(name: str, values: list[str], *, max_chars: int | None = None) -> str | None:
-    return _column_semantic_evidence(values, max_chars=max_chars).resolve(name)
-
 
 def infer_data_type(name: str, values: list[str], semantic_type: str | None) -> ProfileDataType:
     if semantic_type in {"email", "phone", "name", "address"}:

@@ -97,3 +97,20 @@ inputs and the published 1.7.0rc3 package. The
 explains which shipped requirements were integrated and why the original
 historical deltas were retained. External feedback intake, historical Trino
 configuration and bounded-profile provenance remain active.
+
+## 2026-12-15 corrective-change reconciliation
+
+Archived `rollback-scalable-publication`,
+`redact-abbreviated-transformation-flags` and
+`reject-aliased-relational-key-cells` after the reviewed exact heads, successful
+remote CI and ordinary merges in PRs #753–755 were verified. The complete three
+requirements and thirteen scenarios already match canonical baselines; no
+duplicate amendment is needed. Original proposal/tasks/delta bytes and all
+historical activation patches remain unchanged. Separate archive dispositions
+record current closure while preserving the original unchecked checkpoint text.
+
+The [reconciliation and byte manifest](development/corrective-boundary-archive-review.md)
+retain exact source identities and distinguish AI technical review from human
+acceptance. Other evidence gaps and the separate local refactor proposals remain
+open; this archival step grants no new activation, approval, source authority,
+release or delivery permission.

@@ -308,10 +308,6 @@ def apply_aggregate_mapping_constraints(
                                                      skip_invalid=spec.generation_settings.mode in {"negative", "mixed"}):
             parent[constraint.fields[0]] = value
 
-def normalize_number(value: float) -> int | float:
-    rounded = round(value, 6)
-    return int(rounded) if float(rounded).is_integer() else rounded
-
 
 def default_value_for_field(field: FieldSpec) -> Any:
     distribution = field.typed_distribution
