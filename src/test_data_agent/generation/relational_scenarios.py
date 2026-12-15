@@ -101,6 +101,7 @@ def apply_prepared_relational_scenarios(
     }
     preview: dict[str, list[dict[str, Any]]] = {}
     saved: list[tuple[dict[str, Any], str, Any, dict[str, Any]]] = []
+    seen_key_cells: set[tuple[int, str]] = set()
     cells = payload = 0
     for entity in budget.iter_rule_work(spec.entities):
         if len(rows[entity.name]) != entity.row_count:
@@ -133,6 +134,12 @@ def apply_prepared_relational_scenarios(
                 payload += 128 + len(name.encode()) + (len(value.encode()) if type(value) is str else 8192 if type(value) is int else 4)
                 enforce_input_cell_count(cells, label="relational key preview")
                 enforce_output_payload_size(payload, label="relational key preview")
+                # Independent preview assignments must address distinct mutable
+                # cells when committed back to the caller's row dictionaries.
+                identity = (id(row), name)
+                if identity in seen_key_cells:
+                    raise RelationalScenarioError("relational scenario requires independent generated key cells")
+                seen_key_cells.add(identity)
                 projected[name] = value
                 saved.append((row, name, value, projected))
             preview[entity.name].append(projected)

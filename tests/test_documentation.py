@@ -499,6 +499,7 @@ def test_completed_openspec_changes_are_archived_and_baselined() -> None:
         "project-evidence-and-onboarding",
         "rollback-scalable-publication",
         "redact-abbreviated-transformation-flags",
+        "reject-aliased-relational-key-cells",
     } == active
 
     for change_id, capability in (

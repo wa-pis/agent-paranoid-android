@@ -206,6 +206,14 @@ compatible business rules, schema and privacy remain mandatory. Writers reconcil
 the actual final rows again; disabling optional validation settings cannot bypass
 these checks for a spec with explicit scenarios.
 
+The development correction for in-memory scenario allocation rejects repeated
+references to the same projected mutable key cell before changing caller rows.
+Cell identity combines the original dictionary identity and field name, including
+overlaps across entities. Separate dictionaries with equal values and shared
+dictionaries with disjoint projected fields remain compatible. Omitted scenarios
+retain legacy behavior. Ordinary generation creates distinct row dictionaries,
+and the mandatory writer reconciliation above remains enforced.
+
 The validation report adds `relational_scenarios` with effective `spec_sha256`,
 resolved `sizes_sha256`, aggregate `expectations_met`, and count-only observations:
 requested/observed orphans, requested/observed fan-out, eligible and null children.

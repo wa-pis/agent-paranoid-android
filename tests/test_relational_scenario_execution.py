@@ -175,3 +175,94 @@ def test_rejected_duplicate_relationship_does_not_select_scenario_cardinality():
     assert evidence[0].expectations_met
     assert [sum(child["parent_key"] == parent["key"] for child in data["children"])
             for parent in data["parents"]] == [1, 2, 3]
+
+
+def _apply_through_entry(data, source, declarations, entry):
+    source.relational_scenarios = declarations
+    budget = GenerationBudget(max_seconds=2)
+    if entry == "public_solver":
+        from test_data_agent import solve_constraints
+        solve_constraints(data, source, 7, budget=budget)
+    else:
+        execute(data, source, declarations, budget=budget)
+
+
+@pytest.mark.parametrize("entry", ["allocator", "public_solver"])
+@pytest.mark.parametrize("alias", ["within_entity", "across_entities"])
+def test_repeated_mutable_key_cell_rejects_before_any_mutation(entry, alias):
+    source = spec()
+    data = rows()
+    declaration = scenario(fanout_counts=(1, 2, 3))
+    if alias == "within_entity":
+        data["children"] = [data["children"][0]] * 6
+    else:
+        from test_data_agent.core.dataset import DatasetSpec
+        payload = source.model_dump(mode="json")
+        payload["entities"][1]["fields"][0]["name"] = "key"
+        payload["relationships"][0]["child_field"] = "key"
+        source = DatasetSpec.model_validate(payload)
+        declaration = declaration.model_copy(update={"child_field": "key"})
+        data["children"] = [{"key": 200 + index} for index in range(6)]
+        data["children"][0] = data["parents"][0]
+    before = deepcopy(data)
+    identities = {name: [id(row) for row in table] for name, table in data.items()}
+
+    with pytest.raises(RelationalScenarioError) as error:
+        _apply_through_entry(data, source, [declaration], entry)
+
+    assert str(error.value) == "relational scenario requires independent generated key cells"
+    assert data == before
+    assert {name: [id(row) for row in table] for name, table in data.items()} == identities
+
+
+@pytest.mark.parametrize("entry", ["allocator", "public_solver"])
+def test_equal_values_in_distinct_rows_keep_exact_scenario_counts(entry):
+    from test_data_agent.validation.relational_scenarios import inspect_relational_scenarios
+    source = spec()
+    data = rows()
+    data["children"] = [{"parent_key": 200} for _ in range(6)]
+    declaration = scenario(fanout_counts=(1, 2, 3))
+
+    _apply_through_entry(data, source, [declaration], entry)
+
+    evidence = inspect_relational_scenarios(data, source, (declaration,),
+                                           budget=GenerationBudget(max_seconds=2))
+    assert evidence.expectations_met
+    assert evidence.observations[0].observed_fanout_counts == (1, 2, 3)
+
+
+@pytest.mark.parametrize("entry", ["allocator", "public_solver"])
+def test_shared_row_with_disjoint_projected_fields_remains_supported(entry):
+    from test_data_agent.validation.relational_scenarios import inspect_relational_scenarios
+    source = spec()
+    data = rows()
+    data["parents"][0]["parent_key"] = data["children"][0]["parent_key"]
+    data["children"][0] = data["parents"][0]
+    parent_keys = [row["key"] for row in data["parents"]]
+    declaration = scenario(fanout_counts=(1, 2, 3))
+
+    _apply_through_entry(data, source, [declaration], entry)
+
+    assert data["children"][0] is data["parents"][0]
+    assert [row["key"] for row in data["parents"]] == parent_keys
+    evidence = inspect_relational_scenarios(data, source, (declaration,),
+                                           budget=GenerationBudget(max_seconds=2))
+    assert evidence.expectations_met
+    assert evidence.observations[0].observed_fanout_counts == (1, 2, 3)
+
+
+@pytest.mark.parametrize("entry", ["allocator", "public_solver"])
+def test_no_scenario_keeps_legacy_alias_behavior(entry):
+    source = spec()
+    data = rows()
+    data["children"] = [data["children"][0]] * 6
+    before = deepcopy(data)
+
+    _apply_through_entry(data, source, [], entry)
+
+    if entry == "allocator":
+        assert data == before
+    else:
+        assert all(row["parent_key"] in {parent["key"] for parent in data["parents"]}
+                   for row in data["children"])
+    assert all(row is data["children"][0] for row in data["children"])
