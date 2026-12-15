@@ -498,6 +498,7 @@ def test_completed_openspec_changes_are_archived_and_baselined() -> None:
         "port-local-improvements-1-7-1",
         "project-evidence-and-onboarding",
         "rollback-scalable-publication",
+        "redact-abbreviated-transformation-flags",
     } == active
 
     for change_id, capability in (

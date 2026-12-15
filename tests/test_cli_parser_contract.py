@@ -161,3 +161,155 @@ def test_cli_aliases_reach_dispatch(
     assert len(parsed) == 1
     assert parsed[0].command == alias
     assert alias in load_contract()["aliases"]
+
+
+@pytest.mark.parametrize("flag", ["--debug", "--deb", "--d", "--json", "--js", "--j"])
+@pytest.mark.parametrize("command", ["transform-execute", "transform-approve", "transform-batch"])
+def test_transformation_parser_redacts_rejected_values_with_runtime_flags(
+    flag: str, command: str, capsys,
+) -> None:
+    marker = "fictional-private-argument-marker"
+    arguments = [flag, command]
+    if command == "transform-batch":
+        # The outer parser rejects an unknown flag before handing off an operation.
+        arguments.append(f"--{marker}")
+    else:
+        arguments.extend([
+            "fictional.csv", "fictional.yaml", "fictional-destination",
+            "--snapshot-sha256", "0" * 64, "--max-output-bytes", marker,
+        ])
+
+    with pytest.raises(SystemExit) as exc_info:
+        cli_module.build_parser(arguments).parse_args(arguments)
+
+    output = capsys.readouterr()
+    assert exc_info.value.code == 2
+    assert marker not in output.out + output.err
+    if flag.startswith("--j"):
+        assert output.err == ""
+        document = json.loads(output.out)
+        assert document["error"]["code"] == "invalid_arguments"
+        assert document["error"]["message"] == "invalid transformation arguments"
+    else:
+        assert output.out == ""
+        assert "invalid transformation arguments" in output.err
+
+
+@pytest.mark.parametrize("position", ["before_command", "after_command", "after_arguments"])
+def test_abbreviated_json_preserves_transformation_parser_error_mode(position: str, capsys) -> None:
+    arguments = [
+        "transform-execute", "fictional.csv", "fictional.yaml", "fictional-destination",
+        "--snapshot-sha256", "0" * 64, "--max-output-bytes", "fictional-private-marker",
+    ]
+    arguments.insert({"before_command": 0, "after_command": 1,
+                      "after_arguments": len(arguments)}[position], "--jso")
+
+    with pytest.raises(SystemExit) as exc_info:
+        cli_module.build_parser(arguments).parse_args(arguments)
+
+    output = capsys.readouterr()
+    assert exc_info.value.code == 2
+    assert output.err == ""
+    assert json.loads(output.out)["error"]["message"] == "invalid transformation arguments"
+    assert "fictional-private-marker" not in output.out
+
+
+@pytest.mark.parametrize("flags", [["--j"], ["--debu"], ["--de", "--jso"], ["--js", "--d"]])
+def test_abbreviated_root_flags_reach_dispatch_without_execution(
+    flags: list[str], monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    parsed: list[argparse.Namespace] = []
+
+    def capture(args: argparse.Namespace) -> int:
+        parsed.append(args)
+        return 0
+
+    monkeypatch.setattr(cli_module, "run_command", capture)
+    assert cli_module.main([*flags, "examples"]) == 0
+    assert len(parsed) == 1
+    assert parsed[0].json_output is any(flag.startswith("--j") for flag in flags)
+    assert parsed[0].debug is any(flag.startswith("--d") for flag in flags)
+
+
+def test_subcommand_decimal_option_is_not_a_global_debug_abbreviation(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    parsed: list[argparse.Namespace] = []
+
+    def capture(args: argparse.Namespace) -> int:
+        parsed.append(args)
+        return 0
+
+    monkeypatch.setattr(cli_module, "run_command", capture)
+    assert cli_module.main(["infer-spec", "fictional-profile.json", "--dec", "fields.yaml",
+                            "--output", "fictional-spec.yaml"]) == 0
+    assert parsed[0].decimal_fields == Path("fields.yaml")
+    assert parsed[0].debug is False
+
+
+@pytest.mark.parametrize("literal", ["--json", "--js", "--debug", "--deb"])
+def test_delimited_runtime_prefix_is_a_positional_value_not_an_output_flag(
+    literal: str,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    parsed: list[argparse.Namespace] = []
+
+    def capture(args: argparse.Namespace) -> int:
+        parsed.append(args)
+        return 0
+
+    monkeypatch.setattr(cli_module, "run_command", capture)
+    assert cli_module.main(["infer-spec", "--output", "fictional-spec.yaml", "--", literal]) == 0
+    assert parsed[0].json_output is False
+    assert parsed[0].debug is False
+    assert parsed[0].profile == Path(literal)
+
+
+def test_transformation_name_as_a_source_does_not_select_transformation_errors(capsys) -> None:
+    arguments = ["profile-csv", "transform-execute", "--output", "fictional-profile.json",
+                 "--fictional-unknown-option"]
+    with pytest.raises(SystemExit) as exc_info:
+        cli_module.build_parser(arguments).parse_args(arguments)
+    output = capsys.readouterr()
+    assert exc_info.value.code == 2
+    assert "invalid transformation arguments" not in output.err
+    assert "--fictional-unknown-option" in output.err
+
+
+def test_json_prefix_is_unambiguous_across_public_parsers() -> None:
+    root = cli_module.build_parser([])
+    parsers = [root]
+    for action in root._actions:
+        if isinstance(action, argparse._SubParsersAction):
+            parsers.extend(set(action.choices.values()))
+    for parser in parsers:
+        json_options = {option for action in parser._actions
+                        for option in action.option_strings if option.startswith("--j")}
+        assert json_options == {"--json"}, parser.prog
+
+
+@pytest.mark.parametrize("prefix", ["--d", "--de"])
+def test_subcommand_ambiguous_runtime_prefix_stays_rejected(prefix: str, capsys) -> None:
+    arguments = ["infer-spec", "fictional.json", "--output", "fictional.yaml", prefix]
+    with pytest.raises(SystemExit) as exc_info:
+        cli_module.build_parser(arguments).parse_args(arguments)
+    output = capsys.readouterr()
+    assert exc_info.value.code == 2
+    assert "ambiguous option" in output.err
+
+
+def test_batch_dispatch_preserves_operation_arguments_without_execution(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from test_data_agent import cli_transformation_candidate
+
+    captured: list[tuple[list[str], bool]] = []
+
+    def capture(arguments: list[str], *, versioned_output: bool) -> int:
+        captured.append((arguments, versioned_output))
+        return 0
+
+    monkeypatch.setattr(cli_transformation_candidate, "_candidate_common_main", capture)
+    operation = ["review", "fictional-root", "fictional.yaml", "--js", "--max-review-bytes", "2048"]
+    assert cli_module.main(["--de", "--jso", "transform-batch", *operation]) == 0
+    assert captured == [(operation, True)]

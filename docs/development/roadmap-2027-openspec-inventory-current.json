@@ -74,6 +74,20 @@
       "disposition": "open-work-or-evidence"
     },
     {
+      "change": "redact-abbreviated-transformation-flags",
+      "completed": 6,
+      "open_tasks": [
+        "Complete independent review of the exact final SHA and remote CI.",
+        "Complete delivery after review and checks; retain draft status and await separate user merge authorization."
+      ],
+      "missing_documents": [],
+      "spec_files": [
+        "specs/selective-source-transformation/spec.md"
+      ],
+      "evidence_files": [],
+      "disposition": "open-work-or-evidence"
+    },
+    {
       "change": "rollback-scalable-publication",
       "completed": 6,
       "open_tasks": [

@@ -118,6 +118,15 @@ digest, provenance counts and output-budget metadata, not rows. The consumer
 uses `transformation_completed` inside the existing JSON `result` envelope;
 errors retain the existing `error` envelope and exit code.
 
+The development correction for runtime-flag routing preserves accepted
+unambiguous abbreviations of `--json` and `--debug`. Invalid arguments for
+`transform-execute`, `transform-approve` and `transform-batch` retain the fixed
+transformation diagnostic without reflecting rejected values; requesting JSON
+retains one versioned error document on stdout, no human stderr and exit code 2.
+Arguments after `--` keep their literal meaning, ambiguous abbreviations remain
+errors, and `transform-batch` operation arguments pass through unchanged. This
+parser correction adds no approval or execution authority.
+
 Preservation additionally requires a matching restricted local receipt.
 Explicit `substitute` and `replace_text` use one contract for all fields:
 mapped values may equal other source values, including sensitive permutations.
