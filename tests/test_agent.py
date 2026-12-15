@@ -237,8 +237,10 @@ def test_agent_approve_generates_safe_single_csv_bundle(tmp_path) -> None:
         reviewed_spec_sha256=planned.review.current_spec_sha256,
     )
 
-    rows = list(csv.DictReader((workspace / "generated" / "customers_agent.csv").open()))
-    source_rows = list(csv.DictReader(FIXTURE_CUSTOMERS.open()))
+    with (workspace / "generated" / "customers_agent.csv").open() as handle:
+        rows = list(csv.DictReader(handle))
+    with FIXTURE_CUSTOMERS.open() as handle:
+        source_rows = list(csv.DictReader(handle))
     profile_text = (workspace / "profile.json").read_text()
 
     assert result.summary["row_counts"] == {"customers_agent": 4}
