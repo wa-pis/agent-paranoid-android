@@ -74,6 +74,19 @@
       "disposition": "open-work-or-evidence"
     },
     {
+      "change": "rollback-scalable-publication",
+      "completed": 6,
+      "open_tasks": [
+        "Deliver the candidate only after applicable full checks, independent exact-head review, remote CI and separate maintainer merge authorization."
+      ],
+      "missing_documents": [],
+      "spec_files": [
+        "specs/dataset-capacity/spec.md"
+      ],
+      "evidence_files": [],
+      "disposition": "open-work-or-evidence"
+    },
+    {
       "change": "trino-authenticated-profiling",
       "completed": 7,
       "open_tasks": [

@@ -210,7 +210,7 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Release candidate / not stable</strong> · Package 1.8.2rc1
   <br>Package source a05609d476872f9cd2f40a85863e0317792df1f1
-  <br>Documentation f80ea6420b8419bf3aa3be186bc1fb66483a9188
+  <br>Documentation 6ae04cd7b86c9a2595797cd59f15a32797e8134d
   <br><a href="../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
 </aside>
 
@@ -355,8 +355,10 @@ the requested row count and rule complexity are expected. Retrying with the
 same spec and seed remains deterministic.</p>
 <h2 id="interrupted-publication">Interrupted Publication<a class="headerlink" href="#interrupted-publication" title="Permanent link">&para;</a></h2>
 <p>Folder and review bundles use an atomic directory rename. If publication is
-interrupted after that rename but before the caller receives success, the new
-destination is removed. Single-entity publication may update several files in
+interrupted after that rename, the new destination is removed only while it
+retains the original staging identity. Scalable completed-progress callbacks
+run after successful publication; their errors retain the committed output.
+Single-entity publication may update several files in
 an existing directory; it keeps temporary backups and rolls every moved file
 back, restoring replaced files while leaving unrelated files untouched. It
 publishes <code>generation_manifest.json</code> last and reports completion only after

@@ -209,7 +209,7 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Release candidate / not stable</strong> · Package 1.8.2rc1
   <br>Package source a05609d476872f9cd2f40a85863e0317792df1f1
-  <br>Documentation f80ea6420b8419bf3aa3be186bc1fb66483a9188
+  <br>Documentation 6ae04cd7b86c9a2595797cd59f15a32797e8134d
   <br><a href="../../../versions/stable/">Stable version selector</a> · <a href="../downloads/">Downloads</a>
 </aside>
 
@@ -1569,6 +1569,14 @@ test-data-agent validate out/large-parquet/dataset_spec.yaml out/large-parquet
 and retry with the same spec and seed in a new output directory. Use a smaller
 batch if the process reaches its memory budget. Hard termination can leave
 staging files. Check that generation has stopped before removing them.</p>
+<p>The development correction for failed no-overwrite scalable publication removes
+the destination after a publication exception only if it still has the original
+staging-directory identity. Once the filesystem failure is resolved, that cleaned
+path can be retried with the same spec and seed. A replacement directory or
+symlink and its target remain untouched. Existing overwrite rollback is retained;
+if publication succeeds and the completed-progress callback then raises, the
+committed output remains. Hard termination and power loss can still require
+separate recovery.</p>
 <p>For a review-first workspace, run <code>agent-status</code>. If it reports
 <code>recovery_required</code>, run <code>agent-recover</code> with the reviewed spec fingerprint
 to verify the published bundle and finish completion. See
