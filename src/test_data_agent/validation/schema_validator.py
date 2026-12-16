@@ -11,16 +11,30 @@ from test_data_agent.core.dataset import DatasetSpec
 from test_data_agent.core.decimal_units import value_matches_decimal
 from test_data_agent.core.distribution import DecimalRangeDistribution, StringPatternDistribution
 from test_data_agent.core.field import FieldType
+from test_data_agent.core.limits import GenerationBudget
 from test_data_agent.csv_profiler import parse_bool, parse_date_value, parse_datetime_value, parse_float, parse_int
 
 
-def validate_schema(rows_by_entity: dict[str, list[dict[str, Any]]], spec: DatasetSpec) -> list[str]:
+def validate_schema(
+    rows_by_entity: dict[str, list[dict[str, Any]]],
+    spec: DatasetSpec,
+    *,
+    budget: GenerationBudget | None = None,
+) -> list[str]:
+    """Check schema with the caller deadline, without charging rule-work units."""
+    budget = budget or GenerationBudget()
+    budget.check("schema validation")
     errors: list[str] = []
-    expected_entity_names = {entity.name for entity in spec.entities}
+    expected_entity_names: set[str] = set()
+    for entity in spec.entities:
+        budget.check("schema validation")
+        expected_entity_names.add(entity.name)
     unexpected_entity_names = sorted(set(rows_by_entity) - expected_entity_names)
     for entity_name in unexpected_entity_names:
+        budget.check("schema validation")
         errors.append(f"unexpected entity: {entity_name}")
     for entity in spec.entities:
+        budget.check("schema validation")
         rows = rows_by_entity.get(entity.name)
         if rows is None:
             errors.append(f"missing entity: {entity.name}")
@@ -29,9 +43,11 @@ def validate_schema(rows_by_entity: dict[str, list[dict[str, Any]]], spec: Datas
             errors.append(
                 f"{entity.name} row count mismatch: expected {entity.row_count}, got {len(rows)}"
             )
-        expected_fields = {field.name for field in entity.fields}
+        expected_fields: set[str] = set()
         field_checks = []
         for field in entity.fields:
+            budget.check("schema validation")
+            expected_fields.add(field.name)
             distribution = field.typed_distribution
             bounds = (
                 (distribution.min_length, distribution.max_length)
@@ -44,6 +60,7 @@ def validate_schema(rows_by_entity: dict[str, list[dict[str, Any]]], spec: Datas
         primary_key_checker: Callable[[Any], bool] | None = None
         primary_key_values: set[Any] = set()
         for row_index, row in enumerate(rows):
+            budget.check("schema validation")
             if not isinstance(row, Mapping):
                 errors.append(f"{entity.name}[{row_index}] row must be an object")
                 continue
@@ -51,6 +68,7 @@ def validate_schema(rows_by_entity: dict[str, list[dict[str, Any]]], spec: Datas
                 errors.append(f"{entity.name}[{row_index}] fields mismatch")
                 continue
             if primary_key is not None:
+                budget.check("schema validation")
                 primary_key_value = row.get(primary_key)
                 if primary_key_value in (None, ""):
                     errors.append(f"{entity.name}[{row_index}].{primary_key} is required")
@@ -67,6 +85,7 @@ def validate_schema(rows_by_entity: dict[str, list[dict[str, Any]]], spec: Datas
                     else:
                         primary_key_values.add(primary_key_value)
             for field_name, nullable, matches_type, bounds in field_checks:
+                budget.check("schema validation")
                 value = row.get(field_name)
                 if value in (None, ""):
                     if not nullable:
@@ -80,6 +99,7 @@ def validate_schema(rows_by_entity: dict[str, list[dict[str, Any]]], spec: Datas
                     errors.append(f"{entity.name}[{row_index}].{field_name} has wrong length")
                 if not matches_type(value):
                     errors.append(f"{entity.name}[{row_index}].{field_name} has wrong type")
+    budget.check("schema validation")
     return errors
 
 

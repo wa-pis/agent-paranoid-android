@@ -497,9 +497,7 @@ def test_completed_openspec_changes_are_archived_and_baselined() -> None:
         "trino-authenticated-profiling", "bounded-profile-statistics",
         "port-local-improvements-1-7-1",
         "project-evidence-and-onboarding",
-        "separate-application-preparation",
-        "decompose-transformation-execution",
-        "share-transformation-final-validation-budget",
+        "bound-schema-validation-deadlines",
     } == active
 
     for change_id, capability in (
@@ -1838,6 +1836,105 @@ def test_archived_corrective_changes_retain_complete_baseline_and_original_bytes
     }
     for entry in patches:
         assert hashlib.sha256((ROOT / entry["path"]).read_bytes()).hexdigest() == entry["sha256"]
+
+
+def test_archived_refactor_boundaries_retain_complete_baseline_and_original_bytes() -> None:
+    import hashlib
+
+    head = "46725c7b5cbec107499f90e9f7317496e883f677"
+    merge = "26bf4e65697aa08015ae33fe50a1282d464fee2f"
+    expected = set()
+    for change_id, capability in (
+        ("separate-application-preparation", "public-contracts"),
+        ("decompose-transformation-execution", "selective-source-transformation"),
+        ("share-transformation-final-validation-budget", "selective-source-transformation"),
+    ):
+        archived = ROOT / "openspec/changes/archive" / f"2026-12-16-{change_id}"
+        disposition = (archived / "disposition.md").read_text()
+        assert "# Disposition: Completed and baselined" in disposition
+        assert head in disposition and merge in disposition
+        assert "6359824341" in disposition
+        assert "historical" in disposition.lower()
+        # Preserve the implementation checkpoint and close its delivery gate in
+        # disposition rather than rewriting the original task/evidence bytes.
+        assert "- [ ]" in (archived / "tasks.md").read_text()
+        delta = (archived / "specs" / capability / "spec.md").read_text()
+        body = delta.split("## ADDED Requirements\n\n", 1)[1].strip()
+        assert body.count("### Requirement:") == 1
+        assert body.count("#### Scenario:") == 4
+        baseline = (ROOT / "openspec/specs" / capability / "spec.md").read_text()
+        assert baseline.count(body) == 1
+        expected.update(
+            f"openspec/changes/{change_id}/{name}"
+            for name in (
+                "proposal.md", "design.md", "tasks.md", "local-verification.md",
+                f"specs/{capability}/spec.md",
+            )
+        )
+
+    manifest = json.loads((ROOT / "docs/development/evidence/2027-refactor-archive-bytes.json").read_text())
+    assert manifest["source_commit"] == merge
+    assert len(manifest["files"]) == len(expected) == 15
+    assert {entry["previous_path"] for entry in manifest["files"]} == expected
+    for entry in manifest["files"]:
+        assert entry["archive_path"] == entry["previous_path"].replace(
+            "openspec/changes/", "openspec/changes/archive/2026-12-16-", 1
+        )
+        assert not (ROOT / entry["previous_path"]).exists()
+        assert hashlib.sha256((ROOT / entry["archive_path"]).read_bytes()).hexdigest() == entry["sha256"]
+    integrations = manifest["integrated_requirements"]
+    assert len(integrations) == 3
+    assert {entry["archive_path"] for entry in integrations} == {
+        path.replace("openspec/changes/", "openspec/changes/archive/2026-12-16-", 1)
+        for path in expected if "/specs/" in path
+    }
+    for entry in integrations:
+        delta = (ROOT / entry["archive_path"]).read_text()
+        body = delta.split("## ADDED Requirements\n\n", 1)[1].strip()
+        assert entry["requirement_count"] == 1
+        assert entry["scenario_count"] == 4
+        assert body.startswith(f"### Requirement: {entry['requirement']}\n")
+        assert hashlib.sha256(body.encode()).hexdigest() == entry["body_sha256"]
+        assert (ROOT / entry["baseline_path"]).read_text().count(body) == 1
+    patches = manifest["retained_activation_patches"]
+    previous = json.loads((ROOT / "docs/development/evidence/2027-corrective-archive-bytes.json").read_text())
+    assert patches == previous["retained_activation_patches"]
+    assert len(patches) == 14
+    for entry in patches:
+        assert hashlib.sha256((ROOT / entry["path"]).read_bytes()).hexdigest() == entry["sha256"]
+
+
+def test_refactor_delivery_manifest_retains_exact_review_and_successful_checks() -> None:
+    manifest = json.loads((ROOT / "docs/development/evidence/2027-refactor-delivery.json").read_text())
+    head = "46725c7b5cbec107499f90e9f7317496e883f677"
+    merge = "26bf4e65697aa08015ae33fe50a1282d464fee2f"
+    assert manifest["source_commit"] == merge
+    assert manifest["pr"]["number"] == 757
+    assert manifest["pr"]["head"] == head
+    assert manifest["pr"]["merge"] == merge
+    assert manifest["review"]["id"] == 6359824341
+    assert manifest["review"]["head"] == head
+    for snapshot, success, skipped in (("reviewed_head", 50, 5), ("merged_main", 51, 4)):
+        result = manifest["checks"][snapshot]
+        assert result["success"] == success
+        assert result["skipped"] == skipped
+        assert len(result["checks"]) == success + skipped
+        assert sum(check["conclusion"] == "success" for check in result["checks"]) == success
+        assert sum(check["conclusion"] == "skipped" for check in result["checks"]) == skipped
+    workflows = manifest["main_workflows"]
+    assert len(workflows) == 5
+    assert {workflow["name"] for workflow in workflows} == {
+        "CI", "Documentation", "Security", "Containers", "OpenSSF Scorecard",
+    }
+    assert all(
+        workflow["head"] == merge and workflow["event"] == "push"
+        and workflow["status"] == "completed" and workflow["conclusion"] == "success"
+        for workflow in workflows
+    )
+    statuses = manifest["head_external_statuses"]
+    assert len(statuses) == 1
+    assert statuses[0]["context"] == "docs/readthedocs.org:agent-paranoid-android"
+    assert statuses[0]["state"] == "success"
 
 
 def test_current_openspec_inventory_matches_remaining_active_changes() -> None:

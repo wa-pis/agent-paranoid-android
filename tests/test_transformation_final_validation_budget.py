@@ -288,3 +288,111 @@ def test_ample_budget_keeps_original_seed_row_count_and_complete_results(
     assert all(result.mapped_cells == (b"\0\0", b"\0\0") for result in results)
     assert all(result.provenance is not None and result.provenance.synthetic_cells == 4 for result in results)
     assert run(_WorkBudget()) == results
+
+
+@pytest.mark.parametrize("input_format", _FORMATS)
+@pytest.mark.parametrize("batch", [False, True])
+def test_final_synthesis_schema_uses_caller_deadline_before_more_type_checks(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, input_format: str, batch: bool,
+) -> None:
+    from test_data_agent.validation import schema_validator
+
+    destination = tmp_path / "unpublished" if input_format == "csv" and not batch else None
+    run = _execution(input_format, references=1, batch=batch, destination=destination)
+    budget = _WorkBudget()
+    final = executor.assert_generated_dataset_valid
+    schema = reconciliation.validate_schema
+    matches_integer = schema_validator._matches_integer
+    inside_final = False
+    observed: list[GenerationBudget | None] = []
+    type_checks: list[float] = []
+    failures: list[GenerationLimitError] = []
+
+    def observe_final(*args: Any, **kwargs: Any) -> None:
+        nonlocal inside_final
+        inside_final = True
+        try:
+            final(*args, **kwargs)
+        except GenerationLimitError as error:
+            failures.append(error)
+            raise
+        finally:
+            inside_final = False
+
+    def observe_schema(*args: Any, **kwargs: Any) -> list[str]:
+        if inside_final:
+            observed.append(kwargs.get("budget"))
+        return schema(*args, **kwargs)
+
+    def expire_during_final(value: Any) -> bool:
+        if inside_final:
+            type_checks.append(budget.clock.now)
+            budget.clock.now = 2.0
+        return matches_integer(value)
+
+    monkeypatch.setattr(executor, "assert_generated_dataset_valid", observe_final)
+    monkeypatch.setattr(reconciliation, "validate_schema", observe_schema)
+    monkeypatch.setattr(schema_validator, "_matches_integer", expire_during_final)
+    if destination is not None:
+        error_type, message = publisher.TransformationPublicationError, "invalid temporary transformation publication"
+    elif batch:
+        error_type, message = TransformationBatchError, "invalid transformation batch"
+    else:
+        error_type, message = executor.TransformationExecutionError, "invalid CSV replacement"
+    with pytest.raises(error_type) as caught:
+        run(budget)
+    assert failures  # Refusal came from nested validation, before its outer checkpoint.
+    assert observed and all(item is budget for item in observed)
+    assert type_checks and all(started <= 1 for started in type_checks)
+    assert list(tmp_path.iterdir()) == []
+    _assert_detached(caught.value, message)
+
+
+@pytest.mark.parametrize("input_format", _FORMATS)
+def test_batch_final_schema_reuses_deadline_after_all_sources_finish(
+    monkeypatch: pytest.MonkeyPatch, input_format: str,
+) -> None:
+    from test_data_agent.io import transformation_batch as batch_module
+    from test_data_agent.validation import schema_validator
+
+    run = _execution(input_format, references=2, batch=True)
+    budget = _WorkBudget()
+    schema = batch_module.validate_schema
+    execute_source = batch_module._replace_csv_snapshot
+    matches_integer = schema_validator._matches_integer
+    inside_batch_schema = False
+    completed_sources: list[executor.CsvTransformationResult] = []
+    observed: list[GenerationBudget | None] = []
+    type_checks: list[float] = []
+
+    def observe_source(*args: Any, **kwargs: Any) -> executor.CsvTransformationResult:
+        result = execute_source(*args, **kwargs)
+        completed_sources.append(result)
+        return result
+
+    def observe_batch_schema(*args: Any, **kwargs: Any) -> list[str]:
+        nonlocal inside_batch_schema
+        observed.append(kwargs.get("budget"))
+        inside_batch_schema = True
+        try:
+            return schema(*args, **kwargs)
+        finally:
+            inside_batch_schema = False
+
+    def expire_during_batch(value: Any) -> bool:
+        if inside_batch_schema:
+            type_checks.append(budget.clock.now)
+            budget.clock.now = 2.0
+        return matches_integer(value)
+
+    monkeypatch.setattr(batch_module, "_replace_csv_snapshot", observe_source)
+    monkeypatch.setattr(batch_module, "validate_schema", observe_batch_schema)
+    monkeypatch.setattr(schema_validator, "_matches_integer", expire_during_batch)
+    with pytest.raises(GenerationLimitError) as caught:
+        run(budget)
+    assert len(completed_sources) == 2  # Expiry was armed only in batch final validation.
+    assert all(result.csv_bytes == b"quantity_0,quantity_1\n8,9\n8,9\n" for result in completed_sources)
+    assert observed and all(item is budget for item in observed)
+    assert type_checks and all(started <= 1 for started in type_checks)
+    assert "quantity_" not in str(caught.value)
+    assert caught.value.__context__ is None and caught.value.__cause__ is None

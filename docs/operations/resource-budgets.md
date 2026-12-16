@@ -140,8 +140,17 @@ successful synthetic bundle.
 
 ## Generation Timeout
 
-The generation deadline is checked between deterministic workflow stages. If
-the deadline expires after rows or metadata have been staged, folder, review,
+The generation deadline is checked between deterministic workflow stages and
+inside schema validation. Public dataset validation, mandatory generated-data
+validation and transformation batch final validation pass their original
+invocation budget into the schema checker. Entity and field preparation, rows,
+primary keys and cells check the cooperative deadline, including missing,
+malformed and nullable-input paths. Schema work does not charge the separate
+native/business-rule evaluation counter. The internal helper creates a bounded
+default when no budget is supplied. These checkpoints do not provide hard CPU
+or peak-RSS preemption, and do not cover every normalization or privacy loop.
+
+If the deadline expires after rows or metadata have been staged, folder, review,
 and single-entity workflows remove the entire staging directory before
 returning the timeout error. They publish neither a final destination nor
 success metadata.

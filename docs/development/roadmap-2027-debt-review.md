@@ -308,3 +308,49 @@ are recorded separately under
 `openspec/changes/share-transformation-final-validation-budget/local-verification.md`.
 The implementation gap is corrected locally; remote CI/reviewed delivery remain
 open and no release, dataset approval or new activation is claimed.
+
+
+## 2026-12-16: merged refactor and final-validation budget closure
+
+The three local candidates above were subsequently delivered together in
+[PR #757](https://github.com/wa-pis/agent-paranoid-android/pull/757): reviewed head
+`46725c7b5cbec107499f90e9f7317496e883f677`, ordinary merge
+`26bf4e65697aa08015ae33fe50a1282d464fee2f`. Their Git trees are identical.
+The [2026-12-16 reconciliation](refactor-boundary-archive-review.md) records the
+exact independent technical review and successful head/post-merge checks.
+
+Normal archival newly integrated the complete three requirements and twelve
+scenarios into the canonical `public-contracts` and
+`selective-source-transformation` baselines. All fifteen original files retain
+their historical bytes; separate dispositions close the remote-CI and reviewed
+delivery tasks. The earlier local-only snapshots, missing-delegation observation
+and unchecked historical tasks remain intact rather than being presented as
+current blockers. The corrected final transformation validation delegation is
+closed in this scope; it does not certify budget enforcement inside every
+validation operation. Broader performance and adapter investigations and the
+remaining human/external evidence gaps stay separate. No new source access,
+approval, registration, activation, dependency, capacity ceiling or release
+follows from this reconciliation.
+
+
+## 2026-12-16: schema traversal deadline follow-up
+
+After the three merged refactor changes were reconciled and archived, the next
+bounded debt investigation reproduced delayed schema rejection on merged main
+`26bf4e65697aa08015ae33fe50a1282d464fee2f`. Public `validate_dataset` and
+`generate_dataset`, including mandatory generation without optional reports,
+continued checking eleven additional cells after a controlled deadline expired
+inside the first of twelve cells. Subsequent validation rejected the run; this
+is not evidence of successful publication or a schema/privacy bypass.
+
+The new `bound-schema-validation-deadlines` OpenSpec change adds schema-specific
+deadline checkpoints and forwards the original budget at
+all three production call sites. It keeps existing native/business-rule work
+accounting unchanged. Normalization/privacy traversal, large-scale performance
+claims and new source/activation authority are outside this bounded correction.
+Local verification records 6,546 passing tests, 25 skipped and 92.46% coverage;
+strict documentation and OpenSpec checks pass. Separate independent review
+finds no remaining issue after 1,000 ample-budget old/new comparisons and
+controlled-clock probes. The change retains its local verification/review
+records. Remote delivery remains open until the candidate is committed,
+checked and merged; this new change stays active.
