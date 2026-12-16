@@ -44,6 +44,19 @@ alias and live JSON-row-limit override; completed progress remains after
 publication. This internal boundary changes no public import, seed stream,
 limit or publication contract.
 
+## Capacity Calibration Ownership
+
+`io.capacity` retains public safety/schema admission, pure forecasting, initial
+budget findings and the explicit opt-in decision. `io.capacity_calibration`
+owns calibration-only admission, numeric-only cache, bounded synthetic child
+and sample lifetime, extrapolation and optional cache write. Typed original
+inputs and an explicit findings callback preserve original check/recomputation
+order. The lower owner has no reverse coordinator, CLI/MCP or agent import; its
+worker lazily uses bundle generation for private synthetic samples. The original
+`python -m test_data_agent.io.capacity` child entry and same-function worker
+alias remain compatible. Public contracts, cache key/shape, policy ceilings,
+unknown-duration reasons and cleanup/error behavior remain unchanged.
+
 ## Process Entry Points
 
 - `test-data-agent` -> `test_data_agent.cli:main`

@@ -497,3 +497,43 @@ pairs. No finding remains after correction and final evidence review. Final
 strict documentation, OpenSpec and inventory results bind this local candidate;
 remote delivery and archival remain open. The extraction adds 52 aggregate
 runtime lines (279 -> 175 + 156); no net shrink or capacity gain is claimed.
+
+## 2026-12-16: capacity calibration extraction
+
+Following the locally reviewed entity-writer extraction, the next mechanical
+item separates opt-in calibration from the 240-line capacity module (141-line
+public estimator, 49-line worker). Default `origin/main` was freshly resolved
+and fetched at `31ed9b3595c7da1f8255b05acfc225af82bbdc38`, with zero divergence.
+All 59 prior changed/deleted paths were copied with exact hashes to
+`codex/extract-capacity-calibration`; the prior checkout and its source-bound
+records remain unchanged. No defect, shrink, speedup or capacity gain is claimed.
+
+The `extract-capacity-calibration` OpenSpec keeps public safety/schema/forecast,
+initial findings and opt-in admission in `io.capacity`. The lower calibration
+owner receives typed original inputs and an explicit findings callback, owns
+calibration cache/sample/process/extrapolation and the moved worker, and keeps
+the old module entry through a same-function alias. Preserve exact numeric-only
+cache policy, key/TTL/nonoverwrite, unknown reasons, resource/error/cleanup
+order and measured extrapolation. Lazy worker bundle generation is necessary;
+reverse coordinator/CLI/MCP/agent dependencies are forbidden. This follows
+ADR-0005/0015/0027 without changing accepted decisions or canonical baselines.
+
+Pre-extraction characterization, real supported format/engine checks, full
+local gates and independent old/new/source-integrity review remain required.
+No public release note is needed for this internal move. Commit, push, remote
+CI, reviewed merged delivery and archival remain pending.
+
+The extraction leaves a 13-line public estimator (141 previously); the complete
+runtime is 55 + 214 = 269 lines compared with 240 (+29), with no shrink or
+performance claim. Sixteen new public characterization tests passed before any
+runtime edit; the final author pair passed 75. Independent review passed 154
+focused cases with one actual platform skip, 56 controlled exact result/cache/
+child-protocol pairs and nine real all-format/engine calibration pairs with
+only the four declared observational timing fields excluded. No runtime/test
+finding remains. The full local gate passed 6,731 tests, 25 skips,
+with 92.52% coverage. Strict docs, all 37 OpenSpec entries and final integrity
+checks are recorded in the active change; prior eight inventory rows and all
+historical source-bound records remain intact. Local tasks complete eight of
+nine, with commit/push/remote CI/reviewed merged delivery still open. Remaining
+broad capacity/performance and source-evidence gates keep their separate scope;
+this closes only the planned mechanical calibration extraction locally.

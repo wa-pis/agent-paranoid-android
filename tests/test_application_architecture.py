@@ -13,6 +13,7 @@ LOWER_LAYER_MODULES = {
     "test_data_agent._jdbc",
     "test_data_agent.io.workspace_paths",
     "test_data_agent.io.scalable_writer",
+    "test_data_agent.io.capacity_calibration",
     "test_data_agent.agent_contracts",
     "test_data_agent.agent_planning",
     "test_data_agent.agent_review",
@@ -34,6 +35,7 @@ LOWER_LAYER_MODULES = {
 
 BOUNDARY_MODULES = LOWER_LAYER_MODULES | {
     "test_data_agent.io.scalable",
+    "test_data_agent.io.capacity",
     "test_data_agent.agent",
     "test_data_agent.cli",
     "test_data_agent.cli_agent",
@@ -64,6 +66,9 @@ REQUIRED_POLICY_IMPORTS = {
 }
 
 POLICY_SYMBOL_OWNERS = {
+    "calibrate_capacity": "test_data_agent.io.capacity_calibration",
+    "_calibrate": "test_data_agent.io.capacity_calibration",
+    "_budget_findings": "test_data_agent.io.capacity",
     "write_scalable_entity": "test_data_agent.io.scalable_writer",
     "ScalableWriteState": "test_data_agent.io.scalable_writer",
     "_LimitedWriter": "test_data_agent.io.scalable_writer",
@@ -272,3 +277,38 @@ def test_scalable_entity_writer_cannot_create_or_publish_an_invocation() -> None
         for alias in node.names}
     assert not (called & forbidden)
     assert not ((imported - {"GenerationBudget"}) & forbidden)
+
+
+def test_capacity_calibration_stays_below_forecast_and_transports() -> None:
+    module = "test_data_agent.io.capacity_calibration"
+    tree = module_tree(module)
+    imports = imported_modules(module)
+    imports.update(f"{node.module}.{alias.name}" for node in ast.walk(tree)
+        if isinstance(node, ast.ImportFrom) and node.module
+        for alias in node.names)
+    forbidden = (
+        "test_data_agent.io.capacity", "test_data_agent.cli", "test_data_agent.cli_",
+        "test_data_agent.mcp_", "test_data_agent.agent", "test_data_agent.agent_",
+    )
+    assert not any(name == prefix or name.startswith(prefix + ".")
+        or prefix.endswith("_") and name.startswith(prefix)
+        for name in imports for prefix in forbidden)
+    assert module in imported_modules("test_data_agent.io.capacity")
+    # Synthetic bundle generation remains lazy and confined to the child worker.
+    workflow_imports = [node for node in ast.walk(tree) if isinstance(node, ast.ImportFrom)
+        and node.module == "test_data_agent.io.workflows"]
+    worker = next(node for node in tree.body
+        if isinstance(node, ast.FunctionDef) and node.name == "_calibrate")
+    assert workflow_imports
+    assert all(node in set(ast.walk(worker)) for node in workflow_imports)
+
+
+def test_capacity_forecast_retains_safety_and_does_not_spawn_samples() -> None:
+    tree = module_tree("test_data_agent.io.capacity")
+    entry = next(node for node in tree.body
+        if isinstance(node, ast.FunctionDef) and node.name == "estimate_dataset_capacity")
+    calls = {node.func.id if isinstance(node.func, ast.Name) else node.func.attr
+        for node in ast.walk(entry) if isinstance(node, ast.Call)
+        and isinstance(node.func, (ast.Name, ast.Attribute))}
+    assert {"assert_spec_safe", "estimate_capacity", "_budget_findings", "calibrate_capacity"} <= calls
+    assert not calls & {"Popen", "TemporaryDirectory", "write_json_artifact", "generate_dataset_bundle"}

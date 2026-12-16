@@ -535,3 +535,14 @@ original budget and live batch/resource inputs without a reverse coordinator
 import. The coordinator retains its internal writer-class alias and emits
 completed progress after publication; `io/scalable_validation.py` retains
 streaming revalidation/recovery. CLI/MCP/agent consumers use the same services.
+
+## Capacity Calibration Boundary
+
+`io/capacity.py` retains public spec safety, schema bounds, pure forecast,
+initial budget findings and opt-in orchestration. `io/capacity_calibration.py`
+owns calibration admission, numeric-only bounded cache reuse, isolated synthetic
+sample/process lifetime and measurement extrapolation. It receives original
+typed inputs and the findings callback without a reverse coordinator import.
+Its worker calls bundle generation lazily; the old `io.capacity` module entry
+and same-function worker alias remain compatible. Pure `generation/capacity.py`
+retains the forecast model and arithmetic; no public contract or limit changes.
