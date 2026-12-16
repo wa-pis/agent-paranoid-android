@@ -210,7 +210,7 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Release candidate / not stable</strong> · Package 1.8.2rc1
   <br>Package source a05609d476872f9cd2f40a85863e0317792df1f1
-  <br>Documentation ed700595bb3d422ad321dc8ee8ead7da3e5403a5
+  <br>Documentation 82c9c4798573934a5b3293aa7acf060828da2b44
   <br><a href="../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
 </aside>
 
@@ -380,6 +380,20 @@ success metadata.</p>
 <p>Increase <code>TEST_DATA_AGENT_MAX_GENERATION_SECONDS</code> only after confirming that
 the requested row count and rule complexity are expected. Retrying with the
 same spec and seed remains deterministic.</p>
+<h2 id="inferred-specification-timeout">Inferred Specification Timeout<a class="headerlink" href="#inferred-specification-timeout" title="Permanent link">&para;</a></h2>
+<p>MCP <code>infer_dataset_spec</code> carries its original invocation budget from profile
+loading through safety checks, planning, optional rule validation, JSON/YAML
+serialization and atomic publication. The artifact inference workflow creates
+one bounded invocation budget when none is supplied. Expired phase completion
+rejects before the next phase or publication; rule-work counters are unchanged.
+Safety and planner inner loops remain cooperative work outside this correction.</p>
+<p>The budgeted spec writer checks before/after serialization and uses existing
+atomic flush/fsync and publication checks. Handled expiry restores the prior
+file or removes the new file only while its captured identity matches. MCP
+uses atomic no-overwrite publication, preserving a destination created after
+preflight. A failure during response preparation after successful commit retains
+the complete artifact. These checks do not provide hard CPU/RSS preemption or
+a transport-wide deadline guarantee.</p>
 <h2 id="interrupted-publication">Interrupted Publication<a class="headerlink" href="#interrupted-publication" title="Permanent link">&para;</a></h2>
 <p>Folder and review bundles use an atomic directory rename. If publication is
 interrupted after that rename, the new destination is removed only while it

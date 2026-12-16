@@ -210,7 +210,7 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Historical / maintainer material</strong> · Package 1.8.2rc1
   <br>Package source a05609d476872f9cd2f40a85863e0317792df1f1
-  <br>Documentation ed700595bb3d422ad321dc8ee8ead7da3e5403a5
+  <br>Documentation 82c9c4798573934a5b3293aa7acf060828da2b44
   <br><a href="../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
 </aside>
 
@@ -250,6 +250,19 @@ a protected column cannot authorize exact categories or temporal bounds. The
 existing query language, grouped-aggregate restrictions, batched summaries,
 allowlists and database work budgets remain unchanged. Policy fingerprints
 change; reprofile query sources before a new review.</p>
+<h2 id="inferred-specification-publication">Inferred specification publication<a class="headerlink" href="#inferred-specification-publication" title="Permanent link">&para;</a></h2>
+<p>MCP <code>infer_dataset_spec</code> captures the original invocation budget before loading
+inline or saved profiles and forwards it through artifact inference, JSON/YAML
+serialization and atomic publication. Phase checkpoints reject expired work
+before the next phase. Calls to the artifact inference workflow without a budget
+create one bounded invocation budget; direct spec-writer calls retain their
+optional budget and existing overwrite default. MCP publication refuses a
+concurrently created destination.</p>
+<p>These checks do not interrupt a safety scan or planner inside its own loops,
+charge rule-work counters, extend profiling time, or provide hard CPU/RSS
+preemption. Publication rollback is limited to the captured output identity.
+A response failure after a successful atomic commit retains the completed
+artifact; it does not authorize deleting a concurrent replacement.</p>
 <h2 id="shared-semantic-and-privacy-evidence">Shared semantic and privacy evidence<a class="headerlink" href="#shared-semantic-and-privacy-evidence" title="Permanent link">&para;</a></h2>
 <p>Column semantics use counters over the complete available population, with
 word-based name context including separators, camel case and acronyms. At
