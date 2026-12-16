@@ -537,3 +537,21 @@ historical source-bound records remain intact. Local tasks complete eight of
 nine, with commit/push/remote CI/reviewed merged delivery still open. Remaining
 broad capacity/performance and source-evidence gates keep their separate scope;
 this closes only the planned mechanical calibration extraction locally.
+
+## 2026-12-16: final accumulated local review
+
+The complete 69-path candidate against freshly fetched `origin/main`
+`31ed9b3595c7da1f8255b05acfc225af82bbdc38` received three fresh independent
+reviews: validation/privacy, I/O/architecture and contracts/archive/evidence.
+No actionable finding remained; no runtime/test/specification fix was needed.
+Validation passed 368 focused tests and 3,600 comparisons across 1,200 fictional
+cases. I/O passed 192 tests with one actual platform skip and 28 controlled
+HEAD/candidate cases. Contracts passed 66 documentation/inventory tests and
+37 strict OpenSpec entries, plus fresh exact archival-delivery verification.
+The previous complete gate (6,731 passed, 25 skipped, 92.52%) is reused only
+after exact original-candidate/base/package identity checks; the new edits are
+consolidated review records and this append. The original checkout, all prior
+source-bound records, the nine-entry inventory and open delivery gates remain
+intact. The [final review](final-local-refactor-review-2026-12-16.md) binds the
+77-path candidate and prepared complete patch/focused commit plan. No commit,
+push, remote CI, future exact-commit acceptance or release is claimed.
