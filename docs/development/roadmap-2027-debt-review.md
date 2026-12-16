@@ -408,3 +408,42 @@ generation/report/SQL and all four fictional transformation formats without
 remaining findings. These results establish this local correction, not universal
 inner-loop deadline enforcement. Commit, push, remote CI and reviewed merged
 delivery remain separate pending work; the new change stays active.
+
+
+## 2026-12-16: dataset normalization deadline follow-up
+
+After the locally reviewed privacy correction, the next bounded investigation
+used freshly fetched default `origin/main`
+`31ed9b3595c7da1f8255b05acfc225af82bbdc38` plus the preserved local candidate.
+All 37 prior changed/deleted paths were copied with exact hashes into isolated
+`codex/bound-normalization-deadlines`; the original checkout remains untouched.
+The earlier source-bound verification and review files retain their historical
+bytes; they do not certify new changes to shared documents or runtime.
+
+Twenty-seven finite fictional report/combined-validation/SQL probes across
+valid/mixed/negative modes and tall/wide/final-cell layouts showed that the
+normalizer returned a converted view after expiry; twelve-cell cases performed
+eleven late parses before the outer deadline rejected. Another probe performed
+`row.copy()` after expiry in the final parser. This is delayed cooperative
+refusal, not evidence of successful public return, publication or a policy
+bypass. Direct `generate_dataset` and transformation synthesis do not normalize.
+
+The `bound-dataset-normalization-deadlines` proposal covers the helper and its
+two existing reconciliation callers. It adds preparation/traversal/completion
+checkpoints and a post-parser check before row copy/assignment, sharing the
+original time allowance without rule-work charges. Parsing, ordered errors,
+copy-on-write identity, caller immutability and text/DECIMAL policy remain the
+same with sufficient time. Spec/profile scans, a single operation's hard CPU/RSS
+preemption and new activation remain outside this correction.
+
+The local correction and separate independent review are recorded in the active
+change. The full local gate passed 6,677 tests with 25 skipped and 92.47%
+coverage; strict documentation and all 35 OpenSpec entries passed. The independent
+reviewer passed 273 focused tests, compared 730 normalization cases and verified
+report/combined/SQL/seeded-report compatibility and five actual publication pairs
+without remaining findings. A separate inherited-integrity audit confirms the
+prior snapshot and historical records remain intact. These results establish
+cooperative normalization refusal, not universal deadline enforcement or hard
+CPU/RSS interruption. Commit, push, remote CI and reviewed merged delivery remain
+pending; this new change stays active. The unproven scalable entity-writer and
+capacity-calibration extractions retain their later mechanical debt scope.

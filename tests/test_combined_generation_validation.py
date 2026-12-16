@@ -55,6 +55,9 @@ def test_canonical_rows_run_each_check_and_normalization_once(monkeypatch):
     privacy_kwargs = tracked["validate_generated_row_privacy"].call_args.kwargs
     assert privacy_kwargs == {"budget": budget}
     assert privacy_kwargs["budget"] is budget
+    normalization_kwargs = tracked["normalize_dataset_values"].call_args.kwargs
+    assert normalization_kwargs == {"budget": budget}
+    assert normalization_kwargs["budget"] is budget
     assert rows == original_rows and spec.model_dump(mode="json") == original_spec
     report.settings.fail_fast = True
     assert not spec.validation_settings.fail_fast

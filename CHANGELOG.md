@@ -6,6 +6,10 @@ All notable changes to this project are documented here.
 
 ### Security
 
+- Enforce the remaining invocation deadline inside dataset normalization,
+  including report, combined writer validation and PostgreSQL SQL rendering.
+  Check after parsing before copying a row; preserve normalization results,
+  caller inputs and native/business-rule work counters with sufficient time.
 - Enforce the remaining invocation deadline inside generated-row privacy checks,
   including mixed/negative generation with optional reports disabled, dataset
   reports and PostgreSQL SQL export. Privacy checks retain the existing

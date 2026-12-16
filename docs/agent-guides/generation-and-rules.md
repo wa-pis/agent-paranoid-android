@@ -139,6 +139,16 @@ checkpoint; outer execution/publication boundaries retain sanitized limit errors
 Internal calls without a budget receive one bounded default. Privacy decisions,
 including numeric-text, identifier and DECIMAL exceptions, are unchanged with
 sufficient time. Normalization and spec/profile safety loops remain separate.
+Dataset normalization separately shares the caller budget at both report and
+combined generated-validation call sites, including ordinary writer/streaming
+validation and SQL rendering. Check entry/completion, schema entity/field
+preparation and supplied entity/row/cell traversal, including continuation and
+structural-error paths; check after parsing before copying or assigning a row.
+No native/business-rule work is charged or reset. With sufficient time, parsing,
+ordered errors, input identity, copy-on-write behavior, text/DECIMAL and caller
+immutability stay unchanged. Internal omitted budgets get one bounded default.
+The direct mandatory generation validator and transformation synthesis do not
+use this helper. Spec/profile scans and hard CPU/RSS preemption remain separate.
 Native/business-rule row, field, expression and relationship-graph loops check
 the cooperative deadline and charge cumulative work against
 `TEST_DATA_AGENT_MAX_BUSINESS_RULE_EVALUATIONS`. Direct Python entry points also

@@ -78,7 +78,7 @@ def validate_dataset(
 ) -> DatasetValidationReport:
     budget = budget or GenerationBudget()
     budget.check("validation normalization")
-    normalized, input_errors = normalize_dataset_values(rows_by_entity, spec)
+    normalized, input_errors = normalize_dataset_values(rows_by_entity, spec, budget=budget)
     budget.check("validation normalization")
     return _validation_report(normalized, spec, budget=budget, input_errors=input_errors)
 
@@ -232,7 +232,7 @@ def _validate_generated_dataset(
     _validate_generated_mandatory(rows_by_entity, spec, budget=budget,
                                   metrics=metrics, temporal_metrics=temporal_metrics)
     budget.check("validation normalization")
-    normalized, input_errors = normalize_dataset_values(rows_by_entity, spec)
+    normalized, input_errors = normalize_dataset_values(rows_by_entity, spec, budget=budget)
     budget.check("validation normalization")
     completed = {"privacy"}
     if (normalized is rows_by_entity

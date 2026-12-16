@@ -159,6 +159,18 @@ creates a bounded default when its budget is omitted and does not charge or rese
 native/business-rule work. Normalization and spec/profile safety scans are
 separate work outside this correction.
 
+Dataset normalization has a separate correction sharing the same invocation
+budget at both report and combined generated-dataset validation callers,
+including ordinary writer/streaming validation and PostgreSQL SQL rendering.
+Entry/completion, schema entity/field preparation and supplied entity/row/cell
+traversal check time, including malformed, nullable, unknown-field and native
+values. A post-parser checkpoint rejects before copying or assigning a converted
+row. Omitted internal budgets create one bounded default; parsing, copy-on-write,
+ordered errors and native/business-rule counters remain unchanged with enough
+time. Direct generation's mandatory validator and transformation synthesis do
+not call this normalizer. Spec/profile scans and hard CPU/RSS preemption remain
+outside this correction.
+
 If the deadline expires after rows or metadata have been staged, folder, review,
 and single-entity workflows remove the entire staging directory before
 returning the timeout error. They publish neither a final destination nor
