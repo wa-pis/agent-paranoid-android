@@ -31,6 +31,32 @@ preservation-receipt issuer.
 This page makes their ownership and the current architectural pressure visible
 in one place so each extraction can be reviewed against the same baseline.
 
+## Scalable Entity Writer Ownership
+
+`io.scalable` coordinates bounded tasks, creates the invocation budget and owns
+bundle metadata, staging identity and atomic publication/rollback. It delegates
+one entity's CSV/JSON/Parquet lifetime, batch checks, typed cumulative statistics,
+relationship metrics and generating progress to `io.scalable_writer`. The lower
+owner receives the original budget and live batch/resource inputs, closes its
+iterator and file resources, and has no reverse coordinator, workflow, agent or
+transport import. The coordinator retains its internal limited-writer class
+alias and live JSON-row-limit override; completed progress remains after
+publication. This internal boundary changes no public import, seed stream,
+limit or publication contract.
+
+## Capacity Calibration Ownership
+
+`io.capacity` retains public safety/schema admission, pure forecasting, initial
+budget findings and the explicit opt-in decision. `io.capacity_calibration`
+owns calibration-only admission, numeric-only cache, bounded synthetic child
+and sample lifetime, extrapolation and optional cache write. Typed original
+inputs and an explicit findings callback preserve original check/recomputation
+order. The lower owner has no reverse coordinator, CLI/MCP or agent import; its
+worker lazily uses bundle generation for private synthetic samples. The original
+`python -m test_data_agent.io.capacity` child entry and same-function worker
+alias remain compatible. Public contracts, cache key/shape, policy ceilings,
+unknown-duration reasons and cleanup/error behavior remain unchanged.
+
 ## Process Entry Points
 
 - `test-data-agent` -> `test_data_agent.cli:main`

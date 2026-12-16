@@ -354,3 +354,204 @@ finds no remaining issue after 1,000 ample-budget old/new comparisons and
 controlled-clock probes. The change retains its local verification/review
 records. Remote delivery remains open until the candidate is committed,
 checked and merged; this new change stays active.
+
+
+## 2026-12-16: merged schema deadline closure
+
+The schema correction above was subsequently delivered in
+[PR #758](https://github.com/wa-pis/agent-paranoid-android/pull/758), reviewed head
+`cbf33206acc5d5fe457d62e3a8dce7eb02b37f2e`, ordinary merge
+`31ed9b3595c7da1f8255b05acfc225af82bbdc38`; both have tree
+`2b476d3ed8ee02b03db38f8b7595ad15e57b9d4f`. The
+[archival review and source-bound manifest](schema-deadline-archive-review.md)
+record independent exact-head review 6365521068, successful head/main checks
+and all five successful post-merge workflows. This closes the scoped remote-CI
+and reviewed-delivery gate. It is technical AI review, not human acceptance.
+
+Normal archival newly integrated the complete schema deadline requirement and
+five scenarios into `dataset-validation`, where the whole body was absent.
+All six original files remain byte-for-byte unchanged; a separate disposition
+records closure while retaining the historical unchecked task and local-only
+statements above. Fourteen retained activation patches are unchanged. The
+correction establishes cooperative schema checkpoints, not deadline enforcement
+inside every normalization/privacy operation or hard CPU/RSS interruption.
+Remaining evidence gaps and broader performance/adapter debt retain their own
+gates. No source access, budget ceiling, receipt authority, approval,
+registration, activation, dependency, version, release or dataset authorization
+follows from this reconciliation.
+
+
+## 2026-12-16: generated-row privacy deadline follow-up
+
+After reconciling the delivered schema deadline, finite fictional probes found
+a stronger remaining time-enforcement gap in generated-row privacy validation.
+Mixed generation with disabled reports returned six rows after expiry inside
+the first of twelve detector calls, performing eleven more. A separate negative
+probe expired at the first of twelve field-policy preparations and returned
+after eleven further preparations; its null values do not call the detector.
+Valid generation rejected later at schema entry. Privacy classification still
+ran; this is a missing cooperative deadline, not a content-policy bypass.
+
+The `bound-generated-privacy-validation-deadlines` proposal covers only this
+helper and its three existing callers in reports, mandatory validation and
+PostgreSQL SQL rendering. It preserves privacy decisions and native/business
+rule-work counters. Normalization independently has delayed rejection (twelve
+parses, eleven after expiry) and stays next in the ranked queue, ahead of the
+unproven scalable entity-writer and capacity-calibration extractions. Spec/profile
+privacy scans, hard CPU/RSS limits and new activation remain outside this scope.
+
+The local correction and independent review are recorded in the active change.
+The full local gate passed 6,603 tests with 25 skipped and 92.46% coverage;
+strict documentation and all 34 OpenSpec entries passed. The independent reviewer
+passed 216 focused tests, compared 2,324 privacy cases and verified deterministic
+generation/report/SQL and all four fictional transformation formats without
+remaining findings. These results establish this local correction, not universal
+inner-loop deadline enforcement. Commit, push, remote CI and reviewed merged
+delivery remain separate pending work; the new change stays active.
+
+
+## 2026-12-16: dataset normalization deadline follow-up
+
+After the locally reviewed privacy correction, the next bounded investigation
+used freshly fetched default `origin/main`
+`31ed9b3595c7da1f8255b05acfc225af82bbdc38` plus the preserved local candidate.
+All 37 prior changed/deleted paths were copied with exact hashes into isolated
+`codex/bound-normalization-deadlines`; the original checkout remains untouched.
+The earlier source-bound verification and review files retain their historical
+bytes; they do not certify new changes to shared documents or runtime.
+
+Twenty-seven finite fictional report/combined-validation/SQL probes across
+valid/mixed/negative modes and tall/wide/final-cell layouts showed that the
+normalizer returned a converted view after expiry; twelve-cell cases performed
+eleven late parses before the outer deadline rejected. Another probe performed
+`row.copy()` after expiry in the final parser. This is delayed cooperative
+refusal, not evidence of successful public return, publication or a policy
+bypass. Direct `generate_dataset` and transformation synthesis do not normalize.
+
+The `bound-dataset-normalization-deadlines` proposal covers the helper and its
+two existing reconciliation callers. It adds preparation/traversal/completion
+checkpoints and a post-parser check before row copy/assignment, sharing the
+original time allowance without rule-work charges. Parsing, ordered errors,
+copy-on-write identity, caller immutability and text/DECIMAL policy remain the
+same with sufficient time. Spec/profile scans, a single operation's hard CPU/RSS
+preemption and new activation remain outside this correction.
+
+The local correction and separate independent review are recorded in the active
+change. The full local gate passed 6,677 tests with 25 skipped and 92.47%
+coverage; strict documentation and all 35 OpenSpec entries passed. The independent
+reviewer passed 273 focused tests, compared 730 normalization cases and verified
+report/combined/SQL/seeded-report compatibility and five actual publication pairs
+without remaining findings. A separate inherited-integrity audit confirms the
+prior snapshot and historical records remain intact. These results establish
+cooperative normalization refusal, not universal deadline enforcement or hard
+CPU/RSS interruption. Commit, push, remote CI and reviewed merged delivery remain
+pending; this new change stays active. The unproven scalable entity-writer and
+capacity-calibration extractions retain their later mechanical debt scope.
+
+
+## 2026-12-16: scalable entity writer extraction
+
+After the locally reviewed normalization correction, the next mechanical debt
+item separates the 166-line scalable bundle coordinator's per-entity writer.
+Freshly resolved/fetched default `origin/main` remains
+`31ed9b3595c7da1f8255b05acfc225af82bbdc38`. All 46 earlier changed/deleted paths
+were copied with exact hashes into `codex/extract-scalable-entity-writer`; the
+previous checkout and its source-bound evidence remain unchanged. No behavior
+defect or capacity gain is claimed.
+
+The `extract-scalable-entity-writer` OpenSpec moves one entity's limited file,
+CSV/JSON/Parquet lifetime and batch consumption into `io.scalable_writer`.
+The coordinator becomes 78 lines and retains `_batches`, budget creation,
+metadata/report/manifest, staging identity and publication/rollback/completed
+notification. A typed invocation-local state keeps cross-entity byte/memory and
+relationship/statistics/progress accumulation in the original per-batch order.
+Existing writer-class identity and live JSON-row cap remain effective. The new
+owner cannot import coordinator/workflows/agent/CLI/MCP back, schedule processes,
+create an allowance or publish a bundle. This follows ADR-0003/0005/0014/0015
+without reopening their decisions.
+
+Eight new public behavior-preservation tests passed before extraction; the
+existing capacity/relational baseline passed 74 tests with one actual Linux-only
+skip. Existing identity/overwrite/post-commit publication tests remain separate
+and unchanged. The new failure case starts real workers before disk failure,
+then verifies child/staging cleanup and old-output preservation. Real timing/RSS
+statistics and their manifest digest are observational; whole-artifact byte
+comparisons require controlled clocks, memory and task timings. Source-free
+policy, seeded dataset contents, formats, public signatures, limits and callbacks
+remain the preservation contract; no public feature/release note is added for
+this internal move.
+
+Local verification and separate independent review live in the active change.
+Commit, push, remote CI, reviewed merged delivery and later archival remain
+pending. Capacity-calibration separation remains the next mechanical debt item;
+broader source/performance/hard-resource evidence gates retain their own scope.
+
+The repeated full local gate passed 6,707 tests with 25 skips and
+92.49% coverage. Its first run exposed two retained activation-patch
+composition failures (independent finding R1); additive ownership notes restore
+all original historical context and all fourteen patch bytes remain intact.
+Both focused composition tests now pass. Independent review passed 168 focused
+tests with one actual platform skip, six controlled whole-artifact pairs,
+twelve real one/two-worker pairs, three edge pairs and eleven failure/limit
+pairs. No finding remains after correction and final evidence review. Final
+strict documentation, OpenSpec and inventory results bind this local candidate;
+remote delivery and archival remain open. The extraction adds 52 aggregate
+runtime lines (279 -> 175 + 156); no net shrink or capacity gain is claimed.
+
+## 2026-12-16: capacity calibration extraction
+
+Following the locally reviewed entity-writer extraction, the next mechanical
+item separates opt-in calibration from the 240-line capacity module (141-line
+public estimator, 49-line worker). Default `origin/main` was freshly resolved
+and fetched at `31ed9b3595c7da1f8255b05acfc225af82bbdc38`, with zero divergence.
+All 59 prior changed/deleted paths were copied with exact hashes to
+`codex/extract-capacity-calibration`; the prior checkout and its source-bound
+records remain unchanged. No defect, shrink, speedup or capacity gain is claimed.
+
+The `extract-capacity-calibration` OpenSpec keeps public safety/schema/forecast,
+initial findings and opt-in admission in `io.capacity`. The lower calibration
+owner receives typed original inputs and an explicit findings callback, owns
+calibration cache/sample/process/extrapolation and the moved worker, and keeps
+the old module entry through a same-function alias. Preserve exact numeric-only
+cache policy, key/TTL/nonoverwrite, unknown reasons, resource/error/cleanup
+order and measured extrapolation. Lazy worker bundle generation is necessary;
+reverse coordinator/CLI/MCP/agent dependencies are forbidden. This follows
+ADR-0005/0015/0027 without changing accepted decisions or canonical baselines.
+
+Pre-extraction characterization, real supported format/engine checks, full
+local gates and independent old/new/source-integrity review remain required.
+No public release note is needed for this internal move. Commit, push, remote
+CI, reviewed merged delivery and archival remain pending.
+
+The extraction leaves a 13-line public estimator (141 previously); the complete
+runtime is 55 + 214 = 269 lines compared with 240 (+29), with no shrink or
+performance claim. Sixteen new public characterization tests passed before any
+runtime edit; the final author pair passed 75. Independent review passed 154
+focused cases with one actual platform skip, 56 controlled exact result/cache/
+child-protocol pairs and nine real all-format/engine calibration pairs with
+only the four declared observational timing fields excluded. No runtime/test
+finding remains. The full local gate passed 6,731 tests, 25 skips,
+with 92.52% coverage. Strict docs, all 37 OpenSpec entries and final integrity
+checks are recorded in the active change; prior eight inventory rows and all
+historical source-bound records remain intact. Local tasks complete eight of
+nine, with commit/push/remote CI/reviewed merged delivery still open. Remaining
+broad capacity/performance and source-evidence gates keep their separate scope;
+this closes only the planned mechanical calibration extraction locally.
+
+## 2026-12-16: final accumulated local review
+
+The complete 69-path candidate against freshly fetched `origin/main`
+`31ed9b3595c7da1f8255b05acfc225af82bbdc38` received three fresh independent
+reviews: validation/privacy, I/O/architecture and contracts/archive/evidence.
+No actionable finding remained; no runtime/test/specification fix was needed.
+Validation passed 368 focused tests and 3,600 comparisons across 1,200 fictional
+cases. I/O passed 192 tests with one actual platform skip and 28 controlled
+HEAD/candidate cases. Contracts passed 66 documentation/inventory tests and
+37 strict OpenSpec entries, plus fresh exact archival-delivery verification.
+The previous complete gate (6,731 passed, 25 skipped, 92.52%) is reused only
+after exact original-candidate/base/package identity checks; the new edits are
+consolidated review records and this append. The original checkout, all prior
+source-bound records, the nine-entry inventory and open delivery gates remain
+intact. The [final review](final-local-refactor-review-2026-12-16.md) binds the
+77-path candidate and prepared complete patch/focused commit plan. No commit,
+push, remote CI, future exact-commit acceptance or release is claimed.

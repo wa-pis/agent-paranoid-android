@@ -17,6 +17,7 @@ from test_data_agent.core.decimal_units import MAX_DECIMAL_DIGITS, value_matches
 from test_data_agent.core.distribution import DecimalRangeDistribution
 from test_data_agent.core.field import FieldType
 from test_data_agent.core.limits import (
+    GenerationBudget,
     enforce_input_cell_count,
     enforce_input_column_count,
     enforce_input_files,
@@ -328,22 +329,30 @@ def validate_generated_row_privacy(
     spec: DatasetSpec,
     *,
     parse_numeric_strings: bool = False,
+    budget: GenerationBudget | None = None,
 ) -> list[str]:
     """Check row values with the same synthetic namespace policy as generation."""
+    budget = budget or GenerationBudget()
+    budget.check("row privacy validation")
     for entity in spec.entities:
+        budget.check("row privacy validation")
         # Field policy is constant for this validation call, not for the model lifetime.
-        field_policies = [
-            (field, field.sensitive or is_sensitive_field(field.name, field.semantic_type))
-            for field in entity.fields
-        ]
+        field_policies = []
+        for field in entity.fields:
+            budget.check("row privacy validation")
+            field_policies.append((field, field.sensitive or is_sensitive_field(field.name, field.semantic_type)))
         for row in rows_by_entity.get(entity.name, []):
+            budget.check("row privacy validation")
             if not isinstance(row, Mapping):
+                budget.check("row privacy validation")
                 return ["row privacy validation requires object rows"]
             for field, sensitive in field_policies:
+                budget.check("row privacy validation")
                 value = row.get(field.name)
                 if value in (None, ""):
                     continue
                 if isinstance(value, (dict, list, tuple)):
+                    budget.check("row privacy validation")
                     return ["row privacy validation requires scalar fields"]
                 if not isinstance(value, str) and field.data_type != FieldType.DECIMAL:
                     continue
@@ -373,6 +382,7 @@ def validate_generated_row_privacy(
                     else infer_sensitive_value_type(value)
                 )
                 if field.data_type == FieldType.DECIMAL and isinstance(value, Decimal) and detected:
+                    budget.check("row privacy validation")
                     return ["generated dataset failed post-solve privacy validation"]
                 # Identifier generation takes precedence over semantic formatting.
                 # Accept only its exact source-free token, not arbitrary prefixed text.
@@ -386,7 +396,9 @@ def validate_generated_row_privacy(
                     value,
                     field.semantic_type or detected,
                 ):
+                    budget.check("row privacy validation")
                     return ["generated dataset failed post-solve privacy validation"]
+    budget.check("row privacy validation")
     return []
 
 

@@ -7,6 +7,7 @@ import pytest
 
 import test_data_agent.validation.reconciliation as validation
 from test_data_agent.core.dataset import DatasetSpec
+from test_data_agent.core.limits import GenerationBudget
 from test_data_agent.core.settings import GenerationMode
 
 
@@ -45,12 +46,18 @@ def test_canonical_rows_run_each_check_and_normalization_once(monkeypatch):
         tracked[name] = Mock(wraps=getattr(validation, name))
         monkeypatch.setattr(validation, name, tracked[name])
 
-    report, normalized = validation._validate_generated_dataset(rows, spec)
+    budget = GenerationBudget()
+    report, normalized = validation._validate_generated_dataset(rows, spec, budget=budget)
 
     assert report == expected
     assert normalized is rows
     assert all(check.call_count == 1 for check in tracked.values())
-    assert tracked["validate_generated_row_privacy"].call_args.kwargs == {}
+    privacy_kwargs = tracked["validate_generated_row_privacy"].call_args.kwargs
+    assert privacy_kwargs == {"budget": budget}
+    assert privacy_kwargs["budget"] is budget
+    normalization_kwargs = tracked["normalize_dataset_values"].call_args.kwargs
+    assert normalization_kwargs == {"budget": budget}
+    assert normalization_kwargs["budget"] is budget
     assert rows == original_rows and spec.model_dump(mode="json") == original_spec
     report.settings.fail_fast = True
     assert not spec.validation_settings.fail_fast

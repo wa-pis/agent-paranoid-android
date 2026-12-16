@@ -129,6 +129,26 @@ missing/malformed input and nullable-cell paths. Use `budget.check` here;
 schema work does not consume native/business-rule evaluation units. The internal
 schema helper creates a bounded default only when its budget is omitted. This
 scope does not promise deadline checks inside every normalization/privacy loop.
+Generated-row privacy validation shares the original deadline at its three
+callers: dataset reports, mandatory generated-data checks and PostgreSQL SQL
+rendering. Entry/completion, field-policy preparation, entities, rows, cells and
+early failure returns check time without charging native/business-rule work.
+Mixed/negative modes and disabled optional reports retain this enforcement.
+An expired detector call cannot return a privacy result or rows after the next
+checkpoint; outer execution/publication boundaries retain sanitized limit errors.
+Internal calls without a budget receive one bounded default. Privacy decisions,
+including numeric-text, identifier and DECIMAL exceptions, are unchanged with
+sufficient time. Normalization and spec/profile safety loops remain separate.
+Dataset normalization separately shares the caller budget at both report and
+combined generated-validation call sites, including ordinary writer/streaming
+validation and SQL rendering. Check entry/completion, schema entity/field
+preparation and supplied entity/row/cell traversal, including continuation and
+structural-error paths; check after parsing before copying or assigning a row.
+No native/business-rule work is charged or reset. With sufficient time, parsing,
+ordered errors, input identity, copy-on-write behavior, text/DECIMAL and caller
+immutability stay unchanged. Internal omitted budgets get one bounded default.
+The direct mandatory generation validator and transformation synthesis do not
+use this helper. Spec/profile scans and hard CPU/RSS preemption remain separate.
 Native/business-rule row, field, expression and relationship-graph loops check
 the cooperative deadline and charge cumulative work against
 `TEST_DATA_AGENT_MAX_BUSINESS_RULE_EVALUATIONS`. Direct Python entry points also

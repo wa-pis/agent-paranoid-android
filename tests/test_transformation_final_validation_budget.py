@@ -396,3 +396,103 @@ def test_batch_final_schema_reuses_deadline_after_all_sources_finish(
     assert type_checks and all(started <= 1 for started in type_checks)
     assert "quantity_" not in str(caught.value)
     assert caught.value.__context__ is None and caught.value.__cause__ is None
+
+
+@pytest.mark.parametrize("input_format", _FORMATS)
+@pytest.mark.parametrize("batch", [False, True])
+def test_final_synthesis_privacy_rejects_deadline_inside_original_shared_budget(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, input_format: str, batch: bool,
+) -> None:
+    import test_data_agent.safety as safety
+
+    destination = tmp_path / "unpublished" if input_format == "csv" and not batch else None
+    run = _execution(input_format, references=1, batch=batch, destination=destination)
+    budget = _WorkBudget()
+    final = executor.assert_generated_dataset_valid
+    privacy = reconciliation.validate_generated_row_privacy
+    field_policy = safety.is_sensitive_field
+    inside_final = False
+    observed: list[GenerationBudget | None] = []
+    policy_starts: list[float] = []
+    failures: list[GenerationLimitError] = []
+
+    def observe_final(*args: Any, **kwargs: Any) -> None:
+        nonlocal inside_final
+        inside_final = True
+        try:
+            final(*args, **kwargs)
+        finally:
+            inside_final = False
+
+    def expire_policy(*args: Any, **kwargs: Any) -> bool:
+        policy_starts.append(budget.clock.now)
+        budget.clock.now = 2.0
+        return field_policy(*args, **kwargs)
+
+    def observe_privacy(*args: Any, **kwargs: Any) -> list[str]:
+        if not inside_final:
+            return privacy(*args, **kwargs)
+        observed.append(kwargs.get("budget"))
+        before_work = budget.work
+        with monkeypatch.context() as scoped:
+            scoped.setattr(safety, "is_sensitive_field", expire_policy)
+            try:
+                return privacy(*args, **kwargs)
+            except GenerationLimitError as error:
+                failures.append(error)
+                raise
+            finally:
+                assert budget.work == before_work
+
+    monkeypatch.setattr(executor, "assert_generated_dataset_valid", observe_final)
+    monkeypatch.setattr(reconciliation, "validate_generated_row_privacy", observe_privacy)
+    if destination is not None:
+        error_type, message = publisher.TransformationPublicationError, "invalid temporary transformation publication"
+    elif batch:
+        error_type, message = TransformationBatchError, "invalid transformation batch"
+    else:
+        error_type, message = executor.TransformationExecutionError, "invalid CSV replacement"
+    with pytest.raises(error_type) as caught:
+        run(budget)
+    assert failures  # Refusal came from real nested privacy, before outer checkpoints.
+    assert observed and all(item is budget for item in observed)
+    assert policy_starts and all(started <= 1 for started in policy_starts)
+    assert budget.stages[-1] == "row privacy validation"
+    assert list(tmp_path.iterdir()) == []
+    _assert_detached(caught.value, message)
+
+
+@pytest.mark.parametrize("input_format", _FORMATS)
+@pytest.mark.parametrize("batch", [False, True])
+def test_final_synthesis_privacy_keeps_shared_budget_and_ample_results(
+    monkeypatch: pytest.MonkeyPatch, input_format: str, batch: bool,
+) -> None:
+    run = _execution(input_format, references=2, batch=batch)
+    expected = run(_WorkBudget())
+    budget = _WorkBudget()
+    final = executor.assert_generated_dataset_valid
+    privacy = reconciliation.validate_generated_row_privacy
+    inside_final = False
+    observed: list[GenerationBudget | None] = []
+
+    def observe_final(*args: Any, **kwargs: Any) -> None:
+        nonlocal inside_final
+        inside_final = True
+        try:
+            final(*args, **kwargs)
+        finally:
+            inside_final = False
+
+    def observe_privacy(*args: Any, **kwargs: Any) -> list[str]:
+        if inside_final:
+            observed.append(kwargs.get("budget"))
+        before_work = budget.work
+        result = privacy(*args, **kwargs)
+        assert budget.work == before_work
+        return result
+
+    monkeypatch.setattr(executor, "assert_generated_dataset_valid", observe_final)
+    monkeypatch.setattr(reconciliation, "validate_generated_row_privacy", observe_privacy)
+    assert run(budget) == expected
+    assert len(observed) == (4 if batch else 2)
+    assert all(item is budget for item in observed)

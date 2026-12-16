@@ -1,30 +1,26 @@
 """Bounded streaming publication for explicitly opted-in synthetic datasets."""
 from __future__ import annotations
 
-import csv
-import io
-import json
 import multiprocessing
-import os
 import time
 from collections.abc import Callable, Generator
 from pathlib import Path
-from typing import Any, TYPE_CHECKING
+from typing import TYPE_CHECKING
 
 from test_data_agent.core.dataset import DatasetProfile, DatasetSpec
 from test_data_agent.core.execution_policy import MAX_SCALABLE_JSON_ROW_CHARS
 from test_data_agent.core.generation_progress import GenerationProgress
-from test_data_agent.core.limits import GenerationBudget, GenerationLimitError, enforce_output_capacity, enforce_output_folder_size, max_output_bytes
+from test_data_agent.core.limits import GenerationBudget, GenerationLimitError, enforce_output_capacity, enforce_output_folder_size
 from test_data_agent.core.settings import OutputFormat, MAX_GENERATION_SEED
-from test_data_agent.generation.relational import RelationalPlan, merge_relationship_metrics, validate_relational_rows
+from test_data_agent.generation.relational import RelationalPlan
 from test_data_agent.validation.relationship_validator import RelationshipMetrics
 from test_data_agent.generation.scalable import RowTask, RowBatch, check_scalable_spec, generate_task, resident_high_water_bytes
 from test_data_agent.io.artifacts import write_dataset_spec_artifact, write_dataset_profile_artifact, write_dataset_validation_report, write_generation_manifest, write_json_artifact
-from test_data_agent.io.csv_encoding import encode_csv_cell
 from test_data_agent.io.path_policy import make_staging_directory, discard_staging_directory, path_identity, publish_directory, remove_tree_if_identity
-from test_data_agent.io.writers import safe_entity_artifact_path, typed_parquet_table, json_decimal
 from test_data_agent.validation.reconciliation import DatasetValidationReport, ValidationSection, ValidationUtilityEvidence
 from test_data_agent.core.fingerprints import model_fingerprint
+from test_data_agent.io.scalable_writer import BatchCheck, ScalableWriteState, write_scalable_entity
+from test_data_agent.io.scalable_writer import _LimitedWriter as _LimitedWriter
 
 
 from test_data_agent.trino_work_budget import generation_budget_for_invocation, current_query_work_budget
@@ -33,18 +29,6 @@ if TYPE_CHECKING:
     from test_data_agent.io.workflows import DatasetGenerationResult
 
 
-class _LimitedWriter(io.BufferedWriter):
-    def __init__(self, path: Path, limit: int) -> None:
-        super().__init__(path.open("xb", buffering=0))
-        self.limit = limit
-
-    def write(self, data: Any) -> int:
-        if self.tell()+len(data) > self.limit:
-            raise GenerationLimitError("streaming output exceeds output or temporary-disk policy")
-        return super().write(data)
-
-
-BatchCheck = Callable[[dict[str, list[dict[str, Any]]]], None]
 BeforePublish = Callable[[Path, DatasetValidationReport], None]
 
 
@@ -110,124 +94,36 @@ def generate_scalable_bundle(
     plan = check_scalable_spec(spec, budget=budget)
     if plan is not None:
         budget.consume_rule_work(sum(entity.row_count*len(plan.incoming[index]) for index, entity in enumerate(spec.entities)))
-    relationship_metrics: list[RelationshipMetrics] = []
     started = time.monotonic()
     enforce_output_capacity(output_folder.parent)
     stage = make_staging_directory(output_folder)
     stage_identity = path_identity(stage)
     counts: dict[str, int] = {}
-    peak_workers = 0
-    actual_bytes = 0
-    generation_seconds = 0.
-    writing_seconds = 0.
-    task_generation_seconds = 0.
-    task_validation_seconds = 0.
-    task_count = 0
-    completed_rows = 0
-    last_update = started
     total_rows = sum(e.row_count for e in spec.entities)
     fingerprint = model_fingerprint(spec)
+    state = ScalableWriteState(started=started, total_rows=total_rows,
+        fingerprint=fingerprint, last_update=started)
     try:
         for index in (plan.entity_order if plan is not None else range(len(spec.entities))):
-            budget.check("streaming entity setup")
             entity = spec.entities[index]
-            path = safe_entity_artifact_path(stage, entity.name, '.'+spec.generation_settings.output_format.value)
-            parquet = None
-            count = 0
-            with _LimitedWriter(path, min(policy.max_output_bytes, policy.max_temporary_bytes, max_output_bytes())-actual_bytes) as binary:
-                if spec.generation_settings.output_format == OutputFormat.CSV:
-                    handle = io.TextIOWrapper(binary, encoding='utf-8', newline='', write_through=True)
-                    writer = csv.writer(handle)
-                    writer.writerow([encode_csv_cell(f.name) for f in entity.fields])
-                else:
-                    handle = None
-                    writer = None
-                if spec.generation_settings.output_format == OutputFormat.JSON:
-                    binary.write(b'[')
-                try:
-                    batches = _batches(spec, index, seed, budget, plan)
-                    while True:
-                        start = time.monotonic()
-                        batch = next(batches, None)
-                        generation_seconds += time.monotonic()-start
-                        if batch is None:
-                            break
-                        rows, memory = batch.rows, batch.memory_bytes
-                        task_generation_seconds += batch.generation_seconds
-                        task_validation_seconds += batch.validation_seconds
-                        task_count += 1
-                        peak_workers = max(peak_workers, memory*policy.workers)
-                        if resident_high_water_bytes()+peak_workers > policy.max_memory_bytes:
-                            raise GenerationLimitError("process-tree memory exceeds execution policy")
-                        if check_batch is not None:
-                            check_batch({entity.name: rows})
-                        if plan is not None:
-                            merge_relationship_metrics(relationship_metrics, validate_relational_rows(
-                                spec, plan, index, rows, start=count, seed=seed, budget=budget))
-                        start = time.monotonic()
-                        if writer is not None:
-                            writer.writerows([[encode_csv_cell(row[f.name]) for f in entity.fields] for row in rows])
-                            assert handle is not None
-                            handle.flush()
-                        elif spec.generation_settings.output_format == OutputFormat.JSON:
-                            for row in rows:
-                                if count:
-                                    binary.write(b',')
-                                payload = json.dumps(row, indent=2, sort_keys=True, default=json_decimal)
-                                rendered = payload.replace('\n', '\n  ')
-                                if len(rendered) > MAX_SCALABLE_JSON_ROW_CHARS:
-                                    raise GenerationLimitError('streamed JSON row exceeds bounded decode size')
-                                binary.write(('\n  '+rendered).encode('utf-8'))
-                                count += 1
-                        else:
-                            import pyarrow as pa
-                            import pyarrow.parquet as pq
-                            table = typed_parquet_table(rows, entity.fields, pa)
-                            if parquet is None:
-                                parquet = pq.ParquetWriter(binary, table.schema, compression='snappy')
-                            parquet.write_table(table)
-                        if spec.generation_settings.output_format != OutputFormat.JSON:
-                            count += len(rows)
-                        writing_seconds += time.monotonic()-start
-                        binary.flush()
-                        if actual_bytes+os.fstat(binary.fileno()).st_size > min(policy.max_output_bytes, policy.max_temporary_bytes):
-                            raise GenerationLimitError("streaming output exceeds output or temporary-disk policy")
-                        enforce_output_capacity(stage)
-                        budget.check("streaming export")
-                        completed_rows += len(rows)
-                        now = time.monotonic()
-                        if progress is not None and (now-last_update >= 1 or completed_rows == total_rows):
-                            remaining = (now-started)*(total_rows-completed_rows)/max(1, completed_rows)
-                            progress(GenerationProgress(spec_sha256=fingerprint, phase='generating',
-                                rows_completed=completed_rows, rows_total=total_rows, elapsed_seconds=now-started,
-                                remaining_seconds_low=remaining*.65, remaining_seconds_high=remaining*1.5))
-                            last_update = now
-                    if spec.generation_settings.output_format == OutputFormat.JSON:
-                        binary.write(b'\n]' if count else b']')
-                finally:
-                    # Closing the iterator reaps processes even if writing or checks fail.
-                    if 'batches' in locals():
-                        batches.close()
-                    if parquet is not None:
-                        parquet.close()
-                    if handle is not None:
-                        handle.flush()
-                        handle.detach()
-            if count != entity.row_count:
-                raise ValueError("streamed row count mismatch")
-            actual_bytes += path.stat().st_size
+            count = write_scalable_entity(
+                spec, index, stage=stage, seed=seed, policy=policy, budget=budget,
+                plan=plan, state=state, batches_factory=lambda: _batches(spec, index, seed, budget, plan),
+                max_json_row_chars=MAX_SCALABLE_JSON_ROW_CHARS,
+                resident_bytes=lambda: resident_high_water_bytes(),
+                check_batch=check_batch, progress=progress)
             counts[entity.name] = count
-        report = scalable_validation_report(spec, relationship_metrics)
+        report = scalable_validation_report(spec, state.relationship_metrics)
         write_dataset_spec_artifact(spec, stage/'dataset_spec.yaml')
         if profile is not None:
             write_dataset_profile_artifact(profile, stage/'profile.json')
         write_dataset_validation_report(report, stage)
         write_json_artifact({'engine': policy.engine, 'rows': sum(counts.values()),
-            'generation_and_validation_seconds': generation_seconds, 'writing_seconds': writing_seconds,
-            'task_generation_seconds': task_generation_seconds, 'task_validation_seconds': task_validation_seconds,
-            'task_count': task_count,
-            'elapsed_seconds': time.monotonic()-started, 'dataset_bytes': actual_bytes,
-            'process_tree_peak_upper_bound_bytes': resident_high_water_bytes()+peak_workers}, stage/'generation_statistics.json')
+            'generation_and_validation_seconds': state.generation_seconds, 'writing_seconds': state.writing_seconds,
+            'task_generation_seconds': state.task_generation_seconds, 'task_validation_seconds': state.task_validation_seconds,
+            'task_count': state.task_count,
+            'elapsed_seconds': time.monotonic()-started, 'dataset_bytes': state.actual_bytes,
+            'process_tree_peak_upper_bound_bytes': resident_high_water_bytes()+state.peak_workers}, stage/'generation_statistics.json')
         write_generation_manifest(spec, seed=seed, output_format=spec.generation_settings.output_format,
             row_counts=counts, validation_valid=True, output_folder=stage)
         if before_publish is not None:
