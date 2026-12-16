@@ -379,3 +379,32 @@ Remaining evidence gaps and broader performance/adapter debt retain their own
 gates. No source access, budget ceiling, receipt authority, approval,
 registration, activation, dependency, version, release or dataset authorization
 follows from this reconciliation.
+
+
+## 2026-12-16: generated-row privacy deadline follow-up
+
+After reconciling the delivered schema deadline, finite fictional probes found
+a stronger remaining time-enforcement gap in generated-row privacy validation.
+Mixed generation with disabled reports returned six rows after expiry inside
+the first of twelve detector calls, performing eleven more. A separate negative
+probe expired at the first of twelve field-policy preparations and returned
+after eleven further preparations; its null values do not call the detector.
+Valid generation rejected later at schema entry. Privacy classification still
+ran; this is a missing cooperative deadline, not a content-policy bypass.
+
+The `bound-generated-privacy-validation-deadlines` proposal covers only this
+helper and its three existing callers in reports, mandatory validation and
+PostgreSQL SQL rendering. It preserves privacy decisions and native/business
+rule-work counters. Normalization independently has delayed rejection (twelve
+parses, eleven after expiry) and stays next in the ranked queue, ahead of the
+unproven scalable entity-writer and capacity-calibration extractions. Spec/profile
+privacy scans, hard CPU/RSS limits and new activation remain outside this scope.
+
+The local correction and independent review are recorded in the active change.
+The full local gate passed 6,603 tests with 25 skipped and 92.46% coverage;
+strict documentation and all 34 OpenSpec entries passed. The independent reviewer
+passed 216 focused tests, compared 2,324 privacy cases and verified deterministic
+generation/report/SQL and all four fictional transformation formats without
+remaining findings. These results establish this local correction, not universal
+inner-loop deadline enforcement. Commit, push, remote CI and reviewed merged
+delivery remain separate pending work; the new change stays active.

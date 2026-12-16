@@ -49,7 +49,7 @@ def render_postgres_sql(
         assert_spec_safe(spec)
     except SpecSafetyError:
         raise PostgresSqlExportError("PostgreSQL SQL export requires a safe dataset") from None
-    if validate_generated_row_privacy(normalized_rows, spec, parse_numeric_strings=True):
+    if validate_generated_row_privacy(normalized_rows, spec, parse_numeric_strings=True, budget=budget):
         raise PostgresSqlExportError("PostgreSQL SQL export requires a safe dataset")
     if not validate_dataset(normalized_rows, spec, budget=budget).valid:
         raise PostgresSqlExportError("PostgreSQL SQL export requires a valid dataset")

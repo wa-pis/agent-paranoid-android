@@ -150,6 +150,15 @@ native/business-rule evaluation counter. The internal helper creates a bounded
 default when no budget is supplied. These checkpoints do not provide hard CPU
 or peak-RSS preemption, and do not cover every normalization or privacy loop.
 
+Generated-row privacy validation also uses the original invocation deadline,
+including mandatory checks in mixed/negative generation with optional reports
+disabled, dataset reports and PostgreSQL SQL rendering. It checks field-policy
+preparation, entities, rows, cells, entry/completion and early failure returns.
+Nullable, numeric, identifier and DECIMAL paths retain these checks. This helper
+creates a bounded default when its budget is omitted and does not charge or reset
+native/business-rule work. Normalization and spec/profile safety scans are
+separate work outside this correction.
+
 If the deadline expires after rows or metadata have been staged, folder, review,
 and single-entity workflows remove the entire staging directory before
 returning the timeout error. They publish neither a final destination nor

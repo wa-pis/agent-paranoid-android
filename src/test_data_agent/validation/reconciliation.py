@@ -111,7 +111,7 @@ def _validation_report(
             settings.validate_constraints or mandatory,
             lambda: validate_constraints(rows_by_entity, spec, budget=budget, temporal_metrics=temporal_metrics),
         ),
-        ("privacy", settings.validate_privacy or mandatory, lambda: validate_privacy(spec) or validate_generated_row_privacy(rows_by_entity, spec, parse_numeric_strings=True)),
+        ("privacy", settings.validate_privacy or mandatory, lambda: validate_privacy(spec) or validate_generated_row_privacy(rows_by_entity, spec, parse_numeric_strings=True, budget=budget)),
     ]
     sections: list[ValidationSection] = []
     for name, enabled, validator in validators:
@@ -201,7 +201,7 @@ def _validate_generated_mandatory(
     budget = budget or GenerationBudget()
     budget.check("post-solve validation")
     assert_spec_safe(spec)
-    if validate_generated_row_privacy(rows_by_entity, spec):
+    if validate_generated_row_privacy(rows_by_entity, spec, budget=budget):
         raise GenerationValidationError("generated dataset failed post-solve privacy validation")
     if spec.relational_scenarios:
         evidence = inspect_relational_scenarios(rows_by_entity, spec, tuple(spec.relational_scenarios), budget=budget)

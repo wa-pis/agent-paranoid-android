@@ -129,6 +129,16 @@ missing/malformed input and nullable-cell paths. Use `budget.check` here;
 schema work does not consume native/business-rule evaluation units. The internal
 schema helper creates a bounded default only when its budget is omitted. This
 scope does not promise deadline checks inside every normalization/privacy loop.
+Generated-row privacy validation shares the original deadline at its three
+callers: dataset reports, mandatory generated-data checks and PostgreSQL SQL
+rendering. Entry/completion, field-policy preparation, entities, rows, cells and
+early failure returns check time without charging native/business-rule work.
+Mixed/negative modes and disabled optional reports retain this enforcement.
+An expired detector call cannot return a privacy result or rows after the next
+checkpoint; outer execution/publication boundaries retain sanitized limit errors.
+Internal calls without a budget receive one bounded default. Privacy decisions,
+including numeric-text, identifier and DECIMAL exceptions, are unchanged with
+sufficient time. Normalization and spec/profile safety loops remain separate.
 Native/business-rule row, field, expression and relationship-graph loops check
 the cooperative deadline and charge cumulative work against
 `TEST_DATA_AGENT_MAX_BUSINESS_RULE_EVALUATIONS`. Direct Python entry points also

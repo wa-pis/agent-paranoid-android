@@ -65,3 +65,15 @@ or release. Normalization/privacy traversal and hard CPU/RSS interruption remain
 outside the delivered correction. Other evidence gaps and broader adapter and
 performance work retain their own gates. No live data, provider, operational
 receipt or dataset approval is involved.
+
+
+## Local bookkeeping validation
+
+The documentation and inventory suites passed **66 tests**. Ruff on the changed
+documentation test file, strict MkDocs and Git whitespace checks passed. Strict
+OpenSpec validation passed all **34 entries** (27 baselines and seven change
+entries including the template). The regenerated inventory contains six active
+changes: the five existing evidence/work items and the separate new
+`bound-generated-privacy-validation-deadlines` proposal. That follow-up retains
+its own implementation and delivery gates; these archive checks certify no
+privacy correction or universal inner-loop deadline behavior.
