@@ -120,11 +120,19 @@ def write_dataset_profile_artifact(
     write_bounded_text(profile.model_dump_json(indent=2), output, budget=budget, overwrite=overwrite)
 
 
-def write_dataset_spec_artifact(spec: DatasetSpec, output: Path) -> None:
+def write_dataset_spec_artifact(
+    spec: DatasetSpec, output: Path, *, budget: GenerationBudget | None = None,
+    overwrite: bool = True,
+) -> None:
+    if budget is not None:
+        budget.check("spec serialization")
     if output.suffix.lower() == ".json":
-        write_bounded_text(dataset_spec_to_json(spec), output)
+        text = dataset_spec_to_json(spec)
     else:
-        write_bounded_text(dataset_spec_to_yaml(spec), output)
+        text = dataset_spec_to_yaml(spec)
+    if budget is not None:
+        budget.check("spec serialization")
+    write_bounded_text(text, output, budget=budget, overwrite=overwrite)
 
 
 def write_dataset_spec_artifact_atomic(spec: DatasetSpec, output: Path) -> None:

@@ -180,6 +180,23 @@ Increase `TEST_DATA_AGENT_MAX_GENERATION_SECONDS` only after confirming that
 the requested row count and rule complexity are expected. Retrying with the
 same spec and seed remains deterministic.
 
+## Inferred Specification Timeout
+
+MCP `infer_dataset_spec` carries its original invocation budget from profile
+loading through safety checks, planning, optional rule validation, JSON/YAML
+serialization and atomic publication. The artifact inference workflow creates
+one bounded invocation budget when none is supplied. Expired phase completion
+rejects before the next phase or publication; rule-work counters are unchanged.
+Safety and planner inner loops remain cooperative work outside this correction.
+
+The budgeted spec writer checks before/after serialization and uses existing
+atomic flush/fsync and publication checks. Handled expiry restores the prior
+file or removes the new file only while its captured identity matches. MCP
+uses atomic no-overwrite publication, preserving a destination created after
+preflight. A failure during response preparation after successful commit retains
+the complete artifact. These checks do not provide hard CPU/RSS preemption or
+a transport-wide deadline guarantee.
+
 ## Interrupted Publication
 
 Folder and review bundles use an atomic directory rename. If publication is

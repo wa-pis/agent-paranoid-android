@@ -2,6 +2,23 @@
   "schema_version": 1,
   "changes": [
     {
+      "change": "bound-inferred-spec-publication-deadlines",
+      "completed": 8,
+      "open_tasks": [
+        "Commit, push, pass remote CI and record reviewed merged delivery before archival."
+      ],
+      "missing_documents": [],
+      "spec_files": [
+        "specs/safe-mcp-workflow/spec.md"
+      ],
+      "evidence_files": [
+        "independent-review.md",
+        "local-verification.md",
+        "reviewed-files.json"
+      ],
+      "disposition": "open-work-or-evidence"
+    },
+    {
       "change": "bounded-profile-statistics",
       "completed": 10,
       "open_tasks": [

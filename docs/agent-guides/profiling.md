@@ -39,6 +39,22 @@ existing query language, grouped-aggregate restrictions, batched summaries,
 allowlists and database work budgets remain unchanged. Policy fingerprints
 change; reprofile query sources before a new review.
 
+## Inferred specification publication
+
+MCP `infer_dataset_spec` captures the original invocation budget before loading
+inline or saved profiles and forwards it through artifact inference, JSON/YAML
+serialization and atomic publication. Phase checkpoints reject expired work
+before the next phase. Calls to the artifact inference workflow without a budget
+create one bounded invocation budget; direct spec-writer calls retain their
+optional budget and existing overwrite default. MCP publication refuses a
+concurrently created destination.
+
+These checks do not interrupt a safety scan or planner inside its own loops,
+charge rule-work counters, extend profiling time, or provide hard CPU/RSS
+preemption. Publication rollback is limited to the captured output identity.
+A response failure after a successful atomic commit retains the completed
+artifact; it does not authorize deleting a concurrent replacement.
+
 ## Shared semantic and privacy evidence
 
 Column semantics use counters over the complete available population, with

@@ -25,8 +25,10 @@ def _compose_activation_patches(root: Path, destination: Path) -> None:
     patches.append(root / "openspec/changes/archive/2026-12-11-inject-session-budget-factory/public-contract-overlay.patch")
     # Keep historical registration patches unchanged when correcting their docs.
     patches.append(root / "tests/fixtures/activation/cli-inventory-overlay.patch")
-    # Unwind the later parser correction first, then reapply it last.
+    # Unwind later runtime corrections before the historical overlays.
     patches.append(root / "tests/fixtures/activation/cli-runtime-flags-overlay.patch")
+    # Unwind the later inference budget correction before historical inference.
+    patches.append(root / "tests/fixtures/activation/inference-publication-budget-overlay.patch")
     # Handle both Git-style and unified patches, including newly created files.
     targets = {line[6:] for patch in patches for line in patch.read_text().splitlines()
         if line.startswith("+++ b/")}
@@ -89,3 +91,5 @@ def test_activation_patches_compose_with_current_contracts(tmp_path):
     _compose_activation_patches(root, tmp_path)
     cli = Path("src/test_data_agent/cli.py")
     assert (tmp_path / cli).read_bytes() == (root / cli).read_bytes()
+    mcp = Path("src/test_data_agent/mcp_generator_server.py")
+    assert (tmp_path / mcp).read_bytes() == (root / mcp).read_bytes()

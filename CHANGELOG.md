@@ -6,6 +6,9 @@ All notable changes to this project are documented here.
 
 ### Security
 
+- Reject expired profile-to-spec inference before the next phase or atomic
+  publication using the original invocation budget. MCP publication also
+  preserves destinations created concurrently after preflight.
 - Enforce the remaining invocation deadline inside dataset normalization,
   including report, combined writer validation and PostgreSQL SQL rendering.
   Check after parsing before copying a row; preserve normalization results,
