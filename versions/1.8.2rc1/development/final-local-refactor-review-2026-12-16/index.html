@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wa-pis.github.io/agent-paranoid-android/versions/1.8.2rc1/development/final-local-refactor-review-2026-12-16/" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>Final accumulated local refactor review - Agent Paranoid Android</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link href="../../css/print-site.css" rel="stylesheet" />
+        <link href="../../css/print-site-readthedocs.css" rel="stylesheet" />
+        <link href="../../stylesheets/handbook.css" rel="stylesheet" />
+        <link href="../../css/version-select.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Final accumulated local refactor review";
+        var mkdocs_page_input_path = "development/final-local-refactor-review-2026-12-16.md";
+        var mkdocs_page_url = "/agent-paranoid-android/versions/1.8.2rc1/development/final-local-refactor-review-2026-12-16/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+ 
+
+
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+
+          <a href="../.." class="icon icon-home"> Agent Paranoid Android
+        </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<div lang="en">
+
+  
+    
+
+<p class="caption"><span class="caption-text">Start Here</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../..">Overview</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/installation/">Installation</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/first-csv/">First CSV Dataset</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/related-tables/">Related Tables</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/review-output/">Review The Output</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">How-To Guides</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/business-rules/">Add Business Rules</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/postgresql/">Profile PostgreSQL</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/trino/">Profile Through Trino</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/transformation/">Transform Local Data</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/dataset-capacity/">Forecast And Scale Datasets</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/parallel-generation/">Parallel And Streaming CSV</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Integrations</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/mcp/">Connect An MCP Client</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../ai_integration/">Connect An AI Client</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../operations/containers/">Containers</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Reference</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../reference/">Reference Index</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../concepts/choosing-an-approach/">Choose An Approach</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../concepts/profiles-and-specs/">Profiles And Specs</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../concepts/safety-model/">Safety Model</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Help</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../operations/troubleshooting/">Troubleshooting</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../known-issues/">Known Issues</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Documentation</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../downloads/">Downloads</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../versions/">Versions</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../roadmap/">Roadmap</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<ul>
+  <li class="toctree-l1">
+    <a class="reference internal" href="../../history/">History And Maintenance</a>
+  </li>
+</ul>
+
+  
+
+  
+    
+  
+
+</div>
+
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+<i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+<a href="../..">Agent Paranoid Android</a>
+
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Final accumulated local refactor review</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/wa-pis/agent-paranoid-android/edit/main/docs/development/final-local-refactor-review-2026-12-16.md">Edit on wa-pis/agent-paranoid-android</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+
+
+
+
+<nav class="language-switch" aria-label="Language / Язык">
+  
+    <strong lang="en" aria-current="true">English</strong> ·
+    <a href="../../ru/" hreflang="ru" lang="ru">Русский (главная)</a>
+  
+</nav>
+
+<div lang="en">
+
+<aside class="documentation-identity" aria-label="Documentation version">
+  <strong>Release candidate / not stable</strong> · Package 1.8.2rc1
+  <br>Package source a05609d476872f9cd2f40a85863e0317792df1f1
+  <br>Documentation ed700595bb3d422ad321dc8ee8ead7da3e5403a5
+  <br><a href="../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
+</aside>
+
+
+
+                <h1 id="final-accumulated-local-refactor-review">Final accumulated local refactor review<a class="headerlink" href="#final-accumulated-local-refactor-review" title="Permanent link">&para;</a></h1>
+<p>Recorded 2026-12-16 (Europe/Samara). The complete accumulated candidate is ready
+for local commit preparation, with no remaining actionable review findings.
+No commit, push, PR, merge or release was performed. The real Git index remains
+unstaged. Remote CI and review of any future exact commit remain open.</p>
+<h2 id="candidate-and-scope">Candidate and scope<a class="headerlink" href="#candidate-and-scope" title="Permanent link">&para;</a></h2>
+<p>The authoritative default was remotely resolved and fetched once as
+<code>origin/main</code> at <code>31ed9b3595c7da1f8255b05acfc225af82bbdc38</code>. Candidate HEAD is
+that same commit, with zero ahead/behind commits, on
+<code>codex/final-accumulated-review-20261216</code>. All 69 prior changed/deleted paths were
+copied with exact hashes from <code>codex/extract-capacity-calibration</code> into an
+isolated worktree; the original checkout and its states/bytes remain intact.</p>
+<p>The original 69-path delta against HEAD comprises eight runtime paths, eight test paths,
+ten documentation paths, 42 OpenSpec/archive paths and the changelog. It:</p>
+<ul>
+<li>archives the already delivered schema-deadline change and integrates its
+  complete one-requirement/five-scenario body exactly once into the baseline;</li>
+<li>delegates the original invocation deadline through all three generated-row
+  privacy consumers and both normalization consumers, retaining cumulative
+  rule-work accounting and sufficient-budget value semantics;</li>
+<li>extracts scalable per-entity writing and opt-in capacity calibration into
+  typed lower owners, retaining public coordination, process entry, seed
+  streams, limits, cache policy and publication/cleanup behavior;</li>
+<li>adds focused regression, equivalence and one-way architecture coverage and
+  matching operational/ownership/OpenSpec records.</li>
+</ul>
+<p>This final review required no runtime, test, specification or policy fix. The
+only new candidate edits are this record, six verbatim independent report/
+manifest copies, the consolidated manifest, and an appended debt-ledger entry.
+The resulting candidate has 77 changed/deleted/new paths. Earlier source-bound
+reviews and observations retain their bytes and historical scope; they are not
+rewritten to certify the new complete candidate.</p>
+<h2 id="fresh-independent-review">Fresh independent review<a class="headerlink" href="#fresh-independent-review" title="Permanent link">&para;</a></h2>
+<p>Three reviewers who authored none of the accumulated candidate inspected the
+complete delta in separate scopes, without using prior verdicts as approval.</p>
+<table>
+<thead>
+<tr>
+<th>Scope</th>
+<th>New executable evidence</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../evidence/final-local-refactor-review-2026-12-16/validation-review/">Validation and privacy</a></td>
+<td>368 tests; 1,200 fictional cases / 3,600 exact-HEAD function comparisons</td>
+<td>No actionable findings</td>
+</tr>
+<tr>
+<td><a href="../evidence/final-local-refactor-review-2026-12-16/io-review/">I/O and architecture</a></td>
+<td>192 tests, one actual platform skip; 28 controlled old/new cases</td>
+<td>No actionable findings</td>
+</tr>
+<tr>
+<td><a href="../evidence/final-local-refactor-review-2026-12-16/contracts-review/">Contracts, archive and evidence</a></td>
+<td>66 documentation/inventory tests, 37 strict OpenSpec entries; complete 69-path integrity and fresh GitHub delivery audit</td>
+<td>No actionable findings</td>
+</tr>
+</tbody>
+</table>
+<p>Validation review covers caller-budget identity, cooperative expiry/refusal,
+mandatory mixed/negative privacy, report/SQL/transformation publication,
+normalization copy-on-write and immutability. I/O review compares complete
+controlled bundle bytes, results/errors/callbacks and cache results against
+HEAD; common candidate validation is covered separately by the first reviewer.
+Controlled measurements prove equivalence, not real timing/RSS numerical
+identity, increased capacity, speedup or hard preemption/crash durability.</p>
+<p>Contract review independently verifies the six exact archive originals, all
+14 retained patches, 27 canonical baselines (26 unchanged, one declared schema
+amendment), unchanged ADR/public-fixture/dependency/version boundaries and the
+nine-entry inventory. Fresh local Git/GitHub reads confirm exact PR #758 head,
+merge tree, technical review and successful delivery records supporting that
+archive. Those records do not approve this uncommitted candidate.</p>
+<p>Each review has its own adjacent file-hash manifest. The
+<a href="../evidence/final-local-refactor-review-2026-12-16/reviewed-files.json">consolidated manifest</a>
+binds the final candidate bytes/deletions and report copies; only its own hash
+is excluded to avoid a cycle. The final external verification binds that hash
+as well. Proof scripts/transcripts stay in the declared temporary directories.</p>
+<h2 id="whole-project-and-final-checks">Whole-project and final checks<a class="headerlink" href="#whole-project-and-final-checks" title="Permanent link">&para;</a></h2>
+<p>The complete existing local gate passed <strong>6,731 tests, 25 skips, 92.52% coverage</strong>,
+including lint, types on 180 source files, compilation, licenses/dependency
+compatibility, 28 direct privacy/SQL tests, operational budgets, both schema
+freshness checks and synthetic quickstart. It was executed at the preceding
+calibration milestone; this task verifies its raw log and complete source-bound
+69-path result. Base, every original candidate byte/state, all executable
+inputs and frozen package versions match before the final documentation-only
+additions. It is reused evidence, not a claimed second complete-suite run.
+No executable change was made during this final review.</p>
+<p>Fresh final documentation/inventory/activation-composition checks, strict MkDocs,
+strict OpenSpec and whitespace validation cover the new consolidated records.
+The complete patch is checked against an isolated HEAD index and reversed
+against the working candidate without staging the real index. Their exact
+results, report/manifest hashes and patch digest are recorded in the root proof
+<code>FINAL-VERIFICATION.json</code> below.</p>
+<h2 id="commit-preparation-and-remaining-gates">Commit preparation and remaining gates<a class="headerlink" href="#commit-preparation-and-remaining-gates" title="Permanent link">&para;</a></h2>
+<p>A complete binary-capable <code>commit-ready.patch</code> and <code>COMMIT-PLAN.md</code> are prepared
+under <code>/private/tmp/apa-final-local-review-20261216/</code>. The proposed focused order
+is:</p>
+<ol>
+<li><code>docs(openspec): archive the delivered schema deadline change</code></li>
+<li><code>fix(validation): share invocation deadlines with privacy traversal</code></li>
+<li><code>fix(validation): share invocation deadlines with value normalization</code></li>
+<li><code>refactor(io): extract the scalable entity writer</code></li>
+<li><code>refactor(io): extract capacity calibration</code></li>
+<li><code>docs: record the final accumulated local review</code></li>
+</ol>
+<p>This is an ordering plan, not staged commits. Shared documentation/test hunks
+need allocation to their corresponding increment when committing. The complete
+patch and hash manifest preserve the exact reviewed combined result.</p>
+<p>Four local changes retain eight completed local tasks and their open delivery
+task; the other five active evidence/work items retain their original scope.
+Nine changes remain active. No additional archive or baseline amendment is made
+by this review. A single detector/parser/copy operation and spec/profile scans
+remain outside hard preemption. This is finite fictional technical evidence,
+not dataset authorization, a live database/provider campaign, human acceptance
+or public activation/release approval.</p>
+<p>Root proof: <code>/private/tmp/apa-final-local-review-20261216/</code>, including the
+preserved carry manifest/patch, exact previous-gate identity proof, final and
+post-copy logs, prepared patch/plan and <code>FINAL-VERIFICATION.json</code>.</p>
+              
+</div>
+
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/wa-pis/agent-paranoid-android" class="fa fa-code-fork" style="color: #fcfcfc"> wa-pis/agent-paranoid-android</a>
+        </span>
+    
+    
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../search/main.js"></script>
+      <script src="../../js/version-select.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
