@@ -2,22 +2,6 @@
   "schema_version": 1,
   "changes": [
     {
-      "change": "bound-schema-validation-deadlines",
-      "completed": 8,
-      "open_tasks": [
-        "Commit, push, pass remote CI and record merged delivery before archival."
-      ],
-      "missing_documents": [],
-      "spec_files": [
-        "specs/dataset-validation/spec.md"
-      ],
-      "evidence_files": [
-        "independent-review.md",
-        "local-verification.md"
-      ],
-      "disposition": "open-work-or-evidence"
-    },
-    {
       "change": "bounded-profile-statistics",
       "completed": 10,
       "open_tasks": [

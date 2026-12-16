@@ -135,3 +135,24 @@ record the exact review/head/merge identities and distinguish technical review
 from human acceptance. Remaining evidence gaps and broader adapter/performance
 work stay separate. This archive changes no runtime, source access, budget ceiling,
 approval, registration, activation, dependency, version or release.
+
+
+## 2026-12-16 schema-deadline reconciliation
+
+Archived `bound-schema-validation-deadlines` after verifying the exact reviewed
+head and ordinary merge in [PR #758](https://github.com/wa-pis/agent-paranoid-android/pull/758),
+50 successful head checks with five conditional skips and a separate successful
+Read the Docs status, plus 51 successful main checks with four conditional
+skips and all five successful post-merge workflows. Normal archival newly
+integrated the complete one requirement and five scenarios into
+`dataset-validation`; the whole body was absent from the fetched baseline and
+now occurs exactly once. Specification updates were not skipped.
+
+All six original files and fourteen retained activation patches remain
+byte-for-byte unchanged. The separate disposition closes reviewed delivery
+without rewriting historical unchecked tasks or local-only evidence. The
+[archival review and compact manifest](development/schema-deadline-archive-review.md)
+retain exact source/head/merge/review identities. Normalization/privacy traversal,
+hard CPU/RSS limits and other evidence gaps stay separate. No runtime, budget
+ceiling, source authority, approval, registration, activation, dependency,
+version or release changes with this archive.

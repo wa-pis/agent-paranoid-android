@@ -354,3 +354,28 @@ finds no remaining issue after 1,000 ample-budget old/new comparisons and
 controlled-clock probes. The change retains its local verification/review
 records. Remote delivery remains open until the candidate is committed,
 checked and merged; this new change stays active.
+
+
+## 2026-12-16: merged schema deadline closure
+
+The schema correction above was subsequently delivered in
+[PR #758](https://github.com/wa-pis/agent-paranoid-android/pull/758), reviewed head
+`cbf33206acc5d5fe457d62e3a8dce7eb02b37f2e`, ordinary merge
+`31ed9b3595c7da1f8255b05acfc225af82bbdc38`; both have tree
+`2b476d3ed8ee02b03db38f8b7595ad15e57b9d4f`. The
+[archival review and source-bound manifest](schema-deadline-archive-review.md)
+record independent exact-head review 6365521068, successful head/main checks
+and all five successful post-merge workflows. This closes the scoped remote-CI
+and reviewed-delivery gate. It is technical AI review, not human acceptance.
+
+Normal archival newly integrated the complete schema deadline requirement and
+five scenarios into `dataset-validation`, where the whole body was absent.
+All six original files remain byte-for-byte unchanged; a separate disposition
+records closure while retaining the historical unchecked task and local-only
+statements above. Fourteen retained activation patches are unchanged. The
+correction establishes cooperative schema checkpoints, not deadline enforcement
+inside every normalization/privacy operation or hard CPU/RSS interruption.
+Remaining evidence gaps and broader performance/adapter debt retain their own
+gates. No source access, budget ceiling, receipt authority, approval,
+registration, activation, dependency, version, release or dataset authorization
+follows from this reconciliation.

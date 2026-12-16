@@ -497,7 +497,6 @@ def test_completed_openspec_changes_are_archived_and_baselined() -> None:
         "trino-authenticated-profiling", "bounded-profile-statistics",
         "port-local-improvements-1-7-1",
         "project-evidence-and-onboarding",
-        "bound-schema-validation-deadlines",
     } == active
 
     for change_id, capability in (
@@ -1935,6 +1934,98 @@ def test_refactor_delivery_manifest_retains_exact_review_and_successful_checks()
     assert len(statuses) == 1
     assert statuses[0]["context"] == "docs/readthedocs.org:agent-paranoid-android"
     assert statuses[0]["state"] == "success"
+
+
+
+def test_archived_schema_deadline_retains_complete_body_and_source_bytes() -> None:
+    import hashlib
+
+    change = "bound-schema-validation-deadlines"
+    archived = ROOT / "openspec/changes/archive" / f"2026-12-16-{change}"
+    manifest = json.loads((ROOT / "docs/development/evidence/2027-schema-deadline-archive.json").read_text())
+    merge = "31ed9b3595c7da1f8255b05acfc225af82bbdc38"
+    assert manifest["source_commit"] == merge
+    assert manifest["archive_date"] == "2026-12-16"
+    assert manifest["timezone"] == "Europe/Samara"
+    names = {
+        "proposal.md", "design.md", "tasks.md", "local-verification.md",
+        "independent-review.md", "specs/dataset-validation/spec.md",
+    }
+    expected = {f"openspec/changes/{change}/{name}" for name in names}
+    assert len(manifest["files"]) == len(expected) == 6
+    assert {entry["previous_path"] for entry in manifest["files"]} == expected
+    for entry in manifest["files"]:
+        assert entry["archive_path"] == entry["previous_path"].replace(
+            "openspec/changes/", "openspec/changes/archive/2026-12-16-", 1
+        )
+        assert not (ROOT / entry["previous_path"]).exists()
+        assert hashlib.sha256((ROOT / entry["archive_path"]).read_bytes()).hexdigest() == entry["sha256"]
+
+    integration = manifest["integrated_requirement"]
+    assert integration["archive_path"] == str((archived / "specs/dataset-validation/spec.md").relative_to(ROOT))
+    assert integration["baseline_path"] == "openspec/specs/dataset-validation/spec.md"
+    body = (ROOT / integration["archive_path"]).read_text().split("## ADDED Requirements\n\n", 1)[1].strip()
+    assert integration["requirement"] == "Schema traversal shares the invocation deadline"
+    assert body.startswith(f"### Requirement: {integration['requirement']}\n")
+    assert integration["requirement_count"] == body.count("### Requirement:") == 1
+    assert integration["scenario_count"] == body.count("#### Scenario:") == 5
+    assert integration["absent_at_source"] is True
+    assert integration["body_sha256"] == "d62b42a9a0612fa0f15c25bfb53c3753b0f5b2061bee61b4cd4305ad7b8d2f11"
+    assert hashlib.sha256(body.encode()).hexdigest() == integration["body_sha256"]
+    assert (ROOT / integration["baseline_path"]).read_text().count(body) == 1
+
+    disposition = (archived / "disposition.md").read_text()
+    assert "# Disposition: Completed and baselined" in disposition
+    assert merge in disposition and manifest["delivery"]["pr"]["head"] in disposition
+    assert "6365521068" in disposition
+    assert "historical" in disposition.lower()
+    assert "- [ ] Commit, push, pass remote CI and record merged delivery before archival." in (archived / "tasks.md").read_text()
+    patches = manifest["retained_activation_patches"]
+    previous = json.loads((ROOT / "docs/development/evidence/2027-refactor-archive-bytes.json").read_text())
+    assert patches == previous["retained_activation_patches"]
+    assert len(patches) == 14
+    for entry in patches:
+        assert hashlib.sha256((ROOT / entry["path"]).read_bytes()).hexdigest() == entry["sha256"]
+
+
+def test_schema_deadline_archive_retains_compact_exact_delivery_proof() -> None:
+    manifest = json.loads((ROOT / "docs/development/evidence/2027-schema-deadline-archive.json").read_text())
+    delivery = manifest["delivery"]
+    head = "cbf33206acc5d5fe457d62e3a8dce7eb02b37f2e"
+    merge = "31ed9b3595c7da1f8255b05acfc225af82bbdc38"
+    assert delivery["pr"]["number"] == 758
+    assert delivery["pr"]["state"] == "MERGED"
+    assert delivery["pr"]["head"] == head
+    assert delivery["pr"]["merge"] == manifest["source_commit"] == merge
+    assert delivery["pr"]["identical_tree"] == "2b476d3ed8ee02b03db38f8b7595ad15e57b9d4f"
+    assert delivery["review"]["id"] == 6365521068
+    assert delivery["review"]["head"] == head
+    assert delivery["review"]["state"] == "COMMENTED"
+    assert delivery["review"]["url"].endswith("#pullrequestreview-6365521068")
+    for snapshot, sha, success, skipped in (
+        ("reviewed_head", head, 50, 5), ("merged_main", merge, 51, 4),
+    ):
+        result = delivery["checks"][snapshot]
+        assert (result["success"], result["skipped"]) == (success, skipped)
+        assert result["pending"] == result["failed"] == 0
+        assert sha in result["url"]
+        # Keep summary evidence compact rather than repeating 110 check records.
+        assert "checks" not in result
+    workflows = delivery["main_workflows"]
+    assert len(workflows) == 5
+    assert {workflow["name"] for workflow in workflows} == {
+        "CI", "Documentation", "Security", "Containers", "OpenSSF Scorecard",
+    }
+    assert all(
+        workflow["head_sha"] == merge and workflow["event"] == "push"
+        and workflow["status"] == "completed" and workflow["conclusion"] == "success"
+        and workflow["html_url"].endswith(f"/actions/runs/{workflow['id']}")
+        for workflow in workflows
+    )
+    status = delivery["head_external_status"]
+    assert status["context"] == "docs/readthedocs.org:agent-paranoid-android"
+    assert status["state"] == "success"
+    assert status["url"] == "https://agent-paranoid-android--758.org.readthedocs.build/en/758/"
 
 
 def test_current_openspec_inventory_matches_remaining_active_changes() -> None:
