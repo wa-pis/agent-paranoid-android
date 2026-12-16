@@ -194,7 +194,7 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Release candidate / not stable</strong> · Package 1.8.2rc1
   <br>Package source a05609d476872f9cd2f40a85863e0317792df1f1
-  <br>Documentation 26bf4e65697aa08015ae33fe50a1282d464fee2f
+  <br>Documentation 31ed9b3595c7da1f8255b05acfc225af82bbdc38
   <br><a href="../../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Скачать</a>
 </aside>
 
@@ -240,6 +240,16 @@
 <p>Staging, same-filesystem rename и rollback защищают normal/handled failure transitions. Single-entity update нескольких файлов не является общей atomic transaction. Receipt/result markers могут записываться отдельно; agent recovery проверяет checkpoint, spec, manifest и rows без регенерации.</p>
 <p>Fsync отдельных writers не создаёт полную гарантию crash/power-loss durability. SIGKILL, storage failure и отключение питания могут оставить staging; это не завершённый bundle. При ENOSPC или deadline во время обработки staging удаляется, final destination и success metadata не публикуются, если процесс может завершить cleanup.</p>
 <p>Освободите место или уменьшите согласованный объём; перед увеличением timeout проверьте сложность rules. Не принимайте abandoned staging за результат и не удаляйте rollback без локальной проверки. Точные переменные: <a href="../../reference/configuration/">конфигурация</a>.</p>
+<h2 id="_4">Срок выполнения проверки схемы<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<p>Проверка схемы использует оставшееся время исходного вызова при валидации
+набора, обязательной проверке сгенерированных строк и финальной проверке batch
+трансформации. Проверки срока выполняются на входе и выходе, при подготовке
+сущностей и полей, обходе строк, первичных ключей и ячеек. Отсутствующие сущности,
+некорректные строки и допустимые пустые значения не обходят эти проверки.</p>
+<p>Схема не расходует отдельный счётчик операций native/business rules. Внутренний
+помощник создаёт конечный бюджет, если вызывающий код его не передал. Эти
+кооперативные проверки не прерывают произвольную операцию жёстко по CPU/RSS и
+не означают, что каждый цикл нормализации или проверки приватности уже покрыт.</p>
               
 </div>
 

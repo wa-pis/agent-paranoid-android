@@ -2,6 +2,22 @@
   "schema_version": 1,
   "changes": [
     {
+      "change": "bound-schema-validation-deadlines",
+      "completed": 8,
+      "open_tasks": [
+        "Commit, push, pass remote CI and record merged delivery before archival."
+      ],
+      "missing_documents": [],
+      "spec_files": [
+        "specs/dataset-validation/spec.md"
+      ],
+      "evidence_files": [
+        "independent-review.md",
+        "local-verification.md"
+      ],
+      "disposition": "open-work-or-evidence"
+    },
+    {
       "change": "bounded-profile-statistics",
       "completed": 10,
       "open_tasks": [
@@ -15,21 +31,6 @@
       ],
       "evidence_files": [
         "verification.md"
-      ],
-      "disposition": "open-work-or-evidence"
-    },
-    {
-      "change": "decompose-transformation-execution",
-      "completed": 10,
-      "open_tasks": [
-        "Complete applicable remote CI and reviewed delivery when separately in scope; archive only against confirmed baseline evidence."
-      ],
-      "missing_documents": [],
-      "spec_files": [
-        "specs/selective-source-transformation/spec.md"
-      ],
-      "evidence_files": [
-        "local-verification.md"
       ],
       "disposition": "open-work-or-evidence"
     },
@@ -85,36 +86,6 @@
         "etl-rehearsal-results.json",
         "review-inventory-current.json",
         "smoke-results.json"
-      ],
-      "disposition": "open-work-or-evidence"
-    },
-    {
-      "change": "separate-application-preparation",
-      "completed": 8,
-      "open_tasks": [
-        "Complete remote CI and reviewed delivery when that work is in scope."
-      ],
-      "missing_documents": [],
-      "spec_files": [
-        "specs/public-contracts/spec.md"
-      ],
-      "evidence_files": [
-        "local-verification.md"
-      ],
-      "disposition": "open-work-or-evidence"
-    },
-    {
-      "change": "share-transformation-final-validation-budget",
-      "completed": 6,
-      "open_tasks": [
-        "Complete remote CI and reviewed delivery when separately authorized; archive only against confirmed baseline evidence."
-      ],
-      "missing_documents": [],
-      "spec_files": [
-        "specs/selective-source-transformation/spec.md"
-      ],
-      "evidence_files": [
-        "local-verification.md"
       ],
       "disposition": "open-work-or-evidence"
     },
