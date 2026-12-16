@@ -114,3 +114,24 @@ retain exact source identities and distinguish AI technical review from human
 acceptance. Other evidence gaps and the separate local refactor proposals remain
 open; this archival step grants no new activation, approval, source authority,
 release or delivery permission.
+
+## 2026-12-16 refactor-boundary reconciliation
+
+Archived `separate-application-preparation`,
+`decompose-transformation-execution` and
+`share-transformation-final-validation-budget` after verifying the exact reviewed
+head and ordinary merge in [PR #757](https://github.com/wa-pis/agent-paranoid-android/pull/757),
+successful reviewed-head checks and all five successful post-merge workflows.
+Normal archival newly integrated all three complete requirements and twelve
+scenarios into `public-contracts` and `selective-source-transformation`; these
+bodies were absent from the fetched baselines. Specification updates were not
+skipped and each body now occurs once.
+
+All fifteen original files and fourteen retained historical activation patches
+remain byte-for-byte unchanged. Separate dispositions close the remote-CI and
+reviewed-delivery gates while retaining unchecked historical tasks and local-only
+snapshot statements. The [reconciliation and manifests](development/refactor-boundary-archive-review.md)
+record the exact review/head/merge identities and distinguish technical review
+from human acceptance. Remaining evidence gaps and broader adapter/performance
+work stay separate. This archive changes no runtime, source access, budget ceiling,
+approval, registration, activation, dependency, version or release.

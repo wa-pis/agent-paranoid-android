@@ -6,6 +6,9 @@ All notable changes to this project are documented here.
 
 ### Security
 
+- Stop schema validation at cooperative deadline checkpoints using the original
+  invocation budget in dataset validation, generation and transformation batches.
+  Schema checks retain the existing rule-work counter semantics.
 - Apply the remaining invocation time and rule-work allowance during final
   validation of synthesized transformation output, rejecting exhausted runs
   before successful results or publication.

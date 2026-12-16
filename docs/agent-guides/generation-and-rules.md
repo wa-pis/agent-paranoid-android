@@ -122,8 +122,15 @@ original cooperative deadline; an outer check after return cannot replace this
 delegation. Previously uncharged final work can now exhaust a tight allowance.
 Deadline admission and publication checks also apply without business rules or
 optional validation reports, including stdout, Parquet and PostgreSQL SQL export.
-Inner row, field, expression and relationship-graph loops check the
-cooperative deadline and charge cumulative work against
+Schema validation uses that same invocation deadline in dataset reports,
+mandatory generated-data checks and batch final validation. It checks entry,
+completion, entity/field preparation, rows, primary keys and cells, including
+missing/malformed input and nullable-cell paths. Use `budget.check` here;
+schema work does not consume native/business-rule evaluation units. The internal
+schema helper creates a bounded default only when its budget is omitted. This
+scope does not promise deadline checks inside every normalization/privacy loop.
+Native/business-rule row, field, expression and relationship-graph loops check
+the cooperative deadline and charge cumulative work against
 `TEST_DATA_AGENT_MAX_BUSINESS_RULE_EVALUATIONS`. Direct Python entry points also
 create a bounded budget when none is supplied. Native rule amplification is
 estimated before row generation; business rule preflight uses actual supplied

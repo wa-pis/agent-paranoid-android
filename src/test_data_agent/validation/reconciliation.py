@@ -100,7 +100,7 @@ def _validation_report(
     completed = set() if completed is None else completed
     mandatory = bool(spec.relational_scenarios)
     validators: list[tuple[str, bool, Callable[[], list[str]]]] = [
-        ("schema", settings.validate_schema or mandatory, lambda: validate_schema(rows_by_entity, spec)),
+        ("schema", settings.validate_schema or mandatory, lambda: validate_schema(rows_by_entity, spec, budget=budget)),
         (
             "relationships",
             settings.validate_relationships or mandatory,
@@ -209,7 +209,7 @@ def _validate_generated_mandatory(
             raise GenerationValidationError("generated dataset failed relational scenario reconciliation")
     elif spec.generation_settings.mode in {GenerationMode.MIXED, GenerationMode.NEGATIVE}:
         return
-    if validate_schema(rows_by_entity, spec):
+    if validate_schema(rows_by_entity, spec, budget=budget):
         raise GenerationValidationError("generated dataset failed post-solve type validation")
     if spec.business_rules is not None:
         validate_business_rules_for_spec(spec.business_rules, spec)
