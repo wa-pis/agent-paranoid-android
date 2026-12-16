@@ -257,3 +257,90 @@ cooperative deadline enforcement, not a hard CPU or memory limit.
 - **WHEN** the internal schema helper is called without a budget
 - **THEN** its traversal is subject to a bounded default cooperative deadline
 - **AND** existing two-argument calls remain supported
+
+### Requirement: Generated-row privacy traversal shares the invocation deadline
+
+Generated-row privacy validation SHALL reuse the invocation budget from dataset
+reports, mandatory generated-data validation and PostgreSQL SQL rendering. It
+SHALL check the cooperative deadline at entry, completion, field-policy
+preparation, entity/row/cell traversal and early failure returns, including
+nullable, native-numeric, numeric-text, identifier and DECIMAL paths. Omitted
+internal budgets SHALL receive a bounded default. Privacy checks SHALL NOT
+charge or reset native/business-rule evaluation units. Sufficient-budget
+privacy decisions, error order, inputs and seeded results SHALL remain unchanged.
+This does not promise hard CPU/RSS preemption or cover normalization/spec-safety
+loops.
+
+#### Scenario: Mixed or negative generation has disabled reports
+
+- **WHEN** the caller deadline expires during mandatory row privacy validation
+- **THEN** generation raises the existing generation-limit error at the next checkpoint before returning rows
+- **AND** optional report settings cannot bypass the deadline
+
+#### Scenario: Time expires at a continuation or failure boundary
+
+- **WHEN** privacy traversal reaches a null, numeric-text, identifier, DECIMAL or failure-return path after expiry
+- **THEN** the next cooperative checkpoint rejects without returning a privacy result
+- **AND** diagnostics contain no input values
+
+#### Scenario: Shared consumers perform privacy checks
+
+- **WHEN** a dataset report, generated-data check, SQL renderer or registered transformation consumer reaches row privacy validation
+- **THEN** it uses the original invocation deadline and rule-work state
+- **AND** exhausted validation does not yield a successful result or publish replacement artifacts
+
+#### Scenario: Sufficient allowance preserves privacy semantics
+
+- **WHEN** the caller has sufficient time
+- **THEN** all existing privacy decisions and early errors remain unchanged
+- **AND** seeded output, caller objects and native/business-rule counters remain unchanged
+
+#### Scenario: The internal helper receives no budget
+
+- **WHEN** an existing internal helper call omits its budget
+- **THEN** a bounded default covers the full privacy traversal
+- **AND** existing positional inputs and numeric-string options remain supported
+
+### Requirement: Dataset normalization shares the invocation deadline
+
+Dataset scalar normalization SHALL reuse the invocation budget from dataset
+reports and combined generated-dataset validation. It SHALL check the
+cooperative deadline at entry/completion, schema entity/field preparation and
+supplied entity/row/cell traversal, including malformed, empty, nullable,
+unknown-field and no-conversion paths. It SHALL check after parser/nullable
+processing before copying or assigning a converted row. Omitted internal
+budgets SHALL receive one bounded default. Normalization SHALL NOT charge or
+reset native/business-rule work. Sufficient-budget parsing, ordered errors,
+copy-on-write identity, caller objects, exact text/DECIMAL and seeded outputs
+SHALL remain unchanged. This does not promise hard CPU/RSS preemption or cover
+spec/profile safety scans.
+
+#### Scenario: The caller deadline expires in scalar parsing
+
+- **WHEN** a parser expires the caller budget during normalization
+- **THEN** the helper raises the existing generation-limit error before the next row copy, assignment or parse
+- **AND** the caller does not receive a partially normalized result
+
+#### Scenario: Time expires at a preparation or continuation boundary
+
+- **WHEN** field preparation or an empty, native, nullable, unknown-field or malformed-input path reaches expiry
+- **THEN** the next cooperative checkpoint rejects before returning a normalization result
+- **AND** new timeout diagnostics contain no input values
+
+#### Scenario: Report and combined consumers normalize data
+
+- **WHEN** report construction, combined writer validation or PostgreSQL SQL rendering reaches the normalizer
+- **THEN** both reconciliation call sites forward the original invocation budget
+- **AND** expiry publishes no successful replacement artifact and preserves caller rows
+
+#### Scenario: Sufficient allowance preserves normalization semantics
+
+- **WHEN** the invocation has sufficient time
+- **THEN** parsing, error order, identity and copy-on-write results match the prior behavior
+- **AND** text, DECIMAL, seeded results, caller objects and native/business-rule counters remain unchanged
+
+#### Scenario: An internal call omits its budget
+
+- **WHEN** a compatible two-argument internal normalizer call supplies no budget
+- **THEN** one bounded default covers preparation and the complete traversal
+- **AND** no other consumer's invocation budget is restarted

@@ -2,40 +2,6 @@
   "schema_version": 1,
   "changes": [
     {
-      "change": "bound-dataset-normalization-deadlines",
-      "completed": 8,
-      "open_tasks": [
-        "Commit, push, pass remote CI and record reviewed merged delivery before archival."
-      ],
-      "missing_documents": [],
-      "spec_files": [
-        "specs/dataset-validation/spec.md"
-      ],
-      "evidence_files": [
-        "independent-review.md",
-        "local-verification.md",
-        "reviewed-files.json"
-      ],
-      "disposition": "open-work-or-evidence"
-    },
-    {
-      "change": "bound-generated-privacy-validation-deadlines",
-      "completed": 8,
-      "open_tasks": [
-        "Commit, push, pass remote CI and record reviewed merged delivery before archival."
-      ],
-      "missing_documents": [],
-      "spec_files": [
-        "specs/dataset-validation/spec.md"
-      ],
-      "evidence_files": [
-        "independent-review.md",
-        "local-verification.md",
-        "reviewed-files.json"
-      ],
-      "disposition": "open-work-or-evidence"
-    },
-    {
       "change": "bounded-profile-statistics",
       "completed": 10,
       "open_tasks": [
@@ -64,40 +30,6 @@
       ],
       "evidence_files": [
         "verification.md"
-      ],
-      "disposition": "open-work-or-evidence"
-    },
-    {
-      "change": "extract-capacity-calibration",
-      "completed": 8,
-      "open_tasks": [
-        "Commit, push, pass remote CI and record reviewed merged delivery before archival."
-      ],
-      "missing_documents": [],
-      "spec_files": [
-        "specs/public-contracts/spec.md"
-      ],
-      "evidence_files": [
-        "independent-review.md",
-        "local-verification.md",
-        "reviewed-files.json"
-      ],
-      "disposition": "open-work-or-evidence"
-    },
-    {
-      "change": "extract-scalable-entity-writer",
-      "completed": 8,
-      "open_tasks": [
-        "Commit, push, pass remote CI and record reviewed merged delivery before archival."
-      ],
-      "missing_documents": [],
-      "spec_files": [
-        "specs/public-contracts/spec.md"
-      ],
-      "evidence_files": [
-        "independent-review.md",
-        "local-verification.md",
-        "reviewed-files.json"
       ],
       "disposition": "open-work-or-evidence"
     },
