@@ -499,6 +499,7 @@ def test_completed_openspec_changes_are_archived_and_baselined() -> None:
         "project-evidence-and-onboarding",
         "bound-generated-privacy-validation-deadlines",
         "bound-dataset-normalization-deadlines",
+        "extract-scalable-entity-writer",
     } == active
 
     for change_id, capability in (

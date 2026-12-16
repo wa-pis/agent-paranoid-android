@@ -523,3 +523,15 @@ selection; configured SQL sessions receive a separate operator-selected
 confinement root. Publication identity/no-overwrite and frozen-session lifecycle
 controls remain with their current I/O owners. Configured sessions receive an explicit context-manager factory from composition;
 each work operation captures a fresh request budget while retaining session limits.
+
+## Scalable Entity Writer Boundary
+
+Within the scalable bundle service above, `io/scalable.py` retains bounded task
+and process coordination, the invocation budget, bundle metadata and
+identity-bound publication/rollback. Its lower `io/scalable_writer.py` owns one
+entity's CSV/JSON/Parquet lifetime, batch checks, typed cumulative statistics,
+relationship metrics, generating progress and resource closure. It receives the
+original budget and live batch/resource inputs without a reverse coordinator
+import. The coordinator retains its internal writer-class alias and emits
+completed progress after publication; `io/scalable_validation.py` retains
+streaming revalidation/recovery. CLI/MCP/agent consumers use the same services.

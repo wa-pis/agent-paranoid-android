@@ -12,6 +12,7 @@ PACKAGE_ROOT = Path(__file__).parents[1] / "src" / "test_data_agent"
 LOWER_LAYER_MODULES = {
     "test_data_agent._jdbc",
     "test_data_agent.io.workspace_paths",
+    "test_data_agent.io.scalable_writer",
     "test_data_agent.agent_contracts",
     "test_data_agent.agent_planning",
     "test_data_agent.agent_review",
@@ -32,6 +33,7 @@ LOWER_LAYER_MODULES = {
 }
 
 BOUNDARY_MODULES = LOWER_LAYER_MODULES | {
+    "test_data_agent.io.scalable",
     "test_data_agent.agent",
     "test_data_agent.cli",
     "test_data_agent.cli_agent",
@@ -62,6 +64,9 @@ REQUIRED_POLICY_IMPORTS = {
 }
 
 POLICY_SYMBOL_OWNERS = {
+    "write_scalable_entity": "test_data_agent.io.scalable_writer",
+    "ScalableWriteState": "test_data_agent.io.scalable_writer",
+    "_LimitedWriter": "test_data_agent.io.scalable_writer",
     "authorize_query_source": "test_data_agent.sql_query_source",
     "profile_validated_query": "test_data_agent.sql_query_profiling",
     "resolve_confined_path": "test_data_agent.io.workspace_paths",
@@ -228,3 +233,42 @@ def test_query_session_resolver_stays_below_mcp_composition() -> None:
 def test_sessions_do_not_import_mcp_budget_composition() -> None:
     assert not any(name.startswith("test_data_agent.mcp_") for name in
         imported_modules("test_data_agent.io.transformation_query_sessions"))
+
+
+def test_scalable_entity_writer_stays_below_bundle_composition() -> None:
+    module = "test_data_agent.io.scalable_writer"
+    tree = module_tree(module)
+    imports = imported_modules(module)
+    # Include from-package imports so `from ...io import scalable` cannot hide
+    # the prohibited reverse dependency behind the package name.
+    imports.update(f"{node.module}.{alias.name}" for node in ast.walk(tree)
+        if isinstance(node, ast.ImportFrom) and node.module
+        for alias in node.names)
+    forbidden = (
+        "test_data_agent.cli", "test_data_agent.cli_", "test_data_agent.mcp_",
+        "test_data_agent.agent", "test_data_agent.agent_",
+        "test_data_agent.io.scalable", "test_data_agent.io.workflows",
+        "test_data_agent.trino_work_budget", "multiprocessing", "concurrent.futures",
+    )
+    assert not any(name == prefix or name.startswith(prefix + ".")
+        or prefix.endswith("_") and name.startswith(prefix)
+        for name in imports for prefix in forbidden)
+    assert module in imported_modules("test_data_agent.io.scalable")
+
+
+def test_scalable_entity_writer_cannot_create_or_publish_an_invocation() -> None:
+    tree = module_tree("test_data_agent.io.scalable_writer")
+    forbidden = {
+        "GenerationBudget", "generation_budget_for_invocation", "Pool", "Process",
+        "make_staging_directory", "discard_staging_directory", "publish_directory",
+        "remove_tree_if_identity", "write_dataset_spec_artifact",
+        "write_dataset_profile_artifact", "write_dataset_validation_report",
+        "write_generation_manifest", "write_json_artifact", "scalable_validation_report",
+    }
+    called = {node.func.id if isinstance(node.func, ast.Name) else node.func.attr
+        for node in ast.walk(tree) if isinstance(node, ast.Call)
+        and isinstance(node.func, (ast.Name, ast.Attribute))}
+    imported = {alias.name for node in ast.walk(tree) if isinstance(node, ast.ImportFrom)
+        for alias in node.names}
+    assert not (called & forbidden)
+    assert not ((imported - {"GenerationBudget"}) & forbidden)

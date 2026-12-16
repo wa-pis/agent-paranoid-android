@@ -447,3 +447,53 @@ cooperative normalization refusal, not universal deadline enforcement or hard
 CPU/RSS interruption. Commit, push, remote CI and reviewed merged delivery remain
 pending; this new change stays active. The unproven scalable entity-writer and
 capacity-calibration extractions retain their later mechanical debt scope.
+
+
+## 2026-12-16: scalable entity writer extraction
+
+After the locally reviewed normalization correction, the next mechanical debt
+item separates the 166-line scalable bundle coordinator's per-entity writer.
+Freshly resolved/fetched default `origin/main` remains
+`31ed9b3595c7da1f8255b05acfc225af82bbdc38`. All 46 earlier changed/deleted paths
+were copied with exact hashes into `codex/extract-scalable-entity-writer`; the
+previous checkout and its source-bound evidence remain unchanged. No behavior
+defect or capacity gain is claimed.
+
+The `extract-scalable-entity-writer` OpenSpec moves one entity's limited file,
+CSV/JSON/Parquet lifetime and batch consumption into `io.scalable_writer`.
+The coordinator becomes 78 lines and retains `_batches`, budget creation,
+metadata/report/manifest, staging identity and publication/rollback/completed
+notification. A typed invocation-local state keeps cross-entity byte/memory and
+relationship/statistics/progress accumulation in the original per-batch order.
+Existing writer-class identity and live JSON-row cap remain effective. The new
+owner cannot import coordinator/workflows/agent/CLI/MCP back, schedule processes,
+create an allowance or publish a bundle. This follows ADR-0003/0005/0014/0015
+without reopening their decisions.
+
+Eight new public behavior-preservation tests passed before extraction; the
+existing capacity/relational baseline passed 74 tests with one actual Linux-only
+skip. Existing identity/overwrite/post-commit publication tests remain separate
+and unchanged. The new failure case starts real workers before disk failure,
+then verifies child/staging cleanup and old-output preservation. Real timing/RSS
+statistics and their manifest digest are observational; whole-artifact byte
+comparisons require controlled clocks, memory and task timings. Source-free
+policy, seeded dataset contents, formats, public signatures, limits and callbacks
+remain the preservation contract; no public feature/release note is added for
+this internal move.
+
+Local verification and separate independent review live in the active change.
+Commit, push, remote CI, reviewed merged delivery and later archival remain
+pending. Capacity-calibration separation remains the next mechanical debt item;
+broader source/performance/hard-resource evidence gates retain their own scope.
+
+The repeated full local gate passed 6,707 tests with 25 skips and
+92.49% coverage. Its first run exposed two retained activation-patch
+composition failures (independent finding R1); additive ownership notes restore
+all original historical context and all fourteen patch bytes remain intact.
+Both focused composition tests now pass. Independent review passed 168 focused
+tests with one actual platform skip, six controlled whole-artifact pairs,
+twelve real one/two-worker pairs, three edge pairs and eleven failure/limit
+pairs. No finding remains after correction and final evidence review. Final
+strict documentation, OpenSpec and inventory results bind this local candidate;
+remote delivery and archival remain open. The extraction adds 52 aggregate
+runtime lines (279 -> 175 + 156); no net shrink or capacity gain is claimed.

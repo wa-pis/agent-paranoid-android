@@ -68,6 +68,23 @@
       "disposition": "open-work-or-evidence"
     },
     {
+      "change": "extract-scalable-entity-writer",
+      "completed": 8,
+      "open_tasks": [
+        "Commit, push, pass remote CI and record reviewed merged delivery before archival."
+      ],
+      "missing_documents": [],
+      "spec_files": [
+        "specs/public-contracts/spec.md"
+      ],
+      "evidence_files": [
+        "independent-review.md",
+        "local-verification.md",
+        "reviewed-files.json"
+      ],
+      "disposition": "open-work-or-evidence"
+    },
+    {
       "change": "port-local-improvements-1-7-1",
       "completed": 14,
       "open_tasks": [

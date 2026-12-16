@@ -31,6 +31,19 @@ preservation-receipt issuer.
 This page makes their ownership and the current architectural pressure visible
 in one place so each extraction can be reviewed against the same baseline.
 
+## Scalable Entity Writer Ownership
+
+`io.scalable` coordinates bounded tasks, creates the invocation budget and owns
+bundle metadata, staging identity and atomic publication/rollback. It delegates
+one entity's CSV/JSON/Parquet lifetime, batch checks, typed cumulative statistics,
+relationship metrics and generating progress to `io.scalable_writer`. The lower
+owner receives the original budget and live batch/resource inputs, closes its
+iterator and file resources, and has no reverse coordinator, workflow, agent or
+transport import. The coordinator retains its internal limited-writer class
+alias and live JSON-row-limit override; completed progress remains after
+publication. This internal boundary changes no public import, seed stream,
+limit or publication contract.
+
 ## Process Entry Points
 
 - `test-data-agent` -> `test_data_agent.cli:main`

@@ -1,0 +1,538 @@
+{
+  "schema_version": 1,
+  "recorded_date": "2026-12-16",
+  "timezone": "Europe/Samara",
+  "review_type": "independent read-only local uncommitted-candidate review",
+  "status": "final local review",
+  "base_commit": "31ed9b3595c7da1f8255b05acfc225af82bbdc38",
+  "candidate_branch": "codex/extract-scalable-entity-writer",
+  "candidate": "/Users/agrudin/.codex/worktrees/extract-scalable-entity-writer/agent-paranoid-android",
+  "frozen_carry": "/Users/agrudin/.codex/worktrees/bound-normalization-deadlines/agent-paranoid-android",
+  "carry_manifest_sha256": "eb5e3e19dfafa230628923225942b06a310da742e3d78081174a894fdd04f0ab",
+  "full_reviewed_files_count": 14,
+  "files": [
+    {
+      "path": "docs/development/roadmap-2027-debt-review.md",
+      "sha256": "ae4805372d8c8a708fe7a786f9711ccbc18394532f16d4c585973df06e976d47",
+      "frozen_carry_sha256": "9cc84f0b72afa5619f9263477662247de3cc4b8fa94f19b5c22275c35addc910"
+    },
+    {
+      "path": "docs/development/roadmap-2027-openspec-inventory-current.json",
+      "sha256": "8e02cd7c1b57e7ac9ccbefc580c24b86fb95c8f60d1cac7e3012ac2948eabde8",
+      "frozen_carry_sha256": "bf560b1c8bbdce4fd1cf81f4a2a47dd506f7156c335a422d951558a0b8dda193"
+    },
+    {
+      "path": "docs/implementation_map.md",
+      "sha256": "709edd179d8b52fded2121e761a4d92d75e86a71aa618fd62a84fcc45a7ac1e9",
+      "frozen_carry_sha256": "b903d7a7202712b3f270c160886216a9918bf41cc7024b7e7c336ffc6d429729"
+    },
+    {
+      "path": "docs/reference/application-boundaries.md",
+      "sha256": "d9c195bb5e4054cdfb91fb62d9767cca68fa30fe204dab2a9c1e720a171ece17",
+      "frozen_carry_sha256": "45e954a5069c850945c1147f51e9bfeb8b413c11cd96171cad3c7b65cfd3e77f"
+    },
+    {
+      "path": "openspec/changes/extract-scalable-entity-writer/design.md",
+      "sha256": "8323bd7cbfd3b893d4315f740ab9476258c46bc4b5b871c67ba9752dc9c6479c",
+      "frozen_carry_sha256": null
+    },
+    {
+      "path": "openspec/changes/extract-scalable-entity-writer/local-verification.md",
+      "sha256": "ffabb69fc058aad01592db6b6b1a880e40e12a87f8105d7b05d600131fa836a5",
+      "frozen_carry_sha256": null
+    },
+    {
+      "path": "openspec/changes/extract-scalable-entity-writer/proposal.md",
+      "sha256": "a208a7fdb082884a751f5f9e59734973d520bc1ea9de2f6bc618f118bdd433e5",
+      "frozen_carry_sha256": null
+    },
+    {
+      "path": "openspec/changes/extract-scalable-entity-writer/specs/public-contracts/spec.md",
+      "sha256": "99810aca9bbd63c867323f78b5bc9480976c3ad462fd6bb06b277762b8ab1d18",
+      "frozen_carry_sha256": null
+    },
+    {
+      "path": "openspec/changes/extract-scalable-entity-writer/tasks.md",
+      "sha256": "2c0fd76b4a1f3a7303e3ffb6622c6dffe9020fa78387cdfb2dccf31eada229ba",
+      "frozen_carry_sha256": null
+    },
+    {
+      "path": "src/test_data_agent/io/scalable.py",
+      "sha256": "6205fe1b1e624324b3d4ef0d020b2200f04184226a8b9a962c6c86834639f925",
+      "frozen_carry_sha256": "bb3ab17b7d02e15e650f0551bcb317b857025d5a010eb3b7bcd1da2eb3766d90"
+    },
+    {
+      "path": "src/test_data_agent/io/scalable_writer.py",
+      "sha256": "920f8922ace657764f75d12fced392cedb2fba83b4e26236cf160e24d78b34d6",
+      "frozen_carry_sha256": null
+    },
+    {
+      "path": "tests/test_application_architecture.py",
+      "sha256": "ece06acb2fcdb4bd438444a2ae9a0ecaa747e9e7bde9536f1cf9086607557d68",
+      "frozen_carry_sha256": "a683f8608dfd3e13276ed7faf2b03cac863eb410be5771ddd4a97d839d627790"
+    },
+    {
+      "path": "tests/test_documentation.py",
+      "sha256": "2d3e8b8f3c36cdef6bb2aae7f4eb6dab70249eecbd54a59ba0f40af255e843bd",
+      "frozen_carry_sha256": "d387e05d97a69bde6330d941868c4b1635106c766803b227a58cc4f93a03f619"
+    },
+    {
+      "path": "tests/test_scalable_writer.py",
+      "sha256": "6e3c2215883106fbb7b6e0eb549c4e884fc2086235387709100510ecf6437253",
+      "frozen_carry_sha256": null
+    }
+  ],
+  "unchanged_inherited_files_count": 43,
+  "unchanged_inherited_files": [
+    {
+      "path": "CHANGELOG.md",
+      "state": " M",
+      "sha256": "4d186d0be89cd735873f86ed95cafdc5a0f3212f9242a9f528866ac1c26d98bb"
+    },
+    {
+      "path": "docs/agent-guides/generation-and-rules.md",
+      "state": " M",
+      "sha256": "4d9efddb33853ceb081f229adbf90356c30ef14b811b86f14e61365b52a5b404"
+    },
+    {
+      "path": "docs/development/evidence/2027-schema-deadline-archive.json",
+      "state": "??",
+      "sha256": "a3ce821832c75e3f0c6b1fb070eabcc947aa94192cde6ed0bd735752740a9694"
+    },
+    {
+      "path": "docs/development/schema-deadline-archive-review.md",
+      "state": "??",
+      "sha256": "618c1f1aa7286220bf18f19631a0a29193db2bc3e7fcc3cc9f74dd7921832ba5"
+    },
+    {
+      "path": "docs/openspec-archive.md",
+      "state": " M",
+      "sha256": "56bc28305b2194f651448d6af253814b973600e5136fa8ec049234388474efa4"
+    },
+    {
+      "path": "docs/operations/resource-budgets.md",
+      "state": " M",
+      "sha256": "1eb138cd125e2b4ab341cb7c09a027adae86ca8d0e71d2510a5ebb2d6372d1cc"
+    },
+    {
+      "path": "docs/ru/operations/resource-budgets.md",
+      "state": " M",
+      "sha256": "db09ca6a2009c6c80304c7926ff86e178d2564667782a66d05a3a9722b2aad87"
+    },
+    {
+      "path": "openspec/changes/archive/2026-12-16-bound-schema-validation-deadlines/design.md",
+      "state": "??",
+      "sha256": "45f92a14e12969e646a4318adc23632ee56e23fc354567c8211aab3e92f2cd85"
+    },
+    {
+      "path": "openspec/changes/archive/2026-12-16-bound-schema-validation-deadlines/disposition.md",
+      "state": "??",
+      "sha256": "cbbe41fcae3c2ae2ba2ce06a1c79184a742faeb0ee8769bbfd0eb2c9355f31e6"
+    },
+    {
+      "path": "openspec/changes/archive/2026-12-16-bound-schema-validation-deadlines/independent-review.md",
+      "state": "??",
+      "sha256": "08ea188380fe986bd1162c942c556d557c00f3f94cc70f77bbb39856152702f8"
+    },
+    {
+      "path": "openspec/changes/archive/2026-12-16-bound-schema-validation-deadlines/local-verification.md",
+      "state": "??",
+      "sha256": "d383ac971e6c8f9ef9a229d3c426de987d1762496ee71d90b362683cd4836ab8"
+    },
+    {
+      "path": "openspec/changes/archive/2026-12-16-bound-schema-validation-deadlines/proposal.md",
+      "state": "??",
+      "sha256": "36d3797f4e0f117d2181fe259211bbd0e31ce524ccb1c7694a166528cb77bf66"
+    },
+    {
+      "path": "openspec/changes/archive/2026-12-16-bound-schema-validation-deadlines/specs/dataset-validation/spec.md",
+      "state": "??",
+      "sha256": "4ddd0c454ac519493365f2b56d5108d4f210cd918621d33ed0264590872cf60c"
+    },
+    {
+      "path": "openspec/changes/archive/2026-12-16-bound-schema-validation-deadlines/tasks.md",
+      "state": "??",
+      "sha256": "740f55e7494d8245334027bff3d683e5419f348597ba15da220b580f04249ca7"
+    },
+    {
+      "path": "openspec/changes/bound-dataset-normalization-deadlines/design.md",
+      "state": "??",
+      "sha256": "9905a23512702c40af1ea918fdbbda9f917e28b128ba40523cfef2d6ce39e370"
+    },
+    {
+      "path": "openspec/changes/bound-dataset-normalization-deadlines/independent-review.md",
+      "state": "??",
+      "sha256": "5be5a73f1fdfffa2cf887876a6862774459c4950543c3a91d4f31a6d1be830a4"
+    },
+    {
+      "path": "openspec/changes/bound-dataset-normalization-deadlines/local-verification.md",
+      "state": "??",
+      "sha256": "315428be94771fe5bc1ba820b7c03ea7b43cc43dc1197555de61328aad215592"
+    },
+    {
+      "path": "openspec/changes/bound-dataset-normalization-deadlines/proposal.md",
+      "state": "??",
+      "sha256": "ad1e4ea59c280b7a46df35fdfc04353dfcf81db979dbebd31270b16228db47eb"
+    },
+    {
+      "path": "openspec/changes/bound-dataset-normalization-deadlines/reviewed-files.json",
+      "state": "??",
+      "sha256": "9d584cbd968332a640cab3e84287b2b307c6f6dd8e2b1f168311d391897e3498"
+    },
+    {
+      "path": "openspec/changes/bound-dataset-normalization-deadlines/specs/dataset-validation/spec.md",
+      "state": "??",
+      "sha256": "1f040c62c87d064ff2b1dd39893644b47b330aa8f9e89f9cb72979f6acc09749"
+    },
+    {
+      "path": "openspec/changes/bound-dataset-normalization-deadlines/tasks.md",
+      "state": "??",
+      "sha256": "f5c91e788e6d2afde9430e9b7b45b35b6095c0efc8dd2bc9c8f7271e34350350"
+    },
+    {
+      "path": "openspec/changes/bound-generated-privacy-validation-deadlines/design.md",
+      "state": "??",
+      "sha256": "f203668a404feaa9439d97ca86dcc9151763604b9cef9212bd9dde30a9bf797d"
+    },
+    {
+      "path": "openspec/changes/bound-generated-privacy-validation-deadlines/independent-review.md",
+      "state": "??",
+      "sha256": "df8b9f6df7a628346fd823d68343c4b30b80a36e3a0e1509cdb800ddd5de6c8c"
+    },
+    {
+      "path": "openspec/changes/bound-generated-privacy-validation-deadlines/local-verification.md",
+      "state": "??",
+      "sha256": "3ed7000e3306748c9841d8c1cb0744017adc511b6299b279dd5aee7b738407c6"
+    },
+    {
+      "path": "openspec/changes/bound-generated-privacy-validation-deadlines/proposal.md",
+      "state": "??",
+      "sha256": "a23260e3e20547b007d11770e74e9af0b242064b8b3d3846411a0304e1251bae"
+    },
+    {
+      "path": "openspec/changes/bound-generated-privacy-validation-deadlines/reviewed-files.json",
+      "state": "??",
+      "sha256": "a70ecd39f12be080484a23833d1db47817a1373b50308b9f7febf0f9d60e1176"
+    },
+    {
+      "path": "openspec/changes/bound-generated-privacy-validation-deadlines/specs/dataset-validation/spec.md",
+      "state": "??",
+      "sha256": "afcde5c288ba67716ed937863528e94706eccbc59eb997c0427e66e220bfd132"
+    },
+    {
+      "path": "openspec/changes/bound-generated-privacy-validation-deadlines/tasks.md",
+      "state": "??",
+      "sha256": "1fc7c2dbb59ecb21681af76bb683310289881eb7c1479d6cbfeb37669a83a319"
+    },
+    {
+      "path": "openspec/changes/bound-schema-validation-deadlines/design.md",
+      "state": " D",
+      "sha256": null
+    },
+    {
+      "path": "openspec/changes/bound-schema-validation-deadlines/independent-review.md",
+      "state": " D",
+      "sha256": null
+    },
+    {
+      "path": "openspec/changes/bound-schema-validation-deadlines/local-verification.md",
+      "state": " D",
+      "sha256": null
+    },
+    {
+      "path": "openspec/changes/bound-schema-validation-deadlines/proposal.md",
+      "state": " D",
+      "sha256": null
+    },
+    {
+      "path": "openspec/changes/bound-schema-validation-deadlines/specs/dataset-validation/spec.md",
+      "state": " D",
+      "sha256": null
+    },
+    {
+      "path": "openspec/changes/bound-schema-validation-deadlines/tasks.md",
+      "state": " D",
+      "sha256": null
+    },
+    {
+      "path": "openspec/specs/dataset-validation/spec.md",
+      "state": " M",
+      "sha256": "912468fed978e712ca15a909e37e30c26d8e91f5e58f662907b698be03e5e8ed"
+    },
+    {
+      "path": "src/test_data_agent/postgres_sql_export.py",
+      "state": " M",
+      "sha256": "f01d484ac7a59d1f3b6b254d2579751fe996d672aed8c6656690d2e3119406a5"
+    },
+    {
+      "path": "src/test_data_agent/safety.py",
+      "state": " M",
+      "sha256": "7e557490854117db7f3f86d624d957b12c3d7743773ac3f7a5076ad6dd53b322"
+    },
+    {
+      "path": "src/test_data_agent/validation/reconciliation.py",
+      "state": " M",
+      "sha256": "e29edeb597294a5135be721e7fc30f867d35eacdd50675f3bc659097a39a1da5"
+    },
+    {
+      "path": "src/test_data_agent/validation/values.py",
+      "state": " M",
+      "sha256": "1a1cbbb2f634c921018874bcc2becf3b50298da837516ee8389e9376e4584973"
+    },
+    {
+      "path": "tests/test_combined_generation_validation.py",
+      "state": " M",
+      "sha256": "5fde1f4326fcc0890d22806e48dc798793f1c1f5e4fb4a145f4eb16395d8eabe"
+    },
+    {
+      "path": "tests/test_normalization_budget.py",
+      "state": "??",
+      "sha256": "3066e809359e00f80e078b1b254e62a61dc6cfb680a3285b6b262f3aa816860a"
+    },
+    {
+      "path": "tests/test_privacy_validation_budget.py",
+      "state": "??",
+      "sha256": "bb4af7e01c96ed33c9b8663fe648133ad146b04e66064ff892d07facd5dc9133"
+    },
+    {
+      "path": "tests/test_transformation_final_validation_budget.py",
+      "state": " M",
+      "sha256": "b2cae3482a1e6757efe7f1f0c33ff019eac3220dbf6de0b1c1281e684bce16fb"
+    }
+  ],
+  "pending_final_records": [],
+  "missing_scoped_files": [],
+  "independent_proof_directory": "/private/tmp/apa-scalable-writer-independent-20261216",
+  "independent_proof_files": [
+    {
+      "path": "base-proof.log",
+      "sha256": "3656f6ce21a4013c8ebe31d425913253e8235bf2b585461e3f7164bc1a921ae4"
+    },
+    {
+      "path": "base-results.json",
+      "sha256": "5494e6c6de82eb13bab820ab308f7a9695422d1356c3a247e18e35a1aa56b85d"
+    },
+    {
+      "path": "candidate-proof.log",
+      "sha256": "ad187e0f0b8bc55a5eaa6a146e765eeafe1f92d039114935ac88a3475e405ff2"
+    },
+    {
+      "path": "candidate-results.json",
+      "sha256": "685a7cbc49a98ed70316945b6aa0b2742c507ec9787bd96910f8b81c9c5aacb0"
+    },
+    {
+      "path": "carry-audit/REVIEW.md",
+      "sha256": "bd54033744d83a45a2e5adc719de6c9aeb664c37b50ea823ea6f1457925bd121"
+    },
+    {
+      "path": "carry-audit/check.log",
+      "sha256": "d3f5d164943e117d7cdc5fdaf45dbb3e018ce606e57f506e56ddfd9bcea39940"
+    },
+    {
+      "path": "carry-audit/check_carry.py",
+      "sha256": "c8e4f314d532a609aa879a8298788bb5149801673ecbebd2143e01d8014e2db9"
+    },
+    {
+      "path": "carry-audit/composition-proof.json",
+      "sha256": "d844cf39867f0ec537367c1eefeff18c28654ca467952d03630b4443ae53a85f"
+    },
+    {
+      "path": "carry-audit/final-check.log",
+      "sha256": "4a20ff8e80e95092888653467c2abe4959331c7eea92c76928568482ff3df53a"
+    },
+    {
+      "path": "carry-audit/final-shared-scope.json",
+      "sha256": "fe41f3d90bee1129b7ad875e80b6cd77c8713efba9e49806941e5f9f09f781dc"
+    },
+    {
+      "path": "carry-audit/integrity-results.json",
+      "sha256": "b997a4368fd54ef8de253c2dbbd9fc52f5714bbcf16986bd2dccde5fedc92279"
+    },
+    {
+      "path": "carry-audit/render_final.py",
+      "sha256": "0855caa0a06bbaecd00b1cb393bd58bbc7e2833f152ddfd2205554d313d64e48"
+    },
+    {
+      "path": "compare_results.py",
+      "sha256": "46507a0d69a8c6b1b278d27c2509f2bb5bb667f617c074da6ab60a1e4d510f6e"
+    },
+    {
+      "path": "comparison-results.json",
+      "sha256": "be45185a0acdc4e21d537317dc966f9c896daace215613d930e19b821367a720"
+    },
+    {
+      "path": "comparison.log",
+      "sha256": "be45185a0acdc4e21d537317dc966f9c896daace215613d930e19b821367a720"
+    },
+    {
+      "path": "corrected-activation-pytest.log",
+      "sha256": "c93d854552ae4bda3398ba6aa40f6265e6a41ff52c0fbc4a3d67db140fdf4626"
+    },
+    {
+      "path": "finding-R1.json",
+      "sha256": "65d9d4e5b4724bdb751cbdafa49b55a676358762f61dae8c219b85c05f96ff79"
+    },
+    {
+      "path": "first-full-gate-failed.log",
+      "sha256": "2e3597b854e1bb83998ecf802f03dd5bd5dc6643fd1b3ed433423ea4c397af7e"
+    },
+    {
+      "path": "focused-pytest.log",
+      "sha256": "5714c12208d3ba888a941490120f21620573438ddbbd32c483ba4c128d0f2523"
+    },
+    {
+      "path": "focused-ruff.log",
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    {
+      "path": "refresh_manifest.py",
+      "sha256": "e11f465094cd777327935c8da488485546628907c8877dd3e16e2114dd2cc479"
+    },
+    {
+      "path": "run_version.py",
+      "sha256": "6013eba041506ec6fcc7967429983627c142e61c4f37600a35b8762d883f0315"
+    },
+    {
+      "path": "static-initial.json",
+      "sha256": "982f7fa269dfc19e4b1d772df2395ad02f9a3cd487a48606db39148e8612e02d"
+    },
+    {
+      "path": "static-review-results.json",
+      "sha256": "7ed7d7894bada21170cd47b89de91a3ded3f7bf53e1ffa697e97ace5fa3415e6"
+    },
+    {
+      "path": "static-review.log",
+      "sha256": "7ed7d7894bada21170cd47b89de91a3ded3f7bf53e1ffa697e97ace5fa3415e6"
+    },
+    {
+      "path": "static_review.py",
+      "sha256": "74441ec1fe0fcf17cf6681d16e7df80548afefefa42f27f50aa95e94ba3a82c0"
+    }
+  ],
+  "other_read_evidence": [
+    {
+      "path": "/private/tmp/apa-scalable-writer-tests-20261216/AUTHOR-REPORT.md",
+      "sha256": "84f1a77893495b74eb6f1ae7e23ec156481eac13904dddc5e6449f08dec0b87a"
+    },
+    {
+      "path": "/private/tmp/apa-scalable-writer-tests-20261216/baseline.log",
+      "sha256": "fc2b9efa1f9964a8187bdea0332aa6dfd64ba579940af883c89b45cb51ed0098"
+    },
+    {
+      "path": "/private/tmp/apa-scalable-writer-tests-20261216/baseline-freeze.json",
+      "sha256": "cbd32a53e472be4babbc164ba84e4cf02e9ce99ce8b70c84a716f15d3728c270"
+    },
+    {
+      "path": "/private/tmp/apa-scalable-writer-tests-20261216/baseline-public-test.py",
+      "sha256": "04b0cfb649ede431410ae4f342949c75641bca9ab6880dfca3eb4afcd88dfc55"
+    },
+    {
+      "path": "/private/tmp/apa-scalable-writer-tests-20261216/focused.log",
+      "sha256": "e49ea08533dc5010ef49eec5067f94c93d159e3d5859baa7242ea77a2d78a3c4"
+    },
+    {
+      "path": "/private/tmp/apa-scalable-writer-tests-20261216/ruff.log",
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    {
+      "path": "/private/tmp/apa-scalable-writer-tests-20261216/final-freeze.json",
+      "sha256": "15a57e15d8fa4c6c6e14364e02d3f995dcea6f5960caf59900bce042bc858fa7"
+    },
+    {
+      "path": "/private/tmp/apa-scalable-writer-local-20261216/carry-manifest.json",
+      "sha256": "eb5e3e19dfafa230628923225942b06a310da742e3d78081174a894fdd04f0ab"
+    },
+    {
+      "path": "/private/tmp/apa-scalable-writer-local-20261216/full-gate-frozen-files.json",
+      "sha256": "fbf1b0944d90159ac00b60cdd137ba5f3377587beba759923400a683a41eb081"
+    },
+    {
+      "path": "/private/tmp/apa-scalable-writer-local-20261216/corrected-focused.log",
+      "sha256": "897db8b2d5182ed937b040a58134937453645afd2d0129cba50fb03caca978c4"
+    },
+    {
+      "path": "/private/tmp/apa-scalable-writer-scout-20261216/REPORT.md",
+      "sha256": "604fea324ffe6fdd4395c4102a79b844a86173498b82197c4022f13fea07854f"
+    },
+    {
+      "path": "/private/tmp/apa-scalable-writer-scout-20261216/baseline-tests.log",
+      "sha256": "a508dc647465048f940855faf734ee0f2a1e1ebf29d0774431fd312858d3366f"
+    },
+    {
+      "path": "/private/tmp/apa-scalable-writer-scout-20261216/source-scope.json",
+      "sha256": "4dddc91fc353114ebfd520278ca1eeec4afe35656a9959bd5f654e9161dfa96d"
+    },
+    {
+      "path": "/private/tmp/apa-scalable-writer-local-20261216/full-project-gate-first.log",
+      "sha256": "2e3597b854e1bb83998ecf802f03dd5bd5dc6643fd1b3ed433423ea4c397af7e"
+    },
+    {
+      "path": "/private/tmp/apa-scalable-writer-local-20261216/full-project-gate.log",
+      "sha256": "8857ca1a0361b70eba4c85a295183b33c559d45c9055f621177bcc9b907250e4"
+    },
+    {
+      "path": "/private/tmp/apa-scalable-writer-local-20261216/corrected-activation.log",
+      "sha256": "87f401fe134c6caf14561102e74b759141120c855130b88e500ff8830ca65b46"
+    },
+    {
+      "path": "/private/tmp/apa-scalable-writer-local-20261216/final-bookkeeping.log",
+      "sha256": "75e50c2a3d12f76964f6ebb145a6ee3b5fb20a6cbc00e8e53ca7356148555331"
+    },
+    {
+      "path": "/private/tmp/apa-scalable-writer-local-20261216/final-mkdocs.log",
+      "sha256": "6ae01670dd6a0300ce6f1a1d86d3025b77a690df736440ff55c814ee84c91bda"
+    },
+    {
+      "path": "/private/tmp/apa-scalable-writer-local-20261216/final-openspec.json",
+      "sha256": "d9f2a67768a7aaff2da87b6bacd6ec9599787972fcb100b034ff116e32ececcc"
+    },
+    {
+      "path": "/private/tmp/apa-scalable-writer-local-20261216/final-openspec.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "excluded_self_referential_outputs": [
+    "openspec/changes/extract-scalable-entity-writer/independent-review.md",
+    "openspec/changes/extract-scalable-entity-writer/reviewed-files.json"
+  ],
+  "exclusion_reason": "The report and manifest cannot include their own final hashes without a hash cycle; their output hashes are reported separately after refresh.",
+  "findings": [],
+  "resolved_findings": [
+    {
+      "id": "R1",
+      "priority": "P2",
+      "status": "resolved",
+      "title": "Preserve retained activation-overlay document context",
+      "path": "docs/reference/application-boundaries.md",
+      "description": "Replacing the capacity ownership paragraph prevents reversal of the retained dataset-scale overlay. Composition then fails while reversing registration-contract-activation.patch. Historical patch bytes must remain unchanged; relocate the extraction explanation outside historical hunks and retain the target paragraph verbatim.",
+      "first_full_gate": {
+        "failed": 2,
+        "passed": 6705,
+        "skipped": 25,
+        "coverage_percent": 92.49,
+        "tests": [
+          "tests/test_activation_patches.py::test_common_mcp_patch_enables_strict_arguments_at_both_factories",
+          "tests/test_activation_patches.py::test_activation_patches_compose_with_current_contracts"
+        ],
+        "proof_log": "first-full-gate-failed.log"
+      },
+      "runtime_or_test_change_requested": false,
+      "historical_patch_edit_requested": false,
+      "correction": "Restored both ownership documents to their carried bytes, then added the lower-writer explanation outside historical patch hunks. The application-boundaries addition precedes Process Entry Points; implementation_map receives an additive section.",
+      "independent_corrected_composition": {
+        "passed": 2,
+        "elapsed_seconds": 2.73,
+        "proof_log": "corrected-activation-pytest.log"
+      },
+      "corrected_root_full_gate": {
+        "passed": 6707,
+        "skipped": 25,
+        "coverage_percent": 92.49,
+        "release_checks_passed": true,
+        "proof_log": "/private/tmp/apa-scalable-writer-local-20261216/full-project-gate.log",
+        "independently_read_to_completion": true
+      }
+    }
+  ],
+  "remote_delivery_and_archival_complete": false
+}
