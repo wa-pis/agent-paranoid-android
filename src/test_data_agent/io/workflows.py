@@ -371,17 +371,24 @@ def infer_dataset_spec_artifact(
     decimal_fields: dict[str, FieldSpec] | None = None,
     business_rules: BusinessRules | None = None,
     inference_options: InferenceOptions | None = None,
+    budget: GenerationBudget | None = None,
+    overwrite: bool = True,
 ) -> DatasetSpec:
+    budget = budget if budget is not None else generation_budget_for_invocation()
+    budget.check("spec inference preflight")
     assert_profile_safe(profile)
+    budget.check("spec profile safety")
     spec = infer_dataset_spec(
         profile, count=count, decimal_fields=decimal_fields,
         entity_counts=entity_counts, max_total_rows=max_total_rows, inference_options=inference_options,
     )
+    budget.check("spec planning")
     if business_rules is not None:
         from test_data_agent.rules.contract import validate_business_rules_for_spec
         validate_business_rules_for_spec(business_rules, spec)
         spec.business_rules = business_rules
-    write_dataset_spec_artifact(spec, output_path)
+        budget.check("spec business rules")
+    write_dataset_spec_artifact(spec, output_path, budget=budget, overwrite=overwrite)
     return spec
 
 

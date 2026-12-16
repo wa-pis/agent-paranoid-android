@@ -156,3 +156,27 @@ retain exact source/head/merge/review identities. Normalization/privacy traversa
 hard CPU/RSS limits and other evidence gaps stay separate. No runtime, budget
 ceiling, source authority, approval, registration, activation, dependency,
 version or release changes with this archive.
+
+
+## 2026-12-16 PR #759 reconciliation
+
+Archived `bound-generated-privacy-validation-deadlines`,
+`bound-dataset-normalization-deadlines`, `extract-scalable-entity-writer` and
+`extract-capacity-calibration` after verifying the exact reviewed head and
+ordinary merge in [PR #759](https://github.com/wa-pis/agent-paranoid-android/pull/759).
+The head has 50 successful GitHub checks, five conditional skips and a separate
+successful Read the Docs status; main has 51 successful checks, four conditional
+skips and all five successful post-merge workflows. Normal archival newly
+integrated all four complete requirements and 21 scenarios into
+`dataset-validation` and `public-contracts`. Every whole body was absent from the
+fetched baselines and now occurs exactly once; specification updates were not
+skipped.
+
+All 28 original files and fourteen retained activation patches remain
+byte-for-byte unchanged. Separate dispositions close reviewed delivery without
+rewriting historical unchecked tasks, manifests or local-only evidence. The
+[archival review and compact manifest](development/pr759-refactor-archive-review.md)
+retain exact source/head/merge/review identities and all 27 source-baseline
+hashes. Other evidence gaps, spec/profile scans and broader adapter/performance
+work remain separate. This archive changes no runtime, budget ceiling, source
+authority, approval, registration, activation, dependency, version or release.

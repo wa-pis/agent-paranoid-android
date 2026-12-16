@@ -283,3 +283,99 @@ Internal application refactoring SHALL preserve public CLI/Python/MCP contracts,
 - **WHEN** the adapter normalizes that response
 - **THEN** the existing first rejection, finish category and bounded metadata remain unchanged
 - **AND** over-limit content is not parsed and backend content is absent from errors and diagnostics.
+
+### Requirement: Scalable entity writing has one internal owner
+
+Scalable per-entity CSV/JSON/Parquet writing SHALL have one lower internal owner
+separate from bundle coordination. The coordinator SHALL retain the existing
+public entry point, task/process scheduling, invocation-budget creation,
+metadata/report/manifest production and identity-bound publication/rollback.
+The writer SHALL receive the original budget and explicit batch/resource
+inputs, preserve cumulative accounting and progress across entities, and close
+active iterators and format resources on success or failure. It SHALL NOT
+import its coordinator or CLI/MCP/workflow composition back. Public signatures,
+seeded dataset bytes, mandatory privacy/validation, limits, callback ordering,
+relationship evidence and publication behavior SHALL remain unchanged. This
+internal extraction does not establish a new public API, capacity, hard CPU/RSS
+preemption or crash-durability guarantee.
+
+#### Scenario: An entity streams in a supported format
+
+- **WHEN** independent or relational scalable generation writes CSV, JSON or Parquet
+- **THEN** the extracted writer retains original row order, formatting, checks and counts
+- **AND** seeded dataset contents and public results match the prior coordinator
+
+#### Scenario: Multiple entities share invocation state
+
+- **WHEN** later entities consume further batches
+- **THEN** time, memory, output/temp bytes, relationship metrics and progress use the original cumulative state
+- **AND** no budget or per-batch statistics accumulation is restarted or regrouped
+
+#### Scenario: Writing fails after workers start
+
+- **WHEN** a batch check, write, cancellation or resource limit aborts an active entity
+- **THEN** the active iterator closes and children and format resources are released
+- **AND** owned staging is cleaned while previous or unrelated output remains protected
+
+#### Scenario: Publication and completed notification run
+
+- **WHEN** every entity succeeds and the bundle reaches publication
+- **THEN** the coordinator retains metadata order, existing overwrite/identity rollback and post-commit completion notification
+- **AND** a failing completed notification retains the already committed output
+
+#### Scenario: Existing internal override hooks are exercised
+
+- **WHEN** tests override the coordinator's JSON row cap, limited-writer method or invocation-budget factory
+- **THEN** the same live policy/class/budget reaches entity writing
+- **AND** the lower writer has no reverse composition dependency
+
+### Requirement: Capacity calibration has one internal owner
+
+Opt-in synthetic capacity calibration SHALL have one lower internal owner,
+separate from public spec-safety/schema admission and pure capacity forecasting.
+The public coordinator SHALL retain its signature, original order of checks,
+initial budget findings and no-calibration behavior. Calibration SHALL receive
+typed original inputs and an explicit findings callback at the original cache
+hit and extrapolation positions. It SHALL preserve bounded sample/cache/process
+policy, metadata-only results, unsupported reasons, exception/cleanup behavior
+and existing estimation semantics. The lower owner SHALL NOT reverse-import
+its public coordinator or CLI/MCP/agent composition. The original module child
+entry SHALL remain compatible through the same worker-function alias. This
+internal extraction establishes no new public API, capacity or hard-resource
+guarantee and SHALL NOT read source rows or publish a user dataset.
+
+#### Scenario: Metadata forecast requires no calibration
+
+- **WHEN** a caller requests an estimate without opt-in calibration
+- **THEN** safety/schema checks and pure forecasting retain their original order
+- **AND** no calibration cache, child or sample directory is created
+
+#### Scenario: A local cache is reused
+
+- **WHEN** bounded untrusted cache data passes the existing key, age and identity checks
+- **THEN** only existing numeric measurements and allowed stage names are reused
+- **AND** cached names, free-form metadata and foreign-artifact overwrite authority are not accepted
+
+#### Scenario: Calibration is not admitted
+
+- **WHEN** sample bounds fail or a workload is unsupported
+- **THEN** the original exception or unknown-duration reason is retained at the original point
+- **AND** no child, broader source access or increased allowance is introduced
+
+#### Scenario: A bounded child completes or fails
+
+- **WHEN** calibration starts its isolated synthetic child or it fails or is interrupted
+- **THEN** argv, sample copy, request deadline, finite resource settings and error policy remain unchanged
+- **AND** temporary files and active child resources follow the original cleanup behavior without user-dataset publication
+
+#### Scenario: Measurements are extrapolated
+
+- **WHEN** supported independent or relational samples return measurements
+- **THEN** original effective counts, arithmetic order, uncertainty, stages and assumptions are retained
+- **AND** results and cache shape match under controlled measurement inputs
+
+#### Scenario: Worker entry and ownership are checked
+
+- **WHEN** the existing module subprocess entry or public CLI/MCP/Python consumer executes
+- **THEN** the original child entry resolves to the same moved worker and public contracts remain unchanged
+- **AND** architecture checks enforce one calibration owner with no reverse composition imports

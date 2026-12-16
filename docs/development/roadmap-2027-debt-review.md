@@ -555,3 +555,86 @@ source-bound records, the nine-entry inventory and open delivery gates remain
 intact. The [final review](final-local-refactor-review-2026-12-16.md) binds the
 77-path candidate and prepared complete patch/focused commit plan. No commit,
 push, remote CI, future exact-commit acceptance or release is claimed.
+
+## 2026-12-16: reviewed delivery and baseline closure of PR #759
+
+The four preceding local corrections/extractions were delivered together in
+[PR #759](https://github.com/wa-pis/agent-paranoid-android/pull/759): reviewed head
+`560990c089ed8f349e576e7281381adbf4674304`, ordinary merge
+`ed700595bb3d422ad321dc8ee8ead7da3e5403a5`. Both share tree
+`c3dc093d98b63a9e7150b0cd4609d3af766f8a00`. The
+[independent technical review](https://github.com/wa-pis/agent-paranoid-android/pull/759#pullrequestreview-6371712687)
+records three fresh non-author review scopes without actionable findings,
+520 focused tests, independent base comparisons and supplemental integration
+checks. All applicable head checks and all five merge push workflows passed;
+conditional skips remain distinct from performed checks. This is technical AI
+review, not human acceptance or dataset authorization.
+
+The [four-change reconciliation](pr759-refactor-archive-review.md) records fresh
+delivery verification and the complete source-byte manifest. The two deadline
+requirements and their ten scenarios are integrated once into
+`dataset-validation`; the two ownership requirements and their eleven scenarios
+are integrated once into `public-contracts`. All 28 historical originals,
+including unchecked delivery tasks and earlier local-only evidence, are retained
+byte-for-byte in the four dated archives. Separate dispositions record that the
+delivery gate has now been met. Existing evidence/manifests and all fourteen
+activation patches retain their original scope and bytes.
+
+This closes only generated-row privacy/normalization deadline propagation and
+the two mechanical I/O extractions. Five earlier active work/evidence changes
+retain their separate gates. Spec/profile safety scans and broader performance,
+adapter and hard-resource investigations remain open; the next bounded task
+must be justified independently. This reconciliation changes no runtime,
+source access, budget ceiling, receipt authority, public registration,
+activation, dependency, version, release or dataset permission.
+
+
+## 2026-12-16: next bounded debt — inferred-spec publication deadline
+
+A separate read-only probe on fetched main
+`ed700595bb3d422ad321dc8ee8ead7da3e5403a5` reproduced successful expired
+profile-to-spec inference. Nine registered-service cases used fictional CSV,
+Parquet and PostgreSQL-query metadata, with either twelve fields, twelve
+categories or a single candidate. Expiring the original one-second request in
+the first real safety detector still returned success and retained a new spec.
+The actual FastMCP handler also returned `isError=False`; its 676-byte response
+was accepted by the byte allowance after time expired. This is SDK/service
+evidence, not a wire/stdio campaign, source access or a privacy-policy bypass.
+
+The next P2 correction is
+`openspec/changes/bound-inferred-spec-publication-deadlines/proposal.md`.
+MCP captures and passes its original budget through the artifact workflow and
+spec writer. Existing phases check completion before admitting the next phase;
+JSON/YAML serialization and atomic publication use the same budget. The workflow
+creates one bounded default when omitted. MCP publication atomically refuses a
+concurrently created destination. Existing root planner API, deterministic work
+counters, source-free decisions, legacy writer defaults and resource ceilings
+retain their scope.
+
+Safety/planner inner-loop traversal remains a separate debt. A second probe
+found delayed refusal in generation, validation and PostgreSQL SQL rendering:
+eleven additional detector calls after expiry in twelve-candidate examples,
+then an existing outer refusal. It did not reproduce successful late output
+on those routes. The chosen correction addresses the demonstrated successful
+inference publication; it does not claim inner-loop or hard CPU/RSS preemption,
+a global transport deadline, new activation or dataset authority. A response
+failure after an already successful atomic commit retains the completed file.
+
+
+The correction is implemented locally. Its final 84-case suite passes, with
+514 author-focused tests, 448 independent tests, 108 exact-base comparison
+pairs and six independent publication/SDK probes. The initial full gate exposed
+only two historical-patch composition failures; a separate reversible test
+overlay fixes these while preserving all fourteen retained patch bytes. The
+fresh full gate passes **6,817 tests, 25 skips, 92.58% coverage**, including
+lint/types, dependencies, operational budgets, schema freshness and seeded
+quickstart. Strict docs and all 34 OpenSpec entries pass. The independent core
+review has no actionable findings and binds unchanged source/test/doc hashes.
+
+The new change's `local-verification.md`, `independent-review.md` and
+`reviewed-files.json` distinguish original-source reproduction, historical red
+snapshots, final test identity, current checks and the separate delivery gate.
+The current inventory has the five earlier active changes plus this new change.
+Its eight local tasks are complete; commit, push, remote CI and reviewed merged
+delivery remain open. No release, dependency/version change, real-data access,
+receipt, new activation or user dataset approval is performed.

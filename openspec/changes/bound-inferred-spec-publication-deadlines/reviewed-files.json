@@ -1,0 +1,125 @@
+{
+  "source_commit": "ed700595bb3d422ad321dc8ee8ead7da3e5403a5",
+  "branch": "codex/archive-pr759-next-debt",
+  "scope": "frozen core implementation, regression and activation-test overlay, proposal/design/delta and four docs; mutable task/evidence/inventory bookkeeping excluded until follow-up",
+  "core_files": [
+    {
+      "path": "src/test_data_agent/mcp_generator_server.py",
+      "sha256": "01a92725e6aef15b4121b183a71e02746150636d4cf5613d5181e54f32085cf4",
+      "bytes": 36999
+    },
+    {
+      "path": "src/test_data_agent/io/workflows.py",
+      "sha256": "ebbbe24fdcb7bc5e74e7a8964a9ca352ef28bb64df5782a91cf8c57bf469e22e",
+      "bytes": 35004
+    },
+    {
+      "path": "src/test_data_agent/io/artifacts.py",
+      "sha256": "59a6da6441d3709f9581ab2007e5a02b3fc5460aad85b8a9d78ca6a2093d61ae",
+      "bytes": 16658
+    },
+    {
+      "path": "tests/test_inference_publication_budget.py",
+      "sha256": "cd5dc4c89200e8d8315e01fdd0be9c8d868e004fb25f8edc578eb84f55188223",
+      "bytes": 20819
+    },
+    {
+      "path": "tests/test_activation_patches.py",
+      "sha256": "cbc7d5c37a8d8ee7860fc681c2cc49baf58cbd28dc9d448d5793a3f8cf27a601",
+      "bytes": 5021
+    },
+    {
+      "path": "tests/fixtures/activation/inference-publication-budget-overlay.patch",
+      "sha256": "3c04d332240aeada0d73855e920da623cc21548985e02e05cc58b986500d8ddb",
+      "bytes": 2068
+    },
+    {
+      "path": "openspec/changes/bound-inferred-spec-publication-deadlines/proposal.md",
+      "sha256": "a24c6e5665fda24e0cd2b182e0fe44d19c0c5838da266e79fc61aafbd21237cf",
+      "bytes": 2122
+    },
+    {
+      "path": "openspec/changes/bound-inferred-spec-publication-deadlines/design.md",
+      "sha256": "c6cafc2511fb3d48836c2ee1b9e0f2555fdfbd4d680f7f4a113a498b91df433e",
+      "bytes": 2667
+    },
+    {
+      "path": "openspec/changes/bound-inferred-spec-publication-deadlines/specs/safe-mcp-workflow/spec.md",
+      "sha256": "697fdf080d01e368b9a342adf2f61d6e5079e1b1d5490f404a4f7dc878829e51",
+      "bytes": 2843
+    },
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "39a2d98b8a13096d93cd6912bbc2e50c682709a251b2defd713efc217b2e360c",
+      "bytes": 72684
+    },
+    {
+      "path": "docs/agent-guides/profiling.md",
+      "sha256": "581564fa0ffed883720217cbda7f781843dcad4cea49ed76dc97e619eae385d4",
+      "bytes": 20095
+    },
+    {
+      "path": "docs/operations/resource-budgets.md",
+      "sha256": "7d2205011a84b72b2608b15b8b0c26d567521bbc8db39d6ae1e84af60bf06d22",
+      "bytes": 11902
+    },
+    {
+      "path": "docs/ru/operations/resource-budgets.md",
+      "sha256": "69db911714d98d8d16054cfb5f94a2054d0c7ffe55e1024c778c818e200af72a",
+      "bytes": 9331
+    }
+  ],
+  "core_manifest_sha256": "c19bac8818112ea88db4d56c629c9c8b84147b1e81e5ff0a65c07e3e674fb07f",
+  "recorded_at_utc": "2026-12-16T14:25:41.949444+00:00",
+  "proof_files": [
+    {
+      "path": "core-review.md",
+      "sha256": "1ed8e9569a92c9b1a39b7d29ceb77e6d160db8eb4498b37c4f8a321bb4d2f883"
+    },
+    {
+      "path": "independent-pytest.log",
+      "sha256": "5c14912d272f41b635d1ff85b2f17ce3c428d64638373c626ffe151ebf08d759"
+    },
+    {
+      "path": "independent_equivalence.py",
+      "sha256": "3c4e900732c0c6987c5ed90471bd7c91a5759905a4d7a0c5abda11e4e4c30674"
+    },
+    {
+      "path": "independent-equivalence-results.json",
+      "sha256": "b5e36a800123232541eed3f37fd88620abba5adb45f073933e2b2f460cf0f803"
+    },
+    {
+      "path": "independent-equivalence.log",
+      "sha256": "766646d6e80ee940f861ef72de6f9b3443224b784ea19d69f1440a7fa899f38a"
+    },
+    {
+      "path": "inherited-integrity.json",
+      "sha256": "0ffa58ee6df3410bcf91390bb5206a70c60328a5c26c6bcf31355b7b39998182"
+    },
+    {
+      "path": "activation-final-pytest.log",
+      "sha256": "f4d7c42785af7c76c82e2517f2f58aad719c833d3acb36dedfa45af1fc026483"
+    },
+    {
+      "path": "ruff.log",
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    {
+      "path": "openspec-strict.json",
+      "sha256": "2ac3907c85df4d3ec56e417cb58ad7dfa9718e89a91553f97b61bc327d4da756"
+    },
+    {
+      "path": "openspec-strict.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "publication-edge/review.md",
+      "sha256": "6dafe07410318dcf0700c7ef39fad2a3f3e4d5ff2abdceed6026e819d8274d14"
+    },
+    {
+      "path": "publication-edge/reviewed-files.json",
+      "sha256": "9d7e7f7b34c4469921864a2ea2eeb24734383397b2d5812c99d5849d158ce358"
+    }
+  ],
+  "self_hash_excluded": true
+}

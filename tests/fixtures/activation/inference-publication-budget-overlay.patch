@@ -1,0 +1,47 @@
+diff --git a/src/test_data_agent/mcp_generator_server.py b/src/test_data_agent/mcp_generator_server.py
+index 7c24b5f83..1bb4559b0 100644
+--- a/src/test_data_agent/mcp_generator_server.py
++++ b/src/test_data_agent/mcp_generator_server.py
+@@ -199,11 +199,16 @@ def infer_dataset_spec(
+ ) -> dict[str, Any]:
+     """Infer and persist a versioned DatasetSpec from safe profile metadata."""
+
++    from test_data_agent.trino_work_budget import generation_budget_for_invocation
++
++    budget = generation_budget_for_invocation()
++    budget.check("spec inference preflight")
+     output = resolve_workspace_path(output_path)
+     _require_suffix(output, {".json", ".yaml", ".yml"}, "spec output")
+     _require_new_output(output)
+     if (profile_path is None) == (profile_payload is None):
+         raise ValueError("provide exactly one of profile_path or profile_payload")
++    budget.check("spec profile loading")
+     if profile_path is not None:
+         source = resolve_workspace_path(profile_path, must_exist=True, expect_file=True)
+         _require_suffix(source, {".json"}, "profile input")
+@@ -213,19 +218,24 @@ def infer_dataset_spec(
+             raise ValueError("infer_dataset_spec expects a dataset profile, not a dataset spec")
+     else:
+         loaded = load_inline_profile_payload(profile_payload or {})
++    budget.check("spec profile loading")
+     assert_profile_safe(loaded)
++    budget.check("spec profile safety")
+     try:
+         spec = infer_dataset_spec_artifact(
+             loaded, output_path=output, count=count,
+             inference_options=parse_inference_options(inference_options) if inference_options is not None else None,
++            budget=budget, overwrite=False,
+         )
+     except InferenceMetadataError as exc:
+         raise _safe_tool_error(str(exc)) from None
+-    return {
++    summary = {
+         "operation": "infer_dataset_spec",
+         "spec_path": workspace_path_label(output),
+         **spec_summary(spec),
+     }
++    budget.check("spec inference response")
++    return summary
+
+
+ def generate_dataset(
