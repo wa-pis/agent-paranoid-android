@@ -2,21 +2,6 @@
   "schema_version": 1,
   "changes": [
     {
-      "change": "bound-dataset-spec-safety-deadlines",
-      "completed": 5,
-      "open_tasks": [
-        "Commit, push, pass remote CI and record reviewed merged delivery before archival."
-      ],
-      "missing_documents": [],
-      "spec_files": [
-        "specs/dataset-validation/spec.md"
-      ],
-      "evidence_files": [
-        "local-verification.md"
-      ],
-      "disposition": "open-work-or-evidence"
-    },
-    {
       "change": "bound-profile-workflow-safety-deadlines",
       "completed": 4,
       "open_tasks": [

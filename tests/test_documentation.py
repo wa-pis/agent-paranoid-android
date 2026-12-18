@@ -497,7 +497,6 @@ def test_completed_openspec_changes_are_archived_and_baselined() -> None:
         "trino-authenticated-profiling", "bounded-profile-statistics",
         "bound-profile-workflow-safety-deadlines",
         "port-local-improvements-1-7-1",
-        "bound-dataset-spec-safety-deadlines",
         "project-evidence-and-onboarding",
     } == active
 
@@ -2028,6 +2027,32 @@ def test_schema_deadline_archive_retains_compact_exact_delivery_proof() -> None:
     assert status["context"] == "docs/readthedocs.org:agent-paranoid-android"
     assert status["state"] == "success"
     assert status["url"] == "https://agent-paranoid-android--758.org.readthedocs.build/en/758/"
+
+
+def test_archived_dataset_spec_deadline_retains_body_and_source_bytes() -> None:
+    import hashlib
+
+    archive = ROOT / "openspec/changes/archive/2026-12-18-bound-dataset-spec-safety-deadlines"
+    manifest = json.loads((ROOT / "docs/development/evidence/2027-dataset-spec-safety-deadline-archive.json").read_text())
+    expected = {"proposal.md", "design.md", "tasks.md", "local-verification.md", "specs/dataset-validation/spec.md"}
+    files = manifest["files"]
+    assert len(files) == len(expected)
+    assert {entry["archive_path"] for entry in files} == {
+        (archive / name).relative_to(ROOT).as_posix() for name in expected
+    }
+    for entry in files:
+        assert hashlib.sha256((ROOT / entry["archive_path"]).read_bytes()).hexdigest() == entry["sha256"]
+
+    integration = manifest["integrated_requirement"]
+    delta = archive / "specs/dataset-validation/spec.md"
+    baseline = ROOT / "openspec/specs/dataset-validation/spec.md"
+    assert integration["archive_path"] == delta.relative_to(ROOT).as_posix()
+    assert integration["baseline_path"] == baseline.relative_to(ROOT).as_posix()
+    body = delta.read_text().split("## ADDED Requirements\n\n", 1)[1].strip()
+    assert body.startswith("### Requirement: Dataset Specification Safety Shares Its Invocation Deadline\n")
+    assert body.count("#### Scenario:") == 7
+    assert hashlib.sha256(body.encode()).hexdigest() == integration["body_sha256"]
+    assert baseline.read_text().count(body) == 1
 
 
 def test_current_openspec_inventory_matches_remaining_active_changes() -> None:
