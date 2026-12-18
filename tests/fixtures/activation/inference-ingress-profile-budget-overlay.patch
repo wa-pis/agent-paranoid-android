@@ -1,0 +1,27 @@
+diff --git a/src/test_data_agent/mcp_generator_server.py b/src/test_data_agent/mcp_generator_server.py
+--- a/src/test_data_agent/mcp_generator_server.py
++++ b/src/test_data_agent/mcp_generator_server.py
+@@ -39,2 +39,3 @@
+ from test_data_agent.core.limits import (
++    GenerationBudget,
+     enforce_business_rules_payload_size,
+@@ -219,5 +220,5 @@
+     else:
+-        loaded = load_inline_profile_payload(profile_payload or {})
++        loaded = load_inline_profile_payload(profile_payload or {}, budget=budget)
+     budget.check("spec profile loading")
+-    assert_profile_safe(loaded)
++    assert_profile_safe(loaded, budget=budget)
+     budget.check("spec profile safety")
+@@ -757,3 +758,5 @@
+
+-def load_inline_profile_payload(payload: dict[str, Any]) -> DatasetProfile:
++def load_inline_profile_payload(
++    payload: dict[str, Any], *, budget: GenerationBudget | None = None,
++) -> DatasetProfile:
+     try:
+@@ -768,3 +771,3 @@
+     profile = json_payload_to_dataset_profile(payload)
+-    assert_profile_safe(profile)
++    assert_profile_safe(profile, budget=budget)
+     return profile

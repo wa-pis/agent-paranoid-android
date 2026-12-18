@@ -711,3 +711,13 @@ The [archive evidence](evidence/2027-inference-planner-safety-deadline-archive.j
 merged checks and the five original file digests. The complete requirement and
 two scenarios are integrated in `artifact-contract`. The MCP inference input
 safety scans remain separate follow-up work.
+
+## 2026-12-18: next P2 — MCP inference input safety deadlines
+
+On `fced331b`, fictional strict SDK requests still started another category
+check after expiry in each of three cases: saved input after loading, inline
+input inside the loader, and inline input in the common post-load scan. The new
+`openspec/changes/bound-mcp-inference-profile-input-deadlines` change passes the
+original invocation budget to both existing completed-profile safety scans. The
+same requests now stop before the next category or artifact workflow. Legacy
+normalization and hard preemption remain separate work.

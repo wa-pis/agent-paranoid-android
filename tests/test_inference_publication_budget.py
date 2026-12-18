@@ -63,8 +63,10 @@ def _sdk(monkeypatch, root: Path, clock: _Clock, arguments: dict):
     return lambda: anyio.run(call_tool_handler, mcp, request).root, budget
 
 
-def _arguments(root: Path, route: str, suffix: str, source_type: str = "json_profile") -> dict:
-    payload = _profile(source_type).model_dump(mode="json")
+def _arguments(
+    root: Path, route: str, suffix: str, *, profile: DatasetProfile | None = None,
+) -> dict:
+    payload = (profile if profile is not None else _profile()).model_dump(mode="json")
     args = {"output_path": "spec" + suffix, "count": 5}
     if route == "inline":
         args["profile_payload"] = payload
@@ -82,26 +84,38 @@ def _assert_deadline_error(result) -> None:
 
 
 @pytest.mark.parametrize("source_type", ["csv", "parquet", "postgres_query", "trino_query"])
-@pytest.mark.parametrize("route", ["inline", "saved"])
+@pytest.mark.parametrize(("route", "completed_scans"), [("inline", 0), ("inline", 1), ("saved", 0)])
 @pytest.mark.parametrize("suffix", [".json", ".yaml", ".yml"])
-def test_actual_sdk_rejects_expiry_in_first_safety_phase(
-    monkeypatch, tmp_path, source_type, route, suffix,
+def test_actual_sdk_rejects_expiry_inside_ingress_safety_scan(
+    monkeypatch, tmp_path, source_type, route, completed_scans, suffix,
 ):
     clock = _Clock()
-    arguments = _arguments(tmp_path, route, suffix, source_type)
+    profile = _profile(source_type)
+    categories = [
+        {"value": "fictional", "count": 2},
+        {"value": "invented", "count": 1},
+    ]
+    profile.entities[0].fields[0].distribution["categories"] = categories
+    arguments = _arguments(tmp_path, route, suffix, profile=profile)
     invoke, budget = _sdk(monkeypatch, tmp_path, clock, arguments)
     original = safety.infer_category_value_signal
     starts = []
 
+    first_category_of_target_scan = len(categories) * completed_scans + 1
+
     def expire(value):
         starts.append(clock.now)
-        clock.now = 2.0
-        return original(value)
+        signal = original(value)
+        if len(starts) == first_category_of_target_scan:
+            clock.now = 2.0
+        return signal
 
     monkeypatch.setattr(safety, "infer_category_value_signal", expire)
+    monkeypatch.setattr(server, "infer_dataset_spec_artifact", lambda *a, **k: pytest.fail("late workflow"))
     result = invoke()
     _assert_deadline_error(result)
-    assert starts == [0.0]  # Next phase never begins; no inner-loop claim.
+    assert "invented" not in result.model_dump_json()
+    assert starts == [0.0] * first_category_of_target_scan
     assert not (tmp_path / arguments["output_path"]).exists()
     assert sorted(p.name for p in tmp_path.iterdir()) == ([] if route == "inline" else ["profile.json"])
     assert budget.snapshot().profiled_columns == 0
@@ -130,8 +144,8 @@ def test_sdk_rechecks_outer_safety_before_workflow(monkeypatch, tmp_path):
     invoke, _ = _sdk(monkeypatch, tmp_path, clock, _arguments(tmp_path, "saved", ".json"))
     original = server.assert_profile_safe
 
-    def expire(profile):
-        original(profile)
+    def expire(profile, *, budget):
+        original(profile, budget=budget)
         clock.now = 2.0
 
     monkeypatch.setattr(server, "assert_profile_safe", expire)
