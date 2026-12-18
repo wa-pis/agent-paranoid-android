@@ -688,3 +688,15 @@ one complete requirement with seven scenarios added to `dataset-validation`
 and five original files preserved byte-for-byte. The current inventory returns
 to five active changes. Profile scanning and planner traversal remain separate
 work.
+
+## 2026-12-18: profile workflow safety deadlines baselined
+
+[PR #770](https://github.com/wa-pis/agent-paranoid-android/pull/770) made both artifact workflow profile scans
+use the invocation's existing deadline, including cooperative checks after
+classifier results. The exact reviewed head passed the PR checks, and all five
+push workflows passed on merge `0c31d7a1a744d76818be8a2713fe9624a4143293`.
+
+The [archive evidence](evidence/2027-profile-workflow-safety-deadline-archive.json) records the reviewed
+head, main checks and hashes of the five preserved files. The archive adds
+one requirement with three scenarios to `artifact-contract`. The planner's
+nested scans and MCP inference input checks remain separate follow-up work.
