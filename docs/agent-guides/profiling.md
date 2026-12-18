@@ -52,9 +52,12 @@ concurrently created destination.
 The CSV profile artifact writer and the inferred-spec artifact workflow's
 profile precheck also check their original deadlines during profile safety
 traversal. An expired classifier result stops the scan before the next
-candidate. The checkpoints do not charge rule-work units. The separate MCP
-inference input checks and planner traversal retain their existing phase
-boundaries. Publication rollback remains limited to the captured output identity.
+candidate. Artifact inference forwards the same budget into the planner's
+profile safety scan and its conditional safety check of the built specification
+when reviewed overrides or inference options apply. The checkpoints do not
+charge rule-work units. General planner traversal and MCP inference input
+checks retain their existing phase boundaries. Publication rollback remains
+limited to the captured output identity.
 A response failure after a successful atomic commit retains the completed
 artifact; it does not authorize deleting a concurrent replacement.
 

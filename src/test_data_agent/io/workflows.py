@@ -393,6 +393,7 @@ def infer_dataset_spec_artifact(
     spec = infer_dataset_spec(
         profile, count=count, decimal_fields=decimal_fields,
         entity_counts=entity_counts, max_total_rows=max_total_rows, inference_options=inference_options,
+        budget=budget,
     )
     budget.check("spec planning")
     if business_rules is not None:
