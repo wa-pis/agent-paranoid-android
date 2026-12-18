@@ -496,7 +496,6 @@ def test_completed_openspec_changes_are_archived_and_baselined() -> None:
         "external-feedback-1-6",
         "trino-authenticated-profiling", "bounded-profile-statistics",
         "port-local-improvements-1-7-1",
-        "bound-dataset-spec-safety-deadlines",
         "project-evidence-and-onboarding",
     } == active
 

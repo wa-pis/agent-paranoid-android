@@ -672,3 +672,19 @@ admission. The new
 invocation budget inside the shared spec scan and its covered callers, with no
 rule-work charge and unchanged classification policy. Profile/planner scanning
 and hard preemption remain separate work.
+
+
+## 2026-12-18: DatasetSpec safety deadline baselined
+
+[PR #768](https://github.com/wa-pis/agent-paranoid-android/pull/768) delivered the bounded DatasetSpec safety scan.
+The [independent review](https://github.com/wa-pis/agent-paranoid-android/pull/768#pullrequestreview-6407456469) confirmed that the final
+head `13978d9162b535491538f60b5641eef09693ef8a` preserves forecast and approval behavior without
+resetting the scalable writer's deadline. Merge `7980eb178eb0b16a1db640e2291da52d35fb0bca` retains the exact
+reviewed tree; all five push workflows passed, with 51
+successful checks and 4 conditional skips.
+
+The [archive evidence](evidence/2027-dataset-spec-safety-deadline-archive.json) records
+one complete requirement with seven scenarios added to `dataset-validation`
+and five original files preserved byte-for-byte. The current inventory returns
+to five active changes. Profile scanning and planner traversal remain separate
+work.
