@@ -8,6 +8,7 @@ import pytest
 from test_data_agent.adapters.parallel_generation import ParallelGenerationPolicy
 from test_data_agent.core.dataset import DatasetSpec
 from test_data_agent.core.execution_policy import GenerationExecutionPolicy
+from test_data_agent.core.limits import GenerationBudget
 from test_data_agent.core.settings import GenerationMode, OutputFormat
 from test_data_agent.io import workflows
 
@@ -99,12 +100,21 @@ def test_invalid_options_preserve_error_order_before_allocation(
         options = {**options, "streaming": ParallelGenerationPolicy()}
     original = spec.model_dump(mode="json")
     monkeypatch.setattr(workflows, "max_generation_count", lambda: 10)
+    budget_for_invocation = workflows.generation_budget_for_invocation
 
     def fail_allocation(*args: Any, **kwargs: Any) -> None:
         pytest.fail("invalid generation options reached allocation or publication")
 
-    for name in ("prepare_generation_budget", "generation_budget_for_invocation",
-                 "make_temp_output_folder", "generate_dataset", "_generate_dataset_candidates"):
+    def admission_budget(*, max_seconds: float | None = None) -> GenerationBudget:
+        # Scalable eligibility checks its policy deadline before allocating output.
+        policy = spec.generation_settings.execution_policy
+        assert kind == "scalable" and policy is not None, "invalid options reached budget setup"
+        assert max_seconds == policy.max_seconds
+        return budget_for_invocation(max_seconds=max_seconds)
+
+    monkeypatch.setattr(workflows, "generation_budget_for_invocation", admission_budget)
+    for name in ("prepare_generation_budget", "make_temp_output_folder",
+                 "generate_dataset", "_generate_dataset_candidates"):
         monkeypatch.setattr(workflows, name, fail_allocation)
     with pytest.raises(ValueError, match=error):
         workflows.generate_dataset_bundle(spec, output_folder=tmp_path / "out", **options)

@@ -104,7 +104,7 @@ def _visit_generated_tiles(
     if (snapshot.generation_settings.execution_policy is not None
             or snapshot.business_rules is not None or snapshot.relational_scenarios):
         raise ValueError("tiled-v1 requires a specification without execution policy or embedded rules")
-    assert_spec_safe(snapshot)
+    assert_spec_safe(snapshot, budget=budget)
     for entity in snapshot.entities:
         if not entity.fields:
             raise ValueError("parallel generation requires at least one field per entity")

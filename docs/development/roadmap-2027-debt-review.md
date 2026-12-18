@@ -658,3 +658,17 @@ Normal archival integrates one complete requirement with five scenarios into
 `safe-mcp-workflow` and preserves seven original files byte-for-byte, including
 the historical task file. The disposition records closure separately; the
 current inventory now has five active changes. The archive changes no runtime.
+
+
+## 2026-12-17: next P2 — dataset specification safety deadlines
+
+A fresh bounded fictional probe on the exact `82c9c479` tree observed eleven
+additional classifications after expiry in a twelve-candidate scan on each of
+generation preflight, mandatory post-solve validation, report validation and
+PostgreSQL SQL rendering. These four paths rejected later at an outer
+checkpoint. Additional focused cases reproduced successful expired scalable
+admission. The new
+`openspec/changes/bound-dataset-spec-safety-deadlines` change checks the original
+invocation budget inside the shared spec scan and its covered callers, with no
+rule-work charge and unchanged classification policy. Profile/planner scanning
+and hard preemption remain separate work.

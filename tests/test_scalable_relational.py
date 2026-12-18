@@ -64,6 +64,24 @@ def execution_spec(*, workers: int = 1, batch: int = 11, fmt: str = 'json') -> D
     return data
 
 
+def test_bundle_admissions_charge_relational_graph_once(tmp_path, monkeypatch) -> None:
+    from test_data_agent.io import scalable as scalable_io
+    from test_data_agent.io.workflows import generate_dataset_bundle
+
+    class ReachedCapacityCheck(Exception):
+        pass
+
+    def stop_before_writing(_path):
+        raise ReachedCapacityCheck
+
+    # 19 graph units plus 72 reference units fit before capacity setup.
+    monkeypatch.setenv("TEST_DATA_AGENT_MAX_BUSINESS_RULE_EVALUATIONS", "91")
+    monkeypatch.setattr(scalable_io, "enforce_output_capacity", stop_before_writing)
+    with pytest.raises(ReachedCapacityCheck):
+        generate_dataset_bundle(execution_spec(), output_folder=tmp_path / "out")
+    assert list(tmp_path.iterdir()) == []
+
+
 @pytest.mark.parametrize('fmt', ['csv', 'json', 'parquet'])
 def test_streamed_chain_determinism_and_executed_recovery(tmp_path, fmt) -> None:
     import json

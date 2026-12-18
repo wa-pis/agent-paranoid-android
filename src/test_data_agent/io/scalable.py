@@ -77,6 +77,8 @@ def generate_scalable_bundle(
     profile: DatasetProfile | None = None, overwrite: bool = False,
     check_batch: BatchCheck | None = None, before_publish: BeforePublish | None = None,
     progress: Callable[[GenerationProgress], None] | None = None,
+    budget: GenerationBudget | None = None,
+    _admitted_plan: RelationalPlan | None = None,
 ) -> DatasetGenerationResult:
     from test_data_agent.io.workflows import DatasetGenerationResult
     if type(seed) is not int or not 0 <= seed <= MAX_GENERATION_SEED:
@@ -90,8 +92,11 @@ def generate_scalable_bundle(
     assert policy is not None
     if spec.generation_settings.output_format not in {OutputFormat.CSV, OutputFormat.JSON, OutputFormat.PARQUET}:
         raise ValueError("scalable-v1 supports csv, json and parquet")
-    budget = generation_budget_for_invocation(max_seconds=policy.max_seconds)
-    plan = check_scalable_spec(spec, budget=budget)
+    if budget is None:
+        budget = generation_budget_for_invocation(max_seconds=policy.max_seconds)
+    # Workflow preparation already proved this private spec's graph. Seed,
+    # output format and configured business rules do not change its links.
+    plan = check_scalable_spec(spec, budget=budget, _admitted_plan=_admitted_plan)
     if plan is not None:
         budget.consume_rule_work(sum(entity.row_count*len(plan.incoming[index]) for index, entity in enumerate(spec.entities)))
     started = time.monotonic()

@@ -46,7 +46,7 @@ def render_postgres_sql(
         for entity, rows in rows_by_entity.items()
     }
     try:
-        assert_spec_safe(spec)
+        assert_spec_safe(spec, budget=budget)
     except SpecSafetyError:
         raise PostgresSqlExportError("PostgreSQL SQL export requires a safe dataset") from None
     if validate_generated_row_privacy(normalized_rows, spec, parse_numeric_strings=True, budget=budget):

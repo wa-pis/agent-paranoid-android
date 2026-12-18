@@ -67,7 +67,7 @@ def write_streaming_csv(
             raise StreamingCsvError("specification does not support streaming CSV")
         if type(seed) is not int or seed < 0:
             raise StreamingCsvError("streaming CSV requires a nonnegative integer seed")
-        assert_spec_safe(snapshot)
+        assert_spec_safe(snapshot, budget=budget)
         entity = snapshot.entities[0]
         enforce_row_count_limit(entity.row_count, max_count=policy.max_rows)
         if entity.row_count * len(entity.fields) > policy.max_cells:
