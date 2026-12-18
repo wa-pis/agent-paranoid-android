@@ -37,6 +37,7 @@ from test_data_agent.core.dataset import DatasetProfile, DatasetSpec
 from test_data_agent.core.inference import parse_inference_options
 from test_data_agent.core.execution_policy import GenerationExecutionPolicy
 from test_data_agent.core.limits import (
+    GenerationBudget,
     enforce_business_rules_payload_size,
     enforce_profile_payload_size,
     read_limited_text,
@@ -217,9 +218,9 @@ def infer_dataset_spec(
         if isinstance(loaded, DatasetSpec):
             raise ValueError("infer_dataset_spec expects a dataset profile, not a dataset spec")
     else:
-        loaded = load_inline_profile_payload(profile_payload or {})
+        loaded = load_inline_profile_payload(profile_payload or {}, budget=budget)
     budget.check("spec profile loading")
-    assert_profile_safe(loaded)
+    assert_profile_safe(loaded, budget=budget)
     budget.check("spec profile safety")
     try:
         spec = infer_dataset_spec_artifact(
@@ -755,7 +756,9 @@ def load_mcp_business_rules(
     return rules
 
 
-def load_inline_profile_payload(payload: dict[str, Any]) -> DatasetProfile:
+def load_inline_profile_payload(
+    payload: dict[str, Any], *, budget: GenerationBudget | None = None,
+) -> DatasetProfile:
     try:
         serialized = json.dumps(
             payload,
@@ -766,7 +769,7 @@ def load_inline_profile_payload(payload: dict[str, Any]) -> DatasetProfile:
         raise ValueError("profile payload must be JSON-compatible") from exc
     enforce_profile_payload_size(len(serialized))
     profile = json_payload_to_dataset_profile(payload)
-    assert_profile_safe(profile)
+    assert_profile_safe(profile, budget=budget)
     return profile
 
 

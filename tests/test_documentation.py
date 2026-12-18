@@ -498,6 +498,7 @@ def test_completed_openspec_changes_are_archived_and_baselined() -> None:
         "port-local-improvements-1-7-1",
         "bound-inference-planner-safety-deadlines",
         "project-evidence-and-onboarding",
+        "bound-mcp-inference-profile-input-deadlines",
     } == active
 
     for change_id, capability in (
