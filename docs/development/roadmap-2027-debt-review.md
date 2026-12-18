@@ -701,6 +701,17 @@ head, main checks and hashes of the five preserved files. The archive adds
 one requirement with three scenarios to `artifact-contract`. The planner's
 nested scans and MCP inference input checks remain separate follow-up work.
 
+## 2026-12-18: inference planner safety deadlines baselined
+
+[PR #772](https://github.com/wa-pis/agent-paranoid-android/pull/772) passes the original artifact invocation budget into
+the planner's profile scan and its existing conditional built-spec scan. All five
+push workflows passed on the exact signed merge `fced331b69f4c66f0ea9489f2447812d6337a11d`.
+
+The [archive evidence](evidence/2027-inference-planner-safety-deadline-archive.json) records the reviewed head,
+merged checks and the five original file digests. The complete requirement and
+two scenarios are integrated in `artifact-contract`. The MCP inference input
+safety scans remain separate follow-up work.
+
 ## 2026-12-18: next P2 — MCP inference input safety deadlines
 
 On `fced331b`, fictional strict SDK requests still started another category
