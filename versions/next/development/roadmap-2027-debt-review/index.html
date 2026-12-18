@@ -210,7 +210,7 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Release candidate / not stable</strong> · Package 1.8.2rc1
   <br>Package source a05609d476872f9cd2f40a85863e0317792df1f1
-  <br>Documentation 0c31d7a1a744d76818be8a2713fe9624a4143293
+  <br>Documentation f4eed6f4bc7e892ea65fef45453cc7aa98b9b5c9
   <br><a href="../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
 </aside>
 
@@ -846,6 +846,15 @@ one complete requirement with seven scenarios added to <code>dataset-validation<
 and five original files preserved byte-for-byte. The current inventory returns
 to five active changes. Profile scanning and planner traversal remain separate
 work.</p>
+<h2 id="2026-12-18-profile-workflow-safety-deadlines-baselined">2026-12-18: profile workflow safety deadlines baselined<a class="headerlink" href="#2026-12-18-profile-workflow-safety-deadlines-baselined" title="Permanent link">&para;</a></h2>
+<p><a href="https://github.com/wa-pis/agent-paranoid-android/pull/770">PR #770</a> made both artifact workflow profile scans
+use the invocation's existing deadline, including cooperative checks after
+classifier results. The exact reviewed head passed the PR checks, and all five
+push workflows passed on merge <code>0c31d7a1a744d76818be8a2713fe9624a4143293</code>.</p>
+<p>The <a href="../evidence/2027-profile-workflow-safety-deadline-archive.json">archive evidence</a> records the reviewed
+head, main checks and hashes of the five preserved files. The archive adds
+one requirement with three scenarios to <code>artifact-contract</code>. The planner's
+nested scans and MCP inference input checks remain separate follow-up work.</p>
               
 </div>
 
