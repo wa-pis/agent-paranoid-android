@@ -210,7 +210,7 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Release candidate / not stable</strong> · Package 1.8.2rc1
   <br>Package source a05609d476872f9cd2f40a85863e0317792df1f1
-  <br>Documentation 19cd63c0638bb762cf4662f35fea1f439993316f
+  <br>Documentation fcdd1470b3ef3fc1f4a1d43d28ac1d7664b57b41
   <br><a href="../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
 </aside>
 
@@ -807,6 +807,22 @@ The current inventory has the five earlier active changes plus this new change.
 Its eight local tasks are complete; commit, push, remote CI and reviewed merged
 delivery remain open. No release, dependency/version change, real-data access,
 receipt, new activation or user dataset approval is performed.</p>
+<h2 id="2026-12-18-inferred-spec-publication-deadline-baselined">2026-12-18: inferred-spec publication deadline baselined<a class="headerlink" href="#2026-12-18-inferred-spec-publication-deadline-baselined" title="Permanent link">&para;</a></h2>
+<p><a href="https://github.com/wa-pis/agent-paranoid-android/pull/765">PR #765</a> delivered
+the reviewed inference deadline change at merge <code>82c9c4798573934a5b3293aa7acf060828da2b44</code>.
+After Docker Hub recovered, three AMD64 Trivy scans still blocked containers
+on that merge because of Debian <code>login</code> and <code>passwd</code>.
+<a href="https://github.com/wa-pis/agent-paranoid-android/pull/766">PR #766</a> fixed those
+packages. The successor <code>19cd63c0638bb762cf4662f35fea1f439993316f</code> differs from
+the #765 merge only in <code>Dockerfile</code>. All five push workflows passed there
+(51 successful checks, four conditional skips), including six container builds
+and workload checks and all three existing AMD64 Trivy scans.</p>
+<p>The <a href="../evidence/2027-inference-publication-deadline-archive.json">archive evidence</a>
+retains both historical #765 main snapshots and the successful successor checks.
+Normal archival integrates one complete requirement with five scenarios into
+<code>safe-mcp-workflow</code> and preserves seven original files byte-for-byte, including
+the historical task file. The disposition records closure separately; the
+current inventory now has five active changes. The archive changes no runtime.</p>
               
 </div>
 
