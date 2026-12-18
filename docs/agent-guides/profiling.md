@@ -49,9 +49,12 @@ create one bounded invocation budget; direct spec-writer calls retain their
 optional budget and existing overwrite default. MCP publication refuses a
 concurrently created destination.
 
-These checks do not interrupt a safety scan or planner inside its own loops,
-charge rule-work counters, extend profiling time, or provide hard CPU/RSS
-preemption. Publication rollback is limited to the captured output identity.
+The CSV profile artifact writer and the inferred-spec artifact workflow's
+profile precheck also check their original deadlines during profile safety
+traversal. An expired classifier result stops the scan before the next
+candidate. The checkpoints do not charge rule-work units. The separate MCP
+inference input checks and planner traversal retain their existing phase
+boundaries. Publication rollback remains limited to the captured output identity.
 A response failure after a successful atomic commit retains the completed
 artifact; it does not authorize deleting a concurrent replacement.
 

@@ -388,7 +388,7 @@ def infer_dataset_spec_artifact(
 ) -> DatasetSpec:
     budget = budget if budget is not None else generation_budget_for_invocation()
     budget.check("spec inference preflight")
-    assert_profile_safe(profile)
+    assert_profile_safe(profile, budget=budget)
     budget.check("spec profile safety")
     spec = infer_dataset_spec(
         profile, count=count, decimal_fields=decimal_fields,
@@ -421,7 +421,7 @@ def write_csv_profile_artifact(
         local_category_fields=local_category_fields,
         budget=budget,
     )
-    assert_profile_safe(profile)
+    assert_profile_safe(profile, budget=budget)
     write_dataset_profile_artifact(profile, output_path, budget=budget)
     return profile
 
