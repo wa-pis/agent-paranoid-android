@@ -210,7 +210,7 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Release candidate / not stable</strong> · Package 1.8.2rc1
   <br>Package source a05609d476872f9cd2f40a85863e0317792df1f1
-  <br>Documentation 757195feba66494dca8cadcfa6b763771087b6dc
+  <br>Documentation 494a4c54c7e0751ada73d1ce49235003221a58e4
   <br><a href="../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
 </aside>
 
@@ -863,6 +863,14 @@ push workflows passed on the exact signed merge <code>fced331b69f4c66f0ea9489f24
 merged checks and the five original file digests. The complete requirement and
 two scenarios are integrated in <code>artifact-contract</code>. The MCP inference input
 safety scans remain separate follow-up work.</p>
+<h2 id="2026-12-18-next-p2-mcp-inference-input-safety-deadlines">2026-12-18: next P2 — MCP inference input safety deadlines<a class="headerlink" href="#2026-12-18-next-p2-mcp-inference-input-safety-deadlines" title="Permanent link">&para;</a></h2>
+<p>On <code>fced331b</code>, fictional strict SDK requests still started another category
+check after expiry in each of three cases: saved input after loading, inline
+input inside the loader, and inline input in the common post-load scan. The new
+<code>openspec/changes/bound-mcp-inference-profile-input-deadlines</code> change passes the
+original invocation budget to both existing completed-profile safety scans. The
+same requests now stop before the next category or artifact workflow. Legacy
+normalization and hard preemption remain separate work.</p>
               
 </div>
 

@@ -210,7 +210,7 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Historical / maintainer material</strong> · Package 1.8.2rc1
   <br>Package source a05609d476872f9cd2f40a85863e0317792df1f1
-  <br>Documentation 757195feba66494dca8cadcfa6b763771087b6dc
+  <br>Documentation 494a4c54c7e0751ada73d1ce49235003221a58e4
   <br><a href="../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
 </aside>
 
@@ -364,6 +364,12 @@ transformation work checkpoint, including immediately before publication. The
 generation deadline also applies. Detached parser failures are rechecked at the
 adapter boundary to retain typed deadline diagnostics; cleanup-incomplete errors
 retain precedence over deadline reporting.</p>
+<p>MCP <code>infer_dataset_spec</code> passes the captured invocation budget to its existing
+safety scans of a parsed <code>DatasetProfile</code>. Saved profiles use the post-load
+scan; inline profiles also use the loader's safety scan. The next checkpoint
+refuses expiry before another candidate or artifact work, using the existing
+value-free error. Parsing, legacy normalization and individual classifier calls
+still run to their existing boundaries.</p>
 <p>Rule residual queries reject sensitive-name target and arithmetic/value operands before execution. Formula dependencies share the existing name sensitivity classifier; aggregate mappings guard parent values and numeric child values. Relationship keys remain usable without returning their values. These checks do not claim content detection for innocuously named source columns.</p>
 <p>SQL-query exact local categories require an authorized direct physical-column projection. Both physical source and output names must pass the shared sensitive, identifier and quasi-identifier policy. Aliases cannot grant disclosure permission; derived expressions and manually constructed plans without explicit category authorization fail closed. This applies to PostgreSQL and Trino.</p>
 <p>PostgreSQL defaults to certificate and hostname verification (<code>verify-full</code>). All weaker TLS modes require explicit local insecure opt-in before password resolution or driver connection. JDBC and component configuration share this guard; driver errors never trigger a weaker-mode retry.</p>
