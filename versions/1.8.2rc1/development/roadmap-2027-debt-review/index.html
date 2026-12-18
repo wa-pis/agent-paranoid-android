@@ -210,7 +210,7 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Release candidate / not stable</strong> · Package 1.8.2rc1
   <br>Package source a05609d476872f9cd2f40a85863e0317792df1f1
-  <br>Documentation 7980eb178eb0b16a1db640e2291da52d35fb0bca
+  <br>Documentation 96722156869cb84fdcd0b0832e358de146c24473
   <br><a href="../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
 </aside>
 
@@ -834,6 +834,18 @@ admission. The new
 invocation budget inside the shared spec scan and its covered callers, with no
 rule-work charge and unchanged classification policy. Profile/planner scanning
 and hard preemption remain separate work.</p>
+<h2 id="2026-12-18-datasetspec-safety-deadline-baselined">2026-12-18: DatasetSpec safety deadline baselined<a class="headerlink" href="#2026-12-18-datasetspec-safety-deadline-baselined" title="Permanent link">&para;</a></h2>
+<p><a href="https://github.com/wa-pis/agent-paranoid-android/pull/768">PR #768</a> delivered the bounded DatasetSpec safety scan.
+The <a href="https://github.com/wa-pis/agent-paranoid-android/pull/768#pullrequestreview-6407456469">independent review</a> confirmed that the final
+head <code>13978d9162b535491538f60b5641eef09693ef8a</code> preserves forecast and approval behavior without
+resetting the scalable writer's deadline. Merge <code>7980eb178eb0b16a1db640e2291da52d35fb0bca</code> retains the exact
+reviewed tree; all five push workflows passed, with 51
+successful checks and 4 conditional skips.</p>
+<p>The <a href="../evidence/2027-dataset-spec-safety-deadline-archive.json">archive evidence</a> records
+one complete requirement with seven scenarios added to <code>dataset-validation</code>
+and five original files preserved byte-for-byte. The current inventory returns
+to five active changes. Profile scanning and planner traversal remain separate
+work.</p>
               
 </div>
 
