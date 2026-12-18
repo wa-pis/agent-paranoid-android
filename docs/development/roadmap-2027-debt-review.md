@@ -638,3 +638,23 @@ The current inventory has the five earlier active changes plus this new change.
 Its eight local tasks are complete; commit, push, remote CI and reviewed merged
 delivery remain open. No release, dependency/version change, real-data access,
 receipt, new activation or user dataset approval is performed.
+
+
+## 2026-12-18: inferred-spec publication deadline baselined
+
+[PR #765](https://github.com/wa-pis/agent-paranoid-android/pull/765) delivered
+the reviewed inference deadline change at merge `82c9c4798573934a5b3293aa7acf060828da2b44`.
+After Docker Hub recovered, three AMD64 Trivy scans still blocked containers
+on that merge because of Debian `login` and `passwd`.
+[PR #766](https://github.com/wa-pis/agent-paranoid-android/pull/766) fixed those
+packages. The successor `19cd63c0638bb762cf4662f35fea1f439993316f` differs from
+the #765 merge only in `Dockerfile`. All five push workflows passed there
+(51 successful checks, four conditional skips), including six container builds
+and workload checks and all three existing AMD64 Trivy scans.
+
+The [archive evidence](evidence/2027-inference-publication-deadline-archive.json)
+retains both historical #765 main snapshots and the successful successor checks.
+Normal archival integrates one complete requirement with five scenarios into
+`safe-mcp-workflow` and preserves seven original files byte-for-byte, including
+the historical task file. The disposition records closure separately; the
+current inventory now has five active changes. The archive changes no runtime.
