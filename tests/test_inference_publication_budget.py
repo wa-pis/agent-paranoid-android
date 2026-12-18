@@ -13,6 +13,7 @@ import mcp.types as types
 
 import test_data_agent.mcp_generator_server as server
 import test_data_agent.safety as safety
+from test_data_agent.adapters import legacy_profile
 from test_data_agent.core.dataset import DatasetProfile
 from test_data_agent.core.limits import GenerationBudget, GenerationLimitError
 from test_data_agent.generation.planner import infer_dataset_spec
@@ -67,6 +68,10 @@ def _arguments(
     root: Path, route: str, suffix: str, *, profile: DatasetProfile | None = None,
 ) -> dict:
     payload = (profile if profile is not None else _profile()).model_dump(mode="json")
+    return _profile_arguments(root, route, suffix, payload)
+
+
+def _profile_arguments(root: Path, route: str, suffix: str, payload: dict) -> dict:
     args = {"output_path": "spec" + suffix, "count": 5}
     if route == "inline":
         args["profile_payload"] = payload
@@ -119,6 +124,67 @@ def test_actual_sdk_rejects_expiry_inside_ingress_safety_scan(
     assert not (tmp_path / arguments["output_path"]).exists()
     assert sorted(p.name for p in tmp_path.iterdir()) == ([] if route == "inline" else ["profile.json"])
     assert budget.snapshot().profiled_columns == 0
+
+
+def _legacy_profile_payload() -> dict:
+    return {
+        "table": "widgets", "row_count": 4, "source_type": "csv",
+        "columns": [
+            {
+                "name": name, "data_type": "string", "approx_distinct_count": 2,
+                "top_values": [{"value": "fictional", "count": 2}, {"value": "invented", "count": 2}],
+                "sensitive": name == "shape",
+            }
+            for name in ("color", "shape")
+        ],
+    }
+
+
+@pytest.mark.parametrize("route", ["inline", "saved"])
+@pytest.mark.parametrize("operation", ["infer_category_value_signal", "mask_pattern"])
+def test_actual_sdk_stops_legacy_normalization_when_first_item_expires(
+    monkeypatch, tmp_path, route, operation,
+):
+    clock = _Clock()
+    arguments = _profile_arguments(tmp_path, route, ".json", _legacy_profile_payload())
+    invoke, budget = _sdk(monkeypatch, tmp_path, clock, arguments)
+    original = getattr(legacy_profile, operation)
+    starts = []
+
+    def expire(*args, **kwargs):
+        starts.append(clock.now)
+        value = original(*args, **kwargs)
+        clock.now = 2.0
+        return value
+
+    monkeypatch.setattr(legacy_profile, operation, expire)
+    monkeypatch.setattr(server, "infer_dataset_spec_artifact", lambda *a, **k: pytest.fail("late workflow"))
+    result = invoke()
+    _assert_deadline_error(result)
+    wire = result.model_dump_json()
+    assert "invented" not in wire and str(tmp_path) not in wire
+    assert starts == [0.0]
+    assert sorted(p.name for p in tmp_path.iterdir()) == ([] if route == "inline" else ["profile.json"])
+    assert budget.snapshot().profiled_columns == 0
+
+
+@pytest.mark.parametrize("route", ["inline", "saved"])
+@pytest.mark.parametrize(("suffix", "expected_hash"), [
+    (".json", "684eb12bfa01fac0843ed506222f5f3073509bc31b17071ddb354baa4fa64ab1"),
+    (".yaml", "f3108cd0b0aec80b373f023b7fe0c5aa2e02da4b309cac4d1aac3132c7b86f17"),
+])
+def test_actual_sdk_ample_budget_keeps_frozen_legacy_spec_and_metadata(
+    monkeypatch, tmp_path, route, suffix, expected_hash,
+):
+    arguments = _profile_arguments(tmp_path, route, suffix, _legacy_profile_payload())
+    invoke, _ = _sdk(monkeypatch, tmp_path, _Clock(), arguments)
+    result = invoke()
+    assert result.isError is False
+    wire = result.model_dump_json()
+    assert "infer_dataset_spec" in wire
+    assert "fictional" not in wire and "invented" not in wire
+    artifact = (tmp_path / arguments["output_path"]).read_bytes()
+    assert hashlib.sha256(artifact).hexdigest() == expected_hash
 
 
 @pytest.mark.parametrize("route", ["inline", "saved"])

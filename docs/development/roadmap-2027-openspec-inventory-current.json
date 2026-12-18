@@ -17,6 +17,21 @@
       "disposition": "open-work-or-evidence"
     },
     {
+      "change": "bound-mcp-legacy-profile-normalization-deadlines",
+      "completed": 4,
+      "open_tasks": [
+        "Deliver through a reviewed PR; verify merged CI before baseline archival."
+      ],
+      "missing_documents": [],
+      "spec_files": [
+        "specs/safe-mcp-workflow/spec.md"
+      ],
+      "evidence_files": [
+        "local-verification.md"
+      ],
+      "disposition": "open-work-or-evidence"
+    },
+    {
       "change": "bounded-profile-statistics",
       "completed": 10,
       "open_tasks": [

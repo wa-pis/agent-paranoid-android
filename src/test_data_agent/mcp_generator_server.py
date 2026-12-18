@@ -214,7 +214,7 @@ def infer_dataset_spec(
         source = resolve_workspace_path(profile_path, must_exist=True, expect_file=True)
         _require_suffix(source, {".json"}, "profile input")
         _require_distinct(source, output)
-        loaded = load_profile_or_spec(source)
+        loaded = load_profile_or_spec(source, budget=budget)
         if isinstance(loaded, DatasetSpec):
             raise ValueError("infer_dataset_spec expects a dataset profile, not a dataset spec")
     else:
@@ -768,7 +768,7 @@ def load_inline_profile_payload(
     except (TypeError, ValueError, RecursionError) as exc:
         raise ValueError("profile payload must be JSON-compatible") from exc
     enforce_profile_payload_size(len(serialized))
-    profile = json_payload_to_dataset_profile(payload)
+    profile = json_payload_to_dataset_profile(payload, budget=budget)
     assert_profile_safe(profile, budget=budget)
     return profile
 

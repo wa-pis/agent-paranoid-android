@@ -721,3 +721,14 @@ input inside the loader, and inline input in the common post-load scan. The new
 original invocation budget to both existing completed-profile safety scans. The
 same requests now stop before the next category or artifact workflow. Legacy
 normalization and hard preemption remain separate work.
+
+## 2026-12-18: next P2 — legacy MCP profile normalization deadlines
+
+On `494a4c54`, saved and inline strict MCP requests with fictional legacy
+`columns` profiles each started three more classifications after expiry in the
+first classifier. The outer checkpoint rejected the request, but only after
+normalization finished. The new
+`openspec/changes/bound-mcp-legacy-profile-normalization-deadlines` change checks the original
+invocation budget in the legacy metadata adapter and retains shape selection,
+privacy policy, output bytes on time and existing work accounting. Parsing and
+individual metadata operations remain cooperative.

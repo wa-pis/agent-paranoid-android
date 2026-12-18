@@ -1,0 +1,13 @@
+diff --git a/src/test_data_agent/mcp_generator_server.py b/src/test_data_agent/mcp_generator_server.py
+--- a/src/test_data_agent/mcp_generator_server.py
++++ b/src/test_data_agent/mcp_generator_server.py
+@@ -216,3 +216,3 @@
+         _require_distinct(source, output)
+-        loaded = load_profile_or_spec(source)
++        loaded = load_profile_or_spec(source, budget=budget)
+         if isinstance(loaded, DatasetSpec):
+@@ -770,3 +770,3 @@
+     enforce_profile_payload_size(len(serialized))
+-    profile = json_payload_to_dataset_profile(payload)
++    profile = json_payload_to_dataset_profile(payload, budget=budget)
+     assert_profile_safe(profile, budget=budget)
