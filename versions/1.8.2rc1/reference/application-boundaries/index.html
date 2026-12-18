@@ -210,7 +210,7 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Historical / maintainer material</strong> · Package 1.8.2rc1
   <br>Package source a05609d476872f9cd2f40a85863e0317792df1f1
-  <br>Documentation f4eed6f4bc7e892ea65fef45453cc7aa98b9b5c9
+  <br>Documentation fced331b69f4c66f0ea9489f2447812d6337a11d
   <br><a href="../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
 </aside>
 
@@ -328,6 +328,12 @@ ownership; grouping does not change their compatibility status.</p>
 <li><code>review_agent_workspace</code>, <code>solve_constraints</code></li>
 <li><code>validate_advisor_proposal</code>, <code>validate_dataset</code></li>
 </ul>
+<p>The Python <code>infer_dataset_spec</code> planner accepts an optional keyword-only
+<code>budget</code> for its profile safety scan and its existing conditional safety
+check of the resulting specification. Pass the caller's active
+<code>GenerationBudget</code> to share that deadline. Without a budget, existing
+timing behavior remains unchanged. This option does not time the planner's
+general traversal.</p>
 <h2 id="cli-surface">CLI Surface<a class="headerlink" href="#cli-surface" title="Permanent link">&para;</a></h2>
 <p><code>cli-parser-surface.json</code> tracks these 30 commands, including the transformation
 entrances added after the original 1.0 baseline:</p>
