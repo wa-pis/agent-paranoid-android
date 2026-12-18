@@ -2,6 +2,21 @@
   "schema_version": 1,
   "changes": [
     {
+      "change": "bound-profile-workflow-safety-deadlines",
+      "completed": 4,
+      "open_tasks": [
+        "Deliver through a reviewed PR and verify merged CI before baseline archival."
+      ],
+      "missing_documents": [],
+      "spec_files": [
+        "specs/artifact-contract/spec.md"
+      ],
+      "evidence_files": [
+        "local-verification.md"
+      ],
+      "disposition": "open-work-or-evidence"
+    },
+    {
       "change": "bounded-profile-statistics",
       "completed": 10,
       "open_tasks": [
