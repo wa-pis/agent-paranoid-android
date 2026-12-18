@@ -149,6 +149,18 @@ ordered errors, input identity, copy-on-write behavior, text/DECIMAL and caller
 immutability stay unchanged. Internal omitted budgets get one bounded default.
 The direct mandatory generation validator and transformation synthesis do not
 use this helper. Spec/profile scans and hard CPU/RSS preemption remain separate.
+Dataset specification safety scans on budgeted generation preflight, mandatory
+post-solve validation, validation reports, PostgreSQL rendering, scalable
+admission, tiled generation and streaming CSV share the original generation
+deadline. The local scalable bundle workflow passes the same finite policy
+budget from early admission to writer admission, so elapsed time is carried
+forward. A standalone scalable writer still starts its own policy budget.
+Check before traversing another entity, field, classification rule,
+category, masked pattern or exact DECIMAL candidate, and after detector work
+before accepting the result. These checks do not consume rule units. Mandatory
+scans still run when optional privacy reporting is disabled. Unbudgeted direct
+spec checks and profile safety keep their existing scope; the checkpoints do not
+interrupt a classifier or guarantee hard CPU/RSS bounds.
 Native/business-rule row, field, expression and relationship-graph loops check
 the cooperative deadline and charge cumulative work against
 `TEST_DATA_AGENT_MAX_BUSINESS_RULE_EVALUATIONS`. Direct Python entry points also

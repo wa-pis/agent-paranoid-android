@@ -66,16 +66,28 @@ _SAFE_SENSITIVE_DISTRIBUTIONS = frozenset(
 _TEXT_LENGTH_PATTERN = re.compile(r"text_len_\d+")
 
 
-def _decimal_sensitive_value_type(value: Any) -> str | None:
+def _check_spec_safety_deadline(budget: GenerationBudget | None) -> None:
+    if budget is not None:
+        budget.check("dataset specification safety")
+
+
+def _decimal_sensitive_value_type(
+    value: Any, *, budget: GenerationBudget | None = None,
+) -> str | None:
+    _check_spec_safety_deadline(budget)
     if isinstance(value, str):
         if len(value) > MAX_DECIMAL_DIGITS + 2:
             return "secret"
         try:
             value = Decimal(value)
         except InvalidOperation:
-            return infer_sensitive_value_type(value)
+            detected = infer_sensitive_value_type(value)
+            _check_spec_safety_deadline(budget)
+            return detected
     if not isinstance(value, Decimal):
-        return infer_sensitive_value_type(value)
+        detected = infer_sensitive_value_type(value)
+        _check_spec_safety_deadline(budget)
+        return detected
     exponent = value.as_tuple().exponent
     if not value.is_finite() or (
         value.adjusted() >= MAX_DECIMAL_DIGITS
@@ -86,21 +98,27 @@ def _decimal_sensitive_value_type(value: Any) -> str | None:
     text = format(value, "f")
     whole, _, fraction = text.removeprefix("-").partition(".")
     for candidate in (text, whole, fraction, whole + fraction):
+        _check_spec_safety_deadline(budget)
         detected = infer_sensitive_value_type(candidate)
+        _check_spec_safety_deadline(budget)
         if detected is not None:
             return detected
     return None
 
 
-def assert_spec_safe(spec: DatasetSpec) -> None:
+def assert_spec_safe(spec: DatasetSpec, *, budget: GenerationBudget | None = None) -> None:
     """Reject unsafe distributions before generation or artifact publication."""
 
+    _check_spec_safety_deadline(budget)
     if spec.privacy_settings.allow_raw_sensitive_values:
         raise SpecSafetyError("dataset spec cannot allow raw sensitive values")
 
     for entity in spec.entities:
+        _check_spec_safety_deadline(budget)
         for field in entity.fields:
-            sensitive = _spec_field_is_sensitive(spec, entity.name, field.name)
+            _check_spec_safety_deadline(budget)
+            sensitive = _spec_field_is_sensitive(spec, entity.name, field.name, budget=budget)
+            _check_spec_safety_deadline(budget)
             if sensitive and not field.sensitive:
                 raise SpecSafetyError(
                     f"dataset spec field {entity.name!r}.{field.name!r} must be marked sensitive"
@@ -114,7 +132,7 @@ def assert_spec_safe(spec: DatasetSpec) -> None:
             if field.semantic_type != "numeric_measure" and kind == "decimal_range" and isinstance(
                 field.typed_distribution, DecimalRangeDistribution
             ) and any(
-                _decimal_sensitive_value_type(bound) is not None
+                _decimal_sensitive_value_type(bound, budget=budget) is not None
                 for bound in (field.typed_distribution.min, field.typed_distribution.max)
             ):
                 raise SpecSafetyError("exact decimal bounds contain sensitive-looking values")
@@ -130,6 +148,7 @@ def assert_spec_safe(spec: DatasetSpec) -> None:
                     field.distribution.get("patterns", []),
                     error_type=SpecSafetyError,
                     context="dataset spec",
+                    budget=budget,
                 )
             if sensitive and kind == "numeric":
                 if field.data_type.value not in {"integer", "float"}:
@@ -158,17 +177,23 @@ def assert_spec_safe(spec: DatasetSpec) -> None:
                 raise SpecSafetyError(
                     f"dataset spec field {entity.name!r}.{field.name!r} exceeds the safe category limit"
                 )
-            if any(
-                infer_category_value_signal(item.get("value")) is not None
-                for item in categories if isinstance(item, dict)
-            ):
-                raise SpecSafetyError(
-                    f"dataset spec field {entity.name!r}.{field.name!r} "
-                    "contains raw-looking sensitive values"
-                )
+            for item in categories:
+                _check_spec_safety_deadline(budget)
+                if not isinstance(item, dict):
+                    continue
+                detected = infer_category_value_signal(item.get("value"))
+                _check_spec_safety_deadline(budget)
+                if detected is not None:
+                    raise SpecSafetyError(
+                        f"dataset spec field {entity.name!r}.{field.name!r} "
+                        "contains raw-looking sensitive values"
+                    )
+    _check_spec_safety_deadline(budget)
 
 
-def _spec_field_is_sensitive(spec: DatasetSpec, entity_name: str, field_name: str) -> bool:
+def _spec_field_is_sensitive(
+    spec: DatasetSpec, entity_name: str, field_name: str, *, budget: GenerationBudget | None = None,
+) -> bool:
     field = spec.entity(entity_name).field(field_name)
     if field.sensitive or is_sensitive_field(field.name, field.semantic_type):
         return True
@@ -176,12 +201,15 @@ def _spec_field_is_sensitive(spec: DatasetSpec, entity_name: str, field_name: st
         PrivacyClassification.SENSITIVE,
         PrivacyClassification.SECRET,
     }
-    return any(
-        rule.classification in sensitive_classes
-        and (rule.entity is None or rule.entity == entity_name)
-        and (rule.field is None or rule.field == field_name)
-        for rule in spec.privacy_rules
-    )
+    for rule in spec.privacy_rules:
+        _check_spec_safety_deadline(budget)
+        if (
+            rule.classification in sensitive_classes
+            and (rule.entity is None or rule.entity == entity_name)
+            and (rule.field is None or rule.field == field_name)
+        ):
+            return True
+    return False
 
 
 def assert_profile_safe(profile: DatasetProfile) -> None:
@@ -303,16 +331,21 @@ def _validate_masked_patterns(
     *,
     error_type: type[ValueError] = ProfileSafetyError,
     context: str = "profile",
+    budget: GenerationBudget | None = None,
 ) -> None:
+    _check_spec_safety_deadline(budget)
     if not isinstance(patterns, list):
         raise error_type(
             f"sensitive {context} field {entity_name!r}.{field_name!r} has invalid masked patterns"
         )
     for item in patterns:
+        _check_spec_safety_deadline(budget)
         pattern = item.get("pattern") if isinstance(item, dict) else None
         if pattern in SENSITIVE_SEMANTIC_TYPES:
             continue
-        if isinstance(pattern, str) and _TEXT_LENGTH_PATTERN.fullmatch(pattern):
+        is_text_length = isinstance(pattern, str) and _TEXT_LENGTH_PATTERN.fullmatch(pattern)
+        _check_spec_safety_deadline(budget)
+        if is_text_length:
             continue
         raise error_type(
             f"sensitive {context} field {entity_name!r}.{field_name!r} has a raw-looking masked pattern"
