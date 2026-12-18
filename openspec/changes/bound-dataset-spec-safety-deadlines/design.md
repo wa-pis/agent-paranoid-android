@@ -22,6 +22,7 @@ mandatory post-solve coverage does not depend on optional report settings.
 
 Keep deterministic work accounting, supported distributions and fail-closed
 privacy decisions unchanged. Preserve existing source-free and publication
-boundaries. Budgetless callers keep their previous standalone behavior. This
-does not add checkpoints to profile scans, model copying/lookup internals or
-planner work, nor does it interrupt a detector already executing.
+boundaries. Without a caller's execution budget, scalable forecast and
+approval admission keep their bounded graph proof and their existing spec
+scan. The checks do not extend to profile scans, model copying/lookup
+internals or planner work, and cannot interrupt a detector already executing.

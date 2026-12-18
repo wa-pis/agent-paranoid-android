@@ -709,8 +709,6 @@ def enforce_generation_row_count_limits(
     plan = None
     if policy is not None:
         from test_data_agent.generation.scalable import check_scalable_spec
-        if budget is None:
-            budget = generation_budget_for_invocation(max_seconds=policy.max_seconds)
         plan = check_scalable_spec(spec, budget=budget)
         max_count = policy.max_rows
     for entity in spec.entities:

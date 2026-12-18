@@ -14,6 +14,9 @@ import pytest
 
 from test_data_agent import DatasetSpec, generate_dataset, safety, validate_dataset
 from test_data_agent import mcp_generator_server as server
+from test_data_agent.agent_contracts import AgentRequest, AgentSourceType
+from test_data_agent.agent_planning import validate_spec_for_approval
+from test_data_agent.core import limits
 from test_data_agent.core.entity import EntitySpec
 from test_data_agent.adapters.parallel_generation import ParallelGenerationPolicy, generate_dataset_parallel
 from test_data_agent.core.limits import GenerationBudget, GenerationLimitError
@@ -21,6 +24,7 @@ from test_data_agent.core.privacy import PrivacyRule
 from test_data_agent.generation import entity_generator
 from test_data_agent.generation.scalable import check_scalable_spec
 from test_data_agent.io import scalable as scalable_io, workflows
+from test_data_agent.io.capacity import estimate_dataset_capacity
 from test_data_agent.io.streaming_csv import write_streaming_csv
 from test_data_agent.mcp_generator_transport import create_generator_mcp
 from test_data_agent.postgres_sql_export import render_postgres_sql
@@ -284,4 +288,43 @@ def test_local_scalable_generation_shares_deadline_across_admission_scans(
         workflows.generate_dataset_bundle(spec, output_folder=tmp_path / "out")
 
     assert calls == [0.0, 0.6]
+    assert list(tmp_path.iterdir()) == []
+
+
+@pytest.mark.parametrize(("route", "expire_on"), [("capacity", 2), ("approval", 1)])
+def test_budgetless_scalable_prechecks_do_not_use_the_writer_deadline(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, route: str, expire_on: int,
+) -> None:
+    spec = _categorical_spec(1, 1, scalable=True)
+    settings = spec.generation_settings
+    policy = settings.execution_policy
+    assert policy is not None
+    settings.execution_policy = policy.model_copy(update={
+        "engine": "scalable-relational-v1", "max_seconds": 1.0,
+    })
+    settings.seed = 42
+    clock = [0.0]
+    calls = []
+    real_detector = safety.infer_category_value_signal
+
+    def advance_clock(value: Any) -> Any:
+        calls.append(clock[0])
+        outcome = real_detector(value)
+        if len(calls) == expire_on:
+            clock[0] = 2.0
+        return outcome
+
+    monkeypatch.setattr(limits, "time", SimpleNamespace(monotonic=lambda: clock[0]))
+    monkeypatch.setattr(safety, "infer_category_value_signal", advance_clock)
+    if route == "capacity":
+        assert estimate_dataset_capacity(spec).budget_findings == []
+    else:
+        request = AgentRequest(
+            source_type=AgentSourceType.PROFILE, source_path=tmp_path / "profile.json",
+            workspace=tmp_path, seed=42, output_format=settings.output_format,
+            execution_policy=settings.execution_policy,
+        )
+        validate_spec_for_approval(spec, request)
+
+    assert len(calls) == expire_on and clock[0] == 2.0
     assert list(tmp_path.iterdir()) == []
