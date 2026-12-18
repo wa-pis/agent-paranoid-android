@@ -496,7 +496,6 @@ def test_completed_openspec_changes_are_archived_and_baselined() -> None:
         "external-feedback-1-6",
         "trino-authenticated-profiling", "bounded-profile-statistics",
         "port-local-improvements-1-7-1",
-        "bound-inference-planner-safety-deadlines",
         "project-evidence-and-onboarding",
     } == active
 
@@ -2078,6 +2077,33 @@ def test_archived_profile_workflow_deadline_retains_body_and_source_bytes() -> N
     body = delta.read_text().split("## ADDED Requirements\n\n", 1)[1].strip()
     assert body.startswith("### Requirement: Profile Safety Checks Share the Artifact Workflow Deadline\n")
     assert body.count("#### Scenario:") == 3
+    assert hashlib.sha256(body.encode()).hexdigest() == integration["body_sha256"]
+    assert baseline.read_text().count(body) == 1
+
+
+def test_archived_inference_planner_deadline_retains_body_and_source_bytes() -> None:
+    import hashlib
+
+    archive = ROOT / "openspec/changes/archive/2026-12-18-bound-inference-planner-safety-deadlines"
+    manifest_path = ROOT / "docs/development/evidence/2027-inference-planner-safety-deadline-archive.json"
+    manifest = json.loads(manifest_path.read_text())
+    expected = {"proposal.md", "design.md", "tasks.md", "local-verification.md", "specs/artifact-contract/spec.md"}
+    files = manifest["files"]
+    assert len(files) == len(expected)
+    assert {entry["archive_path"] for entry in files} == {
+        (archive / name).relative_to(ROOT).as_posix() for name in expected
+    }
+    for entry in files:
+        assert hashlib.sha256((ROOT / entry["archive_path"]).read_bytes()).hexdigest() == entry["sha256"]
+
+    integration = manifest["integrated_requirement"]
+    delta = archive / "specs/artifact-contract/spec.md"
+    baseline = ROOT / "openspec/specs/artifact-contract/spec.md"
+    assert integration["archive_path"] == delta.relative_to(ROOT).as_posix()
+    assert integration["baseline_path"] == baseline.relative_to(ROOT).as_posix()
+    body = delta.read_text().split("## ADDED Requirements\n\n", 1)[1].strip()
+    assert body.startswith("### Requirement: Planner Safety Scans Share the Inference Artifact Deadline\n")
+    assert body.count("#### Scenario:") == 2
     assert hashlib.sha256(body.encode()).hexdigest() == integration["body_sha256"]
     assert baseline.read_text().count(body) == 1
 
