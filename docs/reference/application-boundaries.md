@@ -121,6 +121,13 @@ Public operations:
 - `review_agent_workspace`, `solve_constraints`
 - `validate_advisor_proposal`, `validate_dataset`
 
+The Python `infer_dataset_spec` planner accepts an optional keyword-only
+`budget` for its profile safety scan and its existing conditional safety
+check of the resulting specification. Pass the caller's active
+`GenerationBudget` to share that deadline. Without a budget, existing
+timing behavior remains unchanged. This option does not time the planner's
+general traversal.
+
 ## CLI Surface
 
 `cli-parser-surface.json` tracks these 30 commands, including the transformation
