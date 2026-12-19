@@ -3,14 +3,15 @@
 from __future__ import annotations
 
 import math
-from collections.abc import Mapping
+from collections.abc import Iterable, Iterator, Mapping
 import re
-from typing import Any
+from typing import Any, TypeVar
 
 from test_data_agent.core.dataset import DatasetProfile, DatasetSpec
 from test_data_agent.core.distribution import CategoryWeight, MaskedPattern
 from test_data_agent.core.entity import EntityProfile
 from test_data_agent.core.field import FieldProfile, FieldType
+from test_data_agent.core.limits import GenerationBudget
 from test_data_agent.core.privacy import (
     LocalCategoryField,
     has_sensitive_numeric_summary,
@@ -29,6 +30,24 @@ from test_data_agent.profile_types import ProfileDataType, coerce_profile_type
 
 # Older single-CSV profiles stopped counting at this historical boundary.
 _LEGACY_CSV_DISTINCT_CENSOR = 99_999
+_NormalizationItem = TypeVar("_NormalizationItem")
+
+
+def _check_normalization_deadline(budget: GenerationBudget | None) -> None:
+    if budget is not None:
+        budget.check("legacy profile normalization")
+
+
+def _normalization_items(
+    items: Iterable[_NormalizationItem], budget: GenerationBudget | None,
+) -> Iterator[_NormalizationItem]:
+    if budget is None:
+        yield from items
+        return
+    for item in items:
+        _check_normalization_deadline(budget)
+        yield item
+    _check_normalization_deadline(budget)
 
 
 def legacy_profile_to_dataset_profile(
@@ -36,7 +55,9 @@ def legacy_profile_to_dataset_profile(
     *,
     source_type: str = "legacy_profile",
     max_chars: int | None = None,
+    budget: GenerationBudget | None = None,
 ) -> DatasetProfile:
+    _check_normalization_deadline(budget)
     table_name = str(profile.get("table", "synthetic_table"))
     row_count = int(profile.get("row_count", 0) or 0)
     field_profiles = [
@@ -46,11 +67,14 @@ def legacy_profile_to_dataset_profile(
             column,
             non_null_count=_exact_non_null_count(profile.get("row_count"), column),
             max_chars=max_chars,
+            budget=budget,
         )
-        for column in profile.get("columns", [])
+        for column in _normalization_items(profile.get("columns", []), budget)
     ]
 
-    for field, column in zip(field_profiles, profile.get("columns", []), strict=True):
+    for field, column in _normalization_items(
+        zip(field_profiles, profile.get("columns", []), strict=True), budget,
+    ):
         if field.null_ratio is None:
             continue
         distinct = column.get("approx_distinct_count")
@@ -68,26 +92,27 @@ def legacy_profile_to_dataset_profile(
 
     primary_key_candidates = [
         field.name
-        for field in field_profiles
+        for field in _normalization_items(field_profiles, budget)
         if field.is_identifier and field.unique_ratio is not None and field.unique_ratio >= 1.0
         and field.unique_ratio_kind != "lower_bound"
     ]
 
-    return DatasetProfile(
-        source_type=source_type,
-        local_category_fields=[
-            LocalCategoryField.model_validate(item)
-            for item in profile.get("local_category_fields", [])
-        ],
-        entities=[
-            EntityProfile(
-                name=table_name,
-                row_count=row_count,
-                fields=field_profiles,
-                primary_key_candidates=primary_key_candidates,
-            )
-        ],
+    local_category_fields = [
+        LocalCategoryField.model_validate(item)
+        for item in _normalization_items(profile.get("local_category_fields", []), budget)
+    ]
+    entity = EntityProfile(
+        name=table_name,
+        row_count=row_count,
+        fields=field_profiles,
+        primary_key_candidates=primary_key_candidates,
     )
+    _check_normalization_deadline(budget)
+    result = DatasetProfile(
+        source_type=source_type, local_category_fields=local_category_fields, entities=[entity],
+    )
+    _check_normalization_deadline(budget)
+    return result
 
 
 def legacy_profile_to_dataset_spec(
@@ -113,6 +138,7 @@ def _field_profile_from_column(
     *,
     non_null_count: int | None = None,
     max_chars: int | None = None,
+    budget: GenerationBudget | None,
 ) -> FieldProfile:
     name = str(column.get("name", "column"))
     unique_ratio = None if column.get("approx_distinct_count", 0) is None else _safe_ratio(
@@ -127,11 +153,12 @@ def _field_profile_from_column(
     signals = []
     frequencies: list[int] = []
     valid_coverage = True
-    for item in top_values:
+    for item in _normalization_items(top_values, budget):
         if not isinstance(item, Mapping):
             raise ValueError("profile top values must contain object entries")
         value = item.get("value")
         signal = infer_category_value_signal(value, max_chars=max_chars)
+        _check_normalization_deadline(budget)
         count = item.get("count")
         frequency = count if type(count) is int and count > 0 else 0
         valid_coverage = valid_coverage and frequency > 0 and value is not None
@@ -153,6 +180,7 @@ def _field_profile_from_column(
         or evidence.sensitive
         or has_sensitive_numeric_summary(column, max_chars=max_chars)
     )
+    _check_normalization_deadline(budget)
     precision, scale = _declared_decimal_shape(column)
     hint = semantic_name_hint(name, numeric=evidence.all_numeric)
     masked_top_values = [
@@ -164,7 +192,9 @@ def _field_profile_from_column(
             ),
             count=count,
         ).model_dump(mode="json")
-        for item, signal, count in zip(top_values, signals, frequencies, strict=True)
+        for item, signal, count in _normalization_items(
+            zip(top_values, signals, frequencies, strict=True), budget,
+        )
     ] if sensitive else []
     return FieldProfile(
         name=name,
@@ -187,6 +217,7 @@ def _field_profile_from_column(
             sensitive,
             column,
             masked_top_values=masked_top_values,
+            budget=budget,
         ),
     )
 
@@ -256,6 +287,7 @@ def _distribution_from_profile_column(
     column: Mapping[str, Any],
     *,
     masked_top_values: list[dict[str, Any]],
+    budget: GenerationBudget | None,
 ) -> dict[str, Any]:
     raw_type = str(column.get("data_type", "")).lower()
     if raw_type == FieldType.DECIMAL.value or coerce_profile_type(raw_type) == ProfileDataType.DECIMAL:
@@ -268,7 +300,10 @@ def _distribution_from_profile_column(
     if masked_patterns:
         return {
             "kind": "masked_patterns",
-            "patterns": [MaskedPattern.model_validate(item).model_dump(mode="json") for item in masked_patterns],
+            "patterns": [
+                MaskedPattern.model_validate(item).model_dump(mode="json")
+                for item in _normalization_items(masked_patterns, budget)
+            ],
         }
     if sensitive and top_values:
         return {
@@ -277,7 +312,7 @@ def _distribution_from_profile_column(
         }
     if top_values:
         categories = []
-        for item in top_values:
+        for item in _normalization_items(top_values, budget):
             try:
                 count = float(item.get("count", 1) or 1)
             except (TypeError, ValueError, OverflowError):

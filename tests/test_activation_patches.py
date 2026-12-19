@@ -31,6 +31,8 @@ def _compose_activation_patches(root: Path, destination: Path) -> None:
     patches.append(root / "tests/fixtures/activation/inference-publication-budget-overlay.patch")
     # Unwind the newer ingress scan checkpoints before the publication correction.
     patches.append(root / "tests/fixtures/activation/inference-ingress-profile-budget-overlay.patch")
+    # Unwind legacy-route deadline wiring before the earlier ingress checkpoints.
+    patches.append(root / "tests/fixtures/activation/inference-legacy-profile-normalization-overlay.patch")
     # Handle both Git-style and unified patches, including newly created files.
     targets = {line[6:] for patch in patches for line in patch.read_text().splitlines()
         if line.startswith("+++ b/")}

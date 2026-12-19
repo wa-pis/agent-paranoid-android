@@ -16,7 +16,7 @@ from test_data_agent.core.dataset import (
     DatasetSpec,
     parse_dataset_spec_payload,
 )
-from test_data_agent.core.limits import read_limited_text
+from test_data_agent.core.limits import GenerationBudget, read_limited_text
 from test_data_agent.core.serialization import load_limited_json
 from test_data_agent.generation.planner import infer_dataset_spec
 from test_data_agent.migration import reject_removed_spec_payload
@@ -29,12 +29,14 @@ def load_json_payload(path: Path) -> dict[str, Any]:
     return payload
 
 
-def json_payload_to_dataset_profile(payload: dict[str, Any]) -> DatasetProfile:
+def json_payload_to_dataset_profile(
+    payload: dict[str, Any], *, budget: GenerationBudget | None = None,
+) -> DatasetProfile:
     if "entities" in payload:
         return DatasetProfile.model_validate(payload)
     if "columns" in payload:
         source_type = str(payload.get("source_type", "json_profile"))
-        return legacy_profile_to_dataset_profile(payload, source_type=source_type)
+        return legacy_profile_to_dataset_profile(payload, source_type=source_type, budget=budget)
     raise ValueError("JSON payload does not match DatasetProfile or legacy profile shape")
 
 
@@ -91,7 +93,9 @@ def load_json_dataset_spec(
     return json_payload_to_dataset_spec(load_json_payload(path), count=count, seed=seed)
 
 
-def load_profile_or_spec(path: Path) -> DatasetProfile | DatasetSpec:
+def load_profile_or_spec(
+    path: Path, *, budget: GenerationBudget | None = None,
+) -> DatasetProfile | DatasetSpec:
     payload = load_json_payload(path)
     reject_removed_spec_payload(payload)
     if (
@@ -104,17 +108,17 @@ def load_profile_or_spec(path: Path) -> DatasetProfile | DatasetSpec:
     ):
         return parse_dataset_spec_payload(payload)
     if "columns" in payload:
-        return json_payload_to_dataset_profile(payload)
+        return json_payload_to_dataset_profile(payload, budget=budget)
     if "source_type" in payload:
         try:
             return DatasetProfile.model_validate(payload)
         except ValidationError:
             if "columns" in payload:
-                return json_payload_to_dataset_profile(payload)
+                return json_payload_to_dataset_profile(payload, budget=budget)
             raise
     if "entities" in payload:
         first_entity = payload["entities"][0] if payload["entities"] else {}
         if isinstance(first_entity, dict) and "primary_key_candidates" in first_entity:
             return DatasetProfile.model_validate(payload)
         return parse_dataset_spec_payload(payload)
-    return json_payload_to_dataset_profile(payload)
+    return json_payload_to_dataset_profile(payload, budget=budget)
