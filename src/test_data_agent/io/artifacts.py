@@ -102,11 +102,18 @@ class GenerationManifest(BaseModel):
         return payload
 
 
-def write_json_artifact(payload: Any, output: Path) -> None:
+def write_json_artifact(
+    payload: Any, output: Path, *, budget: GenerationBudget | None = None, overwrite: bool = True,
+) -> None:
+    if budget is not None:
+        budget.check("JSON artifact serialization")
     if hasattr(payload, "model_dump_json"):
-        write_bounded_text(payload.model_dump_json(indent=2), output)
-        return
-    write_bounded_text(json.dumps(payload, indent=2, sort_keys=True, default=str), output)
+        text = payload.model_dump_json(indent=2)
+    else:
+        text = json.dumps(payload, indent=2, sort_keys=True, default=str)
+    if budget is not None:
+        budget.check("JSON artifact serialization")
+    write_bounded_text(text, output, budget=budget, overwrite=overwrite)
 
 
 def write_json_artifact_atomic(payload: Any, output: Path) -> None:

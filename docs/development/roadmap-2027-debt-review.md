@@ -744,3 +744,14 @@ normalization finished. The new
 invocation budget in the legacy metadata adapter and retains shape selection,
 privacy policy, output bytes on time and existing work accounting. Parsing and
 individual metadata operations remain cooperative.
+
+## 2026-12-19: next P2 — MCP validation report deadlines
+
+On `73c6a7b1`, strict MCP validation of a valid two-row fictional bundle
+returned success after the original request expired during response preparation,
+report serialization, or directory sync after report installation. Both
+file-producing cases left a report on disk.
+The `openspec/changes/bound-mcp-validation-report-deadlines` change checks the
+same request at existing validation boundaries, prepares the response before
+publication and passes the deadline into the atomic no-overwrite write. Timely
+report bytes, validation-engine limits and CLI behavior remain unchanged.

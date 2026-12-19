@@ -66,6 +66,7 @@ from test_data_agent.io.workspace_paths import (
 from test_data_agent.io.artifacts import (
     business_validation_manifest,
     validate_generation_bundle,
+    write_json_artifact,
 )
 from test_data_agent.rules.business_config import make_business_rules_applier
 from test_data_agent.rules.contract import validate_business_rules_for_spec
@@ -78,8 +79,10 @@ from test_data_agent.rules.validation import BusinessValidationReport
 from test_data_agent.safety import assert_profile_safe
 from test_data_agent.trino_work_budget import (
     DEFAULT_QUERY_WORK_LIMITS,
+    InvocationGenerationBudget,
     QueryWorkBudget,
     QueryWorkLimits,
+    current_query_work_budget,
     with_query_work_budget,
 )
 from test_data_agent.version import __version__
@@ -269,18 +272,32 @@ def validate_dataset(
 ) -> dict[str, Any]:
     """Validate generated workspace artifacts against a DatasetSpec."""
 
+    request_budget = current_query_work_budget()
+    # Keep the request's ceiling; the validation engines retain their own limits.
+    budget = (
+        InvocationGenerationBudget(request_budget, max_seconds=request_budget.limits.max_invocation_seconds)
+        if request_budget is not None else None
+    )
+    if budget is not None:
+        budget.check("validation preflight")
     spec = resolve_workspace_path(spec_path, must_exist=True, expect_file=True)
     rows = resolve_workspace_path(rows_folder, must_exist=True, expect_directory=True)
     _require_suffix(spec, {".json", ".yaml", ".yml"}, "spec input")
     if not (rows / "generation_manifest.json").is_file():
         raise WorkspacePathError("rows folder is not a synthetic generation bundle")
+    if budget is not None:
+        budget.check("validation path resolution")
     try:
         manifest = validate_generation_bundle(rows)
     except ValueError as exc:
         raise WorkspacePathError("generation bundle is incomplete or invalid") from exc
+    if budget is not None:
+        budget.check("validation bundle verification")
     loaded_spec = load_dataset_spec(spec)
     if manifest.spec_sha256 != dataset_spec_fingerprint(loaded_spec):
         raise WorkspacePathError("generation manifest does not match the dataset spec")
+    if budget is not None:
+        budget.check("validation spec verification")
     business_report_path = rows / "business_validation_report.json"
     if manifest.business_validation is not None:
         if not business_report_path.is_file():
@@ -300,8 +317,12 @@ def validate_dataset(
         report_path = resolve_workspace_path(output_path)
         _require_suffix(report_path, {".json"}, "validation output")
         _require_new_output(report_path)
-    report = validate_dataset_artifacts(spec, rows, output_path=report_path)
-    return {
+    if budget is not None:
+        budget.check("validation input verification")
+    report = validate_dataset_artifacts(spec, rows)
+    if budget is not None:
+        budget.check("dataset validation")
+    summary = {
         "operation": "validate_dataset",
         "rows_folder": workspace_path_label(rows),
         "report_path": workspace_path_label(report_path) if report_path is not None else None,
@@ -317,6 +338,11 @@ def validate_dataset(
             else None
         ),
     }
+    if budget is not None:
+        budget.check("validation response preparation")
+    if report_path is not None:
+        write_json_artifact(report, report_path, budget=budget, overwrite=False)
+    return summary
 
 
 def plan_trino_dataset(
