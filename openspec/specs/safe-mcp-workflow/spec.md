@@ -695,8 +695,12 @@ workspace-relative artifact path, operation, source type and entity summaries.
 ### Requirement: Inferred Specification Publication Shares Its Invocation Deadline
 
 Generator MCP `infer_dataset_spec` SHALL capture its original invocation budget
-before profile loading and check it before/after loading and its outer profile
-safety phase. The artifact inference workflow SHALL receive the same budget,
+before profile loading and check it before and after loading and its outer
+profile safety phase. Both existing input safety scans of a completed
+`DatasetProfile` SHALL receive that same budget: the inline loader's safety
+scan and the post-load scan used by saved and inline inputs. They SHALL check
+it at the existing safety checkpoints, including after a classifier returns.
+The artifact inference workflow SHALL receive the same budget,
 check its existing safety, planning and optional business-rule phases, and pass
 the original budget through JSON/YAML serialization and atomic publication.
 An artifact-workflow call omitting a budget SHALL create one bounded invocation
@@ -712,6 +716,14 @@ response summary and before returning success.
 - **THEN** the next checkpoint refuses before the next phase or publication
 - **AND** no new successful inferred-spec artifact is returned
 - **AND** individual phase traversal remains cooperative rather than preemptive
+
+#### Scenario: A completed profile safety scan expires between categories
+
+- **GIVEN** a saved or inline fictional profile with more than one candidate category
+- **WHEN** a classifier call in an input safety scan finishes after the captured deadline
+- **THEN** the scan refuses before processing the next candidate or calling the artifact workflow
+- **AND** MCP returns the existing value-free deadline error and publishes no specification
+- **AND** the request work counters are unchanged by these safety checkpoints
 
 #### Scenario: Expiry occurs during atomic publication
 

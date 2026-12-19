@@ -722,6 +722,18 @@ original invocation budget to both existing completed-profile safety scans. The
 same requests now stop before the next category or artifact workflow. Legacy
 normalization and hard preemption remain separate work.
 
+## 2026-12-18: MCP inference input safety deadlines baselined
+
+[PR #774](https://github.com/wa-pis/agent-paranoid-android/pull/774) bounded both completed-profile input safety scans
+under the original MCP inference deadline. All five push workflows passed
+on the exact signed merge `494a4c54c7e0751ada73d1ce49235003221a58e4`.
+
+The [archive evidence](evidence/2027-mcp-inference-profile-input-deadline-archive.json) records the
+exact-head review, merged checks and five preserved source files. The
+`safe-mcp-workflow` baseline now contains the complete amended requirement:
+five existing scenarios and one new scenario for expiry between categories.
+Legacy profile normalization and hard preemption were outside this change.
+
 ## 2026-12-18: next P2 — legacy MCP profile normalization deadlines
 
 On `494a4c54`, saved and inline strict MCP requests with fictional legacy
