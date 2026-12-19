@@ -755,3 +755,14 @@ The [archive evidence](evidence/2027-mcp-legacy-profile-normalization-deadline-a
 merged checks and five byte-preserved source files. The complete requirement
 and two scenarios are added to `safe-mcp-workflow`; the current inventory
 returns to five active changes. This archive changes no runtime.
+
+## 2026-12-19: next P2 — MCP validation report deadlines
+
+On `73c6a7b1`, strict MCP validation of a valid two-row fictional bundle
+returned success after the original request expired during response preparation,
+report serialization, or directory sync after report installation. Both
+file-producing cases left a report on disk.
+The `openspec/changes/bound-mcp-validation-report-deadlines` change checks the
+same request at existing validation boundaries, prepares the response before
+publication and passes the deadline into the atomic no-overwrite write. Timely
+report bytes, validation-engine limits and CLI behavior remain unchanged.
