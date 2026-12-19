@@ -496,7 +496,6 @@ def test_completed_openspec_changes_are_archived_and_baselined() -> None:
         "external-feedback-1-6",
         "trino-authenticated-profiling", "bounded-profile-statistics",
         "port-local-improvements-1-7-1",
-        "bound-mcp-legacy-profile-normalization-deadlines",
         "project-evidence-and-onboarding",
         "bound-mcp-validation-report-deadlines",
     } == active
@@ -2110,11 +2109,32 @@ def test_archived_inference_planner_deadline_retains_body_and_source_bytes() -> 
     assert baseline.read_text().count(body) == 1
 
 
-def test_archived_mcp_inference_input_deadline_retains_body_and_source_bytes() -> None:
+@pytest.mark.parametrize(
+    ("archive_name", "evidence_name", "operation", "requirement", "scenarios"),
+    [
+        (
+            "2026-12-18-bound-mcp-inference-profile-input-deadlines",
+            "mcp-inference-profile-input-deadline",
+            "MODIFIED",
+            "Inferred Specification Publication Shares Its Invocation Deadline",
+            6,
+        ),
+        (
+            "2026-12-19-bound-mcp-legacy-profile-normalization-deadlines",
+            "mcp-legacy-profile-normalization-deadline",
+            "ADDED",
+            "Legacy Profile Normalization Shares the MCP Inference Deadline",
+            2,
+        ),
+    ],
+)
+def test_archived_mcp_inference_deadlines_retain_bodies_and_source_bytes(
+    archive_name: str, evidence_name: str, operation: str, requirement: str, scenarios: int,
+) -> None:
     import hashlib
 
-    archive = ROOT / "openspec/changes/archive/2026-12-18-bound-mcp-inference-profile-input-deadlines"
-    manifest_path = ROOT / "docs/development/evidence/2027-mcp-inference-profile-input-deadline-archive.json"
+    archive = ROOT / "openspec/changes/archive" / archive_name
+    manifest_path = ROOT / "docs/development/evidence" / f"2027-{evidence_name}-archive.json"
     manifest = json.loads(manifest_path.read_text())
     expected = {"proposal.md", "design.md", "tasks.md", "local-verification.md", "specs/safe-mcp-workflow/spec.md"}
     files = manifest["files"]
@@ -2130,9 +2150,10 @@ def test_archived_mcp_inference_input_deadline_retains_body_and_source_bytes() -
     baseline = ROOT / "openspec/specs/safe-mcp-workflow/spec.md"
     assert integration["archive_path"] == delta.relative_to(ROOT).as_posix()
     assert integration["baseline_path"] == baseline.relative_to(ROOT).as_posix()
-    body = delta.read_text().split("## MODIFIED Requirements\n\n", 1)[1].strip()
-    assert body.startswith("### Requirement: Inferred Specification Publication Shares Its Invocation Deadline\n")
-    assert body.count("#### Scenario:") == 6
+    body = delta.read_text().split(f"## {operation} Requirements\n\n", 1)[1].strip()
+    assert integration["requirement"] == requirement
+    assert body.startswith(f"### Requirement: {requirement}\n")
+    assert body.count("#### Scenario:") == integration["scenario_count"] == scenarios
     assert hashlib.sha256(body.encode()).hexdigest() == integration["body_sha256"]
     assert baseline.read_text().count(body) == 1
     assert baseline.read_text().count(f"### Requirement: {integration['requirement']}\n") == 1

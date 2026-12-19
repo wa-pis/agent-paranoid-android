@@ -745,6 +745,17 @@ invocation budget in the legacy metadata adapter and retains shape selection,
 privacy policy, output bytes on time and existing work accounting. Parsing and
 individual metadata operations remain cooperative.
 
+## 2026-12-19: legacy MCP profile normalization deadlines baselined
+
+[PR #776](https://github.com/wa-pis/agent-paranoid-android/pull/776) made saved and inline legacy profile normalization
+cooperative under the original inference deadline. All five push workflows
+passed on signed merge `73c6a7b189322cae7c5a74330139b7ac840d2ac3`.
+
+The [archive evidence](evidence/2027-mcp-legacy-profile-normalization-deadline-archive.json) records the exact-head review,
+merged checks and five byte-preserved source files. The complete requirement
+and two scenarios are added to `safe-mcp-workflow`; the current inventory
+returns to five active changes. This archive changes no runtime.
+
 ## 2026-12-19: next P2 — MCP validation report deadlines
 
 On `73c6a7b1`, strict MCP validation of a valid two-row fictional bundle
