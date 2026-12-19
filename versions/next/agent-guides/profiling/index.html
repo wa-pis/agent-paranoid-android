@@ -210,7 +210,7 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Historical / maintainer material</strong> · Package 1.8.2rc1
   <br>Package source a05609d476872f9cd2f40a85863e0317792df1f1
-  <br>Documentation 84e733aae292dcb3ebb9b32b92fe9667bc8f9a73
+  <br>Documentation 73c6a7b189322cae7c5a74330139b7ac840d2ac3
   <br><a href="../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
 </aside>
 
@@ -264,9 +264,11 @@ traversal. An expired classifier result stops the scan before the next
 candidate. Artifact inference forwards the same budget into the planner's
 profile safety scan and its conditional safety check of the built specification
 when reviewed overrides or inference options apply. The checkpoints do not
-charge rule-work units. General planner traversal and MCP inference input
-checks retain their existing phase boundaries. Publication rollback remains
-limited to the captured output identity.
+charge rule-work units. General planner traversal keeps its existing phase
+boundaries. MCP uses that same deadline in both existing safety scans of
+completed profiles and while normalizing legacy JSON <code>columns</code> metadata for
+inference. Publication rollback remains limited to the captured output
+identity.
 A response failure after a successful atomic commit retains the completed
 artifact; it does not authorize deleting a concurrent replacement.</p>
 <h2 id="shared-semantic-and-privacy-evidence">Shared semantic and privacy evidence<a class="headerlink" href="#shared-semantic-and-privacy-evidence" title="Permanent link">&para;</a></h2>

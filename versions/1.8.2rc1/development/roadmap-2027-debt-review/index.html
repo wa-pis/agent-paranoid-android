@@ -210,7 +210,7 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Release candidate / not stable</strong> · Package 1.8.2rc1
   <br>Package source a05609d476872f9cd2f40a85863e0317792df1f1
-  <br>Documentation 84e733aae292dcb3ebb9b32b92fe9667bc8f9a73
+  <br>Documentation 73c6a7b189322cae7c5a74330139b7ac840d2ac3
   <br><a href="../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
 </aside>
 
@@ -880,6 +880,15 @@ exact-head review, merged checks and five preserved source files. The
 <code>safe-mcp-workflow</code> baseline now contains the complete amended requirement:
 five existing scenarios and one new scenario for expiry between categories.
 Legacy profile normalization and hard preemption were outside this change.</p>
+<h2 id="2026-12-18-next-p2-legacy-mcp-profile-normalization-deadlines">2026-12-18: next P2 — legacy MCP profile normalization deadlines<a class="headerlink" href="#2026-12-18-next-p2-legacy-mcp-profile-normalization-deadlines" title="Permanent link">&para;</a></h2>
+<p>On <code>494a4c54</code>, saved and inline strict MCP requests with fictional legacy
+<code>columns</code> profiles each started three more classifications after expiry in the
+first classifier. The outer checkpoint rejected the request, but only after
+normalization finished. The new
+<code>openspec/changes/bound-mcp-legacy-profile-normalization-deadlines</code> change checks the original
+invocation budget in the legacy metadata adapter and retains shape selection,
+privacy policy, output bytes on time and existing work accounting. Parsing and
+individual metadata operations remain cooperative.</p>
               
 </div>
 
