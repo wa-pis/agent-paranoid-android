@@ -210,7 +210,7 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Release candidate / not stable</strong> · Package 1.8.2rc1
   <br>Package source a05609d476872f9cd2f40a85863e0317792df1f1
-  <br>Documentation fa0bf893948087fe52b441114bc933e384570544
+  <br>Documentation 2e6b067b1f4134335f393e9f1d70b99f088f74d5
   <br><a href="../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
 </aside>
 
@@ -897,6 +897,15 @@ passed on signed merge <code>73c6a7b189322cae7c5a74330139b7ac840d2ac3</code>.</p
 merged checks and five byte-preserved source files. The complete requirement
 and two scenarios are added to <code>safe-mcp-workflow</code>; the current inventory
 returns to five active changes. This archive changes no runtime.</p>
+<h2 id="2026-12-19-next-p2-mcp-validation-report-deadlines">2026-12-19: next P2 — MCP validation report deadlines<a class="headerlink" href="#2026-12-19-next-p2-mcp-validation-report-deadlines" title="Permanent link">&para;</a></h2>
+<p>On <code>73c6a7b1</code>, strict MCP validation of a valid two-row fictional bundle
+returned success after the original request expired during response preparation,
+report serialization, or directory sync after report installation. Both
+file-producing cases left a report on disk.
+The <code>openspec/changes/bound-mcp-validation-report-deadlines</code> change checks the
+same request at existing validation boundaries, prepares the response before
+publication and passes the deadline into the atomic no-overwrite write. Timely
+report bytes, validation-engine limits and CLI behavior remain unchanged.</p>
               
 </div>
 
