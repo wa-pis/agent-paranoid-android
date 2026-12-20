@@ -767,6 +767,18 @@ same request at existing validation boundaries, prepares the response before
 publication and passes the deadline into the atomic no-overwrite write. Timely
 report bytes, validation-engine limits and CLI behavior remain unchanged.
 
+## 2026-12-20: MCP validation report deadlines baselined
+
+[PR #778](https://github.com/wa-pis/agent-paranoid-android/pull/778) retained the original request deadline through MCP
+validation, response preparation and optional report publication. All five
+push workflows passed on signed merge `2e6b067b1f4134335f393e9f1d70b99f088f74d5`.
+
+The [archive evidence](evidence/2027-mcp-validation-report-deadline-archive.json) records the exact-head review,
+merged checks and five byte-preserved source files. One complete requirement
+and four scenarios are added to `safe-mcp-workflow` alongside the existing
+manifest gate. The inventory returns to five active changes. This archive
+changes no runtime.
+
 ## 2026-12-20: next P2 — MCP Parquet profile finalization deadlines
 
 On `2e6b067b`, a strict MCP request with a fictional four-field Parquet file
