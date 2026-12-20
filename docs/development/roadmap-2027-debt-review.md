@@ -778,3 +778,13 @@ merged checks and five byte-preserved source files. One complete requirement
 and four scenarios are added to `safe-mcp-workflow` alongside the existing
 manifest gate. The inventory returns to five active changes. This archive
 changes no runtime.
+
+## 2026-12-20: next P2 — MCP Parquet profile finalization deadlines
+
+On `2e6b067b`, a strict MCP request with a fictional four-field Parquet file
+continued checking later names and fields or started serialization after its
+deadline. It eventually returned a deadline error without writing a profile.
+The `openspec/changes/bound-mcp-parquet-profile-finalization-deadlines` change checks the
+existing budget during post-adapter safety and before each publication phase.
+On-time profile bytes, disclosure rules and file limits stay the same.
+Parquet adapter row-group loops and native decoding remain separate work.

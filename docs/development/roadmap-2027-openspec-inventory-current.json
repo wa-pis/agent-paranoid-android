@@ -2,6 +2,21 @@
   "schema_version": 1,
   "changes": [
     {
+      "change": "bound-mcp-parquet-profile-finalization-deadlines",
+      "completed": 5,
+      "open_tasks": [
+        "Deliver through a reviewed PR and verify merged CI before archival."
+      ],
+      "missing_documents": [],
+      "spec_files": [
+        "specs/safe-mcp-workflow/spec.md"
+      ],
+      "evidence_files": [
+        "local-verification.md"
+      ],
+      "disposition": "open-work-or-evidence"
+    },
+    {
       "change": "bounded-profile-statistics",
       "completed": 10,
       "open_tasks": [
