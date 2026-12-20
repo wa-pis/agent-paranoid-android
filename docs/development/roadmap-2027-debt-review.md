@@ -766,3 +766,13 @@ The `openspec/changes/bound-mcp-validation-report-deadlines` change checks the
 same request at existing validation boundaries, prepares the response before
 publication and passes the deadline into the atomic no-overwrite write. Timely
 report bytes, validation-engine limits and CLI behavior remain unchanged.
+
+## 2026-12-20: next P2 — MCP Parquet profile finalization deadlines
+
+On `2e6b067b`, a strict MCP request with a fictional four-field Parquet file
+continued checking later names and fields or started serialization after its
+deadline. It eventually returned a deadline error without writing a profile.
+The `openspec/changes/bound-mcp-parquet-profile-finalization-deadlines` change checks the
+existing budget during post-adapter safety and before each publication phase.
+On-time profile bytes, disclosure rules and file limits stay the same.
+Parquet adapter row-group loops and native decoding remain separate work.

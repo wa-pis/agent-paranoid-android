@@ -97,6 +97,10 @@ The original request deadline applies at validation checkpoints and through
 report publication. Publication refuses an occupied destination and uses the
 writer's existing file identity checks when rolling back a failed write.
 
+`profile_parquet` keeps the request deadline while checking schema names and
+the completed profile, preparing its summary and writing the JSON artifact.
+If a phase finishes after expiry, the next checkpoint refuses the request.
+
 The generator **console entrypoint** injects a workspace and session owner and
 registers all 16 tools above. The module-level SDK object has only the 14 base
 tools; `common_transformation` and `configured_query_session` need explicit

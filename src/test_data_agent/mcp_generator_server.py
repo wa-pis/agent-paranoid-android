@@ -6,6 +6,7 @@ from test_data_agent.mcp_transformation_candidate import _mcp_transformation_bud
 import json
 import os
 import sys
+import itertools
 from collections.abc import Callable
 from dataclasses import replace
 from functools import partial
@@ -160,7 +161,6 @@ def profile_parquet(input_path: str, output_path: str, table_name: str | None = 
     )
     from test_data_agent.core.limits import max_local_profile_seconds
     from test_data_agent.core.privacy import infer_sensitive_value_type
-    from test_data_agent.io import write_dataset_profile_artifact
     from test_data_agent.io.path_policy import open_regular_file
     from test_data_agent.trino_work_budget import generation_budget_for_invocation
 
@@ -182,15 +182,19 @@ def profile_parquet(input_path: str, output_path: str, table_name: str | None = 
             "Install agent-paranoid-android[mcp,parquet] in the server environment."
         ) from None
     entity = profile.entities[0]
-    if any(infer_sensitive_value_type(name) for name in (entity.name, *(field.name for field in entity.fields))):
-        raise ValueError("Parquet schema names contain recognizable sensitive values")
-    assert_profile_safe(profile)
+    for name in itertools.chain((entity.name,), (field.name for field in entity.fields)):
+        budget.check("Parquet schema name safety")
+        detected = infer_sensitive_value_type(name)
+        budget.check("Parquet schema name safety")
+        if detected:
+            raise ValueError("Parquet schema names contain recognizable sensitive values")
+    assert_profile_safe(profile, budget=budget)
     summary = {
         "operation": "profile_parquet",
         "profile_path": profile_path,
         **profile_summary(profile),
     }
-    write_dataset_profile_artifact(profile, output, budget=budget, overwrite=False)
+    write_json_artifact(profile, output, budget=budget, overwrite=False)
     return summary
 
 
