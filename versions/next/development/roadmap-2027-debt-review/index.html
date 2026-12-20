@@ -210,7 +210,7 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Release candidate / not stable</strong> · Package 1.8.2rc1
   <br>Package source a05609d476872f9cd2f40a85863e0317792df1f1
-  <br>Documentation 2e6b067b1f4134335f393e9f1d70b99f088f74d5
+  <br>Documentation e22f81d097ecf3867adec48f971d934490aa3573
   <br><a href="../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
 </aside>
 
@@ -906,6 +906,15 @@ The <code>openspec/changes/bound-mcp-validation-report-deadlines</code> change c
 same request at existing validation boundaries, prepares the response before
 publication and passes the deadline into the atomic no-overwrite write. Timely
 report bytes, validation-engine limits and CLI behavior remain unchanged.</p>
+<h2 id="2026-12-20-mcp-validation-report-deadlines-baselined">2026-12-20: MCP validation report deadlines baselined<a class="headerlink" href="#2026-12-20-mcp-validation-report-deadlines-baselined" title="Permanent link">&para;</a></h2>
+<p><a href="https://github.com/wa-pis/agent-paranoid-android/pull/778">PR #778</a> retained the original request deadline through MCP
+validation, response preparation and optional report publication. All five
+push workflows passed on signed merge <code>2e6b067b1f4134335f393e9f1d70b99f088f74d5</code>.</p>
+<p>The <a href="../evidence/2027-mcp-validation-report-deadline-archive.json">archive evidence</a> records the exact-head review,
+merged checks and five byte-preserved source files. One complete requirement
+and four scenarios are added to <code>safe-mcp-workflow</code> alongside the existing
+manifest gate. The inventory returns to five active changes. This archive
+changes no runtime.</p>
               
 </div>
 
