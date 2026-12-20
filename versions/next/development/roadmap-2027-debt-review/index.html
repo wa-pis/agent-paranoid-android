@@ -210,7 +210,7 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Release candidate / not stable</strong> · Package 1.8.2rc1
   <br>Package source a05609d476872f9cd2f40a85863e0317792df1f1
-  <br>Documentation e22f81d097ecf3867adec48f971d934490aa3573
+  <br>Documentation 0cacc7dab9df3ae8301fb9d55f041523bdf3beee
   <br><a href="../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
 </aside>
 
@@ -915,6 +915,14 @@ merged checks and five byte-preserved source files. One complete requirement
 and four scenarios are added to <code>safe-mcp-workflow</code> alongside the existing
 manifest gate. The inventory returns to five active changes. This archive
 changes no runtime.</p>
+<h2 id="2026-12-20-next-p2-mcp-parquet-profile-finalization-deadlines">2026-12-20: next P2 — MCP Parquet profile finalization deadlines<a class="headerlink" href="#2026-12-20-next-p2-mcp-parquet-profile-finalization-deadlines" title="Permanent link">&para;</a></h2>
+<p>On <code>2e6b067b</code>, a strict MCP request with a fictional four-field Parquet file
+continued checking later names and fields or started serialization after its
+deadline. It eventually returned a deadline error without writing a profile.
+The <code>openspec/changes/bound-mcp-parquet-profile-finalization-deadlines</code> change checks the
+existing budget during post-adapter safety and before each publication phase.
+On-time profile bytes, disclosure rules and file limits stay the same.
+Parquet adapter row-group loops and native decoding remain separate work.</p>
               
 </div>
 

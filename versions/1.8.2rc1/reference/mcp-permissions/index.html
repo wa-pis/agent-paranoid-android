@@ -210,7 +210,7 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Release candidate / not stable</strong> · Package 1.8.2rc1
   <br>Package source a05609d476872f9cd2f40a85863e0317792df1f1
-  <br>Documentation e22f81d097ecf3867adec48f971d934490aa3573
+  <br>Documentation 0cacc7dab9df3ae8301fb9d55f041523bdf3beee
   <br><a href="../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
 </aside>
 
@@ -454,6 +454,9 @@ including otherwise read-only tools.</p>
 The original request deadline applies at validation checkpoints and through
 report publication. Publication refuses an occupied destination and uses the
 writer's existing file identity checks when rolling back a failed write.</p>
+<p><code>profile_parquet</code> keeps the request deadline while checking schema names and
+the completed profile, preparing its summary and writing the JSON artifact.
+If a phase finishes after expiry, the next checkpoint refuses the request.</p>
 <p>The generator <strong>console entrypoint</strong> injects a workspace and session owner and
 registers all 16 tools above. The module-level SDK object has only the 14 base
 tools; <code>common_transformation</code> and <code>configured_query_session</code> need explicit
