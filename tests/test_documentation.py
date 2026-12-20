@@ -497,7 +497,6 @@ def test_completed_openspec_changes_are_archived_and_baselined() -> None:
         "trino-authenticated-profiling", "bounded-profile-statistics",
         "port-local-improvements-1-7-1",
         "project-evidence-and-onboarding",
-        "bound-mcp-validation-report-deadlines",
     } == active
 
     for change_id, capability in (
@@ -2126,9 +2125,16 @@ def test_archived_inference_planner_deadline_retains_body_and_source_bytes() -> 
             "Legacy Profile Normalization Shares the MCP Inference Deadline",
             2,
         ),
+        (
+            "2026-12-20-bound-mcp-validation-report-deadlines",
+            "mcp-validation-report-deadline",
+            "ADDED",
+            "MCP Validation Report Publication Shares the Request Deadline",
+            4,
+        ),
     ],
 )
-def test_archived_mcp_inference_deadlines_retain_bodies_and_source_bytes(
+def test_archived_mcp_deadlines_retain_bodies_and_source_bytes(
     archive_name: str, evidence_name: str, operation: str, requirement: str, scenarios: int,
 ) -> None:
     import hashlib
