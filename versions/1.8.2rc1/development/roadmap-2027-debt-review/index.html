@@ -210,7 +210,7 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Release candidate / not stable</strong> · Package 1.8.2rc1
   <br>Package source a05609d476872f9cd2f40a85863e0317792df1f1
-  <br>Documentation 68d6915366dc8187237312c8b67325f1da90ae3d
+  <br>Documentation a75111c537ed8d07ac3897ba4054ba96cf52af03
   <br><a href="../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
 </aside>
 
@@ -932,6 +932,21 @@ reviewed head, merge checks and five preserved source files. One requirement
 and three scenarios are now in <code>safe-mcp-workflow</code>. The current inventory
 returns to five active changes. Reading and decoding inside the Parquet
 adapter remain separate from this finalization contract.</p>
+<h2 id="2026-12-21-next-p2-parquet-row-group-read-deadlines">2026-12-21: next P2 — Parquet row-group read deadlines<a class="headerlink" href="#2026-12-21-next-p2-parquet-row-group-read-deadlines" title="Permanent link">&para;</a></h2>
+<p>On <code>0cacc7dab</code>, fictional Parquet probes found that a late Arrow iterator
+advance can decode another batch and that footer-size and null-statistics
+walks can visit later groups after expiry. Requests that expired during
+the scan failed without publishing a profile.
+The proposal in <code>openspec/changes/bound-parquet-row-group-read-deadlines</code> defines where the shared
+profiler shall check the original local and captured MCP deadlines before
+admitting more work. This is separate from MCP publication after profiling
+and from the standalone Parquet validation reader.</p>
+<p>The local implementation now checks the same budget before selecting the
+next group and before and after each Arrow batch advance, including
+exhaustion. It also checks the footer size and null-statistics walks.
+The OpenSpec verification records parity for timely inputs and the added
+cost of reading many tiny groups. The change remains active until reviewed
+delivery and baseline reconciliation.</p>
               
 </div>
 

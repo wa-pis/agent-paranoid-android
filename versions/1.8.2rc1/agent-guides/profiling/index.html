@@ -210,7 +210,7 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Historical / maintainer material</strong> · Package 1.8.2rc1
   <br>Package source a05609d476872f9cd2f40a85863e0317792df1f1
-  <br>Documentation 68d6915366dc8187237312c8b67325f1da90ae3d
+  <br>Documentation a75111c537ed8d07ac3897ba4054ba96cf52af03
   <br><a href="../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
 </aside>
 
@@ -419,7 +419,16 @@ and field finalization steps, not only between rows and files.</p>
 <p>Exact local categories inspect integer values as decimal text for sensitive content, while retaining permitted small integers and booleans in their original types. Rejections do not include source values.</p>
 <p>Dataset validation reads Parquet in256-row batches. Actual batch bytes and retained Arrow dictionary logical expansion share the configured <code>TEST_DATA_AGENT_MAX_PARQUET_EXPANDED_BYTES</code> allowance across Parquet entities; metadata page sizes are only an early gate. Rows and scalar leaf cells are cumulative across CSV, JSON and Parquet. Nested Parquet values obey cell/depth limits, and string character/binary byte lengths are checked before batch conversion to Python rows. Dictionary accounting includes retained storage plus logical expansion and is conservative. Arrow must decode one batch before these checks: native decoder peak RSS, page/dictionary allocations and Python object overhead are not bounded by this payload allowance. No partial dataset is returned on rejection.</p>
 <p>Single-file CSV profiling carries an explicit budget through preflight, row/cell inspection and column finalization. Its default local deadline uses <code>TEST_DATA_AGENT_MAX_LOCAL_PROFILE_SECONDS</code>; an inherited MCP request deadline is checked at the same checkpoints. Profile serialization, temporary-file flush/fsync and post-replacement directory fsync are covered. Expiry restores an existing output through a same-directory rollback link, or removes a newly published output; temporary files/links are cleaned and a typed invocation-limit failure is returned. Concurrent replacement fails without overwriting the other writer. CSV row-digest profiling and generation retain the inherited request deadline through staged single-entity publication; expiry during replacements uses the existing rollback path. Checks are cooperative boundaries, not preemption of an active parser or filesystem operation.</p>
-<p>Parquet metadata adapters now share the same pre-conversion Arrow leaf/depth/size and cumulative cell/decoded-byte checks as dataset readers. Bounded composites remain conservatively sensitive; limits fail before nested Python conversion. Native batch decode still precedes inspection and is not a peak-RSS guarantee.</p>
+<p>Parquet profiling shares the dataset reader's Arrow leaf, depth, and size
+checks and cumulative cell and decoded-byte limits before Python conversion.
+Bounded composites remain conservatively sensitive. The profiler uses one
+local budget and any captured MCP request deadline through footer size checks,
+null-statistics checks, and payload reads. It disables Arrow prebuffering,
+selects one row group at a time, and checks before each advance of the
+256-row iterator and after it returns, including on exhaustion. The profiler
+discards a late batch without inspecting it and returns no partial profile.
+These checks cannot interrupt a native operation already running or bound OS
+read-ahead or native decoder peak RSS.</p>
 <p>Folder formula, temporal, conditional, aggregate and relationship mining share one cumulative inference-evaluation allowance, using <code>TEST_DATA_AGENT_MAX_BUSINESS_RULE_EVALUATIONS</code> (default5,000,000). Candidate work and row comparisons are charged inside loops. Existing local and captured MCP deadlines are checked there; exhaustion returns no trusted profile/cache. Public mining helpers accept an optional explicit <code>LocalProfileBudget</code> and preserve their normal candidate ordering and confidence semantics.</p>
 <p>Transformation CSV output rejects formula-capable string cells and headers
 before publication instead of modifying exact replacement text. Valid numeric
