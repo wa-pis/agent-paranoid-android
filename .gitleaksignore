@@ -17,3 +17,10 @@ b9703784ee5c30a2e6964045a000b1fe2ca47a39:openspec/changes/port-local-improvement
 # Verified SHA-256 of tracked trino_auth.py in immutable smoke source inventories.
 972ff801a5473692237acbfd033837a462e5c33f:docs/development/evidence/2027-smoke-relational.json:generic-api-key:187
 972ff801a5473692237acbfd033837a462e5c33f:docs/development/evidence/2027-smoke-csv.json:generic-api-key:194
+
+# Verified copies of the tracked trino_auth.py SHA-256 in the 1.8.2rc1 and next docs.
+# Only the four immutable gh-pages fingerprints from the scheduled history scan.
+4943216fb6a4167ce3a28616e8a2999629e34aa1:versions/1.8.2rc1/development/evidence/2027-smoke-csv.json:generic-api-key:194
+4943216fb6a4167ce3a28616e8a2999629e34aa1:versions/1.8.2rc1/development/evidence/2027-smoke-relational.json:generic-api-key:187
+4943216fb6a4167ce3a28616e8a2999629e34aa1:versions/next/development/evidence/2027-smoke-csv.json:generic-api-key:194
+4943216fb6a4167ce3a28616e8a2999629e34aa1:versions/next/development/evidence/2027-smoke-relational.json:generic-api-key:187
