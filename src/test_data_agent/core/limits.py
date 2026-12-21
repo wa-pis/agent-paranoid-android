@@ -386,17 +386,38 @@ def enforce_business_rule_evaluations(count: int) -> None:
 
 def enforce_parquet_metadata_limits(
     metadata: Any, *, label: str, prior_expanded_bytes: int = 0,
+    check_deadline: Callable[[str], None] | None = None,
 ) -> int:
+    stage = "Parquet expanded-size metadata"
+    if check_deadline is not None:
+        check_deadline(stage)
     if metadata is None:
         raise InputLimitError(f"{label} metadata is required")
-    enforce_input_row_count(int(metadata.num_rows), label=label)
-    enforce_input_column_count(int(metadata.num_columns), label=label)
-    enforce_input_cell_count(int(metadata.num_rows) * int(metadata.num_columns), label=label)
-    expanded_size = prior_expanded_bytes + sum(
-        int(metadata.row_group(row_group).column(column).total_uncompressed_size)
-        for row_group in range(metadata.num_row_groups)
-        for column in range(metadata.num_columns)
-    )
+    rows = int(metadata.num_rows)
+    if check_deadline is not None:
+        check_deadline(stage)
+    enforce_input_row_count(rows, label=label)
+    columns = int(metadata.num_columns)
+    if check_deadline is not None:
+        check_deadline(stage)
+    enforce_input_column_count(columns, label=label)
+    enforce_input_cell_count(rows * columns, label=label)
+    expanded_size = prior_expanded_bytes
+    group_count = metadata.num_row_groups
+    if columns:
+        for index in range(group_count):
+            if check_deadline is not None:
+                check_deadline(stage)
+            group = metadata.row_group(index)
+            for column_index in range(columns):
+                if check_deadline is not None:
+                    check_deadline(stage)
+                column = group.column(column_index)
+                if check_deadline is not None:
+                    check_deadline(stage)
+                expanded_size += int(column.total_uncompressed_size)
+    if check_deadline is not None:
+        check_deadline(stage)
     expanded_limit = max_parquet_expanded_bytes()
     if expanded_size > expanded_limit:
         raise InputLimitError(f"{label} expanded size must be <= {expanded_limit} bytes")

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Iterator
 from dataclasses import dataclass, field
 import hashlib
 import math
@@ -78,15 +79,20 @@ def parquet_file_to_dataset_profile(
         if size > max_total_input_bytes():
             raise InputLimitError("Parquet input exceeds the total input byte limit")
     budget.check_deadline("Parquet input preflight")
-    parquet_file = pq.ParquetFile(path if source is None else source)
-    enforce_parquet_metadata_limits(parquet_file.metadata, label=f"Parquet {path.name!r}")
+    parquet_file = pq.ParquetFile(path if source is None else source, pre_buffer=False)
+    budget.check_deadline("Parquet expanded-size metadata")
+    metadata = parquet_file.metadata
+    enforce_parquet_metadata_limits(
+        metadata, label=f"Parquet {path.name!r}", check_deadline=budget.check_deadline,
+    )
     arrow_schema = parquet_file.schema_arrow
-    row_count = parquet_file.metadata.num_rows if parquet_file.metadata is not None else 0
+    budget.check_deadline("Parquet field metadata")
+    row_count = metadata.num_rows
     evidence = _inspect_parquet_columns(parquet_file, budget=budget)
     columns = []
     for index, arrow_field in enumerate(arrow_schema):
         budget.check_deadline("Parquet field metadata")
-        null_count = _parquet_null_count(parquet_file.metadata, index, arrow_field.name)
+        null_count = _parquet_null_count(metadata, index, arrow_field.name, budget=budget)
         scalar_type = _scalar_arrow_type(arrow_field.type)
         data_type = _csv_data_type_from_arrow(scalar_type)
         columns.append(CSVColumnProfile(
@@ -139,17 +145,35 @@ class _ParquetColumnEvidence:
     unknown: bool = False
 
 
+def _iter_profile_batches(parquet_file: Any, budget: LocalProfileBudget) -> Iterator[Any]:
+    stage = "Parquet row-group read"
+    budget.check_deadline(stage)
+    for index in range(parquet_file.num_row_groups):
+        budget.check_deadline(stage)
+        # One iterator over the whole file can decode multiple groups in a single advance.
+        batches = iter(parquet_file.iter_batches(batch_size=256, row_groups=[index]))
+        while True:
+            budget.check_deadline(stage)
+            batch = next(batches, None)
+            budget.check_deadline(stage)
+            if batch is None:
+                break
+            yield batch
+    budget.check_deadline(stage)
+
+
 def _inspect_parquet_columns(
     parquet_file: Any, *, budget: LocalProfileBudget | None = None,
 ) -> list[_ParquetColumnEvidence]:
     """One bounded scan retains sensitivity and capped, private scalar digests."""
-    observations = [_ParquetColumnEvidence(infer_sensitive_from_name(item.name))
-                    for item in parquet_file.schema_arrow]
     budget = budget or LocalProfileBudget()
+    budget.check_deadline("Parquet sensitivity inspection")
+    schema = parquet_file.schema_arrow
+    budget.check_deadline("Parquet sensitivity inspection")
+    observations = [_ParquetColumnEvidence(infer_sensitive_from_name(item.name)) for item in schema]
     expanded = 0
     total_cells = 0
-    for batch in parquet_file.iter_batches(batch_size=256):
-        budget.check_deadline("Parquet sensitivity inspection")
+    for batch in _iter_profile_batches(parquet_file, budget):
         expanded, total_cells = inspect_parquet_batch(
             batch, decoded_bytes=expanded, total_cells=total_cells,
             check_deadline=budget.check_deadline,
@@ -191,24 +215,45 @@ def _observe_distinct(evidence: _ParquetColumnEvidence, value: Any) -> None:
         evidence.overflow = True
 
 
-def _parquet_null_count(metadata: Any, index: int, field_name: str) -> int | None:
+def _parquet_null_count(
+    metadata: Any, index: int, field_name: str, *, budget: LocalProfileBudget | None = None,
+) -> int | None:
     """Use only complete, consistent flat-column row-group statistics."""
-    if metadata is None or index >= metadata.num_columns:
+    check = (budget or LocalProfileBudget()).check_deadline
+    stage = "Parquet null statistics"
+    check(stage)
+    missing = metadata is None or index >= metadata.num_columns
+    check(stage)
+    if missing:
         return None
     total = 0
     rows = 0
     for row_group_index in range(metadata.num_row_groups):
+        check(stage)
         row_group = metadata.row_group(row_group_index)
-        rows += row_group.num_rows
+        check(stage)
+        group_rows = row_group.num_rows
+        check(stage)
         column = row_group.column(index)
+        check(stage)
         stats = column.statistics
-        if column.path_in_schema != field_name or stats is None or not stats.has_null_count:
+        check(stage)
+        matches = column.path_in_schema == field_name
+        check(stage)
+        available = matches and stats is not None and stats.has_null_count
+        check(stage)
+        if not available:
             return None
         count = stats.null_count
-        if type(count) is not int or count < 0 or count > row_group.num_rows:
+        check(stage)
+        if type(count) is not int or count < 0 or count > group_rows:
             return None
+        rows += group_rows
         total += count
-    return total if rows == metadata.num_rows and total <= rows else None
+    check(stage)
+    complete = rows == metadata.num_rows
+    check(stage)
+    return total if complete and total <= rows else None
 
 
 def _scalar_arrow_type(arrow_type: Any) -> Any:

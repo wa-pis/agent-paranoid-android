@@ -800,3 +800,21 @@ reviewed head, merge checks and five preserved source files. One requirement
 and three scenarios are now in `safe-mcp-workflow`. The current inventory
 returns to five active changes. Reading and decoding inside the Parquet
 adapter remain separate from this finalization contract.
+
+## 2026-12-21: next P2 — Parquet row-group read deadlines
+
+On `0cacc7dab`, fictional Parquet probes found that a late Arrow iterator
+advance can decode another batch and that footer-size and null-statistics
+walks can visit later groups after expiry. Requests that expired during
+the scan failed without publishing a profile.
+The proposal in `openspec/changes/bound-parquet-row-group-read-deadlines` defines where the shared
+profiler shall check the original local and captured MCP deadlines before
+admitting more work. This is separate from MCP publication after profiling
+and from the standalone Parquet validation reader.
+
+The local implementation now checks the same budget before selecting the
+next group and before and after each Arrow batch advance, including
+exhaustion. It also checks the footer size and null-statistics walks.
+The OpenSpec verification records parity for timely inputs and the added
+cost of reading many tiny groups. The change remains active until reviewed
+delivery and baseline reconciliation.
