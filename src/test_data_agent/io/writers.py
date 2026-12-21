@@ -24,6 +24,7 @@ from test_data_agent.core.decimal_units import decimal_from_units, decimal_to_te
 from test_data_agent.core.distribution import DecimalRangeDistribution
 from test_data_agent.core.field import FieldSpec, FieldType
 from test_data_agent.core.limits import (
+    DeadlineBudget,
     GenerationBudget,
     enforce_output_folder_size,
     enforce_output_payload_size,
@@ -366,7 +367,7 @@ def safe_entity_artifact_path(output_folder: Path, entity_name: str, suffix: str
 
 
 def write_bounded_text(
-    text: str, output: Path, *, budget: GenerationBudget | None = None, overwrite: bool = True,
+    text: str, output: Path, *, budget: DeadlineBudget | None = None, overwrite: bool = True,
 ) -> None:
     payload = text.encode("utf-8")
     enforce_output_payload_size(len(payload), label=f"output file {output.name!r}")

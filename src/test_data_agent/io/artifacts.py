@@ -17,7 +17,7 @@ from faker.config import DEFAULT_LOCALE
 
 from test_data_agent.core.dataset import DatasetProfile, DatasetSpec
 from test_data_agent.core.fingerprints import model_fingerprint
-from test_data_agent.core.limits import GenerationBudget, max_input_file_bytes, max_output_bytes
+from test_data_agent.core.limits import DeadlineBudget, GenerationBudget, max_input_file_bytes, max_output_bytes
 from test_data_agent.core.settings import GenerationMode, OutputFormat, ValidationSettings
 from test_data_agent.io.writers import (
     dataset_spec_to_json,
@@ -103,7 +103,7 @@ class GenerationManifest(BaseModel):
 
 
 def write_json_artifact(
-    payload: Any, output: Path, *, budget: GenerationBudget | None = None, overwrite: bool = True,
+    payload: Any, output: Path, *, budget: DeadlineBudget | None = None, overwrite: bool = True,
 ) -> None:
     if budget is not None:
         budget.check("JSON artifact serialization")

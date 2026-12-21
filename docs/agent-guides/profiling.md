@@ -243,6 +243,13 @@ discards a late batch without inspecting it and returns no partial profile.
 These checks cannot interrupt a native operation already running or bound OS
 read-ahead or native decoder peak RSS.
 
+CLI `profile-parquet` carries the same local deadline from preflight through
+the completed profile's safety checks, JSON serialization, and file sync.
+If it expires during atomic publication, the CLI removes its newly installed
+profile or restores the previous one when the output still belongs to that
+publication. `--overwrite` is required at commit as well as preflight.
+On success the CLI reports the profile summary without reopening the file.
+
 Folder formula, temporal, conditional, aggregate and relationship mining share one cumulative inference-evaluation allowance, using `TEST_DATA_AGENT_MAX_BUSINESS_RULE_EVALUATIONS` (default5,000,000). Candidate work and row comparisons are charged inside loops. Existing local and captured MCP deadlines are checked there; exhaustion returns no trusted profile/cache. Public mining helpers accept an optional explicit `LocalProfileBudget` and preserve their normal candidate ordering and confidence semantics.
 
 Transformation CSV output rejects formula-capable string cells and headers

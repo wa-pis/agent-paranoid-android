@@ -9,6 +9,9 @@ All notable changes to this project are documented here.
 - Stop Parquet profiling when its local or MCP deadline expires before
   another row-group or batch read. Late batches and footer statistics
   are discarded; no partial profile is published.
+- Apply the same profiling deadline through CLI `profile-parquet` safety
+  checks and file publication. Expired runs leave no new profile and restore
+  the previous profile if the CLI has just replaced it.
 - Reject expired profile-to-spec inference before the next phase or atomic
   publication using the original invocation budget. MCP publication also
   preserves destinations created concurrently after preflight.

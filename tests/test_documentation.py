@@ -497,6 +497,7 @@ def test_completed_openspec_changes_are_archived_and_baselined() -> None:
         "bound-parquet-row-group-read-deadlines",
         "trino-authenticated-profiling", "bounded-profile-statistics",
         "port-local-improvements-1-7-1",
+        "bound-cli-parquet-profile-finalization-deadlines",
         "project-evidence-and-onboarding",
     } == active
 

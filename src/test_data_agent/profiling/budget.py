@@ -1,4 +1,4 @@
-"""Typed work limits for one local CSV-folder profile."""
+"""Typed work limits for one local profile."""
 
 from __future__ import annotations
 
@@ -102,6 +102,9 @@ class LocalProfileBudget:
         self._sample_rows = 0
         self._input_cells = 0
         self._inference_evaluations = 0
+
+    def check(self, stage: str) -> None:
+        self.check_deadline(stage)
 
     def check_deadline(self, stage: str) -> None:
         if self._request_budget is not None:

@@ -2,6 +2,21 @@
   "schema_version": 1,
   "changes": [
     {
+      "change": "bound-cli-parquet-profile-finalization-deadlines",
+      "completed": 7,
+      "open_tasks": [
+        "Confirm reviewed delivery and baseline reconciliation."
+      ],
+      "missing_documents": [],
+      "spec_files": [
+        "specs/safe-csv-profiling/spec.md"
+      ],
+      "evidence_files": [
+        "verification.md"
+      ],
+      "disposition": "open-work-or-evidence"
+    },
+    {
       "change": "bound-parquet-row-group-read-deadlines",
       "completed": 8,
       "open_tasks": [

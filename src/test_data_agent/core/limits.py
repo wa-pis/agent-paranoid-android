@@ -7,7 +7,7 @@ import shutil
 import time
 from collections.abc import Iterable, Iterator
 from pathlib import Path
-from typing import Any, Callable, TypeVar
+from typing import Any, Callable, Protocol, TypeVar
 
 
 MAX_GENERATION_COUNT_ENV = "TEST_DATA_AGENT_MAX_GENERATION_COUNT"
@@ -65,6 +65,12 @@ class GenerationLimitError(ValueError):
 
 
 _RuleItem = TypeVar("_RuleItem")
+
+
+class DeadlineBudget(Protocol):
+    """The cooperative check needed by safety scans and publication."""
+
+    def check(self, stage: str, /) -> None: ...
 
 
 class GenerationBudget:

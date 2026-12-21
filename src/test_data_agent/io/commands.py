@@ -44,6 +44,7 @@ from test_data_agent.io.workflows import (
     write_csv_profile_artifact,
 )
 from test_data_agent.profiling import profile_example_folder
+from test_data_agent.profiling.budget import LocalProfileBudget
 from test_data_agent.postgres_client import PostgresClient, PostgresClientError
 from test_data_agent.postgres_config import PostgresConfig
 from test_data_agent.postgres_profiler import PostgresProfileError, dataset_profile_from_postgres
@@ -368,13 +369,16 @@ def profile_parquet_command(args: argparse.Namespace) -> int:
     from test_data_agent.adapters.parquet_dataset import parquet_file_to_dataset_profile
     from test_data_agent.safety import assert_profile_safe
 
+    budget = LocalProfileBudget()
+    budget.check_deadline("Parquet CLI preflight")
+    overwrite = getattr(args, "overwrite", False)
     ensure_paths_distinct(args.input, args.output)
     require_output_suffix(args.output, {".json"}, "profile output")
-    ensure_file_output_available(args.output, overwrite=getattr(args, "overwrite", False))
-    profile = parquet_file_to_dataset_profile(args.input, table_name=args.table)
-    assert_profile_safe(profile)
-    write_dataset_profile_artifact(profile, args.output)
-    write_profile_summary(args.output)
+    ensure_file_output_available(args.output, overwrite=overwrite)
+    profile = parquet_file_to_dataset_profile(args.input, table_name=args.table, budget=budget)
+    assert_profile_safe(profile, budget=budget)
+    write_json_artifact(profile, args.output, budget=budget, overwrite=overwrite)
+    _print_profile_summary(args.output, profile.source_type, len(profile.entities))
     return 0
 
 
@@ -626,10 +630,12 @@ def write_profile_summary(profile_path: Path) -> None:
             file=sys.stderr,
         )
         return
-    entity_count = len(profile.get("entities", []))
-    source_type = profile.get("source_type", "profile")
+    _print_profile_summary(profile_path, str(profile.get("source_type", "profile")), len(profile.get("entities", [])))
+
+
+def _print_profile_summary(profile_path: Path, source_type: str, entity_count: int) -> None:
     print(
-        f"Wrote safe {display_untrusted_text(str(source_type))} profile: "
+        f"Wrote safe {display_untrusted_text(source_type)} profile: "
         f"{display_untrusted_text(str(profile_path), limit=240)} "
         f"({entity_count} entities)",
         file=sys.stderr,
