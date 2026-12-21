@@ -788,3 +788,15 @@ The `openspec/changes/bound-mcp-parquet-profile-finalization-deadlines` change c
 existing budget during post-adapter safety and before each publication phase.
 On-time profile bytes, disclosure rules and file limits stay the same.
 Parquet adapter row-group loops and native decoding remain separate work.
+
+## 2026-12-21: MCP Parquet profile finalization deadlines baselined
+
+[PR #780](https://github.com/wa-pis/agent-paranoid-android/pull/780) carries the original MCP request deadline
+through schema-name checks, completed-profile safety and publication. All
+five push workflows passed on signed merge `0cacc7dab9df3ae8301fb9d55f041523bdf3beee`.
+
+The [archive evidence](evidence/2027-mcp-parquet-profile-finalization-deadline-archive.json) records the exact
+reviewed head, merge checks and five preserved source files. One requirement
+and three scenarios are now in `safe-mcp-workflow`. The current inventory
+returns to five active changes. Reading and decoding inside the Parquet
+adapter remain separate from this finalization contract.
