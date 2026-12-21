@@ -494,7 +494,6 @@ def test_completed_openspec_changes_are_archived_and_baselined() -> None:
     assert {
         "_template",
         "external-feedback-1-6",
-        "bound-parquet-row-group-read-deadlines",
         "trino-authenticated-profiling", "bounded-profile-statistics",
         "port-local-improvements-1-7-1",
         "project-evidence-and-onboarding",
@@ -2110,7 +2109,7 @@ def test_archived_inference_planner_deadline_retains_body_and_source_bytes() -> 
 
 
 @pytest.mark.parametrize(
-    ("archive_name", "evidence_name", "operation", "requirement", "scenarios"),
+    ("archive_name", "evidence_name", "operation", "requirement", "scenarios", "capability", "verification"),
     [
         (
             "2026-12-18-bound-mcp-inference-profile-input-deadlines",
@@ -2118,6 +2117,8 @@ def test_archived_inference_planner_deadline_retains_body_and_source_bytes() -> 
             "MODIFIED",
             "Inferred Specification Publication Shares Its Invocation Deadline",
             6,
+            "safe-mcp-workflow",
+            "local-verification.md",
         ),
         (
             "2026-12-19-bound-mcp-legacy-profile-normalization-deadlines",
@@ -2125,6 +2126,8 @@ def test_archived_inference_planner_deadline_retains_body_and_source_bytes() -> 
             "ADDED",
             "Legacy Profile Normalization Shares the MCP Inference Deadline",
             2,
+            "safe-mcp-workflow",
+            "local-verification.md",
         ),
         (
             "2026-12-20-bound-mcp-validation-report-deadlines",
@@ -2132,6 +2135,8 @@ def test_archived_inference_planner_deadline_retains_body_and_source_bytes() -> 
             "ADDED",
             "MCP Validation Report Publication Shares the Request Deadline",
             4,
+            "safe-mcp-workflow",
+            "local-verification.md",
         ),
         (
             "2026-12-21-bound-mcp-parquet-profile-finalization-deadlines",
@@ -2139,29 +2144,45 @@ def test_archived_inference_planner_deadline_retains_body_and_source_bytes() -> 
             "ADDED",
             "MCP Parquet Profile Finalization Shares Its Invocation Deadline",
             3,
+            "safe-mcp-workflow",
+            "local-verification.md",
+        ),
+        (
+            "2026-12-21-bound-parquet-row-group-read-deadlines",
+            "parquet-row-group-read-deadline",
+            "ADDED",
+            "Parquet Profiling Checks Its Deadline Before Row-Group and Batch Reads",
+            4,
+            "safe-csv-profiling",
+            "verification.md",
         ),
     ],
 )
-def test_archived_mcp_deadlines_retain_bodies_and_source_bytes(
+def test_archived_deadlines_retain_bodies_and_source_bytes(
     archive_name: str, evidence_name: str, operation: str, requirement: str, scenarios: int,
+    capability: str, verification: str,
 ) -> None:
     import hashlib
 
     archive = ROOT / "openspec/changes/archive" / archive_name
     manifest_path = ROOT / "docs/development/evidence" / f"2027-{evidence_name}-archive.json"
     manifest = json.loads(manifest_path.read_text())
-    expected = {"proposal.md", "design.md", "tasks.md", "local-verification.md", "specs/safe-mcp-workflow/spec.md"}
+    expected = {"proposal.md", "design.md", "tasks.md", verification, f"specs/{capability}/spec.md"}
     files = manifest["files"]
     assert len(files) == len(expected)
     assert {entry["archive_path"] for entry in files} == {
         (archive / name).relative_to(ROOT).as_posix() for name in expected
     }
     for entry in files:
+        archived = ROOT / entry["archive_path"]
+        source = Path("openspec/changes") / archive_name[11:] / archived.relative_to(archive)
+        assert entry["previous_path"] == source.as_posix()
+        assert not (ROOT / source).exists()
         assert hashlib.sha256((ROOT / entry["archive_path"]).read_bytes()).hexdigest() == entry["sha256"]
 
     integration = manifest["integrated_requirement"]
-    delta = archive / "specs/safe-mcp-workflow/spec.md"
-    baseline = ROOT / "openspec/specs/safe-mcp-workflow/spec.md"
+    delta = archive / f"specs/{capability}/spec.md"
+    baseline = ROOT / f"openspec/specs/{capability}/spec.md"
     assert integration["archive_path"] == delta.relative_to(ROOT).as_posix()
     assert integration["baseline_path"] == baseline.relative_to(ROOT).as_posix()
     body = delta.read_text().split(f"## {operation} Requirements\n\n", 1)[1].strip()
