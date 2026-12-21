@@ -494,6 +494,7 @@ def test_completed_openspec_changes_are_archived_and_baselined() -> None:
     assert {
         "_template",
         "external-feedback-1-6",
+        "bound-parquet-row-group-read-deadlines",
         "trino-authenticated-profiling", "bounded-profile-statistics",
         "port-local-improvements-1-7-1",
         "project-evidence-and-onboarding",

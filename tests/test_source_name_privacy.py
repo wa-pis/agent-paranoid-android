@@ -120,10 +120,11 @@ def test_parquet_name_protection_retains_bounded_release_inspection(
     original = pq.ParquetFile.iter_batches
     calls: list[int] = []
 
-    def bounded_batches(parquet: Any, *, batch_size: int) -> Any:
+    def bounded_batches(parquet: Any, *, batch_size: int, row_groups: list[int]) -> Any:
         calls.append(batch_size)
         assert batch_size == 256
-        return original(parquet, batch_size=batch_size)
+        assert row_groups == [0]
+        return original(parquet, batch_size=batch_size, row_groups=row_groups)
 
     monkeypatch.setattr(pq.ParquetFile, "iter_batches", bounded_batches)
 

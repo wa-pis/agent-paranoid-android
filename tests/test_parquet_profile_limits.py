@@ -23,7 +23,9 @@ def test_nested_cells_reject_before_python_conversion(monkeypatch) -> None:
         def as_py(self):
             pytest.fail("nested Python conversion occurred before rejection")
     batch = SimpleNamespace(nbytes=6, columns=[[Scalar()]])
-    source = SimpleNamespace(schema_arrow=pa.schema([("payload", scalar.type)]), iter_batches=lambda **_: [batch])
+    source = SimpleNamespace(
+        schema_arrow=pa.schema([("payload", scalar.type)]), num_row_groups=1, iter_batches=lambda **_: [batch],
+    )
     with pytest.raises(InputLimitError, match="cells"):
         _parquet_sensitive_columns(source)
 
@@ -61,6 +63,6 @@ def test_profile_charges_retained_dictionary_logical_expansion(monkeypatch):
     batch = pa.record_batch([array], names=["payload"])
     assert batch.nbytes < 32768
     monkeypatch.setenv("TEST_DATA_AGENT_MAX_PARQUET_EXPANDED_BYTES", "32768")
-    source = SimpleNamespace(schema_arrow=batch.schema, iter_batches=lambda **_: [batch])
+    source = SimpleNamespace(schema_arrow=batch.schema, num_row_groups=1, iter_batches=lambda **_: [batch])
     with pytest.raises(InputLimitError, match="decoded size"):
         _parquet_sensitive_columns(source)

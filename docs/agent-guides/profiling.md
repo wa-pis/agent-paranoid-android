@@ -232,7 +232,16 @@ Dataset validation reads Parquet in256-row batches. Actual batch bytes and retai
 
 Single-file CSV profiling carries an explicit budget through preflight, row/cell inspection and column finalization. Its default local deadline uses `TEST_DATA_AGENT_MAX_LOCAL_PROFILE_SECONDS`; an inherited MCP request deadline is checked at the same checkpoints. Profile serialization, temporary-file flush/fsync and post-replacement directory fsync are covered. Expiry restores an existing output through a same-directory rollback link, or removes a newly published output; temporary files/links are cleaned and a typed invocation-limit failure is returned. Concurrent replacement fails without overwriting the other writer. CSV row-digest profiling and generation retain the inherited request deadline through staged single-entity publication; expiry during replacements uses the existing rollback path. Checks are cooperative boundaries, not preemption of an active parser or filesystem operation.
 
-Parquet metadata adapters now share the same pre-conversion Arrow leaf/depth/size and cumulative cell/decoded-byte checks as dataset readers. Bounded composites remain conservatively sensitive; limits fail before nested Python conversion. Native batch decode still precedes inspection and is not a peak-RSS guarantee.
+Parquet profiling shares the dataset reader's Arrow leaf, depth, and size
+checks and cumulative cell and decoded-byte limits before Python conversion.
+Bounded composites remain conservatively sensitive. The profiler uses one
+local budget and any captured MCP request deadline through footer size checks,
+null-statistics checks, and payload reads. It disables Arrow prebuffering,
+selects one row group at a time, and checks before each advance of the
+256-row iterator and after it returns, including on exhaustion. The profiler
+discards a late batch without inspecting it and returns no partial profile.
+These checks cannot interrupt a native operation already running or bound OS
+read-ahead or native decoder peak RSS.
 
 Folder formula, temporal, conditional, aggregate and relationship mining share one cumulative inference-evaluation allowance, using `TEST_DATA_AGENT_MAX_BUSINESS_RULE_EVALUATIONS` (default5,000,000). Candidate work and row comparisons are charged inside loops. Existing local and captured MCP deadlines are checked there; exhaustion returns no trusted profile/cache. Public mining helpers accept an optional explicit `LocalProfileBudget` and preserve their normal candidate ordering and confidence semantics.
 

@@ -6,6 +6,9 @@ All notable changes to this project are documented here.
 
 ### Security
 
+- Stop Parquet profiling when its local or MCP deadline expires before
+  another row-group or batch read. Late batches and footer statistics
+  are discarded; no partial profile is published.
 - Reject expired profile-to-spec inference before the next phase or atomic
   publication using the original invocation budget. MCP publication also
   preserves destinations created concurrently after preflight.
