@@ -158,6 +158,14 @@ before validation receives the dataset, so neither interface writes a report.
 Timely behavior and cumulative input limits stay the same. These checks are
 separate from the validation engine and scalable bundle reader.
 
+Scalable Parquet revalidation uses the execution-policy deadline while
+opening the file, checking its schema, advancing Arrow batches and
+converting rows. The captured MCP request deadline still takes precedence.
+Checks at native boundaries reject late batches or exhaustion before
+validation can publish a report. Successful reports, the policy batch
+size and resource limits are unchanged. Manifest verification and
+validation report publication retain their separate contracts.
+
 Dataset specification safety scans on budgeted generation preflight, mandatory
 post-solve validation, validation reports, PostgreSQL rendering, scalable
 admission, tiled generation and streaming CSV share the original generation

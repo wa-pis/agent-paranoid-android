@@ -885,3 +885,17 @@ The [archive evidence](evidence/2027-parquet-validation-read-deadline-archive.js
 review, merged checks and five byte-preserved source files. One requirement
 and five scenarios are now in `artifact-contract`; the current inventory
 returns to five active changes. This archive changes no runtime behavior.
+
+## 2026-12-22: next P2 — scalable Parquet validation read deadlines
+
+On signed merge `dc4be07bf2550afe1d7c6c775c6cea8792b213e6`, the scalable bundle validator creates
+one execution-policy budget but checks it at the caller after a row
+arrives. The Parquet iterator can finish a late batch and convert it to
+Python rows before returning control.
+
+The `openspec/changes/bound-scalable-parquet-validation-read-deadlines` change checks the
+same deadline through Parquet file and schema admission, batch reads
+including exhaustion, and row conversion. MCP keeps its captured request
+deadline. Timely row order, policy batch size, integrity checks and validation
+reports remain stable. The ordinary reader and other scalable formats keep
+their existing contracts.
