@@ -899,3 +899,15 @@ including exhaustion, and row conversion. MCP keeps its captured request
 deadline. Timely row order, policy batch size, integrity checks and validation
 reports remain stable. The ordinary reader and other scalable formats keep
 their existing contracts.
+
+## 2026-12-22: scalable Parquet validation read deadlines baselined
+
+[PR #789](https://github.com/wa-pis/agent-paranoid-android/pull/789) carries the original policy budget
+through scalable Parquet reads and checks any captured MCP request deadline
+first. All five push workflows passed on signed merge
+`7ec8ad2185ab64abb73469e7cc3d037726a7ebb7`.
+
+The [archive evidence](evidence/2027-scalable-parquet-validation-read-deadline-archive.json) records the reviewed
+head, CI and five preserved source files. One requirement and five
+scenarios are now in `artifact-contract`. The current inventory returns
+to five active changes. This archive changes no runtime behavior.
