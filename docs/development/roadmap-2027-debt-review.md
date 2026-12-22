@@ -831,3 +831,17 @@ exact reviewed implementation, CI results and five preserved source files.
 One requirement and four scenarios are now in `safe-csv-profiling`; the active
 inventory returns to five changes. The validation reader and caller
 finalization remain separate from this contract.
+
+## 2026-12-21: next P2 — CLI Parquet profile finalization
+
+On signed merge `a75111c5`, the shared adapter stops work at its deadline,
+but the CLI can still check later profile fields, serialize JSON and install
+the artifact after that deadline. Fictional probes also reproduced a late
+overwrite. MCP finalization is already covered by #780.
+
+The `openspec/changes/bound-cli-parquet-profile-finalization-deadlines` change
+carries one local budget through CLI safety checks, serialization, and
+publication. It uses the existing atomic writer, leaves competing
+destinations alone on a detected conflict, and reports success from the
+profile in memory. The separately identified deadline gap in the validation
+reader remains follow-up work.

@@ -93,6 +93,43 @@ def test_atomic_new_file_does_not_replace_concurrent_output(tmp_path, monkeypatc
     assert list(tmp_path.iterdir()) == [output]
 
 
+def test_deadline_rollback_requires_the_staged_file_identity(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    output = tmp_path / "result.json"
+    output.write_bytes(b"previous")
+    original_inode = output.stat().st_ino
+    unrelated = tmp_path / "unrelated.json"
+    unrelated.write_bytes(b"unrelated")
+    unrelated_stat = unrelated.stat()
+    stat_at = path_policy._stat_at
+    checkpoint_calls = 0
+
+    def observe_output(parent: int, name: str) -> os.stat_result | None:
+        current = stat_at(parent, name)
+        if name == output.name and current is not None and current.st_ino != original_inode:
+            return unrelated_stat
+        return current
+
+    def check_publication() -> None:
+        nonlocal checkpoint_calls
+        checkpoint_calls += 1
+        if checkpoint_calls == 2:
+            raise TimeoutError("fictional deadline")
+
+    # Model an ownership mismatch at the filesystem boundary without racing the writer.
+    monkeypatch.setattr(path_policy, "_stat_at", observe_output)
+    with pytest.raises(ValueError, match="output path changed during rollback"):
+        with atomic_binary_writer(output, check_publication=check_publication) as handle:
+            handle.write(b"staged")
+
+    assert checkpoint_calls == 2
+    assert output.read_bytes() == b"staged"  # No rollback was attempted on the unverified path.
+    assert unrelated.read_bytes() == b"unrelated"
+    assert [candidate.read_bytes() for candidate in tmp_path.glob(".*.rollback")] == [b"previous"]
+    assert not list(tmp_path.glob(".*.tmp"))
+
+
 def test_directory_publication_rejects_symlink_destination(tmp_path: Path) -> None:
     outside = tmp_path / "outside"
     outside.mkdir()

@@ -27,6 +27,11 @@ def _file_version(value: os.stat_result) -> tuple[PathIdentity, int, int]:
     return _identity(value), value.st_ctime_ns, value.st_size
 
 
+def _file_content_version(value: os.stat_result) -> tuple[PathIdentity, int, int]:
+    # The writer's links and renames can change ctime without changing the file.
+    return _identity(value), value.st_mtime_ns, value.st_size
+
+
 def _publication_version(
     value: os.stat_result | None,
 ) -> PathIdentity | tuple[PathIdentity, int, int] | None:
@@ -135,6 +140,7 @@ def atomic_binary_writer(
             yield handle
             handle.flush()
             os.fsync(handle.fileno())
+            staged = _file_content_version(os.fstat(handle.fileno())) if check_publication is not None else None
             handle.close()
             current = _stat_at(parent, name)
             if original is None:
@@ -156,8 +162,7 @@ def atomic_binary_writer(
                         backup_created = True
                         backup = _stat_at(parent, backup_name)
                         # Creating our hard link changes ctime; retain identity/content checks.
-                        if (backup is None or _identity(backup) != _identity(original)
-                                or (backup.st_mtime_ns, backup.st_size) != (original.st_mtime_ns, original.st_size)):
+                        if backup is None or _file_content_version(backup) != _file_content_version(original):
                             raise ValueError("output path changed during publication")
                 if check_publication is not None:
                     current = _stat_at(parent, name)
@@ -179,7 +184,8 @@ def atomic_binary_writer(
                 if published and check_publication is not None:
                     retain_backup = backup_created
                     current = _stat_at(parent, name)
-                    if replacement is None or current is None or _file_version(current) != _file_version(replacement):
+                    if (replacement is None or _file_content_version(replacement) != staged
+                            or current is None or _file_version(current) != _file_version(replacement)):
                         raise ValueError("output path changed during rollback") from None
                     if backup_name is None:
                         os.unlink(name, dir_fd=parent)

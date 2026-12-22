@@ -17,6 +17,7 @@ from test_data_agent.core.decimal_units import MAX_DECIMAL_DIGITS, value_matches
 from test_data_agent.core.distribution import DecimalRangeDistribution
 from test_data_agent.core.field import FieldType
 from test_data_agent.core.limits import (
+    DeadlineBudget,
     GenerationBudget,
     enforce_input_cell_count,
     enforce_input_column_count,
@@ -67,7 +68,7 @@ _TEXT_LENGTH_PATTERN = re.compile(r"text_len_\d+")
 
 
 def _check_safety_deadline(
-    budget: GenerationBudget | None, stage: str = "dataset specification safety",
+    budget: DeadlineBudget | None, stage: str = "dataset specification safety",
 ) -> None:
     if budget is not None:
         budget.check(stage)
@@ -214,7 +215,7 @@ def _spec_field_is_sensitive(
     return False
 
 
-def assert_profile_safe(profile: DatasetProfile, *, budget: GenerationBudget | None = None) -> None:
+def assert_profile_safe(profile: DatasetProfile, *, budget: DeadlineBudget | None = None) -> None:
     """Reject raw distributions for fields that are or look sensitive."""
 
     stage = "dataset profile safety"
@@ -346,7 +347,7 @@ def _validate_masked_patterns(
     *,
     error_type: type[ValueError] = ProfileSafetyError,
     context: str = "profile",
-    budget: GenerationBudget | None = None,
+    budget: DeadlineBudget | None = None,
 ) -> None:
     stage = "dataset profile safety" if context == "profile" else "dataset specification safety"
     _check_safety_deadline(budget, stage)

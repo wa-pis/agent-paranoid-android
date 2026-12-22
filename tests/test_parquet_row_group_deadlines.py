@@ -13,6 +13,7 @@ import pytest
 from test_data_agent.adapters import parquet_dataset as adapter
 from test_data_agent.cli import main
 from test_data_agent.core.limits import InputLimitError
+from test_data_agent.io import commands
 from test_data_agent.profiling.budget import LocalProfileBudget, LocalProfileDimension, LocalProfileLimitError
 
 pa = pytest.importorskip("pyarrow")
@@ -137,7 +138,11 @@ def _observe_reads(monkeypatch: pytest.MonkeyPatch, trace: _Trace, *, invalid_nu
 
 def _local_clock(monkeypatch: pytest.MonkeyPatch, clock: Callable[[], float]) -> None:
     monkeypatch.setenv("TEST_DATA_AGENT_MAX_LOCAL_PROFILE_SECONDS", "1")
-    monkeypatch.setattr(adapter, "LocalProfileBudget", lambda: LocalProfileBudget(clock=clock))
+    def make_budget() -> LocalProfileBudget:
+        return LocalProfileBudget(clock=clock)
+
+    monkeypatch.setattr(adapter, "LocalProfileBudget", make_budget)
+    monkeypatch.setattr(commands, "LocalProfileBudget", make_budget)
 
 
 def _write_source(path: Path, *, rows: int = 3, group_size: int = 1, statistics: bool = True) -> Path:

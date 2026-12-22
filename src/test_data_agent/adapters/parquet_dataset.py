@@ -62,9 +62,11 @@ def dataset_spec_from_parquet(
 
 def parquet_file_to_dataset_profile(
     path: Path, table_name: str | None = None, *, source: BinaryIO | None = None,
+    budget: LocalProfileBudget | None = None,
 ) -> DatasetProfile:
     """Profile Parquet from a path or an already opened regular file."""
-    budget = LocalProfileBudget()
+    if budget is None:
+        budget = LocalProfileBudget()
     budget.check_deadline("Parquet profiling preflight")
     try:
         import pyarrow.parquet as pq
