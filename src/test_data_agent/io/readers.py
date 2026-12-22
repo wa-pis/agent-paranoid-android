@@ -136,22 +136,46 @@ def load_dataset_rows(input_folder: Path) -> dict[str, list[dict[str, Any]]]:
                 raise ValueError(
                     "Parquet input requires agent-paranoid-android[parquet]"
                 ) from exc
+            from test_data_agent.io.parquet_encoding import decode_batch_rows
+
+            open_stage = "dataset Parquet file open"
+            budget.check_deadline(open_stage)
             parquet_file = pq.ParquetFile(path)
+            budget.check_deadline(open_stage)
             metadata = parquet_file.metadata
             parquet_expanded_bytes = enforce_parquet_metadata_limits(
                 metadata, label="dataset Parquet input", prior_expanded_bytes=parquet_expanded_bytes,
+                check_deadline=budget.check_deadline,
             )
-            enforce_input_row_count(total_rows + metadata.num_rows, label="dataset")
-            enforce_input_cell_count(total_cells + metadata.num_rows * metadata.num_columns, label="dataset")
+            metadata_stage = "dataset Parquet metadata admission"
+            file_rows = metadata.num_rows
+            budget.check_deadline(metadata_stage)
+            enforce_input_row_count(total_rows + file_rows, label="dataset")
+            file_columns = metadata.num_columns
+            budget.check_deadline(metadata_stage)
+            enforce_input_cell_count(total_cells + file_rows * file_columns, label="dataset")
             rows = []
-            for batch in parquet_file.iter_batches(batch_size=256):
+            read_stage = "dataset Parquet batch read"
+            budget.check_deadline(read_stage)
+            batches = iter(parquet_file.iter_batches(batch_size=256))
+            while True:
+                budget.check_deadline(read_stage)
+                batch = next(batches, None)
+                budget.check_deadline(read_stage)
+                if batch is None:
+                    break
                 total_rows += batch.num_rows
                 enforce_input_row_count(total_rows, label="dataset")
+                budget.check_deadline("dataset Parquet batch inspection")
                 # Arrow allocates a batch before this check; reject before Python rows.
                 decoded_bytes, total_cells = inspect_parquet_batch(
                     batch, decoded_bytes=decoded_bytes, total_cells=total_cells,
+                    check_deadline=budget.check_deadline,
                 )
-                from test_data_agent.io.parquet_encoding import decode_batch_rows
-                rows.extend(decode_batch_rows(batch))
+                conversion_stage = "dataset Parquet row conversion"
+                budget.check_deadline(conversion_stage)
+                batch_rows = decode_batch_rows(batch)
+                budget.check_deadline(conversion_stage)
+                rows.extend(batch_rows)
             rows_by_entity[entity_name] = rows
     return rows_by_entity

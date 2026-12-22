@@ -12,6 +12,8 @@ All notable changes to this project are documented here.
 - Apply the same profiling deadline through CLI `profile-parquet` safety
   checks and file publication. Expired runs leave no new profile and restore
   the previous profile if the CLI has just replaced it.
+- Apply the existing local input deadline while reading Parquet for ordinary
+  dataset validation. Late reads fail before validation can publish a report.
 - Reject expired profile-to-spec inference before the next phase or atomic
   publication using the original invocation budget. MCP publication also
   preserves destinations created concurrently after preflight.

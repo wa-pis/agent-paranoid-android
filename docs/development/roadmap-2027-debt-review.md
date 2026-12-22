@@ -857,3 +857,19 @@ The [archive evidence](evidence/2027-cli-parquet-profile-finalization-deadline-a
 review, merged checks and five byte-preserved source files. One requirement
 and five scenarios are now in `safe-csv-profiling`; the current inventory
 returns to five active changes. This archive changes no runtime behavior.
+
+## 2026-12-22: next P2 — standalone Parquet validation read deadlines
+
+The local dataset reader used by ordinary `validate` creates a local
+budget for input inventory and SQL ingestion. On signed main
+`86e917d349034cea5435228ea3de195ecc6ccbe7`, its Parquet branch does not consult the
+same deadline when admitting footer and batch work. The separate profiling
+adapter already checks its deadline.
+
+The `openspec/changes/bound-parquet-validation-read-deadlines` change
+applies the existing local input budget through Parquet admission and row
+conversion. Ordinary MCP validation uses the same reader and keeps its
+captured request deadline. A late read cannot produce a validation report.
+Timely results, mixed-format accounting and the existing file, row, cell
+and byte limits stay the same. Scalable, profiling and transformation readers
+are separate.
