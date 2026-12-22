@@ -924,3 +924,17 @@ the existing policy budget between the local validator and the JSON
 writer. It retains the existing destination checks and atomic rollback.
 MCP report publication already shares its request deadline; manifest
 hashing remains separate.
+
+## 2026-12-22: next P2 — ordinary CSV validation read deadlines
+
+On signed merge `efcea0938af251bffecf4bfd73e3b94e98d075ba`, the ordinary
+dataset reader checked the local deadline during inventory but not CSV reads.
+With fictional rows, standalone validation still wrote a report when time
+expired during the first row or at end of file. MCP rejected the result
+after reading the remaining rows.
+
+The `openspec/changes/bound-csv-validation-read-deadlines` change checks the
+original budget during CSV admission, row reads and scalar conversion.
+It preserves the captured MCP request deadline, CSV decoding and cumulative
+limits. Scalable validation and the separate JSON reader keep their existing
+contracts.
