@@ -210,7 +210,7 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Release candidate / not stable</strong> · Package 1.8.2rc1
   <br>Package source a05609d476872f9cd2f40a85863e0317792df1f1
-  <br>Documentation dc4be07bf2550afe1d7c6c775c6cea8792b213e6
+  <br>Documentation ac16ad9b2fc35c68880f6a068a4c09304b537126
   <br><a href="../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
 </aside>
 
@@ -990,6 +990,15 @@ captured request deadline. A late read cannot produce a validation report.
 Timely results, mixed-format accounting and the existing file, row, cell
 and byte limits stay the same. Scalable, profiling and transformation readers
 are separate.</p>
+<h2 id="2026-12-22-standalone-parquet-validation-read-deadlines-baselined">2026-12-22: standalone Parquet validation read deadlines baselined<a class="headerlink" href="#2026-12-22-standalone-parquet-validation-read-deadlines-baselined" title="Permanent link">&para;</a></h2>
+<p><a href="https://github.com/wa-pis/agent-paranoid-android/pull/787">PR #787</a> uses the original local input deadline
+during ordinary Parquet dataset validation. MCP also retains its captured
+request deadline. All five push workflows passed on signed merge
+<code>dc4be07bf2550afe1d7c6c775c6cea8792b213e6</code>.</p>
+<p>The <a href="../evidence/2027-parquet-validation-read-deadline-archive.json">archive evidence</a> records the exact-head
+review, merged checks and five byte-preserved source files. One requirement
+and five scenarios are now in <code>artifact-contract</code>; the current inventory
+returns to five active changes. This archive changes no runtime behavior.</p>
               
 </div>
 
