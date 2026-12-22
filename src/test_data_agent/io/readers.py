@@ -87,26 +87,47 @@ def load_dataset_rows(input_folder: Path) -> dict[str, list[dict[str, Any]]]:
     for path in input_paths:
         entity_name = artifact_entities.get(path.name, path.stem)
         if path.suffix == ".csv":
+            admission = "dataset CSV admission"
+            budget.check_deadline(admission)
             encoding = detect_csv_encoding(path)
+            budget.check_deadline(admission)
             with path.open(newline="", encoding=encoding) as handle:
+                budget.check_deadline(admission)
                 sample = handle.read(8192)
+                budget.check_deadline(admission)
                 handle.seek(0)
-                reader = ScopedDictReader(handle, dialect=detect_csv_dialect(sample))
+                budget.check_deadline(admission)
+                dialect = detect_csv_dialect(sample)
+                budget.check_deadline(admission)
+                reader = ScopedDictReader(handle, dialect=dialect)
                 headers = reader.fieldnames
+                budget.check_deadline(admission)
                 if csv_encoding == CSV_ENCODING and headers is not None:
                     headers = [decode_csv_cell(name) or "" for name in headers]
                 fieldnames = validate_csv_headers(headers)
                 enforce_input_column_count(len(fieldnames), label=f"CSV {path.name!r}")
                 reader.fieldnames = fieldnames
+                budget.check_deadline(admission)
                 rows: list[dict[str, Any]] = []
-                for row in reader:
-                    rows.append({name: decode_csv_cell(value) for name, value in row.items()}
-                                if csv_encoding == CSV_ENCODING else dict(row))
+                read_stage = "dataset CSV row read"
+                while True:
+                    budget.check_deadline(read_stage)
+                    row = next(reader, None)
+                    budget.check_deadline(read_stage)
+                    if row is None:
+                        break
+                    converted = (
+                        {name: decode_csv_cell(value) for name, value in row.items()}
+                        if csv_encoding == CSV_ENCODING else dict(row)
+                    )
+                    budget.check_deadline("dataset CSV row conversion")
+                    rows.append(converted)
                     total_rows += 1
                     total_cells += len(fieldnames)
                     enforce_input_row_count(total_rows, label="dataset")
                     enforce_input_cell_count(total_cells, label="dataset")
-                rows_by_entity[entity_name] = rows
+            budget.check_deadline("dataset CSV read completion")
+            rows_by_entity[entity_name] = rows
         elif path.suffix == ".sql":
             from test_data_agent.io.sql_rows import read_insert_rows
             rows = read_insert_rows(read_limited_text(path), entity_name, budget=budget,

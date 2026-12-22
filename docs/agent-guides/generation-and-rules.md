@@ -158,6 +158,11 @@ before validation receives the dataset, so neither interface writes a report.
 Timely behavior and cumulative input limits stay the same. These checks are
 separate from the validation engine and scalable bundle reader.
 
+Ordinary CSV validation applies that same input deadline during encoding
+and header admission, row reads including end of file, and scalar conversion.
+The reader checks any captured MCP deadline first. A late read returns no
+partial dataset or report; on-time CSV parsing and limits are unchanged.
+
 Scalable Parquet revalidation uses the execution-policy deadline while
 opening the file, checking its schema, advancing Arrow batches and
 converting rows. The captured MCP request deadline still takes precedence.

@@ -937,3 +937,17 @@ The [archive evidence](evidence/2027-scalable-validation-report-deadline-archive
 head, CI and five preserved source files. One requirement and four
 scenarios are now in `artifact-contract`. The current inventory returns
 to five active changes. This archive changes no runtime behavior.
+
+## 2026-12-22: next P2 — ordinary CSV validation read deadlines
+
+On signed merge `efcea0938af251bffecf4bfd73e3b94e98d075ba`, the ordinary
+dataset reader checked the local deadline during inventory but not CSV reads.
+With fictional rows, standalone validation still wrote a report when time
+expired during the first row or at end of file. MCP rejected the result
+after reading the remaining rows.
+
+The `openspec/changes/bound-csv-validation-read-deadlines` change checks the
+original budget during CSV admission, row reads and scalar conversion.
+It preserves the captured MCP request deadline, CSV decoding and cumulative
+limits. Scalable validation and the separate JSON reader keep their existing
+contracts.
