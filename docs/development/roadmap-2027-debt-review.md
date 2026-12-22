@@ -874,6 +874,18 @@ Timely results, mixed-format accounting and the existing file, row, cell
 and byte limits stay the same. Scalable, profiling and transformation readers
 are separate.
 
+## 2026-12-22: standalone Parquet validation read deadlines baselined
+
+[PR #787](https://github.com/wa-pis/agent-paranoid-android/pull/787) uses the original local input deadline
+during ordinary Parquet dataset validation. MCP also retains its captured
+request deadline. All five push workflows passed on signed merge
+`dc4be07bf2550afe1d7c6c775c6cea8792b213e6`.
+
+The [archive evidence](evidence/2027-parquet-validation-read-deadline-archive.json) records the exact-head
+review, merged checks and five byte-preserved source files. One requirement
+and five scenarios are now in `artifact-contract`; the current inventory
+returns to five active changes. This archive changes no runtime behavior.
+
 ## 2026-12-22: next P2 — scalable Parquet validation read deadlines
 
 On signed merge `dc4be07bf2550afe1d7c6c775c6cea8792b213e6`, the scalable bundle validator creates
