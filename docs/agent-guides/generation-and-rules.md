@@ -149,6 +149,15 @@ ordered errors, input identity, copy-on-write behavior, text/DECIMAL and caller
 immutability stay unchanged. Internal omitted budgets get one bounded default.
 The direct mandatory generation validator and transformation synthesis do not
 use this helper. Spec/profile scans and hard CPU/RSS preemption remain separate.
+
+The ordinary dataset reader applies the existing local input deadline to
+Parquet opening, footer checks, batch iteration (including exhaustion),
+inspection and conversion. For MCP validation of a non-scalable synthetic
+bundle, it also honors the original request deadline. A late read fails
+before validation receives the dataset, so neither interface writes a report.
+Timely behavior and cumulative input limits stay the same. These checks are
+separate from the validation engine and scalable bundle reader.
+
 Dataset specification safety scans on budgeted generation preflight, mandatory
 post-solve validation, validation reports, PostgreSQL rendering, scalable
 admission, tiled generation and streaming CSV share the original generation
