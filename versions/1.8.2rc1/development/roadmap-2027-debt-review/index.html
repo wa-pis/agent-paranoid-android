@@ -210,7 +210,7 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Release candidate / not stable</strong> · Package 1.8.2rc1
   <br>Package source a05609d476872f9cd2f40a85863e0317792df1f1
-  <br>Documentation 1864ea5171a70df8aa990de33ae3396fac38c59c
+  <br>Documentation dc4be07bf2550afe1d7c6c775c6cea8792b213e6
   <br><a href="../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
 </aside>
 
@@ -977,6 +977,19 @@ publication. All five push workflows passed on signed merge
 review, merged checks and five byte-preserved source files. One requirement
 and five scenarios are now in <code>safe-csv-profiling</code>; the current inventory
 returns to five active changes. This archive changes no runtime behavior.</p>
+<h2 id="2026-12-22-next-p2-standalone-parquet-validation-read-deadlines">2026-12-22: next P2 — standalone Parquet validation read deadlines<a class="headerlink" href="#2026-12-22-next-p2-standalone-parquet-validation-read-deadlines" title="Permanent link">&para;</a></h2>
+<p>The local dataset reader used by ordinary <code>validate</code> creates a local
+budget for input inventory and SQL ingestion. On signed main
+<code>86e917d349034cea5435228ea3de195ecc6ccbe7</code>, its Parquet branch does not consult the
+same deadline when admitting footer and batch work. The separate profiling
+adapter already checks its deadline.</p>
+<p>The <code>openspec/changes/bound-parquet-validation-read-deadlines</code> change
+applies the existing local input budget through Parquet admission and row
+conversion. Ordinary MCP validation uses the same reader and keeps its
+captured request deadline. A late read cannot produce a validation report.
+Timely results, mixed-format accounting and the existing file, row, cell
+and byte limits stay the same. Scalable, profiling and transformation readers
+are separate.</p>
               
 </div>
 
