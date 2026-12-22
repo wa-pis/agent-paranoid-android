@@ -899,3 +899,16 @@ including exhaustion, and row conversion. MCP keeps its captured request
 deadline. Timely row order, policy batch size, integrity checks and validation
 reports remain stable. The ordinary reader and other scalable formats keep
 their existing contracts.
+
+## 2026-12-22: next P2 — scalable CLI validation report publication deadlines
+
+On signed merge `7ec8ad2185ab64abb73469e7cc3d037726a7ebb7`, scalable `validate --output` checked the
+execution-policy deadline during validation but omitted it when publishing
+the report. On a fictional bundle, crossing the deadline during JSON
+serialization still produced a report and a successful exit.
+
+The `openspec/changes/bound-scalable-validation-report-deadlines` change shares
+the existing policy budget between the local validator and the JSON
+writer. It retains the existing destination checks and atomic rollback.
+MCP report publication already shares its request deadline; manifest
+hashing remains separate.

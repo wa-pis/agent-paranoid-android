@@ -265,15 +265,21 @@ def validate_dataset_artifacts(
         raise ValueError(
             "validate expects a dataset output folder; pass the folder containing generated entity files"
         )
-    if spec.generation_settings.execution_policy is not None:
+    policy = spec.generation_settings.execution_policy
+    report_budget = None
+    if policy is not None:
         from test_data_agent.io.scalable_validation import validate_scalable_bundle
-        report = validate_scalable_bundle(spec, rows_path)
+        if output_path is not None:
+            report_budget = generation_budget_for_invocation(max_seconds=policy.max_seconds)
+        report = validate_scalable_bundle(spec, rows_path, budget=report_budget)
     else:
         rows_by_entity = load_dataset_rows(rows_path)
         report = validate_dataset(rows_by_entity, spec, budget=generation_budget_for_invocation())
     if output_path is not None:
+        if report_budget is not None:
+            report_budget.check("validation report preflight")
         ensure_file_output_available(output_path, overwrite=overwrite)
-        write_json_artifact(report, output_path)
+        write_json_artifact(report, output_path, budget=report_budget)
     return report
 
 

@@ -166,6 +166,14 @@ validation can publish a report. Successful reports, the policy batch
 size and resource limits are unchanged. Manifest verification and
 validation report publication retain their separate contracts.
 
+For scalable `validate --output`, the local artifact helper uses the same
+execution-policy budget for dataset validation and report publication. The
+JSON writer rejects late serialization and checks the deadline during atomic
+publication. Its existing rollback removes an expired new report or restores
+the previous report when it still owns the installed artifact. Timely report
+bytes and overwrite behavior are unchanged. MCP publication retains the
+captured request deadline.
+
 Dataset specification safety scans on budgeted generation preflight, mandatory
 post-solve validation, validation reports, PostgreSQL rendering, scalable
 admission, tiled generation and streaming CSV share the original generation

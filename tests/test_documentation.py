@@ -497,6 +497,7 @@ def test_completed_openspec_changes_are_archived_and_baselined() -> None:
         "trino-authenticated-profiling", "bounded-profile-statistics",
         "port-local-improvements-1-7-1",
         "bound-scalable-parquet-validation-read-deadlines",
+        "bound-scalable-validation-report-deadlines",
         "project-evidence-and-onboarding",
     } == active
 
