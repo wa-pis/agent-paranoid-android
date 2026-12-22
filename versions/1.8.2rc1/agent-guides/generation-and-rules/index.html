@@ -210,7 +210,7 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Historical / maintainer material</strong> · Package 1.8.2rc1
   <br>Package source a05609d476872f9cd2f40a85863e0317792df1f1
-  <br>Documentation c63b149fc9a570713386f976c3ec894f177d9374
+  <br>Documentation efcea0938af251bffecf4bfd73e3b94e98d075ba
   <br><a href="../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
 </aside>
 
@@ -367,6 +367,13 @@ Checks at native boundaries reject late batches or exhaustion before
 validation can publish a report. Successful reports, the policy batch
 size and resource limits are unchanged. Manifest verification and
 validation report publication retain their separate contracts.</p>
+<p>For scalable <code>validate --output</code>, the local artifact helper uses the same
+execution-policy budget for dataset validation and report publication. The
+JSON writer rejects late serialization and checks the deadline during atomic
+publication. Its existing rollback removes an expired new report or restores
+the previous report when it still owns the installed artifact. Timely report
+bytes and overwrite behavior are unchanged. MCP publication retains the
+captured request deadline.</p>
 <p>Dataset specification safety scans on budgeted generation preflight, mandatory
 post-solve validation, validation reports, PostgreSQL rendering, scalable
 admission, tiled generation and streaming CSV share the original generation

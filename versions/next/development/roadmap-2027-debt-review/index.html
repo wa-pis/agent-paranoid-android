@@ -210,7 +210,7 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Release candidate / not stable</strong> · Package 1.8.2rc1
   <br>Package source a05609d476872f9cd2f40a85863e0317792df1f1
-  <br>Documentation c63b149fc9a570713386f976c3ec894f177d9374
+  <br>Documentation efcea0938af251bffecf4bfd73e3b94e98d075ba
   <br><a href="../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
 </aside>
 
@@ -1019,6 +1019,16 @@ first. All five push workflows passed on signed merge
 head, CI and five preserved source files. One requirement and five
 scenarios are now in <code>artifact-contract</code>. The current inventory returns
 to five active changes. This archive changes no runtime behavior.</p>
+<h2 id="2026-12-22-next-p2-scalable-cli-validation-report-publication-deadlines">2026-12-22: next P2 — scalable CLI validation report publication deadlines<a class="headerlink" href="#2026-12-22-next-p2-scalable-cli-validation-report-publication-deadlines" title="Permanent link">&para;</a></h2>
+<p>On signed merge <code>7ec8ad2185ab64abb73469e7cc3d037726a7ebb7</code>, scalable <code>validate --output</code> checked the
+execution-policy deadline during validation but omitted it when publishing
+the report. On a fictional bundle, crossing the deadline during JSON
+serialization still produced a report and a successful exit.</p>
+<p>The <code>openspec/changes/bound-scalable-validation-report-deadlines</code> change shares
+the existing policy budget between the local validator and the JSON
+writer. It retains the existing destination checks and atomic rollback.
+MCP report publication already shares its request deadline; manifest
+hashing remains separate.</p>
               
 </div>
 
