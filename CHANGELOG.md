@@ -16,6 +16,8 @@ All notable changes to this project are documented here.
   dataset validation. Late reads fail before validation can publish a report.
 - Honor the execution-policy deadline while reading Parquet in scalable
   dataset validation. Late batches cannot reach validation or its report.
+- Keep the scalable execution deadline through CLI validation report
+  publication and use the writer's existing ownership checks for late rollback.
 - Reject expired profile-to-spec inference before the next phase or atomic
   publication using the original invocation budget. MCP publication also
   preserves destinations created concurrently after preflight.

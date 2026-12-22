@@ -16,7 +16,7 @@ from test_data_agent.cli import main
 from test_data_agent.core.dataset import DatasetSpec
 from test_data_agent.core.limits import GenerationBudget, GenerationLimitError
 from test_data_agent.core.settings import OutputFormat
-from test_data_agent.io import scalable_validation
+from test_data_agent.io import commands, scalable_validation
 from test_data_agent.io.workflows import generate_dataset_bundle
 from test_data_agent.trino_work_budget import DEFAULT_QUERY_WORK_LIMITS, QueryWorkBudget
 
@@ -213,7 +213,7 @@ def test_cli_scalable_parquet_validation_deadline_and_report_parity(
         report.write_bytes(previous)
     trace = _Trace("batch return" if expire else None, expires_to=_POLICY_SECONDS + 1)
     _observe_parquet(monkeypatch, trace)
-    monkeypatch.setattr(scalable_validation, "generation_budget_for_invocation",
+    monkeypatch.setattr(commands, "generation_budget_for_invocation",
         lambda *, max_seconds: GenerationBudget(max_seconds=max_seconds, clock=lambda: trace.now))
 
     args = ["validate", str(folder / "dataset_spec.yaml"), str(folder), "--json", "--output", str(report)]

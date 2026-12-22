@@ -11,7 +11,7 @@ from typing import Any
 from test_data_agent.core.dataset import DatasetSpec
 from test_data_agent.core.execution_policy import MAX_SCALABLE_JSON_ROW_CHARS
 from test_data_agent.core.csv_reader import ScopedDictReader
-from test_data_agent.core.limits import GenerationLimitError, output_folder_size, read_limited_text
+from test_data_agent.core.limits import GenerationBudget, GenerationLimitError, output_folder_size, read_limited_text
 from test_data_agent.core.settings import OutputFormat
 from test_data_agent.generation.entity_generator import synthetic_identifier
 from test_data_agent.generation.scalable import check_scalable_spec, resident_high_water_bytes
@@ -120,10 +120,12 @@ def _rows(
 
 def validate_scalable_bundle(spec: DatasetSpec, folder: Path, *,
                              check_batch: Callable[[dict[str, list[dict[str, Any]]]], None] | None = None,
+                             budget: GenerationBudget | None = None,
 ) -> DatasetValidationReport:
     policy = spec.generation_settings.execution_policy
     assert policy is not None
-    budget = generation_budget_for_invocation(max_seconds=policy.max_seconds)
+    if budget is None:
+        budget = generation_budget_for_invocation(max_seconds=policy.max_seconds)
     plan = check_scalable_spec(spec, budget=budget)
     relationship_metrics: list[RelationshipMetrics] = []
     manifest = validate_generation_bundle(folder)
