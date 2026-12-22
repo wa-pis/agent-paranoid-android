@@ -210,7 +210,7 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Release candidate / not stable</strong> · Package 1.8.2rc1
   <br>Package source a05609d476872f9cd2f40a85863e0317792df1f1
-  <br>Documentation ac16ad9b2fc35c68880f6a068a4c09304b537126
+  <br>Documentation 7ec8ad2185ab64abb73469e7cc3d037726a7ebb7
   <br><a href="../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
 </aside>
 
@@ -999,6 +999,17 @@ request deadline. All five push workflows passed on signed merge
 review, merged checks and five byte-preserved source files. One requirement
 and five scenarios are now in <code>artifact-contract</code>; the current inventory
 returns to five active changes. This archive changes no runtime behavior.</p>
+<h2 id="2026-12-22-next-p2-scalable-parquet-validation-read-deadlines">2026-12-22: next P2 — scalable Parquet validation read deadlines<a class="headerlink" href="#2026-12-22-next-p2-scalable-parquet-validation-read-deadlines" title="Permanent link">&para;</a></h2>
+<p>On signed merge <code>dc4be07bf2550afe1d7c6c775c6cea8792b213e6</code>, the scalable bundle validator creates
+one execution-policy budget but checks it at the caller after a row
+arrives. The Parquet iterator can finish a late batch and convert it to
+Python rows before returning control.</p>
+<p>The <code>openspec/changes/bound-scalable-parquet-validation-read-deadlines</code> change checks the
+same deadline through Parquet file and schema admission, batch reads
+including exhaustion, and row conversion. MCP keeps its captured request
+deadline. Timely row order, policy batch size, integrity checks and validation
+reports remain stable. The ordinary reader and other scalable formats keep
+their existing contracts.</p>
               
 </div>
 
