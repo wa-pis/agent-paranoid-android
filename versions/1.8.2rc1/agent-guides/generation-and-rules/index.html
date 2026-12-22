@@ -210,7 +210,7 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Historical / maintainer material</strong> · Package 1.8.2rc1
   <br>Package source a05609d476872f9cd2f40a85863e0317792df1f1
-  <br>Documentation b1690213696af1d9d17ff89ec3e93ff7764f7a0c
+  <br>Documentation 4af442d842d6cdc6de5b7c9f552cfd3488ae5ab9
   <br><a href="../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
 </aside>
 
@@ -360,6 +360,10 @@ bundle, it also honors the original request deadline. A late read fails
 before validation receives the dataset, so neither interface writes a report.
 Timely behavior and cumulative input limits stay the same. These checks are
 separate from the validation engine and scalable bundle reader.</p>
+<p>Ordinary CSV validation applies that same input deadline during encoding
+and header admission, row reads including end of file, and scalar conversion.
+The reader checks any captured MCP deadline first. A late read returns no
+partial dataset or report; on-time CSV parsing and limits are unchanged.</p>
 <p>Scalable Parquet revalidation uses the execution-policy deadline while
 opening the file, checking its schema, advancing Arrow batches and
 converting rows. The captured MCP request deadline still takes precedence.
