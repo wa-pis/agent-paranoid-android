@@ -496,7 +496,6 @@ def test_completed_openspec_changes_are_archived_and_baselined() -> None:
         "external-feedback-1-6",
         "trino-authenticated-profiling", "bounded-profile-statistics",
         "port-local-improvements-1-7-1",
-        "bound-cli-parquet-profile-finalization-deadlines",
         "bound-parquet-validation-read-deadlines",
         "project-evidence-and-onboarding",
     } == active
@@ -2155,6 +2154,15 @@ def test_archived_inference_planner_deadline_retains_body_and_source_bytes() -> 
             "ADDED",
             "Parquet Profiling Checks Its Deadline Before Row-Group and Batch Reads",
             4,
+            "safe-csv-profiling",
+            "verification.md",
+        ),
+        (
+            "2026-12-22-bound-cli-parquet-profile-finalization-deadlines",
+            "cli-parquet-profile-finalization-deadline",
+            "ADDED",
+            "CLI Parquet Profile Finalization Uses the Original Local Deadline",
+            5,
             "safe-csv-profiling",
             "verification.md",
         ),

@@ -846,6 +846,18 @@ destinations alone on a detected conflict, and reports success from the
 profile in memory. The separately identified deadline gap in the validation
 reader remains follow-up work.
 
+## 2026-12-22: CLI Parquet profile finalization deadlines baselined
+
+[PR #785](https://github.com/wa-pis/agent-paranoid-android/pull/785) carries one local deadline through
+`profile-parquet` preflight, safety checks, serialization and atomic
+publication. All five push workflows passed on signed merge
+`86e917d349034cea5435228ea3de195ecc6ccbe7`.
+
+The [archive evidence](evidence/2027-cli-parquet-profile-finalization-deadline-archive.json) records the exact-head
+review, merged checks and five byte-preserved source files. One requirement
+and five scenarios are now in `safe-csv-profiling`; the current inventory
+returns to five active changes. This archive changes no runtime behavior.
+
 ## 2026-12-22: next P2 — standalone Parquet validation read deadlines
 
 The local dataset reader used by ordinary `validate` creates a local
