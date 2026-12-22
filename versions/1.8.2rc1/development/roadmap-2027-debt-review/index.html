@@ -210,7 +210,7 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Release candidate / not stable</strong> · Package 1.8.2rc1
   <br>Package source a05609d476872f9cd2f40a85863e0317792df1f1
-  <br>Documentation 7ec8ad2185ab64abb73469e7cc3d037726a7ebb7
+  <br>Documentation c63b149fc9a570713386f976c3ec894f177d9374
   <br><a href="../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
 </aside>
 
@@ -1010,6 +1010,15 @@ including exhaustion, and row conversion. MCP keeps its captured request
 deadline. Timely row order, policy batch size, integrity checks and validation
 reports remain stable. The ordinary reader and other scalable formats keep
 their existing contracts.</p>
+<h2 id="2026-12-22-scalable-parquet-validation-read-deadlines-baselined">2026-12-22: scalable Parquet validation read deadlines baselined<a class="headerlink" href="#2026-12-22-scalable-parquet-validation-read-deadlines-baselined" title="Permanent link">&para;</a></h2>
+<p><a href="https://github.com/wa-pis/agent-paranoid-android/pull/789">PR #789</a> carries the original policy budget
+through scalable Parquet reads and checks any captured MCP request deadline
+first. All five push workflows passed on signed merge
+<code>7ec8ad2185ab64abb73469e7cc3d037726a7ebb7</code>.</p>
+<p>The <a href="../evidence/2027-scalable-parquet-validation-read-deadline-archive.json">archive evidence</a> records the reviewed
+head, CI and five preserved source files. One requirement and five
+scenarios are now in <code>artifact-contract</code>. The current inventory returns
+to five active changes. This archive changes no runtime behavior.</p>
               
 </div>
 
