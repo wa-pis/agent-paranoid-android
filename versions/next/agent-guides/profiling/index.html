@@ -210,7 +210,7 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Historical / maintainer material</strong> · Package 1.8.2rc1
   <br>Package source a05609d476872f9cd2f40a85863e0317792df1f1
-  <br>Documentation 6e9ed3cd9eda041405c91a18641bff1602f82b20
+  <br>Documentation 86e917d349034cea5435228ea3de195ecc6ccbe7
   <br><a href="../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
 </aside>
 
@@ -429,6 +429,12 @@ selects one row group at a time, and checks before each advance of the
 discards a late batch without inspecting it and returns no partial profile.
 These checks cannot interrupt a native operation already running or bound OS
 read-ahead or native decoder peak RSS.</p>
+<p>CLI <code>profile-parquet</code> carries the same local deadline from preflight through
+the completed profile's safety checks, JSON serialization, and file sync.
+If it expires during atomic publication, the CLI removes its newly installed
+profile or restores the previous one when the output still belongs to that
+publication. <code>--overwrite</code> is required at commit as well as preflight.
+On success the CLI reports the profile summary without reopening the file.</p>
 <p>Folder formula, temporal, conditional, aggregate and relationship mining share one cumulative inference-evaluation allowance, using <code>TEST_DATA_AGENT_MAX_BUSINESS_RULE_EVALUATIONS</code> (default5,000,000). Candidate work and row comparisons are charged inside loops. Existing local and captured MCP deadlines are checked there; exhaustion returns no trusted profile/cache. Public mining helpers accept an optional explicit <code>LocalProfileBudget</code> and preserve their normal candidate ordering and confidence semantics.</p>
 <p>Transformation CSV output rejects formula-capable string cells and headers
 before publication instead of modifying exact replacement text. Valid numeric

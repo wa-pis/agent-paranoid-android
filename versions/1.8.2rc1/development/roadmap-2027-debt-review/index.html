@@ -210,7 +210,7 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Release candidate / not stable</strong> · Package 1.8.2rc1
   <br>Package source a05609d476872f9cd2f40a85863e0317792df1f1
-  <br>Documentation 6e9ed3cd9eda041405c91a18641bff1602f82b20
+  <br>Documentation 86e917d349034cea5435228ea3de195ecc6ccbe7
   <br><a href="../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
 </aside>
 
@@ -957,6 +957,17 @@ exact reviewed implementation, CI results and five preserved source files.
 One requirement and four scenarios are now in <code>safe-csv-profiling</code>; the active
 inventory returns to five changes. The validation reader and caller
 finalization remain separate from this contract.</p>
+<h2 id="2026-12-21-next-p2-cli-parquet-profile-finalization">2026-12-21: next P2 — CLI Parquet profile finalization<a class="headerlink" href="#2026-12-21-next-p2-cli-parquet-profile-finalization" title="Permanent link">&para;</a></h2>
+<p>On signed merge <code>a75111c5</code>, the shared adapter stops work at its deadline,
+but the CLI can still check later profile fields, serialize JSON and install
+the artifact after that deadline. Fictional probes also reproduced a late
+overwrite. MCP finalization is already covered by #780.</p>
+<p>The <code>openspec/changes/bound-cli-parquet-profile-finalization-deadlines</code> change
+carries one local budget through CLI safety checks, serialization, and
+publication. It uses the existing atomic writer, leaves competing
+destinations alone on a detected conflict, and reports success from the
+profile in memory. The separately identified deadline gap in the validation
+reader remains follow-up work.</p>
               
 </div>
 
