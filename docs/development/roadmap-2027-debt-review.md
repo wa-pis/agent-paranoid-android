@@ -819,6 +819,19 @@ The OpenSpec verification records parity for timely inputs and the added
 cost of reading many tiny groups. The change remains active until reviewed
 delivery and baseline reconciliation.
 
+## 2026-12-21: Parquet row-group read deadlines baselined
+
+[PR #783](https://github.com/wa-pis/agent-paranoid-android/pull/783) checks the
+existing local and captured MCP deadlines during Parquet row-group reads and
+footer metadata inspection. All five push workflows passed on signed merge
+`a75111c537ed8d07ac3897ba4054ba96cf52af03`.
+
+The [archive evidence](evidence/2027-parquet-row-group-read-deadline-archive.json) records the
+exact reviewed implementation, CI results and five preserved source files.
+One requirement and four scenarios are now in `safe-csv-profiling`; the active
+inventory returns to five changes. The validation reader and caller
+finalization remain separate from this contract.
+
 ## 2026-12-21: next P2 — CLI Parquet profile finalization
 
 On signed merge `a75111c5`, the shared adapter stops work at its deadline,
