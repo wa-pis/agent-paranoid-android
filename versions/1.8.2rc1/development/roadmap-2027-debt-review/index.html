@@ -210,7 +210,7 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Release candidate / not stable</strong> · Package 1.8.2rc1
   <br>Package source a05609d476872f9cd2f40a85863e0317792df1f1
-  <br>Documentation a75111c537ed8d07ac3897ba4054ba96cf52af03
+  <br>Documentation 6e9ed3cd9eda041405c91a18641bff1602f82b20
   <br><a href="../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
 </aside>
 
@@ -947,6 +947,16 @@ exhaustion. It also checks the footer size and null-statistics walks.
 The OpenSpec verification records parity for timely inputs and the added
 cost of reading many tiny groups. The change remains active until reviewed
 delivery and baseline reconciliation.</p>
+<h2 id="2026-12-21-parquet-row-group-read-deadlines-baselined">2026-12-21: Parquet row-group read deadlines baselined<a class="headerlink" href="#2026-12-21-parquet-row-group-read-deadlines-baselined" title="Permanent link">&para;</a></h2>
+<p><a href="https://github.com/wa-pis/agent-paranoid-android/pull/783">PR #783</a> checks the
+existing local and captured MCP deadlines during Parquet row-group reads and
+footer metadata inspection. All five push workflows passed on signed merge
+<code>a75111c537ed8d07ac3897ba4054ba96cf52af03</code>.</p>
+<p>The <a href="../evidence/2027-parquet-row-group-read-deadline-archive.json">archive evidence</a> records the
+exact reviewed implementation, CI results and five preserved source files.
+One requirement and four scenarios are now in <code>safe-csv-profiling</code>; the active
+inventory returns to five changes. The validation reader and caller
+finalization remain separate from this contract.</p>
               
 </div>
 
