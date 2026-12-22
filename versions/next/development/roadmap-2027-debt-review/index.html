@@ -210,7 +210,7 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Release candidate / not stable</strong> · Package 1.8.2rc1
   <br>Package source a05609d476872f9cd2f40a85863e0317792df1f1
-  <br>Documentation efcea0938af251bffecf4bfd73e3b94e98d075ba
+  <br>Documentation b1690213696af1d9d17ff89ec3e93ff7764f7a0c
   <br><a href="../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
 </aside>
 
@@ -1029,6 +1029,16 @@ the existing policy budget between the local validator and the JSON
 writer. It retains the existing destination checks and atomic rollback.
 MCP report publication already shares its request deadline; manifest
 hashing remains separate.</p>
+<h2 id="2026-12-22-scalable-cli-validation-report-publication-deadlines-baselined">2026-12-22: scalable CLI validation report publication deadlines baselined<a class="headerlink" href="#2026-12-22-scalable-cli-validation-report-publication-deadlines-baselined" title="Permanent link">&para;</a></h2>
+<p><a href="https://github.com/wa-pis/agent-paranoid-android/pull/791">PR #791</a> uses the original execution-policy budget
+for scalable validation and publication of an explicitly requested CLI
+report. Late writes use the existing identity-aware rollback. All five
+push workflows passed on signed merge
+<code>efcea0938af251bffecf4bfd73e3b94e98d075ba</code>.</p>
+<p>The <a href="../evidence/2027-scalable-validation-report-deadline-archive.json">archive evidence</a> records the reviewed
+head, CI and five preserved source files. One requirement and four
+scenarios are now in <code>artifact-contract</code>. The current inventory returns
+to five active changes. This archive changes no runtime behavior.</p>
               
 </div>
 
