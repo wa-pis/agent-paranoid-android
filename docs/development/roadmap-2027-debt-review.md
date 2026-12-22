@@ -873,3 +873,17 @@ captured request deadline. A late read cannot produce a validation report.
 Timely results, mixed-format accounting and the existing file, row, cell
 and byte limits stay the same. Scalable, profiling and transformation readers
 are separate.
+
+## 2026-12-22: next P2 — scalable Parquet validation read deadlines
+
+On signed merge `dc4be07bf2550afe1d7c6c775c6cea8792b213e6`, the scalable bundle validator creates
+one execution-policy budget but checks it at the caller after a row
+arrives. The Parquet iterator can finish a late batch and convert it to
+Python rows before returning control.
+
+The `openspec/changes/bound-scalable-parquet-validation-read-deadlines` change checks the
+same deadline through Parquet file and schema admission, batch reads
+including exhaustion, and row conversion. MCP keeps its captured request
+deadline. Timely row order, policy batch size, integrity checks and validation
+reports remain stable. The ordinary reader and other scalable formats keep
+their existing contracts.

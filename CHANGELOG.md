@@ -14,6 +14,8 @@ All notable changes to this project are documented here.
   the previous profile if the CLI has just replaced it.
 - Apply the existing local input deadline while reading Parquet for ordinary
   dataset validation. Late reads fail before validation can publish a report.
+- Honor the execution-policy deadline while reading Parquet in scalable
+  dataset validation. Late batches cannot reach validation or its report.
 - Reject expired profile-to-spec inference before the next phase or atomic
   publication using the original invocation budget. MCP publication also
   preserves destinations created concurrently after preflight.
