@@ -924,3 +924,16 @@ the existing policy budget between the local validator and the JSON
 writer. It retains the existing destination checks and atomic rollback.
 MCP report publication already shares its request deadline; manifest
 hashing remains separate.
+
+## 2026-12-22: scalable CLI validation report publication deadlines baselined
+
+[PR #791](https://github.com/wa-pis/agent-paranoid-android/pull/791) uses the original execution-policy budget
+for scalable validation and publication of an explicitly requested CLI
+report. Late writes use the existing identity-aware rollback. All five
+push workflows passed on signed merge
+`efcea0938af251bffecf4bfd73e3b94e98d075ba`.
+
+The [archive evidence](evidence/2027-scalable-validation-report-deadline-archive.json) records the reviewed
+head, CI and five preserved source files. One requirement and four
+scenarios are now in `artifact-contract`. The current inventory returns
+to five active changes. This archive changes no runtime behavior.
