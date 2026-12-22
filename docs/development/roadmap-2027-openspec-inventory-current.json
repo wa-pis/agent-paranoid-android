@@ -2,21 +2,6 @@
   "schema_version": 1,
   "changes": [
     {
-      "change": "bound-parquet-row-group-read-deadlines",
-      "completed": 8,
-      "open_tasks": [
-        "Deliver the implementation through a reviewed PR and confirm the merge"
-      ],
-      "missing_documents": [],
-      "spec_files": [
-        "specs/safe-csv-profiling/spec.md"
-      ],
-      "evidence_files": [
-        "verification.md"
-      ],
-      "disposition": "open-work-or-evidence"
-    },
-    {
       "change": "bounded-profile-statistics",
       "completed": 10,
       "open_tasks": [
