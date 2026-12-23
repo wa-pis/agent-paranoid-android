@@ -24,6 +24,8 @@ All notable changes to this project are documented here.
   and row inspection. Late JSON input cannot produce a validation report.
 - Keep the ordinary validation budget through CLI report serialization and
   atomic publication, including rollback of a late new or overwritten report.
+- Preserve competing CLI validation reports unless `--overwrite` is explicit,
+  including destination races during serialization and final installation.
 - Reject expired profile-to-spec inference before the next phase or atomic
   publication using the original invocation budget. MCP publication also
   preserves destinations created concurrently after preflight.
