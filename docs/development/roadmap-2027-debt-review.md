@@ -1013,6 +1013,19 @@ is currently replaced without `--overwrite`, because the artifact helper
 omits the writer's explicit overwrite argument. This requires a separate
 publication-policy change and concurrency regressions.
 
+## 2026-12-23: ordinary CLI validation report publication deadlines baselined
+
+[PR #797](https://github.com/wa-pis/agent-paranoid-android/pull/797) carries the original ordinary validation
+budget through optional report preflight, serialization and atomic publication.
+Late reports use the existing identity-aware rollback. The separate input
+budget retains its existing ownership. All five push workflows passed on
+signed merge `8b9fbb9716efb32b250e4e056e29fff346149c7d`.
+
+The [archive evidence](evidence/2027-ordinary-validation-report-deadline-archive.json) records the reviewed
+head, CI and five preserved source files. One requirement and four scenarios
+are now in `artifact-contract`. The current inventory returns to five active
+changes. This archive changes no runtime behavior.
+
 ## 2026-12-23: next P2 — retain validation report overwrite permission
 
 On signed merge `8b9fbb9716efb32b250e4e056e29fff346149c7d` after

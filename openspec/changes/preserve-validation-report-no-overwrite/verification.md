@@ -1,7 +1,8 @@
 # Local verification: validation report overwrite permission
 
 Base: signed main `8b9fbb9716efb32b250e4e056e29fff346149c7d`, after #797.
-This change remains local; delivery and baseline reconciliation remain open.
+At the original local checkpoint, delivery and baseline reconciliation
+remained open. Later publication and synchronization are recorded below.
 
 ## Baseline reproduction
 
@@ -66,3 +67,36 @@ The reviewed new regression module SHA-256 is
 No hosted CI, reviewed delivery or baseline reconciliation is claimed for
 this local change. Only the delivery and baseline reconciliation task remains
 open.
+
+## Publication and synchronization
+
+The original candidate was published as [PR #799](https://github.com/wa-pis/agent-paranoid-android/pull/799),
+head `c84857ead313876fda14730b4b2af8f66df72675`, with 51 successful checks
+and five expected skips, including successful Read the Docs. A fresh
+independent review before synchronization passed 214 runtime and 82
+documentation/inventory tests, with no findings.
+
+After [PR #798](https://github.com/wa-pis/agent-paranoid-android/pull/798) delivered the ordinary-report deadline
+archive as signed main `9335ad65e4365ee8284410d9295b8b0e1a22c886`, that
+main was merged into the feature branch without rewriting the original
+candidate. Reconciliation retains both roadmap entries, the full archived
+baseline and its documentation assertion. The regenerated inventory contains
+six active changes: the five from main and this overwrite-permission change.
+The archived ordinary deadline change is no longer active.
+
+The runtime helper and regression module retain their original SHA-256
+digests: `2230be5153c617ad5d6771666059d7df51cb3b4803799b07c6e4a936587e7bd6`
+and `f5ff548e669cde8e81f673120cffc2949962bcbc54d0c931f8d39ee23b9a46ff`.
+Post-integration checks passed 296 distinct tests: 213 focused runtime,
+CLI and contract tests plus 83 documentation/inventory tests. Ruff, focused
+mypy, strict MkDocs, all 34 strict OpenSpec items and both staged and worktree
+`git diff --check` passed. Logs are `/private/tmp/apa-merge798/debt-tests.log`
+and `/private/tmp/apa-merge798/debt-docs.log`.
+
+Independent review of the complete integrated delta found no issues and
+reran 119 tests: all 36 race cases and 83 documentation/inventory tests.
+It confirmed the unchanged runtime/regression hashes, exact preservation of
+the delivered baseline/archive evidence and the canonical six-row registry.
+The earlier 214-test runtime review therefore still covers the same runtime
+and regression bytes. Reviewed delivery and baseline reconciliation remain
+open; the updated head requires its own CI before delivery.
