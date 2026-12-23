@@ -56,21 +56,6 @@
       "disposition": "open-work-or-evidence"
     },
     {
-      "change": "preserve-validation-report-no-overwrite",
-      "completed": 7,
-      "open_tasks": [
-        "Confirm reviewed delivery and baseline reconciliation."
-      ],
-      "missing_documents": [],
-      "spec_files": [
-        "specs/artifact-contract/spec.md"
-      ],
-      "evidence_files": [
-        "verification.md"
-      ],
-      "disposition": "open-work-or-evidence"
-    },
-    {
       "change": "project-evidence-and-onboarding",
       "completed": 20,
       "open_tasks": [

@@ -210,7 +210,7 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Release candidate / not stable</strong> · Package 1.8.2rc1
   <br>Package source a05609d476872f9cd2f40a85863e0317792df1f1
-  <br>Documentation 1f1d71a6787568f128a09c00fc0b79f6ab8f3f77
+  <br>Documentation dfb3d708aa9d624c4cdbe9c81b1f9322d651e395
   <br><a href="../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
 </aside>
 
@@ -1122,6 +1122,30 @@ checking default refusal, authorized replacement, input immutability and
 cleanup. The report deadline, existing sanitized error boundary, MCP and
 recovery contracts remain in effect. Delivery and baseline reconciliation
 are still open for this local change.</p>
+<h2 id="2026-12-23-validation-report-overwrite-permission-baselined">2026-12-23: validation report overwrite permission baselined<a class="headerlink" href="#2026-12-23-validation-report-overwrite-permission-baselined" title="Permanent link">&para;</a></h2>
+<p><a href="https://github.com/wa-pis/agent-paranoid-android/pull/799">PR #799</a> retains the
+caller's explicit overwrite permission through both destination preflight and
+atomic report publication under ordinary and scalable validation. The 36 CLI
+race cases preserve competing bytes and identity by default while retaining
+authorized overwrite, the original report budget and input immutability.
+The tested report paths are outside the input bundle and distinct from its
+files. Separate primary-agent and independent technical reproductions on
+the exact merge below confirmed that <code>validate --overwrite --output</code> can
+replace its own input specification or input data file and return success.
+The tests used fictional generated bundles and retained only hashes and
+result metadata. This pre-existing input/output alias defect is a confirmed
+open implementation gap against the input-immutability requirement. It needs
+a separate fix and regression coverage; #799's bounded flag-forwarding/race
+deliverable is closed without claiming universal input-immutability compliance.
+All five push workflows passed on signed merge
+<code>1f1d71a6787568f128a09c00fc0b79f6ab8f3f77</code>; its tree matches the independently
+reviewed head <code>94a003f6e518604905395f3281f0cf02a57ac120</code>.</p>
+<p>The complete requirement and all five scenarios are now in <code>artifact-contract</code>.
+The <a href="../evidence/2027-validation-report-no-overwrite-archive.json">archive evidence</a>
+retains all five original files and separates historical checkpoints from
+confirmed reviewed delivery. The current inventory returns from six to five
+active changes, with their other rows unchanged. This archive changes no
+runtime behavior or external evidence status.</p>
               
 </div>
 
