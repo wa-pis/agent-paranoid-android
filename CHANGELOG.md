@@ -22,6 +22,8 @@ All notable changes to this project are documented here.
   reads, including end of file. A late read cannot produce a validation report.
 - Keep the existing local input deadline through ordinary JSON reads, parsing
   and row inspection. Late JSON input cannot produce a validation report.
+- Keep the ordinary validation budget through CLI report serialization and
+  atomic publication, including rollback of a late new or overwritten report.
 - Reject expired profile-to-spec inference before the next phase or atomic
   publication using the original invocation budget. MCP publication also
   preserves destinations created concurrently after preflight.
