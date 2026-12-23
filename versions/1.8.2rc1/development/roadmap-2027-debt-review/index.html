@@ -210,7 +210,7 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Release candidate / not stable</strong> · Package 1.8.2rc1
   <br>Package source a05609d476872f9cd2f40a85863e0317792df1f1
-  <br>Documentation be2ae374cee7a3f179310681f8b07725ec9bddc9
+  <br>Documentation e7ab194825a3b3893ea7781a4a99df440ed58d9b
   <br><a href="../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
 </aside>
 
@@ -1070,6 +1070,16 @@ original local and captured MCP deadlines during bounded JSON admission,
 parsing and nested inspection. The existing decoder, metadata handling,
 and cumulative row and scalar cell accounting remain in effect. Other
 readers and report publication keep their existing contracts.</p>
+<h2 id="2026-12-23-ordinary-json-validation-read-deadlines-baselined">2026-12-23: ordinary JSON validation read deadlines baselined<a class="headerlink" href="#2026-12-23-ordinary-json-validation-read-deadlines-baselined" title="Permanent link">&para;</a></h2>
+<p><a href="https://github.com/wa-pis/agent-paranoid-android/pull/795">PR #795</a> carries the original local input deadline
+through JSON reading, parsing and row inspection, preserving any captured MCP
+request deadline. Late reads cannot produce a validation report. All five
+push workflows passed on signed merge
+<code>be2ae374cee7a3f179310681f8b07725ec9bddc9</code>.</p>
+<p>The <a href="../evidence/2027-json-validation-read-deadline-archive.json">archive evidence</a> records the reviewed head, CI
+and five preserved source files. One requirement and six scenarios are now
+in <code>artifact-contract</code>. The current inventory returns to five active changes.
+This archive changes no runtime behavior.</p>
               
 </div>
 
