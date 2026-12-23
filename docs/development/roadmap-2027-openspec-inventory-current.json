@@ -17,6 +17,21 @@
       "disposition": "open-work-or-evidence"
     },
     {
+      "change": "bound-json-validation-read-deadlines",
+      "completed": 5,
+      "open_tasks": [
+        "Confirm reviewed delivery and baseline reconciliation."
+      ],
+      "missing_documents": [],
+      "spec_files": [
+        "specs/artifact-contract/spec.md"
+      ],
+      "evidence_files": [
+        "verification.md"
+      ],
+      "disposition": "open-work-or-evidence"
+    },
+    {
       "change": "bounded-profile-statistics",
       "completed": 10,
       "open_tasks": [

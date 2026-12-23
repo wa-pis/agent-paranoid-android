@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+from collections.abc import Callable, Iterator
+from itertools import chain
 from typing import Any
 
 import yaml
@@ -75,14 +77,21 @@ def load_limited_yaml(text: str) -> Any:
         loader.dispose()  # type: ignore[no-untyped-call]
 
 
-def load_limited_json(text: str, *, label: str = "JSON input") -> Any:
+def load_limited_json(
+    text: str, *,
+    label: str = "JSON input",
+    check_deadline: Callable[[str], None] | None = None,
+) -> Any:
     """Reject excessive structural depth before materializing JSON."""
     depth = 0
     in_string = False
     escaped = False
     depth_limit = max_json_depth()
 
-    for character in text:
+    characters = text if check_deadline is None else chain.from_iterable(
+        _checked_json_chunks(text, check_deadline)
+    )
+    for character in characters:
         if in_string:
             if escaped:
                 escaped = False
@@ -101,4 +110,15 @@ def load_limited_json(text: str, *, label: str = "JSON input") -> Any:
         elif character in "]}":
             depth = max(0, depth - 1)
 
-    return json.loads(text)
+    if check_deadline is not None:
+        check_deadline("JSON decoding")
+    payload = json.loads(text)
+    if check_deadline is not None:
+        check_deadline("JSON decoding")
+    return payload
+
+
+def _checked_json_chunks(text: str, check_deadline: Callable[[str], None]) -> Iterator[str]:
+    for start in range(0, len(text), 4096):
+        check_deadline("JSON structural scan")
+        yield text[start:start + 4096]
