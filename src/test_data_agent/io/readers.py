@@ -136,19 +136,22 @@ def load_dataset_rows(input_folder: Path) -> dict[str, list[dict[str, Any]]]:
             total_cells += sum(len(row) for row in rows)
             rows_by_entity[entity_name] = rows
         elif path.suffix == ".json":
-            payload = load_limited_json(
-                read_limited_text(path),
-                label=f"JSON {path.name!r}",
-            )
+            read_stage = "dataset JSON file read"
+            budget.check_deadline(read_stage)
+            text = read_limited_text(path)
+            budget.check_deadline(read_stage)
+            label = f"JSON {path.name!r}"
+            payload = load_limited_json(text, label=label, check_deadline=budget.check_deadline)
+            del text
             if isinstance(payload, list):
                 row_count, cell_count = inspect_json_rows(
-                    payload,
-                    label=f"JSON {path.name!r}",
+                    payload, label=label, check_deadline=budget.check_deadline,
                 )
                 total_rows += row_count
                 total_cells += cell_count
                 enforce_input_row_count(total_rows, label="dataset")
                 enforce_input_cell_count(total_cells, label="dataset")
+                budget.check_deadline("dataset JSON read completion")
                 rows_by_entity[entity_name] = payload
         elif path.suffix == ".parquet":
             try:

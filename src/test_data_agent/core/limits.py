@@ -319,8 +319,15 @@ def enforce_input_cell_count(cell_count: int, *, label: str = "input") -> None:
         raise InputLimitError(f"{label} must contain <= {limit} cells")
 
 
-def inspect_json_rows(payload: Any, *, label: str) -> tuple[int, int]:
+def inspect_json_rows(
+    payload: Any, *,
+    label: str,
+    check_deadline: Callable[[str], None] | None = None,
+) -> tuple[int, int]:
     """Count JSON rows and nested values without recursive traversal."""
+    stage = "JSON row inspection"
+    if check_deadline is not None:
+        check_deadline(stage)
     if not isinstance(payload, list):
         return 0, 0
 
@@ -329,29 +336,38 @@ def inspect_json_rows(payload: Any, *, label: str) -> tuple[int, int]:
     depth_limit = max_json_depth()
     value_char_limit = max_input_cell_chars()
     cell_count = 0
-    stack = [(value, 1) for row in payload for value in _json_row_values(row)]
-    while stack:
-        value, depth = stack.pop()
-        if depth > depth_limit:
-            raise InputLimitError(f"{label} values must have depth <= {depth_limit}")
-        if isinstance(value, dict):
-            stack.extend((nested, depth + 1) for nested in value.values())
-        elif isinstance(value, list):
-            stack.extend((nested, depth + 1) for nested in value)
-        else:
-            cell_count += 1
-            enforce_input_cell_count(cell_count, label=label)
-            if isinstance(value, str) and len(value) > value_char_limit:
-                raise InputLimitError(
-                    f"{label} values must contain <= {value_char_limit} characters"
-                )
+    end = object()
+    stack: list[tuple[Iterator[Any], int]] = []
+    # Keep the prior last-first error order without copying all row values.
+    for row in reversed(payload):
+        if check_deadline is not None:
+            check_deadline(stage)
+        values = reversed(row.values()) if isinstance(row, dict) else iter((row,))
+        stack.append((values, 1))
+        while stack:
+            if check_deadline is not None:
+                check_deadline(stage)
+            children, depth = stack[-1]
+            value = next(children, end)
+            if value is end:
+                stack.pop()
+                continue
+            if depth > depth_limit:
+                raise InputLimitError(f"{label} values must have depth <= {depth_limit}")
+            if isinstance(value, dict):
+                stack.append((reversed(value.values()), depth + 1))
+            elif isinstance(value, list):
+                stack.append((reversed(value), depth + 1))
+            else:
+                cell_count += 1
+                enforce_input_cell_count(cell_count, label=label)
+                if isinstance(value, str) and len(value) > value_char_limit:
+                    raise InputLimitError(
+                        f"{label} values must contain <= {value_char_limit} characters"
+                    )
+    if check_deadline is not None:
+        check_deadline(stage)
     return row_count, cell_count
-
-
-def _json_row_values(row: Any) -> list[Any]:
-    if isinstance(row, dict):
-        return list(row.values())
-    return [row]
 
 
 

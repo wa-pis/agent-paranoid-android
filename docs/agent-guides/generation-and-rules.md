@@ -163,6 +163,12 @@ and header admission, row reads including end of file, and scalar conversion.
 The reader checks any captured MCP deadline first. A late read returns no
 partial dataset or report; on-time CSV parsing and limits are unchanged.
 
+Ordinary JSON validation checks the same deadline around bounded text reads
+and parsing, during the depth scan, and while inspecting nested row values.
+The reader checks any captured MCP deadline first. It rejects late input
+before returning a dataset, without changing the existing row and cell
+limits or the handling of on-time JSON metadata.
+
 Scalable Parquet revalidation uses the execution-policy deadline while
 opening the file, checking its schema, advancing Arrow batches and
 converting rows. The captured MCP request deadline still takes precedence.

@@ -964,3 +964,16 @@ The [archive evidence](evidence/2027-csv-validation-read-deadline-archive.json) 
 head, CI and five preserved source files. One requirement and five
 scenarios are now in `artifact-contract`. The current inventory returns
 to five active changes. This archive changes no runtime behavior.
+
+## 2026-12-22: next P2 — ordinary JSON validation read deadlines
+
+On signed merge `4af442d842d6cdc6de5b7c9f552cfd3488ae5ab9`, ordinary
+`validate` could still publish a report when its input deadline expired
+during a JSON read, parsing or row inspection. The strict MCP path rejected
+the expired request only after continuing JSON work.
+
+The `openspec/changes/bound-json-validation-read-deadlines` change checks the
+original local and captured MCP deadlines during bounded JSON admission,
+parsing and nested inspection. The existing decoder, metadata handling,
+and cumulative row and scalar cell accounting remain in effect. Other
+readers and report publication keep their existing contracts.
