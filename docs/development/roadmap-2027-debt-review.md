@@ -1042,3 +1042,30 @@ checking default refusal, authorized replacement, input immutability and
 cleanup. The report deadline, existing sanitized error boundary, MCP and
 recovery contracts remain in effect. Delivery and baseline reconciliation
 are still open for this local change.
+
+## 2026-12-23: validation report overwrite permission baselined
+
+[PR #799](https://github.com/wa-pis/agent-paranoid-android/pull/799) retains the
+caller's explicit overwrite permission through both destination preflight and
+atomic report publication under ordinary and scalable validation. The 36 CLI
+race cases preserve competing bytes and identity by default while retaining
+authorized overwrite, the original report budget and input immutability.
+The tested report paths are outside the input bundle and distinct from its
+files. Separate primary-agent and independent technical reproductions on
+the exact merge below confirmed that `validate --overwrite --output` can
+replace its own input specification or input data file and return success.
+The tests used fictional generated bundles and retained only hashes and
+result metadata. This pre-existing input/output alias defect is a confirmed
+open implementation gap against the input-immutability requirement. It needs
+a separate fix and regression coverage; #799's bounded flag-forwarding/race
+deliverable is closed without claiming universal input-immutability compliance.
+All five push workflows passed on signed merge
+`1f1d71a6787568f128a09c00fc0b79f6ab8f3f77`; its tree matches the independently
+reviewed head `94a003f6e518604905395f3281f0cf02a57ac120`.
+
+The complete requirement and all five scenarios are now in `artifact-contract`.
+The [archive evidence](evidence/2027-validation-report-no-overwrite-archive.json)
+retains all five original files and separates historical checkpoints from
+confirmed reviewed delivery. The current inventory returns from six to five
+active changes, with their other rows unchanged. This archive changes no
+runtime behavior or external evidence status.
