@@ -32,6 +32,13 @@ Use these focused references for task detail:
 - [CLI Errors And Exit Codes](cli-errors.md)
 - [Shell Completion](shell-completion.md)
 
+Development follow-up (unreleased): standalone profile, inference, relationship
+report and PostgreSQL SQL-export commands carry `--overwrite` through atomic
+publication. Without it, a competing destination created after preflight is
+preserved, including at final installation. Explicit overwrite retains existing
+replacement behavior. This correction does not change installed release
+behavior or grant permission to replace input artifacts.
+
 ## Generate And Validate
 
 | Command | Purpose | Primary output |
