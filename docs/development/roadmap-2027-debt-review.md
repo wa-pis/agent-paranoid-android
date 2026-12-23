@@ -1088,3 +1088,14 @@ gap: on the same main, explicit `validate --overwrite --output` can replace
 its input specification or data file. This violates the input-immutability
 norm and requires separate admission tests and a bounded correction. The
 current overwrite-forwarding change does not claim to resolve that gap.
+
+## Local follow-up: validation input preservation
+
+The gap remains reproducible on fetched main `acc79aac5370c557ab801fd1f3cbbc53798a6444`.
+The separate active change `openspec/changes/protect-validation-input-artifacts/`
+adds shared report admission for the specification, external rules and existing
+bundle entries, preserving new ordinary in-folder reports and unrelated external
+report overwrite. Its tasks track local verification and independent review;
+delivery and baseline reconciliation remain open. The updated bounded plan
+(`docs/development/refactor-feedback-plan.md`) prioritizes this correction before
+further code reduction. This entry does not mark the main-branch gap closed.

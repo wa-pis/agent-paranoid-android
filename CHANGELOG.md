@@ -6,6 +6,9 @@ All notable changes to this project are documented here.
 
 ### Security
 
+- Reject local validation report destinations that alias the input specification,
+  external business rules or an existing bundle entry, including hardlink aliases,
+  even with `--overwrite`. Independent external report overwrite remains supported.
 - Preserve competing standalone CLI profile, inferred-spec, relationship-report
   and PostgreSQL SQL-export files unless `--overwrite` is explicit, including
   races at final installation. Direct Python helper replacement defaults stay

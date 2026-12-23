@@ -144,7 +144,8 @@ def _prepare_dataset_business_rules(
     business_rules_applier = business_rules_applier or apply_business_rules_from_args
     rules_path = getattr(args, "business_rules", None)
     output = getattr(args, "output", None)
-    if rules_path is not None and output is not None:
+    # Validation owns its input checks in the shared artifact helper.
+    if rules_path is not None and output is not None and args.command != "validate":
         ensure_paths_distinct(rules_path, output)
         if args.command == "generate-from-csv":
             ensure_rules_distinct_from_single_entity_output(

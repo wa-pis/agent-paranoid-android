@@ -39,6 +39,13 @@ preserved, including at final installation. Explicit overwrite retains existing
 replacement behavior. This correction does not change installed release
 behavior or grant permission to replace input artifacts.
 
+Development follow-up (unreleased): `validate --output` rejects a destination
+that aliases its specification, external business rules or an existing top-level
+bundle entry, including hardlinks, even with `--overwrite`. Choose a distinct
+report path. An unrelated external report can still be replaced explicitly;
+a new report inside an ordinary bundle remains supported. Existing report
+deadlines and atomic publication checks still apply.
+
 ## Generate And Validate
 
 | Command | Purpose | Primary output |
