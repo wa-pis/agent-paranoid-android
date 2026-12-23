@@ -951,3 +951,16 @@ original budget during CSV admission, row reads and scalar conversion.
 It preserves the captured MCP request deadline, CSV decoding and cumulative
 limits. Scalable validation and the separate JSON reader keep their existing
 contracts.
+
+## 2026-12-22: ordinary CSV validation read deadlines baselined
+
+[PR #793](https://github.com/wa-pis/agent-paranoid-android/pull/793) honors the original local input deadline throughout
+ordinary CSV validation reads, including end of file. A late read stops
+before validation or report publication. All five push workflows passed
+on signed merge
+`4af442d842d6cdc6de5b7c9f552cfd3488ae5ab9`.
+
+The [archive evidence](evidence/2027-csv-validation-read-deadline-archive.json) records the reviewed
+head, CI and five preserved source files. One requirement and five
+scenarios are now in `artifact-contract`. The current inventory returns
+to five active changes. This archive changes no runtime behavior.
