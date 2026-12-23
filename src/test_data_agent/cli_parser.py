@@ -642,6 +642,29 @@ def register_examples_command(
     )
 
 
+def _add_agent_json_option(
+    parser: argparse.ArgumentParser,
+    *,
+    help_text: str = "Write the versioned agent result as JSON.",
+) -> None:
+    """Register the agent JSON flag with the original command help."""
+    parser.add_argument(
+        "--json",
+        action="store_true",
+        dest="json_output",
+        help=help_text,
+    )
+
+
+def _add_agent_workspace_argument(
+    parser: argparse.ArgumentParser,
+    *,
+    help_text: str = "Awaiting-approval workspace created by agent-plan.",
+) -> None:
+    """Register an agent workspace positional with its original help."""
+    parser.add_argument("workspace", type=Path, help=help_text)
+
+
 def register_agent_commands(
     subparsers: argparse._SubParsersAction[HelpfulArgumentParser],
 ) -> None:
@@ -721,12 +744,7 @@ def register_agent_commands(
     )
     agent_plan_parser.add_argument("--execution-policy", type=Path, help="Explicit bounded scalable-v1 or scalable-relational-v1 policy JSON to include in human review.")
     add_local_category_option(agent_plan_parser)
-    agent_plan_parser.add_argument(
-        "--json",
-        action="store_true",
-        dest="json_output",
-        help="Write the versioned agent result as JSON.",
-    )
+    _add_agent_json_option(agent_plan_parser)
 
     agent_approve_parser = subparsers.add_parser(
         "agent-approve",
@@ -742,22 +760,15 @@ def register_agent_commands(
         ),
         formatter_class=PublicHelpFormatter,
     )
-    agent_approve_parser.add_argument(
-        "workspace",
-        type=Path,
-        help="Workspace created by agent-plan.",
+    _add_agent_workspace_argument(
+        agent_approve_parser, help_text="Workspace created by agent-plan.",
     )
     agent_approve_parser.add_argument(
         "--reviewed-spec-sha256",
         required=True,
         help="SHA-256 reported by agent-review for the exact reviewed DatasetSpec.",
     )
-    agent_approve_parser.add_argument(
-        "--json",
-        action="store_true",
-        dest="json_output",
-        help="Write the versioned agent result as JSON.",
-    )
+    _add_agent_json_option(agent_approve_parser)
 
     agent_recover_parser = subparsers.add_parser(
         "agent-recover",
@@ -775,22 +786,15 @@ def register_agent_commands(
         ),
         formatter_class=PublicHelpFormatter,
     )
-    agent_recover_parser.add_argument(
-        "workspace",
-        type=Path,
-        help="Workspace whose approval was interrupted.",
+    _add_agent_workspace_argument(
+        agent_recover_parser, help_text="Workspace whose approval was interrupted.",
     )
     agent_recover_parser.add_argument(
         "--reviewed-spec-sha256",
         required=True,
         help="SHA-256 reported by agent-status for the reviewed DatasetSpec.",
     )
-    agent_recover_parser.add_argument(
-        "--json",
-        action="store_true",
-        dest="json_output",
-        help="Write the versioned agent result as JSON.",
-    )
+    _add_agent_json_option(agent_recover_parser)
 
     agent_advise_parser = subparsers.add_parser(
         "agent-advise",
@@ -809,11 +813,7 @@ def register_agent_commands(
         ),
         formatter_class=PublicHelpFormatter,
     )
-    agent_advise_parser.add_argument(
-        "workspace",
-        type=Path,
-        help="Awaiting-approval workspace created by agent-plan.",
-    )
+    _add_agent_workspace_argument(agent_advise_parser)
     agent_advise_parser.add_argument(
         "--provider",
         choices=["openai", "gigachat"],
@@ -824,11 +824,9 @@ def register_agent_commands(
         "--model",
         help="Provider model override. Uses the adapter default when omitted.",
     )
-    agent_advise_parser.add_argument(
-        "--json",
-        action="store_true",
-        dest="json_output",
-        help="Write the versioned pending workspace status as JSON.",
+    _add_agent_json_option(
+        agent_advise_parser,
+        help_text="Write the versioned pending workspace status as JSON.",
     )
 
     agent_advisor_request_parser = subparsers.add_parser(
@@ -850,11 +848,7 @@ def register_agent_commands(
         ),
         formatter_class=PublicHelpFormatter,
     )
-    agent_advisor_request_parser.add_argument(
-        "workspace",
-        type=Path,
-        help="Awaiting-approval workspace created by agent-plan.",
-    )
+    _add_agent_workspace_argument(agent_advisor_request_parser)
     agent_advisor_request_parser.add_argument(
         "--exchange",
         action="store_true",
@@ -881,21 +875,18 @@ def register_agent_commands(
         ),
         formatter_class=PublicHelpFormatter,
     )
-    agent_advisor_apply_parser.add_argument(
-        "workspace",
-        type=Path,
-        help="Awaiting-approval workspace used to create the advisor request.",
+    _add_agent_workspace_argument(
+        agent_advisor_apply_parser,
+        help_text="Awaiting-approval workspace used to create the advisor request.",
     )
     agent_advisor_apply_parser.add_argument(
         "proposal",
         type=Path,
         help="Bounded regular JSON file containing an AdvisorProposal.",
     )
-    agent_advisor_apply_parser.add_argument(
-        "--json",
-        action="store_true",
-        dest="json_output",
-        help="Write the versioned pending workspace status as JSON.",
+    _add_agent_json_option(
+        agent_advisor_apply_parser,
+        help_text="Write the versioned pending workspace status as JSON.",
     )
 
     agent_status_parser = subparsers.add_parser(
@@ -910,16 +901,11 @@ def register_agent_commands(
         ),
         formatter_class=PublicHelpFormatter,
     )
-    agent_status_parser.add_argument(
-        "workspace",
-        type=Path,
-        help="Workspace created by agent-plan.",
+    _add_agent_workspace_argument(
+        agent_status_parser, help_text="Workspace created by agent-plan.",
     )
-    agent_status_parser.add_argument(
-        "--json",
-        action="store_true",
-        dest="json_output",
-        help="Write the versioned status contract as JSON.",
+    _add_agent_json_option(
+        agent_status_parser, help_text="Write the versioned status contract as JSON.",
     )
 
     agent_review_parser = subparsers.add_parser(
@@ -938,14 +924,8 @@ def register_agent_commands(
         ),
         formatter_class=PublicHelpFormatter,
     )
-    agent_review_parser.add_argument(
-        "workspace",
-        type=Path,
-        help="Awaiting-approval workspace created by agent-plan.",
-    )
-    agent_review_parser.add_argument(
-        "--json",
-        action="store_true",
-        dest="json_output",
-        help="Write the versioned metadata-only review report as JSON.",
+    _add_agent_workspace_argument(agent_review_parser)
+    _add_agent_json_option(
+        agent_review_parser,
+        help_text="Write the versioned metadata-only review report as JSON.",
     )
