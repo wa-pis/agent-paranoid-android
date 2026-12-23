@@ -60,7 +60,7 @@ of performing a second unsanitized comparison. Generation preflight is unchanged
 Eight real CLI regressions cover input/output loops with/without valid external
 rules and with/without debug; all preserve input bytes, inode and link targets.
 
-Current I/O source SHA-256:
+I/O source SHA-256 at the combined review checkpoint:
 `6fe76d7f1fed1d8955a5244b1ef0cf8f36a721cf365e512a367187e3a74592f3`;
 CLI dispatcher SHA-256:
 `19fdba0b3d350340db906d540134fcfad12855e4a33136e43baa00b59a8645bb`;
@@ -71,3 +71,19 @@ skips, including the expanded loop cases, report deadline/race tests and CLI
 business-rule protection. The protection change now adds 17 runtime lines across
 the I/O helper and CLI dispatcher. Final combined checks and commit grouping
 are recorded in `docs/development/refactor-feedback-plan.md`.
+
+## PR #804: Python 3.12 fixture correction
+
+The first remote matrix found six failing scalable deadline cases on Python
+3.12. Its `Path.walk` iterates the original `scandir` object; the test's global
+context-manager mock did not implement that iterator protocol. Install the mock
+only after real validation returns, so it instruments report preflight alone.
+Runtime code, original-budget assertions, both expiry scenarios and input
+immutability assertions are unchanged; independent whole-module AST comparison
+confirmed that single relocation.
+
+Real Python 3.12 reproduced 6 failed / 6 passed before the correction. Afterwards,
+the protection/deadline/no-overwrite focus passes 263 tests / 9 structural skips;
+all 12 deadline cases also pass on Python 3.13. Corrected regression SHA-256:
+`4ce30c922646e6c2a872cc89443fa1c28c4cec7493090dd91b27e4d7d58b5a63`.
+These are local focused checks; the updated remote matrix remains pending.

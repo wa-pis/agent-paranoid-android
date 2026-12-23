@@ -329,6 +329,9 @@ def test_report_input_inventory_keeps_the_original_validation_deadline(
         assert kwargs["budget"] is budget
         result = validate(*args, **kwargs)
         completed = True
+        # Instrument only report preflight. Python 3.12's real validation
+        # walks the bundle using the full scandir iterator protocol.
+        monkeypatch.setattr(os, "scandir", scan_with_expiry)
         return result
 
     @contextmanager
@@ -351,7 +354,6 @@ def test_report_input_inventory_keeps_the_original_validation_deadline(
 
     monkeypatch.setattr(commands, "generation_budget_for_invocation", make_budget)
     monkeypatch.setattr(owner, name, validation_returned)
-    monkeypatch.setattr(os, "scandir", scan_with_expiry)
     assert main(inputs.arguments(output)) == 2
     captured = capsys.readouterr()
     monkeypatch.setattr(os, "scandir", scan)
