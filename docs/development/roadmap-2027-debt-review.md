@@ -977,3 +977,16 @@ original local and captured MCP deadlines during bounded JSON admission,
 parsing and nested inspection. The existing decoder, metadata handling,
 and cumulative row and scalar cell accounting remain in effect. Other
 readers and report publication keep their existing contracts.
+
+## 2026-12-23: ordinary JSON validation read deadlines baselined
+
+[PR #795](https://github.com/wa-pis/agent-paranoid-android/pull/795) carries the original local input deadline
+through JSON reading, parsing and row inspection, preserving any captured MCP
+request deadline. Late reads cannot produce a validation report. All five
+push workflows passed on signed merge
+`be2ae374cee7a3f179310681f8b07725ec9bddc9`.
+
+The [archive evidence](evidence/2027-json-validation-read-deadline-archive.json) records the reviewed head, CI
+and five preserved source files. One requirement and six scenarios are now
+in `artifact-contract`. The current inventory returns to five active changes.
+This archive changes no runtime behavior.
