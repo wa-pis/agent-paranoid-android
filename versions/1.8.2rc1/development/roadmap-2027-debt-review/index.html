@@ -210,7 +210,7 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Release candidate / not stable</strong> · Package 1.8.2rc1
   <br>Package source a05609d476872f9cd2f40a85863e0317792df1f1
-  <br>Documentation ffbd67e8ffb4d69143172a2c7db624edf415690d
+  <br>Documentation be2ae374cee7a3f179310681f8b07725ec9bddc9
   <br><a href="../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
 </aside>
 
@@ -1060,6 +1060,16 @@ on signed merge
 head, CI and five preserved source files. One requirement and five
 scenarios are now in <code>artifact-contract</code>. The current inventory returns
 to five active changes. This archive changes no runtime behavior.</p>
+<h2 id="2026-12-22-next-p2-ordinary-json-validation-read-deadlines">2026-12-22: next P2 — ordinary JSON validation read deadlines<a class="headerlink" href="#2026-12-22-next-p2-ordinary-json-validation-read-deadlines" title="Permanent link">&para;</a></h2>
+<p>On signed merge <code>4af442d842d6cdc6de5b7c9f552cfd3488ae5ab9</code>, ordinary
+<code>validate</code> could still publish a report when its input deadline expired
+during a JSON read, parsing or row inspection. The strict MCP path rejected
+the expired request only after continuing JSON work.</p>
+<p>The <code>openspec/changes/bound-json-validation-read-deadlines</code> change checks the
+original local and captured MCP deadlines during bounded JSON admission,
+parsing and nested inspection. The existing decoder, metadata handling,
+and cumulative row and scalar cell accounting remain in effect. Other
+readers and report publication keep their existing contracts.</p>
               
 </div>
 
