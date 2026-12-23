@@ -210,7 +210,7 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Historical / maintainer material</strong> · Package 1.8.2rc1
   <br>Package source a05609d476872f9cd2f40a85863e0317792df1f1
-  <br>Documentation e7ab194825a3b3893ea7781a4a99df440ed58d9b
+  <br>Documentation 8b9fbb9716efb32b250e4e056e29fff346149c7d
   <br><a href="../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
 </aside>
 
@@ -383,6 +383,13 @@ publication. Its existing rollback removes an expired new report or restores
 the previous report when it still owns the installed artifact. Timely report
 bytes and overwrite behavior are unchanged. MCP publication retains the
 captured request deadline.</p>
+<p>For ordinary <code>validate --output</code>, the invocation budget created after input
+reading also covers report destination preflight, JSON serialization and
+atomic publication. Elapsed validation time remains part of that budget.
+Late publication uses the writer's existing identity-aware rollback to remove
+the new report or restore the previous report after an authorized overwrite.
+Timely report bytes and CLI results are unchanged. The bounded input reader
+keeps its separate local deadline.</p>
 <p>Dataset specification safety scans on budgeted generation preflight, mandatory
 post-solve validation, validation reports, PostgreSQL rendering, scalable
 admission, tiled generation and streaming CSV share the original generation
