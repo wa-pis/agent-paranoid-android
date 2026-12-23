@@ -193,6 +193,13 @@ the new report or restore the previous report after an authorized overwrite.
 Timely report bytes and CLI results are unchanged. The bounded input reader
 keeps its separate local deadline.
 
+Both ordinary and scalable `validate --output` pass the caller's explicit
+`--overwrite` choice through destination preflight and atomic publication.
+Without it, a report created by another writer during serialization or at
+final installation is preserved and the call fails with the existing
+sanitized path error. Explicit overwrite retains the existing replacement
+and deadline rollback behavior. MCP uses its separate no-overwrite writer.
+
 Dataset specification safety scans on budgeted generation preflight, mandatory
 post-solve validation, validation reports, PostgreSQL rendering, scalable
 admission, tiled generation and streaming CSV share the original generation

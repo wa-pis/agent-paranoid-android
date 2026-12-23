@@ -280,7 +280,7 @@ def validate_dataset_artifacts(
         if report_budget is not None:
             report_budget.check("validation report preflight")
         ensure_file_output_available(output_path, overwrite=overwrite)
-        write_json_artifact(report, output_path, budget=report_budget)
+        write_json_artifact(report, output_path, budget=report_budget, overwrite=overwrite)
     return report
 
 

@@ -1025,3 +1025,20 @@ The [archive evidence](evidence/2027-ordinary-validation-report-deadline-archive
 head, CI and five preserved source files. One requirement and four scenarios
 are now in `artifact-contract`. The current inventory returns to five active
 changes. This archive changes no runtime behavior.
+
+## 2026-12-23: next P2 — retain validation report overwrite permission
+
+On signed merge `8b9fbb9716efb32b250e4e056e29fff346149c7d` after
+[PR #797](https://github.com/wa-pis/agent-paranoid-android/pull/797), the
+confirmed follow-up above remains present in both ordinary and scalable
+validation. All 18 default race cases replaced a competing fictional report
+and returned success; 18 explicit-overwrite controls passed.
+
+The `openspec/changes/preserve-validation-report-no-overwrite` change forwards
+the existing overwrite flag to the existing budgeted JSON writer. Its
+atomic no-overwrite installation preserves the competing file even at the
+last filesystem race. All 36 new CLI cases pass across CSV, JSON and Parquet,
+checking default refusal, authorized replacement, input immutability and
+cleanup. The report deadline, existing sanitized error boundary, MCP and
+recovery contracts remain in effect. Delivery and baseline reconciliation
+are still open for this local change.
