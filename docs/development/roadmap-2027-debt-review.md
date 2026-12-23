@@ -990,3 +990,25 @@ The [archive evidence](evidence/2027-json-validation-read-deadline-archive.json)
 and five preserved source files. One requirement and six scenarios are now
 in `artifact-contract`. The current inventory returns to five active changes.
 This archive changes no runtime behavior.
+
+## 2026-12-23: next P2 — ordinary CLI validation report publication deadlines
+
+On signed merge `be2ae374cee7a3f179310681f8b07725ec9bddc9`, ordinary
+`validate --output` passes an invocation budget into dataset validation but
+does not retain it for report publication. With fictional CSV, JSON and
+Parquet bundles, all 18 expiry cases still returned success and published
+a new or replacement report after validation, serialization or installation.
+Six timely controls preserved their report bytes.
+
+The `openspec/changes/bound-ordinary-validation-report-deadlines` change
+retains that budget after input reading and passes it through the existing
+report preflight and JSON atomic writer. Late publication uses the writer's
+existing ownership-limited rollback. The local input reader keeps its own
+budget; no-output CLI, MCP, scalable validation and recovery retain their
+existing contracts.
+
+A separate confirmed follow-up concerns destination races: a fictional
+report created by another writer after successful destination preflight
+is currently replaced without `--overwrite`, because the artifact helper
+omits the writer's explicit overwrite argument. This requires a separate
+publication-policy change and concurrency regressions.

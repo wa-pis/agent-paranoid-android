@@ -274,7 +274,8 @@ def validate_dataset_artifacts(
         report = validate_scalable_bundle(spec, rows_path, budget=report_budget)
     else:
         rows_by_entity = load_dataset_rows(rows_path)
-        report = validate_dataset(rows_by_entity, spec, budget=generation_budget_for_invocation())
+        report_budget = generation_budget_for_invocation()
+        report = validate_dataset(rows_by_entity, spec, budget=report_budget)
     if output_path is not None:
         if report_budget is not None:
             report_budget.check("validation report preflight")

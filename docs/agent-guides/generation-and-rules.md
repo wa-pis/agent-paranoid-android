@@ -185,6 +185,14 @@ the previous report when it still owns the installed artifact. Timely report
 bytes and overwrite behavior are unchanged. MCP publication retains the
 captured request deadline.
 
+For ordinary `validate --output`, the invocation budget created after input
+reading also covers report destination preflight, JSON serialization and
+atomic publication. Elapsed validation time remains part of that budget.
+Late publication uses the writer's existing identity-aware rollback to remove
+the new report or restore the previous report after an authorized overwrite.
+Timely report bytes and CLI results are unchanged. The bounded input reader
+keeps its separate local deadline.
+
 Dataset specification safety scans on budgeted generation preflight, mandatory
 post-solve validation, validation reports, PostgreSQL rendering, scalable
 admission, tiled generation and streaming CSV share the original generation
