@@ -6,6 +6,10 @@ All notable changes to this project are documented here.
 
 ### Security
 
+- Preserve competing standalone CLI profile, inferred-spec, relationship-report
+  and PostgreSQL SQL-export files unless `--overwrite` is explicit, including
+  races at final installation. Direct Python helper replacement defaults stay
+  compatible.
 - Stop Parquet profiling when its local or MCP deadline expires before
   another row-group or batch read. Late batches and footer statistics
   are discarded; no partial profile is published.

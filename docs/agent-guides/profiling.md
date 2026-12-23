@@ -49,6 +49,13 @@ create one bounded invocation budget; direct spec-writer calls retain their
 optional budget and existing overwrite default. MCP publication refuses a
 concurrently created destination.
 
+The standalone CLI carries its explicit `--overwrite` choice through CSV and
+folder profiling, database profile publication, inferred JSON/YAML specs and
+relationship reports. No-overwrite publication preserves a competing destination
+even at final installation. The existing direct Python profile helpers retain
+their replacement default; CLI permission is passed explicitly. This does not
+change source access, profile contents, deadlines or MCP publication policy.
+
 The CSV profile artifact writer and the inferred-spec artifact workflow's
 profile precheck also check their original deadlines during profile safety
 traversal. An expired classifier result stops the scan before the next

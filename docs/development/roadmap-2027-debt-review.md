@@ -1069,3 +1069,22 @@ retains all five original files and separates historical checkpoints from
 confirmed reviewed delivery. The current inventory returns from six to five
 active changes, with their other rows unchanged. This archive changes no
 runtime behavior or external evidence status.
+
+## 2026-12-23: standalone CLI overwrite permission follow-up
+
+On fetched main `1f1d71a6787568f128a09c00fc0b79f6ab8f3f77`, eleven
+command/format/adapter variants admit an absent destination but omit the CLI's
+overwrite choice at final publication. Exact-source regressions reproduce 22
+wrong-success default cases; 22 explicit-overwrite and 11 uncontended controls
+pass. The local `preserve-cli-artifact-no-overwrite` change fixes this common
+class together for inference, CSV/folder profiles, PostgreSQL and query profiles,
+relationship reports and SQL export. All 55 cases pass after the correction;
+446 focused compatibility tests pass. No dependency or source-access change is
+needed. The bounded design and verification are recorded in
+`openspec/changes/preserve-cli-artifact-no-overwrite/verification.md`.
+
+Validation input/report aliases are a separate confirmed open implementation
+gap: on the same main, explicit `validate --overwrite --output` can replace
+its input specification or data file. This violates the input-immutability
+norm and requires separate admission tests and a bounded correction. The
+current overwrite-forwarding change does not claim to resolve that gap.

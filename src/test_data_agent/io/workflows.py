@@ -411,6 +411,7 @@ def write_csv_profile_artifact(
     output_path: Path,
     table_name: str | None = None,
     local_category_fields: tuple[LocalCategoryField, ...] = (),
+    overwrite: bool = True,
 ) -> DatasetProfile:
     ensure_paths_distinct(input_path, output_path)
     require_output_suffix(output_path, {".json"}, "profile output")
@@ -423,7 +424,7 @@ def write_csv_profile_artifact(
         budget=budget,
     )
     assert_profile_safe(profile, budget=budget)
-    write_dataset_profile_artifact(profile, output_path, budget=budget)
+    write_dataset_profile_artifact(profile, output_path, budget=budget, overwrite=overwrite)
     return profile
 
 

@@ -169,7 +169,7 @@ def export_postgres_sql_command(args: argparse.Namespace) -> int:
             raise ValueError("business rules are already embedded in the reviewed spec; use one rule source")
         spec.business_rules = load_business_rules(rules_path)
     rows_by_entity = generate_dataset(spec, seed=seed, budget=budget)
-    write_postgres_sql(spec, rows_by_entity, args.output, budget=budget)
+    write_postgres_sql(spec, rows_by_entity, args.output, budget=budget, overwrite=args.overwrite)
     print(
         "Wrote PostgreSQL SQL: "
         f"{display_untrusted_text(str(args.output), limit=240)}",
@@ -241,6 +241,7 @@ def profile_example_command(args: argparse.Namespace) -> int:
         cache_dir=args.cache_dir,
         use_cache=not args.no_cache,
         rule_sample_rows=args.rule_sample_rows,
+        overwrite=getattr(args, "overwrite", False),
     )
     write_profile_summary(args.output)
     return 0
@@ -310,7 +311,8 @@ def discover_relationships_command(args: argparse.Namespace) -> int:
     enforce_output_payload_size(len(payload), label="relationship report")
     budget.check_deadline("relationship report serialization")
     with atomic_binary_writer(
-        args.output, check_publication=lambda: budget.check_deadline("relationship report publication"),
+        args.output, overwrite=getattr(args, "overwrite", False),
+        check_publication=lambda: budget.check_deadline("relationship report publication"),
     ) as handle:
         handle.write(payload)
     return 0
@@ -362,6 +364,7 @@ def infer_dataset_spec_command(args: argparse.Namespace) -> int:
         entity_counts=entity_counts, max_total_rows=getattr(args, "max_total_rows", None),
         business_rules=load_business_rules(rules_path) if rules_path is not None else None,
         inference_options=inference_options,
+        overwrite=getattr(args, "overwrite", False),
     )
     print(
         "Wrote dataset spec: "
@@ -396,6 +399,7 @@ def profile_csv_command(args: argparse.Namespace) -> int:
         output_path=args.output,
         table_name=args.table,
         local_category_fields=tuple(getattr(args, "local_category_fields", ())),
+        overwrite=getattr(args, "overwrite", False),
     )
     write_profile_summary(args.output)
     return 0
@@ -411,7 +415,7 @@ def profile_postgres_command(args: argparse.Namespace, *, driver: Any) -> int:
         )
     except (PostgresClientError, PostgresProfileError) as exc:
         raise CliExternalServiceError(str(exc)) from None
-    write_dataset_profile_artifact(profile, args.output)
+    write_dataset_profile_artifact(profile, args.output, overwrite=getattr(args, "overwrite", False))
     write_profile_summary(args.output)
     return 0
 
@@ -456,7 +460,7 @@ def profile_query_command(args: argparse.Namespace, *, driver: Any) -> int:
             )
     except (SqlQueryProfileError, SqlQuerySourceError) as exc:
         raise CliExternalServiceError(str(exc)) from None
-    write_dataset_profile_artifact(profile, args.output)
+    write_dataset_profile_artifact(profile, args.output, overwrite=getattr(args, "overwrite", False))
     write_profile_summary(args.output)
     return 0
 
@@ -534,6 +538,7 @@ def profile_example_artifacts(
     use_cache: bool = True,
     rule_sample_rows: int = 50_000,
     local_category_fields: tuple[LocalCategoryField, ...] = (),
+    overwrite: bool = True,
 ) -> DatasetProfile:
     require_output_suffix(output_path, {".json"}, "profile output")
     input_folder_resolved = input_folder.resolve(strict=True)
@@ -548,7 +553,7 @@ def profile_example_artifacts(
         local_category_fields=local_category_fields,
     )
     assert_profile_safe(profile)
-    write_json_artifact(profile, output_path)
+    write_json_artifact(profile, output_path, overwrite=overwrite)
     return profile
 
 
