@@ -210,7 +210,7 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Release candidate / not stable</strong> · Package 1.8.2rc1
   <br>Package source a05609d476872f9cd2f40a85863e0317792df1f1
-  <br>Documentation 4af442d842d6cdc6de5b7c9f552cfd3488ae5ab9
+  <br>Documentation ffbd67e8ffb4d69143172a2c7db624edf415690d
   <br><a href="../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
 </aside>
 
@@ -1050,6 +1050,16 @@ original budget during CSV admission, row reads and scalar conversion.
 It preserves the captured MCP request deadline, CSV decoding and cumulative
 limits. Scalable validation and the separate JSON reader keep their existing
 contracts.</p>
+<h2 id="2026-12-22-ordinary-csv-validation-read-deadlines-baselined">2026-12-22: ordinary CSV validation read deadlines baselined<a class="headerlink" href="#2026-12-22-ordinary-csv-validation-read-deadlines-baselined" title="Permanent link">&para;</a></h2>
+<p><a href="https://github.com/wa-pis/agent-paranoid-android/pull/793">PR #793</a> honors the original local input deadline throughout
+ordinary CSV validation reads, including end of file. A late read stops
+before validation or report publication. All five push workflows passed
+on signed merge
+<code>4af442d842d6cdc6de5b7c9f552cfd3488ae5ab9</code>.</p>
+<p>The <a href="../evidence/2027-csv-validation-read-deadline-archive.json">archive evidence</a> records the reviewed
+head, CI and five preserved source files. One requirement and five
+scenarios are now in <code>artifact-contract</code>. The current inventory returns
+to five active changes. This archive changes no runtime behavior.</p>
               
 </div>
 
