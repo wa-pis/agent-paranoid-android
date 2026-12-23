@@ -210,7 +210,7 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Release candidate / not stable</strong> · Package 1.8.2rc1
   <br>Package source a05609d476872f9cd2f40a85863e0317792df1f1
-  <br>Documentation 9335ad65e4365ee8284410d9295b8b0e1a22c886
+  <br>Documentation 1f1d71a6787568f128a09c00fc0b79f6ab8f3f77
   <br><a href="../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
 </aside>
 
@@ -1108,6 +1108,20 @@ signed merge <code>8b9fbb9716efb32b250e4e056e29fff346149c7d</code>.</p>
 head, CI and five preserved source files. One requirement and four scenarios
 are now in <code>artifact-contract</code>. The current inventory returns to five active
 changes. This archive changes no runtime behavior.</p>
+<h2 id="2026-12-23-next-p2-retain-validation-report-overwrite-permission">2026-12-23: next P2 — retain validation report overwrite permission<a class="headerlink" href="#2026-12-23-next-p2-retain-validation-report-overwrite-permission" title="Permanent link">&para;</a></h2>
+<p>On signed merge <code>8b9fbb9716efb32b250e4e056e29fff346149c7d</code> after
+<a href="https://github.com/wa-pis/agent-paranoid-android/pull/797">PR #797</a>, the
+confirmed follow-up above remains present in both ordinary and scalable
+validation. All 18 default race cases replaced a competing fictional report
+and returned success; 18 explicit-overwrite controls passed.</p>
+<p>The <code>openspec/changes/preserve-validation-report-no-overwrite</code> change forwards
+the existing overwrite flag to the existing budgeted JSON writer. Its
+atomic no-overwrite installation preserves the competing file even at the
+last filesystem race. All 36 new CLI cases pass across CSV, JSON and Parquet,
+checking default refusal, authorized replacement, input immutability and
+cleanup. The report deadline, existing sanitized error boundary, MCP and
+recovery contracts remain in effect. Delivery and baseline reconciliation
+are still open for this local change.</p>
               
 </div>
 
