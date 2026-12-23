@@ -496,7 +496,6 @@ def test_completed_openspec_changes_are_archived_and_baselined() -> None:
         "external-feedback-1-6",
         "trino-authenticated-profiling", "bounded-profile-statistics",
         "port-local-improvements-1-7-1",
-        "bound-ordinary-validation-report-deadlines",
         "project-evidence-and-onboarding",
     } == active
 
@@ -2208,6 +2207,15 @@ def test_archived_inference_planner_deadline_retains_body_and_source_bytes() -> 
             "ADDED",
             "Ordinary JSON Validation Reads Share the Local Input Deadline",
             6,
+            "artifact-contract",
+            "verification.md",
+        ),
+        (
+            "2026-12-23-bound-ordinary-validation-report-deadlines",
+            "ordinary-validation-report-deadline",
+            "ADDED",
+            "Ordinary CLI Validation Report Publication Shares the Validation Deadline",
+            4,
             "artifact-contract",
             "verification.md",
         ),
