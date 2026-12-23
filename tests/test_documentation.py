@@ -496,7 +496,6 @@ def test_completed_openspec_changes_are_archived_and_baselined() -> None:
         "external-feedback-1-6",
         "trino-authenticated-profiling", "bounded-profile-statistics",
         "port-local-improvements-1-7-1",
-        "bound-csv-validation-read-deadlines",
         "project-evidence-and-onboarding",
     } == active
 
@@ -2190,6 +2189,15 @@ def test_archived_inference_planner_deadline_retains_body_and_source_bytes() -> 
             "ADDED",
             "Scalable CLI Validation Report Publication Shares the Execution Deadline",
             4,
+            "artifact-contract",
+            "verification.md",
+        ),
+        (
+            "2026-12-22-bound-csv-validation-read-deadlines",
+            "csv-validation-read-deadline",
+            "ADDED",
+            "Ordinary CSV Validation Reads Share the Local Input Deadline",
+            5,
             "artifact-contract",
             "verification.md",
         ),
