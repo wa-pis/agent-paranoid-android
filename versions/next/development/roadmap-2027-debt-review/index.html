@@ -210,7 +210,7 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Release candidate / not stable</strong> · Package 1.8.2rc1
   <br>Package source a05609d476872f9cd2f40a85863e0317792df1f1
-  <br>Documentation 8b9fbb9716efb32b250e4e056e29fff346149c7d
+  <br>Documentation 9335ad65e4365ee8284410d9295b8b0e1a22c886
   <br><a href="../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
 </aside>
 
@@ -1098,6 +1098,16 @@ report created by another writer after successful destination preflight
 is currently replaced without <code>--overwrite</code>, because the artifact helper
 omits the writer's explicit overwrite argument. This requires a separate
 publication-policy change and concurrency regressions.</p>
+<h2 id="2026-12-23-ordinary-cli-validation-report-publication-deadlines-baselined">2026-12-23: ordinary CLI validation report publication deadlines baselined<a class="headerlink" href="#2026-12-23-ordinary-cli-validation-report-publication-deadlines-baselined" title="Permanent link">&para;</a></h2>
+<p><a href="https://github.com/wa-pis/agent-paranoid-android/pull/797">PR #797</a> carries the original ordinary validation
+budget through optional report preflight, serialization and atomic publication.
+Late reports use the existing identity-aware rollback. The separate input
+budget retains its existing ownership. All five push workflows passed on
+signed merge <code>8b9fbb9716efb32b250e4e056e29fff346149c7d</code>.</p>
+<p>The <a href="../evidence/2027-ordinary-validation-report-deadline-archive.json">archive evidence</a> records the reviewed
+head, CI and five preserved source files. One requirement and four scenarios
+are now in <code>artifact-contract</code>. The current inventory returns to five active
+changes. This archive changes no runtime behavior.</p>
               
 </div>
 
