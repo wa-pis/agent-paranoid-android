@@ -180,3 +180,25 @@ retain exact source/head/merge/review identities and all 27 source-baseline
 hashes. Other evidence gaps, spec/profile scans and broader adapter/performance
 work remain separate. This archive changes no runtime, budget ceiling, source
 authority, approval, registration, activation, dependency, version or release.
+
+## 2026-12-23 validation report overwrite reconciliation
+
+Archived `preserve-validation-report-no-overwrite` after verifying the exact
+reviewed head and signed merge in
+[PR #799](https://github.com/wa-pis/agent-paranoid-android/pull/799), successful
+head checks and all five successful post-merge workflows. Normal archival
+newly integrates one complete requirement and five scenarios into
+`artifact-contract`; the whole body was absent from the fetched baseline and
+now occurs exactly once.
+
+All five original files remain byte-for-byte unchanged. The separate
+disposition closes reviewed delivery and baseline reconciliation while
+retaining historical unchecked tasks and local checkpoint statements.
+The [compact manifest](development/evidence/2027-validation-report-no-overwrite-archive.json)
+records exact source/head/merge identities and retained historical patch hashes.
+It also records the confirmed open input/report alias implementation gap;
+closure is limited to #799's delivered overwrite-policy/race fix and baseline
+integration, without claiming universal input-immutability compliance.
+The current inventory contains five remaining active changes; their evidence
+gaps are unchanged. This archive changes no runtime, source access, dependency,
+activation, version or release.
