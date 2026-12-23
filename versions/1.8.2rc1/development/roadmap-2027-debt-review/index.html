@@ -210,7 +210,7 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Release candidate / not stable</strong> · Package 1.8.2rc1
   <br>Package source a05609d476872f9cd2f40a85863e0317792df1f1
-  <br>Documentation dfb3d708aa9d624c4cdbe9c81b1f9322d651e395
+  <br>Documentation acc79aac5370c557ab801fd1f3cbbc53798a6444
   <br><a href="../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
 </aside>
 
@@ -1146,6 +1146,22 @@ retains all five original files and separates historical checkpoints from
 confirmed reviewed delivery. The current inventory returns from six to five
 active changes, with their other rows unchanged. This archive changes no
 runtime behavior or external evidence status.</p>
+<h2 id="2026-12-23-standalone-cli-overwrite-permission-follow-up">2026-12-23: standalone CLI overwrite permission follow-up<a class="headerlink" href="#2026-12-23-standalone-cli-overwrite-permission-follow-up" title="Permanent link">&para;</a></h2>
+<p>On fetched main <code>1f1d71a6787568f128a09c00fc0b79f6ab8f3f77</code>, eleven
+command/format/adapter variants admit an absent destination but omit the CLI's
+overwrite choice at final publication. Exact-source regressions reproduce 22
+wrong-success default cases; 22 explicit-overwrite and 11 uncontended controls
+pass. The local <code>preserve-cli-artifact-no-overwrite</code> change fixes this common
+class together for inference, CSV/folder profiles, PostgreSQL and query profiles,
+relationship reports and SQL export. All 55 cases pass after the correction;
+446 focused compatibility tests pass. No dependency or source-access change is
+needed. The bounded design and verification are recorded in
+<code>openspec/changes/preserve-cli-artifact-no-overwrite/verification.md</code>.</p>
+<p>Validation input/report aliases are a separate confirmed open implementation
+gap: on the same main, explicit <code>validate --overwrite --output</code> can replace
+its input specification or data file. This violates the input-immutability
+norm and requires separate admission tests and a bounded correction. The
+current overwrite-forwarding change does not claim to resolve that gap.</p>
               
 </div>
 

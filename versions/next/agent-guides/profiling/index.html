@@ -210,7 +210,7 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Historical / maintainer material</strong> · Package 1.8.2rc1
   <br>Package source a05609d476872f9cd2f40a85863e0317792df1f1
-  <br>Documentation dfb3d708aa9d624c4cdbe9c81b1f9322d651e395
+  <br>Documentation acc79aac5370c557ab801fd1f3cbbc53798a6444
   <br><a href="../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
 </aside>
 
@@ -258,6 +258,12 @@ before the next phase. Calls to the artifact inference workflow without a budget
 create one bounded invocation budget; direct spec-writer calls retain their
 optional budget and existing overwrite default. MCP publication refuses a
 concurrently created destination.</p>
+<p>The standalone CLI carries its explicit <code>--overwrite</code> choice through CSV and
+folder profiling, database profile publication, inferred JSON/YAML specs and
+relationship reports. No-overwrite publication preserves a competing destination
+even at final installation. The existing direct Python profile helpers retain
+their replacement default; CLI permission is passed explicitly. This does not
+change source access, profile contents, deadlines or MCP publication policy.</p>
 <p>The CSV profile artifact writer and the inferred-spec artifact workflow's
 profile precheck also check their original deadlines during profile safety
 traversal. An expired classifier result stops the scan before the next

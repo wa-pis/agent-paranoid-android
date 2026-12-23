@@ -210,7 +210,7 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Release candidate / not stable</strong> · Package 1.8.2rc1
   <br>Package source a05609d476872f9cd2f40a85863e0317792df1f1
-  <br>Documentation dfb3d708aa9d624c4cdbe9c81b1f9322d651e395
+  <br>Documentation acc79aac5370c557ab801fd1f3cbbc53798a6444
   <br><a href="../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
 </aside>
 
@@ -242,6 +242,12 @@ points, then exits successfully.</p>
 <li><a href="../cli-errors/">CLI Errors And Exit Codes</a></li>
 <li><a href="../shell-completion/">Shell Completion</a></li>
 </ul>
+<p>Development follow-up (unreleased): standalone profile, inference, relationship
+report and PostgreSQL SQL-export commands carry <code>--overwrite</code> through atomic
+publication. Without it, a competing destination created after preflight is
+preserved, including at final installation. Explicit overwrite retains existing
+replacement behavior. This correction does not change installed release
+behavior or grant permission to replace input artifacts.</p>
 <h2 id="generate-and-validate">Generate And Validate<a class="headerlink" href="#generate-and-validate" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
