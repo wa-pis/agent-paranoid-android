@@ -34,6 +34,36 @@
       "disposition": "open-work-or-evidence"
     },
     {
+      "change": "feedback-release-1-8-2rc2",
+      "completed": 3,
+      "open_tasks": [
+        "Pass final-main release checks, strict documentation and OpenSpec validation.",
+        "Complete independent review of the full final-main candidate composition.",
+        "Deliver the release preparation and pass all final exact-main workflows.",
+        "Pass Ubuntu no-publish preflight and independent installed-artifact review.",
+        "Accept the exact source/artifacts with a signed manifest after authorization.",
+        "Publish only after acceptance and verify public artifacts and documentation."
+      ],
+      "missing_documents": [],
+      "spec_files": [],
+      "evidence_files": [],
+      "disposition": "open-work-or-evidence"
+    },
+    {
+      "change": "fix-transformation-root-option-diagnostics",
+      "completed": 4,
+      "open_tasks": [
+        "Pass focused and complete release checks, strict docs and OpenSpec validation.",
+        "Complete fresh independent review of the correction and exact candidate."
+      ],
+      "missing_documents": [],
+      "spec_files": [
+        "specs/selective-source-transformation/spec.md"
+      ],
+      "evidence_files": [],
+      "disposition": "open-work-or-evidence"
+    },
+    {
       "change": "port-local-improvements-1-7-1",
       "completed": 14,
       "open_tasks": [

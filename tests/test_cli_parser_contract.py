@@ -214,6 +214,64 @@ def test_abbreviated_json_preserves_transformation_parser_error_mode(position: s
     assert "fictional-private-marker" not in output.out
 
 
+@pytest.mark.parametrize("flag", ["--json", "--jso", "--j", "--debug", "--debu", "--d"])
+@pytest.mark.parametrize("command", ["transform-execute", "transform-approve", "transform-batch"])
+def test_transformation_rejects_attached_root_flag_values_without_disclosure(
+    flag: str, command: str, monkeypatch: pytest.MonkeyPatch, capsys,
+) -> None:
+    marker = "fictional-private-root-option"
+    arguments = [f"{flag}={marker}", command, "fictional.csv", "fictional.yaml",
+                 "fictional-destination"]
+    _assert_transformation_root_error(arguments, marker, flag.startswith("--j"), monkeypatch, capsys)
+
+
+@pytest.mark.parametrize("prefix", ["--", "-"])
+@pytest.mark.parametrize("json_output", [False, True])
+@pytest.mark.parametrize("command", ["transform-execute", "transform-approve", "transform-batch"])
+def test_transformation_rejects_unknown_leading_flags_without_disclosure(
+    prefix: str, json_output: bool, command: str, monkeypatch: pytest.MonkeyPatch, capsys,
+) -> None:
+    marker = "fictional-private-root-option"
+    arguments = [f"{prefix}{marker}", *(["--json"] if json_output else []), command,
+                 "fictional.csv", "fictional.yaml", "fictional-destination"]
+    _assert_transformation_root_error(arguments, marker, json_output, monkeypatch, capsys)
+
+
+def _assert_transformation_root_error(
+    arguments: list[str], marker: str, json_output: bool,
+    monkeypatch: pytest.MonkeyPatch, capsys,
+) -> None:
+    from test_data_agent import cli_transformation_candidate
+
+    def unexpected_dispatch(*args, **kwargs):
+        pytest.fail("rejected arguments reached a command handler")
+
+    monkeypatch.setattr(cli_module, "run_command", unexpected_dispatch)
+    monkeypatch.setattr(cli_transformation_candidate, "_candidate_common_main", unexpected_dispatch)
+    with pytest.raises(SystemExit) as exc_info:
+        cli_module.main(arguments)
+    output = capsys.readouterr()
+    assert exc_info.value.code == 2
+    assert marker not in output.out + output.err
+    if json_output:
+        assert output.err == ""
+        document = json.loads(output.out)
+        assert document["error"]["code"] == "invalid_arguments"
+        assert document["error"]["message"] == "invalid transformation arguments"
+    else:
+        assert output.out == ""
+        assert "invalid transformation arguments" in output.err
+
+
+def test_root_literal_delimiter_does_not_select_a_later_transformation_command(capsys) -> None:
+    arguments = ["--", "transform-execute", "--fictional-unknown-option"]
+    with pytest.raises(SystemExit) as exc_info:
+        cli_module.build_parser(arguments).parse_args(arguments)
+    output = capsys.readouterr()
+    assert exc_info.value.code == 2
+    assert "invalid transformation arguments" not in output.err
+
+
 @pytest.mark.parametrize("flags", [["--j"], ["--debu"], ["--de", "--jso"], ["--js", "--d"]])
 def test_abbreviated_root_flags_reach_dispatch_without_execution(
     flags: list[str], monkeypatch: pytest.MonkeyPatch,

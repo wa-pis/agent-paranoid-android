@@ -35,6 +35,8 @@ def _compose_activation_patches(root: Path, destination: Path) -> None:
     patches.append(root / "tests/fixtures/activation/inference-legacy-profile-normalization-overlay.patch")
     # Unwind CLI/MCP deduplication before historical context; reapply last.
     patches.append(root / "tests/fixtures/activation/cli-mcp-deduplication-overlay.patch")
+    # Unwind malformed-root diagnostic routing before the earlier parser overlays.
+    patches.append(root / "tests/fixtures/activation/transformation-root-option-diagnostics-overlay.patch")
     # Handle both Git-style and unified patches, including newly created files.
     targets = {line[6:] for patch in patches for line in patch.read_text().splitlines()
         if line.startswith("+++ b/")}

@@ -4,52 +4,65 @@ All notable changes to this project are documented here.
 
 ## Unreleased
 
+## [1.8.2rc2] - 2026-12-24
+
+In preparation; acceptance and publication are pending. Stable 1.8.1 remains
+recommended. See [candidate status](docs/1.8.2rc2-release-status.md) before
+selecting this version.
+
+### Added
+
+- Add a [fictional banking reconciliation example](examples/banking/README.md)
+  with four accounts, 24 transactions and independent saved-row balance checks
+  using exact `Decimal` arithmetic. It uses the existing serial generator;
+  it does not add a banking integration or double-entry accounting engine.
+
+### Fixed
+
+- Reject relational-scenario inputs that reuse the same mutable key cell before
+  changing caller rows; independent key cells retain their existing behavior.
+- Clean the newly installed scalable output after a failed no-overwrite
+  publication, without deleting a competing replacement destination.
+
 ### Security
 
 - Reject local validation report destinations that alias the input specification,
   external business rules or an existing bundle entry, including hardlink aliases,
   even with `--overwrite`. Independent external report overwrite remains supported.
-- Preserve competing standalone CLI profile, inferred-spec, relationship-report
-  and PostgreSQL SQL-export files unless `--overwrite` is explicit, including
-  races at final installation. Direct Python helper replacement defaults stay
-  compatible.
-- Stop Parquet profiling when its local or MCP deadline expires before
-  another row-group or batch read. Late batches and footer statistics
-  are discarded; no partial profile is published.
-- Apply the same profiling deadline through CLI `profile-parquet` safety
-  checks and file publication. Expired runs leave no new profile and restore
-  the previous profile if the CLI has just replaced it.
-- Apply the existing local input deadline while reading Parquet for ordinary
-  dataset validation. Late reads fail before validation can publish a report.
-- Honor the execution-policy deadline while reading Parquet in scalable
-  dataset validation. Late batches cannot reach validation or its report.
-- Keep the scalable execution deadline through CLI validation report
-  publication and use the writer's existing ownership checks for late rollback.
-- Use the existing local input deadline throughout ordinary CSV validation
-  reads, including end of file. A late read cannot produce a validation report.
-- Keep the existing local input deadline through ordinary JSON reads, parsing
-  and row inspection. Late JSON input cannot produce a validation report.
-- Keep the ordinary validation budget through CLI report serialization and
-  atomic publication, including rollback of a late new or overwritten report.
-- Preserve competing CLI validation reports unless `--overwrite` is explicit,
-  including destination races during serialization and final installation.
+- Preserve competing standalone CLI profiles, inferred specifications,
+  relationship reports, PostgreSQL SQL exports and validation reports unless
+  `--overwrite` is explicit, including races at final installation. Direct
+  Python helper replacement defaults stay compatible.
+- Retain the original local or MCP Parquet profiling deadline through row-group
+  and batch reads, footer statistics, safety checks, summary preparation and
+  profile publication. Late runs publish no partial profile; a late CLI
+  replacement restores its previous profile.
+- Apply the original input deadline through ordinary CSV, JSON and Parquet
+  validation reads, including JSON parsing, row inspection and end of file.
+  Scalable Parquet reads retain their execution-policy deadline; late input
+  cannot reach validation or its report.
+- Keep ordinary/scalable CLI validation deadlines through report serialization
+  and atomic publication, including rollback of late new or overwritten reports.
+  MCP validation also keeps its invocation deadline through response preparation
+  and report publication.
 - Reject expired profile-to-spec inference before the next phase or atomic
-  publication using the original invocation budget. MCP publication also
-  preserves destinations created concurrently after preflight.
-- Enforce the remaining invocation deadline inside dataset normalization,
-  including report, combined writer validation and PostgreSQL SQL rendering.
-  Check after parsing before copying a row; preserve normalization results,
-  caller inputs and native/business-rule work counters with sufficient time.
-- Enforce the remaining invocation deadline inside generated-row privacy checks,
-  including mixed/negative generation with optional reports disabled, dataset
-  reports and PostgreSQL SQL export. Privacy checks retain the existing
-  native/business-rule work counter and privacy policy.
-- Stop schema validation at cooperative deadline checkpoints using the original
-  invocation budget in dataset validation, generation and transformation batches.
-  Schema checks retain the existing rule-work counter semantics.
+  publication, retaining the original invocation budget through profile safety,
+  planner scans and legacy-profile normalization. MCP publication also preserves
+  destinations created concurrently after preflight.
+- Keep the remaining invocation deadline and existing work-counter semantics
+  throughout schema validation, value normalization and generated-row privacy
+  checks. Coverage includes validation, generation and transformation batches,
+  mixed/negative generation with optional reports disabled, combined reports
+  and PostgreSQL SQL export.
 - Apply the remaining invocation time and rule-work allowance during final
   validation of synthesized transformation output, rejecting exhausted runs
   before successful results or publication.
+- Retain the operator-selected workspace boundary if its canonical root changes;
+  later path resolution cannot acquire authority through a replacement symlink.
+- Preserve safe transformation diagnostics and JSON errors when the CLI's
+  existing `--json` and `--debug` abbreviations are used before the command.
+  Malformed leading options, including rejected attached boolean values,
+  also retain value-free errors and stop before command handlers.
 - Exclude the vulnerable orjson backend from Trino installations by temporarily
   constraining the `trino` and `all` extras to Trino `>=0.330.0,<0.336.0` and
   Requests `>=2.32.4`. The reviewed Trino 0.335.0 client uses standard-library
@@ -58,6 +71,8 @@ All notable changes to this project are documented here.
   before upgrading an existing Trino environment.
 - Detach unexpected PostgreSQL query-profiling failures from driver exception
   objects while retaining the fixed public error message and cleanup behavior.
+- Require the reviewed Bookworm `login` and `passwd` packages in the shared
+  container runtime, retaining minimum-version checks for all three targets.
 
 ## [1.8.2rc1] - 2026-12-09
 

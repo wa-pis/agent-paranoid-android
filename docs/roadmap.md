@@ -3,8 +3,10 @@
 English · [Русский](ru/roadmap.md)
 
 These are directions, not committed dates. Stable [1.8.1](1.8.1-release-status.md)
-remains recommended. [1.8.2rc1](1.8.2rc1-release-status.md) packages relational
-onboarding and container security updates as a separate preview.
+remains recommended. [1.8.2rc2](1.8.2rc2-release-status.md) is in preparation,
+with runtime scope frozen to merged fixes, refactoring and the fictional banking
+example. Source and artifact acceptance and publication are pending.
+[1.8.2rc1](1.8.2rc1-release-status.md) remains the previous publicly verified candidate.
 Released capabilities include bounded parallel/streaming generation, capacity
 forecasts, CPython 3.11–3.15, MCP, configurable inference and shared profiling
 privacy. See the [release history](history.md) and supported scope before
@@ -14,7 +16,7 @@ planning new features.
 
 - Use the three-table onboarding/SQLite rehearsal from
   [the feedback handoff](development/project-feedback-review.md) and track
-  [1.8.2rc1 acceptance](1.8.2rc1-release-status.md) separately from a future stable
+  [1.8.2rc2 preparation and acceptance](1.8.2rc2-release-status.md) separately from a future stable
   1.8.2 decision. Historical 100k/1M/10M results retain their original source
   identity; they do not certify current-release capacity. Independent technical
   AI reviews are recorded in the PR; a human security audit and participant ETL
@@ -74,8 +76,10 @@ from this roadmap.
 
 ### Next 30 Days: 2026-12-09 To 2027-01-08
 
-- **P0 — release evidence:** use [verified 1.8.2rc1 evidence](release-evidence-1.8.2rc1.md)
-  before a separate stable 1.8.2 decision; retain the stable 1.8.1 recommendation.
+- **P0 — release evidence:** complete the separate [1.8.2rc2 preparation and
+  acceptance](1.8.2rc2-release-status.md) before a stable 1.8.2 decision. Keep
+  [verified 1.8.2rc1 evidence](release-evidence-1.8.2rc1.md) bound to its original
+  artifact and retain the stable 1.8.1 recommendation.
 - **P0 — reconcile work:** inventory top-level active OpenSpec proposals and
   distinguish shipped-but-unarchived work, unresolved evidence and proposed
   capabilities. Archive only after baseline/spec reconciliation. Keep a debt
