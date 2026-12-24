@@ -6,9 +6,9 @@ All notable changes to this project are documented here.
 
 ## [1.8.2rc2] - 2026-12-24
 
-In preparation; acceptance and publication are pending. Stable 1.8.1 remains
-recommended. See [candidate status](docs/1.8.2rc2-release-status.md) before
-selecting this version.
+Published candidate with publicly verified artifacts. Stable 1.8.1 remains
+recommended. See [candidate status](docs/1.8.2rc2-release-status.md) for exact
+acceptance identities and post-publication documentation verification.
 
 ### Added
 

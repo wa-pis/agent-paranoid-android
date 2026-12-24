@@ -4,9 +4,11 @@
 - [x] Correct diagnostic routing without accepting malformed arguments.
 - [x] Add command/flag coverage and no-handler-dispatch assertions.
 - [x] Preserve historical activation patch composition with a reversible test overlay.
-- [ ] Pass focused and complete release checks, strict docs and OpenSpec validation.
-- [ ] Complete fresh independent review of the correction and exact candidate.
+- [x] Pass focused and complete release checks, strict docs and OpenSpec validation.
+- [x] Complete fresh independent review of the correction and exact candidate.
 
-This correction is included in the unpublished 1.8.2rc2 candidate. Final-main
-acceptance, Ubuntu artifact preflight and publication remain separate release
-gates in `feedback-release-1-8-2rc2`.
+This correction is included in published 1.8.2rc2. Exact-main review, checks
+and accepted artifact identities are recorded in
+`docs/release-evidence-1.8.2rc2.md`. Post-publication documentation verification
+remains a separate gate in `feedback-release-1-8-2rc2`. Completed tasks require
+separate baseline reconciliation before archive approval.

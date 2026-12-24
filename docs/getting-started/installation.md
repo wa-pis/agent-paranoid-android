@@ -4,10 +4,9 @@ English · [Русский](../ru/getting-started/installation.md)
 
 Stable `1.8.1` is the recommended default.
 
-Candidate `1.8.2rc2` is in preparation; acceptance and publication are pending.
-Check [its status](../1.8.2rc2-release-status.md) before attempting a separate
-candidate installation. [1.8.2rc1](../1.8.2rc1-release-status.md) remains the
-previous publicly verified candidate.
+Candidate `1.8.2rc2` is published with publicly verified artifacts.
+See [its status](../1.8.2rc2-release-status.md) for exact identities and
+post-publication documentation verification; evaluate it separately.
 
 ## Requirements
 
@@ -126,9 +125,9 @@ or [Profile PostgreSQL](../how-to/postgresql.md) for an allowlisted database.
 
 ## Candidate Evaluation
 
-Stable 1.8.1 remains the recommended default. Only after candidate publication
-is confirmed in [candidate status](../1.8.2rc2-release-status.md), choose one
-exact installation in a separate environment:
+Stable 1.8.1 remains the recommended default. To evaluate the
+[published candidate](../1.8.2rc2-release-status.md), choose one exact
+installation in a separate environment:
 
 ```bash
 python3 -m pip install "agent-paranoid-android==1.8.2rc2"

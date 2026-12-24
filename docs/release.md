@@ -3,25 +3,22 @@
 Use this process before merging release candidates or creating tags.
 
 The [project-feedback handoff](development/project-feedback-review.md) preserves
-the preparation context. [1.8.2rc1 acceptance](release-evidence-1.8.2rc1.md)
+the preparation context. [1.8.2rc2 acceptance](release-evidence-1.8.2rc2.md)
 records the actual signed release, exact-source gates and public artifacts.
 
-## 1.8.2rc2 Preparation
+## 1.8.2rc2 Candidate
 
-The owner selected **1.8.2rc2** after review and delivery of PR #805.
-[Candidate status](1.8.2rc2-release-status.md) records the frozen scope and open
-acceptance gates. This preparation packages the full post-RC1 main delta;
-it also closes a pre-existing malformed transformation root-flag diagnostic
-gap found during final source review. New feature and dependency work is
-deferred. Stable 1.8.1 remains recommended,
-and 1.8.2rc1 remains the previously publicly verified candidate.
+Candidate [1.8.2rc2](1.8.2rc2-release-status.md) is published with publicly
+verified artifacts. It packages the full post-RC1 main delta, including merged
+fixes, refactoring, the fictional banking rehearsal and the value-free parser
+diagnostic correction found during final source review. Exact-main technical
+source/artifact review, five main gates, Ubuntu preflight and signed acceptance
+are recorded in its [release evidence](release-evidence-1.8.2rc2.md).
 
-Complete independent technical source/artifact review, full exact-main gates,
-Ubuntu preflight hashes, signed acceptance and public verification for the new
-candidate. Earlier PR/main results retain their own SHA and artifact identity.
-Version preparation does not establish publication, dataset approval or new
-transformation activation. The owner authorized candidate publication after
-these exact-source and artifact gates pass.
+Post-publication EN/RU guide revision and full documentation verification remain
+separate gates. Stable 1.8.1 remains recommended. Historical evidence retains its
+own source and artifacts; publication does not authorize a dataset, preservation
+consent or new transformation activation.
 
 ## 1.8.2rc1 Feedback Candidate
 
