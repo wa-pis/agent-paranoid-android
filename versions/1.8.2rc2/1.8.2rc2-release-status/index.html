@@ -210,18 +210,19 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Release candidate / not stable</strong> · Package 1.8.2rc2
   <br>Package source aa0691fa998fb79bd0259e88adc72fef10acff44
-  <br>Documentation aa0691fa998fb79bd0259e88adc72fef10acff44
+  <br>Documentation e3b9078ae5f68c168b1654d7af3adca86fe22e4f
   <br><a href="../../../versions/stable/">Stable version selector</a> · <a href="../downloads/">Downloads</a>
 </aside>
 
 
 
                 <h1 id="182rc2-release-status">1.8.2rc2 release status<a class="headerlink" href="#182rc2-release-status" title="Permanent link">&para;</a></h1>
-<p><strong>Preparation in progress.</strong> The owner selected 1.8.2rc2 after independent
-review and merge of PR #805. The owner authorized release after final review,
-exact-main checks, Ubuntu preflight and acceptance; those gates remain open.
-Stable <strong>1.8.1 remains recommended</strong>; <a href="../1.8.2rc1-release-status/">1.8.2rc1</a>
-is the previously published and publicly verified candidate.</p>
+<p><strong>Published candidate; public artifacts verified.</strong> Signed <code>v1.8.2rc2</code> binds
+accepted main <code>aa0691fa998fb79bd0259e88adc72fef10acff44</code>
+(tree <code>f99b7da6dec118f1d5a2b91dcaef1c48527e2eae</code>). See the
+<a href="../release-evidence-1.8.2rc2/">release evidence</a> for tag, source, artifacts and
+verification identities. Stable <strong>1.8.1 remains recommended</strong>. Post-publication
+documentation revision and full documentation verification remain pending.</p>
 <h2 id="frozen-scope">Frozen scope<a class="headerlink" href="#frozen-scope" title="Permanent link">&para;</a></h2>
 <p>The preparation starts from delivered main
 <code>08589b18411d066a7c0e15820eb22af633d8a42b</code>, including reviewed #804 input
@@ -242,23 +243,26 @@ See <code>fix-transformation-root-option-diagnostics</code> for the focused corr
 Project metadata, <code>version.py</code> and the root lock identify 1.8.2rc2 with Beta
 maturity. The preparation retains the delivered dependency graph and existing
 safety/activation contracts. New feature and debt work is deferred.</p>
-<h2 id="acceptance-to-complete">Acceptance to complete<a class="headerlink" href="#acceptance-to-complete" title="Permanent link">&para;</a></h2>
+<h2 id="acceptance-and-verification">Acceptance and verification<a class="headerlink" href="#acceptance-and-verification" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Run the full release gate, strict documentation/OpenSpec and focused
-  version/packaging checks on the preparation; record their actual source scope.</li>
-<li>Independently review the complete candidate source and installed artifacts.</li>
-<li>Deliver the preparation and pass CI, Containers, Documentation, Security and
-  OpenSSF Scorecard on the final main commit. PR checks retain their own SHA.</li>
-<li>Run no-publish Ubuntu artifact preflight for that exact reviewed commit;
-  retain its wheel/sdist hashes and installed Python 3.11–3.15/extras results.</li>
-<li>After acceptance, use the owner's release authorization to bind the exact SHA, approvals,
-  gates and Ubuntu hashes in the signed manifest/tag and accepted-commit setting.</li>
-<li>Publish and run <code>Verify Published Release</code>, then verify candidate EN/RU pages,
-  offline exports and public artifacts. Retain the stable documentation default.</li>
+<li>Independent technical AI source review covers all 50 changed runtime paths;
+  the malformed transformation diagnostic finding is closed. Separate installed
+  artifact review binds the accepted Ubuntu distributions.</li>
+<li>CI, Containers, Documentation, Security and Scorecard passed on the exact
+  accepted main. The stable Python 3.11–3.15 CI matrix is distinct from preflight.</li>
+<li>Ubuntu no-publish preflight on CPython 3.12.16 passed 7,323 tests with 35 skips
+  and 92.77% coverage, then built and smoke-checked the distributions. The local
+  exact-main macOS CPython 3.13.14 gate passed 7,322 tests with 36 skips and
+  92.77% coverage; counts retain their separate environment scope.</li>
+<li>Signed acceptance, public distribution hashes, three immutable image digests
+  and the successful artifacts-scope run are recorded in the release evidence.
+  Public installation checks and isolated accepted-wheel checks have separate
+  Python/profile scopes there; preflight does not prove either entire matrix.</li>
 </ul>
-<p>The future <code>release-evidence-1.8.2rc2.md</code> will record actual accepted identities
-and results. Earlier RC1, #804 and #805 reviews, local packaging checks and
-main workflows do not qualify the future final candidate or its artifacts.</p>
+<p>The post-publication EN/RU guide revision, offline exports and full public
+documentation verification are still pending. Documentation uses its own
+revision, separate from the accepted package source; the stable default remains
+1.8.1. Earlier RC1, #804 and #805 evidence retains its original identity.</p>
 <h2 id="retained-limits">Retained limits<a class="headerlink" href="#retained-limits" title="Permanent link">&para;</a></h2>
 <p>Independent human security audit, real participant ETL pilot, independent
 competitor comparison and large relational capacity remain open. No enterprise

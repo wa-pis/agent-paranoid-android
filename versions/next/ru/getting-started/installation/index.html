@@ -232,16 +232,16 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Release candidate / not stable</strong> · Package 1.8.2rc2
   <br>Package source aa0691fa998fb79bd0259e88adc72fef10acff44
-  <br>Documentation aa0691fa998fb79bd0259e88adc72fef10acff44
+  <br>Documentation e3b9078ae5f68c168b1654d7af3adca86fe22e4f
   <br><a href="../../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Скачать</a>
 </aside>
 
 
 
                 <h1 id="_1">Установка<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
-<p>Кандидат <code>1.8.2rc2</code> готовится; приёмка и публикация ещё не завершены.
-См. <a href="../../../1.8.2rc2-release-status/">статус кандидата — English</a>.
-Предыдущий кандидат <a href="../../../1.8.2rc1-release-status/">1.8.2rc1</a> опубликован и публично проверен.
+<p>Кандидат <code>1.8.2rc2</code> опубликован; публичные артефакты проверены.
+Точные идентификаторы и проверка документации после публикации записаны в
+<a href="../../../1.8.2rc2-release-status/">статусе кандидата — English</a>.
 Рекомендуемая стабильная версия остаётся <code>1.8.1</code>.</p>
 <p><a href="../../../getting-started/installation/">English</a> · Русский</p>
 <p>Рекомендуемая стабильная версия — <strong>1.8.1</strong>. Нужны Python 3.11+, место для результата и отдельная рабочая папка. CI поддерживает CPython 3.11–3.15.</p>
@@ -272,9 +272,9 @@ test-data-agent doctor
 <p>Base поддерживает CSV, JSON и SQL export. Устанавливайте нужный extra с тем же точным pin: например, python -m pip install "agent-paranoid-android[parquet]==1.8.1". Доступны parquet, profiling, mcp, trino, postgres, openai и gigachat; all предназначен для разработки/демо/контейнеров.</p>
 <p>Проверьте extra локально через test-data-agent doctor --require-extra parquet, заменив имя. Это не проверка сети, credentials или подключения БД/provider. GigaChat и OpenAI adapters остаются experimental. См. <a href="../../reference/support-policy/">поддержку</a> и <a href="../../../reference/dependency-compatibility/#installation-footprint">footprint — English</a>.</p>
 <h2 id="_2">Проверка кандидата<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
-<p>Стабильная 1.8.1 остаётся рекомендуемой. Только после подтверждения публикации
-в <a href="../../../1.8.2rc2-release-status/">статусе кандидата — English</a> выберите один
-точный вариант установки в отдельном окружении:</p>
+<p>Стабильная 1.8.1 остаётся рекомендуемой. Для проверки
+<a href="../../../1.8.2rc2-release-status/">опубликованного кандидата — English</a> выберите
+один точный вариант установки в отдельном окружении:</p>
 <pre><code class="language-bash">python3 -m pip install &quot;agent-paranoid-android==1.8.2rc2&quot;
 python3 -m pip install &quot;agent-paranoid-android[parquet]==1.8.2rc2&quot;
 python3 -m pip install &quot;agent-paranoid-android[mcp]==1.8.2rc2&quot;

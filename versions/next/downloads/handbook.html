@@ -40,7 +40,7 @@
 <aside aria-label="Documentation version" class="documentation-identity">
 <strong>Release candidate / not stable</strong> · Package 1.8.2rc2
   <br/>Package source aa0691fa998fb79bd0259e88adc72fef10acff44
-  <br/>Documentation aa0691fa998fb79bd0259e88adc72fef10acff44
+  <br/>Documentation e3b9078ae5f68c168b1654d7af3adca86fe22e4f
   <br/><a href="https://wa-pis.github.io/agent-paranoid-android/versions/stable/">Stable version selector</a> · <a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.8.2rc2/downloads/">Downloads</a>
 </aside>
 <section class="handbook-cover"><h1>Agent Paranoid Android</h1><p>User Handbook / Руководство пользователя</p><p>Reproducible synthetic test data for CSV and database workflows</p></section>
@@ -66,9 +66,9 @@ without copying source rows. Start with a file, safe database metadata, or an
 explicit specification, then review the plan before generating fresh values.</p>
 <p><a id="index-project-status"></a></p>
 <p>Stable <code>1.8.1</code> is the recommended release.</p>
-<p>Candidate <code>1.8.2rc2</code> is in preparation; acceptance and publication are pending.
-See <a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.8.2rc2/1.8.2rc2-release-status/">candidate status</a>. The previous candidate,
-<a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.8.2rc2/1.8.2rc1-release-status/">1.8.2rc1</a>, is published and publicly verified.</p>
+<p>Candidate <code>1.8.2rc2</code> is published with publicly verified artifacts.
+See <a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.8.2rc2/1.8.2rc2-release-status/">candidate status</a> for exact identities and
+post-publication documentation verification.</p>
 <p>Use the CLI below or the runnable
 <a href="https://github.com/wa-pis/agent-paranoid-android/tree/v1.8.1/examples/python_api">Python API example</a>.</p>
 <p>See <a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.8.2rc2/1.8.1-release-status/">publication status</a> before installing.</p>
@@ -149,10 +149,9 @@ metadata, never raw PII, secrets or source rows. See the
 <a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.8.2rc2/history/">History And Maintenance</a>.</p></section><section class="print-page" heading-number="1.2" id="getting-started-installation"><h1 aria-level="2" id="getting-started-installation-installation">Installation<a class="headerlink" href="#getting-started-installation-installation" title="Permanent link">¶</a></h1>
 <p>English · <a href="#ru-getting-started-installation">Русский</a></p>
 <p>Stable <code>1.8.1</code> is the recommended default.</p>
-<p>Candidate <code>1.8.2rc2</code> is in preparation; acceptance and publication are pending.
-Check <a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.8.2rc2/1.8.2rc2-release-status/">its status</a> before attempting a separate
-candidate installation. <a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.8.2rc2/1.8.2rc1-release-status/">1.8.2rc1</a> remains the
-previous publicly verified candidate.</p>
+<p>Candidate <code>1.8.2rc2</code> is published with publicly verified artifacts.
+See <a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.8.2rc2/1.8.2rc2-release-status/">its status</a> for exact identities and
+post-publication documentation verification; evaluate it separately.</p>
 <h2 aria-level="3" id="getting-started-installation-requirements">Requirements<a class="headerlink" href="#getting-started-installation-requirements" title="Permanent link">¶</a></h2>
 <ul>
 <li>Python 3.11 or newer</li>
@@ -234,9 +233,9 @@ Shell completion has its own <a href="https://wa-pis.github.io/agent-paranoid-an
 <a href="#getting-started-related-tables">Related Tables</a> for a folder containing one CSV per table,
 or <a href="#how-to-postgresql">Profile PostgreSQL</a> for an allowlisted database.</p>
 <h2 aria-level="3" id="getting-started-installation-candidate-evaluation">Candidate Evaluation<a class="headerlink" href="#getting-started-installation-candidate-evaluation" title="Permanent link">¶</a></h2>
-<p>Stable 1.8.1 remains the recommended default. Only after candidate publication
-is confirmed in <a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.8.2rc2/1.8.2rc2-release-status/">candidate status</a>, choose one
-exact installation in a separate environment:</p>
+<p>Stable 1.8.1 remains the recommended default. To evaluate the
+<a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.8.2rc2/1.8.2rc2-release-status/">published candidate</a>, choose one exact
+installation in a separate environment:</p>
 <pre><code class="language-bash">python3 -m pip install "agent-paranoid-android==1.8.2rc2"
 python3 -m pip install "agent-paranoid-android[parquet]==1.8.2rc2"
 python3 -m pip install "agent-paranoid-android[mcp]==1.8.2rc2"
@@ -3167,9 +3166,9 @@ completion or private-data suitability. Provider adapters remain experimental;
 resource and artifact durability limits remain in their respective guides.</p>
 <p>Resolved findings and their original risk dispositions are retained in
 <a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.8.2rc2/security-history/">Historical Security Findings</a>.</p></section></section><section class="print-page md-section" heading-number="6" id="section-6"><h1>Русский<a class="headerlink" href="#section-6" title="Permanent link"></a></h1><section class="print-page md-section" heading-number="6.1" id="section-6-1"><h1 aria-level="2">Начало<a class="headerlink" href="#section-6-1" title="Permanent link"></a></h1><section class="print-page" heading-number="6.1.1" id="ru"><h1 aria-level="3" id="ru-agent-paranoid-android">Agent Paranoid Android<a class="headerlink" href="#ru-agent-paranoid-android" title="Permanent link">¶</a></h1>
-<p>Кандидат <code>1.8.2rc2</code> готовится; приёмка и публикация ещё не завершены.
-См. <a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.8.2rc2/1.8.2rc2-release-status/">статус кандидата — English</a>.
-Предыдущий кандидат <a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.8.2rc2/1.8.2rc1-release-status/">1.8.2rc1</a> опубликован и публично проверен.
+<p>Кандидат <code>1.8.2rc2</code> опубликован; публичные артефакты проверены.
+Точные идентификаторы и проверка документации после публикации записаны в
+<a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.8.2rc2/1.8.2rc2-release-status/">статусе кандидата — English</a>.
 Рекомендуемая стабильная версия остаётся <code>1.8.1</code>.</p>
 <p><a href="#index">English</a> · Русский</p>
 <p>Agent Paranoid Android создаёт воспроизводимые синтетические тестовые данные по структуре CSV, безопасному профилю или проверенному <code>DatasetSpec</code>. Он нужен, когда важны схема, связи и бизнес-правила, а исходные строки нельзя передавать разработчикам.</p>
@@ -3223,9 +3222,9 @@ resource and artifact durability limits remain in their respective guides.</p>
 <h2 aria-level="4" id="ru-_5">Языковые версии<a class="headerlink" href="#ru-_5" title="Permanent link">¶</a></h2>
 <p>Это русская редакция существующих пользовательских разделов: пути после <code>ru/</code> соответствуют английским страницам. Переключатель <strong>English / Русский</strong> открывает соответствующую страницу; ссылки доступны и при чтении Markdown в репозитории. Техническая справка <code>--help</code>, имена API и ключи остаются в оригинале.</p>
 <p>Исторические release evidence, ADR и служебные записи сопровождающих доступны в оригинале и помечены <strong>English</strong>. Они не представлены как переведённые страницы. Проверенные локальные примеры перенесены из прежнего русского руководства без изменения команд; условия и ограничения приведены в <a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.8.2rc2/ru/quality-report/">отчёте</a>.</p></section><section class="print-page" heading-number="6.1.2" id="ru-getting-started-installation"><h1 aria-level="3" id="ru-getting-started-installation-_1">Установка<a class="headerlink" href="#ru-getting-started-installation-_1" title="Permanent link">¶</a></h1>
-<p>Кандидат <code>1.8.2rc2</code> готовится; приёмка и публикация ещё не завершены.
-См. <a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.8.2rc2/1.8.2rc2-release-status/">статус кандидата — English</a>.
-Предыдущий кандидат <a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.8.2rc2/1.8.2rc1-release-status/">1.8.2rc1</a> опубликован и публично проверен.
+<p>Кандидат <code>1.8.2rc2</code> опубликован; публичные артефакты проверены.
+Точные идентификаторы и проверка документации после публикации записаны в
+<a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.8.2rc2/1.8.2rc2-release-status/">статусе кандидата — English</a>.
 Рекомендуемая стабильная версия остаётся <code>1.8.1</code>.</p>
 <p><a href="#getting-started-installation">English</a> · Русский</p>
 <p>Рекомендуемая стабильная версия — <strong>1.8.1</strong>. Нужны Python 3.11+, место для результата и отдельная рабочая папка. CI поддерживает CPython 3.11–3.15.</p>
@@ -3256,9 +3255,9 @@ test-data-agent doctor
 <p>Base поддерживает CSV, JSON и SQL export. Устанавливайте нужный extra с тем же точным pin: например, python -m pip install "agent-paranoid-android[parquet]==1.8.1". Доступны parquet, profiling, mcp, trino, postgres, openai и gigachat; all предназначен для разработки/демо/контейнеров.</p>
 <p>Проверьте extra локально через test-data-agent doctor --require-extra parquet, заменив имя. Это не проверка сети, credentials или подключения БД/provider. GigaChat и OpenAI adapters остаются experimental. См. <a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.8.2rc2/ru/reference/support-policy/">поддержку</a> и <a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.8.2rc2/reference/dependency-compatibility/#installation-footprint">footprint — English</a>.</p>
 <h2 aria-level="4" id="ru-getting-started-installation-_2">Проверка кандидата<a class="headerlink" href="#ru-getting-started-installation-_2" title="Permanent link">¶</a></h2>
-<p>Стабильная 1.8.1 остаётся рекомендуемой. Только после подтверждения публикации
-в <a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.8.2rc2/1.8.2rc2-release-status/">статусе кандидата — English</a> выберите один
-точный вариант установки в отдельном окружении:</p>
+<p>Стабильная 1.8.1 остаётся рекомендуемой. Для проверки
+<a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.8.2rc2/1.8.2rc2-release-status/">опубликованного кандидата — English</a> выберите
+один точный вариант установки в отдельном окружении:</p>
 <pre><code class="language-bash">python3 -m pip install "agent-paranoid-android==1.8.2rc2"
 python3 -m pip install "agent-paranoid-android[parquet]==1.8.2rc2"
 python3 -m pip install "agent-paranoid-android[mcp]==1.8.2rc2"
@@ -5246,4 +5245,4 @@ test-data-agent doctor --json
         });
     </script>
 </body>
-</html><!--Generated by HTMLArk 2026-12-24 21:43:57.758515. Original URL /home/runner/work/agent-paranoid-android/agent-paranoid-android/.apa-docs-mex6250y/source/site/handbook/attachment.html-->
+</html><!--Generated by HTMLArk 2026-12-24 23:04:24.074675. Original URL /home/runner/work/agent-paranoid-android/agent-paranoid-android/.apa-docs-f82ycgb3/source/site/handbook/attachment.html-->
