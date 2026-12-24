@@ -210,19 +210,21 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Release candidate / not stable</strong> · Package 1.8.2rc2
   <br>Package source aa0691fa998fb79bd0259e88adc72fef10acff44
-  <br>Documentation e3b9078ae5f68c168b1654d7af3adca86fe22e4f
+  <br>Documentation 800758d7d62545cc24c20f5170c2f96fca4ef05d
   <br><a href="../../../versions/stable/">Stable version selector</a> · <a href="../downloads/">Downloads</a>
 </aside>
 
 
 
                 <h1 id="182rc2-release-status">1.8.2rc2 release status<a class="headerlink" href="#182rc2-release-status" title="Permanent link">&para;</a></h1>
-<p><strong>Published candidate; public artifacts verified.</strong> Signed <code>v1.8.2rc2</code> binds
+<p><strong>Published candidate; public artifacts and documentation verified.</strong> Signed <code>v1.8.2rc2</code> binds
 accepted main <code>aa0691fa998fb79bd0259e88adc72fef10acff44</code>
 (tree <code>f99b7da6dec118f1d5a2b91dcaef1c48527e2eae</code>). See the
 <a href="../release-evidence-1.8.2rc2/">release evidence</a> for tag, source, artifacts and
-verification identities. Stable <strong>1.8.1 remains recommended</strong>. Post-publication
-documentation revision and full documentation verification remain pending.</p>
+verification identities. Stable <strong>1.8.1 remains recommended</strong>. The guide at
+documentation revision <code>e3b9078ae5f68c168b1654d7af3adca86fe22e4f</code> passed
+independent public candidate verification separately from the fixed package
+source and the full release verifier.</p>
 <h2 id="frozen-scope">Frozen scope<a class="headerlink" href="#frozen-scope" title="Permanent link">&para;</a></h2>
 <p>The preparation starts from delivered main
 <code>08589b18411d066a7c0e15820eb22af633d8a42b</code>, including reviewed #804 input
@@ -259,8 +261,14 @@ safety/activation contracts. New feature and debt work is deferred.</p>
   Public installation checks and isolated accepted-wheel checks have separate
   Python/profile scopes there; preflight does not prove either entire matrix.</li>
 </ul>
-<p>The post-publication EN/RU guide revision, offline exports and full public
-documentation verification are still pending. Documentation uses its own
+<p>The EN/RU guide and four offline formats at documentation revision
+<code>e3b9078ae5f68c168b1654d7af3adca86fe22e4f</code> passed
+<a href="https://github.com/wa-pis/agent-paranoid-android/pull/807#issuecomment-8049179580">independent candidate verification</a>.
+<a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/51682927669">Pages publication</a>
+built and deployed the candidate and verified the stable root; the separate
+<a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/51683459762">full release verifier</a> checked public candidate
+entry markers, packages and images. This later evidence update is not claimed
+to have been checked by those earlier proofs. Documentation retains its own
 revision, separate from the accepted package source; the stable default remains
 1.8.1. Earlier RC1, #804 and #805 evidence retains its original identity.</p>
 <h2 id="retained-limits">Retained limits<a class="headerlink" href="#retained-limits" title="Permanent link">&para;</a></h2>
