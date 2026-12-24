@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wa-pis.github.io/agent-paranoid-android/versions/1.8.2rc2/development/refactor-feedback-plan/" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>План упрощения после проверки фидбека - Agent Paranoid Android</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link href="../../css/print-site.css" rel="stylesheet" />
+        <link href="../../css/print-site-readthedocs.css" rel="stylesheet" />
+        <link href="../../stylesheets/handbook.css" rel="stylesheet" />
+        <link href="../../css/version-select.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "\u041f\u043b\u0430\u043d \u0443\u043f\u0440\u043e\u0449\u0435\u043d\u0438\u044f \u043f\u043e\u0441\u043b\u0435 \u043f\u0440\u043e\u0432\u0435\u0440\u043a\u0438 \u0444\u0438\u0434\u0431\u0435\u043a\u0430";
+        var mkdocs_page_input_path = "development/refactor-feedback-plan.md";
+        var mkdocs_page_url = "/agent-paranoid-android/versions/1.8.2rc2/development/refactor-feedback-plan/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+ 
+
+
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+
+          <a href="../.." class="icon icon-home"> Agent Paranoid Android
+        </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<div lang="en">
+
+  
+    
+
+<p class="caption"><span class="caption-text">Start Here</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../..">Overview</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/installation/">Installation</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/first-csv/">First CSV Dataset</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/related-tables/">Related Tables</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/review-output/">Review The Output</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">How-To Guides</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/business-rules/">Add Business Rules</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/postgresql/">Profile PostgreSQL</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/trino/">Profile Through Trino</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/transformation/">Transform Local Data</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/dataset-capacity/">Forecast And Scale Datasets</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/parallel-generation/">Parallel And Streaming CSV</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Integrations</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/mcp/">Connect An MCP Client</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../ai_integration/">Connect An AI Client</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../operations/containers/">Containers</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Reference</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../reference/">Reference Index</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../concepts/choosing-an-approach/">Choose An Approach</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../concepts/profiles-and-specs/">Profiles And Specs</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../concepts/safety-model/">Safety Model</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Help</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../operations/troubleshooting/">Troubleshooting</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../known-issues/">Known Issues</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Documentation</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../downloads/">Downloads</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../versions/">Versions</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../roadmap/">Roadmap</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<ul>
+  <li class="toctree-l1">
+    <a class="reference internal" href="../../history/">History And Maintenance</a>
+  </li>
+</ul>
+
+  
+
+  
+    
+  
+
+</div>
+
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+<i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+<a href="../..">Agent Paranoid Android</a>
+
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">План упрощения после проверки фидбека</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/wa-pis/agent-paranoid-android/edit/main/docs/development/refactor-feedback-plan.md">Edit on wa-pis/agent-paranoid-android</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+
+
+
+
+<nav class="language-switch" aria-label="Language / Язык">
+  
+    <strong lang="en" aria-current="true">English</strong> ·
+    <a href="../../ru/" hreflang="ru" lang="ru">Русский (главная)</a>
+  
+</nav>
+
+<div lang="en">
+
+<aside class="documentation-identity" aria-label="Documentation version">
+  <strong>Release candidate / not stable</strong> · Package 1.8.2rc2
+  <br>Package source aa0691fa998fb79bd0259e88adc72fef10acff44
+  <br>Documentation aa0691fa998fb79bd0259e88adc72fef10acff44
+  <br><a href="../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
+</aside>
+
+
+
+                <h1 id="_1">План упрощения после проверки фидбека<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
+<p>База исходной реализации: полученный <code>origin/main</code>,
+<code>acc79aac5370c557ab801fd1f3cbbc53798a6444</code>.
+Первоначальная реализация и итоговое ревью выполнены локально. Ранее выполненная
+<a href="../bounded-code-reduction-plan/">дедупликация CLI</a> сохранена отдельно.</p>
+<h2 id="rc-pr-804">Зафиксированный объём следующего RC и дополнение PR #804<a class="headerlink" href="#rc-pr-804" title="Permanent link">&para;</a></h2>
+<p>Объём будущего RC фиксируется как указанная выше база main плюс PR #804.
+Этот PR добавляет к базе три завершённых изменения: дедупликацию аргументов CLI,
+общий ответ <code>approve_dataset_plan</code> / <code>recover_dataset_plan</code> и защиту входных
+файлов при записи отчёта <code>validate --overwrite</code>. Вместе с ними доставляются
+регрессионные тесты, совместимость композиции исторических тестовых патчей,
+документация и OpenSpec <code>protect-validation-input-artifacts</code>.
+Исходный состав именно PR — 22 файла из подготовленного плана трёх коммитов.</p>
+<p>Полная дельта следующего RC относительно опубликованного <code>v1.8.2rc1</code> включает
+также все изменения, уже вошедшие в эту базу main. Приёмка RC отдельно проверяет
+весь этот состав, окончательный main-коммит, выбранную версию и собранные
+артефакты. Проверки PR сохраняют привязку к своему точному коммиту.</p>
+<p>Пользователь разрешил коммит, push и draft PR этого состава, затем отдельно
+слияние #804 и проверку main. Исследование следующих дублей из очереди ниже
+переносится в следующий цикл. Версия и публикация оформляются отдельным
+релизным шагом; разрешение на #804 не распространяется на новые PR или выпуск.</p>
+<h2 id="804-rc">После доставки #804: снимок и план следующего RC<a class="headerlink" href="#804-rc" title="Permanent link">&para;</a></h2>
+<p>Этот раздел фиксирует контрольную точку подготовки архива до его коммита и PR;
+последующая доставка не меняет исторический статус этой записи. Разделы локальных итераций ниже
+сохраняют свои исторические SHA, метрики, пути change и заявления о pending.
+<a href="https://github.com/wa-pis/agent-paranoid-android/pull/804">PR #804</a> слит в
+<code>main</code> коммитом <code>a9a364b838f6fc8024ec533d9f883a1618d6e6bb</code>; его дерево совпадает
+с reviewed HEAD <code>2949e59fe29c6c32d34823297cf88b55b39f3fc9</code>.
+<a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/51640987542">CI</a>,
+<a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/51640987987">Containers</a>,
+<a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/51640987498">Documentation</a>,
+<a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/51640987693">Security</a>
+и <a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/51640987570">Scorecard</a>
+прошли на этом точном main-SHA: 51 успешная проверка, 4 штатных пропуска.</p>
+<p>Снимок <code>git diff v1.8.2rc1 a9a364b838f6fc8024ec533d9f883a1618d6e6bb</code>
+охватывает <strong>197 коммитов и 473 изменённых пути</strong>, +37 853 / −1 528 строк.
+Подписанный <code>v1.8.2rc1</code> указывает на <code>a05609d476872f9cd2f40a85863e0317792df1f1</code>.
+Это полный доставленный снимок после #804, а не окончательная дельта будущего
+RC: локальные архивирование, план и последующая релизная метаинформация добавят
+свои изменения без расширения замороженного runtime.</p>
+<table>
+<thead>
+<tr>
+<th>Категория</th>
+<th style="text-align: right;">Пути</th>
+<th style="text-align: right;">Добавлено / удалено строк</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>src</code></td>
+<td style="text-align: right;">49</td>
+<td style="text-align: right;">+2 062 / −1 275</td>
+</tr>
+<tr>
+<td><code>tests</code></td>
+<td style="text-align: right;">65</td>
+<td style="text-align: right;">+10 015 / −37</td>
+</tr>
+<tr>
+<td><code>docs</code></td>
+<td style="text-align: right;">82</td>
+<td style="text-align: right;">+14 013 / −86</td>
+</tr>
+<tr>
+<td><code>openspec</code></td>
+<td style="text-align: right;">252</td>
+<td style="text-align: right;">+11 205 / −25</td>
+</tr>
+<tr>
+<td><code>.github</code></td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">+34 / −24</td>
+</tr>
+<tr>
+<td><code>scripts</code></td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">+235 / −9</td>
+</tr>
+<tr>
+<td><code>examples</code></td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">+201 / −0</td>
+</tr>
+<tr>
+<td>Корневые файлы</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">+88 / −72</td>
+</tr>
+</tbody>
+</table>
+<p>В состав входят уже доставленные banking-сценарий, выделения application /
+workspace / transformation / writer / capacity-модулей, исправления дедлайнов,
+публикации и overwrite, а также прежние изменения Trino, зависимостей и CI.
+Runtime относительно RC1 вырос с 174 до 178 Python-файлов и с 40 196 до
+40 983 физических строк; сокращение −16 строк относится только к PR #804.
+Поэтому прямая version-only promotion RC1 в stable не подходит.</p>
+<p>Локальные wheel/sdist из <code>2949e59</code> и изолированная базовая установка проверены;
+wheel — 478 516 байт при лимите 524 288. Они сохраняют старую метаинформацию
+1.8.2rc1 и не являются новым принятым RC. Их macOS-хеши, старые main checks,
+7338 локальных тестов и исторические approvals не заменяют будущую приёмку.</p>
+<ol>
+<li>Завершить локальную сверку <code>protect-validation-input-artifacts</code>, интеграцию
+   baseline и архив <code>openspec/changes/archive/2026-12-24-protect-validation-input-artifacts/</code>
+   с disposition и <a href="../evidence/2027-validation-input-protection-archive.json">доказательствами</a>.
+   Сохранить исходные пять файлов и архив #799; пересобрать реестр, выполнить
+   focused documentation/inventory tests, strict OpenSpec/MkDocs и независимое
+   ревью. Доставка runtime уже подтверждена; в этой контрольной точке
+   метаинформация подготовлена локально перед отдельным коммитом и PR.</li>
+<li>Подготовить архив и этот план к отдельному коммиту/draft PR. Для commit,
+   push и дальнейшего слияния учитывать отдельное поручение пользователя;
+   после разрешённой доставки проверить новый main-SHA, а не переносить checks #804.</li>
+<li>Согласовать следующий номер — предлагается <strong>1.8.2rc2</strong>, пока он не выбран.
+   Подготовить новое релизное OpenSpec и согласованно изменить <code>pyproject.toml</code>,
+   <code>src/test_data_agent/version.py</code> и только версию корневого проекта в <code>uv.lock</code>.
+   Сохранить закреплённые версии зависимостей текущего main.</li>
+<li>Классифицировать весь накопленный delta по <a href="../../changelog-policy/">changelog policy</a>,
+   оформить <code>CHANGELOG.md</code>, status/evidence нового RC и EN/RU инструкции.
+   При выборе rc2 создать <code>docs/1.8.2rc2-release-status.md</code> и
+   <code>docs/release-evidence-1.8.2rc2.md</code>, согласовать <code>docs/release.md</code> и кандидатные
+   руководства; историческую OpenSpec release-1.8.2rc1 не переписывать.
+   Повторно снять полный diff от RC1 после этих изменений; оставить стабильную
+   рекомендацию 1.8.1 и исторические release evidence неизменными.</li>
+<li>Провести независимое техническое AI-ревью всей кандидатной композиции.
+   На окончательном main-SHA выполнить полный <code>scripts/check_release.sh</code>,
+   strict MkDocs, все main workflows и установленную Python 3.11–3.15/extras-матрицу.
+   Затем выполнить <code>release-preflight.yml</code> для этого точного SHA: Ubuntu,
+   <code>SOURCE_DATE_EPOCH</code>, wheel/sdist и <code>ARTIFACT_SHA256</code>; связать полученные хеши
+   с принятым снимком и независимо проверить именно эти артефакты.
+   Любая последующая правка требует новой привязки проверок.</li>
+<li>После принятия кандидата и отдельного разрешения на выпуск подготовить
+   подписанный acceptance manifest/tag и <code>RELEASE_ACCEPTED_COMMIT</code>, затем
+   публикацию GitHub/PyPI/трёх GHCR images. Выполнить <code>Verify Published Release</code>
+   с <code>scope=artifacts</code>, документировать кандидатную версию без сдвига stable,
+   затем <code>scope=full</code>; сохранить публичные hashes, provenance и digests по
+   <a href="../../release/">release process</a> и <a href="../documentation/">документации</a>.</li>
+</ol>
+<p>План не меняет версию, не публикует пакет, не выдаёт dataset approval и не
+расширяет transformation activation. Новые задачи по сокращению кода отложены.</p>
+<h2 id="_2">Что подтверждено на исходной базе<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<p>На базе — 178 Python-файлов и 40 999 физических строк рабочего кода.
+Между <code>213b0232</code> и базой размер отслеживаемых файлов вырос на 1 594 799 байт;
+документация и OpenSpec дали 74,09% этого прироста. Это размеры дерева Git,
+не wheel, окружения или стоимости сопровождения. Содержимое актуального
+wheel в этом исходном замере не проверялось. Текстовые повторы не дают прогноза
+удаляемых строк.
+Цель −10–15% кода остаётся гипотезой, не обязательством.</p>
+<h2 id="_3">Ограниченная очередь<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Приоритет</th>
+<th>Работа</th>
+<th>Граница и критерий завершения</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 — локально проверено</td>
+<td>Защитить входы <code>validate --overwrite</code></td>
+<td>Отдельный OpenSpec; общий обработчик отказывает при совпадении отчёта со спецификацией, внешними правилами или существующим файлом набора, включая ссылки; обычный и scalable режимы, неизменность входов и успешная перезапись отдельного отчёта проверены</td>
+</tr>
+<tr>
+<td>2 — локально проверено</td>
+<td>Общий ответ MCP approval/recovery</td>
+<td>Только проверка полноты и словарь двух ответов; фактически −13 строк всего модуля; интеграционные проверки и независимое ревью завершены</td>
+</tr>
+<tr>
+<td>3 — исследование</td>
+<td>Дорогие семантические повторы</td>
+<td>Сравнить подготовку single-table generation в <code>io/workflows.py</code>, владение публикацией и провайдерские механизмы; выбрать максимум одну доказанную задачу, остальные отклонить или отложить</td>
+</tr>
+</tbody>
+</table>
+<p>Первое исправление устраняет потерю файлов и добавляет код; его нельзя
+выдавать за сокращение. Приложенный MCP-патч применён локально после повторной
+проверки базы: фактический кандидат совпадает с исходником в 74 изолированных
+сравнительных случаях; интеграционные проверки учитываются отдельно.
+Следующие кандидаты не считаются подтверждёнными дублями по одному размеру файла.
+Общий путь валидации и атомарный writer уже существуют; новый общий оркестратор
+без доказанной необходимости не планируется.</p>
+<h2 id="_4">Исходные локальные итерации<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<p>Результаты двух разделов ниже относятся к отдельным историческим контрольным
+точкам до итогового совмещённого ревью. Текущие метрики и дополнительные
+исправления указаны в разделе подготовки к коммиту.</p>
+<h3 id="_5">Защита входов валидации: локально завершено<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
+<p>Контракт и проверки: <code>openspec/changes/protect-validation-input-artifacts/</code>.
+Сохранить существующий <code>ensure_paths_distinct</code> и атомарный writer. Проверять
+спецификацию и существующие верхнеуровневые записи набора до записи отчёта;
+перебирать каталог потоково под исходным бюджетом времени. Не вводить чтение
+строк, повторное хеширование, новый лимит или зависимости. Сохранить новый
+отчёт внутри обычного набора и прежнюю политику MCP без локального output.</p>
+<p>Проверки: настоящие CLI-вызовы с вымышленными CSV/JSON/Parquet, ordinary/scalable,
+прямые пути и ссылки, внешние правила, контрольные файлы и разрешённые отдельные
+отчёты. При отказе сравнивать байты, inode и очистку; повторно проверять целостность
+scalable-набора. Выполнить существующие deadline/race, I/O, CLI, contract и
+архитектурные тесты, статические проверки, OpenSpec и документацию, затем ревью.
+Публикация, baseline-архивирование и релиз в текущую задачу не входят.</p>
+<p>Локальный результат текущего исправления: 688 passed / 9 структурных skips;
+неприменимые сочетания относятся к статистике scalable, а все форматы
+CSV/JSON/Parquet проверены. Отдельно проверен обычный SQL-вход. Замечание
+независимого ревью по ошибке разрешения symlink-loop на Python 3.11/3.12 исправлено.
+Подробности: <code>openspec/changes/protect-validation-input-artifacts/verification.md</code>.
+Исправление добавляет 13 строк рабочего кода; вместе с CLI-пилотом результат
+40 999 → 40 992 строки при прежних 178 Python-файлах. На main исправление ещё
+не доставлено. Следующим ограниченным кандидатом выбран общий ответ MCP.</p>
+<h3 id="mcp">Общий ответ MCP: реализация и проверки<a class="headerlink" href="#mcp" title="Permanent link">&para;</a></h3>
+<p>В <code>mcp_generator_server.py</code> две проверки полноты и два словаря в
+<code>approve_dataset_plan</code> / <code>recover_dataset_plan</code> заменены одним частным
+<code>_completed_plan_response</code>. Отдельные сервисы, проверка workspace и отпечатка,
+публичные описания, ошибки и порядок JSON-полей сохраняются. Recovery по-прежнему
+проверяет опубликованный набор без повторной генерации. Изменения публичного
+контракта нет; новый OpenSpec для внутреннего извлечения не требуется.</p>
+<p>Физические строки всего модуля: 958 → 945 (−13), непустые: 858 → 843 (−15).
+Весь рабочий Python-код до/после этого шага: 40 992 → 40 979 строк, файлов — 178.
+Обе проверки полноты и сборки ответа теперь имеют по одному месту изменения.
+Независимое разворачивание двух вызовов точно восстанавливает AST всего исходного
+модуля. 64 сочетания наличия результатов и 10 дополнительных случаев ошибок,
+сериализации и слияния summary совпадают по значениям, типам, порядку и вызовам.
+Это изолированное сравнение, отдельно от следующих интеграционных проверок.</p>
+<p>Проверки до извлечения: 119 passed в шести MCP/transport/approval/recovery/
+contract/architecture-модулях. Добавлены 14 параметризованных случаев для двух
+полных ответов, десяти неполных результатов и выхода за workspace. Два реальных
+сценария дополнены проверками stale fingerprint и восстановления после
+прерванной публикации: generation fail-spy не срабатывает, байты и inode
+опубликованного набора сохранены. Обновлённый MCP-тестовый модуль проходит все
+51 проверки как на замороженном <code>acc79aac</code>, так и на кандидате.</p>
+<p>Итоговый локальный прогон: <strong>217 passed</strong> в шести модулях и documentation/
+inventory, без пропусков. Whole-source/tests Ruff, полный настроенный mypy
+(180 файлов), compileall, strict MkDocs, 35 strict OpenSpec items и diff checks
+проходят. Граф импортов неизменён, кроме отпечатка исходников. Все 16 ранее
+изменённых файлов за пределами этого шага побайтно сохранены; contract/activation
+fixtures, зависимости и transport не менялись.</p>
+<p>Независимое ревью без замечаний: проверяющий отдельно выполнил те же 133
+MCP/agent/contract/architecture-теста; их нельзя складывать с итоговыми 217.
+Финальный SHA-256 MCP-модуля:
+<code>06d938fe451552b11e1f09d01396f801babd15ea77d3ca71343953e87ddfbf6c</code>;
+тестового модуля:
+<code>bdff65d286bdeabf93ea065cc8cc03dcc0ed7d11361adee6aa768a7a338353d1</code>.
+Суммарно три локальных шага дают 40 999 → 40 979 строк рабочего Python-кода:
+CLI −20, защита входов +13, MCP −13. Это метрика runtime, не всего Git-дерева.
+Сырые сравнения и логи находятся вне Git в <code>/private/tmp/apa-mcp-response-dedup</code>.
+Коммита и пуша нет; удалённый CI и матрица остальных Python/платформ не запускались.</p>
+<h2 id="_6">Подготовка к коммиту: итоговое ревью<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
+<p>Итоговая база остаётся <code>origin/main</code> / <code>acc79aac</code>; HEAD не менялся, ahead/behind
+0/0. Совмещённое ревью дополнительно исправило обработку зацикленного пути с
+внешними правилами, включая debug, и передало проверку входов CLI validation
+общему I/O-владельцу. Проверки генерации остались прежними.</p>
+<p>Полный тестовый прогон обнаружил потерю применимости исторических activation
+patches после двух извлечений. Добавлен отдельный тестовый
+<code>tests/fixtures/activation/cli-mcp-deduplication-overlay.patch</code>: он точно равен
+diff CLI/MCP-извлечений, снимается первым и применяется последним. Все 17
+исторических patches сохранены; full roundtrip, strict factories и точные байты
+CLI parser/MCP снова проверяются. Это поддержка тестовой композиции, не новая
+регистрация или изменение полномочий трансформаций.</p>
+<p>Текущий рабочий Python-код: <strong>40 999 → 40 983 строки (−16)</strong>, 178 файлов.
+CLI-извлечение −20, MCP −13, защита входов +17 в двух модулях. Метрика включает
+новые функции и вызовы; тесты, документация и тестовый patch считаются отдельно.</p>
+<p>Изменения разделены на три последовательных коммита: дедупликации CLI/MCP вместе
+с их проверкой совместимости; защита входов валидации вместе с OpenSpec, тестами,
+реестром и пользовательской документацией; два общих плана последними.
+Общий test-overlay требует объединить оба извлечения в один коммит.
+Точный список 22 файлов, сообщения и patch-файлы сохраняются вне Git в
+<code>/private/tmp/apa-final-local-review/commit-plan.md</code> и <code>commit-manifest.json</code>.
+Патчи проверяются последовательно на чистом экспорте точной базы, включая
+activation/contracts после первого шага и документацию, реестр/OpenSpec после
+добавления исправления. Каждый промежуточный набор импортирует свой рабочий код.
+На контрольной точке подготовки индекс оставался пустым, коммит и push ещё
+не выполнялись. Эти результаты предшествуют разрешённой публикации draft PR;
+доставка в main и baseline reconciliation остаются отдельными этапами.</p>
+<p>Финальный полный прогон на локальном Python 3.13: <strong>7 338 passed / 34 skipped</strong>,
+покрытие <strong>92,77%</strong> при пороге 85%. Проверки controlling TTY выполнены с
+разрешённым доступом тестового процесса к <code>/dev/tty</code>; ограничение среды одинаково
+воспроизведено на исходной базе и кандидате. Проверки или политика подтверждения
+не ослаблялись. Ruff, полный настроенный mypy, compileall, dependency licenses,
+совместимость зависимостей и свежесть обеих JSON-схем проходят. Quickstart с
+вымышленными данными подтверждает seed, число строк, синтетическое происхождение
+и успешную валидацию; его manifest проходит проверку совместимости. Все три
+операционные фазы на 2 500 строк укладываются в 0,43 с и 2,6 МБ каждая при
+лимитах 15 с / 256 МиБ. Независимые проверки кода, границы валидации и контрактов
+закрыли замечания; их пересекающиеся тесты не прибавляются к полному прогону.
+Удалённый CI и матрица остальных Python/платформ в эту локальную проверку не входят.</p>
+<h2 id="_7">Как принимать дальнейшее сокращение<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
+<p>Для выбранного повтора записать функции, общее правило, намеренные различия,
+частоту совместных исправлений, затронутые контракты и способ отката.
+Измерять до/после весь рабочий код, включая новые функции и вызовы, число мест
+изменения правила и файлов. Сравнивать каждую ветку со своей исходной версией
+на одинаковых вымышленных входах и seed. Отказываться от объединения, которое
+увеличивает число параметров/ветвлений или лишь переносит строки.</p>
+<p>Сохранить один пакет и существующие optional extras. В новых материалах давать
+короткий итог со ссылкой на первичную проверку. Исторические доказательства,
+канонические спецификации и действующие ссылки не удалять без отдельного плана
+хранения. Установка скиллов, перепозиционирование продукта, обновление зависимостей
+и разделение пакета не включены в текущую реализацию.</p>
+              
+</div>
+
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/wa-pis/agent-paranoid-android" class="fa fa-code-fork" style="color: #fcfcfc"> wa-pis/agent-paranoid-android</a>
+        </span>
+    
+    
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../search/main.js"></script>
+      <script src="../../js/version-select.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wa-pis.github.io/agent-paranoid-android/versions/1.8.2rc1/handbook/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wa-pis.github.io/agent-paranoid-android/versions/1.8.2rc2/handbook/" />
       <link rel="shortcut icon" href="../img/favicon.ico" />
     <title>User Handbook / Руководство пользователя - Agent Paranoid Android</title>
     <link rel="stylesheet" href="../css/theme.css" />
@@ -17,7 +17,7 @@
         // Current page data
         var mkdocs_page_name = "User Handbook / \u0420\u0443\u043a\u043e\u0432\u043e\u0434\u0441\u0442\u0432\u043e \u043f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u0442\u0435\u043b\u044f";
         var mkdocs_page_input_path = "handbook.md";
-        var mkdocs_page_url = "/agent-paranoid-android/versions/1.8.2rc1/handbook/";
+        var mkdocs_page_url = "/agent-paranoid-android/versions/1.8.2rc2/handbook/";
       </script>
     
     <!--[if lt IE 9]>
@@ -207,9 +207,9 @@
 <div lang="en">
 
 <aside class="documentation-identity" aria-label="Documentation version">
-  <strong>Release candidate / not stable</strong> · Package 1.8.2rc1
-  <br>Package source a05609d476872f9cd2f40a85863e0317792df1f1
-  <br>Documentation 08589b18411d066a7c0e15820eb22af633d8a42b
+  <strong>Release candidate / not stable</strong> · Package 1.8.2rc2
+  <br>Package source aa0691fa998fb79bd0259e88adc72fef10acff44
+  <br>Documentation aa0691fa998fb79bd0259e88adc72fef10acff44
   <br><a href="../../../versions/stable/">Stable version selector</a> · <a href="../downloads/">Downloads</a>
 </aside>
 
@@ -246,7 +246,9 @@ without copying source rows. Start with a file, safe database metadata, or an
 explicit specification, then review the plan before generating fresh values.</p>
 <p><a id="index-project-status"></a></p>
 <p>Stable <code>1.8.1</code> is the recommended release.</p>
-<p>Candidate <code>1.8.2rc1</code> is published and publicly verified. See <a href="../1.8.2rc1-release-status/">candidate status</a>.</p>
+<p>Candidate <code>1.8.2rc2</code> is in preparation; acceptance and publication are pending.
+See <a href="../1.8.2rc2-release-status/">candidate status</a>. The previous candidate,
+<a href="../1.8.2rc1-release-status/">1.8.2rc1</a>, is published and publicly verified.</p>
 <p>Use the CLI below or the runnable
 <a href="https://github.com/wa-pis/agent-paranoid-android/tree/v1.8.1/examples/python_api">Python API example</a>.</p>
 <p>See <a href="../1.8.1-release-status/">publication status</a> before installing.</p>
@@ -327,8 +329,10 @@ metadata, never raw PII, secrets or source rows. See the
 <a href="../history/">History And Maintenance</a>.</p></section><section class="print-page" id="getting-started-installation" heading-number="1.2"><h1 aria-level="2" id="getting-started-installation-installation">Installation<a class="headerlink" href="#getting-started-installation-installation" title="Permanent link">&para;</a></h1>
 <p>English · <a href="#ru-getting-started-installation">Русский</a></p>
 <p>Stable <code>1.8.1</code> is the recommended default.</p>
-<p>Candidate <code>1.8.2rc1</code> is published and publicly verified; <a href="../1.8.2rc1-release-status/">check its status</a>
-before attempting a separate candidate installation.</p>
+<p>Candidate <code>1.8.2rc2</code> is in preparation; acceptance and publication are pending.
+Check <a href="../1.8.2rc2-release-status/">its status</a> before attempting a separate
+candidate installation. <a href="../1.8.2rc1-release-status/">1.8.2rc1</a> remains the
+previous publicly verified candidate.</p>
 <h2 aria-level="3" id="getting-started-installation-requirements">Requirements<a class="headerlink" href="#getting-started-installation-requirements" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Python 3.11 or newer</li>
@@ -411,14 +415,14 @@ Shell completion has its own <a href="../reference/shell-completion/">reference<
 or <a href="#how-to-postgresql">Profile PostgreSQL</a> for an allowlisted database.</p>
 <h2 aria-level="3" id="getting-started-installation-candidate-evaluation">Candidate Evaluation<a class="headerlink" href="#getting-started-installation-candidate-evaluation" title="Permanent link">&para;</a></h2>
 <p>Stable 1.8.1 remains the recommended default. Only after candidate publication
-is confirmed in <a href="../1.8.2rc1-release-status/">candidate status</a>, choose one
+is confirmed in <a href="../1.8.2rc2-release-status/">candidate status</a>, choose one
 exact installation in a separate environment:</p>
-<pre><code class="language-bash">python3 -m pip install &quot;agent-paranoid-android==1.8.2rc1&quot;
-python3 -m pip install &quot;agent-paranoid-android[parquet]==1.8.2rc1&quot;
-python3 -m pip install &quot;agent-paranoid-android[mcp]==1.8.2rc1&quot;
-python3 -m pip install &quot;agent-paranoid-android[mcp,trino]==1.8.2rc1&quot;
-python3 -m pip install &quot;agent-paranoid-android[openai]==1.8.2rc1&quot;
-python3 -m pip install &quot;agent-paranoid-android[gigachat]==1.8.2rc1&quot;
+<pre><code class="language-bash">python3 -m pip install &quot;agent-paranoid-android==1.8.2rc2&quot;
+python3 -m pip install &quot;agent-paranoid-android[parquet]==1.8.2rc2&quot;
+python3 -m pip install &quot;agent-paranoid-android[mcp]==1.8.2rc2&quot;
+python3 -m pip install &quot;agent-paranoid-android[mcp,trino]==1.8.2rc2&quot;
+python3 -m pip install &quot;agent-paranoid-android[openai]==1.8.2rc2&quot;
+python3 -m pip install &quot;agent-paranoid-android[gigachat]==1.8.2rc2&quot;
 </code></pre>
 <p>These are alternative profiles, not sequential setup steps. The candidate does
 not authorize source-row access or replace specification and dataset approval.</p></section><section class="print-page" id="getting-started-first-csv" heading-number="1.3"><h1 aria-level="2" id="getting-started-first-csv-first-csv-dataset">First CSV Dataset<a class="headerlink" href="#getting-started-first-csv-first-csv-dataset" title="Permanent link">&para;</a></h1>
@@ -3343,8 +3347,10 @@ completion or private-data suitability. Provider adapters remain experimental;
 resource and artifact durability limits remain in their respective guides.</p>
 <p>Resolved findings and their original risk dispositions are retained in
 <a href="../security-history/">Historical Security Findings</a>.</p></section></section><section class='print-page md-section' id='section-6' heading-number='6'><h1>Русский<a class='headerlink' href='#section-6' title='Permanent link'></a></h1><section class='print-page md-section' id='section-6-1' heading-number='6.1'><h1 aria-level="2">Начало<a class='headerlink' href='#section-6-1' title='Permanent link'></a></h1><section class="print-page" id="ru" heading-number="6.1.1"><h1 aria-level="3" id="ru-agent-paranoid-android">Agent Paranoid Android<a class="headerlink" href="#ru-agent-paranoid-android" title="Permanent link">&para;</a></h1>
-<p>Кандидат <code>1.8.2rc1</code> опубликован и публично проверен; <a href="../1.8.2rc1-release-status/">статус кандидата</a>
-описан на английском. Рекомендуемая стабильная версия остаётся <code>1.8.1</code>.</p>
+<p>Кандидат <code>1.8.2rc2</code> готовится; приёмка и публикация ещё не завершены.
+См. <a href="../1.8.2rc2-release-status/">статус кандидата — English</a>.
+Предыдущий кандидат <a href="../1.8.2rc1-release-status/">1.8.2rc1</a> опубликован и публично проверен.
+Рекомендуемая стабильная версия остаётся <code>1.8.1</code>.</p>
 <p><a href="#index">English</a> · Русский</p>
 <p>Agent Paranoid Android создаёт воспроизводимые синтетические тестовые данные по структуре CSV, безопасному профилю или проверенному <code>DatasetSpec</code>. Он нужен, когда важны схема, связи и бизнес-правила, а исходные строки нельзя передавать разработчикам.</p>
 <p>Рекомендуемая стабильная версия — <strong>1.8.1</strong>. См. <a href="../1.8.1-release-status/">статус выпуска</a>.</p>
@@ -3397,8 +3403,10 @@ resource and artifact durability limits remain in their respective guides.</p>
 <h2 aria-level="4" id="ru-_5">Языковые версии<a class="headerlink" href="#ru-_5" title="Permanent link">&para;</a></h2>
 <p>Это русская редакция существующих пользовательских разделов: пути после <code>ru/</code> соответствуют английским страницам. Переключатель <strong>English / Русский</strong> открывает соответствующую страницу; ссылки доступны и при чтении Markdown в репозитории. Техническая справка <code>--help</code>, имена API и ключи остаются в оригинале.</p>
 <p>Исторические release evidence, ADR и служебные записи сопровождающих доступны в оригинале и помечены <strong>English</strong>. Они не представлены как переведённые страницы. Проверенные локальные примеры перенесены из прежнего русского руководства без изменения команд; условия и ограничения приведены в <a href="../ru/quality-report/">отчёте</a>.</p></section><section class="print-page" id="ru-getting-started-installation" heading-number="6.1.2"><h1 aria-level="3" id="ru-getting-started-installation-_1">Установка<a class="headerlink" href="#ru-getting-started-installation-_1" title="Permanent link">&para;</a></h1>
-<p>Кандидат <code>1.8.2rc1</code> опубликован и публично проверен; <a href="../1.8.2rc1-release-status/">статус кандидата</a>
-описан на английском. Рекомендуемая стабильная версия остаётся <code>1.8.1</code>.</p>
+<p>Кандидат <code>1.8.2rc2</code> готовится; приёмка и публикация ещё не завершены.
+См. <a href="../1.8.2rc2-release-status/">статус кандидата — English</a>.
+Предыдущий кандидат <a href="../1.8.2rc1-release-status/">1.8.2rc1</a> опубликован и публично проверен.
+Рекомендуемая стабильная версия остаётся <code>1.8.1</code>.</p>
 <p><a href="#getting-started-installation">English</a> · Русский</p>
 <p>Рекомендуемая стабильная версия — <strong>1.8.1</strong>. Нужны Python 3.11+, место для результата и отдельная рабочая папка. CI поддерживает CPython 3.11–3.15.</p>
 <p>Перед установкой проверьте <a href="../1.8.1-release-status/">статус выпуска</a>.</p>
@@ -3427,17 +3435,30 @@ test-data-agent doctor
 <h2 aria-level="4" id="ru-getting-started-installation-extras">Необязательные extras<a class="headerlink" href="#ru-getting-started-installation-extras" title="Permanent link">&para;</a></h2>
 <p>Base поддерживает CSV, JSON и SQL export. Устанавливайте нужный extra с тем же точным pin: например, python -m pip install "agent-paranoid-android[parquet]==1.8.1". Доступны parquet, profiling, mcp, trino, postgres, openai и gigachat; all предназначен для разработки/демо/контейнеров.</p>
 <p>Проверьте extra локально через test-data-agent doctor --require-extra parquet, заменив имя. Это не проверка сети, credentials или подключения БД/provider. GigaChat и OpenAI adapters остаются experimental. См. <a href="../ru/reference/support-policy/">поддержку</a> и <a href="../reference/dependency-compatibility/#installation-footprint">footprint — English</a>.</p>
-<h2 aria-level="4" id="ru-getting-started-installation-_2">Когда нужна копия репозитория<a class="headerlink" href="#ru-getting-started-installation-_2" title="Permanent link">&para;</a></h2>
+<h2 aria-level="4" id="ru-getting-started-installation-_2">Проверка кандидата<a class="headerlink" href="#ru-getting-started-installation-_2" title="Permanent link">&para;</a></h2>
+<p>Стабильная 1.8.1 остаётся рекомендуемой. Только после подтверждения публикации
+в <a href="../1.8.2rc2-release-status/">статусе кандидата — English</a> выберите один
+точный вариант установки в отдельном окружении:</p>
+<pre><code class="language-bash">python3 -m pip install &quot;agent-paranoid-android==1.8.2rc2&quot;
+python3 -m pip install &quot;agent-paranoid-android[parquet]==1.8.2rc2&quot;
+python3 -m pip install &quot;agent-paranoid-android[mcp]==1.8.2rc2&quot;
+python3 -m pip install &quot;agent-paranoid-android[mcp,trino]==1.8.2rc2&quot;
+python3 -m pip install &quot;agent-paranoid-android[openai]==1.8.2rc2&quot;
+python3 -m pip install &quot;agent-paranoid-android[gigachat]==1.8.2rc2&quot;
+</code></pre>
+<p>Это альтернативные варианты, а не последовательные шаги. Кандидат не разрешает
+доступ к исходным строкам и не заменяет проверку спецификации и одобрение набора.</p>
+<h2 aria-level="4" id="ru-getting-started-installation-_3">Когда нужна копия репозитория<a class="headerlink" href="#ru-getting-started-installation-_3" title="Permanent link">&para;</a></h2>
 <p>Демо ниже работает без Git. Примеры с examples/ требуют checkout 1.8.1, например отдельный clone тега v1.8.1. Не переключайте изменённую или старую рабочую копию автоматически. Разработка описана в <a href="https://github.com/wa-pis/agent-paranoid-android/blob/main/CONTRIBUTING.md">Contributing</a>, сборка сайта — в <a href="../development/documentation/">Publishing Documentation — English</a>.</p>
 <p>Перед обновлением существующих фикстур прочитайте <a href="../ru/reference/generation-contract-migration/">миграцию</a>. Package version и DatasetSpec schema_version различаются.</p>
-<h2 aria-level="4" id="ru-getting-started-installation-_3">Первый запуск без собственных данных<a class="headerlink" href="#ru-getting-started-installation-_3" title="Permanent link">&para;</a></h2>
-<h3 aria-level="5" id="ru-getting-started-installation-_4">Для чего это нужно<a class="headerlink" href="#ru-getting-started-installation-_4" title="Permanent link">&para;</a></h3>
+<h2 aria-level="4" id="ru-getting-started-installation-_4">Первый запуск без собственных данных<a class="headerlink" href="#ru-getting-started-installation-_4" title="Permanent link">&para;</a></h2>
+<h3 aria-level="5" id="ru-getting-started-installation-_5">Для чего это нужно<a class="headerlink" href="#ru-getting-started-installation-_5" title="Permanent link">&para;</a></h3>
 <p>Демонстрация проверяет весь базовый путь на встроенной вымышленной таблице. Она не требует клонирования репозитория, базы данных или AI.</p>
-<h3 aria-level="5" id="ru-getting-started-installation-_5">Что получится в результате<a class="headerlink" href="#ru-getting-started-installation-_5" title="Permanent link">&para;</a></h3>
+<h3 aria-level="5" id="ru-getting-started-installation-_6">Что получится в результате<a class="headerlink" href="#ru-getting-started-installation-_6" title="Permanent link">&para;</a></h3>
 <p>Новая папка <code>out/ru-demo</code> с 12 синтетическими покупателями и проверочными артефактами.</p>
-<h3 aria-level="5" id="ru-getting-started-installation-_6">Предварительные требования<a class="headerlink" href="#ru-getting-started-installation-_6" title="Permanent link">&para;</a></h3>
+<h3 aria-level="5" id="ru-getting-started-installation-_7">Предварительные требования<a class="headerlink" href="#ru-getting-started-installation-_7" title="Permanent link">&para;</a></h3>
 <p>Установка завершена. Откройте терминал в выбранной рабочей папке, активируйте окружение; убедитесь, что out/ru-demo ещё не существует.</p>
-<h3 aria-level="5" id="ru-getting-started-installation-_7">Пошаговое выполнение<a class="headerlink" href="#ru-getting-started-installation-_7" title="Permanent link">&para;</a></h3>
+<h3 aria-level="5" id="ru-getting-started-installation-_8">Пошаговое выполнение<a class="headerlink" href="#ru-getting-started-installation-_8" title="Permanent link">&para;</a></h3>
 <h4 aria-level="6" id="ru-getting-started-installation-1">Шаг 1. Запустите демонстрацию<a class="headerlink" href="#ru-getting-started-installation-1" title="Permanent link">&para;</a></h4>
 <p><strong>Что сделать:</strong> Создайте набор из встроенной фикстуры.</p>
 <p><strong>Где выполнить:</strong> Терминал, рабочая папка.</p>
@@ -3456,9 +3477,9 @@ test-data-agent doctor
 <p><strong>Что должно произойти:</strong> Печатается demo: ok.</p>
 <p><strong>Как проверить:</strong> Все assert выполнены.</p>
 <p><strong>Если не получилось:</strong> При отсутствующем файле проверьте путь и предыдущую ошибку. При неверном флаге остановитесь и не используйте набор.</p>
-<h3 aria-level="5" id="ru-getting-started-installation-_8">Проверка результата<a class="headerlink" href="#ru-getting-started-installation-_8" title="Permanent link">&para;</a></h3>
+<h3 aria-level="5" id="ru-getting-started-installation-_9">Проверка результата<a class="headerlink" href="#ru-getting-started-installation-_9" title="Permanent link">&para;</a></h3>
 <p>Откройте <code>validation_report.json</code>: <code>valid</code> должен быть <code>true</code>. В <code>customers.csv</code> должно быть 12 строк данных плюс заголовок. Демо не подтверждает сохранение связей и бизнес-правил: в его входе нет таких свидетельств.</p>
-<h3 aria-level="5" id="ru-getting-started-installation-_9">Типичные ошибки<a class="headerlink" href="#ru-getting-started-installation-_9" title="Permanent link">&para;</a></h3>
+<h3 aria-level="5" id="ru-getting-started-installation-_10">Типичные ошибки<a class="headerlink" href="#ru-getting-started-installation-_10" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
 <tr>
@@ -3480,7 +3501,7 @@ test-data-agent doctor
 </tr>
 </tbody>
 </table>
-<h3 aria-level="5" id="ru-getting-started-installation-_10">Следующий шаг<a class="headerlink" href="#ru-getting-started-installation-_10" title="Permanent link">&para;</a></h3>
+<h3 aria-level="5" id="ru-getting-started-installation-_11">Следующий шаг<a class="headerlink" href="#ru-getting-started-installation-_11" title="Permanent link">&para;</a></h3>
 <p><a href="#ru-getting-started-first-csv">Быстрый старт с CSV</a>.</p></section><section class="print-page" id="ru-getting-started-first-csv" heading-number="6.1.3"><h1 aria-level="3" id="ru-getting-started-first-csv-csv">Первый набор CSV<a class="headerlink" href="#ru-getting-started-first-csv-csv" title="Permanent link">&para;</a></h1>
 <p><a href="#getting-started-first-csv">English</a> · Русский</p>
 <h2 aria-level="4" id="ru-getting-started-first-csv-_1">Для чего это нужно<a class="headerlink" href="#ru-getting-started-first-csv-_1" title="Permanent link">&para;</a></h2>

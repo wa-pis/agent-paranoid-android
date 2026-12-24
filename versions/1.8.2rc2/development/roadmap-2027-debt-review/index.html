@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wa-pis.github.io/agent-paranoid-android/versions/1.8.2rc2/development/roadmap-2027-debt-review/" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>2027 roadmap: first technical debt investigation - Agent Paranoid Android</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link href="../../css/print-site.css" rel="stylesheet" />
+        <link href="../../css/print-site-readthedocs.css" rel="stylesheet" />
+        <link href="../../stylesheets/handbook.css" rel="stylesheet" />
+        <link href="../../css/version-select.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "2027 roadmap: first technical debt investigation";
+        var mkdocs_page_input_path = "development/roadmap-2027-debt-review.md";
+        var mkdocs_page_url = "/agent-paranoid-android/versions/1.8.2rc2/development/roadmap-2027-debt-review/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+ 
+
+
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+
+          <a href="../.." class="icon icon-home"> Agent Paranoid Android
+        </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<div lang="en">
+
+  
+    
+
+<p class="caption"><span class="caption-text">Start Here</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../..">Overview</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/installation/">Installation</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/first-csv/">First CSV Dataset</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/related-tables/">Related Tables</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/review-output/">Review The Output</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">How-To Guides</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/business-rules/">Add Business Rules</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/postgresql/">Profile PostgreSQL</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/trino/">Profile Through Trino</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/transformation/">Transform Local Data</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/dataset-capacity/">Forecast And Scale Datasets</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/parallel-generation/">Parallel And Streaming CSV</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Integrations</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/mcp/">Connect An MCP Client</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../ai_integration/">Connect An AI Client</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../operations/containers/">Containers</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Reference</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../reference/">Reference Index</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../concepts/choosing-an-approach/">Choose An Approach</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../concepts/profiles-and-specs/">Profiles And Specs</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../concepts/safety-model/">Safety Model</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Help</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../operations/troubleshooting/">Troubleshooting</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../known-issues/">Known Issues</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Documentation</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../downloads/">Downloads</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../versions/">Versions</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../roadmap/">Roadmap</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<ul>
+  <li class="toctree-l1">
+    <a class="reference internal" href="../../history/">History And Maintenance</a>
+  </li>
+</ul>
+
+  
+
+  
+    
+  
+
+</div>
+
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+<i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+<a href="../..">Agent Paranoid Android</a>
+
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">2027 roadmap: first technical debt investigation</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/wa-pis/agent-paranoid-android/edit/main/docs/development/roadmap-2027-debt-review.md">Edit on wa-pis/agent-paranoid-android</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+
+
+
+
+<nav class="language-switch" aria-label="Language / Язык">
+  
+    <strong lang="en" aria-current="true">English</strong> ·
+    <a href="../../ru/" hreflang="ru" lang="ru">Русский (главная)</a>
+  
+</nav>
+
+<div lang="en">
+
+<aside class="documentation-identity" aria-label="Documentation version">
+  <strong>Release candidate / not stable</strong> · Package 1.8.2rc2
+  <br>Package source aa0691fa998fb79bd0259e88adc72fef10acff44
+  <br>Documentation aa0691fa998fb79bd0259e88adc72fef10acff44
+  <br><a href="../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
+</aside>
+
+
+
+                <h1 id="2027-roadmap-first-technical-debt-investigation">2027 roadmap: first technical debt investigation<a class="headerlink" href="#2027-roadmap-first-technical-debt-investigation" title="Permanent link">&para;</a></h1>
+<p>2026-12-09, production-source base
+<code>213b0232fa8783bca9dc0f49af4ee1f2defa96d9</code> (merged PR #740).
+This pass inventories dependency structure and public API checks. It is not a
+whole-repository security audit, import-execution proof or completed adapter
+refactor. No production module, public export, activation or dataset permission
+changes. The new script is repository tooling; its exact hash is in the report.</p>
+<h2 id="reproduction-and-scope">Reproduction and scope<a class="headerlink" href="#reproduction-and-scope" title="Permanent link">&para;</a></h2>
+<pre><code class="language-sh">python3 scripts/inventory_imports.py &gt; /tmp/apa-imports.json
+python3 -m pytest -q tests/test_import_inventory.py tests/test_application_architecture.py tests/test_contract_fixtures.py
+</code></pre>
+<p><a href="../evidence/2027-debt-imports.json">Raw inventory</a> binds the source tree and tool by
+SHA-256. The tree digest frames sorted relative UTF-8 filenames with an 8-byte
+big-endian name length, followed by filename and the SHA-256 digest bytes of the
+file content. The script parses source with <code>ast</code>; it does not execute/import
+the package or load optional providers. Synthetic tests include source that
+would raise if executed.</p>
+<p>Internal absolute and relative imports, package re-exports and submodule imports
+are resolved against checked-in <code>.py</code> modules, including <code>__init__.py</code>. Function
+and async-function imports are kept separate from eager imports. Imports under
+exact <code>if TYPE_CHECKING</code> / <code>if typing.TYPE_CHECKING</code> guards are a third group;
+the corresponding <code>else</code> branch retains its enclosing scope.</p>
+<p>This is an approximate explicit-source graph: dynamic imports, implicit parent
+package initialization, runtime rebinding and arbitrary condition evaluation are
+not modeled. Other conditional imports are conservatively included. Therefore
+an empty eager-cycle list is not proof that every import order works, and lazy
+cycles are not automatically defects. The existing 28-module boundary gate
+remains unchanged and has a narrower, documented purpose.</p>
+<h2 id="observations">Observations<a class="headerlink" href="#observations" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>174 modules</strong>, <strong>955 eager edges</strong>, <strong>135 function-deferred edges</strong> and
+  <strong>14 typing-only edges</strong>. No cyclic components in the explicit eager graph.</li>
+<li>Combining eager and deferred imports exposes <strong>eight</strong> cyclic components.
+  These are review candidates, not eight reproduced runtime failures.</li>
+<li>All <strong>67</strong> supported package-root exports resolve and exactly match
+  <code>public-python-api.json</code>. The fixture/signature gate passed; internal module
+  paths in this report do not become supported public imports.</li>
+<li>The first naive graph counted <code>from test_data_agent.profiling import
+  duckdb_distinct</code> as an attribute read from the package and invented a package/
+  schema-profiler cycle. Correct submodule resolution removes it; a synthetic
+  regression preserves that distinction. No runtime change was justified.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Dependency group</th>
+<th>Disposition / next evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>advisor</code> ↔ <code>providers.category_privacy</code></td>
+<td>Deferred privacy-helper path; confirm optional-provider ownership before any extraction. No import failure reproduced</td>
+</tr>
+<tr>
+<td><code>cli_parser</code>, <code>cli_presenter</code>, <code>cli_transformation_candidate</code></td>
+<td>Delayed command composition; preserve existing registrations and error presentation</td>
+</tr>
+<tr>
+<td><code>core.dataset</code>, <code>core.fingerprints</code>, <code>core.inference</code></td>
+<td>Deferred model/fingerprint binding; retain exact review identity and circular-import avoidance</td>
+</tr>
+<tr>
+<td><code>generation.constraint_solver</code>, <code>generation.relational_scenarios</code></td>
+<td>Deferred scenario integration; any extraction needs rule-budget and exact-count regressions</td>
+</tr>
+<tr>
+<td><code>io.scalable</code>, <code>io.workflows</code></td>
+<td>Deferred writer/workflow composition; preserve publication and generation-budget ownership</td>
+</tr>
+<tr>
+<td>Eight <code>io.transformation_*</code> modules</td>
+<td>Private/shared execution composition, not a new activation finding; changes require the applicable exact-source safety gates</td>
+</tr>
+<tr>
+<td><code>io.transformation_query_sessions</code>, <code>mcp_generator_server</code>, <code>mcp_transformation_candidate</code></td>
+<td>Confirmed maintenance coupling already documented in application boundaries; see next action below</td>
+</tr>
+<tr>
+<td><code>trino_auth</code>, <code>trino_config</code>, <code>trino_work_budget</code></td>
+<td>Deferred auth/config/error-budget dependencies; preserve sanitized errors and optional dependencies</td>
+</tr>
+</tbody>
+</table>
+<h2 id="prioritized-debt-ledger">Prioritized debt ledger<a class="headerlink" href="#prioritized-debt-ledger" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Priority / item</th>
+<th>Impact and concrete evidence</th>
+<th>Owner / smallest next action / revisit condition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P1: configured-session resolver ownership</td>
+<td><code>_ConfiguredQuerySessions.__init__</code> imports <code>resolve_workspace_path</code> from <code>mcp_generator_server</code>; the service reaches back into composition. Existing <a href="../../reference/application-boundaries/">application boundaries</a> already disclose this exception; it is maintenance coupling, not evidence of unauthorized access</td>
+<td>Maintainer; first trace every resolver caller and write an extraction proposal with workspace confinement, symlink, no-overwrite and expiry regressions. Revisit before altering configured-session composition; do not move a security boundary solely to erase a graph edge</td>
+</tr>
+<tr>
+<td>P2: import-order coverage</td>
+<td>Static boundary tests cover 28 named modules and exclude package initializers; whole-package static analysis cannot prove runtime initialization order</td>
+<td>Maintainer; add a fresh-process import-order regression only when a specific order fails. No broad module rewrite without a reproduced failure</td>
+</tr>
+<tr>
+<td>Verified checkpoint: public Python API</td>
+<td>67 names and signatures match the supported fixture; no incompatible change found in this pass</td>
+<td>Maintainer; rerun contract gate on intentional public API changes. Do not regenerate fixtures merely to clear failures</td>
+</tr>
+<tr>
+<td>Open: adapter duplication</td>
+<td>PostgreSQL and Trino query routes both call <code>authorize_query_source</code> / <code>profile_validated_query</code>; source-specific session and acquisition logic differs. Named policy-owner checks pass, but this is not a full clone or semantic-equivalence audit</td>
+<td>Maintainer; next compare actual duplicated acquisition/normalization paths and existing source/output parity tests. Retain unknown metadata and per-source read budgets; no unification based only on similar names</td>
+</tr>
+</tbody>
+</table>
+<p>The completed smoke remains separate capacity-limited evidence. Human security
+review, external pilots, historical Trino configuration and profile provenance
+remain open in their existing OpenSpec changes. This investigation changes no ADR
+or accepted architectural decision; it supplies evidence for the next scoped
+proposal rather than treating a progress note as refactor approval.</p>
+<h2 id="local-verification">Local verification<a class="headerlink" href="#local-verification" title="Permanent link">&para;</a></h2>
+<p><strong>95 tests passed</strong> across the new synthetic import-inventory regressions and
+existing architecture, public-contract and documentation gates. Ruff, focused
+mypy, strict MkDocs and all <strong>34</strong> active/baseline OpenSpec items passed.
+These are local evidence; the next draft PR records its own CI separately.</p>
+<h2 id="next-bounded-change-workspace-resolver-historical-proposal">Next bounded change: workspace resolver (historical proposal)<a class="headerlink" href="#next-bounded-change-workspace-resolver-historical-proposal" title="Permanent link">&para;</a></h2>
+<p>PR #741 merged as <code>08fb87c57d6d4f7c04c709c3345f1d3c77e9b2bd</code> after independent
+technical review of <code>3a6affd9e3818f992e766a220459e90d86746a65</code> and 51 successful
+checks (5 conditional skips). The merge tree matches that reviewed head.</p>
+<p>At the proposal snapshot, OpenSpec change <code>extract-workspace-path-policy</code> proposed moving the
+shared resolver below MCP composition while keeping operator-selected workspace
+authority separate from requested session roots. Investigation found 27 direct
+resolver calls and two runtime session-construction sites. Existing fictional
+MCP/session/workflow/architecture/activation regressions pass (121 tests). Ten
+additional characterization cases cover root refusal, traversal, symlinks,
+helper flags, value-free error identity and dynamic wrapper configuration.</p>
+<p>This step adds a proposal and tests only. Runtime extraction, exact-SHA review
+and baseline reconciliation remain open. Session budget coupling is separate
+debt; no public registration, dataset authorization or release changes follow.</p>
+<h2 id="workspace-resolver-implementation">Workspace resolver implementation<a class="headerlink" href="#workspace-resolver-implementation" title="Permanent link">&para;</a></h2>
+<p>Following merged PR #742 (<code>13bfeee613c8ace6af8f4758c42910ba6139f465</code>), the
+internal <code>io/workspace_paths.py</code> now owns canonical confinement, root validation
+and the shared error class. Server wrappers retain operator configuration and
+input-refusal precedence. Both runtime compositions pass a distinct trusted
+confinement root to the private session constructor. Contract fixture tooling
+and direct fictional constructors were updated; checked-in public fixtures did
+not change. A separate additive overlay preserves complete historical activation
+patch composition and reversibility.</p>
+<p>Focused evidence: 120 tests passed, including explicit-root isolation, existing
+session/workflow/activation regressions, architecture and public contract
+fixtures; Ruff and mypy passed. Final full-suite and exact-SHA review evidence
+belongs in the implementation PR. This entry does not assert release acceptance,
+new registration, external pilot evidence or dataset authorization. The broader
+late session-budget dependency on MCP composition remains open.</p>
+<p>Independent review of the initial extraction found that a second root
+canonicalization could retarget confinement after a symlink replacement. Three
+fictional regression cases reproduced acceptance at wrapper, helper and session
+construction boundaries. The resolver now rejects any canonicalization that
+differs from the already selected trusted root. Exact-source re-review and final
+gates apply to the corrected commit, not the rejected initial candidate.</p>
+<p>Corrected implementation evidence (<code>d6fe9b97bee6b65f12dff4c78921b91ff063770f</code>):
+6327 tests passed, 25 conditional/environment-dependent tests skipped; coverage
+92.29% passed the 85% gate. Fictional controlling-TTY tests ran with local PTY
+access; no real approvals were issued. Independent technical/safety review
+approved that complete runtime/policy SHA after the root-retarget fix, with
+113 focused and 59 contract/MCP tests passing (6 conditional skips). This is an
+agent review, not human acceptance or authorization of a dataset. Final delivery
+metadata and remote CI are recorded in the implementation PR.</p>
+<h2 id="query-adapter-acquisition-follow-up">Query adapter acquisition follow-up<a class="headerlink" href="#query-adapter-acquisition-follow-up" title="Permanent link">&para;</a></h2>
+<p>The <a href="../query-adapter-debt-review/">bounded PostgreSQL/Trino comparison</a> found
+shared authorization and profile normalization already centralized, with genuine
+source-specific session differences. It confirmed one PostgreSQL query-adapter
+exception-context defect and scopes a detached generic-error correction with
+fictional acquisition regressions. This is not a broad adapter rewrite or an
+assertion that every acquisition path has been audited.</p>
+<h2 id="merged-ownership-follow-up">Merged ownership follow-up<a class="headerlink" href="#merged-ownership-follow-up" title="Permanent link">&para;</a></h2>
+<p>Both the resolver (#743) and per-request budget factory (#746) are merged.
+Their complete requirements and scenarios already match baseline. The
+<a href="../session-boundary-archive-review/">2026-12-11 reconciliation</a> archives these two
+completed changes and preserves all historical source-bound evidence. Session
+resolver and budget reverse imports are closed in this scope; the broader
+module-cycle, adapter-duplication and performance investigations remain open.</p>
+<h2 id="scalable-publication-follow-up">Scalable publication follow-up<a class="headerlink" href="#scalable-publication-follow-up" title="Permanent link">&para;</a></h2>
+<p>The 2026-12-12 bounded investigation used fetched main
+<code>03763875c7754a0a974dc717f196297da2d58bf8</code> and source-bound investigation HEAD
+<code>2e660b21bdd00117da2cfc49c8af42231315569c</code>, whose runtime modules match that
+main. <code>io.workflows</code> defers loading the scalable engine until an explicit
+execution policy selects it; <code>io.scalable</code> defers loading the common typed result.
+Both requested fresh-process import orders passed. No import-order failure was
+reproduced, and this work proposes no lazy-cycle refactor.</p>
+<p>A P2 publication defect was reproduced with three fictional JSON rows, seed 12,
+one worker and batch size two in a bounded temporary directory. Injecting an I/O
+failure at the parent-directory fsync after the actual no-overwrite rename left
+the new scalable bundle published while raising an error; retry then refused the
+nonempty destination. The ordinary workflow removed its owned output under the
+same failure. Existing overwrite rollback restored a fictional marker. A
+completed-progress callback failure after successful publication retained the
+new bundle in both overwrite modes, so broadening the outer exception cleanup
+would change an unrelated post-commit behavior.</p>
+<p>Eight existing focused regressions passed: output-limit preservation, progress
+ordering, serial and later-entity deadlines, graph-cycle admission, ordinary
+post-rename rollback and replacement-identity cleanup refusal. Existing scalable
+disk/worker/cancellation cases cover failures before publication; they do not
+exercise this post-rename failure. This bounded evidence does not establish a
+privacy, SQL-authority or budget bypass, or whole-engine import/publication
+coverage.</p>
+<p>OpenSpec <code>rollback-scalable-publication</code> scopes cleanup to a failed no-overwrite
+publication call and the original staging identity, retaining a replacement
+directory/symlink, existing overwrite rollback and successfully committed output
+after a completed-progress callback error. Final implementation SHA, new
+regression results, applicable gates, independent exact-head review and remote CI
+are separate implementation-PR evidence. No public activation, API-signature, artifact
+fixture, dependency pin, budget, source access or release changes follow.</p>
+<h2 id="cli-runtime-flag-routing-follow-up">CLI runtime-flag routing follow-up<a class="headerlink" href="#cli-runtime-flag-routing-follow-up" title="Permanent link">&para;</a></h2>
+<p>The 2026-12-12 read-only investigation used fetched main
+<code>03763875c7754a0a974dc717f196297da2d58bf8</code> and investigation HEAD
+<code>8252b4ed806e2dc847f4609ca53f75d062bc7030</code>, whose CLI modules match that main.
+The parser composes shared command registrars and the common-profile adapter;
+candidate handlers defer presenter imports, and the presenter shares the parser's
+versioned error writer. All six requested fresh-process import orders passed.
+The public parser matched 30 fixture commands and both existing aliases. No
+import-order or registration defect was reproduced.</p>
+<p>A P2 argument-diagnostic defect was reproduced through
+<code>build_parser(...).parse_args(...)</code> only. Argparse accepted root <code>--deb</code> and
+<code>--js</code>, but early routing skipped only exact <code>--debug</code> / <code>--json</code>. A malformed
+transformation cap therefore reflected a fictional rejected marker under either
+abbreviation; <code>--js</code> also produced human stderr instead of JSON. Exact flags
+retained the fixed transformation diagnostic and exact <code>--json</code> retained the
+versioned response. No issuer, execution handler, source read or receipt was used.</p>
+<p>All 31 existing focused parser/presenter/dispatch/help/completion regressions
+passed before the fix. Their direct candidate-parser rejection checks do not
+exercise this public-parser selection failure. OpenSpec
+<code>redact-abbreviated-transformation-flags</code> scopes a correction that preserves
+accepted unambiguous abbreviations, fixed transformation diagnostics and JSON
+argument errors. Final implementation SHA, new regression results, independent
+exact-head review and remote CI are separate draft-PR evidence. No cycle
+refactor, activation, public fixture, budget, dependency pin or release changes
+follow from this investigation.</p>
+<h2 id="relational-scenario-key-cell-follow-up">Relational scenario key-cell follow-up<a class="headerlink" href="#relational-scenario-key-cell-follow-up" title="Permanent link">&para;</a></h2>
+<p>The bounded investigation used fetched main
+<code>03763875c7754a0a974dc717f196297da2d58bf8</code> and investigation source
+<code>d32d774ece4e424e68e234d572f1c231861af272</code>, whose solver/scenario modules match
+that main. <code>constraint_solver</code> defers explicit scenario allocation, and the
+allocator reuses relationship ordering and assignment for unselected edges.
+The shared invocation budget, bounded key preview, seed/spec/size binding,
+count-only reconciliation and rollback retain their existing owners.</p>
+<p>A P2 in-memory integrity defect was reproduced with three fictional parent
+dictionaries, six child positions, explicit fan-out <code>(1,2,3)</code>, seed 7 and a
+one-second GenerationBudget. With six references to one child dictionary, the
+helper returned successful preview evidence <code>(1,2,3)</code> while actual committed
+fan-out was <code>(0,6,0)</code>. Separate dictionaries satisfy the same declaration.
+Preview creates separate projected dictionaries, but commit follows repeated
+references to the same original mutable key cell.</p>
+<p><code>solve_constraints</code> is a supported package-root export in the frozen Python
+fixture and stability map; its identity matches the examined solver. The
+reproduction therefore reaches the supported Python mutation surface. Ordinary
+generation creates distinct dictionaries, and mandatory validation rejected the
+divergent result before writer publication. Incorrect publication, PII disclosure
+and a budget bypass were not established. No suite was duplicated for this
+in-memory probe, and no external source or output destination was used.</p>
+<p>OpenSpec <code>reject-aliased-relational-key-cells</code> scopes rejection to repeated
+projected <code>(row identity, field name)</code> cells before mutation. Distinct equal-value
+rows, shared dictionaries with disjoint projected fields and omitted-scenario
+behavior remain compatible. Final implementation SHA, new regressions,
+applicable checks, independent exact-head review and CI belong to its own draft
+PR. This changes no accepted architecture, API signature, public fixture,
+registration, activation, dependency pin, default budget or release.</p>
+<h2 id="merged-corrective-changes-and-archival-follow-up">Merged corrective changes and archival follow-up<a class="headerlink" href="#merged-corrective-changes-and-archival-follow-up" title="Permanent link">&para;</a></h2>
+<p>The three corrective changes above were subsequently delivered and merged as
+PRs #753–755. The <a href="../corrective-boundary-archive-review/">2026-12-15 reconciliation</a>
+records their exact independently reviewed delivery/merge identities, remote
+CI and complete baseline coverage: three requirements and thirteen scenarios.
+Their original proposal/tasks/delta files are archived byte-for-byte; separate
+dispositions record closure without rewriting the source-bound investigation
+sections above or claiming human acceptance. The current inventory retains the
+other evidence gaps and the new local refactor proposals as active work.</p>
+<p>The accompanying architecture guards cover the existing PostgreSQL/JDBC and
+shared SQL-query owners without moving runtime policy. Resolver and session
+budget ownership remain closed. No reproduced lazy import-order failure or
+new evidence for combining adapter acquisition follows from this bookkeeping.</p>
+<h2 id="2026-12-15-final-transformation-validation-budget-delegation">2026-12-15: final transformation validation budget delegation<a class="headerlink" href="#2026-12-15-final-transformation-validation-budget-delegation" title="Permanent link">&para;</a></h2>
+<p>The local executor decomposition exposed an existing implementation gap: final
+synthesis reconciliation calls <code>assert_generated_dataset_valid(..., spec)</code> without
+forwarding its caller's budget, then checks the original budget after return.
+The nested validator creates a default allowance. This is a discrepancy against
+the shared-budget target, not a changed ADR or authority to reset work.</p>
+<p>The mechanical extraction preserves the original call and checkpoint order so
+its old/new evidence remains interpretable. A separate corrective scope must
+forward the budget with direct/shared-consumer accounting, deadline and failure
+precedence regressions. It remains open and is not certified away by the
+<a href="../transformation-execution-refactor-plan/">decomposition candidate</a>. No limit,
+policy, source authority or public activation changes in this observation.</p>
+<h2 id="2026-12-15-local-correction-of-final-validation-budget-delegation">2026-12-15: local correction of final validation budget delegation<a class="headerlink" href="#2026-12-15-local-correction-of-final-validation-budget-delegation" title="Permanent link">&para;</a></h2>
+<p>The separate corrective candidate forwards the existing caller budget into
+<code>assert_generated_dataset_valid</code> at final transformation projection validation.
+Multiple projections and shared batch inputs retain the original counter and
+clock. Previously omitted final work can now exhaust the remaining allowance.
+No capacity ceiling, accepted ADR, receipt authority or error/publication owner
+changes. The earlier decomposition-stage open-gap statement describes its saved
+snapshot, not this subsequent candidate.</p>
+<p>New fictional regressions reproduced sixteen failures before the one-keyword
+correction and all eighteen pass afterward. The combined focused set passed
+362 tests. Independent old/new comparisons preserve all result fields with
+ample budgets; controlled work/deadline and publication cases verify the
+intentional earlier refusal. Full final checks and complete-snapshot evidence
+are recorded separately under
+<code>openspec/changes/share-transformation-final-validation-budget/local-verification.md</code>.
+The implementation gap is corrected locally; remote CI/reviewed delivery remain
+open and no release, dataset approval or new activation is claimed.</p>
+<h2 id="2026-12-16-merged-refactor-and-final-validation-budget-closure">2026-12-16: merged refactor and final-validation budget closure<a class="headerlink" href="#2026-12-16-merged-refactor-and-final-validation-budget-closure" title="Permanent link">&para;</a></h2>
+<p>The three local candidates above were subsequently delivered together in
+<a href="https://github.com/wa-pis/agent-paranoid-android/pull/757">PR #757</a>: reviewed head
+<code>46725c7b5cbec107499f90e9f7317496e883f677</code>, ordinary merge
+<code>26bf4e65697aa08015ae33fe50a1282d464fee2f</code>. Their Git trees are identical.
+The <a href="../refactor-boundary-archive-review/">2026-12-16 reconciliation</a> records the
+exact independent technical review and successful head/post-merge checks.</p>
+<p>Normal archival newly integrated the complete three requirements and twelve
+scenarios into the canonical <code>public-contracts</code> and
+<code>selective-source-transformation</code> baselines. All fifteen original files retain
+their historical bytes; separate dispositions close the remote-CI and reviewed
+delivery tasks. The earlier local-only snapshots, missing-delegation observation
+and unchecked historical tasks remain intact rather than being presented as
+current blockers. The corrected final transformation validation delegation is
+closed in this scope; it does not certify budget enforcement inside every
+validation operation. Broader performance and adapter investigations and the
+remaining human/external evidence gaps stay separate. No new source access,
+approval, registration, activation, dependency, capacity ceiling or release
+follows from this reconciliation.</p>
+<h2 id="2026-12-16-schema-traversal-deadline-follow-up">2026-12-16: schema traversal deadline follow-up<a class="headerlink" href="#2026-12-16-schema-traversal-deadline-follow-up" title="Permanent link">&para;</a></h2>
+<p>After the three merged refactor changes were reconciled and archived, the next
+bounded debt investigation reproduced delayed schema rejection on merged main
+<code>26bf4e65697aa08015ae33fe50a1282d464fee2f</code>. Public <code>validate_dataset</code> and
+<code>generate_dataset</code>, including mandatory generation without optional reports,
+continued checking eleven additional cells after a controlled deadline expired
+inside the first of twelve cells. Subsequent validation rejected the run; this
+is not evidence of successful publication or a schema/privacy bypass.</p>
+<p>The new <code>bound-schema-validation-deadlines</code> OpenSpec change adds schema-specific
+deadline checkpoints and forwards the original budget at
+all three production call sites. It keeps existing native/business-rule work
+accounting unchanged. Normalization/privacy traversal, large-scale performance
+claims and new source/activation authority are outside this bounded correction.
+Local verification records 6,546 passing tests, 25 skipped and 92.46% coverage;
+strict documentation and OpenSpec checks pass. Separate independent review
+finds no remaining issue after 1,000 ample-budget old/new comparisons and
+controlled-clock probes. The change retains its local verification/review
+records. Remote delivery remains open until the candidate is committed,
+checked and merged; this new change stays active.</p>
+<h2 id="2026-12-16-merged-schema-deadline-closure">2026-12-16: merged schema deadline closure<a class="headerlink" href="#2026-12-16-merged-schema-deadline-closure" title="Permanent link">&para;</a></h2>
+<p>The schema correction above was subsequently delivered in
+<a href="https://github.com/wa-pis/agent-paranoid-android/pull/758">PR #758</a>, reviewed head
+<code>cbf33206acc5d5fe457d62e3a8dce7eb02b37f2e</code>, ordinary merge
+<code>31ed9b3595c7da1f8255b05acfc225af82bbdc38</code>; both have tree
+<code>2b476d3ed8ee02b03db38f8b7595ad15e57b9d4f</code>. The
+<a href="../schema-deadline-archive-review/">archival review and source-bound manifest</a>
+record independent exact-head review 6365521068, successful head/main checks
+and all five successful post-merge workflows. This closes the scoped remote-CI
+and reviewed-delivery gate. It is technical AI review, not human acceptance.</p>
+<p>Normal archival newly integrated the complete schema deadline requirement and
+five scenarios into <code>dataset-validation</code>, where the whole body was absent.
+All six original files remain byte-for-byte unchanged; a separate disposition
+records closure while retaining the historical unchecked task and local-only
+statements above. Fourteen retained activation patches are unchanged. The
+correction establishes cooperative schema checkpoints, not deadline enforcement
+inside every normalization/privacy operation or hard CPU/RSS interruption.
+Remaining evidence gaps and broader performance/adapter debt retain their own
+gates. No source access, budget ceiling, receipt authority, approval,
+registration, activation, dependency, version, release or dataset authorization
+follows from this reconciliation.</p>
+<h2 id="2026-12-16-generated-row-privacy-deadline-follow-up">2026-12-16: generated-row privacy deadline follow-up<a class="headerlink" href="#2026-12-16-generated-row-privacy-deadline-follow-up" title="Permanent link">&para;</a></h2>
+<p>After reconciling the delivered schema deadline, finite fictional probes found
+a stronger remaining time-enforcement gap in generated-row privacy validation.
+Mixed generation with disabled reports returned six rows after expiry inside
+the first of twelve detector calls, performing eleven more. A separate negative
+probe expired at the first of twelve field-policy preparations and returned
+after eleven further preparations; its null values do not call the detector.
+Valid generation rejected later at schema entry. Privacy classification still
+ran; this is a missing cooperative deadline, not a content-policy bypass.</p>
+<p>The <code>bound-generated-privacy-validation-deadlines</code> proposal covers only this
+helper and its three existing callers in reports, mandatory validation and
+PostgreSQL SQL rendering. It preserves privacy decisions and native/business
+rule-work counters. Normalization independently has delayed rejection (twelve
+parses, eleven after expiry) and stays next in the ranked queue, ahead of the
+unproven scalable entity-writer and capacity-calibration extractions. Spec/profile
+privacy scans, hard CPU/RSS limits and new activation remain outside this scope.</p>
+<p>The local correction and independent review are recorded in the active change.
+The full local gate passed 6,603 tests with 25 skipped and 92.46% coverage;
+strict documentation and all 34 OpenSpec entries passed. The independent reviewer
+passed 216 focused tests, compared 2,324 privacy cases and verified deterministic
+generation/report/SQL and all four fictional transformation formats without
+remaining findings. These results establish this local correction, not universal
+inner-loop deadline enforcement. Commit, push, remote CI and reviewed merged
+delivery remain separate pending work; the new change stays active.</p>
+<h2 id="2026-12-16-dataset-normalization-deadline-follow-up">2026-12-16: dataset normalization deadline follow-up<a class="headerlink" href="#2026-12-16-dataset-normalization-deadline-follow-up" title="Permanent link">&para;</a></h2>
+<p>After the locally reviewed privacy correction, the next bounded investigation
+used freshly fetched default <code>origin/main</code>
+<code>31ed9b3595c7da1f8255b05acfc225af82bbdc38</code> plus the preserved local candidate.
+All 37 prior changed/deleted paths were copied with exact hashes into isolated
+<code>codex/bound-normalization-deadlines</code>; the original checkout remains untouched.
+The earlier source-bound verification and review files retain their historical
+bytes; they do not certify new changes to shared documents or runtime.</p>
+<p>Twenty-seven finite fictional report/combined-validation/SQL probes across
+valid/mixed/negative modes and tall/wide/final-cell layouts showed that the
+normalizer returned a converted view after expiry; twelve-cell cases performed
+eleven late parses before the outer deadline rejected. Another probe performed
+<code>row.copy()</code> after expiry in the final parser. This is delayed cooperative
+refusal, not evidence of successful public return, publication or a policy
+bypass. Direct <code>generate_dataset</code> and transformation synthesis do not normalize.</p>
+<p>The <code>bound-dataset-normalization-deadlines</code> proposal covers the helper and its
+two existing reconciliation callers. It adds preparation/traversal/completion
+checkpoints and a post-parser check before row copy/assignment, sharing the
+original time allowance without rule-work charges. Parsing, ordered errors,
+copy-on-write identity, caller immutability and text/DECIMAL policy remain the
+same with sufficient time. Spec/profile scans, a single operation's hard CPU/RSS
+preemption and new activation remain outside this correction.</p>
+<p>The local correction and separate independent review are recorded in the active
+change. The full local gate passed 6,677 tests with 25 skipped and 92.47%
+coverage; strict documentation and all 35 OpenSpec entries passed. The independent
+reviewer passed 273 focused tests, compared 730 normalization cases and verified
+report/combined/SQL/seeded-report compatibility and five actual publication pairs
+without remaining findings. A separate inherited-integrity audit confirms the
+prior snapshot and historical records remain intact. These results establish
+cooperative normalization refusal, not universal deadline enforcement or hard
+CPU/RSS interruption. Commit, push, remote CI and reviewed merged delivery remain
+pending; this new change stays active. The unproven scalable entity-writer and
+capacity-calibration extractions retain their later mechanical debt scope.</p>
+<h2 id="2026-12-16-scalable-entity-writer-extraction">2026-12-16: scalable entity writer extraction<a class="headerlink" href="#2026-12-16-scalable-entity-writer-extraction" title="Permanent link">&para;</a></h2>
+<p>After the locally reviewed normalization correction, the next mechanical debt
+item separates the 166-line scalable bundle coordinator's per-entity writer.
+Freshly resolved/fetched default <code>origin/main</code> remains
+<code>31ed9b3595c7da1f8255b05acfc225af82bbdc38</code>. All 46 earlier changed/deleted paths
+were copied with exact hashes into <code>codex/extract-scalable-entity-writer</code>; the
+previous checkout and its source-bound evidence remain unchanged. No behavior
+defect or capacity gain is claimed.</p>
+<p>The <code>extract-scalable-entity-writer</code> OpenSpec moves one entity's limited file,
+CSV/JSON/Parquet lifetime and batch consumption into <code>io.scalable_writer</code>.
+The coordinator becomes 78 lines and retains <code>_batches</code>, budget creation,
+metadata/report/manifest, staging identity and publication/rollback/completed
+notification. A typed invocation-local state keeps cross-entity byte/memory and
+relationship/statistics/progress accumulation in the original per-batch order.
+Existing writer-class identity and live JSON-row cap remain effective. The new
+owner cannot import coordinator/workflows/agent/CLI/MCP back, schedule processes,
+create an allowance or publish a bundle. This follows ADR-0003/0005/0014/0015
+without reopening their decisions.</p>
+<p>Eight new public behavior-preservation tests passed before extraction; the
+existing capacity/relational baseline passed 74 tests with one actual Linux-only
+skip. Existing identity/overwrite/post-commit publication tests remain separate
+and unchanged. The new failure case starts real workers before disk failure,
+then verifies child/staging cleanup and old-output preservation. Real timing/RSS
+statistics and their manifest digest are observational; whole-artifact byte
+comparisons require controlled clocks, memory and task timings. Source-free
+policy, seeded dataset contents, formats, public signatures, limits and callbacks
+remain the preservation contract; no public feature/release note is added for
+this internal move.</p>
+<p>Local verification and separate independent review live in the active change.
+Commit, push, remote CI, reviewed merged delivery and later archival remain
+pending. Capacity-calibration separation remains the next mechanical debt item;
+broader source/performance/hard-resource evidence gates retain their own scope.</p>
+<p>The repeated full local gate passed 6,707 tests with 25 skips and
+92.49% coverage. Its first run exposed two retained activation-patch
+composition failures (independent finding R1); additive ownership notes restore
+all original historical context and all fourteen patch bytes remain intact.
+Both focused composition tests now pass. Independent review passed 168 focused
+tests with one actual platform skip, six controlled whole-artifact pairs,
+twelve real one/two-worker pairs, three edge pairs and eleven failure/limit
+pairs. No finding remains after correction and final evidence review. Final
+strict documentation, OpenSpec and inventory results bind this local candidate;
+remote delivery and archival remain open. The extraction adds 52 aggregate
+runtime lines (279 -&gt; 175 + 156); no net shrink or capacity gain is claimed.</p>
+<h2 id="2026-12-16-capacity-calibration-extraction">2026-12-16: capacity calibration extraction<a class="headerlink" href="#2026-12-16-capacity-calibration-extraction" title="Permanent link">&para;</a></h2>
+<p>Following the locally reviewed entity-writer extraction, the next mechanical
+item separates opt-in calibration from the 240-line capacity module (141-line
+public estimator, 49-line worker). Default <code>origin/main</code> was freshly resolved
+and fetched at <code>31ed9b3595c7da1f8255b05acfc225af82bbdc38</code>, with zero divergence.
+All 59 prior changed/deleted paths were copied with exact hashes to
+<code>codex/extract-capacity-calibration</code>; the prior checkout and its source-bound
+records remain unchanged. No defect, shrink, speedup or capacity gain is claimed.</p>
+<p>The <code>extract-capacity-calibration</code> OpenSpec keeps public safety/schema/forecast,
+initial findings and opt-in admission in <code>io.capacity</code>. The lower calibration
+owner receives typed original inputs and an explicit findings callback, owns
+calibration cache/sample/process/extrapolation and the moved worker, and keeps
+the old module entry through a same-function alias. Preserve exact numeric-only
+cache policy, key/TTL/nonoverwrite, unknown reasons, resource/error/cleanup
+order and measured extrapolation. Lazy worker bundle generation is necessary;
+reverse coordinator/CLI/MCP/agent dependencies are forbidden. This follows
+ADR-0005/0015/0027 without changing accepted decisions or canonical baselines.</p>
+<p>Pre-extraction characterization, real supported format/engine checks, full
+local gates and independent old/new/source-integrity review remain required.
+No public release note is needed for this internal move. Commit, push, remote
+CI, reviewed merged delivery and archival remain pending.</p>
+<p>The extraction leaves a 13-line public estimator (141 previously); the complete
+runtime is 55 + 214 = 269 lines compared with 240 (+29), with no shrink or
+performance claim. Sixteen new public characterization tests passed before any
+runtime edit; the final author pair passed 75. Independent review passed 154
+focused cases with one actual platform skip, 56 controlled exact result/cache/
+child-protocol pairs and nine real all-format/engine calibration pairs with
+only the four declared observational timing fields excluded. No runtime/test
+finding remains. The full local gate passed 6,731 tests, 25 skips,
+with 92.52% coverage. Strict docs, all 37 OpenSpec entries and final integrity
+checks are recorded in the active change; prior eight inventory rows and all
+historical source-bound records remain intact. Local tasks complete eight of
+nine, with commit/push/remote CI/reviewed merged delivery still open. Remaining
+broad capacity/performance and source-evidence gates keep their separate scope;
+this closes only the planned mechanical calibration extraction locally.</p>
+<h2 id="2026-12-16-final-accumulated-local-review">2026-12-16: final accumulated local review<a class="headerlink" href="#2026-12-16-final-accumulated-local-review" title="Permanent link">&para;</a></h2>
+<p>The complete 69-path candidate against freshly fetched <code>origin/main</code>
+<code>31ed9b3595c7da1f8255b05acfc225af82bbdc38</code> received three fresh independent
+reviews: validation/privacy, I/O/architecture and contracts/archive/evidence.
+No actionable finding remained; no runtime/test/specification fix was needed.
+Validation passed 368 focused tests and 3,600 comparisons across 1,200 fictional
+cases. I/O passed 192 tests with one actual platform skip and 28 controlled
+HEAD/candidate cases. Contracts passed 66 documentation/inventory tests and
+37 strict OpenSpec entries, plus fresh exact archival-delivery verification.
+The previous complete gate (6,731 passed, 25 skipped, 92.52%) is reused only
+after exact original-candidate/base/package identity checks; the new edits are
+consolidated review records and this append. The original checkout, all prior
+source-bound records, the nine-entry inventory and open delivery gates remain
+intact. The <a href="../final-local-refactor-review-2026-12-16/">final review</a> binds the
+77-path candidate and prepared complete patch/focused commit plan. No commit,
+push, remote CI, future exact-commit acceptance or release is claimed.</p>
+<h2 id="2026-12-16-reviewed-delivery-and-baseline-closure-of-pr-759">2026-12-16: reviewed delivery and baseline closure of PR #759<a class="headerlink" href="#2026-12-16-reviewed-delivery-and-baseline-closure-of-pr-759" title="Permanent link">&para;</a></h2>
+<p>The four preceding local corrections/extractions were delivered together in
+<a href="https://github.com/wa-pis/agent-paranoid-android/pull/759">PR #759</a>: reviewed head
+<code>560990c089ed8f349e576e7281381adbf4674304</code>, ordinary merge
+<code>ed700595bb3d422ad321dc8ee8ead7da3e5403a5</code>. Both share tree
+<code>c3dc093d98b63a9e7150b0cd4609d3af766f8a00</code>. The
+<a href="https://github.com/wa-pis/agent-paranoid-android/pull/759#pullrequestreview-6371712687">independent technical review</a>
+records three fresh non-author review scopes without actionable findings,
+520 focused tests, independent base comparisons and supplemental integration
+checks. All applicable head checks and all five merge push workflows passed;
+conditional skips remain distinct from performed checks. This is technical AI
+review, not human acceptance or dataset authorization.</p>
+<p>The <a href="../pr759-refactor-archive-review/">four-change reconciliation</a> records fresh
+delivery verification and the complete source-byte manifest. The two deadline
+requirements and their ten scenarios are integrated once into
+<code>dataset-validation</code>; the two ownership requirements and their eleven scenarios
+are integrated once into <code>public-contracts</code>. All 28 historical originals,
+including unchecked delivery tasks and earlier local-only evidence, are retained
+byte-for-byte in the four dated archives. Separate dispositions record that the
+delivery gate has now been met. Existing evidence/manifests and all fourteen
+activation patches retain their original scope and bytes.</p>
+<p>This closes only generated-row privacy/normalization deadline propagation and
+the two mechanical I/O extractions. Five earlier active work/evidence changes
+retain their separate gates. Spec/profile safety scans and broader performance,
+adapter and hard-resource investigations remain open; the next bounded task
+must be justified independently. This reconciliation changes no runtime,
+source access, budget ceiling, receipt authority, public registration,
+activation, dependency, version, release or dataset permission.</p>
+<h2 id="2026-12-16-next-bounded-debt-inferred-spec-publication-deadline">2026-12-16: next bounded debt — inferred-spec publication deadline<a class="headerlink" href="#2026-12-16-next-bounded-debt-inferred-spec-publication-deadline" title="Permanent link">&para;</a></h2>
+<p>A separate read-only probe on fetched main
+<code>ed700595bb3d422ad321dc8ee8ead7da3e5403a5</code> reproduced successful expired
+profile-to-spec inference. Nine registered-service cases used fictional CSV,
+Parquet and PostgreSQL-query metadata, with either twelve fields, twelve
+categories or a single candidate. Expiring the original one-second request in
+the first real safety detector still returned success and retained a new spec.
+The actual FastMCP handler also returned <code>isError=False</code>; its 676-byte response
+was accepted by the byte allowance after time expired. This is SDK/service
+evidence, not a wire/stdio campaign, source access or a privacy-policy bypass.</p>
+<p>The next P2 correction is
+<code>openspec/changes/bound-inferred-spec-publication-deadlines/proposal.md</code>.
+MCP captures and passes its original budget through the artifact workflow and
+spec writer. Existing phases check completion before admitting the next phase;
+JSON/YAML serialization and atomic publication use the same budget. The workflow
+creates one bounded default when omitted. MCP publication atomically refuses a
+concurrently created destination. Existing root planner API, deterministic work
+counters, source-free decisions, legacy writer defaults and resource ceilings
+retain their scope.</p>
+<p>Safety/planner inner-loop traversal remains a separate debt. A second probe
+found delayed refusal in generation, validation and PostgreSQL SQL rendering:
+eleven additional detector calls after expiry in twelve-candidate examples,
+then an existing outer refusal. It did not reproduce successful late output
+on those routes. The chosen correction addresses the demonstrated successful
+inference publication; it does not claim inner-loop or hard CPU/RSS preemption,
+a global transport deadline, new activation or dataset authority. A response
+failure after an already successful atomic commit retains the completed file.</p>
+<p>The correction is implemented locally. Its final 84-case suite passes, with
+514 author-focused tests, 448 independent tests, 108 exact-base comparison
+pairs and six independent publication/SDK probes. The initial full gate exposed
+only two historical-patch composition failures; a separate reversible test
+overlay fixes these while preserving all fourteen retained patch bytes. The
+fresh full gate passes <strong>6,817 tests, 25 skips, 92.58% coverage</strong>, including
+lint/types, dependencies, operational budgets, schema freshness and seeded
+quickstart. Strict docs and all 34 OpenSpec entries pass. The independent core
+review has no actionable findings and binds unchanged source/test/doc hashes.</p>
+<p>The new change's <code>local-verification.md</code>, <code>independent-review.md</code> and
+<code>reviewed-files.json</code> distinguish original-source reproduction, historical red
+snapshots, final test identity, current checks and the separate delivery gate.
+The current inventory has the five earlier active changes plus this new change.
+Its eight local tasks are complete; commit, push, remote CI and reviewed merged
+delivery remain open. No release, dependency/version change, real-data access,
+receipt, new activation or user dataset approval is performed.</p>
+<h2 id="2026-12-18-inferred-spec-publication-deadline-baselined">2026-12-18: inferred-spec publication deadline baselined<a class="headerlink" href="#2026-12-18-inferred-spec-publication-deadline-baselined" title="Permanent link">&para;</a></h2>
+<p><a href="https://github.com/wa-pis/agent-paranoid-android/pull/765">PR #765</a> delivered
+the reviewed inference deadline change at merge <code>82c9c4798573934a5b3293aa7acf060828da2b44</code>.
+After Docker Hub recovered, three AMD64 Trivy scans still blocked containers
+on that merge because of Debian <code>login</code> and <code>passwd</code>.
+<a href="https://github.com/wa-pis/agent-paranoid-android/pull/766">PR #766</a> fixed those
+packages. The successor <code>19cd63c0638bb762cf4662f35fea1f439993316f</code> differs from
+the #765 merge only in <code>Dockerfile</code>. All five push workflows passed there
+(51 successful checks, four conditional skips), including six container builds
+and workload checks and all three existing AMD64 Trivy scans.</p>
+<p>The <a href="../evidence/2027-inference-publication-deadline-archive.json">archive evidence</a>
+retains both historical #765 main snapshots and the successful successor checks.
+Normal archival integrates one complete requirement with five scenarios into
+<code>safe-mcp-workflow</code> and preserves seven original files byte-for-byte, including
+the historical task file. The disposition records closure separately; the
+current inventory now has five active changes. The archive changes no runtime.</p>
+<h2 id="2026-12-17-next-p2-dataset-specification-safety-deadlines">2026-12-17: next P2 — dataset specification safety deadlines<a class="headerlink" href="#2026-12-17-next-p2-dataset-specification-safety-deadlines" title="Permanent link">&para;</a></h2>
+<p>A fresh bounded fictional probe on the exact <code>82c9c479</code> tree observed eleven
+additional classifications after expiry in a twelve-candidate scan on each of
+generation preflight, mandatory post-solve validation, report validation and
+PostgreSQL SQL rendering. These four paths rejected later at an outer
+checkpoint. Additional focused cases reproduced successful expired scalable
+admission. The new
+<code>openspec/changes/bound-dataset-spec-safety-deadlines</code> change checks the original
+invocation budget inside the shared spec scan and its covered callers, with no
+rule-work charge and unchanged classification policy. Profile/planner scanning
+and hard preemption remain separate work.</p>
+<h2 id="2026-12-18-datasetspec-safety-deadline-baselined">2026-12-18: DatasetSpec safety deadline baselined<a class="headerlink" href="#2026-12-18-datasetspec-safety-deadline-baselined" title="Permanent link">&para;</a></h2>
+<p><a href="https://github.com/wa-pis/agent-paranoid-android/pull/768">PR #768</a> delivered the bounded DatasetSpec safety scan.
+The <a href="https://github.com/wa-pis/agent-paranoid-android/pull/768#pullrequestreview-6407456469">independent review</a> confirmed that the final
+head <code>13978d9162b535491538f60b5641eef09693ef8a</code> preserves forecast and approval behavior without
+resetting the scalable writer's deadline. Merge <code>7980eb178eb0b16a1db640e2291da52d35fb0bca</code> retains the exact
+reviewed tree; all five push workflows passed, with 51
+successful checks and 4 conditional skips.</p>
+<p>The <a href="../evidence/2027-dataset-spec-safety-deadline-archive.json">archive evidence</a> records
+one complete requirement with seven scenarios added to <code>dataset-validation</code>
+and five original files preserved byte-for-byte. The current inventory returns
+to five active changes. Profile scanning and planner traversal remain separate
+work.</p>
+<h2 id="2026-12-18-profile-workflow-safety-deadlines-baselined">2026-12-18: profile workflow safety deadlines baselined<a class="headerlink" href="#2026-12-18-profile-workflow-safety-deadlines-baselined" title="Permanent link">&para;</a></h2>
+<p><a href="https://github.com/wa-pis/agent-paranoid-android/pull/770">PR #770</a> made both artifact workflow profile scans
+use the invocation's existing deadline, including cooperative checks after
+classifier results. The exact reviewed head passed the PR checks, and all five
+push workflows passed on merge <code>0c31d7a1a744d76818be8a2713fe9624a4143293</code>.</p>
+<p>The <a href="../evidence/2027-profile-workflow-safety-deadline-archive.json">archive evidence</a> records the reviewed
+head, main checks and hashes of the five preserved files. The archive adds
+one requirement with three scenarios to <code>artifact-contract</code>. The planner's
+nested scans and MCP inference input checks remain separate follow-up work.</p>
+<h2 id="2026-12-18-inference-planner-safety-deadlines-baselined">2026-12-18: inference planner safety deadlines baselined<a class="headerlink" href="#2026-12-18-inference-planner-safety-deadlines-baselined" title="Permanent link">&para;</a></h2>
+<p><a href="https://github.com/wa-pis/agent-paranoid-android/pull/772">PR #772</a> passes the original artifact invocation budget into
+the planner's profile scan and its existing conditional built-spec scan. All five
+push workflows passed on the exact signed merge <code>fced331b69f4c66f0ea9489f2447812d6337a11d</code>.</p>
+<p>The <a href="../evidence/2027-inference-planner-safety-deadline-archive.json">archive evidence</a> records the reviewed head,
+merged checks and the five original file digests. The complete requirement and
+two scenarios are integrated in <code>artifact-contract</code>. The MCP inference input
+safety scans remain separate follow-up work.</p>
+<h2 id="2026-12-18-next-p2-mcp-inference-input-safety-deadlines">2026-12-18: next P2 — MCP inference input safety deadlines<a class="headerlink" href="#2026-12-18-next-p2-mcp-inference-input-safety-deadlines" title="Permanent link">&para;</a></h2>
+<p>On <code>fced331b</code>, fictional strict SDK requests still started another category
+check after expiry in each of three cases: saved input after loading, inline
+input inside the loader, and inline input in the common post-load scan. The new
+<code>openspec/changes/bound-mcp-inference-profile-input-deadlines</code> change passes the
+original invocation budget to both existing completed-profile safety scans. The
+same requests now stop before the next category or artifact workflow. Legacy
+normalization and hard preemption remain separate work.</p>
+<h2 id="2026-12-18-mcp-inference-input-safety-deadlines-baselined">2026-12-18: MCP inference input safety deadlines baselined<a class="headerlink" href="#2026-12-18-mcp-inference-input-safety-deadlines-baselined" title="Permanent link">&para;</a></h2>
+<p><a href="https://github.com/wa-pis/agent-paranoid-android/pull/774">PR #774</a> bounded both completed-profile input safety scans
+under the original MCP inference deadline. All five push workflows passed
+on the exact signed merge <code>494a4c54c7e0751ada73d1ce49235003221a58e4</code>.</p>
+<p>The <a href="../evidence/2027-mcp-inference-profile-input-deadline-archive.json">archive evidence</a> records the
+exact-head review, merged checks and five preserved source files. The
+<code>safe-mcp-workflow</code> baseline now contains the complete amended requirement:
+five existing scenarios and one new scenario for expiry between categories.
+Legacy profile normalization and hard preemption were outside this change.</p>
+<h2 id="2026-12-18-next-p2-legacy-mcp-profile-normalization-deadlines">2026-12-18: next P2 — legacy MCP profile normalization deadlines<a class="headerlink" href="#2026-12-18-next-p2-legacy-mcp-profile-normalization-deadlines" title="Permanent link">&para;</a></h2>
+<p>On <code>494a4c54</code>, saved and inline strict MCP requests with fictional legacy
+<code>columns</code> profiles each started three more classifications after expiry in the
+first classifier. The outer checkpoint rejected the request, but only after
+normalization finished. The new
+<code>openspec/changes/bound-mcp-legacy-profile-normalization-deadlines</code> change checks the original
+invocation budget in the legacy metadata adapter and retains shape selection,
+privacy policy, output bytes on time and existing work accounting. Parsing and
+individual metadata operations remain cooperative.</p>
+<h2 id="2026-12-19-legacy-mcp-profile-normalization-deadlines-baselined">2026-12-19: legacy MCP profile normalization deadlines baselined<a class="headerlink" href="#2026-12-19-legacy-mcp-profile-normalization-deadlines-baselined" title="Permanent link">&para;</a></h2>
+<p><a href="https://github.com/wa-pis/agent-paranoid-android/pull/776">PR #776</a> made saved and inline legacy profile normalization
+cooperative under the original inference deadline. All five push workflows
+passed on signed merge <code>73c6a7b189322cae7c5a74330139b7ac840d2ac3</code>.</p>
+<p>The <a href="../evidence/2027-mcp-legacy-profile-normalization-deadline-archive.json">archive evidence</a> records the exact-head review,
+merged checks and five byte-preserved source files. The complete requirement
+and two scenarios are added to <code>safe-mcp-workflow</code>; the current inventory
+returns to five active changes. This archive changes no runtime.</p>
+<h2 id="2026-12-19-next-p2-mcp-validation-report-deadlines">2026-12-19: next P2 — MCP validation report deadlines<a class="headerlink" href="#2026-12-19-next-p2-mcp-validation-report-deadlines" title="Permanent link">&para;</a></h2>
+<p>On <code>73c6a7b1</code>, strict MCP validation of a valid two-row fictional bundle
+returned success after the original request expired during response preparation,
+report serialization, or directory sync after report installation. Both
+file-producing cases left a report on disk.
+The <code>openspec/changes/bound-mcp-validation-report-deadlines</code> change checks the
+same request at existing validation boundaries, prepares the response before
+publication and passes the deadline into the atomic no-overwrite write. Timely
+report bytes, validation-engine limits and CLI behavior remain unchanged.</p>
+<h2 id="2026-12-20-mcp-validation-report-deadlines-baselined">2026-12-20: MCP validation report deadlines baselined<a class="headerlink" href="#2026-12-20-mcp-validation-report-deadlines-baselined" title="Permanent link">&para;</a></h2>
+<p><a href="https://github.com/wa-pis/agent-paranoid-android/pull/778">PR #778</a> retained the original request deadline through MCP
+validation, response preparation and optional report publication. All five
+push workflows passed on signed merge <code>2e6b067b1f4134335f393e9f1d70b99f088f74d5</code>.</p>
+<p>The <a href="../evidence/2027-mcp-validation-report-deadline-archive.json">archive evidence</a> records the exact-head review,
+merged checks and five byte-preserved source files. One complete requirement
+and four scenarios are added to <code>safe-mcp-workflow</code> alongside the existing
+manifest gate. The inventory returns to five active changes. This archive
+changes no runtime.</p>
+<h2 id="2026-12-20-next-p2-mcp-parquet-profile-finalization-deadlines">2026-12-20: next P2 — MCP Parquet profile finalization deadlines<a class="headerlink" href="#2026-12-20-next-p2-mcp-parquet-profile-finalization-deadlines" title="Permanent link">&para;</a></h2>
+<p>On <code>2e6b067b</code>, a strict MCP request with a fictional four-field Parquet file
+continued checking later names and fields or started serialization after its
+deadline. It eventually returned a deadline error without writing a profile.
+The <code>openspec/changes/bound-mcp-parquet-profile-finalization-deadlines</code> change checks the
+existing budget during post-adapter safety and before each publication phase.
+On-time profile bytes, disclosure rules and file limits stay the same.
+Parquet adapter row-group loops and native decoding remain separate work.</p>
+<h2 id="2026-12-21-mcp-parquet-profile-finalization-deadlines-baselined">2026-12-21: MCP Parquet profile finalization deadlines baselined<a class="headerlink" href="#2026-12-21-mcp-parquet-profile-finalization-deadlines-baselined" title="Permanent link">&para;</a></h2>
+<p><a href="https://github.com/wa-pis/agent-paranoid-android/pull/780">PR #780</a> carries the original MCP request deadline
+through schema-name checks, completed-profile safety and publication. All
+five push workflows passed on signed merge <code>0cacc7dab9df3ae8301fb9d55f041523bdf3beee</code>.</p>
+<p>The <a href="../evidence/2027-mcp-parquet-profile-finalization-deadline-archive.json">archive evidence</a> records the exact
+reviewed head, merge checks and five preserved source files. One requirement
+and three scenarios are now in <code>safe-mcp-workflow</code>. The current inventory
+returns to five active changes. Reading and decoding inside the Parquet
+adapter remain separate from this finalization contract.</p>
+<h2 id="2026-12-21-next-p2-parquet-row-group-read-deadlines">2026-12-21: next P2 — Parquet row-group read deadlines<a class="headerlink" href="#2026-12-21-next-p2-parquet-row-group-read-deadlines" title="Permanent link">&para;</a></h2>
+<p>On <code>0cacc7dab</code>, fictional Parquet probes found that a late Arrow iterator
+advance can decode another batch and that footer-size and null-statistics
+walks can visit later groups after expiry. Requests that expired during
+the scan failed without publishing a profile.
+The proposal in <code>openspec/changes/bound-parquet-row-group-read-deadlines</code> defines where the shared
+profiler shall check the original local and captured MCP deadlines before
+admitting more work. This is separate from MCP publication after profiling
+and from the standalone Parquet validation reader.</p>
+<p>The local implementation now checks the same budget before selecting the
+next group and before and after each Arrow batch advance, including
+exhaustion. It also checks the footer size and null-statistics walks.
+The OpenSpec verification records parity for timely inputs and the added
+cost of reading many tiny groups. The change remains active until reviewed
+delivery and baseline reconciliation.</p>
+<h2 id="2026-12-21-parquet-row-group-read-deadlines-baselined">2026-12-21: Parquet row-group read deadlines baselined<a class="headerlink" href="#2026-12-21-parquet-row-group-read-deadlines-baselined" title="Permanent link">&para;</a></h2>
+<p><a href="https://github.com/wa-pis/agent-paranoid-android/pull/783">PR #783</a> checks the
+existing local and captured MCP deadlines during Parquet row-group reads and
+footer metadata inspection. All five push workflows passed on signed merge
+<code>a75111c537ed8d07ac3897ba4054ba96cf52af03</code>.</p>
+<p>The <a href="../evidence/2027-parquet-row-group-read-deadline-archive.json">archive evidence</a> records the
+exact reviewed implementation, CI results and five preserved source files.
+One requirement and four scenarios are now in <code>safe-csv-profiling</code>; the active
+inventory returns to five changes. The validation reader and caller
+finalization remain separate from this contract.</p>
+<h2 id="2026-12-21-next-p2-cli-parquet-profile-finalization">2026-12-21: next P2 — CLI Parquet profile finalization<a class="headerlink" href="#2026-12-21-next-p2-cli-parquet-profile-finalization" title="Permanent link">&para;</a></h2>
+<p>On signed merge <code>a75111c5</code>, the shared adapter stops work at its deadline,
+but the CLI can still check later profile fields, serialize JSON and install
+the artifact after that deadline. Fictional probes also reproduced a late
+overwrite. MCP finalization is already covered by #780.</p>
+<p>The <code>openspec/changes/bound-cli-parquet-profile-finalization-deadlines</code> change
+carries one local budget through CLI safety checks, serialization, and
+publication. It uses the existing atomic writer, leaves competing
+destinations alone on a detected conflict, and reports success from the
+profile in memory. The separately identified deadline gap in the validation
+reader remains follow-up work.</p>
+<h2 id="2026-12-22-cli-parquet-profile-finalization-deadlines-baselined">2026-12-22: CLI Parquet profile finalization deadlines baselined<a class="headerlink" href="#2026-12-22-cli-parquet-profile-finalization-deadlines-baselined" title="Permanent link">&para;</a></h2>
+<p><a href="https://github.com/wa-pis/agent-paranoid-android/pull/785">PR #785</a> carries one local deadline through
+<code>profile-parquet</code> preflight, safety checks, serialization and atomic
+publication. All five push workflows passed on signed merge
+<code>86e917d349034cea5435228ea3de195ecc6ccbe7</code>.</p>
+<p>The <a href="../evidence/2027-cli-parquet-profile-finalization-deadline-archive.json">archive evidence</a> records the exact-head
+review, merged checks and five byte-preserved source files. One requirement
+and five scenarios are now in <code>safe-csv-profiling</code>; the current inventory
+returns to five active changes. This archive changes no runtime behavior.</p>
+<h2 id="2026-12-22-next-p2-standalone-parquet-validation-read-deadlines">2026-12-22: next P2 — standalone Parquet validation read deadlines<a class="headerlink" href="#2026-12-22-next-p2-standalone-parquet-validation-read-deadlines" title="Permanent link">&para;</a></h2>
+<p>The local dataset reader used by ordinary <code>validate</code> creates a local
+budget for input inventory and SQL ingestion. On signed main
+<code>86e917d349034cea5435228ea3de195ecc6ccbe7</code>, its Parquet branch does not consult the
+same deadline when admitting footer and batch work. The separate profiling
+adapter already checks its deadline.</p>
+<p>The <code>openspec/changes/bound-parquet-validation-read-deadlines</code> change
+applies the existing local input budget through Parquet admission and row
+conversion. Ordinary MCP validation uses the same reader and keeps its
+captured request deadline. A late read cannot produce a validation report.
+Timely results, mixed-format accounting and the existing file, row, cell
+and byte limits stay the same. Scalable, profiling and transformation readers
+are separate.</p>
+<h2 id="2026-12-22-standalone-parquet-validation-read-deadlines-baselined">2026-12-22: standalone Parquet validation read deadlines baselined<a class="headerlink" href="#2026-12-22-standalone-parquet-validation-read-deadlines-baselined" title="Permanent link">&para;</a></h2>
+<p><a href="https://github.com/wa-pis/agent-paranoid-android/pull/787">PR #787</a> uses the original local input deadline
+during ordinary Parquet dataset validation. MCP also retains its captured
+request deadline. All five push workflows passed on signed merge
+<code>dc4be07bf2550afe1d7c6c775c6cea8792b213e6</code>.</p>
+<p>The <a href="../evidence/2027-parquet-validation-read-deadline-archive.json">archive evidence</a> records the exact-head
+review, merged checks and five byte-preserved source files. One requirement
+and five scenarios are now in <code>artifact-contract</code>; the current inventory
+returns to five active changes. This archive changes no runtime behavior.</p>
+<h2 id="2026-12-22-next-p2-scalable-parquet-validation-read-deadlines">2026-12-22: next P2 — scalable Parquet validation read deadlines<a class="headerlink" href="#2026-12-22-next-p2-scalable-parquet-validation-read-deadlines" title="Permanent link">&para;</a></h2>
+<p>On signed merge <code>dc4be07bf2550afe1d7c6c775c6cea8792b213e6</code>, the scalable bundle validator creates
+one execution-policy budget but checks it at the caller after a row
+arrives. The Parquet iterator can finish a late batch and convert it to
+Python rows before returning control.</p>
+<p>The <code>openspec/changes/bound-scalable-parquet-validation-read-deadlines</code> change checks the
+same deadline through Parquet file and schema admission, batch reads
+including exhaustion, and row conversion. MCP keeps its captured request
+deadline. Timely row order, policy batch size, integrity checks and validation
+reports remain stable. The ordinary reader and other scalable formats keep
+their existing contracts.</p>
+<h2 id="2026-12-22-scalable-parquet-validation-read-deadlines-baselined">2026-12-22: scalable Parquet validation read deadlines baselined<a class="headerlink" href="#2026-12-22-scalable-parquet-validation-read-deadlines-baselined" title="Permanent link">&para;</a></h2>
+<p><a href="https://github.com/wa-pis/agent-paranoid-android/pull/789">PR #789</a> carries the original policy budget
+through scalable Parquet reads and checks any captured MCP request deadline
+first. All five push workflows passed on signed merge
+<code>7ec8ad2185ab64abb73469e7cc3d037726a7ebb7</code>.</p>
+<p>The <a href="../evidence/2027-scalable-parquet-validation-read-deadline-archive.json">archive evidence</a> records the reviewed
+head, CI and five preserved source files. One requirement and five
+scenarios are now in <code>artifact-contract</code>. The current inventory returns
+to five active changes. This archive changes no runtime behavior.</p>
+<h2 id="2026-12-22-next-p2-scalable-cli-validation-report-publication-deadlines">2026-12-22: next P2 — scalable CLI validation report publication deadlines<a class="headerlink" href="#2026-12-22-next-p2-scalable-cli-validation-report-publication-deadlines" title="Permanent link">&para;</a></h2>
+<p>On signed merge <code>7ec8ad2185ab64abb73469e7cc3d037726a7ebb7</code>, scalable <code>validate --output</code> checked the
+execution-policy deadline during validation but omitted it when publishing
+the report. On a fictional bundle, crossing the deadline during JSON
+serialization still produced a report and a successful exit.</p>
+<p>The <code>openspec/changes/bound-scalable-validation-report-deadlines</code> change shares
+the existing policy budget between the local validator and the JSON
+writer. It retains the existing destination checks and atomic rollback.
+MCP report publication already shares its request deadline; manifest
+hashing remains separate.</p>
+<h2 id="2026-12-22-scalable-cli-validation-report-publication-deadlines-baselined">2026-12-22: scalable CLI validation report publication deadlines baselined<a class="headerlink" href="#2026-12-22-scalable-cli-validation-report-publication-deadlines-baselined" title="Permanent link">&para;</a></h2>
+<p><a href="https://github.com/wa-pis/agent-paranoid-android/pull/791">PR #791</a> uses the original execution-policy budget
+for scalable validation and publication of an explicitly requested CLI
+report. Late writes use the existing identity-aware rollback. All five
+push workflows passed on signed merge
+<code>efcea0938af251bffecf4bfd73e3b94e98d075ba</code>.</p>
+<p>The <a href="../evidence/2027-scalable-validation-report-deadline-archive.json">archive evidence</a> records the reviewed
+head, CI and five preserved source files. One requirement and four
+scenarios are now in <code>artifact-contract</code>. The current inventory returns
+to five active changes. This archive changes no runtime behavior.</p>
+<h2 id="2026-12-22-next-p2-ordinary-csv-validation-read-deadlines">2026-12-22: next P2 — ordinary CSV validation read deadlines<a class="headerlink" href="#2026-12-22-next-p2-ordinary-csv-validation-read-deadlines" title="Permanent link">&para;</a></h2>
+<p>On signed merge <code>efcea0938af251bffecf4bfd73e3b94e98d075ba</code>, the ordinary
+dataset reader checked the local deadline during inventory but not CSV reads.
+With fictional rows, standalone validation still wrote a report when time
+expired during the first row or at end of file. MCP rejected the result
+after reading the remaining rows.</p>
+<p>The <code>openspec/changes/bound-csv-validation-read-deadlines</code> change checks the
+original budget during CSV admission, row reads and scalar conversion.
+It preserves the captured MCP request deadline, CSV decoding and cumulative
+limits. Scalable validation and the separate JSON reader keep their existing
+contracts.</p>
+<h2 id="2026-12-22-ordinary-csv-validation-read-deadlines-baselined">2026-12-22: ordinary CSV validation read deadlines baselined<a class="headerlink" href="#2026-12-22-ordinary-csv-validation-read-deadlines-baselined" title="Permanent link">&para;</a></h2>
+<p><a href="https://github.com/wa-pis/agent-paranoid-android/pull/793">PR #793</a> honors the original local input deadline throughout
+ordinary CSV validation reads, including end of file. A late read stops
+before validation or report publication. All five push workflows passed
+on signed merge
+<code>4af442d842d6cdc6de5b7c9f552cfd3488ae5ab9</code>.</p>
+<p>The <a href="../evidence/2027-csv-validation-read-deadline-archive.json">archive evidence</a> records the reviewed
+head, CI and five preserved source files. One requirement and five
+scenarios are now in <code>artifact-contract</code>. The current inventory returns
+to five active changes. This archive changes no runtime behavior.</p>
+<h2 id="2026-12-22-next-p2-ordinary-json-validation-read-deadlines">2026-12-22: next P2 — ordinary JSON validation read deadlines<a class="headerlink" href="#2026-12-22-next-p2-ordinary-json-validation-read-deadlines" title="Permanent link">&para;</a></h2>
+<p>On signed merge <code>4af442d842d6cdc6de5b7c9f552cfd3488ae5ab9</code>, ordinary
+<code>validate</code> could still publish a report when its input deadline expired
+during a JSON read, parsing or row inspection. The strict MCP path rejected
+the expired request only after continuing JSON work.</p>
+<p>The <code>openspec/changes/bound-json-validation-read-deadlines</code> change checks the
+original local and captured MCP deadlines during bounded JSON admission,
+parsing and nested inspection. The existing decoder, metadata handling,
+and cumulative row and scalar cell accounting remain in effect. Other
+readers and report publication keep their existing contracts.</p>
+<h2 id="2026-12-23-ordinary-json-validation-read-deadlines-baselined">2026-12-23: ordinary JSON validation read deadlines baselined<a class="headerlink" href="#2026-12-23-ordinary-json-validation-read-deadlines-baselined" title="Permanent link">&para;</a></h2>
+<p><a href="https://github.com/wa-pis/agent-paranoid-android/pull/795">PR #795</a> carries the original local input deadline
+through JSON reading, parsing and row inspection, preserving any captured MCP
+request deadline. Late reads cannot produce a validation report. All five
+push workflows passed on signed merge
+<code>be2ae374cee7a3f179310681f8b07725ec9bddc9</code>.</p>
+<p>The <a href="../evidence/2027-json-validation-read-deadline-archive.json">archive evidence</a> records the reviewed head, CI
+and five preserved source files. One requirement and six scenarios are now
+in <code>artifact-contract</code>. The current inventory returns to five active changes.
+This archive changes no runtime behavior.</p>
+<h2 id="2026-12-23-next-p2-ordinary-cli-validation-report-publication-deadlines">2026-12-23: next P2 — ordinary CLI validation report publication deadlines<a class="headerlink" href="#2026-12-23-next-p2-ordinary-cli-validation-report-publication-deadlines" title="Permanent link">&para;</a></h2>
+<p>On signed merge <code>be2ae374cee7a3f179310681f8b07725ec9bddc9</code>, ordinary
+<code>validate --output</code> passes an invocation budget into dataset validation but
+does not retain it for report publication. With fictional CSV, JSON and
+Parquet bundles, all 18 expiry cases still returned success and published
+a new or replacement report after validation, serialization or installation.
+Six timely controls preserved their report bytes.</p>
+<p>The <code>openspec/changes/bound-ordinary-validation-report-deadlines</code> change
+retains that budget after input reading and passes it through the existing
+report preflight and JSON atomic writer. Late publication uses the writer's
+existing ownership-limited rollback. The local input reader keeps its own
+budget; no-output CLI, MCP, scalable validation and recovery retain their
+existing contracts.</p>
+<p>A separate confirmed follow-up concerns destination races: a fictional
+report created by another writer after successful destination preflight
+is currently replaced without <code>--overwrite</code>, because the artifact helper
+omits the writer's explicit overwrite argument. This requires a separate
+publication-policy change and concurrency regressions.</p>
+<h2 id="2026-12-23-ordinary-cli-validation-report-publication-deadlines-baselined">2026-12-23: ordinary CLI validation report publication deadlines baselined<a class="headerlink" href="#2026-12-23-ordinary-cli-validation-report-publication-deadlines-baselined" title="Permanent link">&para;</a></h2>
+<p><a href="https://github.com/wa-pis/agent-paranoid-android/pull/797">PR #797</a> carries the original ordinary validation
+budget through optional report preflight, serialization and atomic publication.
+Late reports use the existing identity-aware rollback. The separate input
+budget retains its existing ownership. All five push workflows passed on
+signed merge <code>8b9fbb9716efb32b250e4e056e29fff346149c7d</code>.</p>
+<p>The <a href="../evidence/2027-ordinary-validation-report-deadline-archive.json">archive evidence</a> records the reviewed
+head, CI and five preserved source files. One requirement and four scenarios
+are now in <code>artifact-contract</code>. The current inventory returns to five active
+changes. This archive changes no runtime behavior.</p>
+<h2 id="2026-12-23-next-p2-retain-validation-report-overwrite-permission">2026-12-23: next P2 — retain validation report overwrite permission<a class="headerlink" href="#2026-12-23-next-p2-retain-validation-report-overwrite-permission" title="Permanent link">&para;</a></h2>
+<p>On signed merge <code>8b9fbb9716efb32b250e4e056e29fff346149c7d</code> after
+<a href="https://github.com/wa-pis/agent-paranoid-android/pull/797">PR #797</a>, the
+confirmed follow-up above remains present in both ordinary and scalable
+validation. All 18 default race cases replaced a competing fictional report
+and returned success; 18 explicit-overwrite controls passed.</p>
+<p>The <code>openspec/changes/preserve-validation-report-no-overwrite</code> change forwards
+the existing overwrite flag to the existing budgeted JSON writer. Its
+atomic no-overwrite installation preserves the competing file even at the
+last filesystem race. All 36 new CLI cases pass across CSV, JSON and Parquet,
+checking default refusal, authorized replacement, input immutability and
+cleanup. The report deadline, existing sanitized error boundary, MCP and
+recovery contracts remain in effect. Delivery and baseline reconciliation
+are still open for this local change.</p>
+<h2 id="2026-12-23-validation-report-overwrite-permission-baselined">2026-12-23: validation report overwrite permission baselined<a class="headerlink" href="#2026-12-23-validation-report-overwrite-permission-baselined" title="Permanent link">&para;</a></h2>
+<p><a href="https://github.com/wa-pis/agent-paranoid-android/pull/799">PR #799</a> retains the
+caller's explicit overwrite permission through both destination preflight and
+atomic report publication under ordinary and scalable validation. The 36 CLI
+race cases preserve competing bytes and identity by default while retaining
+authorized overwrite, the original report budget and input immutability.
+The tested report paths are outside the input bundle and distinct from its
+files. Separate primary-agent and independent technical reproductions on
+the exact merge below confirmed that <code>validate --overwrite --output</code> can
+replace its own input specification or input data file and return success.
+The tests used fictional generated bundles and retained only hashes and
+result metadata. This pre-existing input/output alias defect is a confirmed
+open implementation gap against the input-immutability requirement. It needs
+a separate fix and regression coverage; #799's bounded flag-forwarding/race
+deliverable is closed without claiming universal input-immutability compliance.
+All five push workflows passed on signed merge
+<code>1f1d71a6787568f128a09c00fc0b79f6ab8f3f77</code>; its tree matches the independently
+reviewed head <code>94a003f6e518604905395f3281f0cf02a57ac120</code>.</p>
+<p>The complete requirement and all five scenarios are now in <code>artifact-contract</code>.
+The <a href="../evidence/2027-validation-report-no-overwrite-archive.json">archive evidence</a>
+retains all five original files and separates historical checkpoints from
+confirmed reviewed delivery. The current inventory returns from six to five
+active changes, with their other rows unchanged. This archive changes no
+runtime behavior or external evidence status.</p>
+<h2 id="2026-12-23-standalone-cli-overwrite-permission-follow-up">2026-12-23: standalone CLI overwrite permission follow-up<a class="headerlink" href="#2026-12-23-standalone-cli-overwrite-permission-follow-up" title="Permanent link">&para;</a></h2>
+<p>On fetched main <code>1f1d71a6787568f128a09c00fc0b79f6ab8f3f77</code>, eleven
+command/format/adapter variants admit an absent destination but omit the CLI's
+overwrite choice at final publication. Exact-source regressions reproduce 22
+wrong-success default cases; 22 explicit-overwrite and 11 uncontended controls
+pass. The local <code>preserve-cli-artifact-no-overwrite</code> change fixes this common
+class together for inference, CSV/folder profiles, PostgreSQL and query profiles,
+relationship reports and SQL export. All 55 cases pass after the correction;
+446 focused compatibility tests pass. No dependency or source-access change is
+needed. The bounded design and verification are recorded in
+<code>openspec/changes/preserve-cli-artifact-no-overwrite/verification.md</code>.</p>
+<p>Validation input/report aliases are a separate confirmed open implementation
+gap: on the same main, explicit <code>validate --overwrite --output</code> can replace
+its input specification or data file. This violates the input-immutability
+norm and requires separate admission tests and a bounded correction. The
+current overwrite-forwarding change does not claim to resolve that gap.</p>
+<h2 id="local-follow-up-validation-input-preservation">Local follow-up: validation input preservation<a class="headerlink" href="#local-follow-up-validation-input-preservation" title="Permanent link">&para;</a></h2>
+<p>The gap remains reproducible on fetched main <code>acc79aac5370c557ab801fd1f3cbbc53798a6444</code>.
+The separate active change <code>openspec/changes/protect-validation-input-artifacts/</code>
+adds shared report admission for the specification, external rules and existing
+bundle entries, preserving new ordinary in-folder reports and unrelated external
+report overwrite. Its tasks track local verification and independent review;
+delivery and baseline reconciliation remain open. The updated bounded plan
+(<code>docs/development/refactor-feedback-plan.md</code>) prioritizes this correction before
+further code reduction. This entry does not mark the main-branch gap closed.</p>
+<h2 id="2026-12-24-validation-input-protection-delivered-local-archive-prepared">2026-12-24: validation input protection delivered; local archive prepared<a class="headerlink" href="#2026-12-24-validation-input-protection-delivered-local-archive-prepared" title="Permanent link">&para;</a></h2>
+<p><a href="https://github.com/wa-pis/agent-paranoid-android/pull/804">PR #804</a> closes the
+bounded input/report alias gap above on signed merge
+<code>a9a364b838f6fc8024ec533d9f883a1618d6e6bb</code>. Its tree equals independently
+reviewed head <code>2949e59fe29c6c32d34823297cf88b55b39f3fc9</code>; all five main
+workflows passed with 51 successful checks and four expected skips.
+Shared ordinary/scalable report admission refuses destinations aliasing the
+specification, external rules or an existing top-level bundle entry, including
+resolved aliases and hard links, while retaining the original deadline and
+distinct-report behavior. Fictional regressions verify unchanged input bytes
+and identities. No immutable snapshot, recursive inventory or arbitrary
+concurrent-mutation guarantee is added.</p>
+<p>The local <code>artifact-contract</code> baseline includes the complete new requirement
+and all five scenarios. The <a href="../evidence/2027-validation-input-protection-archive.json">archive evidence</a>
+retains all five original files and separates historical checkpoints from
+confirmed delivery. The current inventory changes from seven to six active
+changes, with all other rows retained. The historical #799 archive is unchanged;
+its then-open alias defect is closed by this later, separately reviewed delivery.
+At this pre-publication checkpoint, the archival metadata was local pending
+its own delivery; this entry retains that historical status. No new runtime,
+dependency, activation, version, release or unrelated evidence task is changed.</p>
+              
+</div>
+
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/wa-pis/agent-paranoid-android" class="fa fa-code-fork" style="color: #fcfcfc"> wa-pis/agent-paranoid-android</a>
+        </span>
+    
+    
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../search/main.js"></script>
+      <script src="../../js/version-select.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
