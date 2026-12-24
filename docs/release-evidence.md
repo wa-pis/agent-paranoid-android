@@ -10,7 +10,7 @@ runtime baseline with its original [campaign evidence](acceptance-evidence-1.6.0
 
 | Version | Evidence |
 | --- | --- |
-| `1.8.2rc2` | [Candidate, public artifacts verified; post-publication documentation verification pending](release-evidence-1.8.2rc2.md) |
+| `1.8.2rc2` | [Candidate, public artifacts and versioned documentation verified](release-evidence-1.8.2rc2.md) |
 | `1.8.1` | [Stable corrective release, packages and images publicly verified](release-evidence-1.8.1.md) |
 | `1.8.1rc1` | [Container/documentation candidate, packages and images publicly verified](release-evidence-1.8.1rc1.md) |
 | `1.8.0` | [Stable promotion, packages and images publicly verified](release-evidence-1.8.0.md) |

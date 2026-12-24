@@ -15,10 +15,11 @@ diagnostic correction found during final source review. Exact-main technical
 source/artifact review, five main gates, Ubuntu preflight and signed acceptance
 are recorded in its [release evidence](release-evidence-1.8.2rc2.md).
 
-Post-publication EN/RU guide revision and full documentation verification remain
-separate gates. Stable 1.8.1 remains recommended. Historical evidence retains its
-own source and artifacts; publication does not authorize a dataset, preservation
-consent or new transformation activation.
+Post-publication EN/RU guides and four download formats passed independent
+candidate verification; the release evidence records its proof and the separate
+Pages/full-release verification scopes. Stable 1.8.1 remains recommended.
+Historical evidence retains its own source and artifacts; publication does not
+authorize a dataset, preservation consent or new transformation activation.
 
 ## 1.8.2rc1 Feedback Candidate
 
