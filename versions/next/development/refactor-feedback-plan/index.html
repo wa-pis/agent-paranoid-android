@@ -210,14 +210,15 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Release candidate / not stable</strong> · Package 1.8.2rc1
   <br>Package source a05609d476872f9cd2f40a85863e0317792df1f1
-  <br>Documentation a9a364b838f6fc8024ec533d9f883a1618d6e6bb
+  <br>Documentation 08589b18411d066a7c0e15820eb22af633d8a42b
   <br><a href="../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
 </aside>
 
 
 
                 <h1 id="_1">План упрощения после проверки фидбека<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
-<p>База: полученный <code>origin/main</code>, <code>acc79aac5370c557ab801fd1f3cbbc53798a6444</code>.
+<p>База исходной реализации: полученный <code>origin/main</code>,
+<code>acc79aac5370c557ab801fd1f3cbbc53798a6444</code>.
 Первоначальная реализация и итоговое ревью выполнены локально. Ранее выполненная
 <a href="../bounded-code-reduction-plan/">дедупликация CLI</a> сохранена отдельно.</p>
 <h2 id="rc-pr-804">Зафиксированный объём следующего RC и дополнение PR #804<a class="headerlink" href="#rc-pr-804" title="Permanent link">&para;</a></h2>
@@ -232,16 +233,135 @@
 также все изменения, уже вошедшие в эту базу main. Приёмка RC отдельно проверяет
 весь этот состав, окончательный main-коммит, выбранную версию и собранные
 артефакты. Проверки PR сохраняют привязку к своему точному коммиту.</p>
-<p>Пользователь разрешил коммит, push и draft PR этого состава. До его приёмки
-добавляются только исправления замечаний ревью и CI; исследование следующих
-дублей из очереди ниже переносится в следующий цикл. Версия и публикация
-оформляются отдельным релизным шагом после проверки итогового main.</p>
-<h2 id="_2">Что подтверждено<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<p>Пользователь разрешил коммит, push и draft PR этого состава, затем отдельно
+слияние #804 и проверку main. Исследование следующих дублей из очереди ниже
+переносится в следующий цикл. Версия и публикация оформляются отдельным
+релизным шагом; разрешение на #804 не распространяется на новые PR или выпуск.</p>
+<h2 id="804-rc">После доставки #804: снимок и план следующего RC<a class="headerlink" href="#804-rc" title="Permanent link">&para;</a></h2>
+<p>Этот раздел фиксирует контрольную точку подготовки архива до его коммита и PR;
+последующая доставка не меняет исторический статус этой записи. Разделы локальных итераций ниже
+сохраняют свои исторические SHA, метрики, пути change и заявления о pending.
+<a href="https://github.com/wa-pis/agent-paranoid-android/pull/804">PR #804</a> слит в
+<code>main</code> коммитом <code>a9a364b838f6fc8024ec533d9f883a1618d6e6bb</code>; его дерево совпадает
+с reviewed HEAD <code>2949e59fe29c6c32d34823297cf88b55b39f3fc9</code>.
+<a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/51640987542">CI</a>,
+<a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/51640987987">Containers</a>,
+<a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/51640987498">Documentation</a>,
+<a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/51640987693">Security</a>
+и <a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/51640987570">Scorecard</a>
+прошли на этом точном main-SHA: 51 успешная проверка, 4 штатных пропуска.</p>
+<p>Снимок <code>git diff v1.8.2rc1 a9a364b838f6fc8024ec533d9f883a1618d6e6bb</code>
+охватывает <strong>197 коммитов и 473 изменённых пути</strong>, +37 853 / −1 528 строк.
+Подписанный <code>v1.8.2rc1</code> указывает на <code>a05609d476872f9cd2f40a85863e0317792df1f1</code>.
+Это полный доставленный снимок после #804, а не окончательная дельта будущего
+RC: локальные архивирование, план и последующая релизная метаинформация добавят
+свои изменения без расширения замороженного runtime.</p>
+<table>
+<thead>
+<tr>
+<th>Категория</th>
+<th style="text-align: right;">Пути</th>
+<th style="text-align: right;">Добавлено / удалено строк</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>src</code></td>
+<td style="text-align: right;">49</td>
+<td style="text-align: right;">+2 062 / −1 275</td>
+</tr>
+<tr>
+<td><code>tests</code></td>
+<td style="text-align: right;">65</td>
+<td style="text-align: right;">+10 015 / −37</td>
+</tr>
+<tr>
+<td><code>docs</code></td>
+<td style="text-align: right;">82</td>
+<td style="text-align: right;">+14 013 / −86</td>
+</tr>
+<tr>
+<td><code>openspec</code></td>
+<td style="text-align: right;">252</td>
+<td style="text-align: right;">+11 205 / −25</td>
+</tr>
+<tr>
+<td><code>.github</code></td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">+34 / −24</td>
+</tr>
+<tr>
+<td><code>scripts</code></td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">+235 / −9</td>
+</tr>
+<tr>
+<td><code>examples</code></td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">+201 / −0</td>
+</tr>
+<tr>
+<td>Корневые файлы</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">+88 / −72</td>
+</tr>
+</tbody>
+</table>
+<p>В состав входят уже доставленные banking-сценарий, выделения application /
+workspace / transformation / writer / capacity-модулей, исправления дедлайнов,
+публикации и overwrite, а также прежние изменения Trino, зависимостей и CI.
+Runtime относительно RC1 вырос с 174 до 178 Python-файлов и с 40 196 до
+40 983 физических строк; сокращение −16 строк относится только к PR #804.
+Поэтому прямая version-only promotion RC1 в stable не подходит.</p>
+<p>Локальные wheel/sdist из <code>2949e59</code> и изолированная базовая установка проверены;
+wheel — 478 516 байт при лимите 524 288. Они сохраняют старую метаинформацию
+1.8.2rc1 и не являются новым принятым RC. Их macOS-хеши, старые main checks,
+7338 локальных тестов и исторические approvals не заменяют будущую приёмку.</p>
+<ol>
+<li>Завершить локальную сверку <code>protect-validation-input-artifacts</code>, интеграцию
+   baseline и архив <code>openspec/changes/archive/2026-12-24-protect-validation-input-artifacts/</code>
+   с disposition и <a href="../evidence/2027-validation-input-protection-archive.json">доказательствами</a>.
+   Сохранить исходные пять файлов и архив #799; пересобрать реестр, выполнить
+   focused documentation/inventory tests, strict OpenSpec/MkDocs и независимое
+   ревью. Доставка runtime уже подтверждена; в этой контрольной точке
+   метаинформация подготовлена локально перед отдельным коммитом и PR.</li>
+<li>Подготовить архив и этот план к отдельному коммиту/draft PR. Для commit,
+   push и дальнейшего слияния учитывать отдельное поручение пользователя;
+   после разрешённой доставки проверить новый main-SHA, а не переносить checks #804.</li>
+<li>Согласовать следующий номер — предлагается <strong>1.8.2rc2</strong>, пока он не выбран.
+   Подготовить новое релизное OpenSpec и согласованно изменить <code>pyproject.toml</code>,
+   <code>src/test_data_agent/version.py</code> и только версию корневого проекта в <code>uv.lock</code>.
+   Сохранить закреплённые версии зависимостей текущего main.</li>
+<li>Классифицировать весь накопленный delta по <a href="../../changelog-policy/">changelog policy</a>,
+   оформить <code>CHANGELOG.md</code>, status/evidence нового RC и EN/RU инструкции.
+   При выборе rc2 создать <code>docs/1.8.2rc2-release-status.md</code> и
+   <code>docs/release-evidence-1.8.2rc2.md</code>, согласовать <code>docs/release.md</code> и кандидатные
+   руководства; историческую OpenSpec release-1.8.2rc1 не переписывать.
+   Повторно снять полный diff от RC1 после этих изменений; оставить стабильную
+   рекомендацию 1.8.1 и исторические release evidence неизменными.</li>
+<li>Провести независимое техническое AI-ревью всей кандидатной композиции.
+   На окончательном main-SHA выполнить полный <code>scripts/check_release.sh</code>,
+   strict MkDocs, все main workflows и установленную Python 3.11–3.15/extras-матрицу.
+   Затем выполнить <code>release-preflight.yml</code> для этого точного SHA: Ubuntu,
+   <code>SOURCE_DATE_EPOCH</code>, wheel/sdist и <code>ARTIFACT_SHA256</code>; связать полученные хеши
+   с принятым снимком и независимо проверить именно эти артефакты.
+   Любая последующая правка требует новой привязки проверок.</li>
+<li>После принятия кандидата и отдельного разрешения на выпуск подготовить
+   подписанный acceptance manifest/tag и <code>RELEASE_ACCEPTED_COMMIT</code>, затем
+   публикацию GitHub/PyPI/трёх GHCR images. Выполнить <code>Verify Published Release</code>
+   с <code>scope=artifacts</code>, документировать кандидатную версию без сдвига stable,
+   затем <code>scope=full</code>; сохранить публичные hashes, provenance и digests по
+   <a href="../../release/">release process</a> и <a href="../documentation/">документации</a>.</li>
+</ol>
+<p>План не меняет версию, не публикует пакет, не выдаёт dataset approval и не
+расширяет transformation activation. Новые задачи по сокращению кода отложены.</p>
+<h2 id="_2">Что подтверждено на исходной базе<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <p>На базе — 178 Python-файлов и 40 999 физических строк рабочего кода.
 Между <code>213b0232</code> и базой размер отслеживаемых файлов вырос на 1 594 799 байт;
 документация и OpenSpec дали 74,09% этого прироста. Это размеры дерева Git,
 не wheel, окружения или стоимости сопровождения. Содержимое актуального
-wheel ещё не проверено. Текстовые повторы не дают прогноза удаляемых строк.
+wheel в этом исходном замере не проверялось. Текстовые повторы не дают прогноза
+удаляемых строк.
 Цель −10–15% кода остаётся гипотезой, не обязательством.</p>
 <h2 id="_3">Ограниченная очередь<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
 <table>
