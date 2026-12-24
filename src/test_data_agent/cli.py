@@ -206,14 +206,18 @@ def build_parser(argv: list[str] | None = None) -> HelpfulArgumentParser:
     """Build the public CLI parser for the requested output mode."""
     arguments = list(sys.argv[1:] if argv is None else argv)
     option_arguments = arguments[:arguments.index("--")] if "--" in arguments else arguments
+    selected_command = next((argument for argument in option_arguments
+                             if not argument.startswith("-")), None)
+    transformation = selected_command in {"transform-execute", "transform-approve", "transform-batch"}
+    if transformation:
+        # Invalid root flags still need value-free diagnostics before argparse rejects them.
+        option_arguments = [argument.partition("=")[0] for argument in option_arguments]
     json_errors = (any(_common_runtime_option(argument) == "--json" for argument in option_arguments)
                    or arguments[:1] == ["agent-advisor-request"])
     from functools import partial
     from typing import cast
     from test_data_agent.cli_transformation_candidate import _CandidateArgumentParser
 
-    _, selected_command = _root_runtime_options(arguments)
-    transformation = selected_command in {"transform-execute", "transform-approve", "transform-batch"}
     parser_type = _CandidateArgumentParser if transformation else HelpfulArgumentParser
     command_parser_type = (cast(type[HelpfulArgumentParser],
                                partial(_CandidateArgumentParser, json_errors=json_errors)) if transformation

@@ -61,6 +61,8 @@ selecting this version.
   later path resolution cannot acquire authority through a replacement symlink.
 - Preserve safe transformation diagnostics and JSON errors when the CLI's
   existing `--json` and `--debug` abbreviations are used before the command.
+  Malformed leading options, including rejected attached boolean values,
+  also retain value-free errors and stop before command handlers.
 - Exclude the vulnerable orjson backend from Trino installations by temporarily
   constraining the `trino` and `all` extras to Trino `>=0.330.0,<0.336.0` and
   Requests `>=2.32.4`. The reviewed Trino 0.335.0 client uses standard-library

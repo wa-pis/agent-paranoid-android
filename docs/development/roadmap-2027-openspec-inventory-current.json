@@ -50,6 +50,20 @@
       "disposition": "open-work-or-evidence"
     },
     {
+      "change": "fix-transformation-root-option-diagnostics",
+      "completed": 3,
+      "open_tasks": [
+        "Pass focused and complete release checks, strict docs and OpenSpec validation.",
+        "Complete fresh independent review of the correction and exact candidate."
+      ],
+      "missing_documents": [],
+      "spec_files": [
+        "specs/selective-source-transformation/spec.md"
+      ],
+      "evidence_files": [],
+      "disposition": "open-work-or-evidence"
+    },
+    {
       "change": "port-local-improvements-1-7-1",
       "completed": 14,
       "open_tasks": [

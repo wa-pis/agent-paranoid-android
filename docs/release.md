@@ -11,14 +11,17 @@ records the actual signed release, exact-source gates and public artifacts.
 The owner selected **1.8.2rc2** after review and delivery of PR #805.
 [Candidate status](1.8.2rc2-release-status.md) records the frozen scope and open
 acceptance gates. This preparation packages the full post-RC1 main delta;
-new feature and dependency work is deferred. Stable 1.8.1 remains recommended,
+it also closes a pre-existing malformed transformation root-flag diagnostic
+gap found during final source review. New feature and dependency work is
+deferred. Stable 1.8.1 remains recommended,
 and 1.8.2rc1 remains the previously publicly verified candidate.
 
 Complete independent technical source/artifact review, full exact-main gates,
 Ubuntu preflight hashes, signed acceptance and public verification for the new
 candidate. Earlier PR/main results retain their own SHA and artifact identity.
 Version preparation does not establish publication, dataset approval or new
-transformation activation. Release publication follows separate authorization.
+transformation activation. The owner authorized candidate publication after
+these exact-source and artifact gates pass.
 
 ## 1.8.2rc1 Feedback Candidate
 
