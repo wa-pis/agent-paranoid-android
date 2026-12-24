@@ -10,9 +10,9 @@ explicit specification, then review the plan before generating fresh values.
 
 Stable `1.8.1` is the recommended release.
 
-Candidate `1.8.2rc2` is in preparation; acceptance and publication are pending.
-See [candidate status](1.8.2rc2-release-status.md). The previous candidate,
-[1.8.2rc1](1.8.2rc1-release-status.md), is published and publicly verified.
+Candidate `1.8.2rc2` is published with publicly verified artifacts.
+See [candidate status](1.8.2rc2-release-status.md) for exact identities and
+post-publication documentation verification.
 
 Use the CLI below or the runnable
 [Python API example](https://github.com/wa-pis/agent-paranoid-android/tree/v1.8.1/examples/python_api).
