@@ -76,9 +76,9 @@ from this roadmap.
 
 ### Next 30 Days: 2026-12-09 To 2027-01-08
 
-- **P0 — release evidence:** retain the separate [1.8.2rc2 candidate
-  acceptance](release-evidence-1.8.2rc2.md) and complete its post-publication
-  documentation verification before a stable 1.8.2 decision. Keep
+- **P0 — release evidence:** retain the [verified 1.8.2rc2 candidate and
+  documentation acceptance](release-evidence-1.8.2rc2.md) separately from a future
+  stable 1.8.2 decision. Keep
   [verified 1.8.2rc1 evidence](release-evidence-1.8.2rc1.md) bound to its original
   artifact and retain the stable 1.8.1 recommendation.
 - **P0 — reconcile work:** inventory top-level active OpenSpec proposals and

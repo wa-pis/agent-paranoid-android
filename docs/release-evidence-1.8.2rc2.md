@@ -130,12 +130,53 @@ audit.
 ## Documentation and retained limits
 
 The package source/tag/artifacts above are fixed release identities. The
-post-publication EN/RU guide revision, four offline formats and full public
-documentation verification remain pending. The later guide has its own
-documentation commit and deployed metadata; this artifacts-scope result does
-not establish that later revision. Stable 1.8.1 remains recommended; its catalog
-pointer and historical guides/evidence remain unchanged. Candidate guide
-publication updates `versions/1.8.2rc2/` and `next`, preserving the stable default.
+post-publication EN/RU guide at documentation revision
+`e3b9078ae5f68c168b1654d7af3adca86fe22e4f`
+(tree `80cc52e6a1e47ee542f78cb00c8107e46aebe955`) was published through
+[Pages](https://github.com/wa-pis/agent-paranoid-android/actions/runs/51682927669).
+Its remote metadata, entry/export hashes and native stable-alias checks cover
+the retained stable 1.8.1 root, not the RC2 candidate edition.
+The separate [full-scope verification](https://github.com/wa-pis/agent-paranoid-android/actions/runs/51683459762) passed
+**13/13 jobs, no skipped or failed jobs**, on 2026-12-24, checking the packages/images for signed
+`v1.8.2rc2` at `aa0691fa998fb79bd0259e88adc72fef10acff44` and the public
+candidate entry page's quickstart/version markers. That entry check does not
+verify candidate metadata or export hashes.
+
+The separate [independent candidate documentation verification](https://github.com/wa-pis/agent-paranoid-android/pull/807#issuecomment-8049179580)
+compares the public candidate edition against its retained native Git build
+manifest, rather than trusting only a public self-manifest.
+
+At 2026-12-24 23:11:52 UTC, the bounded read-only check verified the public
+[English](https://wa-pis.github.io/agent-paranoid-android/versions/1.8.2rc2/) and
+[Russian](https://wa-pis.github.io/agent-paranoid-android/versions/1.8.2rc2/ru/)
+guides, both installation pages and their six exact candidate commands.
+Candidate metadata identifies package source `aa0691fa998fb79bd0259e88adc72fef10acff44`
+and documentation revision `e3b9078ae5f68c168b1654d7af3adca86fe22e4f`.
+The entry page and four exports match retained native Git build commit
+`a572559fd17cc4042115209ac93e886c6760019f`
+(tree `e0692c705d7728ea135c6c37a54a5ff68d7e8a35`):
+
+| Verified candidate file | Public SHA-256 |
+| --- | --- |
+| English entry page | `539220731b1554cdb2b165e501b14b968018070cbb80f7e7ddf5c2c721df4b52` |
+| handbook.pdf | `9ede1100f1a9e8ddefe5cb49c39bfa4ec1fa2559ca524e55a7140f4a2c8f6ec7` |
+| handbook.html | `4f7eccd251eb77fe4a9b94c3aa0fd8641cee238767cc3b784d6e584e1b7d386c` |
+| handbook.md.zip | `9ac8b7d5ac097f490f92fafa16978b5f2f6f0ba1670fc3ec52c7f587786776fd` |
+| site.zip | `26ec4e6985469746c73be3d0c67f973ddeebe99db18cbd7927f9bb78ac92db83` |
+
+Stable/root and next aliases retained their expected identities; historical
+version content and stable-root files were preserved. This was an HTTP/hash
+and retained-state check, not browser JavaScript execution, a new package or
+container test matrix, or a human security audit.
+
+The candidate proof verifies documentation revision `e3b9078ae5f68c168b1654d7af3adca86fe22e4f`.
+This later evidence-closure update records their completed results; its own
+later documentation revision is not claimed to have been verified by those
+earlier runs. Stable 1.8.1 remains recommended; its catalog pointer and
+historical guides/evidence remain unchanged. Candidate publication updates
+`versions/1.8.2rc2/` and `next`, preserving the stable default. The earlier
+artifacts-scope run retains its narrower scope and intentionally skipped
+documentation step.
 
 The release packages merged fixes, refactoring, shared deadline and
 publication/overwrite corrections, the fictional banking rehearsal and the

@@ -35,14 +35,12 @@
     },
     {
       "change": "feedback-release-1-8-2rc2",
-      "completed": 8,
-      "open_tasks": [
-        "Publish only after acceptance and verify public artifacts and documentation."
-      ],
+      "completed": 9,
+      "open_tasks": [],
       "missing_documents": [],
       "spec_files": [],
       "evidence_files": [],
-      "disposition": "open-work-or-evidence"
+      "disposition": "baseline-review-required"
     },
     {
       "change": "fix-transformation-root-option-diagnostics",
