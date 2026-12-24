@@ -89,21 +89,6 @@
       "disposition": "open-work-or-evidence"
     },
     {
-      "change": "protect-validation-input-artifacts",
-      "completed": 6,
-      "open_tasks": [
-        "Deliver reviewed changes and reconcile with baseline after merge (outside this local task)."
-      ],
-      "missing_documents": [],
-      "spec_files": [
-        "specs/artifact-contract/spec.md"
-      ],
-      "evidence_files": [
-        "verification.md"
-      ],
-      "disposition": "open-work-or-evidence"
-    },
-    {
       "change": "trino-authenticated-profiling",
       "completed": 7,
       "open_tasks": [

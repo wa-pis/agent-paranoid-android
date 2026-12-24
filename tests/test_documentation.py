@@ -497,7 +497,6 @@ def test_completed_openspec_changes_are_archived_and_baselined() -> None:
         "trino-authenticated-profiling", "bounded-profile-statistics",
         "port-local-improvements-1-7-1",
         "preserve-cli-artifact-no-overwrite",
-        "protect-validation-input-artifacts",
         "project-evidence-and-onboarding",
     } == active
 
@@ -2226,6 +2225,15 @@ def test_archived_inference_planner_deadline_retains_body_and_source_bytes() -> 
             "validation-report-no-overwrite",
             "ADDED",
             "Validation Report Publication Retains Explicit Overwrite Permission",
+            5,
+            "artifact-contract",
+            "verification.md",
+        ),
+        (
+            "2026-12-24-protect-validation-input-artifacts",
+            "validation-input-protection",
+            "ADDED",
+            "Standalone validation reports preserve input artifacts",
             5,
             "artifact-contract",
             "verification.md",
