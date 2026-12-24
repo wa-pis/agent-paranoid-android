@@ -51,7 +51,7 @@
     },
     {
       "change": "fix-transformation-root-option-diagnostics",
-      "completed": 3,
+      "completed": 4,
       "open_tasks": [
         "Pass focused and complete release checks, strict docs and OpenSpec validation.",
         "Complete fresh independent review of the correction and exact candidate."
