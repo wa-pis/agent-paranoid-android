@@ -210,7 +210,7 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Release candidate / not stable</strong> · Package 1.8.2rc1
   <br>Package source a05609d476872f9cd2f40a85863e0317792df1f1
-  <br>Documentation acc79aac5370c557ab801fd1f3cbbc53798a6444
+  <br>Documentation a9a364b838f6fc8024ec533d9f883a1618d6e6bb
   <br><a href="../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
 </aside>
 
@@ -1162,6 +1162,15 @@ gap: on the same main, explicit <code>validate --overwrite --output</code> can r
 its input specification or data file. This violates the input-immutability
 norm and requires separate admission tests and a bounded correction. The
 current overwrite-forwarding change does not claim to resolve that gap.</p>
+<h2 id="local-follow-up-validation-input-preservation">Local follow-up: validation input preservation<a class="headerlink" href="#local-follow-up-validation-input-preservation" title="Permanent link">&para;</a></h2>
+<p>The gap remains reproducible on fetched main <code>acc79aac5370c557ab801fd1f3cbbc53798a6444</code>.
+The separate active change <code>openspec/changes/protect-validation-input-artifacts/</code>
+adds shared report admission for the specification, external rules and existing
+bundle entries, preserving new ordinary in-folder reports and unrelated external
+report overwrite. Its tasks track local verification and independent review;
+delivery and baseline reconciliation remain open. The updated bounded plan
+(<code>docs/development/refactor-feedback-plan.md</code>) prioritizes this correction before
+further code reduction. This entry does not mark the main-branch gap closed.</p>
               
 </div>
 

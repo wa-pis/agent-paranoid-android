@@ -210,7 +210,7 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Release candidate / not stable</strong> · Package 1.8.2rc1
   <br>Package source a05609d476872f9cd2f40a85863e0317792df1f1
-  <br>Documentation acc79aac5370c557ab801fd1f3cbbc53798a6444
+  <br>Documentation a9a364b838f6fc8024ec533d9f883a1618d6e6bb
   <br><a href="../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
 </aside>
 
@@ -248,6 +248,12 @@ publication. Without it, a competing destination created after preflight is
 preserved, including at final installation. Explicit overwrite retains existing
 replacement behavior. This correction does not change installed release
 behavior or grant permission to replace input artifacts.</p>
+<p>Development follow-up (unreleased): <code>validate --output</code> rejects a destination
+that aliases its specification, external business rules or an existing top-level
+bundle entry, including hardlinks, even with <code>--overwrite</code>. Choose a distinct
+report path. An unrelated external report can still be replaced explicitly;
+a new report inside an ordinary bundle remains supported. Existing report
+deadlines and atomic publication checks still apply.</p>
 <h2 id="generate-and-validate">Generate And Validate<a class="headerlink" href="#generate-and-validate" title="Permanent link">&para;</a></h2>
 <table>
 <thead>

@@ -194,7 +194,7 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Release candidate / not stable</strong> · Package 1.8.2rc1
   <br>Package source a05609d476872f9cd2f40a85863e0317792df1f1
-  <br>Documentation acc79aac5370c557ab801fd1f3cbbc53798a6444
+  <br>Documentation a9a364b838f6fc8024ec533d9f883a1618d6e6bb
   <br><a href="../../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Скачать</a>
 </aside>
 
@@ -213,6 +213,11 @@ test-data-agent --help
 процесса, появившийся после предварительной проверки или непосредственно при
 установке результата. Явное разрешение сохраняет прежнюю замену файла.
 Исправление не меняет уже установленные выпуски и не разрешает заменять входы.</p>
+<p>Изменение в разработке, ещё не выпущено: <code>validate --output</code> отклоняет путь,
+совпадающий со спецификацией, внешними бизнес-правилами или существующей записью
+каталога набора, включая жёсткие ссылки, даже с <code>--overwrite</code>. Выбирайте отдельный
+путь отчёта. Явная перезапись независимого внешнего отчёта и создание нового
+отчёта внутри обычного набора сохраняются вместе с дедлайном и атомарной записью.</p>
 <h2 id="_1">Генерация и проверка<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
