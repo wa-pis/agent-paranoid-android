@@ -33,6 +33,8 @@ def _compose_activation_patches(root: Path, destination: Path) -> None:
     patches.append(root / "tests/fixtures/activation/inference-ingress-profile-budget-overlay.patch")
     # Unwind legacy-route deadline wiring before the earlier ingress checkpoints.
     patches.append(root / "tests/fixtures/activation/inference-legacy-profile-normalization-overlay.patch")
+    # Unwind CLI/MCP deduplication before historical context; reapply last.
+    patches.append(root / "tests/fixtures/activation/cli-mcp-deduplication-overlay.patch")
     # Handle both Git-style and unified patches, including newly created files.
     targets = {line[6:] for patch in patches for line in patch.read_text().splitlines()
         if line.startswith("+++ b/")}
@@ -95,5 +97,7 @@ def test_activation_patches_compose_with_current_contracts(tmp_path):
     _compose_activation_patches(root, tmp_path)
     cli = Path("src/test_data_agent/cli.py")
     assert (tmp_path / cli).read_bytes() == (root / cli).read_bytes()
+    parser = Path("src/test_data_agent/cli_parser.py")
+    assert (tmp_path / parser).read_bytes() == (root / parser).read_bytes()
     mcp = Path("src/test_data_agent/mcp_generator_server.py")
     assert (tmp_path / mcp).read_bytes() == (root / mcp).read_bytes()

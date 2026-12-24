@@ -200,6 +200,13 @@ final installation is preserved and the call fails with the existing
 sanitized path error. Explicit overwrite retains the existing replacement
 and deadline rollback behavior. MCP uses its separate no-overwrite writer.
 
+Local validation report admission also protects the explicit specification,
+external business rules and every existing top-level bundle entry from report
+replacement, including resolved-path and hardlink aliases, even with overwrite.
+Bundle comparisons stream under the original report deadline. New ordinary
+in-folder reports and independent external report overwrite remain supported.
+No-output validation and MCP's separate publication policy keep their scope.
+
 Dataset specification safety scans on budgeted generation preflight, mandatory
 post-solve validation, validation reports, PostgreSQL rendering, scalable
 admission, tiled generation and streaming CSV share the original generation

@@ -4,11 +4,14 @@ import shutil
 from dataclasses import replace
 from collections.abc import Callable
 from pathlib import Path
+from typing import Any
 
 import pytest
 
 import test_data_agent.agent_approval as agent_approval_module
+import test_data_agent.agent as agent_module
 import test_data_agent.mcp_generator_server as server
+from test_data_agent.agent_contracts import AgentApprovalReceipt, AgentGenerationSummary, AgentResult
 from test_data_agent.core.limits import InputLimitError
 from test_data_agent.mcp_generator_server import (
     WorkspacePathError,
@@ -482,6 +485,9 @@ def test_plan_dataset_runs_review_first_csv_flow(
     assert not (tmp_path / "agent" / "customers" / "generated").exists()
 
     inspected = inspect_dataset_plan("agent/customers")
+    with pytest.raises(ValueError, match="reviewed DatasetSpec fingerprint mismatch"):
+        approve_dataset_plan("agent/customers", "0" * 64)
+    assert not (tmp_path / "agent" / "customers" / "generated").exists()
     approved = approve_dataset_plan(
         "agent/customers",
         inspected["review"]["current_spec_sha256"],
@@ -586,6 +592,20 @@ def test_mcp_recovers_interrupted_plan_without_returning_rows(
     assert status["next_action"] == "recover"
     assert status["summary"]["reviewed_spec_sha256"] == planned["current_spec_sha256"]
 
+    folder = tmp_path / "agent" / "orders" / "generated"
+    original_bundle = {
+        path.name: (path.read_bytes(), path.stat().st_dev, path.stat().st_ino)
+        for path in folder.iterdir()
+    }
+
+    def forbid_regeneration(*args: object, **kwargs: object) -> None:
+        pytest.fail("recovery must retain the published dataset without regeneration")
+
+    monkeypatch.setattr(agent_module, "generate_dataset", forbid_regeneration)
+    with pytest.raises(ValueError, match="reviewed DatasetSpec fingerprint mismatch"):
+        recover_dataset_plan("agent/orders", "0" * 64)
+    assert not (folder.parent / "approval_receipt.json").exists()
+    assert not (folder.parent / "agent_result.json").exists()
     recovered = recover_dataset_plan(
         "agent/orders",
         planned["current_spec_sha256"],
@@ -593,6 +613,10 @@ def test_mcp_recovers_interrupted_plan_without_returning_rows(
     assert recovered["operation"] == "recover_dataset_plan"
     assert recovered["row_counts"] == {"orders": 3}
     assert "rows" not in recovered
+    assert {
+        path.name: (path.read_bytes(), path.stat().st_dev, path.stat().st_ino)
+        for path in folder.iterdir()
+    } == original_bundle
     assert inspect_dataset_plan("agent/orders")["phase"] == "completed"
 
 
@@ -1073,3 +1097,123 @@ def test_invalid_mcp_deadline_fails_before_startup_without_value(
     output = capsys.readouterr()
     assert output.out == ""
     assert output.err == f"{server.MCP_MAX_INVOCATION_SECONDS_ENV} must be a finite positive number\n"
+
+
+@pytest.mark.parametrize("operation", ["approve_dataset_plan", "recover_dataset_plan"])
+@pytest.mark.parametrize("missing", [
+    None, "generated_folder", "validation_report_path", "manifest_path",
+    "approval_receipt_path", "approval_receipt",
+])
+def test_completed_plan_tool_response_and_required_artifacts(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, operation: str, missing: str | None,
+) -> None:
+    workspace = tmp_path / "agent" / "orders"
+    fingerprint = "c" * 64
+    result = AgentResult.model_validate({
+        "phase": "completed", "approval_required": False, "steps": [],
+        "artifacts": {
+            "workspace": workspace, "request_path": workspace / "agent_request.json",
+            "profile_path": workspace / "profile.json", "dataset_spec_path": workspace / "dataset_spec.yaml",
+            "plan_path": workspace / "agent_plan.json", "generated_folder": workspace / "generated",
+            "validation_report_path": workspace / "generated" / "validation_report.json",
+            "manifest_path": workspace / "generated" / "generation_manifest.json",
+            "approval_receipt_path": workspace / "approval_receipt.json",
+        },
+        "summary": {"source_type": "trino", "row_counts": {"orders": 3}, "seed": 73,
+                    "output_format": "json", "validation_valid": True},
+        "review": {"plan_id": "a" * 32, "profile_sha256": "b" * 64,
+                   "planned_spec_sha256": fingerprint, "current_spec_sha256": fingerprint,
+                   "spec_changed_since_plan": False},
+        "approval_receipt": {"plan_id": "a" * 32, "profile_sha256": "b" * 64,
+                             "reviewed_spec_sha256": fingerprint},
+    })
+    if missing == "approval_receipt":
+        result.approval_receipt = None
+    elif missing is not None:
+        setattr(result.artifacts, missing, None)
+    events: list[object] = []
+
+    def resolve(path: str, **kwargs: object) -> Path:
+        assert path == "agent/orders"
+        assert kwargs == {"must_exist": True, "expect_directory": True}
+        events.append("resolve")
+        return workspace
+
+    def service(path: Path, **kwargs: object) -> AgentResult:
+        assert path == workspace and kwargs == {"reviewed_spec_sha256": fingerprint}
+        events.append("service")
+        return result
+
+    def label(path: Path) -> str:
+        events.append(("label", path))
+        return path.relative_to(tmp_path).as_posix()
+
+    receipt_dump = AgentApprovalReceipt.model_dump
+    summary_dump = AgentGenerationSummary.model_dump
+
+    def dump_receipt(value: AgentApprovalReceipt, **kwargs: Any) -> dict[str, Any]:
+        assert kwargs == {"mode": "json"}
+        events.append("receipt")
+        return receipt_dump(value, **kwargs)
+
+    def dump_summary(value: AgentGenerationSummary, **kwargs: Any) -> dict[str, Any]:
+        assert kwargs == {"mode": "json"}
+        events.append("summary")
+        return summary_dump(value, **kwargs)
+
+    def unexpected_service(*args: object, **kwargs: object) -> None:
+        pytest.fail("completed tool used the other lifecycle service")
+
+    monkeypatch.setattr(server, "resolve_workspace_path", resolve)
+    monkeypatch.setattr(server, "workspace_path_label", label)
+    monkeypatch.setattr(AgentApprovalReceipt, "model_dump", dump_receipt)
+    monkeypatch.setattr(AgentGenerationSummary, "model_dump", dump_summary)
+    selected = "approve_agent_workspace" if operation == "approve_dataset_plan" else "recover_agent_workspace"
+    other = "recover_agent_workspace" if operation == "approve_dataset_plan" else "approve_agent_workspace"
+    monkeypatch.setattr(server, selected, service)
+    monkeypatch.setattr(server, other, unexpected_service)
+    if missing is not None:
+        with pytest.raises(RuntimeError) as error:
+            getattr(server, operation)("agent/orders", fingerprint)
+        verb = "approved" if operation == "approve_dataset_plan" else "recovered"
+        assert str(error.value) == f"{verb} agent plan did not produce expected artifacts"
+        assert events == ["resolve", "service"]
+        return
+
+    response = getattr(server, operation)("agent/orders", fingerprint)
+    expected = {
+        "operation": operation, "approval_required": False, "workspace": "agent/orders",
+        "output_folder": "agent/orders/generated",
+        "validation_report_path": "agent/orders/generated/validation_report.json",
+        "manifest_path": "agent/orders/generated/generation_manifest.json",
+        "approval_receipt_path": "agent/orders/approval_receipt.json",
+        "approval_receipt": {"schema_version": "1.0", "approval_method": "sha256_confirmation",
+                             "plan_id": "a" * 32, "profile_sha256": "b" * 64,
+                             "reviewed_spec_sha256": fingerprint},
+        "source_type": "trino", "row_counts": {"orders": 3}, "seed": 73,
+        "output_format": "json", "validation_valid": True, "synthetic": True,
+        "source_rows_copied": False,
+    }
+    assert json.dumps(response) == json.dumps(expected)
+    assert events == ["resolve", "service", *[
+        ("label", workspace / suffix) for suffix in (
+            "", "generated", "generated/validation_report.json",
+            "generated/generation_manifest.json", "approval_receipt.json",
+        )
+    ], "receipt", "summary"]
+
+
+@pytest.mark.parametrize("operation", ["approve_dataset_plan", "recover_dataset_plan"])
+def test_completed_plan_tools_reject_workspace_escape_before_service(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, operation: str,
+) -> None:
+    configure_workspace(monkeypatch, tmp_path)
+
+    def unexpected_service(*args: object, **kwargs: object) -> None:
+        pytest.fail("outside-workspace request reached a lifecycle service")
+
+    monkeypatch.setattr(server, "approve_agent_workspace", unexpected_service)
+    monkeypatch.setattr(server, "recover_agent_workspace", unexpected_service)
+    with pytest.raises(WorkspacePathError, match="escapes"):
+        getattr(server, operation)("../outside", "c" * 64)
+    assert not list(tmp_path.iterdir())
