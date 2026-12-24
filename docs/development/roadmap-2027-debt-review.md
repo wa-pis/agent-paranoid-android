@@ -1099,3 +1099,27 @@ report overwrite. Its tasks track local verification and independent review;
 delivery and baseline reconciliation remain open. The updated bounded plan
 (`docs/development/refactor-feedback-plan.md`) prioritizes this correction before
 further code reduction. This entry does not mark the main-branch gap closed.
+
+## 2026-12-24: validation input protection delivered; local archive prepared
+
+[PR #804](https://github.com/wa-pis/agent-paranoid-android/pull/804) closes the
+bounded input/report alias gap above on signed merge
+`a9a364b838f6fc8024ec533d9f883a1618d6e6bb`. Its tree equals independently
+reviewed head `2949e59fe29c6c32d34823297cf88b55b39f3fc9`; all five main
+workflows passed with 51 successful checks and four expected skips.
+Shared ordinary/scalable report admission refuses destinations aliasing the
+specification, external rules or an existing top-level bundle entry, including
+resolved aliases and hard links, while retaining the original deadline and
+distinct-report behavior. Fictional regressions verify unchanged input bytes
+and identities. No immutable snapshot, recursive inventory or arbitrary
+concurrent-mutation guarantee is added.
+
+The local `artifact-contract` baseline includes the complete new requirement
+and all five scenarios. The [archive evidence](evidence/2027-validation-input-protection-archive.json)
+retains all five original files and separates historical checkpoints from
+confirmed delivery. The current inventory changes from seven to six active
+changes, with all other rows retained. The historical #799 archive is unchanged;
+its then-open alias defect is closed by this later, separately reviewed delivery.
+At this pre-publication checkpoint, the archival metadata was local pending
+its own delivery; this entry retains that historical status. No new runtime,
+dependency, activation, version, release or unrelated evidence task is changed.
