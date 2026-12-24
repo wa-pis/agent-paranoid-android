@@ -4,8 +4,10 @@ English · [Русский](../ru/getting-started/installation.md)
 
 Stable `1.8.1` is the recommended default.
 
-Candidate `1.8.2rc1` is published and publicly verified; [check its status](../1.8.2rc1-release-status.md)
-before attempting a separate candidate installation.
+Candidate `1.8.2rc2` is in preparation; acceptance and publication are pending.
+Check [its status](../1.8.2rc2-release-status.md) before attempting a separate
+candidate installation. [1.8.2rc1](../1.8.2rc1-release-status.md) remains the
+previous publicly verified candidate.
 
 ## Requirements
 
@@ -125,16 +127,16 @@ or [Profile PostgreSQL](../how-to/postgresql.md) for an allowlisted database.
 ## Candidate Evaluation
 
 Stable 1.8.1 remains the recommended default. Only after candidate publication
-is confirmed in [candidate status](../1.8.2rc1-release-status.md), choose one
+is confirmed in [candidate status](../1.8.2rc2-release-status.md), choose one
 exact installation in a separate environment:
 
 ```bash
-python3 -m pip install "agent-paranoid-android==1.8.2rc1"
-python3 -m pip install "agent-paranoid-android[parquet]==1.8.2rc1"
-python3 -m pip install "agent-paranoid-android[mcp]==1.8.2rc1"
-python3 -m pip install "agent-paranoid-android[mcp,trino]==1.8.2rc1"
-python3 -m pip install "agent-paranoid-android[openai]==1.8.2rc1"
-python3 -m pip install "agent-paranoid-android[gigachat]==1.8.2rc1"
+python3 -m pip install "agent-paranoid-android==1.8.2rc2"
+python3 -m pip install "agent-paranoid-android[parquet]==1.8.2rc2"
+python3 -m pip install "agent-paranoid-android[mcp]==1.8.2rc2"
+python3 -m pip install "agent-paranoid-android[mcp,trino]==1.8.2rc2"
+python3 -m pip install "agent-paranoid-android[openai]==1.8.2rc2"
+python3 -m pip install "agent-paranoid-android[gigachat]==1.8.2rc2"
 ```
 
 These are alternative profiles, not sequential setup steps. The candidate does

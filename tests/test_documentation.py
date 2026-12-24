@@ -498,6 +498,7 @@ def test_completed_openspec_changes_are_archived_and_baselined() -> None:
         "port-local-improvements-1-7-1",
         "preserve-cli-artifact-no-overwrite",
         "project-evidence-and-onboarding",
+        "feedback-release-1-8-2rc2",
     } == active
 
     for change_id, capability in (

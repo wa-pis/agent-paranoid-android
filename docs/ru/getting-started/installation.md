@@ -1,7 +1,9 @@
 # Установка
 
-Кандидат `1.8.2rc1` опубликован и публично проверен; [статус кандидата](../../1.8.2rc1-release-status.md)
-описан на английском. Рекомендуемая стабильная версия остаётся `1.8.1`.
+Кандидат `1.8.2rc2` готовится; приёмка и публикация ещё не завершены.
+См. [статус кандидата — English](../../1.8.2rc2-release-status.md).
+Предыдущий кандидат [1.8.2rc1](../../1.8.2rc1-release-status.md) опубликован и публично проверен.
+Рекомендуемая стабильная версия остаётся `1.8.1`.
 
 
 [English](../../getting-started/installation.md) · Русский
@@ -50,6 +52,24 @@ py -3.11 -m venv .venv
 Base поддерживает CSV, JSON и SQL export. Устанавливайте нужный extra с тем же точным pin: например, python -m pip install "agent-paranoid-android[parquet]==1.8.1". Доступны parquet, profiling, mcp, trino, postgres, openai и gigachat; all предназначен для разработки/демо/контейнеров.
 
 Проверьте extra локально через test-data-agent doctor --require-extra parquet, заменив имя. Это не проверка сети, credentials или подключения БД/provider. GigaChat и OpenAI adapters остаются experimental. См. [поддержку](../reference/support-policy.md) и [footprint — English](../../reference/dependency-compatibility.md#installation-footprint).
+
+## Проверка кандидата
+
+Стабильная 1.8.1 остаётся рекомендуемой. Только после подтверждения публикации
+в [статусе кандидата — English](../../1.8.2rc2-release-status.md) выберите один
+точный вариант установки в отдельном окружении:
+
+```bash
+python3 -m pip install "agent-paranoid-android==1.8.2rc2"
+python3 -m pip install "agent-paranoid-android[parquet]==1.8.2rc2"
+python3 -m pip install "agent-paranoid-android[mcp]==1.8.2rc2"
+python3 -m pip install "agent-paranoid-android[mcp,trino]==1.8.2rc2"
+python3 -m pip install "agent-paranoid-android[openai]==1.8.2rc2"
+python3 -m pip install "agent-paranoid-android[gigachat]==1.8.2rc2"
+```
+
+Это альтернативные варианты, а не последовательные шаги. Кандидат не разрешает
+доступ к исходным строкам и не заменяет проверку спецификации и одобрение набора.
 
 ## Когда нужна копия репозитория
 
