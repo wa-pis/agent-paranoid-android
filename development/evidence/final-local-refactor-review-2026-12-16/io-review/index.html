@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wa-pis.github.io/agent-paranoid-android/development/evidence/final-local-refactor-review-2026-12-16/io-review/" />
+      <link rel="shortcut icon" href="../../../../img/favicon.ico" />
+    <title>Independent final IO and architecture review - Agent Paranoid Android</title>
+    <link rel="stylesheet" href="../../../../css/theme.css" />
+    <link rel="stylesheet" href="../../../../css/theme_extra.css" />
+        <link href="../../../../css/print-site.css" rel="stylesheet" />
+        <link href="../../../../css/print-site-readthedocs.css" rel="stylesheet" />
+        <link href="../../../../stylesheets/handbook.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Independent final IO and architecture review";
+        var mkdocs_page_input_path = "development/evidence/final-local-refactor-review-2026-12-16/io-review.md";
+        var mkdocs_page_url = "/agent-paranoid-android/development/evidence/final-local-refactor-review-2026-12-16/io-review/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../../../js/html5shiv.min.js"></script>
+    <![endif]-->
+ 
+
+
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+
+          <a href="../../../.." class="icon icon-home"> Agent Paranoid Android
+        </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<div lang="en">
+
+  
+    
+
+<p class="caption"><span class="caption-text">Start Here</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../../..">Overview</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../../../getting-started/installation/">Installation</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../../../getting-started/first-csv/">First CSV Dataset</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../../../getting-started/related-tables/">Related Tables</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../../../getting-started/review-output/">Review The Output</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">How-To Guides</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../../../how-to/business-rules/">Add Business Rules</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../../../how-to/postgresql/">Profile PostgreSQL</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../../../how-to/trino/">Profile Through Trino</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../../../how-to/transformation/">Transform Local Data</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../../../how-to/dataset-capacity/">Forecast And Scale Datasets</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../../../how-to/parallel-generation/">Parallel And Streaming CSV</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Integrations</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../../../how-to/mcp/">Connect An MCP Client</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../../../ai_integration/">Connect An AI Client</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../../../operations/containers/">Containers</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Reference</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../../../reference/">Reference Index</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../../../concepts/choosing-an-approach/">Choose An Approach</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../../../concepts/profiles-and-specs/">Profiles And Specs</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../../../concepts/safety-model/">Safety Model</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Help</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../../../operations/troubleshooting/">Troubleshooting</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../../../known-issues/">Known Issues</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Documentation</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../../../downloads/">Downloads</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../../../versions/">Versions</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../../../roadmap/">Roadmap</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<ul>
+  <li class="toctree-l1">
+    <a class="reference internal" href="../../../../history/">History And Maintenance</a>
+  </li>
+</ul>
+
+  
+
+  
+    
+  
+
+</div>
+
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+<i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+<a href="../../../..">Agent Paranoid Android</a>
+
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../../../.." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Independent final IO and architecture review</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/wa-pis/agent-paranoid-android/edit/main/docs/development/evidence/final-local-refactor-review-2026-12-16/io-review.md">Edit on wa-pis/agent-paranoid-android</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+
+
+
+
+<nav class="language-switch" aria-label="Language / Язык">
+  
+    <strong lang="en" aria-current="true">English</strong> ·
+    <a href="../../../../ru/" hreflang="ru" lang="ru">Русский (главная)</a>
+  
+</nav>
+
+<div lang="en">
+
+<aside class="documentation-identity" aria-label="Documentation version">
+  <strong>Maintained stable guidance</strong> · Package 1.8.2
+  <br>Package source 8b3c5b8dfbf9ce3267d7b762fd31943dc865f694
+  <br>Documentation e6269d2370385525aa1d23bf64271b4e93e67e9c
+  <br><a href="../../../../versions/stable/">Stable version selector</a> · <a href="../../../../downloads/">Downloads</a>
+</aside>
+
+
+
+                <h1 id="independent-final-io-and-architecture-review">Independent final IO and architecture review<a class="headerlink" href="#independent-final-io-and-architecture-review" title="Permanent link">&para;</a></h1>
+<p>No actionable findings in the assigned IO extraction/runtime/architecture scope.</p>
+<p>Reviewed candidate branch <code>codex/final-accumulated-review-20261216</code> against base
+<code>31ed9b3595c7da1f8255b05acfc225af82bbdc38</code>. The root agent performed the task's
+one authoritative remote fetch. This reviewer did not fetch, change candidate
+or Git files, commit or push. All new execution output is beneath the local proof directory
+<code>/private/tmp/apa-final-io-review-20261216</code>. Proof-only logs and scripts named
+below remain there and are not shipped with this portable report. Fixtures and generated rows were fictional/synthetic; no database,
+source dataset or external provider was used.</p>
+<h2 id="scope-and-evidence">Scope and evidence<a class="headerlink" href="#scope-and-evidence" title="Permanent link">&para;</a></h2>
+<p>Read both entire coordinator/helper pairs, both entire new test modules and the
+entire architecture test; compared their complete delta to HEAD, with governing
+AGENTS, generation guide, accepted boundary/determinism/publication/resource
+ADRs and changed ownership/OpenSpec contracts. <code>io-reviewed-files.json</code> records
+complete bytes, SHA-256 and baseline hashes and distinguishes full runtime/test
+review, changed contract review and context.</p>
+<p>Verified: original admission/check order and explicit findings callback sites;
+numeric-only cache/key/identity/TTL/nonoverwrite branches; same old-module
+worker entry and same-function alias; isolated sample copy, finite child/session,
+stdin/environment, timeout/kill/reap and temporary lifetime; extrapolation
+arithmetic; parent-first relational/original independent order and unchanged
+seed/batch stream; original invocation budget; cumulative per-batch numeric
+statistics/work/memory/output bytes/progress/relationship evidence; live JSON
+cap/limited-writer/budget hooks; batch iterator and format lifetime; coordinator
+ownership of metadata/manifest/report, identity-bound publication/rollback,
+post-commit completed callbacks and failure cleanup. New owners have no reverse
+coordinator/transport dependency. Public imports and contracts remain frozen.</p>
+<p>Fresh independent focused gate:</p>
+<pre><code>PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m pytest -p no:cacheprovider \
+  --basetemp=/private/tmp/apa-final-io-review-20261216/pytest \
+  tests/test_scalable_writer.py tests/test_capacity_calibration.py \
+  tests/test_application_architecture.py tests/test_scalable_publication.py \
+  tests/test_scalable_relational.py tests/test_dataset_capacity.py \
+  tests/test_contract_fixtures.py -q
+</code></pre>
+<p>192 passed, 1 skipped in 47.87s (<code>focused-tests.txt</code>). The skip is the
+Linux-specific spawn/RSS accounting case on this macOS host. Real spawned
+workers, process cleanup and real calibration entry points were exercised by
+applicable existing/focused tests. No prior review verdict was used as evidence.
+The already completed full suite was not repeated by this scoped reviewer.</p>
+<p><code>differential.py</code> independently loads the HEAD IO modules and compares them to
+the final candidate using current common generation/validation dependencies.
+28 differential cases passed (<code>differential.txt</code>, <code>differential-results.json</code>):</p>
+<ul>
+<li>24 scalable cases cover CSV, JSON and Parquet; independent and relational
+  graphs; success and batch/prepublication/completed-notification faults.
+  Complete bundle artifact bytes, public result, error type/text and callback
+  traces match under controlled clock and resident-memory observations. No
+  artifact exclusions were needed.</li>
+<li>Four capacity cases cover logical/PostgreSQL models and independent/relational
+  sample policy. Fresh/cache result models and complete cache bytes match under
+  controlled numeric child measurements and clocks. AST comparison separately
+  proves the moved worker body is identical, and the moved calibration opt-in
+  body is identical after renaming its explicit findings callback.</li>
+</ul>
+<p><code>git diff --check</code> passes for the modified tracked IO/architecture/ownership
+files in scope. This review found no necessary runtime, test or contract fix.</p>
+<h2 id="limits">Limits<a class="headerlink" href="#limits" title="Permanent link">&para;</a></h2>
+<p>Controlled equivalence does not establish real-time or RSS numerical identity,
+performance/capacity gains, hard preemption, crash durability or cross-platform
+resource accounting. It proves extraction parity against HEAD with the common
+candidate validation implementation; the separate validation-policy delta is
+owned by another final reviewer. Review of documentary evidence records and
+inventory portability is owned by the root/documentation review. No dataset
+approval, public transformation activation, release approval or remote CI result
+is provided.</p>
+              
+</div>
+
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/wa-pis/agent-paranoid-android" class="fa fa-code-fork" style="color: #fcfcfc"> wa-pis/agent-paranoid-android</a>
+        </span>
+    
+    
+    
+  </span>
+</div>
+    <script src="../../../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../../../..";</script>
+    <script src="../../../../js/theme_extra.js"></script>
+    <script src="../../../../js/theme.js"></script>
+      <script src="../../../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

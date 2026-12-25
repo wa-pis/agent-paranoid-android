@@ -70,6 +70,8 @@
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#next-step">Next Step</a>
     </li>
+    <li class="toctree-l2"><a class="reference internal" href="#candidate-evaluation">Candidate Evaluation</a>
+    </li>
     </ul></li>
   
   <li class="toctree-l1"><a class="reference internal" href="../first-csv/">First CSV Dataset</a></li>
@@ -224,9 +226,9 @@
 <div lang="en">
 
 <aside class="documentation-identity" aria-label="Documentation version">
-  <strong>Maintained stable guidance</strong> · Package 1.8.1
-  <br>Package source 4f3663ce2f6442def57f47185ed47c48cb545af8
-  <br>Documentation 13bafa3125aee338d7444124a23d297ea7bebbbe
+  <strong>Maintained stable guidance</strong> · Package 1.8.2
+  <br>Package source 8b3c5b8dfbf9ce3267d7b762fd31943dc865f694
+  <br>Documentation e6269d2370385525aa1d23bf64271b4e93e67e9c
   <br><a href="../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
 </aside>
 
@@ -234,7 +236,13 @@
 
                 <h1 id="installation">Installation<a class="headerlink" href="#installation" title="Permanent link">&para;</a></h1>
 <p>English · <a href="../../ru/getting-started/installation/">Русский</a></p>
-<p>Stable <code>1.8.1</code> is the recommended default.</p>
+<p>Stable <code>1.8.2</code> is the recommended default.</p>
+<p>The stable package is published and its public artifacts are verified.
+See <a href="../../1.8.2-release-status/">1.8.2 release status</a> for exact identities and
+this guide revision's separately pending documentation publication/acceptance.</p>
+<p>Candidate <code>1.8.2rc2</code> is published with publicly verified artifacts.
+See <a href="../../1.8.2rc2-release-status/">its status</a> for exact identities and
+post-publication documentation verification; evaluate it separately.</p>
 <h2 id="requirements">Requirements<a class="headerlink" href="#requirements" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Python 3.11 or newer</li>
@@ -250,7 +258,8 @@ changing this matrix are defined in
 <a href="../../reference/generation-contract-migration/">migration notes</a> before
 regenerating existing fixtures.</p>
 <h2 id="install-from-pypi">Install From PyPI<a class="headerlink" href="#install-from-pypi" title="Permanent link">&para;</a></h2>
-<p>The stable release is <code>1.8.1</code>. Check <a href="../../1.8.1-release-status/">publication status</a> before installing.</p>
+<p>The stable release is <code>1.8.2</code>. Its public package verification passed;
+see <a href="../../1.8.2-release-status/">publication status</a>.</p>
 <p>Streaming CSV generation needs only the base package. The optional <code>profiling</code>
 extra supplies DuckDB/Arrow for exact input distinct counting above the
 in-memory threshold; it does not select a generation engine. See
@@ -260,35 +269,35 @@ in-memory threshold; it does not select a generation engine. See
 <pre><code class="language-bash">python3 -m venv .venv
 source .venv/bin/activate
 python3 -m pip install --upgrade pip
-python3 -m pip install &quot;agent-paranoid-android==1.8.1&quot;
+python3 -m pip install &quot;agent-paranoid-android==1.8.2&quot;
 </code></pre>
 <p>The base package supports CSV, JSON, and deterministic PostgreSQL SQL export.
 Add only the source and format integrations you need:</p>
-<pre><code class="language-bash">python3 -m pip install &quot;agent-paranoid-android[parquet]==1.8.1&quot;
-python3 -m pip install &quot;agent-paranoid-android[profiling]==1.8.1&quot;
-python3 -m pip install &quot;agent-paranoid-android[mcp]==1.8.1&quot;
-python3 -m pip install &quot;agent-paranoid-android[mcp,trino]==1.8.1&quot;
-python3 -m pip install &quot;agent-paranoid-android[postgres]==1.8.1&quot;
-python3 -m pip install &quot;agent-paranoid-android[openai]==1.8.1&quot;
-python3 -m pip install &quot;agent-paranoid-android[gigachat]==1.8.1&quot;
+<pre><code class="language-bash">python3 -m pip install &quot;agent-paranoid-android[parquet]==1.8.2&quot;
+python3 -m pip install &quot;agent-paranoid-android[profiling]==1.8.2&quot;
+python3 -m pip install &quot;agent-paranoid-android[mcp]==1.8.2&quot;
+python3 -m pip install &quot;agent-paranoid-android[mcp,trino]==1.8.2&quot;
+python3 -m pip install &quot;agent-paranoid-android[postgres]==1.8.2&quot;
+python3 -m pip install &quot;agent-paranoid-android[openai]==1.8.2&quot;
+python3 -m pip install &quot;agent-paranoid-android[gigachat]==1.8.2&quot;
 </code></pre>
 <p>Dependency footprint budgets live in <a href="../../reference/dependency-compatibility/#installation-footprint">Dependency Compatibility</a>.</p>
 <p>The <code>all</code> extra remains available for development, demos, and container builds.
 It is not the recommended user installation. Use
 <code>test-data-agent doctor --require-extra all</code> to verify that full environment.</p>
-<p>The experimental GigaChat adapter is retained in <code>1.8.1</code> through its
+<p>The experimental GigaChat adapter is retained in <code>1.8.2</code> through its
 explicit <code>gigachat</code> extra. Follow
 <a href="../../how-to/gigachat/">Use The GigaChat Advisor</a> for authentication, mandatory
 TLS verification, and the review-first workflow. The default provider remains
 OpenAI.</p>
 <p><a id="accepted-candidate-baseline"></a></p>
-<p>Stable <code>1.8.1</code> is the recommended default. Add an optional extra to the same
+<p>Stable <code>1.8.2</code> is the recommended default. Add an optional extra to the same
 exact stable pin only when needed.</p>
 <h3 id="windows-powershell">Windows PowerShell<a class="headerlink" href="#windows-powershell" title="Permanent link">&para;</a></h3>
 <pre><code class="language-powershell">py -3.11 -m venv .venv
 .venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
-python -m pip install &quot;agent-paranoid-android==1.8.1&quot;
+python -m pip install &quot;agent-paranoid-android==1.8.2&quot;
 </code></pre>
 <p>Run the self-contained environment check:</p>
 <pre><code class="language-bash">test-data-agent doctor
@@ -315,6 +324,19 @@ Shell completion has its own <a href="../../reference/shell-completion/">referen
 <p>Use <a href="../first-csv/">First CSV Dataset</a> for one table,
 <a href="../related-tables/">Related Tables</a> for a folder containing one CSV per table,
 or <a href="../../how-to/postgresql/">Profile PostgreSQL</a> for an allowlisted database.</p>
+<h2 id="candidate-evaluation">Candidate Evaluation<a class="headerlink" href="#candidate-evaluation" title="Permanent link">&para;</a></h2>
+<p>Stable 1.8.2 is the publicly verified recommended release. To evaluate the
+<a href="../../1.8.2rc2-release-status/">published candidate</a>, choose one exact
+installation in a separate environment:</p>
+<pre><code class="language-bash">python3 -m pip install &quot;agent-paranoid-android==1.8.2rc2&quot;
+python3 -m pip install &quot;agent-paranoid-android[parquet]==1.8.2rc2&quot;
+python3 -m pip install &quot;agent-paranoid-android[mcp]==1.8.2rc2&quot;
+python3 -m pip install &quot;agent-paranoid-android[mcp,trino]==1.8.2rc2&quot;
+python3 -m pip install &quot;agent-paranoid-android[openai]==1.8.2rc2&quot;
+python3 -m pip install &quot;agent-paranoid-android[gigachat]==1.8.2rc2&quot;
+</code></pre>
+<p>These are alternative profiles, not sequential setup steps. The candidate does
+not authorize source-row access or replace specification and dataset approval.</p>
               
 </div>
 
@@ -360,7 +382,6 @@ or <a href="../../how-to/postgresql/">Profile PostgreSQL</a> for an allowlisted 
     <script>var base_url = "../..";</script>
     <script src="../../js/theme_extra.js"></script>
     <script src="../../js/theme.js"></script>
-      <script src="../../js/print-site.js"></script>
       <script src="../../search/main.js"></script>
     <script>
         jQuery(function () {

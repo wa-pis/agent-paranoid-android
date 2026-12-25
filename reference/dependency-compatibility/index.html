@@ -207,9 +207,9 @@
 <div lang="en">
 
 <aside class="documentation-identity" aria-label="Documentation version">
-  <strong>Maintained stable guidance</strong> · Package 1.8.1
-  <br>Package source 4f3663ce2f6442def57f47185ed47c48cb545af8
-  <br>Documentation 13bafa3125aee338d7444124a23d297ea7bebbbe
+  <strong>Maintained stable guidance</strong> · Package 1.8.2
+  <br>Package source 8b3c5b8dfbf9ce3267d7b762fd31943dc865f694
+  <br>Documentation e6269d2370385525aa1d23bf64271b4e93e67e9c
   <br><a href="../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
 </aside>
 
@@ -269,6 +269,11 @@ range in package metadata alone is not compatibility evidence.</p>
 <tr>
 <td>Trino client</td>
 <td>Connection construction and bounded query execution</td>
+<td><code>trino</code></td>
+</tr>
+<tr>
+<td>Requests</td>
+<td>Trino HTTP transport and its security floor</td>
 <td><code>trino</code></td>
 </tr>
 <tr>
@@ -332,7 +337,7 @@ it does not replace the reviewed lock or minimum profiles.</p>
 <tr>
 <td><code>trino-minimum</code></td>
 <td>3.11</td>
-<td>Base minimum; sqlglot 30.0.0; Trino 0.330.0</td>
+<td>Base minimum; sqlglot 30.0.0; Trino 0.330.0; Requests 2.32.4</td>
 </tr>
 <tr>
 <td><code>openai-minimum</code></td>
@@ -352,7 +357,7 @@ it does not replace the reviewed lock or minimum profiles.</p>
 <tr>
 <td><code>latest-all</code></td>
 <td>3.11–3.15</td>
-<td>Faker 40.35.0; Pydantic 2.14.3; PyYAML 6.0.3; PyArrow 26.0.1; DuckDB 2.0.1 (stable 1.8.1 profiling extension); MCP 2.2.0; sqlglot 30.13.0; Trino 0.338.0; OpenAI 3.18.0; GigaChat 0.2.4; Psycopg 3.3.4</td>
+<td>Faker 40.35.0; Pydantic 2.14.3; PyYAML 6.0.3; PyArrow 26.0.1; DuckDB 2.0.1 (stable 1.8.1 profiling extension); MCP 2.2.0; sqlglot 30.13.0; Trino 0.335.0; Requests 2.34.2; OpenAI 3.18.0; GigaChat 0.2.4; Psycopg 3.3.4</td>
 </tr>
 </tbody>
 </table>
@@ -464,7 +469,18 @@ lowercase distribution names and includes installed optional integrations;
 <li>MCP accepts <code>&lt;3</code> after migration of server, JSON-RPC and context handling;
   OpenAI accepts <code>&lt;4</code> with 2.46.0 minimum and 3.18.0 latest coverage.
   No new upper major bound is implied for Faker, Pydantic, PyYAML,
-  PyArrow, sqlglot, or Trino until minimum/latest matrix evidence justifies it.</li>
+  PyArrow, sqlglot, or Requests until minimum/latest matrix evidence justifies it.</li>
+<li>Trino temporarily accepts <code>&gt;=0.330.0,&lt;0.336.0</code>. The reviewed 0.335.0 client
+  uses Python standard-library <code>json</code>, avoiding the <code>orjson</code> dependency affected
+  by four security alerts. Trino 0.336.0 and later remain unsupported until that
+  dependency remediation and compatibility review are complete. Direct
+  <code>requests&gt;=2.32.4</code> in the <code>trino</code> and <code>all</code> extras preserves the HTTP transport
+  security floor while the client is capped; the lock retains Requests 2.34.2.
+  Spooling-capable clients negotiate uncompressed <code>json</code> results to avoid the
+  older client's shared non-thread-safe Zstandard decoder. Pre-spooling clients
+  receive no unsupported encoding option; the existing query concurrency and
+  resource budgets are retained. This does not certify malicious backend
+  protocol handling or a hard wire/memory bound.</li>
 <li>GigaChat accepts <code>&gt;=0.2.3,&lt;0.2.5</code> after offline SDK contract checks for 0.2.4.
   Its SDK changed the chat API between 0.2.1 and 0.2.3; the 0.2.3 minimum
   remains, and each later release needs a compatibility review.</li>
@@ -509,7 +525,12 @@ hashed dependency evidence in a generated manifest.</p>
 <td>Exact-count equivalence, private temporary files, deadlines and missing-extra checks cover the native handoff.</td>
 </tr>
 <tr>
-<td>Faker, Pydantic, PyYAML, PyArrow, sqlglot, Trino, Psycopg</td>
+<td>Trino</td>
+<td>Temporarily accept <code>&gt;=0.330.0,&lt;0.336.0</code></td>
+<td>Reviewed 0.335.0 uses standard-library <code>json</code>; the cap avoids four <code>orjson</code> security alerts while retaining the direct Requests security floor. Later clients require remediation and compatibility review.</td>
+</tr>
+<tr>
+<td>Faker, Pydantic, PyYAML, PyArrow, sqlglot, Requests, Psycopg</td>
 <td>Add no upper bound</td>
 <td>The minimum/latest profiles prove the documented candidates, but do not prove that a future major is incompatible.</td>
 </tr>
@@ -576,8 +597,8 @@ growth:</p>
 same count. <code>PyArrow</code> is the largest optional wheel. Install <code>profiling</code> only
 when the bounded DuckDB distinct backend is needed; it is not required by
 parallel generation or streaming CSV export. Install the
-<a href="../../1.8.1-release-status/">stable release</a> with
-<code>pip install 'agent-paranoid-android[profiling]==1.8.1'</code>; the published 1.7.1
+<a href="../../1.8.2-release-status/">stable release</a> after publication is verified with
+<code>pip install 'agent-paranoid-android[profiling]==1.8.2'</code>; the published 1.7.1
 wheel does not include it. The released <code>parquet</code> extra remains available
 independently.</p>
 <p>Python 3.15 compatibility evidence is recorded in the <code>python-315-support</code>
@@ -623,7 +644,6 @@ Python 3.15 without the removed <code>sre_constants</code> module.</p>
     <script>var base_url = "../..";</script>
     <script src="../../js/theme_extra.js"></script>
     <script src="../../js/theme.js"></script>
-      <script src="../../js/print-site.js"></script>
       <script src="../../search/main.js"></script>
     <script>
         jQuery(function () {

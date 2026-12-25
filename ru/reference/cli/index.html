@@ -191,9 +191,9 @@
 <div lang="ru">
 
 <aside class="documentation-identity" aria-label="Documentation version">
-  <strong>Maintained stable guidance</strong> · Package 1.8.1
-  <br>Package source 4f3663ce2f6442def57f47185ed47c48cb545af8
-  <br>Documentation 13bafa3125aee338d7444124a23d297ea7bebbbe
+  <strong>Maintained stable guidance</strong> · Package 1.8.2
+  <br>Package source 8b3c5b8dfbf9ce3267d7b762fd31943dc865f694
+  <br>Documentation e6269d2370385525aa1d23bf64271b4e93e67e9c
   <br><a href="../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Скачать</a>
 </aside>
 
@@ -206,6 +206,17 @@
 test-data-agent --help
 </code></pre>
 <p>Для конкретной команды используйте test-data-agent COMMAND --help. Вызов без команды показывает доступные операции и безопасные начальные действия, затем возвращает 0.</p>
+<p>Изменение в разработке, ещё не выпущено: команды сохранения профиля,
+вывода спецификации, отчёта о связях и экспорта PostgreSQL SQL передают
+<code>--overwrite</code> до атомарной записи. Без этого флага сохраняется файл другого
+процесса, появившийся после предварительной проверки или непосредственно при
+установке результата. Явное разрешение сохраняет прежнюю замену файла.
+Исправление не меняет уже установленные выпуски и не разрешает заменять входы.</p>
+<p>Изменение в разработке, ещё не выпущено: <code>validate --output</code> отклоняет путь,
+совпадающий со спецификацией, внешними бизнес-правилами или существующей записью
+каталога набора, включая жёсткие ссылки, даже с <code>--overwrite</code>. Выбирайте отдельный
+путь отчёта. Явная перезапись независимого внешнего отчёта и создание нового
+отчёта внутри обычного набора сохраняются вместе с дедлайном и атомарной записью.</p>
 <h2 id="_1">Генерация и проверка<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -263,9 +274,9 @@ test-data-agent --help
 </tr>
 </tbody>
 </table>
-<p>Стабильная 1.8.1 предоставляет <code>generate --stream-csv [--workers 1..4]</code> и
+<p>Стабильная 1.8.2 предоставляет <code>generate --stream-csv [--workers 1..4]</code> и
 <code>doctor --require-extra profiling</code>. Эти опции отсутствуют
-в стабильной 1.7.1. См. <a href="../../../1.8.1-release-status/">статус выпуска</a> и
+в стабильной 1.7.1. См. <a href="../../../1.8.2-release-status/">статус выпуска</a> и
 <a href="../../../how-to/parallel-generation/">ограничения потокового CSV — English</a>.</p>
 <h2 id="_2">Базы данных<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <table>
@@ -382,7 +393,6 @@ test-data-agent --help
     <script>var base_url = "../../..";</script>
     <script src="../../../js/theme_extra.js"></script>
     <script src="../../../js/theme.js"></script>
-      <script src="../../../js/print-site.js"></script>
       <script src="../../../search/main.js"></script>
     <script>
         jQuery(function () {

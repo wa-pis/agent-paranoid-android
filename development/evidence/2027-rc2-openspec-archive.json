@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "archive_date": "2026-12-25",
+  "timezone": "UTC",
+  "source_commit": "800758d7d62545cc24c20f5170c2f96fca4ef05d",
+  "source_tree": "2213c5ac308a269fe103eefbbb5ac15af21f627d",
+  "accepted_candidate": {
+    "tag": "v1.8.2rc2",
+    "tag_object": "7fe612e0df943c02ee45d75f9daee66b34fdd8c9",
+    "commit": "aa0691fa998fb79bd0259e88adc72fef10acff44",
+    "tree": "f99b7da6dec118f1d5a2b91dcaef1c48527e2eae",
+    "evidence": "docs/release-evidence-1.8.2rc2.md"
+  },
+  "files": [
+    {
+      "previous_path": "openspec/changes/feedback-release-1-8-2rc2/.openspec.yaml",
+      "archive_path": "openspec/changes/archive/2026-12-25-feedback-release-1-8-2rc2/.openspec.yaml",
+      "sha256": "27c495c06f89621ef803840854a969d52ee239bcdef795a908dc8d236fc0df07",
+      "mode": "0o644"
+    },
+    {
+      "previous_path": "openspec/changes/feedback-release-1-8-2rc2/proposal.md",
+      "archive_path": "openspec/changes/archive/2026-12-25-feedback-release-1-8-2rc2/proposal.md",
+      "sha256": "05e69a8c4c2ac592b55d98be8f1b7d5f1b6168d2267a05f5ff7c96fe8f765efa",
+      "mode": "0o644"
+    },
+    {
+      "previous_path": "openspec/changes/feedback-release-1-8-2rc2/tasks.md",
+      "archive_path": "openspec/changes/archive/2026-12-25-feedback-release-1-8-2rc2/tasks.md",
+      "sha256": "99edf8f90d5a7a673289efbe0866c3ce921c2c1dfcb11cebcb4b6fa33b566c59",
+      "mode": "0o644"
+    },
+    {
+      "previous_path": "openspec/changes/fix-transformation-root-option-diagnostics/.openspec.yaml",
+      "archive_path": "openspec/changes/archive/2026-12-25-fix-transformation-root-option-diagnostics/.openspec.yaml",
+      "sha256": "08ea612902bd6404a6e0ac384c772ccd0fa9384b84759a9976f206791ea5b998",
+      "mode": "0o644"
+    },
+    {
+      "previous_path": "openspec/changes/fix-transformation-root-option-diagnostics/proposal.md",
+      "archive_path": "openspec/changes/archive/2026-12-25-fix-transformation-root-option-diagnostics/proposal.md",
+      "sha256": "7c530b88c735c1552cbd8f30b64c32d5ddae59167f835624defdd8b29e8a80c3",
+      "mode": "0o644"
+    },
+    {
+      "previous_path": "openspec/changes/fix-transformation-root-option-diagnostics/specs/selective-source-transformation/spec.md",
+      "archive_path": "openspec/changes/archive/2026-12-25-fix-transformation-root-option-diagnostics/specs/selective-source-transformation/spec.md",
+      "sha256": "e3425cfbf92650c7c89338980ff0718deeacd5db8967bab5722a57b7e5342d68",
+      "mode": "0o644"
+    },
+    {
+      "previous_path": "openspec/changes/fix-transformation-root-option-diagnostics/tasks.md",
+      "archive_path": "openspec/changes/archive/2026-12-25-fix-transformation-root-option-diagnostics/tasks.md",
+      "sha256": "238631b7ba8c870eab24fde04b2c53905527206b2503a1e654f9aad7ee21730a",
+      "mode": "0o644"
+    },
+    {
+      "previous_path": "openspec/changes/preserve-cli-artifact-no-overwrite/design.md",
+      "archive_path": "openspec/changes/archive/2026-12-25-preserve-cli-artifact-no-overwrite/design.md",
+      "sha256": "20e623230a12d58d9435d0e3336964ec36c8b33344f75dcb0dc7511e3cadd756",
+      "mode": "0o644"
+    },
+    {
+      "previous_path": "openspec/changes/preserve-cli-artifact-no-overwrite/proposal.md",
+      "archive_path": "openspec/changes/archive/2026-12-25-preserve-cli-artifact-no-overwrite/proposal.md",
+      "sha256": "950d22381221a6f6d59b7c8d95d79649cd9c0cd30923422998d907e616aeacd5",
+      "mode": "0o644"
+    },
+    {
+      "previous_path": "openspec/changes/preserve-cli-artifact-no-overwrite/specs/artifact-contract/spec.md",
+      "archive_path": "openspec/changes/archive/2026-12-25-preserve-cli-artifact-no-overwrite/specs/artifact-contract/spec.md",
+      "sha256": "04b3b7768e6c1ef448a9d7d3b6ede894b4d59848eff8f4788d17dfb0e29d6d67",
+      "mode": "0o644"
+    },
+    {
+      "previous_path": "openspec/changes/preserve-cli-artifact-no-overwrite/tasks.md",
+      "archive_path": "openspec/changes/archive/2026-12-25-preserve-cli-artifact-no-overwrite/tasks.md",
+      "sha256": "1abb7013ae5889d68bb0b8fb60dd24d13c03d570bf63b806a8ca1167122a78c4",
+      "mode": "0o644"
+    },
+    {
+      "previous_path": "openspec/changes/preserve-cli-artifact-no-overwrite/verification.md",
+      "archive_path": "openspec/changes/archive/2026-12-25-preserve-cli-artifact-no-overwrite/verification.md",
+      "sha256": "17fcc91a13e545b709841c613c763161566b33797f330bc7204e2a2c7afd14af",
+      "mode": "0o644"
+    }
+  ],
+  "integrated_requirements": [
+    {
+      "operation": "add",
+      "requirement": "Value-free malformed root-flag diagnostics",
+      "requirement_count": 1,
+      "scenario_count": 3,
+      "archive_path": "openspec/changes/archive/2026-12-25-fix-transformation-root-option-diagnostics/specs/selective-source-transformation/spec.md",
+      "baseline_path": "openspec/specs/selective-source-transformation/spec.md",
+      "body_sha256": "a5c17d1fe6e01841418dcf94ec039920123725f44485fd348c0bdad2d454b397",
+      "source_baseline_sha256": "b777390632f41ce5f663e4766e339abce05bf3764f3398f4870e52a0c678a17f",
+      "archive_baseline_sha256": "f8b20a4aa16c48ddc42c1b5055a21acb25c144588d909208e8a66d5bcc7a1c84",
+      "source_baseline_retained_as_exact_prefix": true,
+      "integrated_body_occurrences": 1
+    },
+    {
+      "operation": "add",
+      "requirement": "Standalone CLI Artifact Publication Retains Explicit Overwrite Permission",
+      "requirement_count": 1,
+      "scenario_count": 5,
+      "archive_path": "openspec/changes/archive/2026-12-25-preserve-cli-artifact-no-overwrite/specs/artifact-contract/spec.md",
+      "baseline_path": "openspec/specs/artifact-contract/spec.md",
+      "body_sha256": "41567b8cb3571878fb91c3743d6badf98aee730dd6616e18fa72c87e431187bd",
+      "source_baseline_sha256": "5e30a7ae21ce2038a5acbc215251c6732d3b50cef5bc0b729e4d717f0c8572c1",
+      "archive_baseline_sha256": "0a44cc02bf0fca6332c07dd15fadd651ffb78bf199d235c34c559dc0273b6250",
+      "source_baseline_retained_as_exact_prefix": true,
+      "integrated_body_occurrences": 1
+    }
+  ],
+  "metadata_only_archive": {
+    "change": "feedback-release-1-8-2rc2",
+    "skip_specs_declared": true,
+    "capability_delta": false,
+    "completed_tasks": 9
+  },
+  "unchanged_payload_groups": {
+    "previous_archives": {
+      "file_count": 704,
+      "path_hash_manifest_sha256": "441b51aad95db985122dfb67c9ebec404f5338feac00b2b1f89bbb91af0076eb"
+    },
+    "runtime": {
+      "file_count": 180,
+      "path_hash_manifest_sha256": "9824890f818ac8df997279136b2557ccf87ee8629f71ac54518d84e4ce48f3fd"
+    },
+    "patches": {
+      "file_count": 21,
+      "path_hash_manifest_sha256": "60c6a567452bb251eb0fba5a1473314a65131d2c29e747c17db3004c73c8ddea"
+    },
+    "other_baselines": {
+      "file_count": 25,
+      "path_hash_manifest_sha256": "aa3d07db407d861616f5ecd6a40c915ee1c0c41e8f4aa91f4b142c459aeef700"
+    },
+    "version_lock_build": {
+      "file_count": 24,
+      "path_hash_manifest_sha256": "bb48d77855d938e36b5d03855dd984d7a711e7963dddd6fe8df2e45662bdde6a"
+    }
+  },
+  "payload_group_hash_format": "SHA-256 of sorted UTF-8 path + NUL + file SHA-256 + newline entries",
+  "active_inventory": {
+    "before": 8,
+    "after": 5,
+    "removed": [
+      "feedback-release-1-8-2rc2",
+      "fix-transformation-root-option-diagnostics",
+      "preserve-cli-artifact-no-overwrite"
+    ],
+    "other_rows_unchanged": true
+  },
+  "delivery": [
+    {
+      "pr": 801,
+      "head": "3d81ec84d754ef63a26b7d061aef80d87fa2f0b7",
+      "merge": "acc79aac5370c557ab801fd1f3cbbc53798a6444",
+      "scope": "Standalone CLI overwrite delivery; independent composition acceptance is bound to RC2, not invented as a final-head review of PR801."
+    },
+    {
+      "pr": 806,
+      "head": "c3837ff77a244580b5e048909d793021d618da06",
+      "merge": "aa0691fa998fb79bd0259e88adc72fef10acff44",
+      "scope": "Reviewed RC2 source including diagnostic correction; signed acceptance and artifact verification recorded separately."
+    },
+    {
+      "pr": 808,
+      "head": "53e06d1ef847575787aea84b3ee1b409a72ab69f",
+      "merge": "800758d7d62545cc24c20f5170c2f96fca4ef05d",
+      "scope": "Release bookkeeping and separately verified public candidate documentation; stable/default remains 1.8.1."
+    }
+  ],
+  "review_and_delivery_evidence": "docs/development/rc2-openspec-archive-review.md",
+  "retained_limits": [
+    "Original unchecked delivery task and historical verification checkpoint remain unchanged; separate disposition closes confirmed delivery/baseline reconciliation.",
+    "Named standalone CLI commands retain explicit overwrite permission and helper defaults; no universal filesystem/input immutability claim.",
+    "Historical input/report alias observation is resolved by separately archived PR804; earlier evidence is not rewritten.",
+    "Five active external/human/pilot evidence proposals remain open; technical AI reviews do not satisfy human review.",
+    "No runtime, source access, dataset approval, activation, dependency, build, workflow, version or release publication change."
+  ],
+  "archival_scope": "Local pre-commit reconciliation and stable release planning only; not final stable acceptance or publication.",
+  "archival_checks": {
+    "focused_tests_passed": 225,
+    "independent_runtime_regressions_passed": 140,
+    "focused_command": "PYTHONPATH=src .venv/bin/python -m pytest -q tests/test_documentation.py tests/test_openspec_inventory.py tests/test_cli_parser_contract.py tests/test_cli_artifact_no_overwrite.py tests/test_cli_artifact_helper_compatibility.py tests/test_activation_patches.py",
+    "original_files_byte_and_mode_identical": 12,
+    "complete_requirement_bodies_identical": 2,
+    "integrated_scenarios": 8,
+    "documentation_test_change": "Only removes the three archived names from the existing declarative active-ID inventory expectation; final promotion review must classify this specific hunk under the existing contract.",
+    "documentation_inventory_final_tests_passed": 85,
+    "strict_openspec_items_passed": 33,
+    "strict_openspec_items_failed": 0,
+    "strict_mkdocs": "passed",
+    "git_diff_check": "passed",
+    "final_independent_review": {
+      "reviewer_type": "Independent technical AI",
+      "scope": "Complete local uncommitted metadata diff, including new documents, archive dispositions, manifest and stable plan; second read-only audit of stable plan.",
+      "actionable_findings": 0,
+      "original_payload_and_inventory_invariants_reproduced": true,
+      "retained_payload_group_entries": 954,
+      "retained_payload_distinct_paths": 942,
+      "limits": "Local metadata review only, not future stable exact-SHA/artifact acceptance. Three-ID documentation inventory hunk classification remains a future promotion review gate."
+    }
+  }
+}

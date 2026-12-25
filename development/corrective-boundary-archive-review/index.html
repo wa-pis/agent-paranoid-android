@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wa-pis.github.io/agent-paranoid-android/development/corrective-boundary-archive-review/" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>Corrective changes: merged baseline and archival review - Agent Paranoid Android</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link href="../../css/print-site.css" rel="stylesheet" />
+        <link href="../../css/print-site-readthedocs.css" rel="stylesheet" />
+        <link href="../../stylesheets/handbook.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Corrective changes: merged baseline and archival review";
+        var mkdocs_page_input_path = "development/corrective-boundary-archive-review.md";
+        var mkdocs_page_url = "/agent-paranoid-android/development/corrective-boundary-archive-review/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+ 
+
+
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+
+          <a href="../.." class="icon icon-home"> Agent Paranoid Android
+        </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<div lang="en">
+
+  
+    
+
+<p class="caption"><span class="caption-text">Start Here</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../..">Overview</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/installation/">Installation</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/first-csv/">First CSV Dataset</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/related-tables/">Related Tables</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/review-output/">Review The Output</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">How-To Guides</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/business-rules/">Add Business Rules</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/postgresql/">Profile PostgreSQL</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/trino/">Profile Through Trino</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/transformation/">Transform Local Data</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/dataset-capacity/">Forecast And Scale Datasets</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/parallel-generation/">Parallel And Streaming CSV</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Integrations</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/mcp/">Connect An MCP Client</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../ai_integration/">Connect An AI Client</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../operations/containers/">Containers</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Reference</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../reference/">Reference Index</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../concepts/choosing-an-approach/">Choose An Approach</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../concepts/profiles-and-specs/">Profiles And Specs</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../concepts/safety-model/">Safety Model</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Help</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../operations/troubleshooting/">Troubleshooting</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../known-issues/">Known Issues</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Documentation</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../downloads/">Downloads</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../versions/">Versions</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../roadmap/">Roadmap</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<ul>
+  <li class="toctree-l1">
+    <a class="reference internal" href="../../history/">History And Maintenance</a>
+  </li>
+</ul>
+
+  
+
+  
+    
+  
+
+</div>
+
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+<i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+<a href="../..">Agent Paranoid Android</a>
+
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Corrective changes: merged baseline and archival review</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/wa-pis/agent-paranoid-android/edit/main/docs/development/corrective-boundary-archive-review.md">Edit on wa-pis/agent-paranoid-android</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+
+
+
+
+<nav class="language-switch" aria-label="Language / Язык">
+  
+    <strong lang="en" aria-current="true">English</strong> ·
+    <a href="../../ru/" hreflang="ru" lang="ru">Русский (главная)</a>
+  
+</nav>
+
+<div lang="en">
+
+<aside class="documentation-identity" aria-label="Documentation version">
+  <strong>Maintained stable guidance</strong> · Package 1.8.2
+  <br>Package source 8b3c5b8dfbf9ce3267d7b762fd31943dc865f694
+  <br>Documentation e6269d2370385525aa1d23bf64271b4e93e67e9c
+  <br><a href="../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
+</aside>
+
+
+
+                <h1 id="corrective-changes-merged-baseline-and-archival-review">Corrective changes: merged baseline and archival review<a class="headerlink" href="#corrective-changes-merged-baseline-and-archival-review" title="Permanent link">&para;</a></h1>
+<p>Date: 2026-12-15 (Europe/Samara). Fetched development source:
+<code>6b20ab6c1efe5fac495e15262673e87275086e1b</code>. The feature branch began at that
+source with no ahead/behind divergence, then retained the separately reviewed
+local shrink patch. This reconciliation records three completed corrections;
+it does not approve the current local refactor or authorize its delivery.</p>
+<h2 id="complete-baseline-coverage">Complete baseline coverage<a class="headerlink" href="#complete-baseline-coverage" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Archived change</th>
+<th>Complete baseline coverage</th>
+<th>Independently reviewed delivery and ordinary merge</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>2026-12-15-rollback-scalable-publication</code></td>
+<td><code>dataset-capacity</code>: Failed scalable publication cleanup, one requirement and four scenarios</td>
+<td><a href="https://github.com/wa-pis/agent-paranoid-android/pull/753">PR #753</a>, head <code>4b9e52d95e190f25ad03d608408f6660bed1db08</code>, merge <code>6ae04cd7b86c9a2595797cd59f15a32797e8134d</code></td>
+</tr>
+<tr>
+<td><code>2026-12-15-redact-abbreviated-transformation-flags</code></td>
+<td><code>selective-source-transformation</code>: Value-free transformation runtime-flag diagnostics, one requirement and four scenarios</td>
+<td><a href="https://github.com/wa-pis/agent-paranoid-android/pull/754">PR #754</a>, head <code>a2e87a01ddd6ae44648e4e5066a571e2f85338ad</code>, merge <code>36f6d7b6e2343271a63f85d73cebadf042293bac</code></td>
+</tr>
+<tr>
+<td><code>2026-12-15-reject-aliased-relational-key-cells</code></td>
+<td><code>synthetic-generation</code>: Relational scenario projected key-cell identity, one requirement and five scenarios</td>
+<td><a href="https://github.com/wa-pis/agent-paranoid-android/pull/755">PR #755</a>, head <code>adddcf110005965fb0f833e71bf5316f09a273ad</code>, merge <code>6b20ab6c1efe5fac495e15262673e87275086e1b</code></td>
+</tr>
+</tbody>
+</table>
+<p>The complete delta bodies already occur byte-for-byte in their canonical
+baselines: three requirements and thirteen scenarios. Baseline specification
+files need no amendment. Local Git objects confirm each merged tree equals
+its reviewed delivery tree; GitHub confirms the exact merged head/merge IDs.</p>
+<h2 id="reviewed-delivery-evidence">Reviewed delivery evidence<a class="headerlink" href="#reviewed-delivery-evidence" title="Permanent link">&para;</a></h2>
+<p>Each PR records independent read-only AI technical/safety review of its exact
+complete integration head with no findings, and final remote CI with
+<strong>51 successful checks and five conditional skips</strong>. This is AI technical
+review, not human acceptance. The successful exact-head workflows are linked
+from the PRs:</p>
+<ul>
+<li>
+<h1 id="753-ci">753: <a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/49514326643">CI</a>,<a class="headerlink" href="#753-ci" title="Permanent link">&para;</a></h1>
+<a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/49514326484">Documentation</a>,
+  <a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/49514326645">Containers</a>,
+  <a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/49514326632">Security</a>.</li>
+<li>
+<h1 id="754-ci">754: <a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/49533272586">CI</a>,<a class="headerlink" href="#754-ci" title="Permanent link">&para;</a></h1>
+<a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/49533272554">Documentation</a>,
+  <a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/49533272530">Containers</a>,
+  <a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/49533272465">Security</a>.</li>
+<li>
+<h1 id="755-ci">755: <a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/49544195067">CI</a>,<a class="headerlink" href="#755-ci" title="Permanent link">&para;</a></h1>
+<a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/49544194864">Documentation</a>,
+  <a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/49544195010">Containers</a>,
+  <a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/49544194714">Security</a>.</li>
+</ul>
+<p>The respective exact-head focused checks were 112, 135 and 166. Independent
+review additionally exercised the new publication cleanup and key-cell guards
+with in-memory mutations, and complete CLI/activation composition for #754
+and #755. Their finite evidence and limits remain recorded in those PRs.
+Conditional privileged publication/signing checks and Scorecard execution are
+not claimed as performed. Historical full-suite counts and rejected first
+runs remain bound to their original source revisions; they are not relabelled
+as checks of a newer snapshot.</p>
+<h2 id="archival-integrity-and-current-work">Archival integrity and current work<a class="headerlink" href="#archival-integrity-and-current-work" title="Permanent link">&para;</a></h2>
+<p>All nine original proposal, tasks and delta files move to dated archives
+without changing bytes. The <a href="../evidence/2027-corrective-archive-bytes.json">source-bound manifest</a>
+records their immutable source and SHA-256 values, plus all fourteen retained
+historical/test-only activation patch files. The existing complete composition
+tests exercise thirteen patches, retaining CLI inventory correction first and
+runtime-flag correction last among the two CLI overlays.</p>
+<p>Each archive has a separate <code>disposition.md</code>. The original unchecked final
+delivery/review tasks describe a historical checkpoint; the confirmed merged
+review/CI evidence satisfies those scoped technical conditions. Closure is
+recorded in the disposition rather than by editing historical task evidence.
+The current inventory is regenerated from the actual remaining active set;
+historical inventories and source-bound investigation content are retained.</p>
+<p>At the archival reconciliation checkpoint, application preparation and the
+later transformation decomposition remained active under their own tasks;
+decomposition was then scope/design only, with implementation, characterization,
+independent review and delivery still open. Subsequent local work completed the
+implementation and technical checks recorded in the
+<a href="../transformation-execution-refactor-plan/">decomposition plan</a>, followed by the
+separate final-validation budget correction recorded in the
+<a href="../roadmap-2027-debt-review/#2026-12-15-local-correction-of-final-validation-budget-delegation">debt review</a>.
+All three current changes retain their remote-CI/reviewed-delivery gate. No
+transformation execution extension or activation follows from this archive.</p>
+<p>Human security review, participant pilots, historical Trino configuration and
+external-profile provenance remain open in their existing changes. Resolver
+and session-budget-factory ownership remain closed as recorded in the earlier
+<a href="../session-boundary-archive-review/">session reconciliation</a>. Broader adapter
+and performance investigations remain separate. This archival/guard step changes
+no runtime policy, public contract, dependency, budget, source authority,
+approval, registration, activation, version or release. Local changes are not
+committed, pushed or delivered by this reconciliation.</p>
+<h2 id="existing-ownership-guards">Existing ownership guards<a class="headerlink" href="#existing-ownership-guards" title="Permanent link">&para;</a></h2>
+<p>The architecture gate now also checks <code>postgres_config</code>, private <code>_jdbc</code>,
+<code>sql_query_source</code> and <code>sql_query_profiling</code> for reverse CLI/MCP imports. It
+fixes the existing single owners of <code>authorize_query_source</code> and
+<code>profile_validated_query</code> without moving either implementation. These modules
+remain internal owners, not new public imports. Named-module cycle checks
+remain narrower than whole-package import-execution proof; deferred cycles
+alone do not establish a runtime failure.</p>
+<h2 id="local-reconciliation-checks">Local reconciliation checks<a class="headerlink" href="#local-reconciliation-checks" title="Permanent link">&para;</a></h2>
+<p>The focused archival/inventory, architecture, public-contract and complete
+activation-composition checks passed <strong>59 tests</strong> with warnings treated as
+errors. In-memory mutation probes separately confirmed all four new reverse
+CLI/MCP import guards and both SQL-policy owner guards reject violations;
+their six unchanged controls passed. Ruff on the changed tests, Git whitespace
+checks and all <strong>35</strong> strict active/baseline OpenSpec validations passed.
+All nine archived originals and fourteen retained patch files were compared
+directly with the immutable source commit as well as their recorded hashes.</p>
+<p>These are local reconciliation checks. The complete current refactor's full
+suite, release/documentation checks and independent final-snapshot review are
+separate evidence; earlier implementation CI does not approve the current
+uncommitted tree. No live database/provider or real-data approval was used.</p>
+              
+</div>
+
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/wa-pis/agent-paranoid-android" class="fa fa-code-fork" style="color: #fcfcfc"> wa-pis/agent-paranoid-android</a>
+        </span>
+    
+    
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

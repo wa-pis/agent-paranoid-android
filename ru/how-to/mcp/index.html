@@ -225,9 +225,9 @@
 <div lang="ru">
 
 <aside class="documentation-identity" aria-label="Documentation version">
-  <strong>Maintained stable guidance</strong> · Package 1.8.1
-  <br>Package source 4f3663ce2f6442def57f47185ed47c48cb545af8
-  <br>Documentation 13bafa3125aee338d7444124a23d297ea7bebbbe
+  <strong>Maintained stable guidance</strong> · Package 1.8.2
+  <br>Package source 8b3c5b8dfbf9ce3267d7b762fd31943dc865f694
+  <br>Documentation e6269d2370385525aa1d23bf64271b4e93e67e9c
   <br><a href="../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Скачать</a>
 </aside>
 
@@ -235,7 +235,9 @@
 
                 <h1 id="mcp-">Подключить MCP-клиент<a class="headerlink" href="#mcp-" title="Permanent link">&para;</a></h1>
 <p><a href="../../../how-to/mcp/">English</a> · Русский</p>
-<p>Ниже описаны возможности стабильной 1.8.1. Локальное подтверждение preservation
+<p>Ниже описаны возможности стабильной 1.8.2. Перед установкой проверьте
+<a href="../../../1.8.2-release-status/">статус выпуска</a>.
+Локальное подтверждение preservation
 выдаётся отдельно через CLI; MCP не может его выдать.</p>
 <p>Для подключения Trino по логину и паролю используйте
 <a href="../trino/#trino-mcp-basic">готовый пример настройки MCP</a>.</p>
@@ -321,8 +323,8 @@
 <p>Trino <strong>default aggregate-only</strong> инструменты возвращают метаданные без исходных литералов. Отдельный <strong>explicit opt-in</strong> <code>run_safe_select</code> включается через <code>TRINO_ENABLE_SAFE_SELECT</code>; он маскирует строки, но может сохранять нечувствительные нестроковые значения источника. Такой результат не является анонимным или source-free; его нельзя передавать LLM или использовать как сгенерированные данные. Не включайте этот инструмент для описанного workflow.</p>
 <p>Generator ограничивает пути workspace, но это не sandbox процесса. Используйте отдельного системного пользователя/контейнер для недоверенных клиентов. Значения по умолчанию: frame 1 MiB, response 4 MiB, 32 active requests; Trino дополнительно ограничивает работу и параллельность. См. <a href="./">границы MCP</a> и <a href="../../../operations/audit-logging/">аудит</a>.</p>
 <h3 id="local-parquet-profiles">Профиль локального Parquet<a class="headerlink" href="#local-parquet-profiles" title="Permanent link">&para;</a></h3>
-<p><code>profile_parquet</code> доступен с версии 1.7.0 и сохраняется в стабильной 1.8.1.
-Установите <code>agent-paranoid-android[mcp,parquet]==1.8.1</code> в окружение сервера. Поместите один Parquet
+<p><code>profile_parquet</code> доступен с версии 1.7.0 и сохраняется в стабильной 1.8.2.
+Установите <code>agent-paranoid-android[mcp,parquet]==1.8.2</code> в окружение сервера. Поместите один Parquet
 в рабочую папку и передайте <code>{"input_path":"customers.parquet","output_path":"reports/customers.json"}</code>.
 Если не передать <code>table_name</code>, используется имя входного файла без расширения.</p>
 <p>Новый JSON содержит только метаданные профиля; ответ содержит относительный
@@ -380,7 +382,6 @@
     <script>var base_url = "../../..";</script>
     <script src="../../../js/theme_extra.js"></script>
     <script src="../../../js/theme.js"></script>
-      <script src="../../../js/print-site.js"></script>
       <script src="../../../search/main.js"></script>
     <script>
         jQuery(function () {
