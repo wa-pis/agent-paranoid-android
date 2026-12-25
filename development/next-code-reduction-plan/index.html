@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wa-pis.github.io/agent-paranoid-android/development/next-code-reduction-plan/" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>Следующее ограниченное сокращение: общий CLI-вызов в тестах business rules - Agent Paranoid Android</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link href="../../css/print-site.css" rel="stylesheet" />
+        <link href="../../css/print-site-readthedocs.css" rel="stylesheet" />
+        <link href="../../stylesheets/handbook.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "\u0421\u043b\u0435\u0434\u0443\u044e\u0449\u0435\u0435 \u043e\u0433\u0440\u0430\u043d\u0438\u0447\u0435\u043d\u043d\u043e\u0435 \u0441\u043e\u043a\u0440\u0430\u0449\u0435\u043d\u0438\u0435: \u043e\u0431\u0449\u0438\u0439 CLI-\u0432\u044b\u0437\u043e\u0432 \u0432 \u0442\u0435\u0441\u0442\u0430\u0445 business rules";
+        var mkdocs_page_input_path = "development/next-code-reduction-plan.md";
+        var mkdocs_page_url = "/agent-paranoid-android/development/next-code-reduction-plan/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+ 
+
+
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+
+          <a href="../.." class="icon icon-home"> Agent Paranoid Android
+        </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<div lang="en">
+
+  
+    
+
+<p class="caption"><span class="caption-text">Start Here</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../..">Overview</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/installation/">Installation</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/first-csv/">First CSV Dataset</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/related-tables/">Related Tables</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/review-output/">Review The Output</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">How-To Guides</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/business-rules/">Add Business Rules</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/postgresql/">Profile PostgreSQL</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/trino/">Profile Through Trino</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/transformation/">Transform Local Data</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/dataset-capacity/">Forecast And Scale Datasets</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/parallel-generation/">Parallel And Streaming CSV</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Integrations</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/mcp/">Connect An MCP Client</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../ai_integration/">Connect An AI Client</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../operations/containers/">Containers</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Reference</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../reference/">Reference Index</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../concepts/choosing-an-approach/">Choose An Approach</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../concepts/profiles-and-specs/">Profiles And Specs</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../concepts/safety-model/">Safety Model</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Help</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../operations/troubleshooting/">Troubleshooting</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../known-issues/">Known Issues</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Documentation</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../downloads/">Downloads</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../versions/">Versions</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../roadmap/">Roadmap</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<ul>
+  <li class="toctree-l1">
+    <a class="reference internal" href="../../history/">History And Maintenance</a>
+  </li>
+</ul>
+
+  
+
+  
+    
+  
+
+</div>
+
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+<i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+<a href="../..">Agent Paranoid Android</a>
+
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Следующее ограниченное сокращение: общий CLI-вызов в тестах business rules</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/wa-pis/agent-paranoid-android/edit/main/docs/development/next-code-reduction-plan.md">Edit on wa-pis/agent-paranoid-android</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+
+
+
+
+<nav class="language-switch" aria-label="Language / Язык">
+  
+    <strong lang="en" aria-current="true">English</strong> ·
+    <a href="../../ru/" hreflang="ru" lang="ru">Русский (главная)</a>
+  
+</nav>
+
+<div lang="en">
+
+<aside class="documentation-identity" aria-label="Documentation version">
+  <strong>Maintained stable guidance</strong> · Package 1.8.2
+  <br>Package source 8b3c5b8dfbf9ce3267d7b762fd31943dc865f694
+  <br>Documentation 6ec9ddbf60aa9d226203f81d4cf243665301e787
+  <br><a href="../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
+</aside>
+
+
+
+                <h1 id="cli-business-rules">Следующее ограниченное сокращение: общий CLI-вызов в тестах business rules<a class="headerlink" href="#cli-business-rules" title="Permanent link">&para;</a></h1>
+<p>Статус: <strong>реализация готова, локальные проверки и независимое ревью пройдены</strong>.
+Выполнена одна задача: убраны три одинаковых блока вызова CLI
+в <code>tests/test_business_rules.py</code>.
+Сокращение относится к тестовому коду; размер рабочего кода приложения сохранится.
+Этап доставки: тест и обновлённый план фиксируются одним коммитом, ветка
+публикуется в draft PR, CI проверяется на опубликованном HEAD.</p>
+<p>База: заново разрешённый и полученный remote default <code>origin/main</code>,
+<code>99a7cb061db938e435f2a0b05a934f9413c29633</code>.
+Ветка плана — <code>codex/plan-next-codebase-reduction</code>, исходный HEAD равен базе,
+ahead/behind — 0/0; до создания документа рабочее дерево было чистым.
+Отдельный worktree сохраняет исходную пользовательскую рабочую копию.</p>
+<h2 id="_1">Конкретные удаляемые дубли<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p>Все номера строк относятся к этой базе. Три присваивания <code>exit_code = main(...)</code>
+заменяются короткими вызовами общего помощника:</p>
+<table>
+<thead>
+<tr>
+<th>Сценарий / функция</th>
+<th>Блок</th>
+<th style="text-align: right;">Строк</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Корректные правила и сохранение отчёта: <code>test_cli_writes_business_validation_report_for_csv_profile</code></td>
+<td>598–615</td>
+<td style="text-align: right;">18</td>
+</tr>
+<tr>
+<td>Неизвестная ссылка: <code>test_cli_rejects_business_rules_with_unknown_references</code></td>
+<td>637–654</td>
+<td style="text-align: right;">18</td>
+</tr>
+<tr>
+<td>Чувствительный литерал: <code>test_cli_rejects_sensitive_business_rule_literals</code></td>
+<td>673–690</td>
+<td style="text-align: right;">18</td>
+</tr>
+</tbody>
+</table>
+<p>Полный AST трёх вызовов совпадает: все 14 аргументов, их порядок и преобразования
+путей одинаковы. Общая команда — <code>generate-from-csv</code> с прежним fictional CSV,
+<code>--count 5 --mode valid --seed 9 --format json</code>, выходом и файлом правил.</p>
+<p>Добавить <strong>один</strong> частный помощник в этом же тестовом модуле:
+<code>_generate_csv_with_business_rules(output: Path, rules_path: Path) -&gt; int</code>.
+Он возвращает прежний <code>main(...)</code> с тем же развёрнутым списком аргументов.
+Каждый удалённый блок заменяется одним присваиванием результата помощника.
+<code>main</code> разрешается через прежнюю глобальную переменную модуля; функцию не
+кешировать в default-аргументе и не подменять через новую фикстуру.</p>
+<p>Все три исходных имени тестов, их YAML-строки, подготовка каталогов и восемь
+assertions сохраняются. У выбранных тестов нет capture/monkeypatch-фикстур.
+Новые модули, зависимости, conftest, постоянные snapshots и новые тесты не нужны.</p>
+<h2 id="_2">Измеренные «до» и целевые «после»<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<p>В этой таблице «после» — <strong>исходные пределы приёмки</strong>; фактический результат
+реализации приведён ниже отдельно.
+Физические строки включают комментарии и пустые строки; непустые считаются
+отдельно через <code>bool(line.strip())</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Метрика</th>
+<th style="text-align: right;">До, измерено</th>
+<th style="text-align: right;">После, цель</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tests/test_business_rules.py</code>, физические строки</td>
+<td style="text-align: right;">865</td>
+<td style="text-align: right;">≤837, минимум −28</td>
+</tr>
+<tr>
+<td>Тот же файл, непустые строки</td>
+<td style="text-align: right;">759</td>
+<td style="text-align: right;">728, −31</td>
+</tr>
+<tr>
+<td>Места задания выбранного CLI-вызова</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Тестовые функции / собранные pytest-случаи в модуле</td>
+<td style="text-align: right;">28 / 29</td>
+<td style="text-align: right;">28 / 29</td>
+</tr>
+<tr>
+<td>Проверки в выбранных трёх сценариях</td>
+<td style="text-align: right;">2 + 3 + 3</td>
+<td style="text-align: right;">2 + 3 + 3</td>
+</tr>
+<tr>
+<td>Частные помощники, добавленные этой задачей</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Python-файлы / физические строки под <code>tests/</code></td>
+<td style="text-align: right;">279 / 75 548</td>
+<td style="text-align: right;">279 / ≤75 520</td>
+</tr>
+<tr>
+<td>Python-файлы / физические строки под <code>src/test_data_agent/</code></td>
+<td style="text-align: right;">178 / 40 987</td>
+<td style="text-align: right;">178 / 40 987</td>
+</tr>
+<tr>
+<td>Сумма физических строк этих двух Python-деревьев</td>
+<td style="text-align: right;">116 535</td>
+<td style="text-align: right;">≤116 507</td>
+</tr>
+<tr>
+<td>Новые модули / runtime-зависимости / public exports</td>
+<td style="text-align: right;">0 / 0 / 0</td>
+<td style="text-align: right;">0 / 0 / 0</td>
+</tr>
+</tbody>
+</table>
+<p>Бюджет: удалить 54 строки, добавить 19 строк помощника (однострочная сигнатура
+и прежний 18-строчный вызов с <code>return</code>), один импорт <code>Path</code>, три присваивания и
+не более трёх разделительных строк. Итого <code>865 − 54 + 26 = 837</code>.
+Непустые: <code>759 − 54 + 19 + 1 + 3 = 728</code>.
+Аргументы не уплотнять в одну строку ради метрики. Документация, fixtures,
+окружения и отчёты не входят в эти Python-метрики; сам план добавляет Markdown.</p>
+<h2 id="_3">Последовательность реализации<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Зафиксировать исходные 29 pytest node IDs и три AST-вызова на базе выше.
+   Сохранить данные сравнения только во временной папке. Проверить прежние
+   YAML-входы и assertions, включая отсутствие output/report при двух отказах.</li>
+<li>Изменить только <code>tests/test_business_rules.py</code>: импорт <code>Path</code>, один помощник,
+   три замены. Сохранить полное оформление списка аргументов и существующие
+   границы трёх тестов; параметризация и объединение сценариев не требуются.</li>
+<li>Развернуть новые вызовы помощника при одноразовом AST-сравнении: тела всех
+   трёх тестов должны точно восстановиться. Проверить неизменность всех прочих
+   тестов, YAML-строк и исходных fixtures; не регенерировать ожидаемые данные.</li>
+<li>Сравнить collection до/после и выполнить весь модуль, а не только три случая:</li>
+</ol>
+<p><code>sh
+   python -m pytest tests/test_business_rules.py --collect-only -q
+   python -m pytest tests/test_business_rules.py -q
+   python -m ruff check tests/test_business_rules.py
+   git diff --check</code></p>
+<ol>
+<li>Повторить подсчёты тем же способом: <code>Path.read_text().splitlines()</code> для файла
+   и <code>rglob('*.py')</code> отдельно для <code>tests</code> и <code>src/test_data_agent</code>. Принять задачу
+   только при выполнении таблицы, сохранении всех 29 node IDs и успешных
+   проверках. Провести независимое ревью; завершить этот один участок.</li>
+</ol>
+<p>Рабочий генератор, privacy/approval, дедлайны, публикация файлов и публичные
+контракты сохраняют прежних владельцев. OpenSpec, roadmap, релизные записи,
+<code>src/</code>, CI и зависимости менять не требуется. Похожие блоки подготовки
+генерации в <code>io/workflows.py</code> оставлены вне задачи: seed, CSV-проверка повторного
+использования строк и порядок бюджетных проверок различаются, а новый общий
+типизированный слой съедает предполагаемую экономию.</p>
+<h2 id="_4">Проверено при подготовке<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<p>База и показатели измерены; совпадение трёх полных AST-вызовов и расчёт бюджета
+подтверждены отдельным проверяющим. Неизменённый модуль: <strong>29 passed in 0.67s</strong>;
+collection — 29 случаев. Импорт пакета проверен из <code>src/</code> нового worktree,
+использовано существующее окружение с закреплёнными зависимостями.
+Эти результаты проверяют исходную базу, а не будущую реализацию.
+На этапе подготовки был изменён только план; результаты реализации ниже.</p>
+<h2 id="_5">Фактический результат локальной реализации<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<p>Перед реализацией default branch снова разрешён как <code>main</code> и получен через
+<code>git fetch origin main</code>: база осталась <code>99a7cb061db938e435f2a0b05a934f9413c29633</code>,
+расхождение ветки плана с <code>origin/main</code> — 0/0. Существующий локальный план
+сохранён; исходная пользовательская рабочая копия не изменялась.</p>
+<p>В тестовом модуле добавлены импорт <code>Path</code> и один частный типизированный
+помощник с прежним списком аргументов. Три исходных присваивания заменены
+короткими вызовами. Diff Python-кода: <strong>25 добавленных / 54 удалённых строки</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Метрика</th>
+<th style="text-align: right;">До</th>
+<th style="text-align: right;">После</th>
+<th style="text-align: right;">Изменение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tests/test_business_rules.py</code>, физические строки</td>
+<td style="text-align: right;">865</td>
+<td style="text-align: right;">836</td>
+<td style="text-align: right;">−29</td>
+</tr>
+<tr>
+<td>Тот же файл, непустые строки</td>
+<td style="text-align: right;">759</td>
+<td style="text-align: right;">728</td>
+<td style="text-align: right;">−31</td>
+</tr>
+<tr>
+<td>Места задания выбранного CLI-вызова</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">−2</td>
+</tr>
+<tr>
+<td>Тестовые функции / pytest-случаи в модуле</td>
+<td style="text-align: right;">28 / 29</td>
+<td style="text-align: right;">28 / 29</td>
+<td style="text-align: right;">0 / 0</td>
+</tr>
+<tr>
+<td>Проверки в выбранных трёх сценариях</td>
+<td style="text-align: right;">2 + 3 + 3</td>
+<td style="text-align: right;">2 + 3 + 3</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Python-файлы / физические строки под <code>tests/</code></td>
+<td style="text-align: right;">279 / 75 548</td>
+<td style="text-align: right;">279 / 75 519</td>
+<td style="text-align: right;">0 / −29</td>
+</tr>
+<tr>
+<td>Python-файлы / физические строки под <code>src/test_data_agent/</code></td>
+<td style="text-align: right;">178 / 40 987</td>
+<td style="text-align: right;">178 / 40 987</td>
+<td style="text-align: right;">0 / 0</td>
+</tr>
+<tr>
+<td>Сумма физических строк этих двух Python-деревьев</td>
+<td style="text-align: right;">116 535</td>
+<td style="text-align: right;">116 506</td>
+<td style="text-align: right;">−29</td>
+</tr>
+</tbody>
+</table>
+<p>Проверки реализации:</p>
+<ul>
+<li>Весь модуль: <strong>29 passed in 0.33s</strong>.</li>
+<li>Все 29 pytest node IDs, включая порядок, точно совпадают с исходными.</li>
+<li>После удаления нового импорта и развёртывания трёх вызовов помощника AST
+  <strong>всего</strong> модуля точно совпадает с исходным. Сохранены YAML, setup, assertions,
+  аргументы CLI и остальные тесты; <code>main</code> по-прежнему берётся из глобального
+  имени этого модуля.</li>
+<li><code>ruff check tests/test_business_rules.py</code> и <code>git diff --check</code> пройдены.</li>
+</ul>
+<p>Независимое ревью завершено без замечаний. Проверяющий отдельно подтвердил
+аргументы CLI, сохранность YAML и восьми assertions, AST, все node IDs и
+метрики; повторный запуск — <strong>29 passed in 0.32s</strong>, Ruff и проверка пробелов
+также пройдены. Проверенный blob тестового файла:
+<code>04ae9c5d807306576f65063f277b237c49238a35</code>.
+При локальном ревью полный набор тестов проекта и платформенная матрица
+не запускались: проверен весь изменённый тестовый модуль и статическая
+эквивалентность. Результаты CI относятся к этапу доставки и проверяются в PR.</p>
+<p>Отчёты и исходный снимок сохранены только во временной папке
+<code>/private/tmp/apa-next-codebase-reduction-checks/</code>. Новых постоянных тестов,
+модулей и зависимостей нет. <code>src/</code> и fixtures не изменены. Markdown этого
+плана не включён в Python-метрики.</p>
+              
+</div>
+
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/wa-pis/agent-paranoid-android" class="fa fa-code-fork" style="color: #fcfcfc"> wa-pis/agent-paranoid-android</a>
+        </span>
+    
+    
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
