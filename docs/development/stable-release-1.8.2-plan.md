@@ -1,15 +1,18 @@
 # Stable 1.8.2 release plan
 
-Prepared 2026-12-25 UTC. Status: **stable package published and public artifacts
-verified; separate documentation publication in progress**. Signed `v1.8.2`
+Prepared 2026-12-25 UTC. Status: **stable package/public artifacts and first
+stable documentation checkpoint accepted**. Signed `v1.8.2`
 binds accepted package source `8b3c5b8dfbf9ce3267d7b762fd31943dc865f694`;
 the [artifacts verifier](https://github.com/wa-pis/agent-paranoid-android/actions/runs/51802205606)
 passed 13/13 jobs. The [stable evidence](../release-evidence-1.8.2.md) records
 completed source/artifact acceptance and publication from steps 1–3 below.
-Step 4's Pages, native retained state, EN/RU metadata and same-build exports,
-and full public verification remain pending for this documentation revision.
-The previously verified stable documentation remains 1.8.1 until the separate
-documentation checks pass. The original preparation checkpoint was PR #809's
+Step 4 first passed at C1 documentation revision
+`e6269d2370385525aa1d23bf64271b4e93e67e9c`: Pages publication/native retention,
+independent EN/RU metadata and same-build exports, and full public verification
+are recorded in that exact checkpoint's [evidence](../release-evidence-1.8.2.md).
+This later evidence update has its own generated documentation revision and
+must complete its own applicable publication/retention/byte checks. The original
+preparation checkpoint was PR #809's
 merge `f58278267c2d55d7a4e6cc0c78e0ba474b0237fa`; its role and the procedure
 below are retained. The promotion procedure is governed by
 [the release contract](../release.md), not by task completion or a version string.
@@ -174,7 +177,8 @@ The final release record must contain the reviewed promotion diff and decision,
 exact main/tag/tree identities, source and artifact reviews, five main gate
 URLs, Ubuntu preflight/digests, signed manifest, publication runs and separate
 artifacts/full/documentation verification. Package source/artifact acceptance,
-publication and artifacts verification are complete; the remaining documentation
-gates do not yet have accepted revision/run/export identities. Record only actual
-results in the [stable evidence](../release-evidence-1.8.2.md). Each later evidence
-revision needs its own applicable Pages, retention and byte checks.
+publication, artifacts verification and the first C1 documentation checkpoint
+are complete and recorded with exact identities in the
+[stable evidence](../release-evidence-1.8.2.md). Each later evidence revision
+has its own generated identity and needs its own applicable Pages, retention,
+public-byte and full-release checks; C1 proofs do not accept later bytes.

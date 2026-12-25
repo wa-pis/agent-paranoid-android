@@ -6,12 +6,13 @@ historical releases remain available without occupying the main navigation.
 
 Stable `1.8.2` is published; see its
 [release status](1.8.2-release-status.md) for public artifact verification and
-separately pending stable documentation acceptance. RC5 remains the accepted historical
+the first accepted stable documentation checkpoint at its exact C1 revision.
+RC5 remains the accepted historical
 runtime baseline with its original [campaign evidence](acceptance-evidence-1.6.0rc5.md).
 
 | Version | Evidence |
 | --- | --- |
-| `1.8.2` | [Stable promotion, public artifacts verified; documentation acceptance pending](release-evidence-1.8.2.md) |
+| `1.8.2` | [Stable promotion, public artifacts and first C1 documentation checkpoint verified](release-evidence-1.8.2.md) |
 | `1.8.2rc2` | [Candidate, public artifacts and versioned documentation verified](release-evidence-1.8.2rc2.md) |
 | `1.8.1` | [Stable corrective release, packages and images publicly verified](release-evidence-1.8.1.md) |
 | `1.8.1rc1` | [Container/documentation candidate, packages and images publicly verified](release-evidence-1.8.1rc1.md) |

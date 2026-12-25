@@ -9,7 +9,9 @@ All notable changes to this project are documented here.
 Published stable promotion of the accepted 1.8.2rc2 runtime. Exact-source and
 artifact acceptance, GitHub/PyPI/container publication and public artifact
 verification passed; see [release status](docs/1.8.2-release-status.md).
-The separate stable documentation publication and acceptance remain pending.
+The first stable documentation checkpoint passed publication and acceptance;
+its exact C1 revision and checks are recorded in the
+[release evidence](docs/release-evidence-1.8.2.md).
 
 This version and release-documentation update retains the candidate's fixes,
 refactoring and fictional banking example. It adds no runtime behavior,
