@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wa-pis.github.io/agent-paranoid-android/versions/1.8.1/reference/cli/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wa-pis.github.io/agent-paranoid-android/versions/1.8.2/reference/cli/" />
       <link rel="shortcut icon" href="../../img/favicon.ico" />
     <title>CLI Command Index - Agent Paranoid Android</title>
     <link rel="stylesheet" href="../../css/theme.css" />
@@ -17,7 +17,7 @@
         // Current page data
         var mkdocs_page_name = "CLI Command Index";
         var mkdocs_page_input_path = "reference/cli.md";
-        var mkdocs_page_url = "/agent-paranoid-android/versions/1.8.1/reference/cli/";
+        var mkdocs_page_url = "/agent-paranoid-android/versions/1.8.2/reference/cli/";
       </script>
     
     <!--[if lt IE 9]>
@@ -208,9 +208,9 @@
 <div lang="en">
 
 <aside class="documentation-identity" aria-label="Documentation version">
-  <strong>Maintained stable guidance</strong> · Package 1.8.1
-  <br>Package source 4f3663ce2f6442def57f47185ed47c48cb545af8
-  <br>Documentation 13bafa3125aee338d7444124a23d297ea7bebbbe
+  <strong>Maintained stable guidance</strong> · Package 1.8.2
+  <br>Package source 8b3c5b8dfbf9ce3267d7b762fd31943dc865f694
+  <br>Documentation e6269d2370385525aa1d23bf64271b4e93e67e9c
   <br><a href="../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
 </aside>
 
@@ -218,7 +218,8 @@
 
                 <h1 id="cli-command-index">CLI Command Index<a class="headerlink" href="#cli-command-index" title="Permanent link">&para;</a></h1>
 <p>English · <a href="../../ru/reference/cli/">Русский</a></p>
-<p>This reference describes stable <code>1.8.1</code>. For complete tasks start with
+<p>This reference describes stable <code>1.8.2</code>. Check
+<a href="../../1.8.2-release-status/">publication status</a> before installing. For complete tasks start with
 <a href="../../">the user guide</a> or <a href="../../how-to/transformation/">Transform Local Data</a>.
 Historical anchors are retained so existing links keep working.</p>
 <p>Generation retains supported intentionally invalid output and its validation
@@ -242,6 +243,18 @@ points, then exits successfully.</p>
 <li><a href="../cli-errors/">CLI Errors And Exit Codes</a></li>
 <li><a href="../shell-completion/">Shell Completion</a></li>
 </ul>
+<p>Development follow-up (unreleased): standalone profile, inference, relationship
+report and PostgreSQL SQL-export commands carry <code>--overwrite</code> through atomic
+publication. Without it, a competing destination created after preflight is
+preserved, including at final installation. Explicit overwrite retains existing
+replacement behavior. This correction does not change installed release
+behavior or grant permission to replace input artifacts.</p>
+<p>Development follow-up (unreleased): <code>validate --output</code> rejects a destination
+that aliases its specification, external business rules or an existing top-level
+bundle entry, including hardlinks, even with <code>--overwrite</code>. Choose a distinct
+report path. An unrelated external report can still be replaced explicitly;
+a new report inside an ordinary bundle remains supported. Existing report
+deadlines and atomic publication checks still apply.</p>
 <h2 id="generate-and-validate">Generate And Validate<a class="headerlink" href="#generate-and-validate" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -299,14 +312,14 @@ points, then exits successfully.</p>
 </tr>
 </tbody>
 </table>
-<p>Stable 1.8.1 includes <a href="../../how-to/dataset-capacity/"><code>estimate-capacity</code></a>, which
+<p>Stable 1.8.2 includes <a href="../../how-to/dataset-capacity/"><code>estimate-capacity</code></a>, which
 forecasts file/database bytes and optionally local generation time. The same
 guide describes opt-in <code>scalable-v1</code> policy settings and their existing bounds
 and calibration limits.</p>
-<p>Stable 1.8.1 additionally provides explicit
+<p>Stable 1.8.2 additionally provides explicit
 <code>generate --stream-csv [--workers 1..4]</code> and <code>doctor --require-extra profiling</code>.
 These new options are absent from published 1.7.1; check
-<a href="../../1.8.1-release-status/">release status</a> and see
+<a href="../../1.8.2-release-status/">release status</a> and see
 <a href="../../how-to/parallel-generation/">Parallel Generation And Streaming CSV</a> for
 eligibility, fallback, limits and the separate deterministic <code>tiled-v1</code> stream.</p>
 <h2 id="selective-transformation-review-and-policy-decisions">Selective Transformation (Review And Policy Decisions)<a class="headerlink" href="#selective-transformation-review-and-policy-decisions" title="Permanent link">&para;</a></h2>
@@ -361,6 +374,14 @@ be a new bundle, never an existing directory or an input file. Success reports
 digest, provenance counts and output-budget metadata, not rows. The consumer
 uses <code>transformation_completed</code> inside the existing JSON <code>result</code> envelope;
 errors retain the existing <code>error</code> envelope and exit code.</p>
+<p>The development correction for runtime-flag routing preserves accepted
+unambiguous abbreviations of <code>--json</code> and <code>--debug</code>. Invalid arguments for
+<code>transform-execute</code>, <code>transform-approve</code> and <code>transform-batch</code> retain the fixed
+transformation diagnostic without reflecting rejected values; requesting JSON
+retains one versioned error document on stdout, no human stderr and exit code 2.
+Arguments after <code>--</code> keep their literal meaning, ambiguous abbreviations remain
+errors, and <code>transform-batch</code> operation arguments pass through unchanged. This
+parser correction adds no approval or execution authority.</p>
 <p>Preservation additionally requires a matching restricted local receipt.
 Explicit <code>substitute</code> and <code>replace_text</code> use one contract for all fields:
 mapped values may equal other source values, including sensitive permutations.
@@ -468,7 +489,7 @@ approval only when the selected actions preserve values, and execute using that
 same digest and receipt. Editing an input, policy, mapping or output setting
 requires a fresh review; a receipt is not a reusable blanket approval. Agents
 can consume a matching receipt but cannot issue one.</p>
-<p>For these workflows install the recommended stable <code>1.8.1</code> release.
+<p>For these workflows install the recommended stable <code>1.8.2</code> release.
 Installing <code>1.5.0</code> does not expose <code>transform-batch</code>. Keep ordinary source-free
 generation workflows separate and retain their existing schemas. A transformed
 bundle may deliberately contain preserved or explicitly mapped source values;
@@ -740,7 +761,6 @@ and <a href="../configuration/#configured-sql-session-bounds-16-rc">session sett
     <script>var base_url = "../..";</script>
     <script src="../../js/theme_extra.js"></script>
     <script src="../../js/theme.js"></script>
-      <script src="../../js/print-site.js"></script>
       <script src="../../search/main.js"></script>
       <script src="../../js/version-select.js"></script>
     <script>

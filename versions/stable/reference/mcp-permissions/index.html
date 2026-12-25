@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wa-pis.github.io/agent-paranoid-android/versions/1.8.1/reference/mcp-permissions/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wa-pis.github.io/agent-paranoid-android/versions/1.8.2/reference/mcp-permissions/" />
       <link rel="shortcut icon" href="../../img/favicon.ico" />
     <title>MCP Permissions - Agent Paranoid Android</title>
     <link rel="stylesheet" href="../../css/theme.css" />
@@ -17,7 +17,7 @@
         // Current page data
         var mkdocs_page_name = "MCP Permissions";
         var mkdocs_page_input_path = "reference/mcp-permissions.md";
-        var mkdocs_page_url = "/agent-paranoid-android/versions/1.8.1/reference/mcp-permissions/";
+        var mkdocs_page_url = "/agent-paranoid-android/versions/1.8.2/reference/mcp-permissions/";
       </script>
     
     <!--[if lt IE 9]>
@@ -208,9 +208,9 @@
 <div lang="en">
 
 <aside class="documentation-identity" aria-label="Documentation version">
-  <strong>Maintained stable guidance</strong> · Package 1.8.1
-  <br>Package source 4f3663ce2f6442def57f47185ed47c48cb545af8
-  <br>Documentation 13bafa3125aee338d7444124a23d297ea7bebbbe
+  <strong>Maintained stable guidance</strong> · Package 1.8.2
+  <br>Package source 8b3c5b8dfbf9ce3267d7b762fd31943dc865f694
+  <br>Documentation e6269d2370385525aa1d23bf64271b4e93e67e9c
   <br><a href="../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
 </aside>
 
@@ -220,7 +220,8 @@
 <p>Use this reference to decide which MCP tools a client may call and which local
 resources each server process needs. Start with the
 <a href="../../how-to/mcp/#generator-only-quickstart">generator-only quickstart</a>.
-The tables describe stable <code>1.8.1</code>. Check the installed version
+The tables describe stable <code>1.8.2</code>; see
+<a href="../../1.8.2-release-status/">publication status</a>. Check the installed version
 and its <code>tools/list</code> response.
 Discovery is an inventory, not authorization to use a dataset or activate a
 gated transformation extension.</p>
@@ -450,6 +451,13 @@ including otherwise read-only tools.</p>
 </tr>
 </tbody>
 </table>
+<p><code>validate_dataset</code> prepares its response before writing the optional report.
+The original request deadline applies at validation checkpoints and through
+report publication. Publication refuses an occupied destination and uses the
+writer's existing file identity checks when rolling back a failed write.</p>
+<p><code>profile_parquet</code> keeps the request deadline while checking schema names and
+the completed profile, preparing its summary and writing the JSON artifact.
+If a phase finishes after expiry, the next checkpoint refuses the request.</p>
 <p>The generator <strong>console entrypoint</strong> injects a workspace and session owner and
 registers all 16 tools above. The module-level SDK object has only the 14 base
 tools; <code>common_transformation</code> and <code>configured_query_session</code> need explicit
@@ -678,7 +686,6 @@ preservation approval or all-route capacity acceptance.</p>
     <script>var base_url = "../..";</script>
     <script src="../../js/theme_extra.js"></script>
     <script src="../../js/theme.js"></script>
-      <script src="../../js/print-site.js"></script>
       <script src="../../search/main.js"></script>
       <script src="../../js/version-select.js"></script>
     <script>

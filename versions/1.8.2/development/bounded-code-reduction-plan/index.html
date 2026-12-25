@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wa-pis.github.io/agent-paranoid-android/versions/1.8.2/development/bounded-code-reduction-plan/" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>Ограниченное сокращение кода: общие аргументы агентных CLI-команд - Agent Paranoid Android</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link href="../../css/print-site.css" rel="stylesheet" />
+        <link href="../../css/print-site-readthedocs.css" rel="stylesheet" />
+        <link href="../../stylesheets/handbook.css" rel="stylesheet" />
+        <link href="../../css/version-select.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "\u041e\u0433\u0440\u0430\u043d\u0438\u0447\u0435\u043d\u043d\u043e\u0435 \u0441\u043e\u043a\u0440\u0430\u0449\u0435\u043d\u0438\u0435 \u043a\u043e\u0434\u0430: \u043e\u0431\u0449\u0438\u0435 \u0430\u0440\u0433\u0443\u043c\u0435\u043d\u0442\u044b \u0430\u0433\u0435\u043d\u0442\u043d\u044b\u0445 CLI-\u043a\u043e\u043c\u0430\u043d\u0434";
+        var mkdocs_page_input_path = "development/bounded-code-reduction-plan.md";
+        var mkdocs_page_url = "/agent-paranoid-android/versions/1.8.2/development/bounded-code-reduction-plan/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+ 
+
+
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+
+          <a href="../.." class="icon icon-home"> Agent Paranoid Android
+        </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<div lang="en">
+
+  
+    
+
+<p class="caption"><span class="caption-text">Start Here</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../..">Overview</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/installation/">Installation</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/first-csv/">First CSV Dataset</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/related-tables/">Related Tables</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/review-output/">Review The Output</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">How-To Guides</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/business-rules/">Add Business Rules</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/postgresql/">Profile PostgreSQL</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/trino/">Profile Through Trino</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/transformation/">Transform Local Data</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/dataset-capacity/">Forecast And Scale Datasets</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/parallel-generation/">Parallel And Streaming CSV</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Integrations</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/mcp/">Connect An MCP Client</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../ai_integration/">Connect An AI Client</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../operations/containers/">Containers</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Reference</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../reference/">Reference Index</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../concepts/choosing-an-approach/">Choose An Approach</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../concepts/profiles-and-specs/">Profiles And Specs</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../concepts/safety-model/">Safety Model</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Help</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../operations/troubleshooting/">Troubleshooting</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../known-issues/">Known Issues</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Documentation</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../downloads/">Downloads</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../versions/">Versions</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../roadmap/">Roadmap</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<ul>
+  <li class="toctree-l1">
+    <a class="reference internal" href="../../history/">History And Maintenance</a>
+  </li>
+</ul>
+
+  
+
+  
+    
+  
+
+</div>
+
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+<i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+<a href="../..">Agent Paranoid Android</a>
+
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Ограниченное сокращение кода: общие аргументы агентных CLI-команд</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/wa-pis/agent-paranoid-android/edit/main/docs/development/bounded-code-reduction-plan.md">Edit on wa-pis/agent-paranoid-android</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+
+
+
+
+<nav class="language-switch" aria-label="Language / Язык">
+  
+    <strong lang="en" aria-current="true">English</strong> ·
+    <a href="../../ru/" hreflang="ru" lang="ru">Русский (главная)</a>
+  
+</nav>
+
+<div lang="en">
+
+<aside class="documentation-identity" aria-label="Documentation version">
+  <strong>Maintained stable guidance</strong> · Package 1.8.2
+  <br>Package source 8b3c5b8dfbf9ce3267d7b762fd31943dc865f694
+  <br>Documentation e6269d2370385525aa1d23bf64271b4e93e67e9c
+  <br><a href="../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
+</aside>
+
+
+
+                <h1 id="cli-">Ограниченное сокращение кода: общие аргументы агентных CLI-команд<a class="headerlink" href="#cli-" title="Permanent link">&para;</a></h1>
+<p>Статус: реализовано локально; фактические метрики и проверки приведены ниже.
+Дальнейшие приоритеты после проверки фидбека собраны в
+<a href="../refactor-feedback-plan/">отдельном плане</a>; текущий документ сохраняет границу
+и доказательства завершённого CLI-пилота.
+Все метрики, хеши и утверждения о неизменных файлах ниже относятся к отдельному
+историческому срезу CLI-пилота до последующих исправлений валидации и MCP.
+Итог всего накопленного набора указан в отдельном плане выше.
+База — полученный с authoritative
+<code>origin/main</code> коммит <code>acc79aac5370c557ab801fd1f3cbbc53798a6444</code>.
+Ветка планирования: <code>codex/plan-bounded-code-reduction</code>, HEAD равен базе, до
+создания документа чистая, ahead/behind относительно полученного main: 0/0.
+Исходная рабочая копия и ветки предыдущих PR сохранены.</p>
+<h2 id="_1">Одна задача и её граница<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p>В <code>src/test_data_agent/cli_parser.py</code> заменить 14 повторных блоков регистрации
+аргументов двумя частными типизированными функциями в том же модуле:
+<code>_add_agent_json_option</code> и <code>_add_agent_workspace_argument</code>.
+Первый владеет только <code>--json</code> с <code>action="store_true", dest="json_output"</code>;
+второй — только позиционным <code>workspace</code> с <code>type=Path</code>. Каждая функция принимает
+<code>argparse.ArgumentParser</code> и keyword-only <code>help_text</code>; исходный текст каждой
+команды сохраняется, в том числе через одинаковые значения по умолчанию.</p>
+<p>Это небольшой пилот сокращения, около 0,05% рабочего Python-кода. Он не решает
+всю широту продукта. Задача завершается на этом участке и не запускает
+автоматическую очередь соседних cleanup.</p>
+<h2 id="_2">Конкретный список удаляемых дублей<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<p>Номера строк относятся только к зафиксированной базе выше. Каждый JSON-блок
+занимает 6 строк, каждый позиционный workspace-блок — 5 строк.</p>
+<table>
+<thead>
+<tr>
+<th>Команда</th>
+<th style="text-align: right;">Удалить блок --json</th>
+<th style="text-align: right;">Удалить блок workspace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>agent-plan</code></td>
+<td style="text-align: right;">724–729</td>
+<td style="text-align: right;">— (отдельный --workspace)</td>
+</tr>
+<tr>
+<td><code>agent-approve</code></td>
+<td style="text-align: right;">755–760</td>
+<td style="text-align: right;">745–749</td>
+</tr>
+<tr>
+<td><code>agent-recover</code></td>
+<td style="text-align: right;">788–793</td>
+<td style="text-align: right;">778–782</td>
+</tr>
+<tr>
+<td><code>agent-advise</code></td>
+<td style="text-align: right;">827–832</td>
+<td style="text-align: right;">812–816</td>
+</tr>
+<tr>
+<td><code>agent-advisor-request</code></td>
+<td style="text-align: right;">— (JSON задан через set_defaults)</td>
+<td style="text-align: right;">853–857</td>
+</tr>
+<tr>
+<td><code>agent-advisor-apply</code></td>
+<td style="text-align: right;">894–899</td>
+<td style="text-align: right;">884–888</td>
+</tr>
+<tr>
+<td><code>agent-status</code></td>
+<td style="text-align: right;">918–923</td>
+<td style="text-align: right;">913–917</td>
+</tr>
+<tr>
+<td><code>agent-review</code></td>
+<td style="text-align: right;">946–951</td>
+<td style="text-align: right;">941–945</td>
+</tr>
+</tbody>
+</table>
+<p>Итого: 7 JSON-блоков (42 строки) + 7 workspace-блоков (35 строк) = <strong>77 строк</strong>.
+AST-сравнение подтверждает одинаковые аргументы и keyword-значения внутри
+каждой группы после замены только receiver парсера и значения <code>help</code>.
+У каждой группы четыре разных исходных текста справки: их нельзя унифицировать.
+После замены останутся два канонических описания параметров и 14 вызовов.</p>
+<p>Область не включает обязательный <code>agent-plan --workspace</code>, runtime-обработку
+<code>--json</code> в <code>add_common_runtime_options</code>, fingerprint-параметры approval/recovery
+и <code>agent-advisor-request.set_defaults(json_output=True)</code>. Порядок регистрации,
+классы парсеров, formatter, required/default/type/nargs/dest/action, ошибки и
+вывод справки должны остаться прежними. Новые команды, модули и зависимости
+не нужны; другие подсистемы не входят в задачу.</p>
+<h2 id="_3">Метрики до и после<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<p>«До» измерено на указанном коммите; «после» — <strong>проектные пределы приёмки</strong>,
+а не результат выполненного рефакторинга. Физические строки включают пустые
+строки и комментарии; непустые считаются отдельно. Измеряется весь изменённый
+модуль, включая новые функции, вызовы и разделительные строки.</p>
+<table>
+<thead>
+<tr>
+<th>Метрика</th>
+<th style="text-align: right;">До, измерено</th>
+<th style="text-align: right;">После, цель</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cli_parser.py</code>, физические строки</td>
+<td style="text-align: right;">951</td>
+<td style="text-align: right;">≤931 (−20 минимум)</td>
+</tr>
+<tr>
+<td><code>cli_parser.py</code>, непустые строки</td>
+<td style="text-align: right;">886</td>
+<td style="text-align: right;">≤862 (−24 минимум)</td>
+</tr>
+<tr>
+<td><code>register_agent_commands</code>, физические строки</td>
+<td style="text-align: right;">307</td>
+<td style="text-align: right;">≤264</td>
+</tr>
+<tr>
+<td>Канонические описания в выбранных двух группах</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Определения функций в файле, включая методы</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr>
+<td>Python-файлы рабочего кода</td>
+<td style="text-align: right;">178</td>
+<td style="text-align: right;">178</td>
+</tr>
+<tr>
+<td>Физические строки всего рабочего Python-кода</td>
+<td style="text-align: right;">40 999</td>
+<td style="text-align: right;">≤40 979</td>
+</tr>
+<tr>
+<td>Публичные CLI-команды / aliases</td>
+<td style="text-align: right;">30 / 2</td>
+<td style="text-align: right;">30 / 2</td>
+</tr>
+<tr>
+<td>Новые модули / runtime-зависимости / public exports</td>
+<td style="text-align: right;">0 / 0 / 0</td>
+<td style="text-align: right;">0 / 0 / 0</td>
+</tr>
+</tbody>
+</table>
+<p>Бюджет: удалить 77 строк, добавить до 23 строк функций с разделителями и до
+34 строк вызовов: <code>951 − 77 + 23 + 34 = 931</code>. Два определения функций занимают
+19 непустых строк; вызовы — до 34: <code>886 − 77 + 19 + 34 = 862</code>.</p>
+<p>Существующий стиль допускает 30 строк вызовов, что даёт 927/858 строк модуля
+и 260 строк регистратора. При переносе четырёх длинных строк вызовов до 88
+колонок получаются пределы 931/862 и 264. Выигрыш не должен достигаться
+склеиванием инструкций, удалением комментариев или переносом кода в другой файл.
+Сокращение регистратора нельзя выдавать за чистую экономию всего модуля.</p>
+<p>Метрика всего репозитория с Markdown/evidence здесь не заявляется: этот план
+сам добавляет документацию. Постоянные JSON-фикстуры, новые тестовые файлы и
+пакет отчётов ради этой дедупликации не планируются.</p>
+<h2 id="_4">Последовательность реализации и проверки<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Перед изменениями из фиксированной базы сохранить во временном каталоге
+   упорядоченные <code>_actions</code> и help восьми команд из таблицы. Проверять обычный
+   и JSON-режимы парсера, ширину help 80/120: полный текст, порядок аргументов,
+   option strings, action/type, required/default/const/nargs/dest/metavar/choices,
+   класс парсера и formatter. Базу брать из git-объектов указанного коммита;
+   копии запускать отдельными процессами с собственным <code>PYTHONPATH</code>, чтобы
+   editable install не подменил baseline текущим исходником. Команды не выполнять.</li>
+<li>Добавить две функции в существующий модуль и заменить только блоки таблицы,
+   оставляя вызовы на прежних местах. Сохранить каждый исходный help. Не менять
+   публичные fixture/golden-файлы ради прохождения проверок.</li>
+<li>Сравнить snapshot baseline и результата побайтно/структурно. Через parser-only
+   проверки подтвердить <code>json_output=False/True</code> без/с <code>--json</code> у семи команд,
+   <code>Path</code> у workspace и прежнюю ошибку при его отсутствии. Отдельно проверить
+   исключённые <code>agent-plan --workspace</code> и неявный JSON у advisor-request.
+   При JSON-ошибках сохранять экранирование/ограничение недоверенного текста;
+   использовать только вымышленные аргументы, без данных и внешних вызовов.</li>
+<li>Выполнить существующие focused проверки:</li>
+</ol>
+<p><code>sh
+   python -m pytest -q tests/test_cli_parser_contract.py tests/test_contract_fixtures.py tests/test_cli.py tests/test_cli_agent.py tests/test_application_architecture.py
+   python -m ruff check src/test_data_agent/cli_parser.py
+   python -m mypy src/test_data_agent/cli_parser.py
+   git diff --check</code></p>
+<p>Fixture-проверки покрывают inventory/aliases и часть defaults; они не заменяют
+   сравнение всех восьми команд. Новые тесты внутренних функций не нужны:
+   проверяется совместимость публичного поведения. Подготовленный snapshot —
+   одноразовая проверка перехода, не новая постоянная публичная фикстура.
+5. Повторить подсчёт всего рабочего кода и модуля одним способом; проверить
+   пределы таблицы, отсутствие новых imports, неизменность всех contract/activation
+   fixtures и diff только выбранного runtime-файла. Провести независимое ревью.
+   Завершить задачу после этих проверок; несовместимость исправлять внутри
+   этого участка, не расширяя scope соседними рефакторингами.</p>
+<h2 id="_5">Условия завершения<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<p>Фактические показатели укладываются в таблицу, все 14 исходных блоков удалены,
+совместимость совпадает с фиксированной базой, существующие проверки успешны.
+Генерация, ввод-вывод, данные, privacy/approval enforcement и публичные контракты
+сохраняют прежних владельцев. Это внутренняя дедупликация без изменения поведения;
+дополнительные OpenSpec/roadmap-изменения для неё не планируются. Если реализация
+требует изменения публичного контракта, этот план перестаёт быть достаточным.</p>
+<h2 id="_6">Проверено при подготовке плана<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Удалённая default-ветка разрешена и получена; clean planning HEAD совпадает с ней.</li>
+<li>14 мест и исходные размеры измерены; эквивалентность двух групп проверена AST.</li>
+<li><code>tests/test_cli_parser_contract.py</code> и <code>tests/test_contract_fixtures.py</code>:
+  <strong>46 passed</strong> на неизменённой базе. Это baseline, не проверка будущей реализации.</li>
+<li>Рабочий код, тесты, зависимости и спецификации не изменены; коммита и пуша нет.</li>
+</ul>
+<h2 id="_7">Фактический результат локальной реализации<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
+<p>Все 14 блоков заменены двумя частными функциями в <code>cli_parser.py</code>.
+Вызовы оставлены на прежних местах; собственные тексты справки сохранены.
+База и HEAD остаются <code>acc79aac5370c557ab801fd1f3cbbc53798a6444</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Измеренная метрика</th>
+<th style="text-align: right;">До</th>
+<th style="text-align: right;">После</th>
+<th style="text-align: right;">Разница</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cli_parser.py</code>, физические строки</td>
+<td style="text-align: right;">951</td>
+<td style="text-align: right;">931</td>
+<td style="text-align: right;">−20</td>
+</tr>
+<tr>
+<td><code>cli_parser.py</code>, непустые строки</td>
+<td style="text-align: right;">886</td>
+<td style="text-align: right;">862</td>
+<td style="text-align: right;">−24</td>
+</tr>
+<tr>
+<td><code>register_agent_commands</code>, физические строки</td>
+<td style="text-align: right;">307</td>
+<td style="text-align: right;">264</td>
+<td style="text-align: right;">−43</td>
+</tr>
+<tr>
+<td>Рабочий Python-код, физические строки</td>
+<td style="text-align: right;">40 999</td>
+<td style="text-align: right;">40 979</td>
+<td style="text-align: right;">−20</td>
+</tr>
+<tr>
+<td>Рабочий Python-код, непустые строки</td>
+<td style="text-align: right;">36 408</td>
+<td style="text-align: right;">36 384</td>
+<td style="text-align: right;">−24</td>
+</tr>
+<tr>
+<td>Python-файлы рабочего кода</td>
+<td style="text-align: right;">178</td>
+<td style="text-align: right;">178</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Определения функций в модуле, включая методы</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">+2</td>
+</tr>
+</tbody>
+</table>
+<p>Метрики включают обе новые функции и вызовы. Остальные 177 исходных Python-файлов
+побайтно совпадают с базой; все 20 contract/activation fixture-файлов сохранены.</p>
+<p>Проверки реализации: <strong>189 passed</strong> в пяти запланированных тестовых модулях;
+Ruff, mypy, компиляция модуля и diff whitespace checks прошли.
+Независимый проверяющий отдельно выполнил те же 189 тестов (числа перекрываются),
+повторил Ruff/mypy и подтвердил: разворачивание всех 14 вызовов с их реальными
+значениями <code>help_text</code> точно восстанавливает полный AST исходного модуля.
+Замечаний по коду нет.</p>
+<p>Сравнение с отдельным процессом на frozen Git-export указанной базы прошло:
+16 наборов метаданных восьми команд в двух режимах, 36 полных выводов справки
+при ширине 80/120 (32 командных и 4 корневых), 19 успешных parser-only вызовов,
+50 ошибок с exit 2 и 31 проверка inventory JSON-prefix. Содержимое snapshot
+до/после совпадает точно; исходные пути импорта проверены отдельно, смысловые
+поля, тексты и ошибки не нормализовались. Команды не выполнялись, источники
+данных, БД и провайдеры не использовались.</p>
+<p>Все запланированные проверки завершены; независимое ревью без замечаний.
+Изменён один runtime-файл и дополнен этот локальный план.
+Коммита, пуша и новых модулей/зависимостей нет.</p>
+              
+</div>
+
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/wa-pis/agent-paranoid-android" class="fa fa-code-fork" style="color: #fcfcfc"> wa-pis/agent-paranoid-android</a>
+        </span>
+    
+    
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../search/main.js"></script>
+      <script src="../../js/version-select.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

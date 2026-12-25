@@ -1,6 +1,6 @@
 {
-  "package_version": "1.8.1",
-  "package_commit": "4f3663ce2f6442def57f47185ed47c48cb545af8",
-  "documentation_revision": "13bafa3125aee338d7444124a23d297ea7bebbbe",
+  "package_version": "1.8.2",
+  "package_commit": "8b3c5b8dfbf9ce3267d7b762fd31943dc865f694",
+  "documentation_revision": "e6269d2370385525aa1d23bf64271b4e93e67e9c",
   "status": "Maintained stable guidance"
 }

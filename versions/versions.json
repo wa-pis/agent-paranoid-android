@@ -5,6 +5,13 @@
     "aliases": []
   },
   {
+    "version": "1.8.2",
+    "title": "1.8.2",
+    "aliases": [
+      "stable"
+    ]
+  },
+  {
     "version": "1.8.2rc2",
     "title": "1.8.2rc2 (release candidate)",
     "aliases": []
@@ -17,9 +24,7 @@
   {
     "version": "1.8.1",
     "title": "1.8.1",
-    "aliases": [
-      "stable"
-    ]
+    "aliases": []
   },
   {
     "version": "1.8.1rc1",

@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wa-pis.github.io/agent-paranoid-android/versions/1.8.1/release/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wa-pis.github.io/agent-paranoid-android/versions/1.8.2/release/" />
       <link rel="shortcut icon" href="../img/favicon.ico" />
     <title>Release Process - Agent Paranoid Android</title>
     <link rel="stylesheet" href="../css/theme.css" />
@@ -17,7 +17,7 @@
         // Current page data
         var mkdocs_page_name = "Release Process";
         var mkdocs_page_input_path = "release.md";
-        var mkdocs_page_url = "/agent-paranoid-android/versions/1.8.1/release/";
+        var mkdocs_page_url = "/agent-paranoid-android/versions/1.8.2/release/";
       </script>
     
     <!--[if lt IE 9]>
@@ -208,9 +208,9 @@
 <div lang="en">
 
 <aside class="documentation-identity" aria-label="Documentation version">
-  <strong>Historical / maintainer material</strong> · Package 1.8.1
-  <br>Package source 4f3663ce2f6442def57f47185ed47c48cb545af8
-  <br>Documentation 13bafa3125aee338d7444124a23d297ea7bebbbe
+  <strong>Historical / maintainer material</strong> · Package 1.8.2
+  <br>Package source 8b3c5b8dfbf9ce3267d7b762fd31943dc865f694
+  <br>Documentation e6269d2370385525aa1d23bf64271b4e93e67e9c
   <br><a href="../../../versions/stable/">Stable version selector</a> · <a href="../downloads/">Downloads</a>
 </aside>
 
@@ -218,6 +218,43 @@
 
                 <h1 id="release-process">Release Process<a class="headerlink" href="#release-process" title="Permanent link">&para;</a></h1>
 <p>Use this process before merging release candidates or creating tags.</p>
+<p>The <a href="../development/project-feedback-review/">project-feedback handoff</a> preserves
+the preparation context. <a href="../release-evidence-1.8.2rc2/">1.8.2rc2 acceptance</a>
+records the actual signed release, exact-source gates and public artifacts.</p>
+<h2 id="182-stable-publication">1.8.2 Stable Publication<a class="headerlink" href="#182-stable-publication" title="Permanent link">&para;</a></h2>
+<p>Stable <a href="../1.8.2-release-status/">1.8.2</a> is published from the accepted RC2
+runtime through the permitted version and documentation changes. Fresh exact-main
+review/gates, Ubuntu acceptance, signed publication and
+<a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/51802205606">public artifact verification</a>
+passed. The <a href="../release-evidence-1.8.2/">release evidence</a> retains their exact
+identities and scopes separately from candidate history.
+The stable catalog/guide revision is now being prepared after that artifact
+gate; its Pages, retained-state, EN/RU/export and full verification remain
+pending under the <a href="../development/stable-release-1.8.2-plan/">plan</a>.</p>
+<h2 id="182rc2-candidate">1.8.2rc2 Candidate<a class="headerlink" href="#182rc2-candidate" title="Permanent link">&para;</a></h2>
+<p>Candidate <a href="../1.8.2rc2-release-status/">1.8.2rc2</a> is published with publicly
+verified artifacts. It packages the full post-RC1 main delta, including merged
+fixes, refactoring, the fictional banking rehearsal and the value-free parser
+diagnostic correction found during final source review. Exact-main technical
+source/artifact review, five main gates, Ubuntu preflight and signed acceptance
+are recorded in its <a href="../release-evidence-1.8.2rc2/">release evidence</a>.</p>
+<p>Post-publication EN/RU guides and four download formats passed independent
+candidate verification; the release evidence records its proof and the separate
+Pages/full-release verification scopes. Stable 1.8.1 remains recommended.
+Historical evidence retains its own source and artifacts; publication does not
+authorize a dataset, preservation consent or new transformation activation.</p>
+<p>The <a href="../development/stable-release-1.8.2-plan/">stable 1.8.2 plan</a> records the
+permitted promotion diff, fresh exact-source/artifact gates and separate stable
+documentation publication. It prepares no tag or stable publication.</p>
+<h2 id="182rc1-feedback-candidate">1.8.2rc1 Feedback Candidate<a class="headerlink" href="#182rc1-feedback-candidate" title="Permanent link">&para;</a></h2>
+<p>Candidate <a href="../1.8.2rc1-release-status/">1.8.2rc1</a> is published and publicly verified.
+It packages the fictional three-table onboarding/SQLite example and shared
+Bookworm glibc/util-linux security corrections. Exact-main independent technical
+AI source/artifact review, all four gates, Ubuntu hashes, signed acceptance and
+13/13 public artifacts-scope jobs passed. Stable 1.8.1 remains recommended.
+See <a href="../release-evidence-1.8.2rc1/">release evidence</a> for source and artifact
+identities, observable external-control limits and remaining human audit/pilot
+gaps. Publication is not dataset authorization or changed activation authority.</p>
 <h2 id="versioned-documentation">Versioned Documentation<a class="headerlink" href="#versioned-documentation" title="Permanent link">&para;</a></h2>
 <p>Follow <a href="../development/documentation/">Publishing Documentation</a> for mike version
 management, the verified stable catalog, offline exports and deployed identity
@@ -845,7 +882,6 @@ uv run --isolated --no-project --with ./dist/*.whl \
     <script>var base_url = "..";</script>
     <script src="../js/theme_extra.js"></script>
     <script src="../js/theme.js"></script>
-      <script src="../js/print-site.js"></script>
       <script src="../search/main.js"></script>
       <script src="../js/version-select.js"></script>
     <script>

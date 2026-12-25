@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "changes": [
+    {
+      "change": "artifact-integrity-refactor",
+      "completed": 4,
+      "open_tasks": [],
+      "missing_documents": [],
+      "spec_files": [
+        "specs/agent-orchestration/spec.md",
+        "specs/artifact-contract/spec.md"
+      ],
+      "evidence_files": [],
+      "disposition": "baseline-review-required"
+    },
+    {
+      "change": "bounded-capacity-evidence",
+      "completed": 17,
+      "open_tasks": [],
+      "missing_documents": [],
+      "spec_files": [
+        "specs/public-documentation/spec.md"
+      ],
+      "evidence_files": [
+        "relational-results.json",
+        "results.json",
+        "ten-million-results.json"
+      ],
+      "disposition": "baseline-review-required"
+    },
+    {
+      "change": "bounded-profile-statistics",
+      "completed": 10,
+      "open_tasks": [
+        "S4: Investigate provenance/version of external profiles missing supported metadata; implement only independently reproduced adapter gaps with safety regressions."
+      ],
+      "missing_documents": [],
+      "spec_files": [
+        "specs/safe-csv-profiling/spec.md",
+        "specs/sql-query-source-profiling/spec.md",
+        "specs/synthetic-generation/spec.md"
+      ],
+      "evidence_files": [
+        "verification.md"
+      ],
+      "disposition": "open-work-or-evidence"
+    },
+    {
+      "change": "configurable-inference-heuristics",
+      "completed": 8,
+      "open_tasks": [],
+      "missing_documents": [],
+      "spec_files": [
+        "specs/agent-orchestration/spec.md"
+      ],
+      "evidence_files": [],
+      "disposition": "baseline-review-required"
+    },
+    {
+      "change": "corrective-release-1-8-1",
+      "completed": 8,
+      "open_tasks": [],
+      "missing_documents": [],
+      "spec_files": [],
+      "evidence_files": [],
+      "disposition": "baseline-review-required"
+    },
+    {
+      "change": "external-feedback-1-6",
+      "completed": 18,
+      "open_tasks": [
+        "Reconcile historical Trino application authentication settings; username/password authentication is confirmed, but tentative version 1.6.0 and the server requirement do not establish whether Basic auth was enabled or explain the 401."
+      ],
+      "missing_documents": [],
+      "spec_files": [
+        "specs/operational-readiness/spec.md"
+      ],
+      "evidence_files": [
+        "verification.md"
+      ],
+      "disposition": "open-work-or-evidence"
+    },
+    {
+      "change": "feedback-release-1-8-2",
+      "completed": 8,
+      "open_tasks": [],
+      "missing_documents": [],
+      "spec_files": [],
+      "evidence_files": [],
+      "disposition": "baseline-review-required"
+    },
+    {
+      "change": "mcp-profile-parquet",
+      "completed": 4,
+      "open_tasks": [],
+      "missing_documents": [],
+      "spec_files": [
+        "specs/safe-mcp-workflow/spec.md"
+      ],
+      "evidence_files": [
+        "verification.md"
+      ],
+      "disposition": "baseline-review-required"
+    },
+    {
+      "change": "port-local-improvements-1-7-1",
+      "completed": 14,
+      "open_tasks": [
+        "Obtain a human review decision against an explicit SHA. Reviewer assignment"
+      ],
+      "missing_documents": [],
+      "spec_files": [
+        "specs/public-contracts/spec.md"
+      ],
+      "evidence_files": [
+        "checks.json",
+        "ci-followup-checks.json",
+        "final-review-checks.json",
+        "final-review.md",
+        "legacy-evidence-index.json",
+        "public-csv-current-results.json",
+        "review-guide.md",
+        "verification.md"
+      ],
+      "disposition": "open-work-or-evidence"
+    },
+    {
+      "change": "project-evidence-and-onboarding",
+      "completed": 20,
+      "open_tasks": [
+        "Obtain an independent security review of a fixed revision.",
+        "Run a participant pilot against an actual target ETL task and publish approved summaries."
+      ],
+      "missing_documents": [],
+      "spec_files": [
+        "specs/public-documentation/spec.md"
+      ],
+      "evidence_files": [
+        "etl-rehearsal-results.json",
+        "review-inventory-current.json",
+        "smoke-results.json"
+      ],
+      "disposition": "open-work-or-evidence"
+    },
+    {
+      "change": "trino-authenticated-profiling",
+      "completed": 7,
+      "open_tasks": [
+        "A3: Obtain version/configuration evidence for the external failure; implement only a separately reproduced gap without changing unauthenticated defaults."
+      ],
+      "missing_documents": [],
+      "spec_files": [
+        "specs/database-source-configuration/spec.md"
+      ],
+      "evidence_files": [
+        "verification.md"
+      ],
+      "disposition": "open-work-or-evidence"
+    }
+  ]
+}

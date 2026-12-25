@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wa-pis.github.io/agent-paranoid-android/versions/1.8.1/operations/resource-budgets/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wa-pis.github.io/agent-paranoid-android/versions/1.8.2/operations/resource-budgets/" />
       <link rel="shortcut icon" href="../../img/favicon.ico" />
     <title>Operational Resource Budgets - Agent Paranoid Android</title>
     <link rel="stylesheet" href="../../css/theme.css" />
@@ -17,7 +17,7 @@
         // Current page data
         var mkdocs_page_name = "Operational Resource Budgets";
         var mkdocs_page_input_path = "operations/resource-budgets.md";
-        var mkdocs_page_url = "/agent-paranoid-android/versions/1.8.1/operations/resource-budgets/";
+        var mkdocs_page_url = "/agent-paranoid-android/versions/1.8.2/operations/resource-budgets/";
       </script>
     
     <!--[if lt IE 9]>
@@ -208,9 +208,9 @@
 <div lang="en">
 
 <aside class="documentation-identity" aria-label="Documentation version">
-  <strong>Maintained stable guidance</strong> · Package 1.8.1
-  <br>Package source 4f3663ce2f6442def57f47185ed47c48cb545af8
-  <br>Documentation 13bafa3125aee338d7444124a23d297ea7bebbbe
+  <strong>Maintained stable guidance</strong> · Package 1.8.2
+  <br>Package source 8b3c5b8dfbf9ce3267d7b762fd31943dc865f694
+  <br>Documentation e6269d2370385525aa1d23bf64271b4e93e67e9c
   <br><a href="../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
 </aside>
 
@@ -270,7 +270,7 @@ it does not change the source-file or database read limits below. The legacy
 cooperative conservative bounds, not an OS-level peak-RSS guarantee.</p>
 <p>The JDBC-style endpoint, qualified wildcard, and SQL query source budgets in
 this section apply to stable <code>1.5.0</code> and are retained in stable
-<code>1.8.1</code>; see <a href="../../1.8.1-release-status/">release status</a>.</p>
+<code>1.8.2</code>; see <a href="../../1.8.2-release-status/">release status</a>.</p>
 <p>Database-source configuration and profiling have independent limits before
 generation begins:</p>
 <ul>
@@ -345,18 +345,61 @@ and publish neither the destination nor success metadata.</p>
 seed. Do not treat files from an abandoned or failed staging directory as a
 successful synthetic bundle.</p>
 <h2 id="generation-timeout">Generation Timeout<a class="headerlink" href="#generation-timeout" title="Permanent link">&para;</a></h2>
-<p>The generation deadline is checked between deterministic workflow stages. If
-the deadline expires after rows or metadata have been staged, folder, review,
+<p>The generation deadline is checked between deterministic workflow stages and
+inside schema validation. Public dataset validation, mandatory generated-data
+validation and transformation batch final validation pass their original
+invocation budget into the schema checker. Entity and field preparation, rows,
+primary keys and cells check the cooperative deadline, including missing,
+malformed and nullable-input paths. Schema work does not charge the separate
+native/business-rule evaluation counter. The internal helper creates a bounded
+default when no budget is supplied. These checkpoints do not provide hard CPU
+or peak-RSS preemption, and do not cover every normalization or privacy loop.</p>
+<p>Generated-row privacy validation also uses the original invocation deadline,
+including mandatory checks in mixed/negative generation with optional reports
+disabled, dataset reports and PostgreSQL SQL rendering. It checks field-policy
+preparation, entities, rows, cells, entry/completion and early failure returns.
+Nullable, numeric, identifier and DECIMAL paths retain these checks. This helper
+creates a bounded default when its budget is omitted and does not charge or reset
+native/business-rule work. Normalization and spec/profile safety scans are
+separate work outside this correction.</p>
+<p>Dataset normalization has a separate correction sharing the same invocation
+budget at both report and combined generated-dataset validation callers,
+including ordinary writer/streaming validation and PostgreSQL SQL rendering.
+Entry/completion, schema entity/field preparation and supplied entity/row/cell
+traversal check time, including malformed, nullable, unknown-field and native
+values. A post-parser checkpoint rejects before copying or assigning a converted
+row. Omitted internal budgets create one bounded default; parsing, copy-on-write,
+ordered errors and native/business-rule counters remain unchanged with enough
+time. Direct generation's mandatory validator and transformation synthesis do
+not call this normalizer. Spec/profile scans and hard CPU/RSS preemption remain
+outside this correction.</p>
+<p>If the deadline expires after rows or metadata have been staged, folder, review,
 and single-entity workflows remove the entire staging directory before
 returning the timeout error. They publish neither a final destination nor
 success metadata.</p>
 <p>Increase <code>TEST_DATA_AGENT_MAX_GENERATION_SECONDS</code> only after confirming that
 the requested row count and rule complexity are expected. Retrying with the
 same spec and seed remains deterministic.</p>
+<h2 id="inferred-specification-timeout">Inferred Specification Timeout<a class="headerlink" href="#inferred-specification-timeout" title="Permanent link">&para;</a></h2>
+<p>MCP <code>infer_dataset_spec</code> carries its original invocation budget from profile
+loading through safety checks, planning, optional rule validation, JSON/YAML
+serialization and atomic publication. The artifact inference workflow creates
+one bounded invocation budget when none is supplied. Expired phase completion
+rejects before the next phase or publication; rule-work counters are unchanged.
+Safety and planner inner loops remain cooperative work outside this correction.</p>
+<p>The budgeted spec writer checks before/after serialization and uses existing
+atomic flush/fsync and publication checks. Handled expiry restores the prior
+file or removes the new file only while its captured identity matches. MCP
+uses atomic no-overwrite publication, preserving a destination created after
+preflight. A failure during response preparation after successful commit retains
+the complete artifact. These checks do not provide hard CPU/RSS preemption or
+a transport-wide deadline guarantee.</p>
 <h2 id="interrupted-publication">Interrupted Publication<a class="headerlink" href="#interrupted-publication" title="Permanent link">&para;</a></h2>
 <p>Folder and review bundles use an atomic directory rename. If publication is
-interrupted after that rename but before the caller receives success, the new
-destination is removed. Single-entity publication may update several files in
+interrupted after that rename, the new destination is removed only while it
+retains the original staging identity. Scalable completed-progress callbacks
+run after successful publication; their errors retain the committed output.
+Single-entity publication may update several files in
 an existing directory; it keeps temporary backups and rolls every moved file
 back, restoring replaced files while leaving unrelated files untouched. It
 publishes <code>generation_manifest.json</code> last and reports completion only after
@@ -403,7 +446,6 @@ behavior is not a crash/power-loss guarantee.</p>
     <script>var base_url = "../..";</script>
     <script src="../../js/theme_extra.js"></script>
     <script src="../../js/theme.js"></script>
-      <script src="../../js/print-site.js"></script>
       <script src="../../search/main.js"></script>
       <script src="../../js/version-select.js"></script>
     <script>

@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wa-pis.github.io/agent-paranoid-android/versions/1.8.1/agent-guides/profiling/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wa-pis.github.io/agent-paranoid-android/versions/1.8.2/agent-guides/profiling/" />
       <link rel="shortcut icon" href="../../img/favicon.ico" />
     <title>File profiling guide - Agent Paranoid Android</title>
     <link rel="stylesheet" href="../../css/theme.css" />
@@ -17,7 +17,7 @@
         // Current page data
         var mkdocs_page_name = "File profiling guide";
         var mkdocs_page_input_path = "agent-guides/profiling.md";
-        var mkdocs_page_url = "/agent-paranoid-android/versions/1.8.1/agent-guides/profiling/";
+        var mkdocs_page_url = "/agent-paranoid-android/versions/1.8.2/agent-guides/profiling/";
       </script>
     
     <!--[if lt IE 9]>
@@ -208,9 +208,9 @@
 <div lang="en">
 
 <aside class="documentation-identity" aria-label="Documentation version">
-  <strong>Historical / maintainer material</strong> · Package 1.8.1
-  <br>Package source 4f3663ce2f6442def57f47185ed47c48cb545af8
-  <br>Documentation 13bafa3125aee338d7444124a23d297ea7bebbbe
+  <strong>Historical / maintainer material</strong> · Package 1.8.2
+  <br>Package source 8b3c5b8dfbf9ce3267d7b762fd31943dc865f694
+  <br>Documentation e6269d2370385525aa1d23bf64271b4e93e67e9c
   <br><a href="../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
 </aside>
 
@@ -250,6 +250,33 @@ a protected column cannot authorize exact categories or temporal bounds. The
 existing query language, grouped-aggregate restrictions, batched summaries,
 allowlists and database work budgets remain unchanged. Policy fingerprints
 change; reprofile query sources before a new review.</p>
+<h2 id="inferred-specification-publication">Inferred specification publication<a class="headerlink" href="#inferred-specification-publication" title="Permanent link">&para;</a></h2>
+<p>MCP <code>infer_dataset_spec</code> captures the original invocation budget before loading
+inline or saved profiles and forwards it through artifact inference, JSON/YAML
+serialization and atomic publication. Phase checkpoints reject expired work
+before the next phase. Calls to the artifact inference workflow without a budget
+create one bounded invocation budget; direct spec-writer calls retain their
+optional budget and existing overwrite default. MCP publication refuses a
+concurrently created destination.</p>
+<p>The standalone CLI carries its explicit <code>--overwrite</code> choice through CSV and
+folder profiling, database profile publication, inferred JSON/YAML specs and
+relationship reports. No-overwrite publication preserves a competing destination
+even at final installation. The existing direct Python profile helpers retain
+their replacement default; CLI permission is passed explicitly. This does not
+change source access, profile contents, deadlines or MCP publication policy.</p>
+<p>The CSV profile artifact writer and the inferred-spec artifact workflow's
+profile precheck also check their original deadlines during profile safety
+traversal. An expired classifier result stops the scan before the next
+candidate. Artifact inference forwards the same budget into the planner's
+profile safety scan and its conditional safety check of the built specification
+when reviewed overrides or inference options apply. The checkpoints do not
+charge rule-work units. General planner traversal keeps its existing phase
+boundaries. MCP uses that same deadline in both existing safety scans of
+completed profiles and while normalizing legacy JSON <code>columns</code> metadata for
+inference. Publication rollback remains limited to the captured output
+identity.
+A response failure after a successful atomic commit retains the completed
+artifact; it does not authorize deleting a concurrent replacement.</p>
 <h2 id="shared-semantic-and-privacy-evidence">Shared semantic and privacy evidence<a class="headerlink" href="#shared-semantic-and-privacy-evidence" title="Permanent link">&para;</a></h2>
 <p>Column semantics use counters over the complete available population, with
 word-based name context including separators, camel case and acronyms. At
@@ -302,9 +329,9 @@ entries exceeds 1,000,000 within a CSV file, counting hands the existing sets
 and the remaining iterator to a streaming DuckDB/Arrow backend. This is an
 entry threshold across columns, not a row limit; the input is not reread.
 The former CSV distinct-count censor no longer stops counting at 10,000 values.</p>
-<p>DuckDB and Arrow are an optional <code>profiling</code> extra in stable 1.8.1.
-Install the <a href="../../1.8.1-release-status/">stable release</a> with:</p>
-<pre><code class="language-bash">python -m pip install &quot;agent-paranoid-android[profiling]==1.8.1&quot;
+<p>DuckDB and Arrow are an optional <code>profiling</code> extra in stable 1.8.2.
+Install the <a href="../../1.8.2-release-status/">verified stable release</a> with:</p>
+<pre><code class="language-bash">python -m pip install &quot;agent-paranoid-android[profiling]==1.8.2&quot;
 </code></pre>
 <p>The published 1.7.1 package does not contain this extra. Small CSV
 profiles need neither dependency. Crossing the threshold without them fails
@@ -398,7 +425,22 @@ and field finalization steps, not only between rows and files.</p>
 <p>Exact local categories inspect integer values as decimal text for sensitive content, while retaining permitted small integers and booleans in their original types. Rejections do not include source values.</p>
 <p>Dataset validation reads Parquet in256-row batches. Actual batch bytes and retained Arrow dictionary logical expansion share the configured <code>TEST_DATA_AGENT_MAX_PARQUET_EXPANDED_BYTES</code> allowance across Parquet entities; metadata page sizes are only an early gate. Rows and scalar leaf cells are cumulative across CSV, JSON and Parquet. Nested Parquet values obey cell/depth limits, and string character/binary byte lengths are checked before batch conversion to Python rows. Dictionary accounting includes retained storage plus logical expansion and is conservative. Arrow must decode one batch before these checks: native decoder peak RSS, page/dictionary allocations and Python object overhead are not bounded by this payload allowance. No partial dataset is returned on rejection.</p>
 <p>Single-file CSV profiling carries an explicit budget through preflight, row/cell inspection and column finalization. Its default local deadline uses <code>TEST_DATA_AGENT_MAX_LOCAL_PROFILE_SECONDS</code>; an inherited MCP request deadline is checked at the same checkpoints. Profile serialization, temporary-file flush/fsync and post-replacement directory fsync are covered. Expiry restores an existing output through a same-directory rollback link, or removes a newly published output; temporary files/links are cleaned and a typed invocation-limit failure is returned. Concurrent replacement fails without overwriting the other writer. CSV row-digest profiling and generation retain the inherited request deadline through staged single-entity publication; expiry during replacements uses the existing rollback path. Checks are cooperative boundaries, not preemption of an active parser or filesystem operation.</p>
-<p>Parquet metadata adapters now share the same pre-conversion Arrow leaf/depth/size and cumulative cell/decoded-byte checks as dataset readers. Bounded composites remain conservatively sensitive; limits fail before nested Python conversion. Native batch decode still precedes inspection and is not a peak-RSS guarantee.</p>
+<p>Parquet profiling shares the dataset reader's Arrow leaf, depth, and size
+checks and cumulative cell and decoded-byte limits before Python conversion.
+Bounded composites remain conservatively sensitive. The profiler uses one
+local budget and any captured MCP request deadline through footer size checks,
+null-statistics checks, and payload reads. It disables Arrow prebuffering,
+selects one row group at a time, and checks before each advance of the
+256-row iterator and after it returns, including on exhaustion. The profiler
+discards a late batch without inspecting it and returns no partial profile.
+These checks cannot interrupt a native operation already running or bound OS
+read-ahead or native decoder peak RSS.</p>
+<p>CLI <code>profile-parquet</code> carries the same local deadline from preflight through
+the completed profile's safety checks, JSON serialization, and file sync.
+If it expires during atomic publication, the CLI removes its newly installed
+profile or restores the previous one when the output still belongs to that
+publication. <code>--overwrite</code> is required at commit as well as preflight.
+On success the CLI reports the profile summary without reopening the file.</p>
 <p>Folder formula, temporal, conditional, aggregate and relationship mining share one cumulative inference-evaluation allowance, using <code>TEST_DATA_AGENT_MAX_BUSINESS_RULE_EVALUATIONS</code> (default5,000,000). Candidate work and row comparisons are charged inside loops. Existing local and captured MCP deadlines are checked there; exhaustion returns no trusted profile/cache. Public mining helpers accept an optional explicit <code>LocalProfileBudget</code> and preserve their normal candidate ordering and confidence semantics.</p>
 <p>Transformation CSV output rejects formula-capable string cells and headers
 before publication instead of modifying exact replacement text. Valid numeric
@@ -498,7 +540,6 @@ reuse and rechecks it before publication. The digest framing is unchanged.</p>
     <script>var base_url = "../..";</script>
     <script src="../../js/theme_extra.js"></script>
     <script src="../../js/theme.js"></script>
-      <script src="../../js/print-site.js"></script>
       <script src="../../search/main.js"></script>
       <script src="../../js/version-select.js"></script>
     <script>

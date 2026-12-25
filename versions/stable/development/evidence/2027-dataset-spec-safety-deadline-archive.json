@@ -1,0 +1,565 @@
+{
+  "schema_version": 1,
+  "archive_date": "2026-12-18",
+  "timezone": "Europe/Samara",
+  "source_commit": "7980eb178eb0b16a1db640e2291da52d35fb0bca",
+  "source_tree": "24051bb185df0cc73bd839d28262565b81182d66",
+  "files": [
+    {
+      "previous_path": "openspec/changes/bound-dataset-spec-safety-deadlines/design.md",
+      "archive_path": "openspec/changes/archive/2026-12-18-bound-dataset-spec-safety-deadlines/design.md",
+      "sha256": "0d645bd473996d413e6f8b4017b71901202e8a4e18f9ef6e6253e74096731c9d"
+    },
+    {
+      "previous_path": "openspec/changes/bound-dataset-spec-safety-deadlines/local-verification.md",
+      "archive_path": "openspec/changes/archive/2026-12-18-bound-dataset-spec-safety-deadlines/local-verification.md",
+      "sha256": "ec09d7dd2003b0396295eb4198dd307790da4c2db4ad0edc38ec3a135671e997"
+    },
+    {
+      "previous_path": "openspec/changes/bound-dataset-spec-safety-deadlines/proposal.md",
+      "archive_path": "openspec/changes/archive/2026-12-18-bound-dataset-spec-safety-deadlines/proposal.md",
+      "sha256": "0af0205ffefc535e326c2015bbbea760325a6e9be37426bedbaf4a7449763aaf"
+    },
+    {
+      "previous_path": "openspec/changes/bound-dataset-spec-safety-deadlines/specs/dataset-validation/spec.md",
+      "archive_path": "openspec/changes/archive/2026-12-18-bound-dataset-spec-safety-deadlines/specs/dataset-validation/spec.md",
+      "sha256": "7862a132a4bc351b84b96c00a2de6254fa8c713b0d30a67d6874df0589d88935"
+    },
+    {
+      "previous_path": "openspec/changes/bound-dataset-spec-safety-deadlines/tasks.md",
+      "archive_path": "openspec/changes/archive/2026-12-18-bound-dataset-spec-safety-deadlines/tasks.md",
+      "sha256": "19294dfb88a7fe0c6647a06828542004dafb55b3fca173d7df8f518561a26d6e"
+    }
+  ],
+  "integrated_requirement": {
+    "requirement": "Dataset Specification Safety Shares Its Invocation Deadline",
+    "archive_path": "openspec/changes/archive/2026-12-18-bound-dataset-spec-safety-deadlines/specs/dataset-validation/spec.md",
+    "baseline_path": "openspec/specs/dataset-validation/spec.md",
+    "requirement_count": 1,
+    "scenario_count": 7,
+    "body_sha256": "e9ec0495eaa2a42b201de5c8fd2e8f5bff77fa0a532b72e9a5932da351560a25",
+    "source_baseline_sha256": "797db070dd344e0fcc3f39c7934b0a279c24d8ea6a770263f8352529f4273495",
+    "archive_baseline_sha256": "0ebb85e3138161da7e188ae4c62f648f047b3016efe4ec710331c46803d31279",
+    "absent_at_source": true
+  },
+  "other_baselines_unchanged": 26,
+  "retained_patches": [
+    {
+      "path": "openspec/changes/archive/2026-11-09-dataset-scale-estimation-performance/public-contract-overlay.patch",
+      "sha256": "b39266da76165fb0f06e0b704b99031bbbbc85cf66ba4d9558fb6fc6fd0f75b7"
+    },
+    {
+      "path": "openspec/changes/archive/2026-11-09-scalable-relational-generation/public-contract-overlay.patch",
+      "sha256": "15e8a30b424b8a21c455b686ec9c63b13b0a0c1a208407be50dc8daa0bdff71a"
+    },
+    {
+      "path": "openspec/changes/archive/2026-11-10-selective-source-transformation/activation-registration.patch",
+      "sha256": "99708e95bc39dcb1e3cd6393104174c08fde90f415123695cc57f6fb7ac61e04"
+    },
+    {
+      "path": "openspec/changes/archive/2026-11-10-selective-source-transformation/common-cli-activation.patch",
+      "sha256": "2b4adb341ce10a55e9909f945bfb6826ee015c539b6c84ca497843cb6ba519a6"
+    },
+    {
+      "path": "openspec/changes/archive/2026-11-10-selective-source-transformation/common-mcp-activation.patch",
+      "sha256": "9ce84693f15083c481167bd8bb914fb1c0e489a610dffc8953e898d26493a829"
+    },
+    {
+      "path": "openspec/changes/archive/2026-11-10-selective-source-transformation/oauth-browser-registration.patch",
+      "sha256": "5cc28c4ac427b3ad68ac4820b9f237c2e6ea8d9ef18d98be9575a8c6e80d282c"
+    },
+    {
+      "path": "openspec/changes/archive/2026-11-10-selective-source-transformation/public-contract-reconciliation.patch",
+      "sha256": "b80ca9c5665cf78f683a4fb60b0b5f9b5e98dd4b42a2ea36b046c400f3fcc9bf"
+    },
+    {
+      "path": "openspec/changes/archive/2026-11-10-selective-source-transformation/registration-contract-activation.patch",
+      "sha256": "9cf371b2d5ec13885c1f70aa85ac794445fdcfcff709b7277cb306cf26f51127"
+    },
+    {
+      "path": "openspec/changes/archive/2026-11-10-selective-source-transformation/sql-query-public-activation.patch",
+      "sha256": "9d962c7251c4136b6b04bd87c15938bc6971980f678080f6e09be39247befa54"
+    },
+    {
+      "path": "openspec/changes/archive/2026-12-09-configurable-inference-heuristics/public-contract-overlay.patch",
+      "sha256": "c019f82af036e33a49285f719dfac1a92d041af7baaccad032e73de66f247047"
+    },
+    {
+      "path": "openspec/changes/archive/2026-12-11-extract-workspace-path-policy/public-contract-overlay.patch",
+      "sha256": "1f70b42bedee2feb6d67e8c429d0ce002ff1341a740154f186a6a89c3c49f24e"
+    },
+    {
+      "path": "openspec/changes/archive/2026-12-11-inject-session-budget-factory/public-contract-overlay.patch",
+      "sha256": "c4b07074af78c86bf242de56276fc8d76324bd66254ae0099c04aaa8039c44b1"
+    },
+    {
+      "path": "openspec/changes/port-local-improvements-1-7-1/legacy-evidence/generation-dispatch-performance/generation-dispatch.patch",
+      "sha256": "1b227d271fe5584d3c4bc55367c92dce852c89e53dfdbeaf8fd6f1b0f5657ada"
+    },
+    {
+      "path": "openspec/changes/port-local-improvements-1-7-1/legacy-evidence/string-generation-performance/string-generation.patch",
+      "sha256": "b26654622552ebf30de3ce46b6ac92291b9dcff0f18a6cd28153182ed7d99791"
+    },
+    {
+      "path": "tests/fixtures/activation/cli-inventory-overlay.patch",
+      "sha256": "f4dea5b2e34d2845ad79797d4600317fcbae4cb4518e06ca5f0d077a674d40a0"
+    },
+    {
+      "path": "tests/fixtures/activation/cli-runtime-flags-overlay.patch",
+      "sha256": "e2da05fbccfc69286db86c94c05d4e616c233f9785c9c01cea3a7ed46f601519"
+    },
+    {
+      "path": "tests/fixtures/activation/inference-publication-budget-overlay.patch",
+      "sha256": "3c04d332240aeada0d73855e920da623cc21548985e02e05cc58b986500d8ddb"
+    }
+  ],
+  "delivery": {
+    "pr": {
+      "number": 768,
+      "url": "https://github.com/wa-pis/agent-paranoid-android/pull/768",
+      "state": "MERGED",
+      "head": "13978d9162b535491538f60b5641eef09693ef8a",
+      "merge": "7980eb178eb0b16a1db640e2291da52d35fb0bca",
+      "identical_tree": "24051bb185df0cc73bd839d28262565b81182d66",
+      "merge_parents": [
+        "fcdd1470b3ef3fc1f4a1d43d28ac1d7664b57b41",
+        "13978d9162b535491538f60b5641eef09693ef8a"
+      ]
+    },
+    "review": {
+      "id": 6407456469,
+      "commit": "13978d9162b535491538f60b5641eef09693ef8a",
+      "body_sha256": "42de6e74ab4cb2b6ed0dd492e6fc597a1ec7378fd08bfd05d064a43972050eb9",
+      "url": "https://github.com/wa-pis/agent-paranoid-android/pull/768#pullrequestreview-6407456469",
+      "state": "COMMENTED"
+    },
+    "local_final": {
+      "passed": 6846,
+      "skipped": 25,
+      "coverage_percent": 92.59,
+      "strict_openspec": 34,
+      "strict_mkdocs": true
+    },
+    "head_checks": {
+      "sha": "13978d9162b535491538f60b5641eef09693ef8a",
+      "success": 50,
+      "skipped": 5,
+      "read_the_docs_success": true,
+      "workflows": {
+        "Containers": {
+          "id": 50259794160,
+          "url": "https://github.com/wa-pis/agent-paranoid-android/actions/runs/50259794160",
+          "attempt": 1,
+          "conclusion": "success"
+        },
+        "CI": {
+          "id": 50259794072,
+          "url": "https://github.com/wa-pis/agent-paranoid-android/actions/runs/50259794072",
+          "attempt": 1,
+          "conclusion": "success"
+        },
+        "Security": {
+          "id": 50259793866,
+          "url": "https://github.com/wa-pis/agent-paranoid-android/actions/runs/50259793866",
+          "attempt": 1,
+          "conclusion": "success"
+        },
+        "Documentation": {
+          "id": 50259794019,
+          "url": "https://github.com/wa-pis/agent-paranoid-android/actions/runs/50259794019",
+          "attempt": 1,
+          "conclusion": "success"
+        }
+      }
+    },
+    "main_checks": {
+      "sha": "7980eb178eb0b16a1db640e2291da52d35fb0bca",
+      "success": 51,
+      "skipped": 4,
+      "failed": 0,
+      "pending": 0,
+      "workflows": {
+        "OpenSSF Scorecard": {
+          "id": 50262325343,
+          "url": "https://github.com/wa-pis/agent-paranoid-android/actions/runs/50262325343",
+          "attempt": 1,
+          "conclusion": "success"
+        },
+        "Security": {
+          "id": 50262325319,
+          "url": "https://github.com/wa-pis/agent-paranoid-android/actions/runs/50262325319",
+          "attempt": 1,
+          "conclusion": "success"
+        },
+        "Documentation": {
+          "id": 50262325302,
+          "url": "https://github.com/wa-pis/agent-paranoid-android/actions/runs/50262325302",
+          "attempt": 1,
+          "conclusion": "success"
+        },
+        "Containers": {
+          "id": 50262325247,
+          "url": "https://github.com/wa-pis/agent-paranoid-android/actions/runs/50262325247",
+          "attempt": 1,
+          "conclusion": "success"
+        },
+        "CI": {
+          "id": 50262325282,
+          "url": "https://github.com/wa-pis/agent-paranoid-android/actions/runs/50262325282",
+          "attempt": 1,
+          "conclusion": "success"
+        }
+      },
+      "containers": {
+        "sha": "7980eb178eb0b16a1db640e2291da52d35fb0bca",
+        "run": 50262325247,
+        "jobs": {
+          "Validate cli": {
+            "url": "https://github.com/wa-pis/agent-paranoid-android/actions/runs/50262325247/job/155023980723",
+            "steps": [
+              {
+                "name": "Build local target",
+                "conclusion": "success",
+                "started_at": "2026-12-18T09:03:32Z",
+                "completed_at": "2026-12-18T09:03:56Z"
+              },
+              {
+                "name": "Verify hardened runtime and health check",
+                "conclusion": "success",
+                "started_at": "2026-12-18T09:03:56Z",
+                "completed_at": "2026-12-18T09:03:58Z"
+              },
+              {
+                "name": "Exercise hardened container workloads",
+                "conclusion": "success",
+                "started_at": "2026-12-18T09:03:58Z",
+                "completed_at": "2026-12-18T09:04:09Z"
+              },
+              {
+                "name": "Save AMD64 workload evidence",
+                "conclusion": "success",
+                "started_at": "2026-12-18T09:04:09Z",
+                "completed_at": "2026-12-18T09:04:10Z"
+              },
+              {
+                "name": "Scan image for release-blocking vulnerabilities",
+                "conclusion": "success",
+                "started_at": "2026-12-18T09:04:10Z",
+                "completed_at": "2026-12-18T09:04:19Z"
+              }
+            ]
+          },
+          "Validate ARM64 cli": {
+            "url": "https://github.com/wa-pis/agent-paranoid-android/actions/runs/50262325247/job/155023980453",
+            "steps": [
+              {
+                "name": "Build ARM64 target",
+                "conclusion": "success",
+                "started_at": "2026-12-18T09:03:39Z",
+                "completed_at": "2026-12-18T09:04:25Z"
+              },
+              {
+                "name": "Verify ARM64 runtime and health check",
+                "conclusion": "success",
+                "started_at": "2026-12-18T09:04:25Z",
+                "completed_at": "2026-12-18T09:04:38Z"
+              },
+              {
+                "name": "Exercise hardened ARM64 workloads",
+                "conclusion": "success",
+                "started_at": "2026-12-18T09:04:38Z",
+                "completed_at": "2026-12-18T09:07:12Z"
+              },
+              {
+                "name": "Save ARM64 workload evidence",
+                "conclusion": "success",
+                "started_at": "2026-12-18T09:07:12Z",
+                "completed_at": "2026-12-18T09:07:14Z"
+              }
+            ]
+          },
+          "Validate generator-mcp": {
+            "url": "https://github.com/wa-pis/agent-paranoid-android/actions/runs/50262325247/job/155023980366",
+            "steps": [
+              {
+                "name": "Build local target",
+                "conclusion": "success",
+                "started_at": "2026-12-18T09:03:32Z",
+                "completed_at": "2026-12-18T09:04:01Z"
+              },
+              {
+                "name": "Verify hardened runtime and health check",
+                "conclusion": "success",
+                "started_at": "2026-12-18T09:04:01Z",
+                "completed_at": "2026-12-18T09:04:04Z"
+              },
+              {
+                "name": "Exercise hardened container workloads",
+                "conclusion": "success",
+                "started_at": "2026-12-18T09:04:04Z",
+                "completed_at": "2026-12-18T09:04:06Z"
+              },
+              {
+                "name": "Save AMD64 workload evidence",
+                "conclusion": "success",
+                "started_at": "2026-12-18T09:04:06Z",
+                "completed_at": "2026-12-18T09:04:08Z"
+              },
+              {
+                "name": "Scan image for release-blocking vulnerabilities",
+                "conclusion": "success",
+                "started_at": "2026-12-18T09:04:08Z",
+                "completed_at": "2026-12-18T09:04:18Z"
+              }
+            ]
+          },
+          "Validate ARM64 generator-mcp": {
+            "url": "https://github.com/wa-pis/agent-paranoid-android/actions/runs/50262325247/job/155023980526",
+            "steps": [
+              {
+                "name": "Build ARM64 target",
+                "conclusion": "success",
+                "started_at": "2026-12-18T09:03:34Z",
+                "completed_at": "2026-12-18T09:04:14Z"
+              },
+              {
+                "name": "Verify ARM64 runtime and health check",
+                "conclusion": "success",
+                "started_at": "2026-12-18T09:04:14Z",
+                "completed_at": "2026-12-18T09:04:25Z"
+              },
+              {
+                "name": "Exercise hardened ARM64 workloads",
+                "conclusion": "success",
+                "started_at": "2026-12-18T09:04:25Z",
+                "completed_at": "2026-12-18T09:04:40Z"
+              },
+              {
+                "name": "Save ARM64 workload evidence",
+                "conclusion": "success",
+                "started_at": "2026-12-18T09:04:40Z",
+                "completed_at": "2026-12-18T09:04:41Z"
+              }
+            ]
+          },
+          "Validate trino-mcp": {
+            "url": "https://github.com/wa-pis/agent-paranoid-android/actions/runs/50262325247/job/155023980460",
+            "steps": [
+              {
+                "name": "Build local target",
+                "conclusion": "success",
+                "started_at": "2026-12-18T09:03:31Z",
+                "completed_at": "2026-12-18T09:04:00Z"
+              },
+              {
+                "name": "Verify hardened runtime and health check",
+                "conclusion": "success",
+                "started_at": "2026-12-18T09:04:00Z",
+                "completed_at": "2026-12-18T09:04:02Z"
+              },
+              {
+                "name": "Exercise hardened container workloads",
+                "conclusion": "success",
+                "started_at": "2026-12-18T09:04:02Z",
+                "completed_at": "2026-12-18T09:04:04Z"
+              },
+              {
+                "name": "Save AMD64 workload evidence",
+                "conclusion": "success",
+                "started_at": "2026-12-18T09:04:04Z",
+                "completed_at": "2026-12-18T09:04:06Z"
+              },
+              {
+                "name": "Scan image for release-blocking vulnerabilities",
+                "conclusion": "success",
+                "started_at": "2026-12-18T09:04:06Z",
+                "completed_at": "2026-12-18T09:04:14Z"
+              }
+            ]
+          },
+          "Validate ARM64 trino-mcp": {
+            "url": "https://github.com/wa-pis/agent-paranoid-android/actions/runs/50262325247/job/155023980480",
+            "steps": [
+              {
+                "name": "Build ARM64 target",
+                "conclusion": "success",
+                "started_at": "2026-12-18T09:03:29Z",
+                "completed_at": "2026-12-18T09:04:24Z"
+              },
+              {
+                "name": "Verify ARM64 runtime and health check",
+                "conclusion": "success",
+                "started_at": "2026-12-18T09:04:24Z",
+                "completed_at": "2026-12-18T09:04:46Z"
+              },
+              {
+                "name": "Exercise hardened ARM64 workloads",
+                "conclusion": "success",
+                "started_at": "2026-12-18T09:04:46Z",
+                "completed_at": "2026-12-18T09:05:06Z"
+              },
+              {
+                "name": "Save ARM64 workload evidence",
+                "conclusion": "success",
+                "started_at": "2026-12-18T09:05:06Z",
+                "completed_at": "2026-12-18T09:05:07Z"
+              }
+            ]
+          }
+        },
+        "successful_trivy_steps": [
+          {
+            "job": "Validate cli",
+            "url": "https://github.com/wa-pis/agent-paranoid-android/actions/runs/50262325247/job/155023980723",
+            "name": "Scan image for release-blocking vulnerabilities",
+            "conclusion": "success",
+            "started_at": "2026-12-18T09:04:10Z",
+            "completed_at": "2026-12-18T09:04:19Z"
+          },
+          {
+            "job": "Validate generator-mcp",
+            "url": "https://github.com/wa-pis/agent-paranoid-android/actions/runs/50262325247/job/155023980366",
+            "name": "Scan image for release-blocking vulnerabilities",
+            "conclusion": "success",
+            "started_at": "2026-12-18T09:04:08Z",
+            "completed_at": "2026-12-18T09:04:18Z"
+          },
+          {
+            "job": "Validate trino-mcp",
+            "url": "https://github.com/wa-pis/agent-paranoid-android/actions/runs/50262325247/job/155023980460",
+            "name": "Scan image for release-blocking vulnerabilities",
+            "conclusion": "success",
+            "started_at": "2026-12-18T09:04:06Z",
+            "completed_at": "2026-12-18T09:04:14Z"
+          }
+        ]
+      },
+      "conditional_skip_names": [
+        "Publish ${{ matrix.target }}",
+        "Build isolated PR head preview",
+        "Dependency review",
+        "Verify release tag"
+      ],
+      "ci_jobs": {
+        "Python 3.11": {
+          "url": "https://github.com/wa-pis/agent-paranoid-android/actions/runs/50262325282/job/155023991048",
+          "steps": [
+            {
+              "name": "Run tests with coverage gate",
+              "conclusion": "success",
+              "started_at": "2026-12-18T09:04:52Z",
+              "completed_at": "2026-12-18T09:15:51Z"
+            }
+          ]
+        },
+        "Python 3.12": {
+          "url": "https://github.com/wa-pis/agent-paranoid-android/actions/runs/50262325282/job/155023990909",
+          "steps": [
+            {
+              "name": "Run tests with coverage gate",
+              "conclusion": "success",
+              "started_at": "2026-12-18T09:04:10Z",
+              "completed_at": "2026-12-18T09:14:34Z"
+            }
+          ]
+        },
+        "Python 3.13": {
+          "url": "https://github.com/wa-pis/agent-paranoid-android/actions/runs/50262325282/job/155023990949",
+          "steps": [
+            {
+              "name": "Run tests with coverage gate",
+              "conclusion": "success",
+              "started_at": "2026-12-18T09:04:10Z",
+              "completed_at": "2026-12-18T09:18:05Z"
+            }
+          ]
+        },
+        "Python 3.14": {
+          "url": "https://github.com/wa-pis/agent-paranoid-android/actions/runs/50262325282/job/155023990940",
+          "steps": [
+            {
+              "name": "Run tests with coverage gate",
+              "conclusion": "success",
+              "started_at": "2026-12-18T09:04:10Z",
+              "completed_at": "2026-12-18T09:10:29Z"
+            }
+          ]
+        },
+        "Python 3.15": {
+          "url": "https://github.com/wa-pis/agent-paranoid-android/actions/runs/50262325282/job/155023990960",
+          "steps": [
+            {
+              "name": "Run tests with coverage gate",
+              "conclusion": "success",
+              "started_at": "2026-12-18T09:06:22Z",
+              "completed_at": "2026-12-18T09:14:37Z"
+            }
+          ]
+        },
+        "PostgreSQL integration": {
+          "url": "https://github.com/wa-pis/agent-paranoid-android/actions/runs/50262325282/job/155023990938",
+          "steps": [
+            {
+              "name": "Run four fictional PostgreSQL acquisition routes",
+              "conclusion": "success",
+              "started_at": "2026-12-18T09:03:39Z",
+              "completed_at": "2026-12-18T09:04:03Z"
+            }
+          ]
+        },
+        "Trino integration": {
+          "url": "https://github.com/wa-pis/agent-paranoid-android/actions/runs/50262325282/job/155023990905",
+          "steps": [
+            {
+              "name": "Run live Trino integration tests",
+              "conclusion": "success",
+              "started_at": "2026-12-18T09:04:00Z",
+              "completed_at": "2026-12-18T09:04:21Z"
+            }
+          ]
+        },
+        "Wheel smoke": {
+          "url": "https://github.com/wa-pis/agent-paranoid-android/actions/runs/50262325282/job/155023990894",
+          "steps": [
+            {
+              "name": "Build wheel and source distribution",
+              "conclusion": "success",
+              "started_at": "2026-12-18T09:03:26Z",
+              "completed_at": "2026-12-18T09:03:28Z"
+            },
+            {
+              "name": "Verify isolated base install and CSV/JSON quickstart",
+              "conclusion": "success",
+              "started_at": "2026-12-18T09:03:28Z",
+              "completed_at": "2026-12-18T09:03:46Z"
+            }
+          ]
+        }
+      },
+      "security_jobs": {
+        "CodeQL": {
+          "url": "https://github.com/wa-pis/agent-paranoid-android/actions/runs/50262325319/job/155024063434",
+          "steps": [
+            {
+              "name": "Analyze",
+              "conclusion": "success",
+              "started_at": "2026-12-18T09:04:02Z",
+              "completed_at": "2026-12-18T09:05:29Z"
+            }
+          ]
+        },
+        "Secret history scan": {
+          "url": "https://github.com/wa-pis/agent-paranoid-android/actions/runs/50262325319/job/155024063423",
+          "steps": [
+            {
+              "name": "Scan repository history",
+              "conclusion": "success",
+              "started_at": "2026-12-18T09:03:51Z",
+              "completed_at": "2026-12-18T09:03:52Z"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

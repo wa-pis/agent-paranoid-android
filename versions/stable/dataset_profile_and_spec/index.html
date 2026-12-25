@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wa-pis.github.io/agent-paranoid-android/versions/1.8.1/dataset_profile_and_spec/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wa-pis.github.io/agent-paranoid-android/versions/1.8.2/dataset_profile_and_spec/" />
       <link rel="shortcut icon" href="../img/favicon.ico" />
     <title>Dataset Profile And Spec Reference - Agent Paranoid Android</title>
     <link rel="stylesheet" href="../css/theme.css" />
@@ -17,7 +17,7 @@
         // Current page data
         var mkdocs_page_name = "Dataset Profile And Spec Reference";
         var mkdocs_page_input_path = "dataset_profile_and_spec.md";
-        var mkdocs_page_url = "/agent-paranoid-android/versions/1.8.1/dataset_profile_and_spec/";
+        var mkdocs_page_url = "/agent-paranoid-android/versions/1.8.2/dataset_profile_and_spec/";
       </script>
     
     <!--[if lt IE 9]>
@@ -208,9 +208,9 @@
 <div lang="en">
 
 <aside class="documentation-identity" aria-label="Documentation version">
-  <strong>Maintained stable guidance</strong> · Package 1.8.1
-  <br>Package source 4f3663ce2f6442def57f47185ed47c48cb545af8
-  <br>Documentation 13bafa3125aee338d7444124a23d297ea7bebbbe
+  <strong>Maintained stable guidance</strong> · Package 1.8.2
+  <br>Package source 8b3c5b8dfbf9ce3267d7b762fd31943dc865f694
+  <br>Documentation e6269d2370385525aa1d23bf64271b4e93e67e9c
   <br><a href="../../../versions/stable/">Stable version selector</a> · <a href="../downloads/">Downloads</a>
 </aside>
 
@@ -342,10 +342,10 @@ the compact profile JSON, not a downloaded copy of the source table.</p>
 <h3 id="sql-query-source-profile">SQL Query Source Profile<a class="headerlink" href="#sql-query-source-profile" title="Permanent link">&para;</a></h3>
 <p>The query-source workflow introduced in stable <code>1.5.0</code> profiles one reviewed
 PostgreSQL or Trino query as a virtual entity. Its <code>source_type</code> is <code>postgres_query</code> or
-<code>trino_query</code>. It is retained in stable <code>1.8.1</code>; see <a href="../1.8.1-release-status/">release status</a>.
+<code>trino_query</code>. It is retained in stable <code>1.8.2</code>; see <a href="../1.8.2-release-status/">release status</a>.
 Since RC5, the profile records a stable <code>source_fingerprint</code>, a
 <code>source_policy_version</code>, and ordinary safe entity metadata and aggregates.
-Current stable 1.8.1 uses <code>source_policy_version: "1.2"</code>.
+Stable 1.8.2 retains <code>source_policy_version: "1.2"</code>.
 This source-policy version is separate from DatasetSpec's schema version;
 older query fingerprints remain historical evidence.</p>
 <p>The fingerprint identifies the validated query shape without serializing the
@@ -512,7 +512,6 @@ reconciliation.</p>
     <script>var base_url = "..";</script>
     <script src="../js/theme_extra.js"></script>
     <script src="../js/theme.js"></script>
-      <script src="../js/print-site.js"></script>
       <script src="../search/main.js"></script>
       <script src="../js/version-select.js"></script>
     <script>
