@@ -2,9 +2,9 @@
 
 English · [Русский](../ru/how-to/mcp.md)
 
-Unless marked otherwise, these workflows describe stable `1.8.2` preparation.
-Acceptance and publication are pending; check [publication status](../1.8.2-release-status.md)
-before installing. Start with a workspace-confined
+Unless marked otherwise, these workflows describe stable `1.8.2`.
+Check [publication status](../1.8.2-release-status.md) before installing.
+Start with a workspace-confined
 server and enable only tools required for your task. For local preservation
 approval use [Transform Local Data](transformation.md); MCP cannot issue it.
 

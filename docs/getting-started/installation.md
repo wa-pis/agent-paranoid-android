@@ -4,10 +4,9 @@ English · [Русский](../ru/getting-started/installation.md)
 
 Stable `1.8.2` is the recommended default.
 
-This is stable-release preparation: acceptance and publication are pending.
-The last publicly verified stable release is [1.8.1](../1.8.1-release-status.md).
-Check [1.8.2 publication status](../1.8.2-release-status.md) before using its
-installation pins below; wait for verified publication.
+The stable package is published and its public artifacts are verified.
+See [1.8.2 release status](../1.8.2-release-status.md) for exact identities and
+this guide revision's separately pending documentation publication/acceptance.
 
 Candidate `1.8.2rc2` is published with publicly verified artifacts.
 See [its status](../1.8.2rc2-release-status.md) for exact identities and
@@ -31,8 +30,8 @@ regenerating existing fixtures.
 
 ## Install From PyPI
 
-The stable release is `1.8.2`. Its acceptance and publication are pending;
-check [publication status](../1.8.2-release-status.md) before installing.
+The stable release is `1.8.2`. Its public package verification passed;
+see [publication status](../1.8.2-release-status.md).
 
 Streaming CSV generation needs only the base package. The optional `profiling`
 extra supplies DuckDB/Arrow for exact input distinct counting above the
@@ -131,8 +130,7 @@ or [Profile PostgreSQL](../how-to/postgresql.md) for an allowlisted database.
 
 ## Candidate Evaluation
 
-While stable 1.8.2 preparation is pending, the last publicly verified stable
-release is 1.8.1. To evaluate the
+Stable 1.8.2 is the publicly verified recommended release. To evaluate the
 [published candidate](../1.8.2rc2-release-status.md), choose one exact
 installation in a separate environment:
 

@@ -2,7 +2,7 @@
 
 English · [Русский](../ru/how-to/trino.md)
 
-Preparation for stable `1.8.2` retains database profiling. It requires explicit
+Stable `1.8.2` retains database profiling. It requires explicit
 read-only configuration, allowlists and resource budgets. Check
 [publication status](../1.8.2-release-status.md) before installing.
 

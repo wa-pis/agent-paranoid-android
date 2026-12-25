@@ -6,9 +6,10 @@ All notable changes to this project are documented here.
 
 ## [1.8.2] - 2026-12-25
 
-Stable promotion of the accepted 1.8.2rc2 runtime is being prepared. Exact-source
-review, stable artifact acceptance and publication are pending; see
-[release status](docs/1.8.2-release-status.md) before installing.
+Published stable promotion of the accepted 1.8.2rc2 runtime. Exact-source and
+artifact acceptance, GitHub/PyPI/container publication and public artifact
+verification passed; see [release status](docs/1.8.2-release-status.md).
+The separate stable documentation publication and acceptance remain pending.
 
 This version and release-documentation update retains the candidate's fixes,
 refactoring and fictional banking example. It adds no runtime behavior,

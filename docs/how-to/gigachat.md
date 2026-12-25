@@ -11,8 +11,7 @@ LangChain are not required for this single structured request.
 
     The adapter is included in stable `1.5.0` through the explicit `gigachat`
     extra and retained in stable `1.8.2`; see
-    [release status](../1.8.2-release-status.md). Stable 1.8.2 acceptance and
-    publication are pending; use its pin only after verified publication.
+    [release status](../1.8.2-release-status.md) for verified package publication.
 
 ## Install The Stable Release
 

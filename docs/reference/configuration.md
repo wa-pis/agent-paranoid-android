@@ -5,7 +5,7 @@ English · [Русский](../ru/reference/configuration.md)
 Defaults are conservative. Raise limits only after reviewing expected data
 volume, available resources, and the trust level of the input.
 
-These settings describe stable `1.8.2` preparation; see
+These settings describe stable `1.8.2`; see
 [publication status](../1.8.2-release-status.md). Historical anchors remain available.
 Configuration and tool registration do not grant dataset permission or local
 preservation approval. Existing component settings and exact allowlists remain

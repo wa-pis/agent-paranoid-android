@@ -1,13 +1,18 @@
 # Stable 1.8.2 release plan
 
-Prepared 2026-12-25 UTC. Status: **stable preparation in progress** after
-PR #809 merged as `f58278267c2d55d7a4e6cc0c78e0ba474b0237fa`.
-The separate preparation branch updates version metadata and active guides;
-stable source/artifact acceptance and publication remain pending. The verified
-stable catalog/default remains 1.8.1; no accepted-commit setting, tag or
-publication is changed. The promotion procedure is governed by
-[the release contract](../release.md), not by task completion or a matching
-version string.
+Prepared 2026-12-25 UTC. Status: **stable package published and public artifacts
+verified; separate documentation publication in progress**. Signed `v1.8.2`
+binds accepted package source `8b3c5b8dfbf9ce3267d7b762fd31943dc865f694`;
+the [artifacts verifier](https://github.com/wa-pis/agent-paranoid-android/actions/runs/51802205606)
+passed 13/13 jobs. The [stable evidence](../release-evidence-1.8.2.md) records
+completed source/artifact acceptance and publication from steps 1–3 below.
+Step 4's Pages, native retained state, EN/RU metadata and same-build exports,
+and full public verification remain pending for this documentation revision.
+The previously verified stable documentation remains 1.8.1 until the separate
+documentation checks pass. The original preparation checkpoint was PR #809's
+merge `f58278267c2d55d7a4e6cc0c78e0ba474b0237fa`; its role and the procedure
+below are retained. The promotion procedure is governed by
+[the release contract](../release.md), not by task completion or a version string.
 
 ## Accepted starting point and fixed scope
 
@@ -138,17 +143,19 @@ verification run to the stable-only `docs/releases.json`; preserve 1.8.1 and
 all historical entries. Keep the candidate's immutable evidence and edition.
 
 Publish using the existing Pages/mike process. Bind the documentation revision
-separately from the package SHA; promote stable/root/default aliases to 1.8.2
+separately from the package SHA; promote the stable alias and compatibility roots to 1.8.2
 only at this stage. Verify selected-edition EN/RU entry points, metadata and
 all four downloadable export hashes against the retained native Git manifest.
-Check retained historical mike editions and the actual stable/default aliases.
+Check retained historical mike editions, the stable alias and compatibility roots;
+preserve the actual preceding `next` state. This process does not set a separate
+default alias or run `mike set-default`.
 Require Pages public verification followed by its separate successful mike-state
 retention job; recover the matching retained artifact before another publication
 if retention fails. Then run the full public-release verifier and record its actual documentation
 entry/version/quickstart checks. A successful Pages/root job or full verifier
 alone does not establish all metadata/export hashes or every retained edition.
 
-Exit: verified stable root/default and EN/RU edition, four matching exports,
+Exit: verified stable alias/compatibility roots and EN/RU edition, four matching exports,
 retained history, full-scope public verification and published stable evidence
 with separate package/documentation identities. Close release tasks only after
 these observations; archive any promotion proposal through normal reconciliation.
@@ -166,6 +173,8 @@ the release regardless of which proposal records it.
 The final release record must contain the reviewed promotion diff and decision,
 exact main/tag/tree identities, source and artifact reviews, five main gate
 URLs, Ubuntu preflight/digests, signed manifest, publication runs and separate
-artifacts/full/documentation verification. No dates are promised before those
-gates pass. Pending steps do not claim completed stable acceptance or publication;
-record actual results in the [stable evidence](../release-evidence-1.8.2.md).
+artifacts/full/documentation verification. Package source/artifact acceptance,
+publication and artifacts verification are complete; the remaining documentation
+gates do not yet have accepted revision/run/export identities. Record only actual
+results in the [stable evidence](../release-evidence-1.8.2.md). Each later evidence
+revision needs its own applicable Pages, retention and byte checks.
