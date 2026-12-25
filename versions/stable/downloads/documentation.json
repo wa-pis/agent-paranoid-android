@@ -1,7 +1,7 @@
 {
   "package_version": "1.8.2",
   "package_commit": "8b3c5b8dfbf9ce3267d7b762fd31943dc865f694",
-  "documentation_revision": "e6269d2370385525aa1d23bf64271b4e93e67e9c",
+  "documentation_revision": "99a7cb061db938e435f2a0b05a934f9413c29633",
   "status": "Maintained stable guidance",
   "chapters": [
     "index.md",
@@ -43,11 +43,11 @@
     "ru/operations/troubleshooting.md",
     "ru/known-issues.md"
   ],
-  "index_sha256": "8b0c1e6ac61c5c5d628840ee4f1d36fe79ac11db7c0cd4270e37166cb8b8e97f",
+  "index_sha256": "f192c5fbb63796e4258716dd52d547a275e9df883359b93c1bc21569a7542a7d",
   "sha256": {
-    "handbook.pdf": "b3f5913afdeaf95a159cb9e02af33ad0c6427c5712b688084b917754187c4ac6",
-    "handbook.html": "0f133316b18ecd05c43cf6e30e3af887cb4bb4181852252bd5e07d2ff61166f3",
-    "handbook.md.zip": "a738b584d3c17ffeccca6ccd7c6a9e920d1e91d3d9f4254189ed9eeb06e7e5f7",
-    "site.zip": "05a24c57c4108fa040ab5aa38b6b2bc248a4e84d2e5d022135b432bc6a0acaf8"
+    "handbook.pdf": "e03d944e99dd199e5e1f6443d6f611517fc35fc18be3978acec4295d244cf972",
+    "handbook.html": "e97822db30d46c8d764c099f1b3f6cd38b9afdc3263698dac9dbdf867887ab95",
+    "handbook.md.zip": "16c6bb6d4ce515b9a1279859c29176a07e41311024fedc4019eccec6f0d9a650",
+    "site.zip": "3f07ddc3a7dd2268df105aed5e7ba982116427c0ae552603e3fec0611a204ad3"
   }
 }
