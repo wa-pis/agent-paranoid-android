@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wa-pis.github.io/agent-paranoid-android/versions/next/development/transformation-execution-refactor-plan/" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>Transformation execution decomposition plan - Agent Paranoid Android</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link href="../../css/print-site.css" rel="stylesheet" />
+        <link href="../../css/print-site-readthedocs.css" rel="stylesheet" />
+        <link href="../../stylesheets/handbook.css" rel="stylesheet" />
+        <link href="../../css/version-select.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Transformation execution decomposition plan";
+        var mkdocs_page_input_path = "development/transformation-execution-refactor-plan.md";
+        var mkdocs_page_url = "/agent-paranoid-android/versions/next/development/transformation-execution-refactor-plan/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+ 
+<meta name="robots" content="noindex">
+
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+
+          <a href="../.." class="icon icon-home"> Agent Paranoid Android
+        </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<div lang="en">
+
+  
+    
+
+<p class="caption"><span class="caption-text">Start Here</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../..">Overview</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/installation/">Installation</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/first-csv/">First CSV Dataset</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/related-tables/">Related Tables</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/review-output/">Review The Output</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">How-To Guides</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/business-rules/">Add Business Rules</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/postgresql/">Profile PostgreSQL</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/trino/">Profile Through Trino</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/transformation/">Transform Local Data</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/dataset-capacity/">Forecast And Scale Datasets</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/parallel-generation/">Parallel And Streaming CSV</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Integrations</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/mcp/">Connect An MCP Client</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../ai_integration/">Connect An AI Client</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../operations/containers/">Containers</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Reference</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../reference/">Reference Index</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../concepts/choosing-an-approach/">Choose An Approach</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../concepts/profiles-and-specs/">Profiles And Specs</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../concepts/safety-model/">Safety Model</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Help</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../operations/troubleshooting/">Troubleshooting</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../known-issues/">Known Issues</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Documentation</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../downloads/">Downloads</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../versions/">Versions</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../roadmap/">Roadmap</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<ul>
+  <li class="toctree-l1">
+    <a class="reference internal" href="../../history/">History And Maintenance</a>
+  </li>
+</ul>
+
+  
+
+  
+    
+  
+
+</div>
+
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+<i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+<a href="../..">Agent Paranoid Android</a>
+
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Transformation execution decomposition plan</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/wa-pis/agent-paranoid-android/edit/main/docs/development/transformation-execution-refactor-plan.md">Edit on wa-pis/agent-paranoid-android</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+
+
+
+
+<nav class="language-switch" aria-label="Language / Язык">
+  
+    <strong lang="en" aria-current="true">English</strong> ·
+    <a href="../../ru/" hreflang="ru" lang="ru">Русский (главная)</a>
+  
+</nav>
+
+<div lang="en">
+
+<aside class="documentation-identity" aria-label="Documentation version">
+  <strong>Development / not stable</strong> · Package 1.8.2
+  <br>Package source 8b3c5b8dfbf9ce3267d7b762fd31943dc865f694
+  <br>Documentation 8b3c5b8dfbf9ce3267d7b762fd31943dc865f694
+  <br><a href="../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
+</aside>
+
+
+
+                <h1 id="transformation-execution-decomposition-plan">Transformation execution decomposition plan<a class="headerlink" href="#transformation-execution-decomposition-plan" title="Permanent link">&para;</a></h1>
+<p>Planning snapshot: fetched main <code>6b20ab6c1efe5fac495e15262673e87275086e1b</code>,
+2026-12-15. This is the later fourth refactoring stage, separate from application
+preparation. The local candidate now implements private preparation, row and
+finalization helpers inside the existing executor. Registration and policy
+baseline remain unchanged. No real input access, dataset authorization, receipt
+issuance or delivery is claimed; local checks and review have separate gates.</p>
+<h2 id="signal-and-bounded-scope">Signal and bounded scope<a class="headerlink" href="#signal-and-bounded-scope" title="Permanent link">&para;</a></h2>
+<p><a href="https://github.com/wa-pis/agent-paranoid-android/blob/6b20ab6c1efe5fac495e15262673e87275086e1b/src/test_data_agent/io/transformation_execute.py"><code>_replace_csv_snapshot</code></a>
+occupies 382 lines (138–519 at this snapshot) and combines reviewed-input
+preparation/action compilation, row execution and result finalization. Extract
+only these three responsibilities inside that owner first; preserve the public
+<code>replace_csv_snapshot</code> wrapper and private batch handoff. Do not combine source
+adapters, redesign publication, introduce a dispatch framework or pursue a LOC
+percentage. The proposed boundaries and stop conditions are in the
+OpenSpec design at <code>openspec/changes/decompose-transformation-execution/design.md</code> in the local checkout.</p>
+<p>Current admission order is significant: validate output cap → canonicalize and
+revalidate exact evidence/source snapshots → parse policy and effective output
+cap → compile typed mappings/synthesis → verify any required local/batch receipt
+→ construct reader/check headers → execute rows → validate final synthesis →
+return restricted result → existing output adapters/publication. Preserve this
+order, including compilation before receipt checks and receipts before the
+transformation row loop. Canonical revalidation already decodes/profiles fixed
+source bytes before receipt verification; this earlier bounded pass remains.
+The executor checkpoints share the caller's budget. At the decomposition snapshot,
+final synthesis
+reconciliation does not forward it into the nested validator, which creates its
+own default allowance; the original caller checkpoint follows that call. This
+pre-existing gap against the shared-budget target remains a separate corrective
+scope. The decomposition adds no budget allocation/reset and must preserve that
+delegation order rather than claim stronger accounting. Retention comparison
+also stays after output-byte admission and accumulation.</p>
+<p>Complete totals include policy, evidence/classification, displayed review, source,
+referenced mappings and generation policies; common-batch validation/review bytes
+retain their own existing aggregate accounting. Existing input/output/transport
+limits remain distinct. Equality is neither mapping provenance nor preservation
+authority; ADR-0029 and the whole-row/synthesis guards must survive unchanged.</p>
+<h2 id="characterization-matrix">Characterization matrix<a class="headerlink" href="#characterization-matrix" title="Permanent link">&para;</a></h2>
+<p>The anchors below are tests present in the planning snapshot, identified by code
+inspection. Their presence alone is not new acceptance evidence. The final
+column describes the required characterization; actual run results and limits
+are recorded separately for the local implementation snapshot.
+All future cases use finite fictional inputs, temporary outputs and offline
+sources; no live database or provider calls.</p>
+<table>
+<thead>
+<tr>
+<th>Invariant / boundary</th>
+<th>Existing test anchors</th>
+<th>Planned decomposition evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Canonical exact-byte identity, classification/evidence revalidation and no source-path reopen</td>
+<td><code>test_transformation_snapshot.py::test_identity_binds_every_byte_and_is_order_independent</code>; <code>test_transformation_receipt.py::test_receipt_boundary_rejects_source_conflicting_with_reviewed_evidence</code>, <code>test_receipt_binds_mapping_and_evidence_exact_bytes</code></td>
+<td>Mutate each bound part independently; instrument the transformation reader to prove stale requests stop before execution; compare first error with the unchanged executor.</td>
+</tr>
+<tr>
+<td>Complete snapshot and common-batch totals; effective requested versus observed limits</td>
+<td><code>test_transformation_approval.py::test_incomplete_or_unsafe_request_is_value_free</code>; <code>test_transformation_snapshot.py::test_budget_and_bad_digest_fail_closed</code>; <code>test_transformation_batch.py::test_closed_batch_input_limit_includes_validation</code>, <code>test_batch_output_diagnostic_uses_shared_counter</code></td>
+<td>Exact-limit/one-byte-over cases including review, classification and referenced generation policy; prove helper boundaries do not reset cumulative accounting.</td>
+</tr>
+<tr>
+<td>Receipt gates for direct/fallback preservation and private batch scope</td>
+<td><code>test_transformation_execute.py::test_closed_preservation_requires_exact_local_receipt</code>; <code>test_transformation_batch.py::test_batch_confirmation_rejects_wrong_scope_or_digest</code>, <code>test_batch_confirmation_requires_real_controlling_tty</code>; <code>test_transformation_receipt.py::test_non_tty_cannot_confirm</code></td>
+<td>Characterize missing/stale/local-versus-batch receipt precedence with transformation-reader-not-called assertions; no agent-created receipt.</td>
+</tr>
+<tr>
+<td>Compilation and first-error order; shared per-row/cell/output deadline checks</td>
+<td><code>test_transformation_execute.py::test_closed_csv_rejects_invalid_output_limits</code>, <code>test_closed_csv_enforces_invocation_deadline</code>, <code>test_synthesis_rejects_allocation_before_generating_rows</code></td>
+<td>Controlled-clock/failure injection at preparation, row, cell, append and final validation; compare typed error fields and ensure no extra I/O.</td>
+</tr>
+<tr>
+<td>Typed original-tuple matching, one-pass scope and mapped provenance, including explicit sensitive permutations</td>
+<td><code>test_transformation_execute.py::test_closed_csv_exact_text_override_no_cascade</code>, <code>test_composite_domain_matches_whole_original_tuple</code>; <code>test_transformation_unified_mapping.py::test_mapped_fictional_email_permutation_across_outputs</code></td>
+<td>Old/new differential CSV/native logical rows with inline/CSV/domain maps, duplicate/identity keys and fallback variants; compare mapped-cell masks, not source membership.</td>
+</tr>
+<tr>
+<td>Logical null versus empty text, exact DECIMAL and temporal behavior</td>
+<td><code>test_transformation_execute.py::test_nullable_substitution_keeps_empty_distinct_from_null</code>, <code>test_declared_decimal_substitution_matches_numeric_text</code>, <code>test_literal_date_replacement_ignores_temporal_format_settings</code>; <code>test_transformation_batch.py::test_saved_linked_batch_distinguishes_empty_and_null</code></td>
+<td>Cross-format old/new results for null tokens, empty strings, DECIMAL scales/overflow and temporal normalization; preserve unsupported native-type refusals.</td>
+</tr>
+<tr>
+<td>Seeded synthesis, private derivation order, privacy and whole-row guards</td>
+<td><code>test_transformation_execute.py::test_closed_synthesis_uses_bound_spec_seed_and_source_row_count</code>, <code>test_derive_uses_transformed_dependencies_in_topological_order</code>, <code>test_numeric_zero_synthesis_origin_and_whole_row_guard</code>, <code>test_closed_csv_fails_without_returning_partial_output</code></td>
+<td>Compare seeded results and late final-schema/uniqueness failures; keep private derive unregistered and numeric coincidence exceptions scoped.</td>
+</tr>
+<tr>
+<td>Ordered output, retention availability, dropped and executed-origin counts</td>
+<td><code>test_transformation_execute.py::test_execution_uses_profile_dialect_and_source_column_order</code>, <code>test_engine_retention_excludes_dropped_cells</code>, <code>test_all_dropped_columns_have_no_retention_measurement</code></td>
+<td>Compare every <code>CsvTransformationResult</code> field, including masks, logical nulls, temporal/typed retention-unavailable cases and all-dropped output.</td>
+</tr>
+<tr>
+<td>Validation before publication, final-format/output-manifest budget and identity-limited rollback</td>
+<td><code>test_transformation_execute.py::test_fixed_review_to_closed_destination_publication</code>, <code>test_final_format_budget_diagnostic_and_exact_boundary</code>, <code>test_publication_fsync_failure_after_rename_rolls_back_own_bundle</code>, <code>test_publication_identity_mismatch_warns_without_deleting_replacement</code>, <code>test_failed_rollback_has_distinct_value_free_retained_output_error</code></td>
+<td>Reuse actual publication owner with the decomposed executor; inject late validation, cancellation and staging/rename/cleanup failure; verify original inputs/destinations and distinct cleanup error.</td>
+</tr>
+<tr>
+<td>Fixed value-free failures, registration and source-free/transport separation</td>
+<td><code>test_transformation_execute.py::test_source_evidence_error_has_no_private_context</code>; <code>test_transformation_activation_boundary.py::test_agent_surfaces_expose_consumers_not_receipt_issuers</code>; existing CLI/MCP contract gates</td>
+<td>Compare exception type/message/context and all observable summaries against bounded fictional sentinels; verify no new command/tool/issuer/row response or generated-output path.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="execution-and-completion-gates">Execution and completion gates<a class="headerlink" href="#execution-and-completion-gates" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Add missing characterization before production movement. Record exact snapshot
+   and focused results; existing test names alone are not new acceptance evidence.</li>
+<li>Extract preparation, row execution and finalization separately. Use private
+   typed results with restricted fields excluded from representations; retain
+   explicit dependencies, reader/writer injection points and the outer error boundary.</li>
+<li>Differentially compare unchanged and decomposed behavior offline. Include first
+   failing boundary and work/I/O ordering, not only successful output. Remove the
+   temporary comparison copy from production deliverables.</li>
+<li>Run affected snapshot/approval/receipt, mapping/native-format, batch, output,
+   publication, CLI/MCP contracts, architecture, lint/type and full applicable
+   local checks. Record limitations; no historical scale run certifies a new snapshot.</li>
+<li>Obtain independent safety review of the final complete code/policy snapshot,
+   fix findings and satisfy applicable remote CI/review/delivery gates separately.
+   Do not archive from local checks or claim activation/delivery from implementation.</li>
+</ol>
+<p>Accepted decisions remain <a href="../../adr/0021-local-preservation-approval/">ADR-0021</a>,
+<a href="../../adr/0024-format-adapters/">ADR-0024</a>,
+<a href="../../adr/0029-unified-replacement-contract/">ADR-0029</a>,
+<a href="../../adr/0014-filesystem-publication/">ADR-0014</a> and
+<a href="../../adr/0015-resource-limits/">ADR-0015</a>, together with the maintained
+<a href="https://github.com/wa-pis/agent-paranoid-android/blob/6b20ab6c1efe5fac495e15262673e87275086e1b/openspec/specs/selective-source-transformation/spec.md">selective transformation baseline</a>
+and historical <a href="https://github.com/wa-pis/agent-paranoid-android/blob/6b20ab6c1efe5fac495e15262673e87275086e1b/openspec/changes/archive/2026-11-10-selective-source-transformation/safety-boundary.md">safety boundary</a>.</p>
+<h2 id="local-implementation-candidate">Local implementation candidate<a class="headerlink" href="#local-implementation-candidate" title="Permanent link">&para;</a></h2>
+<p><code>_prepare_execution</code> returns a private typed compiled configuration;
+<code>_transform_row</code> returns restricted row evidence; <code>_finish_execution</code> validates
+and assembles the existing result. The public wrapper, reader/output admission,
+accumulation, post-admission retention comparison and detached outer failure
+boundary retain their existing owners/order. Prepared configuration carries no
+budget or output accumulators; all of its fourteen fields and all four row-result
+fields are excluded from representations. Existing nested-final-validation
+budget delegation remains the separate gap described above.</p>
+<p>Seventeen new characterization cases passed before production movement on
+executor SHA-256 <code>8148e03cf497f794c190cd855a2f188bab9a55238e04bf658e8d5ba901b3cb2d</code>.
+Subsequent checks and independent review bind the final local snapshot in the
+OpenSpec verification record; an uncommitted candidate is not remote delivery.</p>
+<p>The final local candidate passed the combined project check: 6490 tests passed,
+25 skipped, coverage 92.45% on CPython 3.14.2. Independent old/new review compared
+790 executions without mismatches and found no introduced runtime issue. A minor
+design wording issue was corrected. Details and complete-snapshot evidence are
+recorded in <code>openspec/changes/decompose-transformation-execution/local-verification.md</code>
+and local <code>.shrink/decomposition/REPORT.md</code>; remote CI/delivery remain open.</p>
+<p>A separate local corrective candidate now forwards the caller budget into final
+synthesis validation; its intentional work/deadline accounting delta is tracked
+in <code>openspec/changes/share-transformation-final-validation-budget/</code>. The prior
+comparison results above refer to the unchanged/decomposed pair, not that later
+correction or its newly charged final work.</p>
+              
+</div>
+
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/wa-pis/agent-paranoid-android" class="fa fa-code-fork" style="color: #fcfcfc"> wa-pis/agent-paranoid-android</a>
+        </span>
+    
+    
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../search/main.js"></script>
+      <script src="../../js/version-select.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wa-pis.github.io/agent-paranoid-android/versions/next/development/stable-release-1.8.2-plan/" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>Stable 1.8.2 release plan - Agent Paranoid Android</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link href="../../css/print-site.css" rel="stylesheet" />
+        <link href="../../css/print-site-readthedocs.css" rel="stylesheet" />
+        <link href="../../stylesheets/handbook.css" rel="stylesheet" />
+        <link href="../../css/version-select.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Stable 1.8.2 release plan";
+        var mkdocs_page_input_path = "development/stable-release-1.8.2-plan.md";
+        var mkdocs_page_url = "/agent-paranoid-android/versions/next/development/stable-release-1.8.2-plan/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+ 
+<meta name="robots" content="noindex">
+
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+
+          <a href="../.." class="icon icon-home"> Agent Paranoid Android
+        </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<div lang="en">
+
+  
+    
+
+<p class="caption"><span class="caption-text">Start Here</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../..">Overview</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/installation/">Installation</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/first-csv/">First CSV Dataset</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/related-tables/">Related Tables</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/review-output/">Review The Output</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">How-To Guides</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/business-rules/">Add Business Rules</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/postgresql/">Profile PostgreSQL</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/trino/">Profile Through Trino</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/transformation/">Transform Local Data</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/dataset-capacity/">Forecast And Scale Datasets</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/parallel-generation/">Parallel And Streaming CSV</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Integrations</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/mcp/">Connect An MCP Client</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../ai_integration/">Connect An AI Client</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../operations/containers/">Containers</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Reference</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../reference/">Reference Index</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../concepts/choosing-an-approach/">Choose An Approach</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../concepts/profiles-and-specs/">Profiles And Specs</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../concepts/safety-model/">Safety Model</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Help</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../operations/troubleshooting/">Troubleshooting</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../known-issues/">Known Issues</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Documentation</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../downloads/">Downloads</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../versions/">Versions</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../roadmap/">Roadmap</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<ul>
+  <li class="toctree-l1">
+    <a class="reference internal" href="../../history/">History And Maintenance</a>
+  </li>
+</ul>
+
+  
+
+  
+    
+  
+
+</div>
+
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+<i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+<a href="../..">Agent Paranoid Android</a>
+
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Stable 1.8.2 release plan</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/wa-pis/agent-paranoid-android/edit/main/docs/development/stable-release-1.8.2-plan.md">Edit on wa-pis/agent-paranoid-android</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+
+
+
+
+<nav class="language-switch" aria-label="Language / Язык">
+  
+    <strong lang="en" aria-current="true">English</strong> ·
+    <a href="../../ru/" hreflang="ru" lang="ru">Русский (главная)</a>
+  
+</nav>
+
+<div lang="en">
+
+<aside class="documentation-identity" aria-label="Documentation version">
+  <strong>Development / not stable</strong> · Package 1.8.2
+  <br>Package source 8b3c5b8dfbf9ce3267d7b762fd31943dc865f694
+  <br>Documentation 8b3c5b8dfbf9ce3267d7b762fd31943dc865f694
+  <br><a href="../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
+</aside>
+
+
+
+                <h1 id="stable-182-release-plan">Stable 1.8.2 release plan<a class="headerlink" href="#stable-182-release-plan" title="Permanent link">&para;</a></h1>
+<p>Prepared 2026-12-25 UTC. Status: <strong>stable preparation in progress</strong> after
+PR #809 merged as <code>f58278267c2d55d7a4e6cc0c78e0ba474b0237fa</code>.
+The separate preparation branch updates version metadata and active guides;
+stable source/artifact acceptance and publication remain pending. The verified
+stable catalog/default remains 1.8.1; no accepted-commit setting, tag or
+publication is changed. The promotion procedure is governed by
+<a href="../../release/">the release contract</a>, not by task completion or a matching
+version string.</p>
+<h2 id="accepted-starting-point-and-fixed-scope">Accepted starting point and fixed scope<a class="headerlink" href="#accepted-starting-point-and-fixed-scope" title="Permanent link">&para;</a></h2>
+<p>Promote the runtime already accepted in immutable signed <code>v1.8.2rc2</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Identity</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RC2 tag object</td>
+<td><code>7fe612e0df943c02ee45d75f9daee66b34fdd8c9</code></td>
+</tr>
+<tr>
+<td>Accepted source</td>
+<td><code>aa0691fa998fb79bd0259e88adc72fef10acff44</code></td>
+</tr>
+<tr>
+<td>Accepted tree</td>
+<td><code>f99b7da6dec118f1d5a2b91dcaef1c48527e2eae</code></td>
+</tr>
+<tr>
+<td>Planning base, freshly fetched main</td>
+<td><code>800758d7d62545cc24c20f5170c2f96fca4ef05d</code></td>
+</tr>
+</tbody>
+</table>
+<p>The fetched main differs from RC2 in fifteen documentation/metadata paths;
+runtime, tests, dependencies, packaging and workflows are unchanged at that
+checkpoint. The <a href="../rc2-openspec-archive-review/">OpenSpec reconciliation</a>
+archives three confirmed changes, adds two full baseline requirements/eight
+scenarios and retains five evidence-dependent proposals. It introduces no
+new behavior. Retain the RC2 refactors, overwrite/input protection, sanitized
+CLI diagnostics, MCP responses and fictional banking example as accepted.
+Defer new features, unrelated refactors and dependency upgrades.</p>
+<p>RC2's <a href="../../release-evidence-1.8.2rc2/">release evidence</a> remains historical
+evidence for that artifact. Its Ubuntu digests, approvals, gate URLs and public
+checks cannot be relabelled as stable acceptance.</p>
+<h2 id="1-review-the-complete-promotion-diff">1. Review the complete promotion diff<a class="headerlink" href="#1-review-the-complete-promotion-diff" title="Permanent link">&para;</a></h2>
+<p>After authorization to prepare stable, create a focused promotion branch from
+fresh main. Review every hunk directly against <code>v1.8.2rc2</code>, including changes
+already merged after the candidate:</p>
+<pre><code class="language-bash">git diff --name-status v1.8.2rc2 HEAD
+git diff v1.8.2rc2 HEAD
+</code></pre>
+<p>Expected changes are limited to:</p>
+<ul>
+<li><code>pyproject.toml</code>: version <code>1.8.2</code> and stable release-status classifier only.</li>
+<li><code>src/test_data_agent/version.py</code>: <code>__version__</code> only.</li>
+<li><code>uv.lock</code>: root project version only; resolved versions and hashes unchanged.</li>
+<li><code>CHANGELOG.md</code>: dated promotion entry and links, retaining RC history.</li>
+<li>Active release-facing version references, stable evidence, roadmap and
+  OpenSpec baseline/completion/archive metadata for already accepted behavior.</li>
+<li>Existing release-validation assertions that only normalize a hard-coded
+  version to the active package version, under the existing release contract.</li>
+</ul>
+<p>One specific reconciliation hunk received independent scope classification:
+<code>tests/test_documentation.py</code> removes only the three archived names from the
+existing active-OpenSpec inventory expectation. It changes no test logic,
+scenario, fixture, runtime/safety assertion or product coverage. Proposed
+classification: declarative archive inventory metadata. Independent review of
+<code>c1425634d5b773631e1afe5c04c3b232f62299e6</code> found it fits the existing OpenSpec
+archive-metadata category: enumeration and the equality assertion are unchanged.
+This does not extend the separate version-only assertion exception or grant
+general permission to edit documentation tests. Fresh final promotion review
+must still bind the complete stable SHA, including this unchanged hunk.</p>
+<p><strong>Stop promotion and prepare a new numbered RC</strong> for any runtime/API, dependency,
+packaging/build, workflow/container, security-boundary, schema, fixture or
+runtime/safety-test change outside the permitted metadata categories. Resolve
+known blocking defects or confirmed unremediated critical vulnerabilities in
+supported routes before declaring go. File names alone never establish scope.</p>
+<p>Exit: a complete hunk-by-hunk review against RC2, no blocking findings, and an
+independent decision bound to the exact final promotion SHA/tree. Re-review any
+subsequent change; do not reuse an approval from another source revision.</p>
+<h2 id="2-accept-the-exact-stable-source-and-new-ubuntu-artifacts">2. Accept the exact stable source and new Ubuntu artifacts<a class="headerlink" href="#2-accept-the-exact-stable-source-and-new-ubuntu-artifacts" title="Permanent link">&para;</a></h2>
+<p>Run the full <code>scripts/check_release.sh</code>, <code>openspec validate --all --strict</code>,
+strict MkDocs and all required checks on the promotion head. Merge only the reviewed, conflict-free result after
+green PR checks; repeat exact-source acceptance on the final main commit and
+record any head/merge tree equivalence. Require successful <strong>CI, Containers,
+Documentation, Security and OpenSSF Scorecard</strong> runs for that main SHA.
+Missing dispatches are handled by the existing release procedure while the
+reviewed SHA remains the main tip. A later source change invalidates this
+checkpoint.</p>
+<p>Run the existing no-publish Ubuntu preflight for that exact reviewed main SHA:</p>
+<pre><code class="language-bash">gh workflow run release-preflight.yml \
+  --ref main \
+  --field commit=&lt;reviewed-stable-main-sha&gt;
+</code></pre>
+<p>The preflight must pass the full release gate and derive <code>SOURCE_DATE_EPOCH</code>
+from that commit. Retain the run URL, environment, actual pass/skip counts,
+wheel, sdist and <code>ARTIFACT_SHA256</code>. Obtain fresh independent technical source
+and artifact acceptance for the stable composition, including the permitted
+promotion diff and the actual new distributions. Record actual reviewer
+identity/scope; technical AI review does not satisfy a human-review task.</p>
+<p>Exit: exact stable main SHA/tree, final independent review, five green workflow
+URLs and fresh Ubuntu wheel/sdist hashes. Do not copy RC2 hashes: the stable
+version and commit epoch produce different artifacts.</p>
+<h2 id="3-sign-acceptance-and-publish-after-the-release-decision">3. Sign acceptance and publish after the release decision<a class="headerlink" href="#3-sign-acceptance-and-publish-after-the-release-decision" title="Permanent link">&para;</a></h2>
+<p>Use the existing schema-version-1 signed annotated-tag manifest. Bind release,
+the eighteen required findings, scoped approvals and artifact names/hashes to
+the exact stable main SHA. The manifest has exactly four named gate entries:
+CI, Containers, Documentation and Security. Record the fifth Scorecard run in
+release evidence; do not add an unsupported manifest field. Every decision and
+gate needs its actual HTTPS evidence and source identity.</p>
+<p>After exact-source/artifact acceptance and the explicit stable release decision,
+set <code>RELEASE_ACCEPTED_COMMIT</code> to the verified stable main SHA and create signed
+immutable <code>v1.8.2</code> there. Never move or replace RC tags or the stable tag. The
+tag build must reproduce the Ubuntu wheel/sdist digests before attestation or
+publication. Require successful Release, PyPI and container publication runs;
+record the actual package hashes, attestations, SBOM/provenance and image
+digests for both supported architectures. A failed gate is investigated with
+its real output; a workflow/dependency correction requires candidate review.</p>
+<p>Exit: public GitHub/PyPI distributions match accepted hashes, accepted images
+and signatures/attestations are available, and the stable release is public.
+Run the public verifier with <strong>artifacts</strong> scope before advancing the stable
+documentation catalog. Retain its successful run URL and observed job results.</p>
+<h2 id="4-publish-and-verify-stable-documentation-separately">4. Publish and verify stable documentation separately<a class="headerlink" href="#4-publish-and-verify-stable-documentation-separately" title="Permanent link">&para;</a></h2>
+<p>Only after stable artifact verification, prepare a reviewed documentation
+revision with stable 1.8.2 status/evidence, EN/RU entry points and active install
+references. Add its exact package commit and actual successful artifacts
+verification run to the stable-only <code>docs/releases.json</code>; preserve 1.8.1 and
+all historical entries. Keep the candidate's immutable evidence and edition.</p>
+<p>Publish using the existing Pages/mike process. Bind the documentation revision
+separately from the package SHA; promote stable/root/default aliases to 1.8.2
+only at this stage. Verify selected-edition EN/RU entry points, metadata and
+all four downloadable export hashes against the retained native Git manifest.
+Check retained historical mike editions and the actual stable/default aliases.
+Require Pages public verification followed by its separate successful mike-state
+retention job; recover the matching retained artifact before another publication
+if retention fails. Then run the full public-release verifier and record its actual documentation
+entry/version/quickstart checks. A successful Pages/root job or full verifier
+alone does not establish all metadata/export hashes or every retained edition.</p>
+<p>Exit: verified stable root/default and EN/RU edition, four matching exports,
+retained history, full-scope public verification and published stable evidence
+with separate package/documentation identities. Close release tasks only after
+these observations; archive any promotion proposal through normal reconciliation.</p>
+<h2 id="retained-limits-and-completion-record">Retained limits and completion record<a class="headerlink" href="#retained-limits-and-completion-record" title="Permanent link">&para;</a></h2>
+<p>Keep the five <a href="../roadmap-2027-openspec-inventory-current.json">active proposals</a>
+open until their own evidence exists. A human security audit, actual participant
+ETL pilot, historical external configuration/provenance, competitor comparison,
+new capacity measurements and private PyPI administration inspection are not
+created by stable promotion. Track them without labelling the product audited
+or fabricating acceptance. Any reproduced release-blocking defect still stops
+the release regardless of which proposal records it.</p>
+<p>The final release record must contain the reviewed promotion diff and decision,
+exact main/tag/tree identities, source and artifact reviews, five main gate
+URLs, Ubuntu preflight/digests, signed manifest, publication runs and separate
+artifacts/full/documentation verification. No dates are promised before those
+gates pass. Pending steps do not claim completed stable acceptance or publication;
+record actual results in the <a href="../../release-evidence-1.8.2/">stable evidence</a>.</p>
+              
+</div>
+
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/wa-pis/agent-paranoid-android" class="fa fa-code-fork" style="color: #fcfcfc"> wa-pis/agent-paranoid-android</a>
+        </span>
+    
+    
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../search/main.js"></script>
+      <script src="../../js/version-select.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wa-pis.github.io/agent-paranoid-android/versions/next/roadmap/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Roadmap - Agent Paranoid Android</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link href="../css/print-site.css" rel="stylesheet" />
+        <link href="../css/print-site-readthedocs.css" rel="stylesheet" />
+        <link href="../stylesheets/handbook.css" rel="stylesheet" />
+        <link href="../css/version-select.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Roadmap";
+        var mkdocs_page_input_path = "roadmap.md";
+        var mkdocs_page_url = "/agent-paranoid-android/versions/next/roadmap/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+ 
+<meta name="robots" content="noindex">
+
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+
+          <a href=".." class="icon icon-home"> Agent Paranoid Android
+        </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<div lang="en">
+
+  
+    
+
+<p class="caption"><span class="caption-text">Start Here</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="..">Overview</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../getting-started/installation/">Installation</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../getting-started/first-csv/">First CSV Dataset</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../getting-started/related-tables/">Related Tables</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../getting-started/review-output/">Review The Output</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">How-To Guides</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../how-to/business-rules/">Add Business Rules</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../how-to/postgresql/">Profile PostgreSQL</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../how-to/trino/">Profile Through Trino</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../how-to/transformation/">Transform Local Data</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../how-to/dataset-capacity/">Forecast And Scale Datasets</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../how-to/parallel-generation/">Parallel And Streaming CSV</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Integrations</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../how-to/mcp/">Connect An MCP Client</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../ai_integration/">Connect An AI Client</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../operations/containers/">Containers</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Reference</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../reference/">Reference Index</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../concepts/choosing-an-approach/">Choose An Approach</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../concepts/profiles-and-specs/">Profiles And Specs</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../concepts/safety-model/">Safety Model</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Help</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../operations/troubleshooting/">Troubleshooting</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../known-issues/">Known Issues</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Documentation</span></p>
+<ul class="current">
+  
+  <li class="toctree-l1"><a class="reference internal" href="../downloads/">Downloads</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../versions/">Versions</a></li>
+  
+  <li class="toctree-l1 current"><a class="reference internal current" href="#">Roadmap</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#now">Now</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#2027-product-direction">2027 Product Direction</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#delivery-order-and-exit-criteria">Delivery Order And Exit Criteria</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#next-30-days-2026-12-09-to-2027-01-08">Next 30 Days: 2026-12-09 To 2027-01-08</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#capability-and-scale-backlog">Capability And Scale Backlog</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#reliability-effort-and-product-measures">Reliability, Effort And Product Measures</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#next">Next</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#later">Later</a>
+    </li>
+    </ul></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<ul>
+  <li class="toctree-l1">
+    <a class="reference internal" href="../history/">History And Maintenance</a>
+  </li>
+</ul>
+
+  
+
+  
+    
+  
+
+</div>
+
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+<i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+<a href="..">Agent Paranoid Android</a>
+
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Documentation</li>
+      <li class="breadcrumb-item active">Roadmap</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/wa-pis/agent-paranoid-android/edit/main/docs/roadmap.md">Edit on wa-pis/agent-paranoid-android</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+
+
+
+
+<nav class="language-switch" aria-label="Language / Язык">
+  
+    <strong lang="en" aria-current="true">English</strong> ·
+    <a href="../ru/roadmap/" hreflang="ru" lang="ru">Русский</a>
+  
+</nav>
+
+<div lang="en">
+
+<aside class="documentation-identity" aria-label="Documentation version">
+  <strong>Development / not stable</strong> · Package 1.8.2
+  <br>Package source 8b3c5b8dfbf9ce3267d7b762fd31943dc865f694
+  <br>Documentation 8b3c5b8dfbf9ce3267d7b762fd31943dc865f694
+  <br><a href="../../../versions/stable/">Stable version selector</a> · <a href="../downloads/">Downloads</a>
+</aside>
+
+
+
+                <h1 id="roadmap">Roadmap<a class="headerlink" href="#roadmap" title="Permanent link">&para;</a></h1>
+<p>English · <a href="../ru/roadmap/">Русский</a></p>
+<p>These are directions, not committed dates. Stable <a href="../1.8.2-release-status/">1.8.2</a>
+is being prepared; acceptance and publication are pending. The verified
+<a href="../1.8.1-release-status/">1.8.1</a> remains available. <a href="../1.8.2rc2-release-status/">1.8.2rc2</a> is published with
+publicly verified artifacts, packaging merged fixes, refactoring and the
+fictional banking example. Its <a href="../release-evidence-1.8.2rc2/">evidence</a> separates
+source/artifact acceptance from post-publication documentation verification.
+Released capabilities include bounded parallel/streaming generation, capacity
+forecasts, CPython 3.11–3.15, MCP, configurable inference and shared profiling
+privacy. See the <a href="../history/">release history</a> and supported scope before
+planning new features.</p>
+<h2 id="now">Now<a class="headerlink" href="#now" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Prepare stable 1.8.2 through the <a href="../development/stable-release-1.8.2-plan/">promotion plan</a>,
+  retaining the accepted RC2 runtime. The <a href="../development/rc2-openspec-archive-review/">RC2 OpenSpec reconciliation</a>
+  archives three confirmed changes; five evidence-dependent proposals remain open.</li>
+<li>Use the three-table onboarding/SQLite rehearsal from
+  <a href="../development/project-feedback-review/">the feedback handoff</a> and track
+  <a href="../1.8.2rc2-release-status/">1.8.2rc2 candidate acceptance</a> separately from a future stable
+  1.8.2 decision. Historical 100k/1M/10M results retain their original source
+  identity; they do not certify current-release capacity. Independent technical
+  AI reviews are recorded in the PR; a human security audit and participant ETL
+  pilot remain open. Use the <a href="../operations/external-review/">review scope</a> and
+  <a href="../getting-started/product-validation-pilot/#pilot-scorecard">pilot scorecard</a>.</li>
+<li>Maintain <a href="../1.8.1-release-status/">stable 1.8.1</a> while
+  retaining released configurable inference, exact DECIMAL, reviewed
+  transformation and scalable generation contracts. The
+  <a href="../how-to/parallel-generation/">parallel/streaming CSV guide</a> describes the
+  explicit opt-in options; shared profiling semantics and optional exact distinct
+  counting retain source-independent privacy and bounded source access.
+  Current 100,000/750,000-row CSV measurements retain their exact pre-release
+  source identity; see the separate <a href="../release-evidence-1.8.0/">1.8.0 baseline evidence</a>.
+  Current <a href="../release-evidence-1.8.1/">1.8.1 acceptance evidence</a> remains a separate record.</li>
+<li>Follow up on the remaining external <code>1.6.0</code> evidence gaps through the
+  <a href="https://github.com/wa-pis/agent-paranoid-android/tree/main/openspec/changes/external-feedback-1-6">OpenSpec work plan</a>:
+  historical Trino application authentication settings and external profile
+  provenance. The numeric profiling, relational planning/utility, bounded
+  statistics and CLI fixes are in 1.7.0. The <a href="../feedback-acceptance-1.7.0rc1/">RC1 evidence</a>
+  records where they were first accepted; its finite installed
+  checks do not reproduce missing private inputs or the historical 401.</li>
+<li>Keep transformation evidence scoped to the measured routes and artifact.
+  The archived OpenSpec records 36 target-size format combinations, three
+  refusal checks and the trust-boundary review; this grants no data permission.</li>
+<li>Improve onboarding from pilot feedback. Versioned guides and four downloadable
+  formats are already published; see <a href="../versions/">documentation versions</a>.</li>
+<li>Run product-validation pilots on development and analytics workflows.</li>
+<li>Address confirmed client defects, migration feedback and dependency maintenance.</li>
+<li>Monitor source/output consistency, portable business rules and MCP permissions.</li>
+</ul>
+<h2 id="2027-product-direction">2027 Product Direction<a class="headerlink" href="#2027-product-direction" title="Permanent link">&para;</a></h2>
+<p>Reviewed on 2026-12-09 against the release evidence, public stability map,
+source/output matrix and pilot guide. Focus on useful, deterministic test data
+for developers, data engineers and AI clients. Enterprise adoption is an aim,
+not an audited product status. Keep the local deterministic core independent
+of AI providers; AI remains an optional advisor.</p>
+<p>The supplied strategy is planning input, not a feature specification or release
+approval. Dates, version numbers and targets below are provisional for one
+maintainer with AI assistance; funding and external participant availability
+are unconfirmed. Prefer pilot results and repeat use over stars or feature count.</p>
+<h3 id="delivery-order-and-exit-criteria">Delivery Order And Exit Criteria<a class="headerlink" href="#delivery-order-and-exit-criteria" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Window</th>
+<th>Proposed line</th>
+<th>Outcome and evidence required</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>December 2026–March 2027</td>
+<td>1.8.x</td>
+<td>Close candidate/stable acceptance separately, triage active OpenSpec changes, fix confirmed client defects and retain signed/public artifact verification. A stable release needs no known blocking defect or confirmed unremediated critical vulnerability in supported routes.</td>
+</tr>
+<tr>
+<td>January–June 2027</td>
+<td>1.9.x</td>
+<td>Validate onboarding and schema-only demand with pilots. Target a first useful validated dataset in under 15 minutes on the standard fictional scenario; record timing, help and actual client version.</td>
+</tr>
+<tr>
+<td>April–September 2027</td>
+<td>1.10.x</td>
+<td>Measure current-source linked-table/business-rule workloads and resource forecast error before widening supported limits.</td>
+</tr>
+<tr>
+<td>July–December 2027</td>
+<td>1.x or 2.0 candidate</td>
+<td>Complete independent human audit and compatibility review. Use 2.0 only for necessary incompatible public-contract changes, with migration guidance; a calendar or enterprise label alone does not justify it.</td>
+</tr>
+</tbody>
+</table>
+<p>Release windows overlap because maintenance continues. Each release still needs
+its own OpenSpec scope, executable checks, exact-source independent review and
+artifact acceptance. No new source access or transformation activation follows
+from this roadmap.</p>
+<h3 id="next-30-days-2026-12-09-to-2027-01-08">Next 30 Days: 2026-12-09 To 2027-01-08<a class="headerlink" href="#next-30-days-2026-12-09-to-2027-01-08" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>P0 — release evidence:</strong> retain the <a href="../release-evidence-1.8.2rc2/">verified 1.8.2rc2 candidate and
+  documentation acceptance</a> separately from a future
+  stable 1.8.2 decision. Keep
+  <a href="../release-evidence-1.8.2rc1/">verified 1.8.2rc1 evidence</a> bound to its original
+  artifact and retain the stable 1.8.1 recommendation.</li>
+<li><strong>P0 — reconcile work:</strong> inventory top-level active OpenSpec proposals and
+  distinguish shipped-but-unarchived work, unresolved evidence and proposed
+  capabilities. Archive only after baseline/spec reconciliation. Keep a debt
+  register with impact, owner, evidence and revisit trigger; inspect architecture
+  cycles, public API boundaries, duplicated adapter logic and measured hotspots.
+  Use the existing <a href="../reference/stability/">stability map</a>,
+  <a href="../reference/application-boundaries/">application boundaries</a> and
+  <a href="../operations/repository-footprint/">repository footprint diagnosis</a>.</li>
+<li><strong>P1 — pilot usefulness:</strong> use the existing three-table/SQLite rehearsal,
+  clean-environment installation and <a href="../getting-started/product-validation-pilot/#pilot-scorecard">pilot scorecard</a>.
+  Recruit external participants; record failed attempts and required help. A
+  maintainer-run demo is not a participant pilot. Prioritize recurring errors.</li>
+<li><strong>P1 — one scenario first:</strong> propose a bounded fictional banking scenario
+  with accounts, transactions and balance checks. Require a reviewed DatasetSpec,
+  structured rules, expected validation and seeded launcher. Add e-commerce,
+  warehouse/SCD2, telecom and ERP scenarios only when useful to actual pilots.</li>
+<li><strong>P1 — fresh measurements:</strong> smoke-test the current harness, then select an
+  affordable current-source benchmark after reviewing resource/disk limits.
+  Retain failures and budget refusals; do not relabel historical 100k/1M/10M
+  evidence as current capacity. Use <a href="../operations/performance/">the evidence register</a>.</li>
+<li><strong>P2 — next minor proposal:</strong> scope SQL DDL and JSON Schema import as local,
+  metadata-only parsers, without executing SQL or connecting to a source. Record
+  supported dialect/schema subsets, unsupported constructs, limits and mapping
+  to DatasetSpec before implementation. SQL query files, SQL output and the
+  DatasetSpec JSON Schema are not generic DDL/JSON Schema importers.</li>
+<li><strong>P2 — explain and validate:</strong> draft a practical article/demo and collect
+  feedback before publishing or submitting directory listings. Improve README
+  positioning using measured outcomes, not enterprise or anonymity claims.</li>
+</ul>
+<p>First P0 inventory slice: <a href="../development/roadmap-2027-triage/">dated OpenSpec triage and debt follow-up</a>. The report does not archive changes or close external evidence gaps.</p>
+<p>2026-12-12 P0 follow-up: <a href="../development/query-boundary-archive-review/">query-boundary baseline reconciliation</a> archives the two merged PR #748 changes with complete baseline coverage and preserved source bytes. External evidence remains open; the separate banking reconciliation is recorded below.</p>
+<p>First P1 scenario implemented: <a href="https://github.com/wa-pis/agent-paranoid-android/tree/main/examples/banking">fictional banking reconciliation</a>, with a fixed seed, exact DECIMAL postings and independent saved-row balance checks. This is a repository example, not participant-pilot evidence.</p>
+<p>The <a href="../development/banking-baseline-review/">banking baseline reconciliation</a>
+records complete requirement/scenario coverage and retained archival bytes.</p>
+<h3 id="capability-and-scale-backlog">Capability And Scale Backlog<a class="headerlink" href="#capability-and-scale-backlog" title="Permanent link">&para;</a></h3>
+<p>SQL DDL and JSON Schema import are first candidates for usability work; ORM
+models and dbt schema.yml follow confirmed demand. OpenAPI, registry/diff tools
+and a plugin SDK require concrete integration cases. REST, a Web UI and
+remote/distributed generation are deferred until demand justifies their attack
+surface and operating cost. Existing CLI/Python/MCP adapters must keep shared
+safety, generation and validation semantics.</p>
+<p>Research target matrix, <strong>not supported capacity or a benchmark result</strong>. Rows
+mean total generated rows across the dataset; each proposal must also state
+per-entity counts, relationship shape, rules and output format.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Total rows</th>
+<th style="text-align: right;">Fields per row</th>
+<th style="text-align: right;">Tables</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">10,000</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">1</td>
+<td>Candidate smoke workload</td>
+</tr>
+<tr>
+<td style="text-align: right;">100,000</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">5</td>
+<td>Proposed relational workload</td>
+</tr>
+<tr>
+<td style="text-align: right;">1,000,000</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">10</td>
+<td>Proposed bounded scale workload</td>
+</tr>
+<tr>
+<td style="text-align: right;">10,000,000</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">20</td>
+<td>Research; review resources first</td>
+</tr>
+<tr>
+<td style="text-align: right;">100,000,000</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">50</td>
+<td>Exploratory only; not a release condition</td>
+</tr>
+</tbody>
+</table>
+<p>Record hardware, exact source/artifacts, seed/workers, profile/generate/validate
+wall times, process-tree RSS method, output/scratch bytes and forecast error.
+Use hard limits where available and state sampled-RSS limitations. Reject an
+unsupported or unaffordable case instead of silently increasing runtime budgets.
+Cycles, shared/composite PK/FK, global streaming rules, Parquet optimization and
+Windows scalability each need explicit bounded contracts and determinism,
+resource and integrity tests. Distributed generation remains low priority.</p>
+<h3 id="reliability-effort-and-product-measures">Reliability, Effort And Product Measures<a class="headerlink" href="#reliability-effort-and-product-measures" title="Permanent link">&para;</a></h3>
+<p>Maintain threat-model boundaries and regression tests for SQL/allowlist,
+filesystem, MCP/metadata injection, disclosure, parsers and resource exhaustion.
+Schedule a human audit when a reviewer and budget are secured; AI reviews and
+CI do not count as that audit. Measure PII false-positive/false-negative rates
+on approved fictional corpora with stated labels and limits. Formal privacy,
+re-identification guarantees and differential privacy remain separate research.</p>
+<p>Indicative effort split: reliability/security 25%, pilots/workflows 25%,
+performance 20%, new features 15%, communication/community 15%. Rebalance from
+actual maintenance cost and pilot evidence; these percentages are not staffing
+or funding commitments.</p>
+<p>Proposed 2027 targets: 5–10 external pilots, three repeat-using teams, five
+reviewed fictional scenarios, one independent human audit and at least 90%
+release coverage. Baseline adoption and scenario totals are not established;
+create a dated evidence register before claiming progress. 100 stars/10 forks
+are secondary outreach aspirations, not release gates or evidence of adoption.</p>
+<h2 id="next">Next<a class="headerlink" href="#next" title="Permanent link">&para;</a></h2>
+<ul>
+<li>
+<p>Keep the configurable inference matrix green as sources, formats and interfaces
+  evolve. OpenSpec <code>configurable-inference-heuristics</code> records coverage for equivalent
+  safe profiles across Python, CLI and MCP.</p>
+</li>
+<li>
+<p>Keep GitHub Pages as the primary documentation host with native mike versions,
+  bilingual navigation/search and four verified offline formats. The maintainer
+  cancelled the Cloudflare migration on 2026-11-01: it served the same MkDocs site
+  rather than adding managed documentation features. Cloudflare publication and
+  preview workflows are disabled; successful experiment evidence remains in the
+  <a href="../development/cloudflare-pages/">operator record</a>. RTD is superseded and its
+  project-build retirement is owner-managed. The GitHub Pages return passed main
+  Documentation 41336088977, including public verification and retained versions.
+  Cancelled/superseded hosting proposals are archived without accepting their deltas.</p>
+</li>
+<li>Evaluate support beyond the shipped acyclic linked-table engine. Cycles,
+  shared PK/FK identities and global rules are outside its supported scope;
+  any extension needs separate bounded planning and review.</li>
+<li>Simplify CSV and database workflows using pilot feedback.</li>
+<li>Publish runnable examples and short case studies using synthetic fixtures.</li>
+<li>Improve diagnostics where users repeatedly need help.</li>
+</ul>
+<h2 id="later">Later<a class="headerlink" href="#later" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Source-row EAV pivot/unpivot remains deferred. Conditional formulas and
+  source-free EAV modeling shipped in 1.7.0 (first delivered in rc1); transforming existing
+  EAV rows requires a separate proposal for row cardinality, duplicate/null
+  semantics, typed values, provenance and explicitly authorized source I/O.
+  Neither source-free generation nor one-to-one transformation authorizes it.</li>
+<li>Consider monthly-date category inference and a separately reviewed configurable
+  local-category ceiling. Neither is implemented; source-preservation defaults
+  remain 20 non-sensitive values of at most 64 characters, with content checks.</li>
+<li>Add integrations only after demonstrated demand.</li>
+<li>Consider reporting and validation adapters for concrete workflows.</li>
+<li>Evolve public contracts through the compatibility and deprecation policy.</li>
+</ul>
+<p>The finite fictional transformation/session campaign for stable <code>1.6.0</code>
+completed with <a href="../release-evidence-1.6.0/">explicit coverage limits</a>.
+That grants no dataset permission. Changed public activation still requires
+matching specifications, executable evidence and independent exact-source review.</p>
+              
+</div>
+
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../versions/" class="btn btn-neutral float-left" title="Versions"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../history/" class="btn btn-neutral float-right" title="History And Maintenance">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/wa-pis/agent-paranoid-android" class="fa fa-code-fork" style="color: #fcfcfc"> wa-pis/agent-paranoid-android</a>
+        </span>
+    
+    
+      <span><a href="../versions/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../history/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../search/main.js"></script>
+      <script src="../js/version-select.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

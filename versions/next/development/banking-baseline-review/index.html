@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wa-pis.github.io/agent-paranoid-android/versions/next/development/banking-baseline-review/" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>Fictional banking: baseline reconciliation and archival - Agent Paranoid Android</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link href="../../css/print-site.css" rel="stylesheet" />
+        <link href="../../css/print-site-readthedocs.css" rel="stylesheet" />
+        <link href="../../stylesheets/handbook.css" rel="stylesheet" />
+        <link href="../../css/version-select.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Fictional banking: baseline reconciliation and archival";
+        var mkdocs_page_input_path = "development/banking-baseline-review.md";
+        var mkdocs_page_url = "/agent-paranoid-android/versions/next/development/banking-baseline-review/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+ 
+<meta name="robots" content="noindex">
+
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+
+          <a href="../.." class="icon icon-home"> Agent Paranoid Android
+        </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<div lang="en">
+
+  
+    
+
+<p class="caption"><span class="caption-text">Start Here</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../..">Overview</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/installation/">Installation</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/first-csv/">First CSV Dataset</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/related-tables/">Related Tables</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/review-output/">Review The Output</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">How-To Guides</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/business-rules/">Add Business Rules</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/postgresql/">Profile PostgreSQL</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/trino/">Profile Through Trino</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/transformation/">Transform Local Data</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/dataset-capacity/">Forecast And Scale Datasets</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/parallel-generation/">Parallel And Streaming CSV</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Integrations</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/mcp/">Connect An MCP Client</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../ai_integration/">Connect An AI Client</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../operations/containers/">Containers</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Reference</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../reference/">Reference Index</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../concepts/choosing-an-approach/">Choose An Approach</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../concepts/profiles-and-specs/">Profiles And Specs</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../concepts/safety-model/">Safety Model</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Help</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../operations/troubleshooting/">Troubleshooting</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../known-issues/">Known Issues</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Documentation</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../downloads/">Downloads</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../versions/">Versions</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../roadmap/">Roadmap</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<ul>
+  <li class="toctree-l1">
+    <a class="reference internal" href="../../history/">History And Maintenance</a>
+  </li>
+</ul>
+
+  
+
+  
+    
+  
+
+</div>
+
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+<i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+<a href="../..">Agent Paranoid Android</a>
+
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Fictional banking: baseline reconciliation and archival</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/wa-pis/agent-paranoid-android/edit/main/docs/development/banking-baseline-review.md">Edit on wa-pis/agent-paranoid-android</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+
+
+
+
+<nav class="language-switch" aria-label="Language / Язык">
+  
+    <strong lang="en" aria-current="true">English</strong> ·
+    <a href="../../ru/" hreflang="ru" lang="ru">Русский (главная)</a>
+  
+</nav>
+
+<div lang="en">
+
+<aside class="documentation-identity" aria-label="Documentation version">
+  <strong>Development / not stable</strong> · Package 1.8.2
+  <br>Package source 8b3c5b8dfbf9ce3267d7b762fd31943dc865f694
+  <br>Documentation 8b3c5b8dfbf9ce3267d7b762fd31943dc865f694
+  <br><a href="../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
+</aside>
+
+
+
+                <h1 id="fictional-banking-baseline-reconciliation-and-archival">Fictional banking: baseline reconciliation and archival<a class="headerlink" href="#fictional-banking-baseline-reconciliation-and-archival" title="Permanent link">&para;</a></h1>
+<p>Date: 2026-12-11 (Europe/Samara). Fetched development source:
+<code>bcdafacf47f0047363889b9623c24db0e1e55e9f</code>. The reconciliation branch started
+clean from that main, with no ahead/behind divergence. This is a bounded
+documentation reconciliation, not a runtime change or whole debt-audit closure.</p>
+<h2 id="implemented-contract">Implemented contract<a class="headerlink" href="#implemented-contract" title="Permanent link">&para;</a></h2>
+<p>PR <a href="https://github.com/wa-pis/agent-paranoid-android/pull/740">#740</a>, delivery
+<code>873c40a15ef5ffca888d44829991ee623477e442</code>, merged as
+<code>213b0232fa8783bca9dc0f49af4ee1f2defa96d9</code>. A separate read-only agent checked
+the implementation and tests against the complete delta, rather than treating
+its all-checked task list as acceptance.</p>
+<table>
+<thead>
+<tr>
+<th>Requirement or scenario</th>
+<th>Executable evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Runnable fictional banking reconciliation example</td>
+<td><code>examples/banking/dataset_spec.yaml</code> and <code>run.py</code>: four accounts, 24 signed DECIMAL postings, fixed seed 2027, structured foreign keys and exact closing-balance reconciliation</td>
+</tr>
+<tr>
+<td>Repeatable valid end-of-period balances</td>
+<td>Saved CSV bytes match across two runs; positive/negative scale-two amounts and exact balances are checked; CLI returns only counts and reconciliation status</td>
+</tr>
+<tr>
+<td>Damaged saved artifact</td>
+<td>Nine cases reject balance, amount, foreign-key, unique-key and row-count corruption; four cases bypass the shared validator to prove independent arithmetic/reference/count checks; existing-output refusal preserves saved artifacts</td>
+</tr>
+</tbody>
+</table>
+<p>The unique-key check uses the common validator. The delta requires independent
+exact arithmetic, not a second implementation of every schema constraint. The
+<a href="../roadmap-2027-archive-review/">original review</a> records that distinction.
+The example README retains its single-currency, end-of-period limits and excludes
+compliance, external-pilot and production-capacity claims.</p>
+<h2 id="baseline-and-retained-history">Baseline and retained history<a class="headerlink" href="#baseline-and-retained-history" title="Permanent link">&para;</a></h2>
+<p>The complete delta was absent from the <code>public-documentation</code> baseline at the
+fetched source. This change adds its full requirement and both scenarios to that
+baseline, then archives the three original files under
+<code>openspec/changes/archive/2026-12-11-fictional-banking-scenario</code>. No new generation
+capability or permission is introduced.</p>
+<p>The <a href="../evidence/2027-banking-archive-bytes.json">byte manifest</a> binds all three
+original files to their fetched Git bytes and SHA-256 values. A separate archived
+disposition records closure without rewriting the proposal, tasks or delta.
+Documentation checks require the entire delta body in baseline and verify every
+retained byte; the <a href="../roadmap-2027-openspec-inventory-current.json">current inventory</a>
+is regenerated. Earlier dated inventories and review findings remain historical.</p>
+<h2 id="verification-and-limits">Verification and limits<a class="headerlink" href="#verification-and-limits" title="Permanent link">&para;</a></h2>
+<p>Before archival, the independent reader ran 11 banking regressions and the active
+change-set guard: <strong>12 passed</strong>. Focused Ruff, strict MkDocs and all <strong>35</strong> OpenSpec
+items passed on the reviewed integration snapshot that also contained PR #748.
+Post-archive checks and independent review of this patch are recorded in its PR;
+those numbers are separate evidence and must not be inferred from this checklist.</p>
+<p>At the reconciliation source, main's post-#747 dependency audit reported four
+orjson advisories through the unchanged Trino dependency. The separate correction
+in PR #748 subsequently merged as <code>03763875c7754a0a974dc717f196297da2d58bf8</code>
+after final independent review and 51 successful checks with 5 conditional skips.
+That main is integrated here without rewriting branch history. Both new active
+changes are retained and the current inventory is regenerated. This archival
+patch introduces no dependency change or audit bypass; main's new post-merge CI
+and this branch's final CI remain separate delivery evidence.
+No live source, provider, real approval, dependency, version, release or runtime
+registration changes are part of this reconciliation. Human review, external
+pilots, historical Trino configuration and profile provenance remain open in
+their existing changes.</p>
+<p>Initial post-archive checks before #748 integration, at
+<code>57192cc1c817546c12a6a688a759334d40ac66da</code>: <strong>72 passed</strong>
+across banking, documentation, inventory and complete activation-overlay tests.
+Focused Ruff, strict MkDocs, all <strong>33</strong> remaining OpenSpec items and diff checks
+passed. The three archived files were also compared directly with their fetched
+Git bytes. No production module, example, dependency, public fixture or runtime
+policy changed; the full runtime suite is not repeated for this archival patch.
+Remote CI and independent exact-source patch review remain separate PR evidence.</p>
+<p>After integrating main <code>03763875c7754a0a974dc717f196297da2d58bf8</code>, the focused
+banking, documentation, inventory, overlays, public-contract and dependency
+regressions passed: <strong>80 tests</strong>. Focused Ruff, strict MkDocs, all <strong>35</strong> remaining
+OpenSpec items and diff checks passed. These final integration results are
+separate from the initial 72-test/33-item snapshot above. Final exact-head review
+and remote CI are recorded in PR #749; archival alone does not establish them.</p>
+              
+</div>
+
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/wa-pis/agent-paranoid-android" class="fa fa-code-fork" style="color: #fcfcfc"> wa-pis/agent-paranoid-android</a>
+        </span>
+    
+    
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../search/main.js"></script>
+      <script src="../../js/version-select.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
