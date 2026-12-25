@@ -5,8 +5,9 @@ English · [Русский](../ru/getting-started/installation.md)
 Stable `1.8.2` is the recommended default.
 
 The stable package is published and its public artifacts are verified.
-See [1.8.2 release status](../1.8.2-release-status.md) for exact identities and
-this guide revision's separately pending documentation publication/acceptance.
+See [1.8.2 release status](../1.8.2-release-status.md) for exact identities. The
+[first accepted documentation checkpoint, C1 (`e6269d2`)](../release-evidence-1.8.2.md#first-accepted-documentation-checkpoint-c1)
+passed separate publication and verification. Later revisions require their own checks.
 
 Candidate `1.8.2rc2` is published with publicly verified artifacts.
 See [its status](../1.8.2rc2-release-status.md) for exact identities and

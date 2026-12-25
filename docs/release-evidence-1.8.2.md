@@ -4,8 +4,9 @@ Stable 1.8.2 is published on
 [GitHub](https://github.com/wa-pis/agent-paranoid-android/releases/tag/v1.8.2)
 and [PyPI](https://pypi.org/project/agent-paranoid-android/1.8.2/), with three
 signed multi-platform GHCR images. Public artifacts verification passed.
-**This documentation revision's publication and acceptance remain pending**;
-package acceptance and documentation acceptance have separate identities.
+The first stable documentation checkpoint, C1, also passed publication and
+acceptance at the exact revision recorded below. This later evidence update
+records C1; package, C1 and subsequent documentation revisions have separate identities.
 
 ## Accepted source and signed identity
 
@@ -154,21 +155,110 @@ configuration, competitor comparison or new capacity measurements. Five
 evidence-dependent OpenSpec proposals remain open. No real dataset, preservation
 consent, broader source access or new transformation activation is authorized.
 
-## Documentation publication and acceptance pending
+## First accepted documentation checkpoint: C1
 
-After successful package verification, this separate documentation revision
-prepares the stable catalog and EN/RU guidance for package source
-`8b3c5b8dfbf9ce3267d7b762fd31943dc865f694`.
-Its generated `documentation_revision` will be its actual clean documentation
-commit, not the package commit. **Pages publication/public verification, native
-mike-state retention, independent EN/RU metadata and same-build entry/four-export
-hashes, and full-scope release verification remain pending.** No future run,
-revision or download hash is asserted here.
+This checkpoint accepts the first stable 1.8.2 documentation publication for
+the unchanged package source `8b3c5b8dfbf9ce3267d7b762fd31943dc865f694`.
+It does not accept the bytes of this later evidence update.
 
-The existing [documentation procedure](development/documentation.md) and
-[stable plan](development/stable-release-1.8.2-plan.md) govern those gates.
-The retained numbered stable/RC editions and actual next state must survive;
-RC2 documentation proofs retain their own revision and cannot accept this new
-stable edition. A later evidence-closure revision must identify the exact
-revision verified by its earlier proofs and complete its own applicable
-publication/retention/byte checks.
+| Documentation identity | Accepted C1 value |
+| --- | --- |
+| Clean main documentation revision | `e6269d2370385525aa1d23bf64271b4e93e67e9c` |
+| Documentation source tree | `9d9fadaecd1a0cc64cd1d2918507527e798f5d37` |
+| Reviewed [PR #811](https://github.com/wa-pis/agent-paranoid-android/pull/811) head, same tree | `3a424dc9619f155c912bbca3bf4f47bb099b2836` |
+| Retained native mike commit | `f75da3a0a9b337e0485f062a8be57c295a90d4ff` |
+| Retained native tree | `2197baa91482bc7c00706ecb0cb3d894231207cf` |
+| Generated status | `Maintained stable guidance` |
+
+[Documentation/Pages run 51808436827](https://github.com/wa-pis/agent-paranoid-android/actions/runs/51808436827)
+completed four successful publication jobs:
+[build](https://github.com/wa-pis/agent-paranoid-android/actions/runs/51808436827/job/160167606638),
+[deploy](https://github.com/wa-pis/agent-paranoid-android/actions/runs/51808436827/job/160168434468),
+[public verification](https://github.com/wa-pis/agent-paranoid-android/actions/runs/51808436827/job/160168647937)
+and [native retention](https://github.com/wa-pis/agent-paranoid-android/actions/runs/51808436827/job/160168731599).
+The isolated PR preview job was intentionally skipped on main. Retention verified
+the same-run native artifact and fast-forwarded `gh-pages` from
+`2ad33e254be158eff1134a77738503860938c07c` to the native commit above.
+
+| Same-run retained artifact | Artifact ID | SHA-256 |
+| --- | ---: | --- |
+| [documentation-site](https://github.com/wa-pis/agent-paranoid-android/actions/runs/51808436827/artifacts/17856494853) | 17856494853 | `661484f7e0c2e37bff21852ca7a2baf8e624afb547ee05575857b3380d79cc4c` |
+| [documentation-mike-state](https://github.com/wa-pis/agent-paranoid-android/actions/runs/51808436827/artifacts/17856294371) | 17856294371 | `0b647bf01815af2d427658596b166b40bf1ac747741ec72e28105bc90d7c37c7` |
+
+These workflow artifacts have 90-day retention. The independent public-byte
+check used the matching retained native Git state and each edition's own
+trusted manifest, not a local rebuild or a baseline derived from the live site.
+Artifact metadata/logs and fetched native Git objects established the same-run
+binding; the independent reviewer did not redundantly download the large
+workflow artifacts.
+
+### Same-build public bytes and bilingual scope
+
+Root, `versions/stable/` and `versions/1.8.2/` all identified package 1.8.2,
+the accepted package commit and C1 documentation revision above. The native
+index had 16 entries, with stable mapped only to 1.8.2. The root was a separate
+build; stable and numbered copies had identical retained manifests and exports:
+
+| C1 edition | Native download-manifest SHA-256 | EN entry SHA-256 | RU entry SHA-256 |
+| --- | --- | --- | --- |
+| Root | `b29b89a497eab83cccf053cef7ba5e15964b9c4581437de817b2b1bb627839ef` | `a1006a7b00cae788a0d48a22fff3fc3d7c320f1ed7f7c38b68cb3d7c9d96b57e` | `2928afecb9e0b1b0abd7f9a8d0b3fd6d1d75c8c885760cc6da7bf3e556b1c647` |
+| Stable and numbered 1.8.2 | `3336ede6e4a64d7c9b5b4c959eacacb6cb920e9dbb99ca61b758c39eb32da4e3` | `8b0c1e6ac61c5c5d628840ee4f1d36fe79ac11db7c0cd4270e37166cb8b8e97f` | `86fb520572336c1a7d0077321102cd3d423f19086ed5f8936abb6b9f9c33d7ea` |
+
+| C1 export | Root SHA-256 | Stable and numbered 1.8.2 SHA-256 |
+| --- | --- | --- |
+| `handbook.pdf` | `32bd2917cc842ea3a085be6146a288e4384fe8434337662053b463949b154c19` | `b3f5913afdeaf95a159cb9e02af33ad0c6427c5712b688084b917754187c4ac6` |
+| `handbook.html` | `a27b9854a1de4b400cabc47f5c8e8047ac24c6eb754089ce248574e584ea3044` | `0f133316b18ecd05c43cf6e30e3af887cb4bb4181852252bd5e07d2ff61166f3` |
+| `handbook.md.zip` | `07f1119228191ea907e9938d8a491597af5b3bcf5a0844c5d60b3e835c07fe69` | `a738b584d3c17ffeccca6ccd7c6a9e920d1e91d3d9f4254189ed9eeb06e7e5f7` |
+| `site.zip` | `533a812829748b26d9833b75da0d12bd8374424a84a650bda8628f6279f55f16` | `05a24c57c4108fa040ab5aa38b6b2bc248a4e84d2e5d022135b432bc6a0acaf8` |
+
+The independent bounded check made **40 HTTPS GETs, all HTTP 200, totalling
+40,266,959 bytes**. It matched 12 EN/RU entry/installation pages byte-for-byte,
+12 language links/canonicals, nine exact installation-pin checks where commands
+occur, six same-language entry-to-installation navigation checks and six search
+page byte checks. All three bilingual search indices matched, with 1,132
+documents each, `en`/`ru` configuration and Trino documents in both languages.
+These are static served-byte/navigation/search-content checks, not interactive
+browser execution.
+
+All twelve public export downloads matched the retained hashes. Three PDFs
+passed header/EOF checks; three standalone HTML exports had no remote resources;
+six ZIPs passed CRC, safe-path, identity and nested chapter/site checks without
+extraction or execution. All **4,084** pre-promotion historical edition paths,
+including **338** actual `next` paths, retained exact Git mode/type/object identity
+and native ancestry. The mutable compatibility `versions/index.html` was
+excluded from that immutable-edition comparison.
+
+### Full public-release verifier: F1
+
+[Full verifier 51809169436](https://github.com/wa-pis/agent-paranoid-android/actions/runs/51809169436)
+completed **13/13 successful jobs**, with no failed or skipped jobs, for
+`v1.8.2`, exact package source `8b3c5b8dfbf9ce3267d7b762fd31943dc865f694`
+and `scope=full`. Its workflow ran from main C1 revision
+`e6269d2370385525aa1d23bf64271b4e93e67e9c`. All **113/113 recorded steps**
+succeeded, including the live documentation step and `quickstart smoke: ok`.
+Fresh public identity readbacks before and after that executed step both
+identified the same C1 revision.
+
+F1 rechecked the eight public wheel profiles and three actual published images.
+Its public container runtime checks were AMD64; the six publisher architecture
+cells remain separate evidence. Its documentation step checks the English
+stable root/version/quickstart and does not replace the independent bilingual,
+same-build metadata/export or retained-history checks above.
+
+### Later evidence revisions
+
+This later C2 evidence update records the accepted C1 checkpoint. Generated
+`documentation_revision` always identifies its own actual clean documentation
+commit, separately from package source and C1. C1 run results and hashes accept
+C1 bytes; they do not self-certify this later source revision. Each later
+revision requires its own Pages publication, native retention, same-build public
+entry/metadata/four-export checks and applicable full verification under the
+[documentation procedure](development/documentation.md) and
+[stable plan](development/stable-release-1.8.2-plan.md). Actual later acceptance
+is recorded in its run artifacts and external verification report, without
+inventing future revisions, workflow IDs or export hashes in this source.
+
+RC2 and all earlier documentation proofs retain their original identities.
+These technical checks do not constitute human audit, private-service or native
+security-scan acceptance, participant-pilot evidence, dataset/preservation consent or
+new transformation activation.

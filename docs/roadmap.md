@@ -3,8 +3,10 @@
 English · [Русский](ru/roadmap.md)
 
 These are directions, not committed dates. Stable [1.8.2](1.8.2-release-status.md)
-is published with publicly verified artifacts; its separate stable-documentation
-publication and acceptance are pending. [1.8.2rc2](1.8.2rc2-release-status.md) remains published with
+is published with publicly verified artifacts; its first documentation checkpoint
+[C1 (`e6269d2`)](release-evidence-1.8.2.md#first-accepted-documentation-checkpoint-c1)
+passed separate publication and acceptance. Later revisions require their own
+checks. [1.8.2rc2](1.8.2rc2-release-status.md) remains published with
 publicly verified artifacts, packaging merged fixes, refactoring and the
 fictional banking example. Its [evidence](release-evidence-1.8.2rc2.md) separates
 source/artifact acceptance from post-publication documentation verification.
@@ -15,9 +17,10 @@ planning new features.
 
 ## Now
 
-- Complete the separate stable 1.8.2 documentation publication through the
-  [promotion plan](development/stable-release-1.8.2-plan.md), retaining the
-  published package's accepted RC2 runtime. The [RC2 OpenSpec reconciliation](development/rc2-openspec-archive-review.md)
+- Retain stable 1.8.2's [accepted C1 documentation checkpoint](release-evidence-1.8.2.md#first-accepted-documentation-checkpoint-c1)
+  by revision under the [promotion plan](development/stable-release-1.8.2-plan.md),
+  with fresh publication, retention and public-byte checks for later revisions.
+  The published package retains its accepted RC2 runtime. The [RC2 OpenSpec reconciliation](development/rc2-openspec-archive-review.md)
   archives three confirmed changes; five evidence-dependent proposals remain open.
 - Use the three-table onboarding/SQLite rehearsal from
   [the feedback handoff](development/project-feedback-review.md) and track
@@ -83,8 +86,9 @@ from this roadmap.
 
 - **P0 — release evidence:** retain the [verified 1.8.2rc2 candidate and
   documentation acceptance](release-evidence-1.8.2rc2.md) separately from
-  [stable 1.8.2 package acceptance](release-evidence-1.8.2.md); complete the
-  stable documentation's own publication and verification. Keep
+  [stable 1.8.2 package acceptance](release-evidence-1.8.2.md) and its
+  [first accepted documentation checkpoint, C1](release-evidence-1.8.2.md#first-accepted-documentation-checkpoint-c1).
+  Keep each later documentation revision bound to its own checks. Retain
   [verified 1.8.2rc1 evidence](release-evidence-1.8.2rc1.md) bound to its original
   artifact and recommend published stable 1.8.2.
 - **P0 — reconcile work:** inventory top-level active OpenSpec proposals and

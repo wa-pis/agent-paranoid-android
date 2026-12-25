@@ -11,8 +11,9 @@ explicit specification, then review the plan before generating fresh values.
 Stable `1.8.2` is the recommended release.
 
 The stable package and all three container images passed
-[public artifact verification](1.8.2-release-status.md). This guide revision's
-Pages publication, metadata/download checks and full verification remain pending.
+[public artifact verification](1.8.2-release-status.md). The first accepted stable
+documentation checkpoint is [C1 (`e6269d2`)](release-evidence-1.8.2.md#first-accepted-documentation-checkpoint-c1).
+Later revisions require their own publication, retention and public-byte checks.
 
 Candidate `1.8.2rc2` is published with publicly verified artifacts.
 See [candidate status](1.8.2rc2-release-status.md) for exact identities and

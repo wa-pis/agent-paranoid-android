@@ -14,9 +14,12 @@ review/gates, Ubuntu acceptance, signed publication and
 [public artifact verification](https://github.com/wa-pis/agent-paranoid-android/actions/runs/51802205606)
 passed. The [release evidence](release-evidence-1.8.2.md) retains their exact
 identities and scopes separately from candidate history.
-The stable catalog/guide revision is now being prepared after that artifact
-gate; its Pages, retained-state, EN/RU/export and full verification remain
-pending under the [plan](development/stable-release-1.8.2-plan.md).
+The first stable documentation checkpoint passed Pages publication, native
+retention, independent EN/RU/same-build export checks and full verification at
+C1 revision `e6269d2370385525aa1d23bf64271b4e93e67e9c`; see the
+[exact evidence](release-evidence-1.8.2.md). Later documentation revisions have
+their own metadata and publication checks under the
+[plan](development/stable-release-1.8.2-plan.md).
 
 ## 1.8.2rc2 Candidate
 
