@@ -8,6 +8,9 @@ Stable `1.8.1` is published; see its
 [release status](1.8.1-release-status.md) for public verification. RC5 remains the accepted historical
 runtime baseline with its original [campaign evidence](acceptance-evidence-1.6.0rc5.md).
 
+Stable 1.8.2 is [being prepared](release-evidence-1.8.2.md); its source/artifact
+acceptance and publication are pending, so it is not an accepted entry below.
+
 | Version | Evidence |
 | --- | --- |
 | `1.8.2rc2` | [Candidate, public artifacts and versioned documentation verified](release-evidence-1.8.2rc2.md) |

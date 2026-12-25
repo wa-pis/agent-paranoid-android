@@ -47,16 +47,17 @@ python3 -m pip install agent-paranoid-android
 ```
 
 Add only the integrations the AI client needs. The exact pin below selects
-stable 1.8.1; see [publication status](1.8.1-release-status.md).
+stable 1.8.2 after verified publication. Acceptance and publication are pending;
+see [publication status](1.8.2-release-status.md) before using that pin.
 
 ```bash
 python3 -m pip install "agent-paranoid-android[mcp,trino]"
 python3 -m pip install "agent-paranoid-android[openai]"
-python3 -m pip install "agent-paranoid-android[gigachat]==1.8.1"
+python3 -m pip install "agent-paranoid-android[gigachat]==1.8.2"
 ```
 
 The experimental GigaChat adapter is included in stable `1.5.0` as an explicit
-opt-in and retained in stable `1.8.1`. OpenAI remains the default
+opt-in and retained in stable `1.8.2`. OpenAI remains the default
 provider. Follow
 [Use The GigaChat Advisor](how-to/gigachat.md) before configuring credentials.
 

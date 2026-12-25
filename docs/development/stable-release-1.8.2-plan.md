@@ -1,8 +1,11 @@
 # Stable 1.8.2 release plan
 
-Prepared 2026-12-25 UTC. Status: **plan only**. Stable/default remains 1.8.1;
-no stable version bump, accepted-commit change, tag or publication is performed
-by this plan. The promotion procedure is governed by
+Prepared 2026-12-25 UTC. Status: **stable preparation in progress** after
+PR #809 merged as `f58278267c2d55d7a4e6cc0c78e0ba474b0237fa`.
+The separate preparation branch updates version metadata and active guides;
+stable source/artifact acceptance and publication remain pending. The verified
+stable catalog/default remains 1.8.1; no accepted-commit setting, tag or
+publication is changed. The promotion procedure is governed by
 [the release contract](../release.md), not by task completion or a matching
 version string.
 
@@ -52,16 +55,16 @@ Expected changes are limited to:
 - Existing release-validation assertions that only normalize a hard-coded
   version to the active package version, under the existing release contract.
 
-One specific reconciliation hunk needs explicit final-review classification:
+One specific reconciliation hunk received independent scope classification:
 `tests/test_documentation.py` removes only the three archived names from the
 existing active-OpenSpec inventory expectation. It changes no test logic,
 scenario, fixture, runtime/safety assertion or product coverage. Proposed
-classification: declarative archive inventory metadata. The release contract's
-explicit test exception names version-only assertions, so this classification
-must be resolved by the independent promotion review before a stable tag. If
-the hunk is outside the permitted contract, obtain acceptance through a newly
-numbered RC; do not broaden policy or silently skip the inventory check.
-This is not a general exception for documentation-test edits.
+classification: declarative archive inventory metadata. Independent review of
+`c1425634d5b773631e1afe5c04c3b232f62299e6` found it fits the existing OpenSpec
+archive-metadata category: enumeration and the equality assertion are unchanged.
+This does not extend the separate version-only assertion exception or grant
+general permission to edit documentation tests. Fresh final promotion review
+must still bind the complete stable SHA, including this unchanged hunk.
 
 **Stop promotion and prepare a new numbered RC** for any runtime/API, dependency,
 packaging/build, workflow/container, security-boundary, schema, fixture or
@@ -164,4 +167,5 @@ The final release record must contain the reviewed promotion diff and decision,
 exact main/tag/tree identities, source and artifact reviews, five main gate
 URLs, Ubuntu preflight/digests, signed manifest, publication runs and separate
 artifacts/full/documentation verification. No dates are promised before those
-gates pass. This plan has not executed any stable release gate or publication.
+gates pass. Pending steps do not claim completed stable acceptance or publication;
+record actual results in the [stable evidence](../release-evidence-1.8.2.md).

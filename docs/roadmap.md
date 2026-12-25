@@ -2,8 +2,9 @@
 
 English · [Русский](ru/roadmap.md)
 
-These are directions, not committed dates. Stable [1.8.1](1.8.1-release-status.md)
-remains recommended. [1.8.2rc2](1.8.2rc2-release-status.md) is published with
+These are directions, not committed dates. Stable [1.8.2](1.8.2-release-status.md)
+is being prepared; acceptance and publication are pending. The verified
+[1.8.1](1.8.1-release-status.md) remains available. [1.8.2rc2](1.8.2rc2-release-status.md) is published with
 publicly verified artifacts, packaging merged fixes, refactoring and the
 fictional banking example. Its [evidence](release-evidence-1.8.2rc2.md) separates
 source/artifact acceptance from post-publication documentation verification.

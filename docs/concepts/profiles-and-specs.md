@@ -43,7 +43,8 @@ field-scoped labels, and default MCP responses do not receive the exact enum.
 
 ### SQL Query Source
 
-This source type is available in stable `1.8.1`.
+Preparation for stable `1.8.2` retains this source type; see
+[publication status](../1.8.2-release-status.md).
 
 One reviewed local query file can shape a PostgreSQL or Trino virtual entity:
 
