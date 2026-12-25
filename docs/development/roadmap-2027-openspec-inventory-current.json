@@ -34,26 +34,6 @@
       "disposition": "open-work-or-evidence"
     },
     {
-      "change": "feedback-release-1-8-2rc2",
-      "completed": 9,
-      "open_tasks": [],
-      "missing_documents": [],
-      "spec_files": [],
-      "evidence_files": [],
-      "disposition": "baseline-review-required"
-    },
-    {
-      "change": "fix-transformation-root-option-diagnostics",
-      "completed": 6,
-      "open_tasks": [],
-      "missing_documents": [],
-      "spec_files": [
-        "specs/selective-source-transformation/spec.md"
-      ],
-      "evidence_files": [],
-      "disposition": "baseline-review-required"
-    },
-    {
       "change": "port-local-improvements-1-7-1",
       "completed": 14,
       "open_tasks": [
@@ -71,21 +51,6 @@
         "legacy-evidence-index.json",
         "public-csv-current-results.json",
         "review-guide.md",
-        "verification.md"
-      ],
-      "disposition": "open-work-or-evidence"
-    },
-    {
-      "change": "preserve-cli-artifact-no-overwrite",
-      "completed": 7,
-      "open_tasks": [
-        "Confirm reviewed delivery and baseline reconciliation."
-      ],
-      "missing_documents": [],
-      "spec_files": [
-        "specs/artifact-contract/spec.md"
-      ],
-      "evidence_files": [
         "verification.md"
       ],
       "disposition": "open-work-or-evidence"

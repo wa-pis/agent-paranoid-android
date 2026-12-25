@@ -14,6 +14,10 @@
 
 ## Сейчас
 
+- Подготовить stable 1.8.2 по [плану продвижения — English](../development/stable-release-1.8.2-plan.md),
+  сохранив принятый runtime RC2. [Сверка OpenSpec RC2 — English](../development/rc2-openspec-archive-review.md)
+  закрывает три подтверждённых изменения; пять предложений с недостающими
+  свидетельствами остаются открытыми.
 - Использовать готовый трёхтабличный пример/SQLite из
   [работ по фидбеку](../development/project-feedback-review.md); отслеживать
   [приёмку кандидата 1.8.2rc2 — English](../1.8.2rc2-release-status.md) отдельно от решения о stable
