@@ -14,6 +14,9 @@ planning new features.
 
 ## Now
 
+- Prepare stable 1.8.2 through the [promotion plan](development/stable-release-1.8.2-plan.md),
+  retaining the accepted RC2 runtime. The [RC2 OpenSpec reconciliation](development/rc2-openspec-archive-review.md)
+  archives three confirmed changes; five evidence-dependent proposals remain open.
 - Use the three-table onboarding/SQLite rehearsal from
   [the feedback handoff](development/project-feedback-review.md) and track
   [1.8.2rc2 candidate acceptance](1.8.2rc2-release-status.md) separately from a future stable

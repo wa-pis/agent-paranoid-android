@@ -21,6 +21,10 @@ Pages/full-release verification scopes. Stable 1.8.1 remains recommended.
 Historical evidence retains its own source and artifacts; publication does not
 authorize a dataset, preservation consent or new transformation activation.
 
+The [stable 1.8.2 plan](development/stable-release-1.8.2-plan.md) records the
+permitted promotion diff, fresh exact-source/artifact gates and separate stable
+documentation publication. It prepares no tag or stable publication.
+
 ## 1.8.2rc1 Feedback Candidate
 
 Candidate [1.8.2rc1](1.8.2rc1-release-status.md) is published and publicly verified.

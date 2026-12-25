@@ -10,6 +10,25 @@ behavior is described by the canonical
 [OpenSpec capabilities](https://github.com/wa-pis/agent-paranoid-android/tree/main/openspec/specs)
 and the task-oriented documentation site.
 
+## 2026-12-25 RC2 reconciliation
+
+Archived `feedback-release-1-8-2rc2`,
+`fix-transformation-root-option-diagnostics` and
+`preserve-cli-artifact-no-overwrite` after confirming delivered behavior in
+accepted 1.8.2rc2 and its separately verified public documentation.
+Normal archival adds two complete requirements and eight scenarios to
+`artifact-contract` and `selective-source-transformation`. The release-only
+change has no spec delta and uses its declared `--skip-specs` scope.
+
+All twelve original files retain their bytes and modes. Separate dispositions
+close delivery/reconciliation without rewriting historical checkpoints.
+The [report and compact manifest](development/rc2-openspec-archive-review.md)
+record the evidence, exact baseline bodies and unchanged payload groups.
+Five evidence-dependent proposals remain open. This local reconciliation
+changes no runtime, activation, dependency, version or release publication;
+stable/default remains 1.8.1. The next step is the
+[stable 1.8.2 plan](development/stable-release-1.8.2-plan.md).
+
 ## 2026-10-25 reconciliation
 
 Fourteen completed changes were archived after checking their actual merge,
