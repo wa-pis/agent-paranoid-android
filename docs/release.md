@@ -6,14 +6,17 @@ The [project-feedback handoff](development/project-feedback-review.md) preserves
 the preparation context. [1.8.2rc2 acceptance](release-evidence-1.8.2rc2.md)
 records the actual signed release, exact-source gates and public artifacts.
 
-## 1.8.2 Stable Preparation
+## 1.8.2 Stable Publication
 
-Stable [1.8.2](1.8.2-release-status.md) is being prepared from accepted RC2
-through the permitted version and documentation changes. The
-[preparation evidence](release-evidence-1.8.2.md) and
-[plan](development/stable-release-1.8.2-plan.md) keep fresh stable-source and
-artifact acceptance separate from candidate history. Publication is pending;
-the verified stable catalog remains on 1.8.1 until public artifacts pass.
+Stable [1.8.2](1.8.2-release-status.md) is published from the accepted RC2
+runtime through the permitted version and documentation changes. Fresh exact-main
+review/gates, Ubuntu acceptance, signed publication and
+[public artifact verification](https://github.com/wa-pis/agent-paranoid-android/actions/runs/51802205606)
+passed. The [release evidence](release-evidence-1.8.2.md) retains their exact
+identities and scopes separately from candidate history.
+The stable catalog/guide revision is now being prepared after that artifact
+gate; its Pages, retained-state, EN/RU/export and full verification remain
+pending under the [plan](development/stable-release-1.8.2-plan.md).
 
 ## 1.8.2rc2 Candidate
 

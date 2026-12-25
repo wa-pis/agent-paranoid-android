@@ -1,8 +1,8 @@
 # Runnable Local PostgreSQL Example
 
 > Stable `1.5.0` includes the baseline `run.sh` workflow plus `run-jdbc.sh`,
-> `run-wildcard.sh`, and `run-query.sh`. These remain in prospective stable
-> `1.8.2` after verified publication; see [release status](../../docs/1.8.2-release-status.md).
+> `run-wildcard.sh`, and `run-query.sh`. These remain in stable
+> `1.8.2`; see [release status](../../docs/1.8.2-release-status.md) for verified package publication.
 
 This example creates a disposable local PostgreSQL cluster with two related
 synthetic tables, a SELECT-only profiling role, and an empty target database.

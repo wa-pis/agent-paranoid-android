@@ -47,8 +47,8 @@ python3 -m pip install agent-paranoid-android
 ```
 
 Add only the integrations the AI client needs. The exact pin below selects
-stable 1.8.2 after verified publication. Acceptance and publication are pending;
-see [publication status](1.8.2-release-status.md) before using that pin.
+published stable 1.8.2; see [publication status](1.8.2-release-status.md)
+before using that pin.
 
 ```bash
 python3 -m pip install "agent-paranoid-android[mcp,trino]"

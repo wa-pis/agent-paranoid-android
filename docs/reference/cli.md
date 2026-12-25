@@ -2,8 +2,8 @@
 
 English · [Русский](../ru/reference/cli.md)
 
-This reference describes stable `1.8.2` preparation; acceptance and publication
-are pending. Check [publication status](../1.8.2-release-status.md) before installing. For complete tasks start with
+This reference describes stable `1.8.2`. Check
+[publication status](../1.8.2-release-status.md) before installing. For complete tasks start with
 [the user guide](../index.md) or [Transform Local Data](../how-to/transformation.md).
 Historical anchors are retained so existing links keep working.
 

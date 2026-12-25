@@ -3,8 +3,8 @@
 English · [Русский](ru/roadmap.md)
 
 These are directions, not committed dates. Stable [1.8.2](1.8.2-release-status.md)
-is being prepared; acceptance and publication are pending. The verified
-[1.8.1](1.8.1-release-status.md) remains available. [1.8.2rc2](1.8.2rc2-release-status.md) is published with
+is published with publicly verified artifacts; its separate stable-documentation
+publication and acceptance are pending. [1.8.2rc2](1.8.2rc2-release-status.md) remains published with
 publicly verified artifacts, packaging merged fixes, refactoring and the
 fictional banking example. Its [evidence](release-evidence-1.8.2rc2.md) separates
 source/artifact acceptance from post-publication documentation verification.
@@ -15,18 +15,19 @@ planning new features.
 
 ## Now
 
-- Prepare stable 1.8.2 through the [promotion plan](development/stable-release-1.8.2-plan.md),
-  retaining the accepted RC2 runtime. The [RC2 OpenSpec reconciliation](development/rc2-openspec-archive-review.md)
+- Complete the separate stable 1.8.2 documentation publication through the
+  [promotion plan](development/stable-release-1.8.2-plan.md), retaining the
+  published package's accepted RC2 runtime. The [RC2 OpenSpec reconciliation](development/rc2-openspec-archive-review.md)
   archives three confirmed changes; five evidence-dependent proposals remain open.
 - Use the three-table onboarding/SQLite rehearsal from
   [the feedback handoff](development/project-feedback-review.md) and track
-  [1.8.2rc2 candidate acceptance](1.8.2rc2-release-status.md) separately from a future stable
-  1.8.2 decision. Historical 100k/1M/10M results retain their original source
+  [1.8.2rc2 candidate acceptance](1.8.2rc2-release-status.md) separately from
+  [stable 1.8.2 evidence](release-evidence-1.8.2.md). Historical 100k/1M/10M results retain their original source
   identity; they do not certify current-release capacity. Independent technical
   AI reviews are recorded in the PR; a human security audit and participant ETL
   pilot remain open. Use the [review scope](operations/external-review.md) and
   [pilot scorecard](getting-started/product-validation-pilot.md#pilot-scorecard).
-- Maintain [stable 1.8.1](1.8.1-release-status.md) while
+- Maintain [stable 1.8.2](1.8.2-release-status.md) while
   retaining released configurable inference, exact DECIMAL, reviewed
   transformation and scalable generation contracts. The
   [parallel/streaming CSV guide](how-to/parallel-generation.md) describes the
@@ -34,7 +35,7 @@ planning new features.
   counting retain source-independent privacy and bounded source access.
   Current 100,000/750,000-row CSV measurements retain their exact pre-release
   source identity; see the separate [1.8.0 baseline evidence](release-evidence-1.8.0.md).
-  Current [1.8.1 acceptance evidence](release-evidence-1.8.1.md) remains a separate record.
+  Historical [1.8.1 acceptance evidence](release-evidence-1.8.1.md) remains a separate record.
 - Follow up on the remaining external `1.6.0` evidence gaps through the
   [OpenSpec work plan](https://github.com/wa-pis/agent-paranoid-android/tree/main/openspec/changes/external-feedback-1-6):
   historical Trino application authentication settings and external profile
@@ -81,10 +82,11 @@ from this roadmap.
 ### Next 30 Days: 2026-12-09 To 2027-01-08
 
 - **P0 — release evidence:** retain the [verified 1.8.2rc2 candidate and
-  documentation acceptance](release-evidence-1.8.2rc2.md) separately from a future
-  stable 1.8.2 decision. Keep
+  documentation acceptance](release-evidence-1.8.2rc2.md) separately from
+  [stable 1.8.2 package acceptance](release-evidence-1.8.2.md); complete the
+  stable documentation's own publication and verification. Keep
   [verified 1.8.2rc1 evidence](release-evidence-1.8.2rc1.md) bound to its original
-  artifact and retain the stable 1.8.1 recommendation.
+  artifact and recommend published stable 1.8.2.
 - **P0 — reconcile work:** inventory top-level active OpenSpec proposals and
   distinguish shipped-but-unarchived work, unresolved evidence and proposed
   capabilities. Archive only after baseline/spec reconciliation. Keep a debt

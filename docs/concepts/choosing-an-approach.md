@@ -8,7 +8,7 @@ primary interfaces are the CLI and Python library. Database clients, MCP, and
 AI providers are optional integrations around the same review and validation
 boundaries.
 
-Preparation for stable `1.8.2` retains the database workflows below; see
+Stable `1.8.2` retains the database workflows below; see
 [publication status](../1.8.2-release-status.md).
 
 ## Quick Comparison

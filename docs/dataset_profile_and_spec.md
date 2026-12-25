@@ -157,7 +157,7 @@ PostgreSQL or Trino query as a virtual entity. Its `source_type` is `postgres_qu
 `trino_query`. It is retained in stable `1.8.2`; see [release status](1.8.2-release-status.md).
 Since RC5, the profile records a stable `source_fingerprint`, a
 `source_policy_version`, and ordinary safe entity metadata and aggregates.
-Stable 1.8.2 preparation retains `source_policy_version: "1.2"`.
+Stable 1.8.2 retains `source_policy_version: "1.2"`.
 This source-policy version is separate from DatasetSpec's schema version;
 older query fingerprints remain historical evidence.
 

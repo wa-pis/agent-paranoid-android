@@ -32,8 +32,8 @@ bind generated child values to generated parent keys.
 Stable 1.8.2 counts every non-null CSV value within the
 existing input and invocation budgets. Small profiles use private in-memory
 digest sets. Above 1,000,000 retained distinct digests it switches to bounded
-DuckDB/Arrow storage. Stable 1.8.2 acceptance and publication are pending. After
-[verified publication](../1.8.2-release-status.md), install with
+DuckDB/Arrow storage. Install the
+[verified stable release](../1.8.2-release-status.md) with
 `pip install 'agent-paranoid-android[profiling]==1.8.2'`.
 Published 1.7.1 does not include this extra.
 Missing dependencies or native resource exhaustion fail the profile rather than

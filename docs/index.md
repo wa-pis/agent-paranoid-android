@@ -10,15 +10,15 @@ explicit specification, then review the plan before generating fresh values.
 
 Stable `1.8.2` is the recommended release.
 
-This is stable-release preparation: acceptance and publication are pending.
-The last publicly verified stable release is [1.8.1](1.8.1-release-status.md).
-Use the 1.8.2 pins below only after its publication is verified.
+The stable package and all three container images passed
+[public artifact verification](1.8.2-release-status.md). This guide revision's
+Pages publication, metadata/download checks and full verification remain pending.
 
 Candidate `1.8.2rc2` is published with publicly verified artifacts.
 See [candidate status](1.8.2rc2-release-status.md) for exact identities and
 post-publication documentation verification.
 
-After publication is verified, use the CLI below or the runnable
+Use the CLI below or the runnable
 [Python API example](https://github.com/wa-pis/agent-paranoid-android/tree/v1.8.2/examples/python_api).
 
 See [publication status](1.8.2-release-status.md) before installing.
