@@ -226,27 +226,9 @@ def _field_type_from_raw(value: Any) -> FieldType:
     if isinstance(value, ProfileDataType):
         return _field_type_from_profile_type(value)
     normalized = str(value).lower()
-    if normalized == FieldType.INTEGER.value:
-        return FieldType.INTEGER
-    if normalized == FieldType.FLOAT.value:
-        return FieldType.FLOAT
     if normalized == FieldType.DECIMAL.value:
         return FieldType.DECIMAL
-    if normalized == FieldType.BOOLEAN.value:
-        return FieldType.BOOLEAN
-    if normalized == FieldType.DATE.value:
-        return FieldType.DATE
-    if normalized == FieldType.DATETIME.value:
-        return FieldType.DATETIME
-    coerced = coerce_profile_type(normalized)
-    if coerced in {
-        ProfileDataType.EMAIL,
-        ProfileDataType.PHONE,
-        ProfileDataType.NAME,
-        ProfileDataType.ADDRESS,
-    }:
-        return FieldType.STRING
-    return _field_type_from_profile_type(coerced)
+    return _field_type_from_profile_type(coerce_profile_type(normalized))
 
 
 def _declared_decimal_shape(column: Mapping[str, Any]) -> tuple[Any, Any]:
@@ -264,18 +246,9 @@ def _declared_decimal_shape(column: Mapping[str, Any]) -> tuple[Any, Any]:
 
 
 def _field_type_from_profile_type(data_type: ProfileDataType) -> FieldType:
-    if data_type == ProfileDataType.INTEGER:
-        return FieldType.INTEGER
-    if data_type == ProfileDataType.FLOAT:
-        return FieldType.FLOAT
-    if data_type == ProfileDataType.DECIMAL:
-        return FieldType.DECIMAL
-    if data_type == ProfileDataType.BOOLEAN:
-        return FieldType.BOOLEAN
-    if data_type == ProfileDataType.DATE:
-        return FieldType.DATE
-    if data_type == ProfileDataType.DATETIME:
-        return FieldType.DATETIME
+    for field_type in FieldType:
+        if data_type == field_type.value:
+            return field_type
     return FieldType.STRING
 
 
