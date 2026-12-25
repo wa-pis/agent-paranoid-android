@@ -2,8 +2,9 @@
 
 English · [Русский](../ru/how-to/trino.md)
 
-Database profiling is available in stable `1.8.1` and requires explicit
-read-only configuration, allowlists and resource budgets.
+Preparation for stable `1.8.2` retains database profiling. It requires explicit
+read-only configuration, allowlists and resource budgets. Check
+[publication status](../1.8.2-release-status.md) before installing.
 
 Install the optional Trino client and, when using MCP, the MCP SDK:
 
@@ -12,7 +13,7 @@ pip install "agent-paranoid-android[trino]"
 pip install "agent-paranoid-android[mcp,trino]"
 ```
 
-Stable `1.8.1` supports Basic, JWT, Kerberos, GSSAPI, OAuth2 and client
+Stable `1.8.2` supports Basic, JWT, Kerberos, GSSAPI, OAuth2 and client
 certificates are documented in the
 [configuration reference](../reference/configuration.md#trino-connection). Follow its
 runtime secret-indirection, HTTPS verification and local OAuth opt-in rules.

@@ -6,6 +6,15 @@ The [project-feedback handoff](development/project-feedback-review.md) preserves
 the preparation context. [1.8.2rc2 acceptance](release-evidence-1.8.2rc2.md)
 records the actual signed release, exact-source gates and public artifacts.
 
+## 1.8.2 Stable Preparation
+
+Stable [1.8.2](1.8.2-release-status.md) is being prepared from accepted RC2
+through the permitted version and documentation changes. The
+[preparation evidence](release-evidence-1.8.2.md) and
+[plan](development/stable-release-1.8.2-plan.md) keep fresh stable-source and
+artifact acceptance separate from candidate history. Publication is pending;
+the verified stable catalog remains on 1.8.1 until public artifacts pass.
+
 ## 1.8.2rc2 Candidate
 
 Candidate [1.8.2rc2](1.8.2rc2-release-status.md) is published with publicly

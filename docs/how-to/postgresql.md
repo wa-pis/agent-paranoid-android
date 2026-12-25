@@ -2,8 +2,9 @@
 
 English · [Русский](../ru/how-to/postgresql.md)
 
-Database profiling is available in stable `1.8.1` and requires explicit
-read-only configuration, allowlists and resource budgets.
+Preparation for stable `1.8.2` retains database profiling. It requires explicit
+read-only configuration, allowlists and resource budgets. Check
+[publication status](../1.8.2-release-status.md) before installing.
 
 Install the optional driver:
 

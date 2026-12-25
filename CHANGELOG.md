@@ -4,6 +4,17 @@ All notable changes to this project are documented here.
 
 ## Unreleased
 
+## [1.8.2] - 2026-12-25
+
+Stable promotion of the accepted 1.8.2rc2 runtime is being prepared. Exact-source
+review, stable artifact acceptance and publication are pending; see
+[release status](docs/1.8.2-release-status.md) before installing.
+
+This version and release-documentation update retains the candidate's fixes,
+refactoring and fictional banking example. It adds no runtime behavior,
+dependency, source-access or transformation activation change. The RC2 entry
+below retains the accepted changes and their original release identity.
+
 ## [1.8.2rc2] - 2026-12-24
 
 Published candidate with publicly verified artifacts. Stable 1.8.1 remains

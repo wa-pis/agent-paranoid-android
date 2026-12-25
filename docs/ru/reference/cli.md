@@ -38,9 +38,9 @@ test-data-agent --help
 | generate | По spec или безопасному профилю | Файл или bundle |
 | validate | Проверка bundle по spec | Validation report |
 
-Стабильная 1.8.1 предоставляет `generate --stream-csv [--workers 1..4]` и
+Стабильная 1.8.2 предоставляет `generate --stream-csv [--workers 1..4]` и
 `doctor --require-extra profiling`. Эти опции отсутствуют
-в стабильной 1.7.1. См. [статус выпуска](../../1.8.1-release-status.md) и
+в стабильной 1.7.1. См. [статус выпуска](../../1.8.2-release-status.md) и
 [ограничения потокового CSV — English](../../how-to/parallel-generation.md).
 
 ## Базы данных

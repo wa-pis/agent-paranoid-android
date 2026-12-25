@@ -171,8 +171,8 @@ These are regression budgets, not a guarantee that every platform installs the
 same count. `PyArrow` is the largest optional wheel. Install `profiling` only
 when the bounded DuckDB distinct backend is needed; it is not required by
 parallel generation or streaming CSV export. Install the
-[stable release](../1.8.1-release-status.md) with
-`pip install 'agent-paranoid-android[profiling]==1.8.1'`; the published 1.7.1
+[stable release](../1.8.2-release-status.md) after publication is verified with
+`pip install 'agent-paranoid-android[profiling]==1.8.2'`; the published 1.7.1
 wheel does not include it. The released `parquet` extra remains available
 independently.
 
