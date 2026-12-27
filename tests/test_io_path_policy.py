@@ -93,6 +93,226 @@ def test_atomic_new_file_does_not_replace_concurrent_output(tmp_path, monkeypatc
     assert list(tmp_path.iterdir()) == [output]
 
 
+@pytest.mark.parametrize("overwrite, existing", [(False, False), (True, False), (True, True)])
+@pytest.mark.parametrize("with_checkpoint", [False, True])
+def test_atomic_writer_publishes_its_staged_file(
+    tmp_path: Path, overwrite: bool, existing: bool, with_checkpoint: bool,
+) -> None:
+    output = tmp_path / "result.json"
+    if existing:
+        output.write_bytes(b"previous")
+    checkpoints = 0
+
+    def check_publication() -> None:
+        nonlocal checkpoints
+        checkpoints += 1
+        assert handle.closed
+        assert path_policy._identity(os.fstat(staged_descriptor)) == staged_identity
+
+    with atomic_binary_writer(
+        output, overwrite=overwrite,
+        check_publication=check_publication if with_checkpoint else None,
+    ) as handle:
+        handle.write(b"candidate")
+        staged_descriptor = handle.fileno()
+        staged_identity = path_policy._identity(os.fstat(handle.fileno()))
+
+    with pytest.raises(OSError):
+        os.fstat(staged_descriptor)
+    assert output.read_bytes() == b"candidate"
+    assert path_identity(output) == staged_identity
+    assert output.stat().st_mode & 0o777 == 0o600
+    assert checkpoints == (2 if with_checkpoint else 0)
+    assert list(tmp_path.iterdir()) == [output]
+
+
+@pytest.mark.parametrize("overwrite", [False, True])
+def test_atomic_writer_preserves_staging_substitution_before_install(
+    tmp_path: Path, overwrite: bool,
+) -> None:
+    output = tmp_path / "result.json"
+    if overwrite:
+        output.write_bytes(b"previous")
+
+    with pytest.raises(ValueError, match="staging path changed"):
+        with atomic_binary_writer(output, overwrite=overwrite) as handle:
+            handle.write(b"candidate")
+            temporary, = tmp_path.glob(".*.tmp")
+            original_inode = os.fstat(handle.fileno()).st_ino
+            temporary.unlink()
+            # Matching bytes still belong to a different file entry.
+            temporary.write_bytes(b"candidate")
+            assert temporary.stat().st_ino != original_inode
+
+    assert temporary.read_bytes() == b"candidate"
+    assert output.read_bytes() == b"previous" if overwrite else not output.exists()
+
+
+@pytest.mark.parametrize("overwrite", [False, True])
+def test_atomic_writer_rejects_staging_content_change_before_install(
+    tmp_path: Path, overwrite: bool,
+) -> None:
+    output = tmp_path / "result.json"
+    if overwrite:
+        output.write_bytes(b"previous")
+
+    def check_publication() -> None:
+        temporary, = tmp_path.glob(".*.tmp")
+        temporary.write_bytes(b"changed contents")
+
+    with pytest.raises(ValueError, match="staging path changed during publication"):
+        with atomic_binary_writer(
+            output, overwrite=overwrite, check_publication=check_publication,
+        ) as handle:
+            handle.write(b"candidate")
+
+    assert output.read_bytes() == b"previous" if overwrite else not output.exists()
+    assert not list(tmp_path.glob(".*.tmp"))
+    assert not list(tmp_path.glob(".*.rollback"))
+
+
+@pytest.mark.parametrize("overwrite", [False, True])
+@pytest.mark.parametrize("with_checkpoint", [False, True])
+def test_atomic_writer_detects_staging_substitution_inside_install(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+    overwrite: bool, with_checkpoint: bool,
+) -> None:
+    output = tmp_path / "result.json"
+    if overwrite:
+        output.write_bytes(b"previous")
+    operation = os.replace if overwrite else os.link
+
+    def substitute_before_install(source, destination, **kwargs):
+        if source.endswith(".tmp"):
+            temporary = tmp_path / source
+            temporary.unlink()
+            temporary.write_bytes(b"other writer")
+        return operation(source, destination, **kwargs)
+
+    monkeypatch.setattr(path_policy.os, "replace" if overwrite else "link", substitute_before_install)
+    with pytest.raises(ValueError, match="path changed"):
+        with atomic_binary_writer(
+            output, overwrite=overwrite,
+            check_publication=(lambda: None) if with_checkpoint else None,
+        ) as handle:
+            handle.write(b"candidate")
+
+    assert output.read_bytes() == b"other writer"
+    assert [candidate.read_bytes() for candidate in tmp_path.glob(".*.tmp")] == (
+        [] if overwrite else [b"other writer"]
+    )
+    assert [candidate.read_bytes() for candidate in tmp_path.glob(".*.rollback")] == (
+        [b"previous"] if overwrite and with_checkpoint else []
+    )
+
+
+@pytest.mark.parametrize("overwrite", [False, True])
+def test_atomic_writer_rejects_missing_staging_entry(
+    tmp_path: Path, overwrite: bool,
+) -> None:
+    output = tmp_path / "result.json"
+    if overwrite:
+        output.write_bytes(b"previous")
+
+    with pytest.raises(ValueError, match="staging path changed during publication"):
+        with atomic_binary_writer(output, overwrite=overwrite) as handle:
+            handle.write(b"candidate")
+            temporary, = tmp_path.glob(".*.tmp")
+            temporary.unlink()
+
+    assert output.read_bytes() == b"previous" if overwrite else not output.exists()
+    assert not list(tmp_path.glob(".*.tmp"))
+
+
+@pytest.mark.parametrize("overwrite", [False, True])
+def test_atomic_writer_preserves_substituted_final_cleanup_entry(
+    tmp_path: Path, overwrite: bool,
+) -> None:
+    output = tmp_path / "result.json"
+    checkpoints = 0
+    temporary: Path | None = None
+
+    def check_publication() -> None:
+        nonlocal checkpoints
+        checkpoints += 1
+        if checkpoints == 2:
+            assert temporary is not None
+            temporary.unlink(missing_ok=True)
+            temporary.write_bytes(b"other writer")
+
+    with pytest.raises(ValueError, match="staging path changed during cleanup"):
+        with atomic_binary_writer(
+            output, overwrite=overwrite, check_publication=check_publication,
+        ) as handle:
+            handle.write(b"candidate")
+            temporary, = tmp_path.glob(".*.tmp")
+
+    assert checkpoints == 2
+    assert output.read_bytes() == b"candidate"
+    assert temporary.read_bytes() == b"other writer"
+
+
+@pytest.mark.parametrize("overwrite", [False, True])
+def test_atomic_writer_rolls_back_its_file_on_late_checkpoint_failure(
+    tmp_path: Path, overwrite: bool,
+) -> None:
+    output = tmp_path / "result.json"
+    if overwrite:
+        output.write_bytes(b"previous")
+    checkpoints = 0
+
+    def check_publication() -> None:
+        nonlocal checkpoints
+        checkpoints += 1
+        if checkpoints == 2:
+            raise TimeoutError("fictional deadline")
+
+    with pytest.raises(ValueError, match="unsafe filesystem path") as caught:
+        with atomic_binary_writer(
+            output, overwrite=overwrite, check_publication=check_publication,
+        ) as handle:
+            handle.write(b"candidate")
+
+    assert isinstance(caught.value.__cause__, TimeoutError)
+    assert checkpoints == 2
+    assert output.read_bytes() == b"previous" if overwrite else not output.exists()
+    assert not list(tmp_path.glob(".*.tmp"))
+    assert not list(tmp_path.glob(".*.rollback"))
+
+
+@pytest.mark.parametrize("overwrite", [False, True])
+@pytest.mark.parametrize("checkpoint_raises", [False, True])
+def test_atomic_writer_preserves_destination_replaced_by_late_checkpoint(
+    tmp_path: Path, overwrite: bool, checkpoint_raises: bool,
+) -> None:
+    output = tmp_path / "result.json"
+    if overwrite:
+        output.write_bytes(b"previous")
+    checkpoints = 0
+
+    def check_publication() -> None:
+        nonlocal checkpoints
+        checkpoints += 1
+        if checkpoints == 2:
+            output.unlink()
+            output.write_bytes(b"other writer")
+            if checkpoint_raises:
+                raise TimeoutError("fictional deadline")
+
+    with pytest.raises(ValueError, match="output path changed during rollback"):
+        with atomic_binary_writer(
+            output, overwrite=overwrite, check_publication=check_publication,
+        ) as handle:
+            handle.write(b"candidate")
+
+    assert checkpoints == 2
+    assert output.read_bytes() == b"other writer"
+    assert not list(tmp_path.glob(".*.tmp"))
+    assert [candidate.read_bytes() for candidate in tmp_path.glob(".*.rollback")] == (
+        [b"previous"] if overwrite else []
+    )
+
+
 def test_deadline_rollback_requires_the_staged_file_identity(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
 ) -> None:
@@ -107,7 +327,8 @@ def test_deadline_rollback_requires_the_staged_file_identity(
 
     def observe_output(parent: int, name: str) -> os.stat_result | None:
         current = stat_at(parent, name)
-        if name == output.name and current is not None and current.st_ino != original_inode:
+        if (checkpoint_calls == 2 and name == output.name
+                and current is not None and current.st_ino != original_inode):
             return unrelated_stat
         return current
 
