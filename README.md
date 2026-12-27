@@ -91,6 +91,12 @@ before regenerating existing fixtures.
 
 ## Development
 
+The unreleased development checkout includes a bounded
+[`import-json-schema` workflow](docs/reference/cli.md#import-json-schema-local-unreleased)
+for saving a reviewable specification from a flat JSON Schema. It requires a
+new output file and explicit entity, count and seed; generation is a separate
+step. This command is absent from published stable `1.8.2`.
+
 For selective replacement and preservation, use
 [Transform Local Data](docs/how-to/transformation.md). Registration grants no
 dataset permission: preservation requires exact local approval, which agents
