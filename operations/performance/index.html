@@ -209,7 +209,7 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Maintained stable guidance</strong> · Package 1.8.2
   <br>Package source 8b3c5b8dfbf9ce3267d7b762fd31943dc865f694
-  <br>Documentation 91e86dd5f460c8e80e2cec128bdf3c96fa3ef32f
+  <br>Documentation 0417189f8f52bf92ec04487f0253cb67949bffed
   <br><a href="../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
 </aside>
 
@@ -422,6 +422,116 @@ python scripts/benchmark_relational_csv.py --rows 1000 --repeats 2 --output /tmp
 </code></pre>
 <p>Use new report paths, enabled assertions and system process statistics. Preserve
 failed or budget-rejected attempts; review available disk/RSS before larger runs.</p>
+<h2 id="2027-roadmap-current-relational-measurement">2027 Roadmap: Current Relational Measurement<a class="headerlink" href="#2027-roadmap-current-relational-measurement" title="Permanent link">&para;</a></h2>
+<p>On 2026-12-27, fetched development commit
+<code>6ec9ddbf60aa9d226203f81d4cf243665301e787</code> passed four serial runs of the existing
+customers/orders/order_items harness. The source checkout was clean before
+evidence creation. Runtime, harness and fictional input files were unchanged;
+the report retains all 183 measured-file hashes. <code>PYTHONPATH=src</code> selected this
+checkout; Python 3.13.14 and installed package metadata 1.8.2 describe the
+environment, not acceptance of another release artifact.</p>
+<table>
+<thead>
+<tr>
+<th>Rows per table / total</th>
+<th style="text-align: right;">Repeats</th>
+<th>Generation API time</th>
+<th>Saved-row audit time</th>
+<th style="text-align: right;">Maximum process RSS</th>
+<th style="text-align: right;">Output bytes per run</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1,000 / 3,000</td>
+<td style="text-align: right;">2</td>
+<td>0.5393–0.5656 s</td>
+<td>0.1143–0.1196 s</td>
+<td style="text-align: right;">70.33 MiB</td>
+<td style="text-align: right;">234,853</td>
+</tr>
+<tr>
+<td>10,000 / 30,000</td>
+<td style="text-align: right;">2</td>
+<td>5.1131–5.1460 s</td>
+<td>1.1291–1.1433 s</td>
+<td style="text-align: right;">91.56 MiB</td>
+<td style="text-align: right;">2,190,630</td>
+</tr>
+</tbody>
+</table>
+<p>Generation API time covers <code>generate_dataset_bundle</code> only. Profiling/inference
+preparation took 0.0042–0.0058 s separately; audit time includes reloading saved
+rows, schema/FK validation, five external business rules and a rejected
+broken-formula control. Both repeats produced identical CSV hashes at each size.
+Manifest hashes, private permissions and temporary-directory cleanup passed in
+all four runs; source hashes remained unchanged. No failed attempt was omitted.</p>
+<p>The <a href="../../development/evidence/2027-relational-measurement-admission.json">resource admission</a>
+records 52,838,400,000 free disk bytes and a 12,890,095,616-byte free/inactive/
+speculative-page estimate before the run. The latter is not guaranteed available
+RAM. Workers retained the existing 10,000-row-per-entity, 128 MiB output and
+60-second generation limits, with a 90-second outer timeout and seed 24680.
+A post-run environment check found no additional <code>TEST_DATA_AGENT_*</code> overrides.
+Dependencies and limits were not upgraded.</p>
+<p>The <a href="../../development/evidence/2027-relational-current-measurement.json">raw report</a>
+records every attempt. RSS is one serial worker's high-water mark including
+preparation and audit, with no child generation workers or hard memory cap.
+Order totals are not reconciled against item sums. Two repeats of this small
+fictional workload do not establish general capacity, forecast accuracy,
+regression/speedup, larger supported limits or participant-pilot evidence.
+The historical smoke above is retained separately.</p>
+<pre><code class="language-sh">PYTHONPATH=src python scripts/benchmark_relational_csv.py \
+  --rows 1000 10000 --repeats 2 --output /tmp/apa-relational-current.json
+</code></pre>
+<p>Use a fresh report path and repeat resource admission before another measurement.</p>
+<h3 id="retrospective-storage-estimate-check">Retrospective Storage Estimate Check<a class="headerlink" href="#retrospective-storage-estimate-check" title="Permanent link">&para;</a></h3>
+<p>A same-source follow-up compared the existing metadata-only capacity estimator
+with the measured whole-bundle bytes. The unchanged fictional CSV fixtures were
+read again, without caching, to reconstruct the inferred specification. Existing
+generation preparation selected CSV, seed 24680, legacy valid mode and the five
+configured rules before <code>estimate_dataset_capacity(..., calibrate=False)</code>.
+No calibration or new generation was performed.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Rows per table</th>
+<th style="text-align: right;">Expected whole-bundle bytes</th>
+<th style="text-align: right;">Observed whole-bundle bytes</th>
+<th style="text-align: right;">Signed expected error</th>
+<th>Observed inside summed range</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1,000</td>
+<td style="text-align: right;">402,421</td>
+<td style="text-align: right;">234,853</td>
+<td style="text-align: right;">+71.35%</td>
+<td>Yes: 201,210.5–804,842</td>
+</tr>
+<tr>
+<td style="text-align: right;">10,000</td>
+<td style="text-align: right;">3,309,427</td>
+<td style="text-align: right;">2,190,630</td>
+<td style="text-align: right;">+51.07%</td>
+<td>Yes: 1,654,713.5–6,618,854</td>
+</tr>
+</tbody>
+</table>
+<p>Expected bundle bytes sum the separate data-file and control-artifact estimates.
+The observed bundle includes CSV files and their control artifacts. Signed error
+is <code>(expected - observed) / observed</code>; a positive value means overestimation.
+The <a href="../../development/evidence/2027-relational-metadata-forecast-comparison.json">numeric comparison</a>
+binds the raw measurement digest, all 183 verified source hashes and both
+reconstructed spec fingerprints. The original effective spec was not saved by
+the measurement harness, so direct fingerprint equality with that original
+cannot be checked. The comparison is retrospective and low confidence.</p>
+<p>The estimator overpredicted the expected total at both observed sizes; interval
+inclusion here is not a statistical coverage probability or a capacity guarantee.
+Individual CSV sizes were not retained, so CSV-only/per-table forecast error
+remains unmeasured. Metadata-only duration is unknown, and the estimator supplies
+no RSS/scratch forecast; time and memory forecast errors remain open. No default,
+forecast model or runtime limit was changed on the basis of these two points.</p>
               
 </div>
 

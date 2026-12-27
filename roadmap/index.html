@@ -230,7 +230,7 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Maintained stable guidance</strong> · Package 1.8.2
   <br>Package source 8b3c5b8dfbf9ce3267d7b762fd31943dc865f694
-  <br>Documentation 91e86dd5f460c8e80e2cec128bdf3c96fa3ef32f
+  <br>Documentation 0417189f8f52bf92ec04487f0253cb67949bffed
   <br><a href="../versions/stable/">Stable version selector</a> · <a href="../downloads/">Downloads</a>
 </aside>
 
@@ -361,15 +361,16 @@ from this roadmap.</p>
   with accounts, transactions and balance checks. Require a reviewed DatasetSpec,
   structured rules, expected validation and seeded launcher. Add e-commerce,
   warehouse/SCD2, telecom and ERP scenarios only when useful to actual pilots.</li>
-<li><strong>P1 — fresh measurements:</strong> smoke-test the current harness, then select an
-  affordable current-source benchmark after reviewing resource/disk limits.
-  Retain failures and budget refusals; do not relabel historical 100k/1M/10M
-  evidence as current capacity. Use <a href="../operations/performance/">the evidence register</a>.</li>
-<li><strong>P2 — next minor proposal:</strong> scope SQL DDL and JSON Schema import as local,
-  metadata-only parsers, without executing SQL or connecting to a source. Record
-  supported dialect/schema subsets, unsupported constructs, limits and mapping
-  to DatasetSpec before implementation. SQL query files, SQL output and the
-  DatasetSpec JSON Schema are not generic DDL/JSON Schema importers.</li>
+<li><strong>P1 — fresh measurements:</strong> retain the source-bound relational measurements
+  below; review resource/disk limits before larger workloads. Retain failures
+  and budget refusals; do not relabel historical 100k/1M/10M evidence as current
+  capacity. Use <a href="../operations/performance/">the evidence register</a>.</li>
+<li><strong>P2 — schema-only usability:</strong> the bounded <a href="../reference/cli/#import-json-schema-local-unreleased">JSON Schema CLI</a>
+  is merged in development main through <a href="https://github.com/wa-pis/agent-paranoid-android/pull/815">PR #815</a>,
+  and is absent from published stable 1.8.2. SQL DDL import remains a separate
+  local, metadata-only proposal: define dialects, unsupported constructs, limits
+  and DatasetSpec mapping before implementation, without executing SQL or
+  connecting to a source. SQL query files and SQL output are not DDL importers.</li>
 <li><strong>P2 — explain and validate:</strong> draft a practical article/demo and collect
   feedback before publishing or submitting directory listings. Improve README
   positioning using measured outcomes, not enterprise or anonymity claims.</li>
@@ -379,9 +380,26 @@ from this roadmap.</p>
 <p>First P1 scenario implemented: <a href="https://github.com/wa-pis/agent-paranoid-android/tree/main/examples/banking">fictional banking reconciliation</a>, with a fixed seed, exact DECIMAL postings and independent saved-row balance checks. This is a repository example, not participant-pilot evidence.</p>
 <p>The <a href="../development/banking-baseline-review/">banking baseline reconciliation</a>
 records complete requirement/scenario coverage and retained archival bytes.</p>
+<p>2026-12-27 P1 follow-up: the <a href="../operations/performance/#2027-roadmap-current-relational-measurement">relational measurement</a>
+on source <code>6ec9ddbf60aa9d226203f81d4cf243665301e787</code> passed two repeats each at
+1,000 and 10,000 rows per table, with saved-row FK/rule checks and resource
+admission. A <a href="../operations/performance/#retrospective-storage-estimate-check">retrospective, low-confidence storage comparison</a>
+overestimated whole-bundle bytes by 71.35% and 51.07%, respectively; both observed
+sizes were inside the summed ranges. These results cover one fictional workload
+on that source, not PR #815's merge or a release artifact. CSV-only forecast error,
+time/RSS/scratch forecast errors, larger workloads and external pilots remain open.</p>
 <h3 id="capability-and-scale-backlog">Capability And Scale Backlog<a class="headerlink" href="#capability-and-scale-backlog" title="Permanent link">&para;</a></h3>
-<p>SQL DDL and JSON Schema import are first candidates for usability work; ORM
-models and dbt schema.yml follow confirmed demand. OpenAPI, registry/diff tools
+<p>Development main includes the local, metadata-only JSON Schema 2020-12 importer
+for flat, required, non-nullable boolean, bounded integer and bounded plain-string
+fields. It saves a DatasetSpec candidate; generation remains a separate step.
+Ordinary DatasetSpec scalar conversions apply, rather than strict raw JSON
+Schema instance validation; boolean/integer summaries expose
+<code>datasetspec_scalar_coercion</code>. See the <a href="../reference/cli/#import-json-schema-local-unreleased">CLI contract</a>
+and <a href="https://github.com/wa-pis/agent-paranoid-android/tree/main/openspec/changes/import-json-schema-metadata">active OpenSpec</a>
+for refusals, limits and remaining baseline/release work. Stable 1.8.2 does not
+include this command; broader JSON Schema support is uncommitted.</p>
+<p>SQL DDL import remains a separate usability proposal; ORM models and dbt
+schema.yml follow confirmed demand. OpenAPI, registry/diff tools
 and a plugin SDK require concrete integration cases. REST, a Web UI and
 remote/distributed generation are deferred until demand justifies their attack
 surface and operating cost. Existing CLI/Python/MCP adapters must keep shared
