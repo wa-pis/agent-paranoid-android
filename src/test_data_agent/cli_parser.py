@@ -320,6 +320,26 @@ def register_dataset_commands(
     discovery_parser.add_argument("--output", "-o", type=Path, required=True, help="Review-only candidate JSON report.")
     discovery_parser.add_argument("--overwrite", action="store_true", help="Allow replacing an existing candidate report.")
 
+    schema_import_parser = subparsers.add_parser(
+        "import-json-schema",
+        help="Save a reviewable DatasetSpec from a bounded local JSON Schema.",
+        description=(
+            "Import a flat, required, non-nullable JSON Schema subset. "
+            "Writes a new JSON spec only; review it before generating rows. "
+            "DatasetSpec validation retains scalar coercion; it is not raw JSON Schema validation."
+        ),
+        formatter_class=PublicHelpFormatter,
+    )
+    schema_import_parser.add_argument("input", type=Path, help="Local UTF-8 JSON Schema file.")
+    schema_import_parser.add_argument("--entity", required=True, help="Entity name for the candidate spec.")
+    schema_import_parser.add_argument("--count", type=positive_int, required=True, help="Planned synthetic row count.")
+    schema_import_parser.add_argument("--seed", type=non_negative_int, required=True, help="Explicit deterministic generation seed.")
+    schema_import_parser.add_argument("--output", "-o", type=Path, required=True, help="New DatasetSpec .json file; existing files are refused.")
+    schema_import_parser.add_argument(
+        "--debug", action="store_true",
+        help="Keep import failures sanitized; raw input tracebacks are suppressed.",
+    )
+
     infer_spec_parser = subparsers.add_parser(
         "infer-spec",
         help="Infer a reusable DatasetSpec YAML from a safe profile.",

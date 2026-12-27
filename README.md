@@ -15,8 +15,7 @@ for task guides, [offline downloads](docs/downloads.md), and
 [versioned documentation](docs/versions.md). Historical evidence lives in
 [History And Maintenance](docs/history.md).
 
-See the [source/output matrix](docs/reference/source-output-matrix.md) for the
-common reviewed DatasetSpec, field types, settings and business-rule contract.
+See the [source/output matrix](docs/reference/source-output-matrix.md) for the common reviewed DatasetSpec, field types, settings and business-rule contract.
 
 Try the [three-table CSV and ETL example](examples/relational_csv/README.md).
 Review [performance evidence](docs/operations/performance.md) and its measured source boundaries before planning larger workloads.
@@ -54,6 +53,7 @@ those properties.
 | PostgreSQL | [PostgreSQL Workflow](https://wa-pis.github.io/agent-paranoid-android/how-to/postgresql/) |
 | Trino | [Trino Workflow](https://wa-pis.github.io/agent-paranoid-android/how-to/trino/) |
 | Existing `DatasetSpec` | [Profiles And Specs](https://wa-pis.github.io/agent-paranoid-android/concepts/profiles-and-specs/) |
+| JSON Schema (unreleased development checkout only) | [Review-only import](docs/reference/cli.md#import-json-schema-local-unreleased) |
 
 CSV and JSON workflows are included in the base package. Install optional
 database, Parquet, MCP, or AI support only when you need it; see

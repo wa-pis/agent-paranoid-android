@@ -34,6 +34,20 @@
       "disposition": "open-work-or-evidence"
     },
     {
+      "change": "import-json-schema-metadata",
+      "completed": 20,
+      "open_tasks": [
+        "Run applicable full CI/coverage and release gates; record exact revision",
+        "Reconcile the complete accepted baseline before archiving this change."
+      ],
+      "missing_documents": [],
+      "spec_files": [
+        "specs/json-schema-import/spec.md"
+      ],
+      "evidence_files": [],
+      "disposition": "open-work-or-evidence"
+    },
+    {
       "change": "port-local-improvements-1-7-1",
       "completed": 14,
       "open_tasks": [

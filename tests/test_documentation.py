@@ -497,7 +497,20 @@ def test_completed_openspec_changes_are_archived_and_baselined() -> None:
         "trino-authenticated-profiling", "bounded-profile-statistics",
         "port-local-improvements-1-7-1",
         "project-evidence-and-onboarding",
+        "import-json-schema-metadata",
     } == active
+
+    # Local implementation does not complete baseline or release acceptance.
+    json_schema_import = changes / "import-json-schema-metadata"
+    assert not list((changes / "archive").glob("*-import-json-schema-metadata"))
+    assert not (ROOT / "openspec/specs/json-schema-import/spec.md").exists()
+    assert (json_schema_import / "specs/json-schema-import/spec.md").is_file()
+    json_schema_tasks = (json_schema_import / "tasks.md").read_text()
+    assert "- [ ] Run applicable full CI/coverage and release gates;" in json_schema_tasks
+    assert (
+        "- [ ] Reconcile the complete accepted baseline before archiving this change."
+        in json_schema_tasks
+    )
 
     for change_id, capability in (
         ("dataset-scale-estimation-performance", "dataset-capacity"),

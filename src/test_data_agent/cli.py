@@ -56,6 +56,7 @@ from test_data_agent.cli_parser import (
 )
 from test_data_agent.cli_presenter import friendly_error, report_cli_error
 from test_data_agent.core.dataset import DatasetSpec
+from test_data_agent.io._json_schema_import import JsonSchemaFileImportError
 from test_data_agent.postgres_config import PostgresConfigurationError
 from test_data_agent.version import __version__
 
@@ -336,6 +337,11 @@ def main(argv: list[str] | None = None) -> int:
         if args.json_output and args.command not in _NATIVE_JSON_COMMANDS:
             return run_json_command(args)
         return run_command(args)
+    except JsonSchemaFileImportError as exc:
+        return report_cli_error(
+            args, code=CliErrorCode(exc.code), message=str(exc),
+            exit_code={"io_failure": 74, "cancelled": 130, "internal_error": 70}.get(exc.code, 2),
+        )
     except SystemExit as exc:
         if isinstance(exc.code, str):
             return report_cli_error(
@@ -408,7 +414,7 @@ def main(argv: list[str] | None = None) -> int:
         )
 
 
-_NATIVE_JSON_COMMANDS = {"estimate-capacity",
+_NATIVE_JSON_COMMANDS = {"estimate-capacity", "import-json-schema",
     "agent-plan",
     "agent-approve",
     "agent-recover",

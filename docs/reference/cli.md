@@ -2,7 +2,8 @@
 
 English · [Русский](../ru/reference/cli.md)
 
-This reference describes stable `1.8.2`. Check
+This reference describes stable `1.8.2`, with explicitly marked local unreleased
+additions. Check
 [publication status](../1.8.2-release-status.md) before installing. For complete tasks start with
 [the user guide](../index.md) or [Transform Local Data](../how-to/transformation.md).
 Historical anchors are retained so existing links keep working.
@@ -72,6 +73,61 @@ These new options are absent from published 1.7.1; check
 [release status](../1.8.2-release-status.md) and see
 [Parallel Generation And Streaming CSV](../how-to/parallel-generation.md) for
 eligibility, fallback, limits and the separate deterministic `tiled-v1` stream.
+
+### Import JSON Schema (Local, Unreleased)
+
+`import-json-schema` is available only in the local development checkout. The
+published stable `1.8.2` package does not provide this command.
+It reads schema metadata and saves a reviewable `DatasetSpec` JSON candidate:
+
+```bash
+test-data-agent import-json-schema schema.json \
+  --entity widgets --count 100 --seed 7 --output dataset_spec.json
+```
+
+The local input path and all four options are required. `--count` must be
+positive and `--seed` non-negative, within existing generation limits. Choose a
+fresh `.json` destination: existing files are refused, including input aliases.
+Symlinks and non-regular input/output paths are refused. There is no
+`--overwrite`, stdin/stdout document mode or automatic generation.
+
+The schema must declare `$schema` exactly as
+`https://json-schema.org/draft/2020-12/schema`, `type: object` and
+`additionalProperties: false`. Every property must be required and non-nullable.
+The supported flat, single-entity subset is:
+
+- `boolean`, using an explicit synthetic 50/50 assumption;
+- `integer` with inclusive `minimum` and `maximum` between -1,000,000 and
+  1,000,000; the candidate includes matching validation rules;
+- `string` with explicit `minLength` and `maxLength` between 1 and 256.
+
+Optional fields, null/type unions, `number`, nested objects/arrays, references,
+URI resolution, enums, constants, defaults, examples, annotations and every
+other unsupported keyword are rejected. Admitted constraints are translated
+through existing DatasetSpec generation and normalization rules. Existing
+privacy checks can also reject a schema.
+
+This translates generation constraints; it does not add strict validation of raw
+JSON Schema instances. Later DatasetSpec validation accepts `0`/`1` and boolean
+text such as `"true"` for boolean fields, and integer text such as `"3"` for
+integer fields; an integral float such as `3.0` may be refused. Import summaries
+for candidates with boolean or integer fields report the fixed
+`datasetspec_scalar_coercion` assumption; string-only summaries omit it. Default
+valid generation produces correctly typed rows within the imported bounds and
+lengths. Null and empty strings remain invalid for every admitted non-nullable field.
+
+Input limits are 256 KiB, depth 8, 4,096 decoded nodes and 128 properties.
+Entity/property names use `[A-Za-z_][A-Za-z0-9_]*` and at most 64 ASCII
+characters; numeric tokens use at most 64 ASCII bytes. Stricter configured
+limits and one deadline apply through saving the candidate.
+
+Import makes no database, network or provider calls and creates no rows.
+Global `--json` returns the existing success envelope with counts, fixed
+assumptions, `review_required: true` and the selected artifact path. Human,
+JSON and `--debug` failure output use safe errors without schema contents.
+Review the saved candidate and its synthetic assumptions before using the
+separate [`generate` workflow](cli-workflows.md#reviewed-datasetspec).
+Saving it does not approve a dataset or establish source distributions.
 
 ## Selective Transformation (Review And Policy Decisions)
 
