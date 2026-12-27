@@ -107,15 +107,16 @@ from this roadmap.
   with accounts, transactions and balance checks. Require a reviewed DatasetSpec,
   structured rules, expected validation and seeded launcher. Add e-commerce,
   warehouse/SCD2, telecom and ERP scenarios only when useful to actual pilots.
-- **P1 — fresh measurements:** smoke-test the current harness, then select an
-  affordable current-source benchmark after reviewing resource/disk limits.
-  Retain failures and budget refusals; do not relabel historical 100k/1M/10M
-  evidence as current capacity. Use [the evidence register](operations/performance.md).
-- **P2 — next minor proposal:** scope SQL DDL and JSON Schema import as local,
-  metadata-only parsers, without executing SQL or connecting to a source. Record
-  supported dialect/schema subsets, unsupported constructs, limits and mapping
-  to DatasetSpec before implementation. SQL query files, SQL output and the
-  DatasetSpec JSON Schema are not generic DDL/JSON Schema importers.
+- **P1 — fresh measurements:** retain the source-bound relational measurements
+  below; review resource/disk limits before larger workloads. Retain failures
+  and budget refusals; do not relabel historical 100k/1M/10M evidence as current
+  capacity. Use [the evidence register](operations/performance.md).
+- **P2 — schema-only usability:** the bounded [JSON Schema CLI](reference/cli.md#import-json-schema-local-unreleased)
+  is merged in development main through [PR #815](https://github.com/wa-pis/agent-paranoid-android/pull/815),
+  and is absent from published stable 1.8.2. SQL DDL import remains a separate
+  local, metadata-only proposal: define dialects, unsupported constructs, limits
+  and DatasetSpec mapping before implementation, without executing SQL or
+  connecting to a source. SQL query files and SQL output are not DDL importers.
 - **P2 — explain and validate:** draft a practical article/demo and collect
   feedback before publishing or submitting directory listings. Improve README
   positioning using measured outcomes, not enterprise or anonymity claims.
@@ -129,10 +130,29 @@ First P1 scenario implemented: [fictional banking reconciliation](https://github
 The [banking baseline reconciliation](development/banking-baseline-review.md)
 records complete requirement/scenario coverage and retained archival bytes.
 
+2026-12-27 P1 follow-up: the [relational measurement](operations/performance.md#2027-roadmap-current-relational-measurement)
+on source `6ec9ddbf60aa9d226203f81d4cf243665301e787` passed two repeats each at
+1,000 and 10,000 rows per table, with saved-row FK/rule checks and resource
+admission. A [retrospective, low-confidence storage comparison](operations/performance.md#retrospective-storage-estimate-check)
+overestimated whole-bundle bytes by 71.35% and 51.07%, respectively; both observed
+sizes were inside the summed ranges. These results cover one fictional workload
+on that source, not PR #815's merge or a release artifact. CSV-only forecast error,
+time/RSS/scratch forecast errors, larger workloads and external pilots remain open.
+
 ### Capability And Scale Backlog
 
-SQL DDL and JSON Schema import are first candidates for usability work; ORM
-models and dbt schema.yml follow confirmed demand. OpenAPI, registry/diff tools
+Development main includes the local, metadata-only JSON Schema 2020-12 importer
+for flat, required, non-nullable boolean, bounded integer and bounded plain-string
+fields. It saves a DatasetSpec candidate; generation remains a separate step.
+Ordinary DatasetSpec scalar conversions apply, rather than strict raw JSON
+Schema instance validation; boolean/integer summaries expose
+`datasetspec_scalar_coercion`. See the [CLI contract](reference/cli.md#import-json-schema-local-unreleased)
+and [active OpenSpec](https://github.com/wa-pis/agent-paranoid-android/tree/main/openspec/changes/import-json-schema-metadata)
+for refusals, limits and remaining baseline/release work. Stable 1.8.2 does not
+include this command; broader JSON Schema support is uncommitted.
+
+SQL DDL import remains a separate usability proposal; ORM models and dbt
+schema.yml follow confirmed demand. OpenAPI, registry/diff tools
 and a plugin SDK require concrete integration cases. REST, a Web UI and
 remote/distributed generation are deferred until demand justifies their attack
 surface and operating cost. Existing CLI/Python/MCP adapters must keep shared
