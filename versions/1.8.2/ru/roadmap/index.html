@@ -216,7 +216,7 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Maintained stable guidance</strong> · Package 1.8.2
   <br>Package source 8b3c5b8dfbf9ce3267d7b762fd31943dc865f694
-  <br>Documentation 91e86dd5f460c8e80e2cec128bdf3c96fa3ef32f
+  <br>Documentation 0417189f8f52bf92ec04487f0253cb67949bffed
   <br><a href="../../../../versions/stable/">Stable version selector</a> · <a href="../downloads/">Скачать</a>
 </aside>
 
@@ -346,23 +346,44 @@ OpenSpec, исполняемых проверок, независимого ре
   со счетами, транзакциями и проверкой остатков. Нужны проверенный DatasetSpec,
   структурированные правила, ожидаемая валидация и запуск с seed. E-commerce,
   warehouse/SCD2, telecom и ERP добавлять по полезности для реальных пилотов.</li>
-<li><strong>P1 — новые измерения:</strong> выполнить smoke текущего harness, затем выбрать
-  доступный бенчмарк после проверки ресурсов и диска. Сохранять ошибки и отказы
-  по бюджету; прежние 100k/1M/10M не считать текущей производительностью.
-  Использовать <a href="../../operations/performance/">реестр измерений — English</a>.</li>
-<li><strong>P2 — предложение следующего minor:</strong> определить SQL DDL и JSON Schema
-  импорт как локальные metadata-only парсеры без выполнения SQL и подключения
-  к источнику. До реализации описать диалекты/подмножества, неподдерживаемые
-  конструкции, лимиты и преобразование в DatasetSpec. SQL query-файлы,
-  SQL-экспорт и JSON Schema самого DatasetSpec не являются общими импортерами.</li>
+<li><strong>P1 — новые измерения:</strong> сохранить привязанные к исходникам измерения
+  связанных таблиц ниже; перед большими нагрузками проверить ресурсы и диск.
+  Сохранять ошибки и отказы по бюджету; прежние 100k/1M/10M не считать текущей
+  производительностью. Использовать <a href="../../operations/performance/">реестр измерений — English</a>.</li>
+<li><strong>P2 — удобство работы только со схемой:</strong> ограниченная <a href="../reference/cli/#json-schema">CLI-команда импорта JSON Schema</a>
+  слита в development main через <a href="https://github.com/wa-pis/agent-paranoid-android/pull/815">PR #815</a>
+  и отсутствует в опубликованной стабильной 1.8.2. SQL DDL остаётся отдельным
+  предложением локального metadata-only импорта: до реализации описать диалекты,
+  неподдерживаемые конструкции, лимиты и преобразование в DatasetSpec, без
+  выполнения SQL и подключения к источнику. SQL query-файлы и SQL-экспорт
+  не являются DDL-импортерами.</li>
 <li><strong>P2 — объяснить и проверить:</strong> подготовить практическую статью/демо и собрать
   отзывы до публикации и заявок в каталоги. Уточнять README по измеренным
   результатам, без неподтверждённых корпоративных или privacy-гарантий.</li>
 </ul>
 <p>Первый срез P0: <a href="../../development/roadmap-2027-triage/">датированная инвентаризация OpenSpec и дальнейшая сверка долга — English</a>. Отчёт не архивирует изменения и не закрывает внешние пробелы в свидетельствах.</p>
 <p>Первый сценарий P1 реализован: <a href="https://github.com/wa-pis/agent-paranoid-android/tree/main/examples/banking">вымышленный banking</a> с фиксированным seed, точными DECIMAL-проводками и независимой проверкой сохранённых остатков. Это пример в репозитории, не свидетельство внешнего пилота.</p>
+<p>Продолжение P1 от 2026-12-27: <a href="../../operations/performance/#2027-roadmap-current-relational-measurement">измерение связанных таблиц — English</a>
+на исходниках <code>6ec9ddbf60aa9d226203f81d4cf243665301e787</code> прошло по два повтора
+на 1 000 и 10 000 строк на таблицу, с проверкой ресурсов, связей и правил на
+сохранённых данных. <a href="../../operations/performance/#retrospective-storage-estimate-check">Ретроспективное сравнение прогноза объёма — English</a>
+с низкой уверенностью показало завышение размера всего bundle на 71,35% и
+51,07% соответственно; оба фактических размера попали внутрь суммарных диапазонов.
+Это один вымышленный сценарий на указанных исходниках, не измерение merge #815
+или релизного артефакта. Ошибка прогноза только CSV, ошибки прогноза времени,
+RSS/scratch, большие нагрузки и внешние пилоты остаются открытыми.</p>
 <h3 id="backlog">Функциональный И Масштабный Backlog<a class="headerlink" href="#backlog" title="Permanent link">&para;</a></h3>
-<p>SQL DDL и JSON Schema — первые кандидаты для usability; ORM-модели и dbt
+<p>Development main содержит локальный metadata-only импорт JSON Schema 2020-12
+для плоского объекта с обязательными, не допускающими null полями boolean,
+ограниченными integer и обычными строками с ограничением длины. Команда сохраняет
+кандидат DatasetSpec; генерация остаётся отдельным шагом. Применяются обычные
+преобразования скалярных типов DatasetSpec, а не строгая проверка экземпляра
+исходной JSON Schema; сводки с boolean/integer содержат
+<code>datasetspec_scalar_coercion</code>. <a href="../reference/cli/#json-schema">Контракт CLI</a>
+и <a href="https://github.com/wa-pis/agent-paranoid-android/tree/main/openspec/changes/import-json-schema-metadata">активный OpenSpec — English</a>
+описывают отказы, лимиты и оставшиеся работы по baseline/релизу. Стабильная 1.8.2
+не содержит эту команду; расширение поддержки JSON Schema требует отдельного решения.</p>
+<p>SQL DDL остаётся отдельным предложением по удобству работы; ORM-модели и dbt
 schema.yml — после подтверждения спроса. OpenAPI, registry/diff и Plugin SDK
 требуют конкретных интеграционных задач. REST, Web UI и удалённая/распределённая
 генерация отложены до подтверждения спроса, оправдывающего поверхность атаки и
