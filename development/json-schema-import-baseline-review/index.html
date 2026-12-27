@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wa-pis.github.io/agent-paranoid-android/development/json-schema-import-baseline-review/" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>JSON Schema importer: development baseline and archive - Agent Paranoid Android</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link href="../../css/print-site.css" rel="stylesheet" />
+        <link href="../../css/print-site-readthedocs.css" rel="stylesheet" />
+        <link href="../../stylesheets/handbook.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "JSON Schema importer: development baseline and archive";
+        var mkdocs_page_input_path = "development/json-schema-import-baseline-review.md";
+        var mkdocs_page_url = "/agent-paranoid-android/development/json-schema-import-baseline-review/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+ 
+
+
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+
+          <a href="../.." class="icon icon-home"> Agent Paranoid Android
+        </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<div lang="en">
+
+  
+    
+
+<p class="caption"><span class="caption-text">Start Here</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../..">Overview</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/installation/">Installation</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/first-csv/">First CSV Dataset</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/related-tables/">Related Tables</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/review-output/">Review The Output</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">How-To Guides</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/business-rules/">Add Business Rules</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/postgresql/">Profile PostgreSQL</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/trino/">Profile Through Trino</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/transformation/">Transform Local Data</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/dataset-capacity/">Forecast And Scale Datasets</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/parallel-generation/">Parallel And Streaming CSV</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Integrations</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/mcp/">Connect An MCP Client</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../ai_integration/">Connect An AI Client</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../operations/containers/">Containers</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Reference</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../reference/">Reference Index</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../concepts/choosing-an-approach/">Choose An Approach</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../concepts/profiles-and-specs/">Profiles And Specs</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../concepts/safety-model/">Safety Model</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Help</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../operations/troubleshooting/">Troubleshooting</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../known-issues/">Known Issues</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Documentation</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../downloads/">Downloads</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../versions/">Versions</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../roadmap/">Roadmap</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<ul>
+  <li class="toctree-l1">
+    <a class="reference internal" href="../../history/">History And Maintenance</a>
+  </li>
+</ul>
+
+  
+
+  
+    
+  
+
+</div>
+
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+<i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+<a href="../..">Agent Paranoid Android</a>
+
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">JSON Schema importer: development baseline and archive</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/wa-pis/agent-paranoid-android/edit/main/docs/development/json-schema-import-baseline-review.md">Edit on wa-pis/agent-paranoid-android</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+
+
+
+
+<nav class="language-switch" aria-label="Language / Язык">
+  
+    <strong lang="en" aria-current="true">English</strong> ·
+    <a href="../../ru/" hreflang="ru" lang="ru">Русский (главная)</a>
+  
+</nav>
+
+<div lang="en">
+
+<aside class="documentation-identity" aria-label="Documentation version">
+  <strong>Maintained stable guidance</strong> · Package 1.8.2
+  <br>Package source 8b3c5b8dfbf9ce3267d7b762fd31943dc865f694
+  <br>Documentation bc42e2fdd95bada6cbcbbbdbe47310c672a50500
+  <br><a href="../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
+</aside>
+
+
+
+                <h1 id="json-schema-importer-development-baseline-and-archive">JSON Schema importer: development baseline and archive<a class="headerlink" href="#json-schema-importer-development-baseline-and-archive" title="Permanent link">&para;</a></h1>
+<p>Recorded 2026-12-27 (Europe/Samara), against fetched default <code>origin/main</code>
+<code>91e86dd5f460c8e80e2cec128bdf3c96fa3ef32f</code>, with retained local checkpoint
+<code>79bc278ec852b2948fc99e433508ea4029bc2b9a</code>. This reconciliation records the
+development implementation merged in
+<a href="https://github.com/wa-pis/agent-paranoid-android/pull/815">PR #815</a>.
+The published stable 1.8.2 package does not include <code>import-json-schema</code>.
+Package publication and acceptance remain separate from this source baseline.</p>
+<h2 id="complete-baseline-reconciliation">Complete baseline reconciliation<a class="headerlink" href="#complete-baseline-reconciliation" title="Permanent link">&para;</a></h2>
+<p>Normal <code>openspec archive import-json-schema-metadata --yes --json</code>, with
+<code>TZ=Europe/Samara</code> and <code>OPENSPEC_TELEMETRY=0</code>, integrated all <strong>four requirements
+and 16 scenarios</strong> into <code>openspec/specs/json-schema-import/spec.md</code> and moved
+the change to <code>openspec/changes/archive/2026-12-27-import-json-schema-metadata</code>.
+Specification updates and validation were not skipped. The capability did not
+exist in the fetched baseline. Its Purpose explicitly records development,
+unreleased scope.</p>
+<p>The complete delta body is reconciled, rather than only its headings. Eight
+explicit phase-only replacements remove obsolete proposal/future-work wording
+and distinguish reviewed development delivery from published-package acceptance.
+The <a href="../evidence/2027-json-schema-import-archive.json">source-bound manifest</a>
+records every exact replacement, the historical delta-body hash and the
+normalized baseline-body hash. No other requirement or scenario text changes.</p>
+<p>The implementation and test anchors below use the fetched source SHA; these
+are inspections of existing code and regressions, not new test executions.</p>
+<table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th style="text-align: right;">Scenarios</th>
+<th>Existing implementation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bounded local metadata-only subset</td>
+<td style="text-align: right;">2</td>
+<td><a href="https://github.com/wa-pis/agent-paranoid-android/blob/91e86dd5f460c8e80e2cec128bdf3c96fa3ef32f/src/test_data_agent/adapters/_json_schema.py#L47">Pure mapper</a>, <a href="https://github.com/wa-pis/agent-paranoid-android/blob/91e86dd5f460c8e80e2cec128bdf3c96fa3ef32f/src/test_data_agent/adapters/_json_schema.py#L104">root/field admission</a> and <a href="https://github.com/wa-pis/agent-paranoid-android/blob/91e86dd5f460c8e80e2cec128bdf3c96fa3ef32f/src/test_data_agent/adapters/_json_schema.py#L163">scalar mapping</a></td>
+</tr>
+<tr>
+<td>Translate null and bound constraints through existing policy</td>
+<td style="text-align: right;">7</td>
+<td><a href="https://github.com/wa-pis/agent-paranoid-android/blob/91e86dd5f460c8e80e2cec128bdf3c96fa3ef32f/src/test_data_agent/adapters/_json_schema.py#L104">Typed candidate, safety/rule checks and conditional assumptions</a>; <a href="https://github.com/wa-pis/agent-paranoid-android/blob/91e86dd5f460c8e80e2cec128bdf3c96fa3ef32f/src/test_data_agent/adapters/_json_schema.py#L163">non-nullable fields and integer rules</a></td>
+</tr>
+<tr>
+<td>Bound capture and parsing with sanitized refusal</td>
+<td style="text-align: right;">2</td>
+<td><a href="https://github.com/wa-pis/agent-paranoid-android/blob/91e86dd5f460c8e80e2cec128bdf3c96fa3ef32f/src/test_data_agent/adapters/_json_schema_decode.py#L34">Fixed import limits</a>, <a href="https://github.com/wa-pis/agent-paranoid-android/blob/91e86dd5f460c8e80e2cec128bdf3c96fa3ef32f/src/test_data_agent/adapters/_json_schema_decode.py#L191">bounded decoder</a>, <a href="https://github.com/wa-pis/agent-paranoid-android/blob/91e86dd5f460c8e80e2cec128bdf3c96fa3ef32f/src/test_data_agent/io/_json_schema_import.py#L142">single stable capture</a> and the documented delivery boundary</td>
+</tr>
+<tr>
+<td>Explicit review-only local CLI publication</td>
+<td style="text-align: right;">5</td>
+<td><a href="https://github.com/wa-pis/agent-paranoid-android/blob/91e86dd5f460c8e80e2cec128bdf3c96fa3ef32f/src/test_data_agent/cli_parser.py#L323">Required command options</a>, <a href="https://github.com/wa-pis/agent-paranoid-android/blob/91e86dd5f460c8e80e2cec128bdf3c96fa3ef32f/src/test_data_agent/cli_commands.py#L140">CLI result/error handling</a>, <a href="https://github.com/wa-pis/agent-paranoid-android/blob/91e86dd5f460c8e80e2cec128bdf3c96fa3ef32f/src/test_data_agent/io/_json_schema_import.py#L56">file workflow</a>, <a href="https://github.com/wa-pis/agent-paranoid-android/blob/91e86dd5f460c8e80e2cec128bdf3c96fa3ef32f/src/test_data_agent/cli.py#L340">transport boundary</a> and <a href="https://github.com/wa-pis/agent-paranoid-android/blob/91e86dd5f460c8e80e2cec128bdf3c96fa3ef32f/src/test_data_agent/io/path_policy.py#L122">atomic writer</a></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>Existing source and regression evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Explicit flat scalar schema</td>
+<td><a href="https://github.com/wa-pis/agent-paranoid-android/blob/91e86dd5f460c8e80e2cec128bdf3c96fa3ef32f/src/test_data_agent/adapters/_json_schema.py#L47">Mapper</a>; <a href="https://github.com/wa-pis/agent-paranoid-android/blob/91e86dd5f460c8e80e2cec128bdf3c96fa3ef32f/tests/test_json_schema_import.py#L72">independent generated-row types, bounds, deterministic mapping and repeatability</a></td>
+</tr>
+<tr>
+<td>Unsupported semantics</td>
+<td><a href="https://github.com/wa-pis/agent-paranoid-android/blob/91e86dd5f460c8e80e2cec128bdf3c96fa3ef32f/src/test_data_agent/adapters/_json_schema.py#L104">Exact admitted root/field keys</a>; <a href="https://github.com/wa-pis/agent-paranoid-android/blob/91e86dd5f460c8e80e2cec128bdf3c96fa3ef32f/tests/test_json_schema_import.py#L208">unsupported root declarations</a> and property-declaration cases in the same suite</td>
+</tr>
+<tr>
+<td>Existing scalar normalization</td>
+<td><a href="https://github.com/wa-pis/agent-paranoid-android/blob/91e86dd5f460c8e80e2cec128bdf3c96fa3ef32f/src/test_data_agent/adapters/_json_schema.py#L104">Conditional <code>datasetspec_scalar_coercion</code> assumption</a>; <a href="https://github.com/wa-pis/agent-paranoid-android/blob/91e86dd5f460c8e80e2cec128bdf3c96fa3ef32f/tests/test_json_schema_import.py#L124">DatasetSpec boolean/integer characterization</a></td>
+</tr>
+<tr>
+<td>String-only candidate</td>
+<td><a href="https://github.com/wa-pis/agent-paranoid-android/blob/91e86dd5f460c8e80e2cec128bdf3c96fa3ef32f/src/test_data_agent/adapters/_json_schema.py#L104">Conditional assumption membership</a>; <a href="https://github.com/wa-pis/agent-paranoid-android/blob/91e86dd5f460c8e80e2cec128bdf3c96fa3ef32f/tests/test_json_schema_import.py#L106">boolean/integer/string-only cases</a></td>
+</tr>
+<tr>
+<td>Generated-row conformance</td>
+<td><a href="https://github.com/wa-pis/agent-paranoid-android/blob/91e86dd5f460c8e80e2cec128bdf3c96fa3ef32f/src/test_data_agent/adapters/_json_schema.py#L163">Scalar generation mapping</a>; <a href="https://github.com/wa-pis/agent-paranoid-android/blob/91e86dd5f460c8e80e2cec128bdf3c96fa3ef32f/tests/test_json_schema_import.py#L72">separate native-type, range and length assertions</a></td>
+</tr>
+<tr>
+<td>Required non-nullable scalar</td>
+<td><a href="https://github.com/wa-pis/agent-paranoid-android/blob/91e86dd5f460c8e80e2cec128bdf3c96fa3ef32f/src/test_data_agent/adapters/_json_schema.py#L163">Field construction</a>; <a href="https://github.com/wa-pis/agent-paranoid-android/blob/91e86dd5f460c8e80e2cec128bdf3c96fa3ef32f/tests/test_json_schema_import.py#L150">null/empty-string refusal</a> and adjacent required-cell cases</td>
+</tr>
+<tr>
+<td>Nullable declaration exceeds current mapping semantics</td>
+<td><a href="https://github.com/wa-pis/agent-paranoid-android/blob/91e86dd5f460c8e80e2cec128bdf3c96fa3ef32f/src/test_data_agent/adapters/_json_schema.py#L163">Exact scalar declaration admission</a>; <a href="https://github.com/wa-pis/agent-paranoid-android/blob/91e86dd5f460c8e80e2cec128bdf3c96fa3ef32f/tests/test_json_schema_import.py#L167">nullable-union refusal</a></td>
+</tr>
+<tr>
+<td>Inclusive integer constraints</td>
+<td><a href="https://github.com/wa-pis/agent-paranoid-android/blob/91e86dd5f460c8e80e2cec128bdf3c96fa3ef32f/src/test_data_agent/adapters/_json_schema.py#L163">Numeric distribution plus <code>FieldRule</code></a>; <a href="https://github.com/wa-pis/agent-paranoid-android/blob/91e86dd5f460c8e80e2cec128bdf3c96fa3ef32f/tests/test_json_schema_import.py#L138">type-correct out-of-range business-rule tampering</a></td>
+</tr>
+<tr>
+<td>Safety conflict</td>
+<td><a href="https://github.com/wa-pis/agent-paranoid-android/blob/91e86dd5f460c8e80e2cec128bdf3c96fa3ef32f/src/test_data_agent/adapters/_json_schema.py#L93">Name admission</a> and <a href="https://github.com/wa-pis/agent-paranoid-android/blob/91e86dd5f460c8e80e2cec128bdf3c96fa3ef32f/src/test_data_agent/adapters/_json_schema.py#L104">shared final safety/rule checks</a>; <a href="https://github.com/wa-pis/agent-paranoid-android/blob/91e86dd5f460c8e80e2cec128bdf3c96fa3ef32f/tests/test_json_schema_import.py#L249">existing sensitivity veto</a></td>
+</tr>
+<tr>
+<td>Parsing or walking exceeds admission</td>
+<td><a href="https://github.com/wa-pis/agent-paranoid-android/blob/91e86dd5f460c8e80e2cec128bdf3c96fa3ef32f/src/test_data_agent/adapters/_json_schema_decode.py#L191">Decoder</a> and <a href="https://github.com/wa-pis/agent-paranoid-android/blob/91e86dd5f460c8e80e2cec128bdf3c96fa3ef32f/src/test_data_agent/adapters/_json_schema.py#L47">original budget through mapping</a>; <a href="https://github.com/wa-pis/agent-paranoid-android/blob/91e86dd5f460c8e80e2cec128bdf3c96fa3ef32f/tests/test_json_schema_import.py#L299">malformed/duplicate/nonfinite/token refusal</a>, configured-limit and late-final-check cases in the same suite</td>
+</tr>
+<tr>
+<td>Documentation does not publish a consumer</td>
+<td><a href="https://github.com/wa-pis/agent-paranoid-android/blob/91e86dd5f460c8e80e2cec128bdf3c96fa3ef32f/docs/reference/cli.md#L77">Explicit local/unreleased command scope</a> and exact-source delivery below. This is a delivery/acceptance distinction; no documentation test or import run establishes release permission.</td>
+</tr>
+<tr>
+<td>Explicit candidate save</td>
+<td><a href="https://github.com/wa-pis/agent-paranoid-android/blob/91e86dd5f460c8e80e2cec128bdf3c96fa3ef32f/src/test_data_agent/io/_json_schema_import.py#L56">File workflow</a> and <a href="https://github.com/wa-pis/agent-paranoid-android/blob/91e86dd5f460c8e80e2cec128bdf3c96fa3ef32f/src/test_data_agent/cli_commands.py#L140">value-free CLI result</a>; <a href="https://github.com/wa-pis/agent-paranoid-android/blob/91e86dd5f460c8e80e2cec128bdf3c96fa3ef32f/tests/test_json_schema_cli.py#L109">saved-spec/envelope checks</a> and adjacent repeatability/separate-generation cases</td>
+</tr>
+<tr>
+<td>Existing or racing destination</td>
+<td><a href="https://github.com/wa-pis/agent-paranoid-android/blob/91e86dd5f460c8e80e2cec128bdf3c96fa3ef32f/src/test_data_agent/io/path_policy.py#L122">No-overwrite writer</a> and <a href="https://github.com/wa-pis/agent-paranoid-android/blob/91e86dd5f460c8e80e2cec128bdf3c96fa3ef32f/src/test_data_agent/io/_json_schema_import.py#L56">path/capture workflow</a>; <a href="https://github.com/wa-pis/agent-paranoid-android/blob/91e86dd5f460c8e80e2cec128bdf3c96fa3ef32f/tests/test_json_schema_cli.py#L365">existing/racing-destination preservation</a> and alias/link/non-regular cases in the same suite</td>
+</tr>
+<tr>
+<td>Staging setup fails before identity is available</td>
+<td><a href="https://github.com/wa-pis/agent-paranoid-android/blob/91e86dd5f460c8e80e2cec128bdf3c96fa3ef32f/src/test_data_agent/io/path_policy.py#L122">Descriptor setup and guarded cleanup</a>; <a href="https://github.com/wa-pis/agent-paranoid-android/blob/91e86dd5f460c8e80e2cec128bdf3c96fa3ef32f/tests/test_io_path_policy.py#L132">four parametrized <code>fstat</code>/<code>fdopen</code> failure/replacement cases</a></td>
+</tr>
+<tr>
+<td>Changed or expired capture</td>
+<td><a href="https://github.com/wa-pis/agent-paranoid-android/blob/91e86dd5f460c8e80e2cec128bdf3c96fa3ef32f/src/test_data_agent/io/_json_schema_import.py#L142">Stable capture</a> and <a href="https://github.com/wa-pis/agent-paranoid-android/blob/91e86dd5f460c8e80e2cec128bdf3c96fa3ef32f/src/test_data_agent/io/path_policy.py#L122">identity-limited writer rollback</a>; <a href="https://github.com/wa-pis/agent-paranoid-android/blob/91e86dd5f460c8e80e2cec128bdf3c96fa3ef32f/tests/test_json_schema_cli.py#L450">original capture/mapping/publication deadline</a>, <a href="https://github.com/wa-pis/agent-paranoid-android/blob/91e86dd5f460c8e80e2cec128bdf3c96fa3ef32f/tests/test_json_schema_cli.py#L538">capture-mutation cases</a> and cancellation/replacement cases in the same suite</td>
+</tr>
+<tr>
+<td>Sanitized CLI failures</td>
+<td><a href="https://github.com/wa-pis/agent-paranoid-android/blob/91e86dd5f460c8e80e2cec128bdf3c96fa3ef32f/src/test_data_agent/io/_json_schema_import.py#L56">Fixed file errors</a>, <a href="https://github.com/wa-pis/agent-paranoid-android/blob/91e86dd5f460c8e80e2cec128bdf3c96fa3ef32f/src/test_data_agent/cli_commands.py#L140">dispatch</a> and <a href="https://github.com/wa-pis/agent-paranoid-android/blob/91e86dd5f460c8e80e2cec128bdf3c96fa3ef32f/src/test_data_agent/cli.py#L340">transport boundary</a>; <a href="https://github.com/wa-pis/agent-paranoid-android/blob/91e86dd5f460c8e80e2cec128bdf3c96fa3ef32f/tests/test_json_schema_cli.py#L648">human/JSON/debug operating-system, internal and cancellation failures</a></td>
+</tr>
+</tbody>
+</table>
+<p>The accepted subset remains flat, required and non-nullable: boolean, bounded
+integer and bounded plain string. Imported constraints use existing DatasetSpec
+generation and scalar normalization. Raw JSON Schema instance validation,
+broader dialects, SQL DDL, references, literal reuse, Python/MCP exports and
+automatic generation are outside this baseline. Import does not obtain source
+rows, database/provider access or preservation authority.</p>
+<h2 id="exact-reviewed-development-delivery">Exact reviewed development delivery<a class="headerlink" href="#exact-reviewed-development-delivery" title="Permanent link">&para;</a></h2>
+<p>Reviewed head <code>2ebc8c622c1222ce96dea3c41478bb4eacb79456</code> and merge
+<code>f45035920c4d4bc372728ff5543eed6e1a65f790</code> share tree
+<code>fce3792bdad3c796176b28661aac0e7aef1a781d</code>. Their equality was checked directly
+from local Git objects. PR #815 records three independent agent technical
+review scopes and resolution of the staged-descriptor setup leak and scalar
+validation overclaim on the corrected head. No remaining concrete finding was
+reported within those scopes. This is not a human audit or a claim of a GitHub
+approving review.</p>
+<p>The PR's final exact-head record reports <strong>51 successful checks, five conditional
+publication/release skips and no failed or pending checks</strong>, with Python
+3.11–3.15 coverage, wheel/optional/minimum-dependency, integration, container,
+security and documentation checks. Its
+<a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/52142358191">head CI run</a>
+and the separately reread successful
+<a href="https://agent-paranoid-android--815.org.readthedocs.build/en/815/">Read the Docs status</a>
+retain that exact head's identity. Conditional skips are not performed checks.</p>
+<p>Read-only GitHub workflow metadata was reread for the exact full merge SHA.
+All five push workflows completed successfully:</p>
+<ul>
+<li><a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/52144416821">CI</a></li>
+<li><a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/52144416894">Documentation</a></li>
+<li><a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/52144416830">Containers</a></li>
+<li><a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/52144416774">Security</a></li>
+<li><a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/52144416819">OpenSSF Scorecard</a></li>
+</ul>
+<p>The PR also records the corrected candidate's full local
+<code>scripts/check_release.sh</code>: <strong>7,745 passed, 34 skipped, 92.88% coverage against
+the 85% gate</strong>, plus 28 direct-API boundary cases and the existing ancillary
+checks. Those historical local results and the 707 focused premerge cases are
+not rerun or re-dated by archival. The source integration and applicable
+CI/coverage/release-script gates close only for this reviewed development
+delivery. A package containing this importer has not been published or accepted
+through this reconciliation.</p>
+<h2 id="historical-integrity-and-limits">Historical integrity and limits<a class="headerlink" href="#historical-integrity-and-limits" title="Permanent link">&para;</a></h2>
+<p>All four original proposal, design, tasks and capability-delta files retain
+their source bytes and modes, also equal to the reviewed head and retained
+local checkpoint. Their 20 completed tasks, two unchecked final gates and
+earlier local-only statements remain historical snapshots. The separate
+<a href="https://github.com/wa-pis/agent-paranoid-android/blob/main/openspec/changes/archive/2026-12-27-import-json-schema-metadata/disposition.md">disposition</a>
+records current baseline and scoped development-delivery closure.</p>
+<p>The manifest binds all four source/archive pairs and all 20 retained historical
+and test activation patches. Archive bytes are compared directly with their
+source-commit bytes; the complete normalized baseline body occurs once.
+The <a href="../roadmap-2027-openspec-inventory-current.json">current inventory</a> contains
+five remaining active changes. Their historical Trino settings, external
+profile provenance, human-review and participant-pilot gaps remain open.</p>
+<p>This bookkeeping changes no runtime, dependency, source access, source-row
+disclosure, budget ceiling, receipt authority, approval, registration,
+activation, version or release publication. The shared writer's guard remains
+bounded mutation detection, not a universal filesystem transaction or atomic
+compare-and-remove primitive; rollback-backup cleanup is unchanged. No live
+database/provider activity, operational receipt, dataset approval, capacity
+measurement or successful runtime/release gate is rerun for this archive.</p>
+<h2 id="local-bookkeeping-validation">Local bookkeeping validation<a class="headerlink" href="#local-bookkeeping-validation" title="Permanent link">&para;</a></h2>
+<p>The documentation and inventory suites passed <strong>86 tests</strong>. Strict OpenSpec
+validation passed all <strong>34 entries</strong>, with zero failures. Strict MkDocs,
+Ruff on the changed documentation test and Git whitespace checks passed.
+These checks validate this reconciliation and its preserved contracts;
+runtime/release gates and capacity measurements were not repeated.</p>
+              
+</div>
+
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/wa-pis/agent-paranoid-android" class="fa fa-code-fork" style="color: #fcfcfc"> wa-pis/agent-paranoid-android</a>
+        </span>
+    
+    
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
