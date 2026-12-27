@@ -10,7 +10,7 @@ from dataclasses import asdict
 from typing import Any, Protocol
 
 from test_data_agent.audit import verify_audit_log_from_env
-from test_data_agent.cli_contract import DoctorReport
+from test_data_agent.cli_contract import CliSuccessResponse, DoctorReport
 from test_data_agent.cli_dependencies import DEFAULT_CLI_DEPENDENCY_RESOLVER
 from test_data_agent.cli_presenter import (
     write_audit_verification_result,
@@ -73,6 +73,9 @@ def run_dataset_command(
 ) -> int | None:
     """Run one dataset command, or return ``None`` when it is not dataset-owned."""
 
+    if args.command == "import-json-schema":
+        return _run_json_schema_import_command(args)
+
     configured_applier = _prepare_dataset_business_rules(args, business_rules_applier)
 
     if args.command == "estimate-capacity":
@@ -132,6 +135,43 @@ def run_dataset_command(
         return generate_dataset_from_example_command(args)
 
     return None
+
+
+def _run_json_schema_import_command(args: argparse.Namespace) -> int:
+    from test_data_agent.io._json_schema_import import (
+        JsonSchemaFileImportError, import_json_schema_file,
+    )
+
+    failure = "internal_error"
+    try:
+        result = import_json_schema_file(
+            args.input, args.output, entity_name=args.entity,
+            row_count=args.count, seed=args.seed,
+        )
+        if getattr(args, "json_output", False):
+            response = CliSuccessResponse(
+                command="test-data-agent import-json-schema", exit_code=0,
+                status="succeeded", artifacts=[str(args.output.expanduser())],
+                result=result.as_dict(),
+            )
+            print(response.model_dump_json(indent=2))
+        else:
+            print(
+                f"Saved candidate specification: {result.field_count} fields, "
+                f"{result.row_count} planned rows. Review the saved spec before generation."
+            )
+            if "datasetspec_scalar_coercion" in result.assumptions:
+                print("Validation uses DatasetSpec scalar conversions, not raw JSON Schema type checks.")
+        return 0
+    except JsonSchemaFileImportError:
+        raise
+    except OSError:
+        failure = "io_failure"
+    except KeyboardInterrupt:
+        failure = "cancelled"
+    except Exception:
+        pass
+    raise JsonSchemaFileImportError(failure)
 
 
 def _prepare_dataset_business_rules(
