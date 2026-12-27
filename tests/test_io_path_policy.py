@@ -1,3 +1,4 @@
+import errno
 import os
 import subprocess
 import sys
@@ -124,6 +125,42 @@ def test_atomic_writer_publishes_its_staged_file(
     assert output.stat().st_mode & 0o777 == 0o600
     assert checkpoints == (2 if with_checkpoint else 0)
     assert list(tmp_path.iterdir()) == [output]
+
+
+@pytest.mark.parametrize("setup_stage", ["fstat", "fdopen"])
+@pytest.mark.parametrize("replace_temporary", [False, True])
+def test_atomic_writer_closes_descriptor_on_staging_setup_failure(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+    setup_stage: str, replace_temporary: bool,
+) -> None:
+    output = tmp_path / "result.json"
+    original_fstat = os.fstat
+    descriptors: list[int] = []
+
+    def fail_setup(descriptor, *args, **kwargs):
+        descriptors.append(descriptor)
+        if replace_temporary:
+            temporary, = tmp_path.glob(".*.tmp")
+            temporary.unlink()
+            temporary.write_bytes(b"competing fictional file")
+        raise OSError(errno.EIO, "fictional setup failure")
+
+    monkeypatch.setattr(path_policy.os, setup_stage, fail_setup)
+    with pytest.raises(ValueError):
+        with atomic_binary_writer(output):
+            pytest.fail("failed staging setup must not yield a handle")
+
+    assert len(descriptors) == 1 and not output.exists()
+    with pytest.raises(OSError) as closed:
+        original_fstat(descriptors[0])
+    assert closed.value.errno == errno.EBADF
+    remaining = list(tmp_path.glob(".*.tmp"))
+    if setup_stage == "fstat" or replace_temporary:
+        # Without a captured identity, unlink would exceed cleanup authority.
+        assert len(remaining) == 1
+        assert remaining[0].read_bytes() == (b"competing fictional file" if replace_temporary else b"")
+    else:
+        assert not remaining
 
 
 @pytest.mark.parametrize("overwrite", [False, True])

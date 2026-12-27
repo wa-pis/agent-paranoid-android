@@ -135,10 +135,12 @@ def atomic_binary_writer(
             0o600,
             dir_fd=parent,
         )
-        staged_identity = _identity(os.fstat(descriptor))
-        # Retain the descriptor after closing the buffered handle to pin its inode.
-        handle = os.fdopen(descriptor, "wb", closefd=False)
+        staged_identity = None
+        handle: BinaryIO | None = None
         try:
+            staged_identity = _identity(os.fstat(descriptor))
+            # Retain the descriptor after closing the buffered handle to pin its inode.
+            handle = os.fdopen(descriptor, "wb", closefd=False)
             yield handle
             handle.flush()
             os.fsync(handle.fileno())
@@ -213,11 +215,12 @@ def atomic_binary_writer(
                         pass
         finally:
             try:
-                if not handle.closed:
+                if handle is not None and not handle.closed:
                     handle.close()
             finally:
                 try:
-                    temporary = _stat_at(parent, temporary_name)
+                    # A failed identity capture cannot authorize pathname cleanup.
+                    temporary = _stat_at(parent, temporary_name) if staged_identity is not None else None
                     if temporary is not None:
                         if _identity(temporary) != staged_identity:
                             raise ValueError("staging path changed during cleanup")
