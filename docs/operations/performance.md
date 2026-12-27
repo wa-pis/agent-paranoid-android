@@ -227,3 +227,26 @@ Individual CSV sizes were not retained, so CSV-only/per-table forecast error
 remains unmeasured. Metadata-only duration is unknown, and the estimator supplies
 no RSS/scratch forecast; time and memory forecast errors remain open. No default,
 forecast model or runtime limit was changed on the basis of these two points.
+
+### Metadata Retained By Future Relational Runs
+
+The relational harness now retains `effective_spec_sha256` from the generated
+manifest after checking it against the saved effective `dataset_spec.yaml`
+with the existing canonical fingerprint function. This identifies the spec
+after generation preparation, including the selected seed, output format and
+embedded business rules. It does not publish the spec or generated rows in
+the metadata report.
+
+Each successful run also records `csv_file_bytes` for the three exact CSV
+filenames and their summed `csv_bytes`. The existing `output_bytes` remains
+the size of the whole bundle, including YAML/JSON control artifacts. Successful
+repeats of one row-count workload must agree on effective spec fingerprint,
+CSV hashes and individual CSV sizes before the report can be complete.
+These checks take place in the saved-artifact audit, outside the measured
+generation API interval.
+
+These fields improve future evidence retention. They do not fill missing
+fields in the historical reports above or measure CSV-only/per-table forecast
+error. A new forecast/actual comparison still needs its own bounded experiment;
+no new benchmark measurement, calibration, supported capacity or forecast
+coverage is established by this harness change.
