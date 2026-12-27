@@ -125,6 +125,12 @@ First P0 inventory slice: [dated OpenSpec triage and debt follow-up](development
 
 2026-12-12 P0 follow-up: [query-boundary baseline reconciliation](development/query-boundary-archive-review.md) archives the two merged PR #748 changes with complete baseline coverage and preserved source bytes. External evidence remains open; the separate banking reconciliation is recorded below.
 
+2026-12-27 P0 follow-up: [JSON Schema baseline reconciliation](development/json-schema-import-baseline-review.md)
+adopts the four requirements and 16 scenarios merged into development main
+through PR #815. The [archive disposition](https://github.com/wa-pis/agent-paranoid-android/blob/main/openspec/changes/archive/2026-12-27-import-json-schema-metadata/disposition.md)
+retains the original checkpoints. Product-release acceptance remains separate;
+published stable 1.8.2 does not include this command.
+
 First P1 scenario implemented: [fictional banking reconciliation](https://github.com/wa-pis/agent-paranoid-android/tree/main/examples/banking), with a fixed seed, exact DECIMAL postings and independent saved-row balance checks. This is a repository example, not participant-pilot evidence.
 
 The [banking baseline reconciliation](development/banking-baseline-review.md)
@@ -147,9 +153,12 @@ fields. It saves a DatasetSpec candidate; generation remains a separate step.
 Ordinary DatasetSpec scalar conversions apply, rather than strict raw JSON
 Schema instance validation; boolean/integer summaries expose
 `datasetspec_scalar_coercion`. See the [CLI contract](reference/cli.md#import-json-schema-local-unreleased)
-and [active OpenSpec](https://github.com/wa-pis/agent-paranoid-android/tree/main/openspec/changes/import-json-schema-metadata)
-for refusals, limits and remaining baseline/release work. Stable 1.8.2 does not
-include this command; broader JSON Schema support is uncommitted.
+and [canonical OpenSpec capability](https://github.com/wa-pis/agent-paranoid-android/blob/main/openspec/specs/json-schema-import/spec.md)
+for refusals and limits. The [reconciliation](development/json-schema-import-baseline-review.md)
+and [archive disposition](https://github.com/wa-pis/agent-paranoid-android/blob/main/openspec/changes/archive/2026-12-27-import-json-schema-metadata/disposition.md)
+close baseline/archive work for merged development; product-release acceptance
+remains separate. Stable 1.8.2 does not include this command; broader JSON Schema
+support is uncommitted.
 
 SQL DDL import remains a separate usability proposal; ORM models and dbt
 schema.yml follow confirmed demand. OpenAPI, registry/diff tools
