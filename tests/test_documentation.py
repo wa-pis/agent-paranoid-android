@@ -726,7 +726,9 @@ def test_json_schema_archive_retains_reviewed_contract_and_original_bytes() -> N
         assert item["archive_path"] == f"{archive_path}/{relative}"
         assert item["sha256"] == digest
         assert item["git_mode"] == "100644"
-        assert (archive / relative).stat().st_mode & 0o777 == int(item["mode"], 0) == 0o644
+        assert int(item["mode"], 0) == 0o644
+        # Git preserves the executable bit; checkout read/write bits follow umask.
+        assert (archive / relative).stat().st_mode & 0o111 == 0
         assert hashlib.sha256((archive / relative).read_bytes()).hexdigest() == digest
 
     source_body = (archive / "specs/json-schema-import/spec.md").read_text().split(
