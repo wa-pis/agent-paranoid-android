@@ -497,13 +497,14 @@ def test_completed_openspec_changes_are_archived_and_baselined() -> None:
         "trino-authenticated-profiling", "bounded-profile-statistics",
         "port-local-improvements-1-7-1",
         "project-evidence-and-onboarding",
-        "import-json-schema-metadata",
     } == active
 
-    # Local implementation does not complete baseline or release acceptance.
-    json_schema_import = changes / "import-json-schema-metadata"
-    assert not list((changes / "archive").glob("*-import-json-schema-metadata"))
-    assert not (ROOT / "openspec/specs/json-schema-import/spec.md").exists()
+    # Merged development has a baseline; package acceptance remains separate.
+    json_schema_import = (
+        changes / "archive" / "2026-12-27-import-json-schema-metadata"
+    )
+    assert not (changes / "import-json-schema-metadata").exists()
+    assert (ROOT / "openspec/specs/json-schema-import/spec.md").is_file()
     assert (json_schema_import / "specs/json-schema-import/spec.md").is_file()
     json_schema_tasks = (json_schema_import / "tasks.md").read_text()
     assert "- [ ] Run applicable full CI/coverage and release gates;" in json_schema_tasks
@@ -697,6 +698,72 @@ def test_completed_openspec_changes_are_archived_and_baselined() -> None:
         spec = (ROOT / "openspec" / "specs" / capability / "spec.md").read_text()
         for heading in headings:
             assert f"### Requirement: {heading}" in spec
+
+
+def test_json_schema_archive_retains_reviewed_contract_and_original_bytes() -> None:
+    import hashlib
+
+    archive_path = "openspec/changes/archive/2026-12-27-import-json-schema-metadata"
+    archive = ROOT / archive_path
+    manifest = json.loads(
+        (ROOT / "docs/development/evidence/2027-json-schema-import-archive.json")
+        .read_text()
+    )
+    assert manifest["source_commit"] == "91e86dd5f460c8e80e2cec128bdf3c96fa3ef32f"
+    expected = {
+        "proposal.md": "97fe241c1eadafc02a3a2a9c916274e0a2a23394d43da50e3f5e3192250e389f",
+        "design.md": "ed6dd305ea40980b685538c57c441f41c1263c0b8af6e55ed759713ab982b566",
+        "tasks.md": "8e9919ff012a78ec6424f65f3c76ccbb44eca9fda0e9de012e97dc3ba1bfc61e",
+        "specs/json-schema-import/spec.md": "49acf731a76eeaff93a993033371b0fde9c4f1d359a481039489b94ecce980c4",
+    }
+    files = {
+        item["previous_path"].removeprefix("openspec/changes/import-json-schema-metadata/"): item
+        for item in manifest["files"]
+    }
+    assert set(files) == set(expected)
+    for relative, digest in expected.items():
+        item = files[relative]
+        assert item["archive_path"] == f"{archive_path}/{relative}"
+        assert item["sha256"] == digest
+        assert item["git_mode"] == "100644"
+        assert int(item["mode"], 0) == 0o644
+        # Git preserves the executable bit; checkout read/write bits follow umask.
+        assert (archive / relative).stat().st_mode & 0o111 == 0
+        assert hashlib.sha256((archive / relative).read_bytes()).hexdigest() == digest
+
+    source_body = (archive / "specs/json-schema-import/spec.md").read_text().split(
+        "## ADDED Requirements\n", 1
+    )[1].strip()
+    metadata = manifest["baseline"]
+    source_digest = "58e38cf037fdb1b4660cebec87b496666236720596cdee1851ca3c0fbe320692"
+    normalized_digest = "a963e58e3a31975a6e4afda7a7355bccd85da1480589ba5e4deefabdac80eea9"
+    assert hashlib.sha256(source_body.encode()).hexdigest() == source_digest
+    assert metadata["source_delta_body_sha256"] == source_digest
+    body = source_body
+    assert len(metadata["phase_only_replacements"]) == 8
+    for replacement in metadata["phase_only_replacements"]:
+        assert body.count(replacement["before"]) == 1
+        body = body.replace(replacement["before"], replacement["after"])
+    assert hashlib.sha256(body.encode()).hexdigest() == normalized_digest
+    assert metadata["normalized_body_sha256"] == normalized_digest
+    baseline = (ROOT / metadata["path"]).read_text()
+    assert baseline.count(body) == metadata["normalized_body_occurrences"] == 1
+    assert body.count("### Requirement:") == metadata["requirement_count"] == 4
+    assert body.count("#### Scenario:") == metadata["scenario_count"] == 16
+    assert metadata["normal_archive_skip_specs"] is False
+    assert metadata["normal_archive_skip_validation"] is False
+    assert "stable 1.8.2 does not include this command" in " ".join(baseline.split())
+    assert (archive / "tasks.md").read_text().count("- [ ]") == 2
+    assert "package release remains separate" in (archive / "disposition.md").read_text()
+
+    delivery = manifest["delivery"]
+    assert delivery["reviewed_head"] == "2ebc8c622c1222ce96dea3c41478bb4eacb79456"
+    assert delivery["merge_commit"] == "f45035920c4d4bc372728ff5543eed6e1a65f790"
+    assert delivery["head_tree"] == delivery["merge_tree"] == "fce3792bdad3c796176b28661aac0e7aef1a781d"
+    patches = manifest["preserved_activation_patches"]
+    assert "tests/fixtures/activation/json-schema-import-overlay.patch" in patches
+    for path, digest in patches.items():
+        assert hashlib.sha256((ROOT / path).read_bytes()).hexdigest() == digest
 
 
 def test_database_source_openspecs_require_runnable_examples() -> None:

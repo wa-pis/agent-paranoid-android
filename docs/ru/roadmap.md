@@ -119,6 +119,12 @@ OpenSpec, исполняемых проверок, независимого ре
 
 Первый срез P0: [датированная инвентаризация OpenSpec и дальнейшая сверка долга — English](../development/roadmap-2027-triage.md). Отчёт не архивирует изменения и не закрывает внешние пробелы в свидетельствах.
 
+Продолжение P0 от 2026-12-27: [сверка baseline JSON Schema — English](../development/json-schema-import-baseline-review.md)
+переносит четыре требования и 16 сценариев, вошедших в development main
+через PR #815. [Отдельное решение об архивации — English](https://github.com/wa-pis/agent-paranoid-android/blob/main/openspec/changes/archive/2026-12-27-import-json-schema-metadata/disposition.md)
+сохраняет исторические контрольные точки. Приёмка продуктового релиза остаётся
+отдельной; опубликованная стабильная 1.8.2 не содержит эту команду.
+
 Первый сценарий P1 реализован: [вымышленный banking](https://github.com/wa-pis/agent-paranoid-android/tree/main/examples/banking) с фиксированным seed, точными DECIMAL-проводками и независимой проверкой сохранённых остатков. Это пример в репозитории, не свидетельство внешнего пилота.
 
 Продолжение P1 от 2026-12-27: [измерение связанных таблиц — English](../operations/performance.md#2027-roadmap-current-relational-measurement)
@@ -140,9 +146,12 @@ Development main содержит локальный metadata-only импорт 
 преобразования скалярных типов DatasetSpec, а не строгая проверка экземпляра
 исходной JSON Schema; сводки с boolean/integer содержат
 `datasetspec_scalar_coercion`. [Контракт CLI](reference/cli.md#json-schema)
-и [активный OpenSpec — English](https://github.com/wa-pis/agent-paranoid-android/tree/main/openspec/changes/import-json-schema-metadata)
-описывают отказы, лимиты и оставшиеся работы по baseline/релизу. Стабильная 1.8.2
-не содержит эту команду; расширение поддержки JSON Schema требует отдельного решения.
+и [каноническая capability OpenSpec — English](https://github.com/wa-pis/agent-paranoid-android/blob/main/openspec/specs/json-schema-import/spec.md)
+описывают отказы и лимиты. [Сверка baseline — English](../development/json-schema-import-baseline-review.md)
+и [решение об архивации — English](https://github.com/wa-pis/agent-paranoid-android/blob/main/openspec/changes/archive/2026-12-27-import-json-schema-metadata/disposition.md)
+закрывают baseline/архив для merged development; приёмка продуктового релиза
+остаётся отдельной. Стабильная 1.8.2 не содержит эту команду; расширение поддержки
+JSON Schema требует отдельного решения.
 
 SQL DDL остаётся отдельным предложением по удобству работы; ORM-модели и dbt
 schema.yml — после подтверждения спроса. OpenAPI, registry/diff и Plugin SDK
