@@ -209,7 +209,7 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Historical / maintainer material</strong> · Package 1.8.2
   <br>Package source 8b3c5b8dfbf9ce3267d7b762fd31943dc865f694
-  <br>Documentation 6ec9ddbf60aa9d226203f81d4cf243665301e787
+  <br>Documentation f45035920c4d4bc372728ff5543eed6e1a65f790
   <br><a href="../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
 </aside>
 
@@ -277,6 +277,23 @@ unknown-duration reasons and cleanup/error behavior remain unchanged.</p>
 <p>These entry-point names and targets must continue to resolve throughout the
 refactor. A thin compatibility wrapper may retain an old target while the
 composition root moves internally.</p>
+<h2 id="json-schema-import-ownership-local-unreleased">JSON Schema Import Ownership (Local, Unreleased)<a class="headerlink" href="#json-schema-import-ownership-local-unreleased" title="Permanent link">&para;</a></h2>
+<p>The local <code>import-json-schema</code> command adds a review-only file consumer in this
+development checkout; it is absent from published stable <code>1.8.2</code>.
+<code>cli_parser.py</code> declares the required options and <code>cli_commands.py</code> delegates
+to the private <code>io/_json_schema_import.py:import_json_schema_file</code> workflow.
+That workflow owns bounded single-capture file access, identity/stability checks,
+safe failure conversion, the typed <code>JsonSchemaFileImportResult</code> summary and
+fresh-destination JSON publication through the existing artifact writer. It
+retains one original <code>GenerationBudget</code> throughout.</p>
+<p>The lower private <code>adapters/_json_schema.py</code> maps captured bytes with existing
+models, field rules and safety checks; <code>_json_schema_decode.py</code> owns bounded
+strict JSON decoding. These owners have no file publication, CLI/MCP, database,
+provider or generation dependency. Core models and shared generation/validation
+semantics remain unchanged. No package Python export, source auto-detection or
+MCP tool is added. The candidate requires review before separate generation;
+saving it does not approve a dataset. See the
+<a href="../cli/#import-json-schema-local-unreleased">local CLI contract</a>.</p>
 <h2 id="public-python-imports">Public Python Imports<a class="headerlink" href="#public-python-imports" title="Permanent link">&para;</a></h2>
 <p>The current 67-name <code>test_data_agent.__all__</code> inventory is protected by
 <code>public-python-api.json</code>. The exports are grouped below only to show
@@ -334,8 +351,11 @@ check of the resulting specification. Pass the caller's active
 timing behavior remains unchanged. This option does not time the planner's
 general traversal.</p>
 <h2 id="cli-surface">CLI Surface<a class="headerlink" href="#cli-surface" title="Permanent link">&para;</a></h2>
-<p><code>cli-parser-surface.json</code> tracks these 30 commands, including the transformation
-entrances added after the original 1.0 baseline:</p>
+<p><code>cli-parser-surface.json</code> tracks these 31 commands in this local checkout: the 30
+commands listed below and the local unreleased <code>import-json-schema</code> consumer
+described above. The published stable <code>1.8.2</code> package does not provide that
+additional command. The inventory includes transformation entrances added after
+the original 1.0 baseline:</p>
 <ul>
 <li><code>generate</code>, <code>export-postgres-sql</code>, <code>profile-example</code>, <code>infer-spec</code>, <code>discover-relationships</code>, <code>profile-csv</code>, <code>profile-parquet</code>,
   <code>transform-review</code>, <code>transform-execute</code>, <code>transform-approve</code>,

@@ -209,7 +209,7 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Maintained stable guidance</strong> · Package 1.8.2
   <br>Package source 8b3c5b8dfbf9ce3267d7b762fd31943dc865f694
-  <br>Documentation 6ec9ddbf60aa9d226203f81d4cf243665301e787
+  <br>Documentation f45035920c4d4bc372728ff5543eed6e1a65f790
   <br><a href="../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
 </aside>
 
@@ -217,7 +217,8 @@
 
                 <h1 id="cli-command-index">CLI Command Index<a class="headerlink" href="#cli-command-index" title="Permanent link">&para;</a></h1>
 <p>English · <a href="../../ru/reference/cli/">Русский</a></p>
-<p>This reference describes stable <code>1.8.2</code>. Check
+<p>This reference describes stable <code>1.8.2</code>, with explicitly marked local unreleased
+additions. Check
 <a href="../../1.8.2-release-status/">publication status</a> before installing. For complete tasks start with
 <a href="../../">the user guide</a> or <a href="../../how-to/transformation/">Transform Local Data</a>.
 Historical anchors are retained so existing links keep working.</p>
@@ -321,6 +322,52 @@ These new options are absent from published 1.7.1; check
 <a href="../../1.8.2-release-status/">release status</a> and see
 <a href="../../how-to/parallel-generation/">Parallel Generation And Streaming CSV</a> for
 eligibility, fallback, limits and the separate deterministic <code>tiled-v1</code> stream.</p>
+<h3 id="import-json-schema-local-unreleased">Import JSON Schema (Local, Unreleased)<a class="headerlink" href="#import-json-schema-local-unreleased" title="Permanent link">&para;</a></h3>
+<p><code>import-json-schema</code> is available only in the local development checkout. The
+published stable <code>1.8.2</code> package does not provide this command.
+It reads schema metadata and saves a reviewable <code>DatasetSpec</code> JSON candidate:</p>
+<pre><code class="language-bash">test-data-agent import-json-schema schema.json \
+  --entity widgets --count 100 --seed 7 --output dataset_spec.json
+</code></pre>
+<p>The local input path and all four options are required. <code>--count</code> must be
+positive and <code>--seed</code> non-negative, within existing generation limits. Choose a
+fresh <code>.json</code> destination: existing files are refused, including input aliases.
+Symlinks and non-regular input/output paths are refused. There is no
+<code>--overwrite</code>, stdin/stdout document mode or automatic generation.</p>
+<p>The schema must declare <code>$schema</code> exactly as
+<code>https://json-schema.org/draft/2020-12/schema</code>, <code>type: object</code> and
+<code>additionalProperties: false</code>. Every property must be required and non-nullable.
+The supported flat, single-entity subset is:</p>
+<ul>
+<li><code>boolean</code>, using an explicit synthetic 50/50 assumption;</li>
+<li><code>integer</code> with inclusive <code>minimum</code> and <code>maximum</code> between -1,000,000 and
+  1,000,000; the candidate includes matching validation rules;</li>
+<li><code>string</code> with explicit <code>minLength</code> and <code>maxLength</code> between 1 and 256.</li>
+</ul>
+<p>Optional fields, null/type unions, <code>number</code>, nested objects/arrays, references,
+URI resolution, enums, constants, defaults, examples, annotations and every
+other unsupported keyword are rejected. Admitted constraints are translated
+through existing DatasetSpec generation and normalization rules. Existing
+privacy checks can also reject a schema.</p>
+<p>This translates generation constraints; it does not add strict validation of raw
+JSON Schema instances. Later DatasetSpec validation accepts <code>0</code>/<code>1</code> and boolean
+text such as <code>"true"</code> for boolean fields, and integer text such as <code>"3"</code> for
+integer fields; an integral float such as <code>3.0</code> may be refused. Import summaries
+for candidates with boolean or integer fields report the fixed
+<code>datasetspec_scalar_coercion</code> assumption; string-only summaries omit it. Default
+valid generation produces correctly typed rows within the imported bounds and
+lengths. Null and empty strings remain invalid for every admitted non-nullable field.</p>
+<p>Input limits are 256 KiB, depth 8, 4,096 decoded nodes and 128 properties.
+Entity/property names use <code>[A-Za-z_][A-Za-z0-9_]*</code> and at most 64 ASCII
+characters; numeric tokens use at most 64 ASCII bytes. Stricter configured
+limits and one deadline apply through saving the candidate.</p>
+<p>Import makes no database, network or provider calls and creates no rows.
+Global <code>--json</code> returns the existing success envelope with counts, fixed
+assumptions, <code>review_required: true</code> and the selected artifact path. Human,
+JSON and <code>--debug</code> failure output use safe errors without schema contents.
+Review the saved candidate and its synthetic assumptions before using the
+separate <a href="../cli-workflows/#reviewed-datasetspec"><code>generate</code> workflow</a>.
+Saving it does not approve a dataset or establish source distributions.</p>
 <h2 id="selective-transformation-review-and-policy-decisions">Selective Transformation (Review And Policy Decisions)<a class="headerlink" href="#selective-transformation-review-and-policy-decisions" title="Permanent link">&para;</a></h2>
 <p><code>transform-review SOURCE POLICY.yaml</code> reads a fixed local source snapshot and
 the policy's referenced local mapping files, then prints value-free field
