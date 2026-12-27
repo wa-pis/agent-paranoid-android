@@ -194,7 +194,7 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Maintained stable guidance</strong> · Package 1.8.2
   <br>Package source 8b3c5b8dfbf9ce3267d7b762fd31943dc865f694
-  <br>Documentation 6ec9ddbf60aa9d226203f81d4cf243665301e787
+  <br>Documentation f45035920c4d4bc372728ff5543eed6e1a65f790
   <br><a href="../../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Скачать</a>
 </aside>
 
@@ -279,6 +279,56 @@ test-data-agent --help
 <code>doctor --require-extra profiling</code>. Эти опции отсутствуют
 в стабильной 1.7.1. См. <a href="../../../1.8.2-release-status/">статус выпуска</a> и
 <a href="../../../how-to/parallel-generation/">ограничения потокового CSV — English</a>.</p>
+<h3 id="json-schema">Импорт JSON Schema (локально, ещё не выпущен)<a class="headerlink" href="#json-schema" title="Permanent link">&para;</a></h3>
+<p><code>import-json-schema</code> доступна только в локальной версии кода в разработке.
+Опубликованный стабильный пакет <code>1.8.2</code> этой команды не содержит.
+Команда читает метаданные схемы и сохраняет JSON-кандидат <code>DatasetSpec</code>
+для рассмотрения:</p>
+<pre><code class="language-bash">test-data-agent import-json-schema schema.json \
+  --entity widgets --count 100 --seed 7 --output dataset_spec.json
+</code></pre>
+<p>Локальный входной путь и все четыре параметра обязательны. <code>--count</code> должен
+быть положительным, <code>--seed</code> — неотрицательным, в пределах действующих лимитов
+генерации. Выберите новый путь <code>.json</code>: существующий файл и путь, совпадающий
+со входом, отклоняются. Символические ссылки и входы/выходы, не являющиеся
+обычными файлами, запрещены. Нет <code>--overwrite</code>, передачи документа через
+stdin/stdout или автоматической генерации.</p>
+<p>Схема должна явно задавать <code>$schema</code> как
+<code>https://json-schema.org/draft/2020-12/schema</code>, <code>type: object</code> и
+<code>additionalProperties: false</code>. Все свойства обязательны и не допускают null.
+Поддерживается одна сущность с плоскими полями:</p>
+<ul>
+<li><code>boolean</code> с явным синтетическим допущением 50/50;</li>
+<li><code>integer</code> с включительными <code>minimum</code> и <code>maximum</code> от -1 000 000 до
+  1 000 000; кандидат содержит соответствующие правила проверки;</li>
+<li><code>string</code> с явными <code>minLength</code> и <code>maxLength</code> от 1 до 256.</li>
+</ul>
+<p>Необязательные поля, null/type unions, <code>number</code>, вложенные объекты/массивы,
+ссылки, разрешение URI, enum, константы, defaults, examples, аннотации и все
+остальные неподдерживаемые ключевые слова отклоняются. Поддерживаемые ограничения
+переносятся в действующие правила генерации и нормализации DatasetSpec.
+Проверки приватности также могут отклонить схему.</p>
+<p>Импорт переносит ограничения генерации и не добавляет строгую проверку исходных
+JSON-значений по JSON Schema. Последующая проверка DatasetSpec принимает <code>0</code>/<code>1</code>
+и логический текст, например <code>"true"</code>, для boolean-полей, а также целочисленный
+текст, например <code>"3"</code>, для integer-полей; число с плавающей точкой без дробной
+части, например <code>3.0</code>, может быть отклонено. Сводка импорта схемы с boolean- или
+integer-полями содержит фиксированное допущение <code>datasetspec_scalar_coercion</code>;
+сводка для схемы только со string-полями его не содержит. Обычная генерация в
+режиме valid создаёт строки с правильными типами в заданных пределах и с
+допустимой длиной текста. Null и пустые строки остаются недопустимыми для всех
+поддерживаемых non-nullable полей.</p>
+<p>Лимиты входа: 256 KiB, глубина 8, 4 096 декодированных узлов и 128 свойств.
+Имена сущности и свойств соответствуют <code>[A-Za-z_][A-Za-z0-9_]*</code> и содержат
+не более 64 ASCII-символов; числовой токен — не более 64 ASCII-байт.
+Более строгие настроенные лимиты и единый дедлайн действуют до сохранения кандидата.</p>
+<p>Импорт не обращается к БД, сети или провайдеру и не создаёт строки.
+Глобальный <code>--json</code> возвращает существующий конверт ответа со счётчиками,
+фиксированными допущениями, <code>review_required: true</code> и выбранным путём артефакта.
+Обычный, JSON и <code>--debug</code> вывод ошибок не раскрывает содержимое схемы.
+Рассмотрите сохранённый кандидат и синтетические допущения перед отдельным
+<a href="../../../reference/cli-workflows/#reviewed-datasetspec">запуском <code>generate</code></a>.
+Сохранение не одобряет набор и не подтверждает распределения исходных данных.</p>
 <h2 id="_2">Базы данных<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
