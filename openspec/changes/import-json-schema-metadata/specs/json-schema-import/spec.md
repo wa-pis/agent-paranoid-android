@@ -7,6 +7,9 @@ single-entity 2020-12 subset and produce a typed reviewable DatasetSpec candidat
 The pure import/mapping operation SHALL require explicit entity name, row count
 and seed, retain unknown semantics, and perform no generation, provider/database
 access or file writes.
+It SHALL translate admitted generation constraints through existing DatasetSpec
+generation and scalar normalization rules, without claiming strict raw JSON
+Schema instance validation or changing core models, validators or safety policy.
 These requirements are proposed baseline changes. A local unreleased CLI
 candidate is implemented; no published consumer or release is claimed.
 
@@ -22,13 +25,37 @@ candidate is implemented; no published consumer or release is claimed.
   nested structure, annotation or local/external reference
 - **WHEN** import is requested
 - **THEN** the complete request is rejected without resolving references,
-  copying values, silently dropping constraints or returning a partial candidate.
+  copying values, dropping unsupported assertions or returning a partial candidate.
 
-### Requirement: Preserve null and bound semantics through existing policy
+### Requirement: Translate null and bound constraints through existing policy
 
 The importer SHALL distinguish required presence from null allowance and SHALL
 enforce mapped numeric bounds through existing field rules, not distributions
 alone. Mapping SHALL preserve shared safety vetoes without declassification.
+It SHALL document existing DatasetSpec scalar normalization separately from
+generated-row conformance and include the fixed `datasetspec_scalar_coercion`
+assumption in its import result whenever the candidate contains a boolean or
+integer field.
+
+#### Scenario: Existing scalar normalization
+- **GIVEN** a candidate containing a boolean or integer field
+- **WHEN** later DatasetSpec validation checks supplied rows
+- **THEN** its existing normalization accepts `0`/`1` and boolean text such as
+  `"true"` for boolean fields, and integer text such as `"3"` for integer fields
+- **AND** an integral float such as `3.0` may be refused for an integer field
+- **AND** the import result reports `datasetspec_scalar_coercion` without claiming
+  raw JSON Schema validation equivalence.
+
+#### Scenario: String-only candidate
+- **GIVEN** an admitted schema containing only string fields
+- **WHEN** the candidate is mapped
+- **THEN** the import result's assumptions omit `datasetspec_scalar_coercion`.
+
+#### Scenario: Generated-row conformance
+- **GIVEN** an admitted candidate and separate default valid generation
+- **WHEN** fictional rows are generated and independently checked
+- **THEN** boolean/integer values have their native types and all fields conform
+  to the admitted bounds and lengths.
 
 #### Scenario: Required non-nullable scalar
 - **GIVEN** a required supported field whose scalar type excludes null
@@ -103,6 +130,13 @@ delivery, full CI and release gates remain separate.
 - **WHEN** preflight or atomic no-overwrite publication encounters it
 - **THEN** the consumer fails without replacing it or modifying the input
 - **AND** cleanup is limited to verified consumer-owned staging/publication.
+
+#### Scenario: Staging setup fails before identity is available
+- **GIVEN** a staged descriptor whose identity cannot be obtained during setup
+- **WHEN** the writer fails before creating its buffered handle
+- **THEN** the descriptor is closed
+- **AND** the temporary entry is retained because safe owned-identity cleanup
+  cannot distinguish it from another writer's replacement.
 
 #### Scenario: Changed or expired capture
 - **GIVEN** an oversized/non-regular input, detected descriptor/path mutation,

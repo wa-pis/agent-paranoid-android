@@ -325,7 +325,8 @@ def register_dataset_commands(
         help="Save a reviewable DatasetSpec from a bounded local JSON Schema.",
         description=(
             "Import a flat, required, non-nullable JSON Schema subset. "
-            "Writes a new JSON spec only; review it before generating rows."
+            "Writes a new JSON spec only; review it before generating rows. "
+            "DatasetSpec validation retains scalar coercion; it is not raw JSON Schema validation."
         ),
         formatter_class=PublicHelpFormatter,
     )

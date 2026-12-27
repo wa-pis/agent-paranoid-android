@@ -45,6 +45,17 @@ Require strict JSON integers, excluding booleans, for integer/length bounds.
 Every mapped field has `nullable=False` and `null_ratio=0.0`. These describe the
 admitted schema and synthetic generation policy, not an observed frequency.
 
+This importer translates generation constraints into DatasetSpec. It does not
+provide strict raw JSON Schema instance validation or claim equivalent
+acceptance of arbitrary supplied rows. Later DatasetSpec validation retains its
+existing scalar normalization: boolean fields accept `0`/`1` and boolean text
+such as `"true"`; integer fields accept integer text such as `"3"`, while an
+integral float such as `3.0` may be refused. The import result reports the fixed
+`datasetspec_scalar_coercion` assumption when any boolean or integer field is
+present; a result for a string-only candidate omits it. Default valid generation
+produces native boolean/integer values and strings that conform to the admitted
+bounds and lengths. This changes no core model, validator or shared safety behavior.
+
 Entity name, positive row count and non-negative seed are explicit caller inputs
 subject to existing models/limits. Preserve every accepted field, sort fields
 by name and construct rules in that order. Do not infer identifiers, primary
@@ -58,10 +69,11 @@ never maps to `nullable`. The proposed narrower subset is an importer policy,
 not a claim that the JSON Schema dialect forbids optional properties or other types.
 
 Numeric distributions alone are insufficient for validation: the current schema
-validator checks numeric types but not their bounds. Embed existing field rules
-and run rule/spec validation, rather than treating distribution-drift reporting
-as enforcement. The emitted candidate must pass the shared safety checks. Reject
-sensitive/name/content conflicts that prevent this mapping; never clear a flag,
+validator checks numeric types using existing normalization but not their bounds.
+Embed existing field rules and run rule/spec validation, rather than treating
+distribution-drift reporting as enforcement. The emitted candidate must pass the
+shared safety checks. Reject sensitive/name/content conflicts that prevent this
+mapping; never clear a flag,
 scale a literal or choose a different generator to bypass a rejection.
 
 ## Explicit Unsupported Constructs
@@ -70,8 +82,9 @@ Reject all other keywords at their location, including `enum`, `const`,
 `default`, `examples`, title/description/comment annotations, `$id`, definitions,
 all references, composition/conditionals, objects/arrays, null/type unions,
 `number`, exclusive bounds, `multipleOf`, `pattern`, `format` and content
-encodings. Never copy or interpret their values. Do not silently drop unsupported
-assertions.
+encodings. Never copy or interpret their values. Refuse unsupported assertions;
+translate admitted constraints through the documented existing DatasetSpec
+generation and normalization rules.
 An extension needs its own scoped semantic and safety evidence.
 
 FLOAT rounds values in the current generator, and exact DECIMAL requires
@@ -81,7 +94,7 @@ for nullable fields; numeric field rules also skip that sentinel. Admitting
 nullable unions would therefore allow invalid empty strings through existing
 validation for integer, boolean and positive-length string schemas. Refuse
 nullable unions in this first subset. Supporting them needs a separately scoped
-strict JSON null/type contract and acceptance evidence; do not change the shared
+mapping contract and acceptance evidence; do not change the shared
 sentinel behavior within this proposal. Non-nullable fields must reject both
 null and empty strings. These are reasons for this initial refusal policy, not
 planned changes to existing validation contracts.
@@ -132,6 +145,8 @@ accepted input constraints, including tampered integer rows rejected by existing
 business validation. Check required presence, rejected nullable declarations and
 null/empty-string rejection for every admitted scalar, deterministic spec/seed
 behavior, every refusal, privacy vetoes, duplicate keys and each budget/deadline boundary.
+Cover existing boolean/integer normalization separately from generated-row
+conformance, including the conditional `datasetspec_scalar_coercion` assumption.
 Guard network/database/provider/generation calls during import. Later consumer
 tests must preserve inputs, no-overwrite publication and sanitized errors.
 
@@ -234,6 +249,9 @@ The original inventory identified a separate gap in normal-success staged-entry
 checks and final temp-name cleanup. The local writer guard now pins the original
 descriptor, compares the staged entry before installation and destination after
 installation/callbacks, and only unlinks an entry with the captured owned identity.
+Setup failures always close the staged descriptor, including a failure to obtain
+its identity with `fstat`. If that identity is unavailable, the temporary entry
+is retained rather than risking deletion of another writer's replacement.
 Targeted staging-substitution cases verify refusal and preservation. This is
 bounded mutation detection, not an atomic compare-and-remove primitive or proof
 against arbitrary concurrent edits. Existing overwrite/rollback interfaces stay
@@ -266,6 +284,8 @@ serialization or final link is never overwritten. Expire the original budget
 after serialization and after installation; test catchable cancellation and
 third-party replacement during rollback. Exercise substituted staging entries
 at installation and cleanup; these targeted cases accompany the new guard.
+Cover setup failures before buffered-handle creation, descriptor closure and
+retention of an entry whose owned identity could not be established.
 Check temp cleanup/permissions and
 unrelated-file preservation without asserting global transaction guarantees.
 Add parser/help/completion/public-contract tests and update EN/RU command docs

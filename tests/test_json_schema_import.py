@@ -99,6 +99,41 @@ def test_fictional_rows_independently_conform_and_repeat() -> None:
     assert validate_dataset(rows, spec).valid
 
 
+@pytest.mark.parametrize("kinds,expected", [
+    (("boolean",), True), (("integer",), True), (("string",), False),
+    (("boolean", "integer", "string"), True),
+])
+def test_candidate_exposes_existing_scalar_validation_contract(
+    kinds: tuple[str, ...], expected: bool,
+) -> None:
+    declarations = {
+        "boolean": {"type": "boolean"},
+        "integer": {"type": "integer", "minimum": 1, "maximum": 5},
+        "string": {"type": "string", "minLength": 2, "maxLength": 6},
+    }
+    result = _import(_schema({f"field_{kind}": declarations[kind] for kind in kinds}), row_count=1)
+    assert ("datasetspec_scalar_coercion" in result.assumptions) is expected
+
+
+@pytest.mark.parametrize("field,value,valid", [
+    ("active", 0, True), ("active", 1, True), ("active", "true", True),
+    ("active", "false", True), ("active", 2, False),
+    ("amount", "3", True), ("amount", 3.0, False),
+    ("amount", "6", False), ("amount", "", False),
+])
+def test_import_retains_datasetspec_validation_instead_of_raw_json_schema_types(
+    field: str, value: Any, valid: bool,
+) -> None:
+    result = _import(row_count=1)
+    row = {"active": True, "amount": 3, "label": "ok", field: value}
+    before = deepcopy(row)
+    assert validate_dataset({"widgets": [row]}, result.spec).valid is valid
+    assert row == before
+    generated = entity_generator.generate_dataset(result.spec, seed=7)["widgets"][0]
+    assert type(generated["active"]) is bool
+    assert type(generated["amount"]) is int and 1 <= generated["amount"] <= 5
+
+
 @pytest.mark.parametrize("value", [0, 6])
 def test_integer_constraints_reject_type_correct_tampering(value: int) -> None:
     spec = _import().spec
@@ -113,16 +148,19 @@ def test_integer_constraints_reject_type_correct_tampering(value: int) -> None:
 @pytest.mark.parametrize("field", ["active", "amount", "label"])
 @pytest.mark.parametrize("value", [None, ""])
 def test_nonnullable_scalars_reject_null_and_empty_string(field: str, value: Any) -> None:
-    spec = _import().spec
+    spec = _import(row_count=1).spec
+    assert validate_dataset({"widgets": [{"active": True, "amount": 3, "label": "ok"}]}, spec).valid
     row = {"active": True, "amount": 3, "label": "ok", field: value}
     assert not validate_dataset({"widgets": [row]}, spec).valid
 
 
 @pytest.mark.parametrize("field", ["active", "amount", "label"])
 def test_required_scalars_reject_missing_cells(field: str) -> None:
+    spec = _import(row_count=1).spec
     row = {"active": True, "amount": 3, "label": "ok"}
+    assert validate_dataset({"widgets": [row]}, spec).valid
     del row[field]
-    assert not validate_dataset({"widgets": [row]}, _import().spec).valid
+    assert not validate_dataset({"widgets": [row]}, spec).valid
 
 
 @pytest.mark.parametrize("field", ["active", "amount", "label"])

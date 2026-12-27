@@ -153,6 +153,8 @@ def _map_schema(
         validate_business_rules_for_spec(spec.business_rules, spec)
     budget.check("JSON Schema candidate validation")
     assumptions: tuple[str, ...] = ("unknown_semantics", "synthetic_null_ratio_zero")
+    if any(item.data_type in {FieldType.BOOLEAN, FieldType.INTEGER} for item in fields):
+        assumptions += ("datasetspec_scalar_coercion",)
     if any(item.data_type == FieldType.BOOLEAN for item in fields):
         assumptions += ("synthetic_boolean_true_ratio_half",)
     return JsonSchemaImportResult(spec, len(fields), assumptions)

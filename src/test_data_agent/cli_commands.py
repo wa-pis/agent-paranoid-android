@@ -160,6 +160,8 @@ def _run_json_schema_import_command(args: argparse.Namespace) -> int:
                 f"Saved candidate specification: {result.field_count} fields, "
                 f"{result.row_count} planned rows. Review the saved spec before generation."
             )
+            if "datasetspec_scalar_coercion" in result.assumptions:
+                print("Validation uses DatasetSpec scalar conversions, not raw JSON Schema type checks.")
         return 0
     except JsonSchemaFileImportError:
         raise

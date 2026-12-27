@@ -30,7 +30,8 @@ unverified; this proposal makes no participant-pilot claim.
 - Explicit caller-selected entity name, row count and seed; deterministic
   mapping using existing typed models, rules, safety and budget owners.
 - Strict refusal of unsupported constructs and value-bearing dictionaries;
-  no automatic loss of validation constraints.
+  admitted generation constraints map through DatasetSpec's existing scalar
+  normalization rather than a new raw JSON Schema instance validator.
 - A proposed capability delta, mapping design and executable acceptance plan.
 - A local CLI consumer for saving a reviewable JSON spec, with stable bounded
   capture, atomic no-overwrite publication and sanitized workflow results.
@@ -41,6 +42,16 @@ DECIMAL/date/format inference, enum/default/example reuse, SQL import, generatio
 by the pure mapper are outside the first subset. The separate CLI consumer
 publishes only its candidate spec. There is no new MCP tool, package Python
 export, DatasetSpec version or dependency here.
+
+The saved candidate retains existing DatasetSpec validation behavior. Boolean
+fields accept `0`/`1` and boolean text such as `"true"`; integer fields accept
+integer text such as `"3"`, while an integral float such as `3.0` may be refused.
+The import result's fixed `datasetspec_scalar_coercion` assumption exposes this
+limitation when the schema contains boolean or integer fields; results for
+string-only schemas omit it. Default valid generation still produces correctly
+typed rows conforming to the admitted bounds and lengths. Integer-bound
+enforcement and null/empty-string refusal remain unchanged. No core model,
+validator or safety behavior changes.
 
 ## Safety Impact
 

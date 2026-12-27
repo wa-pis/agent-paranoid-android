@@ -103,8 +103,18 @@ The supported flat, single-entity subset is:
 
 Optional fields, null/type unions, `number`, nested objects/arrays, references,
 URI resolution, enums, constants, defaults, examples, annotations and every
-other unsupported keyword are rejected. Unsupported constraints are never
-silently dropped. Existing privacy checks can also reject a schema.
+other unsupported keyword are rejected. Admitted constraints are translated
+through existing DatasetSpec generation and normalization rules. Existing
+privacy checks can also reject a schema.
+
+This translates generation constraints; it does not add strict validation of raw
+JSON Schema instances. Later DatasetSpec validation accepts `0`/`1` and boolean
+text such as `"true"` for boolean fields, and integer text such as `"3"` for
+integer fields; an integral float such as `3.0` may be refused. Import summaries
+for candidates with boolean or integer fields report the fixed
+`datasetspec_scalar_coercion` assumption; string-only summaries omit it. Default
+valid generation produces correctly typed rows within the imported bounds and
+lengths. Null and empty strings remain invalid for every admitted non-nullable field.
 
 Input limits are 256 KiB, depth 8, 4,096 decoded nodes and 128 properties.
 Entity/property names use `[A-Za-z_][A-Za-z0-9_]*` and at most 64 ASCII

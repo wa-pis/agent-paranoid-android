@@ -227,3 +227,50 @@ Independent review confirmed the correction without weakening tests. The
 post-correction documentation run passed 224 cases and encountered one local
 temporary-directory cleanup error; the exact failing case and README test both
 passed on isolated rerun. Remote CI is still a separate pending gate here.
+
+### Independent PR815 Review And Corrections
+
+The owner authorized independent review, fixes and merge after all checks.
+The remote default was resolved/fetched as `main` at
+`6ec9ddbf60aa9d226203f81d4cf243665301e787`; the clean feature HEAD was
+`6b879c0e2271328953f2c1a7a4d35b16d08218dd`, ahead/behind 3/0. Three independent
+read-only reviewers covered mapper/CLI semantics, shared writer behavior and
+documentation/contract/packaging compatibility. The reviewed SHA had 51 successful
+CI checks and five conditional publication/release skips.
+
+Two P2 findings were confirmed and corrected:
+
+- The new staged-descriptor `fstat` ran before cleanup protection. Setup now
+  always closes the descriptor; known-owned staging is cleaned after `fdopen`
+  failure, while a name without captured identity is retained safely. Four
+  fault cases cover both setup calls with and without a competing replacement;
+  independent probes and reruns confirm closure of the descriptor-leak finding.
+- Import documents implied stricter scalar validation than DatasetSpec actually
+  provides. Generation-constraint translation and ordinary DatasetSpec scalar
+  conversions are now explicit in CLI help/output, EN/RU docs and the proposed
+  contract. Boolean/integer candidates expose `datasetspec_scalar_coercion` in
+  their value-free import summary; string-only candidates omit it. Thirteen
+  regression cases cover assumption membership, boolean/integer conversions,
+  integral-float refusal and retained integer bounds. Existing null/empty/missing
+  cases now use matching row counts and a valid control row, so unrelated row
+  count failure cannot mask their assertions. Shared validators/models/safety
+  remain unchanged; generated values retain their independently checked types.
+
+The initial focused correction run passed 398 tests, Ruff and strict mypy on
+four changed runtime modules. Independent resolution review and final CI results
+are recorded in the PR before merge. This work does not complete baseline/archive
+or product-release acceptance.
+
+Final focused premerge checks passed 707 cases across importer/CLI/path policy,
+existing publication-budget/writer consumers, parser/contracts, activation
+composition and documentation/inventory. Whole-tree Ruff, configured mypy,
+compilation, strict MkDocs and strict OpenSpec validation passed. The candidate
+activation overlay matches all seven current target diffs exactly; historical
+patches, core models/validators, dependency locks and accepted baseline are unchanged.
+
+Independent resolution review closed both P2 findings on the actual fixes.
+The writer reviewer independently reran all four setup-failure cases; the
+semantic reviewer independently reran 347 importer/CLI cases and checked the
+corrected EN/RU and OpenSpec contract. No remaining concrete finding was reported.
+Raw JSON Schema instance validation remains explicitly unsupported rather than
+being added through a change to shared DatasetSpec behavior.

@@ -132,11 +132,13 @@ def test_cli_saves_complete_reviewable_spec_and_value_free_summary(
         assert result["entity_count"] == 1 and result["field_count"] == 3
         assert result["row_count"] == 24 and result["review_required"] is True
         assert isinstance(result["assumptions"], list) and result["assumptions"]
+        assert "datasetspec_scalar_coercion" in result["assumptions"]
         assert not {"schema", "spec", "rows", "input", "output"} & result.keys()
         assert not any(token in json.dumps(result) for token in (MARKER, "widgets", "label", "amount", "active"))
         assert captured.err == ""
     else:
         assert "review" in (captured.out + captured.err).lower()
+        assert "DatasetSpec scalar conversions" in captured.out
         assert not any(token in captured.out + captured.err for token in (MARKER, "widgets", str(tmp_path)))
     assert spec.model_dump_json() not in captured.out + captured.err
 

@@ -9,7 +9,9 @@ All notable changes to this project are documented here.
 - Add `import-json-schema` to save a reviewable DatasetSpec from a bounded,
   flat JSON Schema 2020-12 object with required, non-nullable boolean, integer
   and string fields. The command requires explicit entity, count, seed and
-  a new JSON destination; generation remains a separate step. See the
+  a new JSON destination; generation remains a separate step. Saved specs retain
+  DatasetSpec scalar conversions rather than strict raw JSON Schema validation.
+  See the
   [CLI reference](docs/reference/cli.md#import-json-schema-local-unreleased).
 
 ### Security
@@ -17,7 +19,8 @@ All notable changes to this project are documented here.
 - Check staged-file identity before and after atomic publication, and preserve
   another writer's replacement during temporary-file cleanup. This bounded
   protection rejects detected staging substitution without claiming a general
-  filesystem transaction.
+  filesystem transaction. Setup failures close the descriptor and leave an
+  unverified temporary name untouched when ownership cannot be established.
 
 ## [1.8.2] - 2026-12-25
 
