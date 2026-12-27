@@ -213,3 +213,17 @@ module docstring was corrected without executable changes; its current SHA256
 is `4ccc225190f840a4d7f75a5288e8e1af287e4280404515d1c3854529428b6c38`.
 Earlier hashes remain historical local review checkpoints. The preflight found
 no additional runtime or Python 3.11–3.15 compatibility finding.
+
+The full local `scripts/check_release.sh` completed successfully: 7,728 passed,
+34 skipped, 92.87% coverage against the 85% gate, plus 28 direct-API boundary
+cases, whole-tree lint/types/compilation, license/compatibility, operational
+budgets, schema freshness and fictional quickstart checks. No live database
+tests were enabled locally.
+
+The first draft-PR documentation job caught the new README paragraph exceeding
+its existing 140-line limit. The pointer was condensed into an explicitly
+unreleased-only source-table row, preserving the limit and existing content.
+Independent review confirmed the correction without weakening tests. The
+post-correction documentation run passed 224 cases and encountered one local
+temporary-directory cleanup error; the exact failing case and README test both
+passed on isolated rerun. Remote CI is still a separate pending gate here.
