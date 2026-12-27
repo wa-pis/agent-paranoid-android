@@ -231,7 +231,7 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Maintained stable guidance</strong> · Package 1.8.2
   <br>Package source 8b3c5b8dfbf9ce3267d7b762fd31943dc865f694
-  <br>Documentation 0417189f8f52bf92ec04487f0253cb67949bffed
+  <br>Documentation bc42e2fdd95bada6cbcbbbdbe47310c672a50500
   <br><a href="../../../versions/stable/">Stable version selector</a> · <a href="../downloads/">Downloads</a>
 </aside>
 
@@ -378,6 +378,11 @@ from this roadmap.</p>
 </ul>
 <p>First P0 inventory slice: <a href="../development/roadmap-2027-triage/">dated OpenSpec triage and debt follow-up</a>. The report does not archive changes or close external evidence gaps.</p>
 <p>2026-12-12 P0 follow-up: <a href="../development/query-boundary-archive-review/">query-boundary baseline reconciliation</a> archives the two merged PR #748 changes with complete baseline coverage and preserved source bytes. External evidence remains open; the separate banking reconciliation is recorded below.</p>
+<p>2026-12-27 P0 follow-up: <a href="../development/json-schema-import-baseline-review/">JSON Schema baseline reconciliation</a>
+adopts the four requirements and 16 scenarios merged into development main
+through PR #815. The <a href="https://github.com/wa-pis/agent-paranoid-android/blob/main/openspec/changes/archive/2026-12-27-import-json-schema-metadata/disposition.md">archive disposition</a>
+retains the original checkpoints. Product-release acceptance remains separate;
+published stable 1.8.2 does not include this command.</p>
 <p>First P1 scenario implemented: <a href="https://github.com/wa-pis/agent-paranoid-android/tree/main/examples/banking">fictional banking reconciliation</a>, with a fixed seed, exact DECIMAL postings and independent saved-row balance checks. This is a repository example, not participant-pilot evidence.</p>
 <p>The <a href="../development/banking-baseline-review/">banking baseline reconciliation</a>
 records complete requirement/scenario coverage and retained archival bytes.</p>
@@ -396,9 +401,12 @@ fields. It saves a DatasetSpec candidate; generation remains a separate step.
 Ordinary DatasetSpec scalar conversions apply, rather than strict raw JSON
 Schema instance validation; boolean/integer summaries expose
 <code>datasetspec_scalar_coercion</code>. See the <a href="../reference/cli/#import-json-schema-local-unreleased">CLI contract</a>
-and <a href="https://github.com/wa-pis/agent-paranoid-android/tree/main/openspec/changes/import-json-schema-metadata">active OpenSpec</a>
-for refusals, limits and remaining baseline/release work. Stable 1.8.2 does not
-include this command; broader JSON Schema support is uncommitted.</p>
+and <a href="https://github.com/wa-pis/agent-paranoid-android/blob/main/openspec/specs/json-schema-import/spec.md">canonical OpenSpec capability</a>
+for refusals and limits. The <a href="../development/json-schema-import-baseline-review/">reconciliation</a>
+and <a href="https://github.com/wa-pis/agent-paranoid-android/blob/main/openspec/changes/archive/2026-12-27-import-json-schema-metadata/disposition.md">archive disposition</a>
+close baseline/archive work for merged development; product-release acceptance
+remains separate. Stable 1.8.2 does not include this command; broader JSON Schema
+support is uncommitted.</p>
 <p>SQL DDL import remains a separate usability proposal; ORM models and dbt
 schema.yml follow confirmed demand. OpenAPI, registry/diff tools
 and a plugin SDK require concrete integration cases. REST, a Web UI and

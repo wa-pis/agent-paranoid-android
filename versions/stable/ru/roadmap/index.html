@@ -216,7 +216,7 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Maintained stable guidance</strong> · Package 1.8.2
   <br>Package source 8b3c5b8dfbf9ce3267d7b762fd31943dc865f694
-  <br>Documentation 0417189f8f52bf92ec04487f0253cb67949bffed
+  <br>Documentation bc42e2fdd95bada6cbcbbbdbe47310c672a50500
   <br><a href="../../../../versions/stable/">Stable version selector</a> · <a href="../downloads/">Скачать</a>
 </aside>
 
@@ -362,6 +362,11 @@ OpenSpec, исполняемых проверок, независимого ре
   результатам, без неподтверждённых корпоративных или privacy-гарантий.</li>
 </ul>
 <p>Первый срез P0: <a href="../../development/roadmap-2027-triage/">датированная инвентаризация OpenSpec и дальнейшая сверка долга — English</a>. Отчёт не архивирует изменения и не закрывает внешние пробелы в свидетельствах.</p>
+<p>Продолжение P0 от 2026-12-27: <a href="../../development/json-schema-import-baseline-review/">сверка baseline JSON Schema — English</a>
+переносит четыре требования и 16 сценариев, вошедших в development main
+через PR #815. <a href="https://github.com/wa-pis/agent-paranoid-android/blob/main/openspec/changes/archive/2026-12-27-import-json-schema-metadata/disposition.md">Отдельное решение об архивации — English</a>
+сохраняет исторические контрольные точки. Приёмка продуктового релиза остаётся
+отдельной; опубликованная стабильная 1.8.2 не содержит эту команду.</p>
 <p>Первый сценарий P1 реализован: <a href="https://github.com/wa-pis/agent-paranoid-android/tree/main/examples/banking">вымышленный banking</a> с фиксированным seed, точными DECIMAL-проводками и независимой проверкой сохранённых остатков. Это пример в репозитории, не свидетельство внешнего пилота.</p>
 <p>Продолжение P1 от 2026-12-27: <a href="../../operations/performance/#2027-roadmap-current-relational-measurement">измерение связанных таблиц — English</a>
 на исходниках <code>6ec9ddbf60aa9d226203f81d4cf243665301e787</code> прошло по два повтора
@@ -380,9 +385,12 @@ RSS/scratch, большие нагрузки и внешние пилоты ос
 преобразования скалярных типов DatasetSpec, а не строгая проверка экземпляра
 исходной JSON Schema; сводки с boolean/integer содержат
 <code>datasetspec_scalar_coercion</code>. <a href="../reference/cli/#json-schema">Контракт CLI</a>
-и <a href="https://github.com/wa-pis/agent-paranoid-android/tree/main/openspec/changes/import-json-schema-metadata">активный OpenSpec — English</a>
-описывают отказы, лимиты и оставшиеся работы по baseline/релизу. Стабильная 1.8.2
-не содержит эту команду; расширение поддержки JSON Schema требует отдельного решения.</p>
+и <a href="https://github.com/wa-pis/agent-paranoid-android/blob/main/openspec/specs/json-schema-import/spec.md">каноническая capability OpenSpec — English</a>
+описывают отказы и лимиты. <a href="../../development/json-schema-import-baseline-review/">Сверка baseline — English</a>
+и <a href="https://github.com/wa-pis/agent-paranoid-android/blob/main/openspec/changes/archive/2026-12-27-import-json-schema-metadata/disposition.md">решение об архивации — English</a>
+закрывают baseline/архив для merged development; приёмка продуктового релиза
+остаётся отдельной. Стабильная 1.8.2 не содержит эту команду; расширение поддержки
+JSON Schema требует отдельного решения.</p>
 <p>SQL DDL остаётся отдельным предложением по удобству работы; ORM-модели и dbt
 schema.yml — после подтверждения спроса. OpenAPI, registry/diff и Plugin SDK
 требуют конкретных интеграционных задач. REST, Web UI и удалённая/распределённая
