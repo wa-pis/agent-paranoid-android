@@ -34,7 +34,8 @@ def digest(path: Path) -> str:
 def worker(rows: int, output: Path) -> dict[str, Any]:
     from test_data_agent.core.settings import OutputFormat
     from test_data_agent.generation import infer_dataset_spec
-    from test_data_agent.io.readers import load_dataset_rows
+    from test_data_agent.io.artifacts import dataset_spec_fingerprint
+    from test_data_agent.io.readers import load_dataset_rows, load_dataset_spec
     from test_data_agent.io.workflows import generate_dataset_bundle
     from test_data_agent.profiling import profile_example_folder
     from test_data_agent.rules import load_business_rules
@@ -70,6 +71,9 @@ def worker(rows: int, output: Path) -> dict[str, Any]:
     hashes = manifest["reproducibility"]["output_sha256"]
     assert {p.name for p in output.iterdir()} == {*hashes, "generation_manifest.json"}
     assert all(digest(output / name) == sha for name, sha in hashes.items())
+    effective_spec_sha256 = manifest["spec_sha256"]
+    assert dataset_spec_fingerprint(load_dataset_spec(output / "dataset_spec.yaml")) == effective_spec_sha256
+    csv_file_bytes = {f"{name}.csv": (output / f"{name}.csv").stat().st_size for name in sorted(saved)}
     assert output.stat().st_mode & 0o777 == 0o700
     assert all(p.stat().st_mode & 0o777 == 0o600 for p in output.iterdir())
     peak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
@@ -77,6 +81,8 @@ def worker(rows: int, output: Path) -> dict[str, Any]:
             "independent_audit_seconds": time.perf_counter() - generated,
             "peak_process_rss_bytes": peak if sys.platform == "darwin" else peak * 1024,
             "csv_sha256": {name: digest(output / f"{name}.csv") for name in saved},
+            "effective_spec_sha256": effective_spec_sha256,
+            "csv_file_bytes": csv_file_bytes, "csv_bytes": sum(csv_file_bytes.values()),
             "output_bytes": sum(p.stat().st_size for p in output.iterdir()),
             "row_counts": result.row_counts, "rule_count": independent.rule_count,
             "saved_rules_valid": True, "broken_formula_rejected": True,
@@ -146,10 +152,14 @@ def main() -> int:
             save()
             print(json.dumps({key: run[key] for key in ("rows_per_entity", "repeat", "status", "api_seconds", "error_type") if key in run}), flush=True)
     report["source_unchanged"] = hashes == {str(p.relative_to(ROOT)): digest(p) for p in sources}
-    report["repeat_csv_identical"] = all(len({json.dumps(r["csv_sha256"], sort_keys=True)
-        for r in report["runs"] if r["rows_per_entity"] == rows and r["status"] == "succeeded"}) == 1 for rows in args.rows)
+    repeat_fields = {"repeat_csv_identical": "csv_sha256",
+                     "repeat_effective_spec_identical": "effective_spec_sha256",
+                     "repeat_csv_bytes_identical": "csv_file_bytes"}
+    for flag, field in repeat_fields.items():
+        report[flag] = all(len({json.dumps(r[field], sort_keys=True)
+            for r in report["runs"] if r["rows_per_entity"] == rows and r["status"] == "succeeded"}) == 1 for rows in args.rows)
     report["completed"] = (all(r["status"] == "succeeded" and r["scratch_removed"] for r in report["runs"])
-                           and report["repeat_csv_identical"] and report["source_unchanged"])
+                           and all(report[flag] for flag in repeat_fields) and report["source_unchanged"])
     save()
     return 0 if report["completed"] else 1
 
