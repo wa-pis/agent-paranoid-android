@@ -24,3 +24,10 @@ b9703784ee5c30a2e6964045a000b1fe2ca47a39:openspec/changes/port-local-improvement
 4943216fb6a4167ce3a28616e8a2999629e34aa1:versions/1.8.2rc1/development/evidence/2027-smoke-relational.json:generic-api-key:187
 4943216fb6a4167ce3a28616e8a2999629e34aa1:versions/next/development/evidence/2027-smoke-csv.json:generic-api-key:194
 4943216fb6a4167ce3a28616e8a2999629e34aa1:versions/next/development/evidence/2027-smoke-relational.json:generic-api-key:187
+
+# Verified tracked trino_auth.py SHA-256 in the immutable 1.9.0 benchmark inventories.
+# Scope only these four commit/file/rule/line fingerprints; reports remain unchanged.
+79df7887b24cbb03a9d005688382b70f252374e7:docs/development/evidence/1.9.0-capacity-current.json:generic-api-key:205
+79df7887b24cbb03a9d005688382b70f252374e7:docs/development/evidence/1.9.0-relational-forecasts.json:generic-api-key:196
+79df7887b24cbb03a9d005688382b70f252374e7:docs/development/evidence/1.9.0-independent-forecasts.json:generic-api-key:196
+79df7887b24cbb03a9d005688382b70f252374e7:docs/development/evidence/1.9.0-relational-818-baseline.json:generic-api-key:195
