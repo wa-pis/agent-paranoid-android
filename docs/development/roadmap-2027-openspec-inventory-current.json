@@ -34,6 +34,22 @@
       "disposition": "open-work-or-evidence"
     },
     {
+      "change": "import-postgresql-ddl-metadata",
+      "completed": 7,
+      "open_tasks": [
+        "Obtain independent review of the exact final implementation SHA and CI.",
+        "Complete baseline reconciliation only after implementation acceptance."
+      ],
+      "missing_documents": [],
+      "spec_files": [
+        "specs/postgresql-ddl-import/spec.md"
+      ],
+      "evidence_files": [
+        "verification.md"
+      ],
+      "disposition": "open-work-or-evidence"
+    },
+    {
       "change": "port-local-improvements-1-7-1",
       "completed": 14,
       "open_tasks": [

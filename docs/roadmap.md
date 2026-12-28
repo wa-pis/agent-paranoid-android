@@ -247,3 +247,12 @@ The finite fictional transformation/session campaign for stable `1.6.0`
 completed with [explicit coverage limits](release-evidence-1.6.0.md).
 That grants no dataset permission. Changed public activation still requires
 matching specifications, executable evidence and independent exact-source review.
+
+Unreleased 1.9 preparation: a bounded local
+[PostgreSQL DDL importer](reference/cli.md#import-postgres-ddl-local-unreleased)
+now saves reviewable DatasetSpec candidates from an explicit CREATE TABLE
+subset, including exact DECIMAL and declared integer PK/FK. Independent UNIQUE,
+composite keys and nullable columns are refused, not silently discarded. It
+executes no SQL and requires no database or provider. Exact-source independent
+review, full CI, baseline reconciliation and release acceptance remain separate
+gates; this implementation is not an external pilot or a published release.

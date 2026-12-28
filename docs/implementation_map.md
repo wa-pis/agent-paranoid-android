@@ -300,7 +300,7 @@ Public dataset-oriented commands:
   `query-execute`; only local controlling-TTY approval can issue a receipt)
 - `generate-from-csv`
 
-The complete 31-command inventory and compatibility aliases are recorded in
+The complete 32-command inventory and compatibility aliases are recorded in
 [Application Boundaries](reference/application-boundaries.md#cli-surface) and
 `tests/fixtures/contracts/cli-parser-surface.json`.
 
@@ -573,3 +573,19 @@ auto-detection or MCP tool is added. Core models and generation/validation
 semantics remain unchanged. The command saves an unapproved candidate only;
 review and the existing separate generation workflow remain operator actions.
 See the [local CLI contract](reference/cli.md#import-json-schema-local-unreleased).
+
+## PostgreSQL DDL Import Candidate (Local, Unreleased)
+
+`adapters/_postgres_ddl_parse.py` owns a bounded nonrecursive token grammar for
+local CREATE TABLE metadata. `adapters/_postgres_ddl.py` maps admitted tables,
+integer PK/FK and inclusive numeric checks through existing DatasetSpec models,
+field rules, shared safety checks and the original GenerationBudget. Neither
+owner executes SQL, opens files/connections, calls providers or generates rows.
+
+`io/_postgres_ddl_import.py` reuses `_json_schema_import._capture_schema` for
+stable bounded regular-file capture, then saves a fresh review-only JSON spec
+through the existing no-overwrite artifact writer. CLI parsing and dispatch
+stay in `cli_parser.py`/`cli_commands.py`; safe errors include debug handling.
+There is no package-root Python export, MCP tool or new transformation surface.
+Unsupported constraints are refused. See the
+[local unreleased contract](reference/cli.md#import-postgres-ddl-local-unreleased).
