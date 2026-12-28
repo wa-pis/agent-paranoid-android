@@ -74,6 +74,20 @@
       "disposition": "open-work-or-evidence"
     },
     {
+      "change": "seed-aware-identifier-forecast",
+      "completed": 4,
+      "open_tasks": [
+        "Complete focused checks and independent exact-SHA review.",
+        "Record PR/CI and reconcile baseline only after delivery."
+      ],
+      "missing_documents": [],
+      "spec_files": [
+        "specs/dataset-capacity/spec.md"
+      ],
+      "evidence_files": [],
+      "disposition": "open-work-or-evidence"
+    },
+    {
       "change": "trino-authenticated-profiling",
       "completed": 7,
       "open_tasks": [

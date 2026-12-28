@@ -51,6 +51,17 @@ reused. `--no-cache` / MCP `use_cache=false` forces a fresh measurement.
 
 ## Opt Into Bounded Streaming
 
+Development after stable 1.8.2 uses estimator revision 2 for identifier widths:
+the effective seed (default 0), sorted synthetic domains, finite row counts and
+optional identifier pools replace the unknown-seed constant. This is bounded
+metadata arithmetic, not sample generation. Integer logical payload remains
+eight bytes; string logical payload follows its UTF-8 identifier width. Existing
+relationship repairs and calculated targets can change widths, and the control-
+artifact heuristic remains uncertain. Revision-1 reports remain readable; older
+calibration cache identities are invalidated. See the
+[independent comparison and limits](../development/1.9.0-identifier-forecast.md).
+No row/output/time limit or safety allocation estimate changes.
+
 Keep ordinary generation unchanged, or put an explicit policy in the reviewed
 specification for independent tables:
 
