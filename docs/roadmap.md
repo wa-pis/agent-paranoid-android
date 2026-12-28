@@ -145,6 +145,33 @@ sizes were inside the summed ranges. These results cover one fictional workload
 on that source, not PR #815's merge or a release artifact. CSV-only forecast error,
 time/RSS/scratch forecast errors, larger workloads and external pilots remain open.
 
+### 1.9.0 Preparation Checkpoint
+
+The [consolidated preparation report](development/1.9.0-preparation.md) records
+work proposed from fetched main `73f3d88e5`: whole-package census and measured
+relationship-validation allocation reduction ([#819](https://github.com/wa-pis/agent-paranoid-android/pull/819)),
+exact-money e-commerce onboarding ported from #756 ([#820](https://github.com/wa-pis/agent-paranoid-android/pull/820)),
+24 source-bound resource runs ([#821](https://github.com/wa-pis/agent-paranoid-android/pull/821))
+and seed-aware storage forecasts ([#822](https://github.com/wa-pis/agent-paranoid-android/pull/822)).
+These draft PRs are unmerged; applicable final CI and combined source/artifact
+qualification remain pending. Bounded PostgreSQL DDL implementation has a
+separate correction/review proposal with its PR number pending, not a released
+input adapter.
+
+Identifier-model CSV errors improve from +48.69%/+48.64% to +21.09%/+21.03%
+for related 1k/10k rows per table, and from +9.20%/+9.19% to +3.52%/+3.51%
+for independent 100k/1M rows. Control overhead remains uncertain; time/RSS/scratch
+have no metadata model. Validator auxiliary allocations fall 7.09%/7.21% without
+a speedup claim. A cached clean-wheel e-commerce rehearsal took 2.562 seconds;
+this excludes downloads/operator review and is not an external participant pilot.
+
+Five pre-existing OpenSpec changes remain open for human review, participant
+pilots and historical external profile/Trino configuration evidence. New
+onboarding/DDL/estimator proposals stay active until delivered and reconciled
+with baseline; none is archived here. Stable 1.8.2 remains recommended.
+**1.9.0rc1 is not yet ready for publication**: exact combined gates, applicable
+CI, artifact checks and owner authorization remain separate requirements.
+
 ### Capability And Scale Backlog
 
 Development main includes the local, metadata-only JSON Schema 2020-12 importer

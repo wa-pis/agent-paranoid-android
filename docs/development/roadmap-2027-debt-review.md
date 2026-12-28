@@ -1123,3 +1123,31 @@ its then-open alias defect is closed by this later, separately reviewed delivery
 At this pre-publication checkpoint, the archival metadata was local pending
 its own delivery; this entry retains that historical status. No new runtime,
 dependency, activation, version, release or unrelated evidence task is changed.
+
+## 1.9.0 preparation: bounded progress and remaining evidence
+
+The [consolidated checkpoint](1.9.0-preparation.md) records proposals based on
+fetched main `73f3d88e5a3f405f4ddbb89838a76d8569c70434`:
+[#819](https://github.com/wa-pis/agent-paranoid-android/pull/819) adds a whole-package
+static census and removes the redundant one-to-one child-key list;
+[#820](https://github.com/wa-pis/agent-paranoid-android/pull/820) ports useful #756
+onboarding repairs; [#821](https://github.com/wa-pis/agent-paranoid-android/pull/821)
+retains four resource reports with 24 successful runs;
+[#822](https://github.com/wa-pis/agent-paranoid-android/pull/822) derives identifier
+forecast widths without workload-fitted coefficients. They are draft proposals,
+not merged or released work. DDL's corrected final PR and combined qualification
+are pending. No old evidence or active OpenSpec task is rewritten here.
+
+| Priority / item | Verified progress / limitation | Owner / next action / revisit trigger |
+| --- | --- | --- |
+| P1: unnecessary relationship-key allocation | Three-repeat fictional probes show auxiliary traced peaks −7.09%/−7.21%; diagnostics, budget charges and caller rows retain their contract. There is no measured speedup | Maintainer; integrate #819 only after exact-head review and applicable CI, then retain combined regressions |
+| P1: forecast accuracy | Exact saved-spec comparisons separate CSV, controls and full bundle. Seed-aware widths reduce error in both related and independent fixtures; control overhead remains materially high, time/RSS/scratch models are absent | Maintainer; integrate #822 after gates. Gather additional format/schema evidence before changing control heuristics or introducing timing/memory models |
+| P1: onboarding usefulness | #820 independently reconciles exact saved money and SQLite imports; cached clean-wheel first result 2.562 s excludes downloads and human review | Owner plus external participant; run the scorecard on an actual ETL task. Automated checks cannot close the pilot or human audit |
+| P2: structural complexity and duplication | Fresh census: 181 files, 1,529 AST functions, complexity sum 9,908, five exact-body clone pairs, zero eager/eight deferred cycle components. Clone contracts justified retention; partial duplication is not fully covered | Maintainer; characterize a cohesive high-complexity owner or reproduce an import-order/adapter defect before another extraction. Raw counts alone are not deletion authority |
+| Open: five historical evidence changes | Current base retains profile provenance, external Trino application configuration, explicit human-SHA review and participant/security-audit tasks | Evidence/configuration owners, designated human reviewer and participant; supply sanitized evidence or a recorded exact-SHA decision. No raw secrets, live source access or fabricated closure |
+| Release: combined source/artifact qualification | Starting-source gate passed 7,757 tests, 34 skips, 92.88% coverage; this is not the combined candidate gate | Maintainer plus owner; complete exact integration review/CI, full release gate, wheel/sdist builds and clean installed acceptance before a separately authorized 1.9.0rc1 version/publication decision |
+
+The five pre-existing active changes remain open. New onboarding, DDL and model
+changes stay active in their own PRs until delivered and reconciled with canonical
+specifications. This inventory archives nothing and grants no dataset,
+preservation, transformation activation, merge or publication authority.
