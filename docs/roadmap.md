@@ -145,6 +145,41 @@ sizes were inside the summed ranges. These results cover one fictional workload
 on that source, not PR #815's merge or a release artifact. CSV-only forecast error,
 time/RSS/scratch forecast errors, larger workloads and external pilots remain open.
 
+### 1.9.0 Preparation Checkpoint
+
+The [consolidated preparation report](development/1.9.0-preparation.md) records
+work proposed from fetched main `73f3d88e5`: whole-package census and measured
+relationship-validation allocation reduction ([#819](https://github.com/wa-pis/agent-paranoid-android/pull/819)),
+exact-money e-commerce onboarding ported from #756 ([#820](https://github.com/wa-pis/agent-paranoid-android/pull/820)),
+24 source-bound resource runs ([#821](https://github.com/wa-pis/agent-paranoid-android/pull/821))
+and seed-aware storage forecasts ([#822](https://github.com/wa-pis/agent-paranoid-android/pull/822)).
+Bounded PostgreSQL DDL is proposed separately in
+[#823](https://github.com/wa-pis/agent-paranoid-android/pull/823). All five draft PRs
+are unmerged. Exact local integration `9eee32ec7` passes independent agent review,
+the complete release gate (8,031 passed, 34 skipped; 92.97% coverage), strict
+docs/OpenSpec and separate wheel/sdist installed checks. Those are internal 1.8.2
+development builds; applicable remote CI/delivery and candidate acceptance remain
+pending. #821 history scanning found four verified source-SHA fingerprints; a
+four-fingerprint-only `.gitleaksignore` correction at `8579e0ab…` has separate
+exact-head review/fresh CI pending. It changes neither runtime nor the four
+immutable reports, and is not included in qualified source `9eee32ec7`.
+Authoritative main is unchanged.
+
+Identifier-model CSV errors improve from +48.69%/+48.64% to +21.09%/+21.03%
+for related 1k/10k rows per table, and from +9.20%/+9.19% to +3.52%/+3.51%
+for independent 100k/1M rows. Control overhead remains uncertain; time/RSS/scratch
+have no metadata model. Validator auxiliary allocations fall 7.09%/7.21% without
+a speedup claim. A cached clean-wheel e-commerce rehearsal took 2.562 seconds;
+this excludes downloads/operator review and is not an external participant pilot.
+
+Five pre-existing OpenSpec changes remain open for human review, participant
+pilots and historical external profile/Trino configuration evidence. New
+onboarding/DDL/estimator proposals stay active until delivered and reconciled
+with baseline; none is archived here. Stable 1.8.2 remains recommended.
+**1.9.0rc1 is not yet ready for publication**: applicable remote CI/delivery,
+final report review and owner candidate-version/artifact acceptance remain
+separate requirements; local gate success does not authorize publication.
+
 ### Capability And Scale Backlog
 
 Development main includes the local, metadata-only JSON Schema 2020-12 importer
