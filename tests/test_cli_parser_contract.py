@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import shlex
 from pathlib import Path
 from typing import Any
 
@@ -31,6 +32,70 @@ def test_root_help_matches_public_command_contract(capsys) -> None:
         assert command in output.out
     for alias, canonical in contract["aliases"].items():
         assert f"{canonical} ({alias})" in output.out
+
+
+def test_validate_help_example_preserves_generation_report(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys,
+) -> None:
+    with pytest.raises(SystemExit) as exc_info:
+        cli_module.main(["validate", "--help"])
+    output = capsys.readouterr()
+    assert exc_info.value.code == 0
+    assert output.err == ""
+    example = output.out.split("Example:\n", 1)[1].split("\n\n", 1)[0]
+    command = shlex.split(example.replace("\\\n", ""))
+    assert command[0] == "test-data-agent"
+    arguments = command[1:]
+
+    monkeypatch.chdir(tmp_path)
+    spec_path = Path(arguments[1])
+    rows_dir = Path(arguments[2])
+    spec_path.write_text(
+        json.dumps(
+            {
+                "entities": [
+                    {
+                        "name": "customers",
+                        "row_count": 2,
+                        "primary_key": "customer_id",
+                        "fields": [
+                            {
+                                "name": "customer_id",
+                                "data_type": "integer",
+                                "is_identifier": True,
+                            }
+                        ],
+                    }
+                ]
+            }
+        )
+    )
+    assert (
+        cli_module.main(
+            [
+                "generate",
+                str(spec_path),
+                "--seed",
+                "24680",
+                "--format",
+                "csv",
+                "--output",
+                str(rows_dir),
+            ]
+        )
+        == 0
+    )
+    original_report = rows_dir / "validation_report.json"
+    original_bytes = original_report.read_bytes()
+
+    assert cli_module.main(arguments) == 0
+
+    assert original_report.read_bytes() == original_bytes
+    revalidation_report = Path(arguments[arguments.index("--output") + 1])
+    assert revalidation_report != original_report
+    assert json.loads(revalidation_report.read_text())["valid"] is True
 
 
 def test_parser_errors_escape_control_characters(capsys) -> None:

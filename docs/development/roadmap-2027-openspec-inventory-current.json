@@ -74,6 +74,23 @@
       "disposition": "open-work-or-evidence"
     },
     {
+      "change": "repair-relational-onboarding",
+      "completed": 6,
+      "open_tasks": [
+        "Obtain independent review of the final SHA and fix confirmed findings.",
+        "Complete applicable remote checks through the normal PR process."
+      ],
+      "missing_documents": [],
+      "spec_files": [
+        "specs/public-documentation/spec.md"
+      ],
+      "evidence_files": [
+        "installed-wheel-results.json",
+        "verification.md"
+      ],
+      "disposition": "open-work-or-evidence"
+    },
+    {
       "change": "trino-authenticated-profiling",
       "completed": 7,
       "open_tasks": [
