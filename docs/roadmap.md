@@ -159,7 +159,11 @@ are unmerged. Exact local integration `9eee32ec7` passes independent agent revie
 the complete release gate (8,031 passed, 34 skipped; 92.97% coverage), strict
 docs/OpenSpec and separate wheel/sdist installed checks. Those are internal 1.8.2
 development builds; applicable remote CI/delivery and candidate acceptance remain
-pending. Authoritative main is unchanged.
+pending. #821 history scanning found four verified source-SHA fingerprints; a
+four-fingerprint-only `.gitleaksignore` correction at `8579e0ab…` has separate
+exact-head review/fresh CI pending. It changes neither runtime nor the four
+immutable reports, and is not included in qualified source `9eee32ec7`.
+Authoritative main is unchanged.
 
 Identifier-model CSV errors improve from +48.69%/+48.64% to +21.09%/+21.03%
 for related 1k/10k rows per table, and from +9.20%/+9.19% to +3.52%/+3.51%

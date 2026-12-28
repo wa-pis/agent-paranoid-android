@@ -1139,8 +1139,12 @@ not merged or released work. Corrected DDL [#823](https://github.com/wa-pis/agen
 is locally integrated at `9eee32ec7d70488310719d5f6cdc05fc448c8a74`; its exact-head
 re-review and 77-path integration review pass without findings. The combined
 release gate and internal installed-artifact acceptance pass; remote CI/delivery
-and final candidate decisions remain open. No old evidence or active OpenSpec
-task is rewritten here.
+and final candidate decisions remain open. The #821 history-scan failure was
+traced to four verified source-SHA values in immutable reports; scanner-only
+follow-up `8579e0abefa830c43aafcb9a7d9dba20cae74597` adds four exact ignore
+fingerprints, with independent review/fresh CI pending. It changes neither
+runtime nor reports and is not part of qualified integration `9eee32ec7`.
+No old evidence or active OpenSpec task is rewritten here.
 
 | Priority / item | Verified progress / limitation | Owner / next action / revisit trigger |
 | --- | --- | --- |
