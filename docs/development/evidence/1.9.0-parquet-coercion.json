@@ -1,0 +1,318 @@
+{
+  "schema_version": 1,
+  "baseline_revision": "9eee32ec7d70488310719d5f6cdc05fc448c8a74",
+  "fetched_main_revision": "73f3d88e5a3f405f4ddbb89838a76d8569c70434",
+  "baseline_writer_identical_to_fetched_main": true,
+  "coercion_branch_ast_equal": true,
+  "before_module_sha256": "f6039f7e38f2332535ed7879f83be331e69443cda3941508c615f9bd9bc8bae0",
+  "after_module_sha256": "141ca5303c4995b5aa0a95bc6925e5e1f502d31ff2ea63e26a915b48e2f306ed",
+  "before_metrics": {
+    "source_revision": "9eee32ec7d70488310719d5f6cdc05fc448c8a74",
+    "module": "io/writers.py",
+    "physical_lines": 430,
+    "radon_sloc": 380,
+    "module_function_complexity_sum": 154,
+    "functions": [
+      {
+        "name": "dataset_spec_to_yaml",
+        "complexity": 1,
+        "line": 39
+      },
+      {
+        "name": "dataset_spec_to_json",
+        "complexity": 1,
+        "line": 43
+      },
+      {
+        "name": "json_decimal",
+        "complexity": 3,
+        "line": 47
+      },
+      {
+        "name": "rows_to_csv",
+        "complexity": 8,
+        "line": 53
+      },
+      {
+        "name": "neutralize_csv_cell",
+        "complexity": 6,
+        "line": 69
+      },
+      {
+        "name": "require_safe_artifact_name",
+        "complexity": 4,
+        "line": 80
+      },
+      {
+        "name": "rows_to_sql",
+        "complexity": 5,
+        "line": 90
+      },
+      {
+        "name": "quote_sql_identifier",
+        "complexity": 3,
+        "line": 105
+      },
+      {
+        "name": "sql_literal",
+        "complexity": 9,
+        "line": 111
+      },
+      {
+        "name": "write_parquet",
+        "complexity": 6,
+        "line": 130
+      },
+      {
+        "name": "typed_parquet_table",
+        "complexity": 62,
+        "line": 167
+      },
+      {
+        "name": "parquet_rows",
+        "complexity": 9,
+        "line": 289
+      },
+      {
+        "name": "write_dataset_rows",
+        "complexity": 15,
+        "line": 310
+      },
+      {
+        "name": "safe_entity_artifact_path",
+        "complexity": 3,
+        "line": 358
+      },
+      {
+        "name": "write_bounded_text",
+        "complexity": 3,
+        "line": 369
+      },
+      {
+        "name": "write_single_entity_rows",
+        "complexity": 16,
+        "line": 383
+      }
+    ]
+  },
+  "after_metrics": {
+    "source_module_sha256": "141ca5303c4995b5aa0a95bc6925e5e1f502d31ff2ea63e26a915b48e2f306ed",
+    "module": "io/writers.py",
+    "physical_lines": 434,
+    "radon_sloc": 381,
+    "module_function_complexity_sum": 155,
+    "functions": [
+      {
+        "name": "dataset_spec_to_yaml",
+        "complexity": 1,
+        "line": 39
+      },
+      {
+        "name": "dataset_spec_to_json",
+        "complexity": 1,
+        "line": 43
+      },
+      {
+        "name": "json_decimal",
+        "complexity": 3,
+        "line": 47
+      },
+      {
+        "name": "rows_to_csv",
+        "complexity": 8,
+        "line": 53
+      },
+      {
+        "name": "neutralize_csv_cell",
+        "complexity": 6,
+        "line": 69
+      },
+      {
+        "name": "require_safe_artifact_name",
+        "complexity": 4,
+        "line": 80
+      },
+      {
+        "name": "rows_to_sql",
+        "complexity": 5,
+        "line": 90
+      },
+      {
+        "name": "quote_sql_identifier",
+        "complexity": 3,
+        "line": 105
+      },
+      {
+        "name": "sql_literal",
+        "complexity": 9,
+        "line": 111
+      },
+      {
+        "name": "write_parquet",
+        "complexity": 6,
+        "line": 130
+      },
+      {
+        "name": "typed_parquet_table",
+        "complexity": 33,
+        "line": 167
+      },
+      {
+        "name": "_coerce_parquet_cell",
+        "complexity": 30,
+        "line": 251
+      },
+      {
+        "name": "parquet_rows",
+        "complexity": 9,
+        "line": 293
+      },
+      {
+        "name": "write_dataset_rows",
+        "complexity": 15,
+        "line": 314
+      },
+      {
+        "name": "safe_entity_artifact_path",
+        "complexity": 3,
+        "line": 362
+      },
+      {
+        "name": "write_bounded_text",
+        "complexity": 3,
+        "line": 373
+      },
+      {
+        "name": "write_single_entity_rows",
+        "complexity": 16,
+        "line": 387
+      }
+    ]
+  },
+  "characterization": {
+    "focused_passed_before": 219,
+    "focused_passed_after": 219,
+    "new_boundary_cases": 6,
+    "public_contract_changed": false,
+    "source_rows_used": false
+  },
+  "performance_probe": {
+    "schema_version": 1,
+    "baseline_revision": "9eee32ec7d70488310719d5f6cdc05fc448c8a74",
+    "harness_path": "scripts/benchmark_parquet_coercion.py",
+    "harness_sha256": "99ab7912c4c380ccda3d721f4e6084b2efb4b346da0eea507677c87b8a7bfc36",
+    "protocol": "three fresh processes per source, alternating before/after; imports and input/model construction outside measurements; untraced table timing separate from Python tracemalloc call; first typed Arrow construction belongs to timed API; Arrow native allocations excluded by tracemalloc; lifetime RSS includes imports/setup/both calls/hash serialization; no speedup or total RSS claim",
+    "runs": [
+      {
+        "source": "before",
+        "repeat": 1,
+        "module_sha256": "f6039f7e38f2332535ed7879f83be331e69443cda3941508c615f9bd9bc8bae0",
+        "rows": 10000,
+        "fields": 8,
+        "elapsed_seconds": 0.6275805420009419,
+        "python_traced_peak_delta_bytes": 6436080,
+        "python_traced_retained_delta_bytes": 229452,
+        "lifetime_process_max_rss_bytes": 109379584,
+        "arrow_ipc_sha256": "824d070859da995bdcde7daa4d2710f14e4523a52ca48faaff0e1e6cc02e3cb8",
+        "arrow_ipc_bytes": 682512,
+        "schema": "id: int64 not null\nmeasure: double not null\nactive: bool not null\nlabel: string not null\nday: date32[day] not null\nat: timestamp[us, tz=+03:00] not null\namount: decimal128(4, 2) not null\noptional: int64",
+        "input_sha256": "c9e5fb3156dc835ede90afe25ab625201929a905b8ee9d8d8600bebe36c18efa",
+        "input_unchanged": true,
+        "pyarrow_version": "26.0.1",
+        "python_version": "3.13.14"
+      },
+      {
+        "source": "after",
+        "repeat": 1,
+        "module_sha256": "141ca5303c4995b5aa0a95bc6925e5e1f502d31ff2ea63e26a915b48e2f306ed",
+        "rows": 10000,
+        "fields": 8,
+        "elapsed_seconds": 0.6283612919996813,
+        "python_traced_peak_delta_bytes": 6429861,
+        "python_traced_retained_delta_bytes": 223329,
+        "lifetime_process_max_rss_bytes": 111017984,
+        "arrow_ipc_sha256": "824d070859da995bdcde7daa4d2710f14e4523a52ca48faaff0e1e6cc02e3cb8",
+        "arrow_ipc_bytes": 682512,
+        "schema": "id: int64 not null\nmeasure: double not null\nactive: bool not null\nlabel: string not null\nday: date32[day] not null\nat: timestamp[us, tz=+03:00] not null\namount: decimal128(4, 2) not null\noptional: int64",
+        "input_sha256": "c9e5fb3156dc835ede90afe25ab625201929a905b8ee9d8d8600bebe36c18efa",
+        "input_unchanged": true,
+        "pyarrow_version": "26.0.1",
+        "python_version": "3.13.14"
+      },
+      {
+        "source": "before",
+        "repeat": 2,
+        "module_sha256": "f6039f7e38f2332535ed7879f83be331e69443cda3941508c615f9bd9bc8bae0",
+        "rows": 10000,
+        "fields": 8,
+        "elapsed_seconds": 0.6107997079998313,
+        "python_traced_peak_delta_bytes": 6429251,
+        "python_traced_retained_delta_bytes": 222623,
+        "lifetime_process_max_rss_bytes": 110166016,
+        "arrow_ipc_sha256": "824d070859da995bdcde7daa4d2710f14e4523a52ca48faaff0e1e6cc02e3cb8",
+        "arrow_ipc_bytes": 682512,
+        "schema": "id: int64 not null\nmeasure: double not null\nactive: bool not null\nlabel: string not null\nday: date32[day] not null\nat: timestamp[us, tz=+03:00] not null\namount: decimal128(4, 2) not null\noptional: int64",
+        "input_sha256": "c9e5fb3156dc835ede90afe25ab625201929a905b8ee9d8d8600bebe36c18efa",
+        "input_unchanged": true,
+        "pyarrow_version": "26.0.1",
+        "python_version": "3.13.14"
+      },
+      {
+        "source": "after",
+        "repeat": 2,
+        "module_sha256": "141ca5303c4995b5aa0a95bc6925e5e1f502d31ff2ea63e26a915b48e2f306ed",
+        "rows": 10000,
+        "fields": 8,
+        "elapsed_seconds": 0.6321694170001138,
+        "python_traced_peak_delta_bytes": 6439029,
+        "python_traced_retained_delta_bytes": 232497,
+        "lifetime_process_max_rss_bytes": 110395392,
+        "arrow_ipc_sha256": "824d070859da995bdcde7daa4d2710f14e4523a52ca48faaff0e1e6cc02e3cb8",
+        "arrow_ipc_bytes": 682512,
+        "schema": "id: int64 not null\nmeasure: double not null\nactive: bool not null\nlabel: string not null\nday: date32[day] not null\nat: timestamp[us, tz=+03:00] not null\namount: decimal128(4, 2) not null\noptional: int64",
+        "input_sha256": "c9e5fb3156dc835ede90afe25ab625201929a905b8ee9d8d8600bebe36c18efa",
+        "input_unchanged": true,
+        "pyarrow_version": "26.0.1",
+        "python_version": "3.13.14"
+      },
+      {
+        "source": "before",
+        "repeat": 3,
+        "module_sha256": "f6039f7e38f2332535ed7879f83be331e69443cda3941508c615f9bd9bc8bae0",
+        "rows": 10000,
+        "fields": 8,
+        "elapsed_seconds": 0.5999993329987774,
+        "python_traced_peak_delta_bytes": 6429522,
+        "python_traced_retained_delta_bytes": 222894,
+        "lifetime_process_max_rss_bytes": 108118016,
+        "arrow_ipc_sha256": "824d070859da995bdcde7daa4d2710f14e4523a52ca48faaff0e1e6cc02e3cb8",
+        "arrow_ipc_bytes": 682512,
+        "schema": "id: int64 not null\nmeasure: double not null\nactive: bool not null\nlabel: string not null\nday: date32[day] not null\nat: timestamp[us, tz=+03:00] not null\namount: decimal128(4, 2) not null\noptional: int64",
+        "input_sha256": "c9e5fb3156dc835ede90afe25ab625201929a905b8ee9d8d8600bebe36c18efa",
+        "input_unchanged": true,
+        "pyarrow_version": "26.0.1",
+        "python_version": "3.13.14"
+      },
+      {
+        "source": "after",
+        "repeat": 3,
+        "module_sha256": "141ca5303c4995b5aa0a95bc6925e5e1f502d31ff2ea63e26a915b48e2f306ed",
+        "rows": 10000,
+        "fields": 8,
+        "elapsed_seconds": 0.612020709000717,
+        "python_traced_peak_delta_bytes": 6430212,
+        "python_traced_retained_delta_bytes": 223680,
+        "lifetime_process_max_rss_bytes": 108281856,
+        "arrow_ipc_sha256": "824d070859da995bdcde7daa4d2710f14e4523a52ca48faaff0e1e6cc02e3cb8",
+        "arrow_ipc_bytes": 682512,
+        "schema": "id: int64 not null\nmeasure: double not null\nactive: bool not null\nlabel: string not null\nday: date32[day] not null\nat: timestamp[us, tz=+03:00] not null\namount: decimal128(4, 2) not null\noptional: int64",
+        "input_sha256": "c9e5fb3156dc835ede90afe25ab625201929a905b8ee9d8d8600bebe36c18efa",
+        "input_unchanged": true,
+        "pyarrow_version": "26.0.1",
+        "python_version": "3.13.14"
+      }
+    ],
+    "baseline_checkout_revision_at_execution": "e621688a0db11e45e83f25aa94c0fa6b79ef5b2f",
+    "baseline_runtime_identical_to_pinned_checkpoint": true
+  }
+}
