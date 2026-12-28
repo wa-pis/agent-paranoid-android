@@ -1123,3 +1123,28 @@ its then-open alias defect is closed by this later, separately reviewed delivery
 At this pre-publication checkpoint, the archival metadata was local pending
 its own delivery; this entry retains that historical status. No new runtime,
 dependency, activation, version, release or unrelated evidence task is changed.
+
+## Bounded Parquet scalar-coercion proposal
+
+The [source-bound assessment](1.9.0-parquet-coercion.md) separates strict scalar
+coercion from Arrow column encoding in `io.writers.typed_parquet_table`, based
+on fetched main `73f3d88e5a3f405f4ddbb89838a76d8569c70434`. Its writer is identical
+to the initial integrated preparation checkpoint `9eee32ec7`; other preparation
+PRs are not required by this focused branch.
+
+One private typed helper preserves the original conversion-branch AST, all-row
+schema admission, row-major error precedence, exact DECIMAL/null/type checks and
+unchanged native/marked column encoding. The coordinator's Radon complexity
+changes 62→33; the helper is 30, module sum 154→155 and physical lines 430→434.
+This narrows ownership without claiming aggregate code reduction or a speedup.
+The same 219 focused cases pass before/after, including six added boundary cases.
+
+Three fresh processes per source produce identical Arrow schema/IPC hashes and
+leave fictional inputs unchanged. The committed reproducible 10k×8 probe records
+median time 0.610800→0.628361 s (+2.88%, overlapping ranges) and Python traced
+peak 6,429,522→6,430,212 B; a small call overhead remains possible. Native Arrow
+allocations and full-pipeline capacity are outside this memory scope. The narrow
+maintenance benefit remains subject to independent exact-SHA review, remote CI
+and the next combined release/artifact gate. No public contract, privacy, budget,
+transformation activation, version or release changes are made; wider planner,
+serialization and complexity debt remain open.

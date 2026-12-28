@@ -194,7 +194,8 @@
     "focused_passed_after": 219,
     "new_boundary_cases": 6,
     "public_contract_changed": false,
-    "source_rows_used": false
+    "source_rows_used": false,
+    "baseline_pytest_cache_warning": "-c /dev/null refused a pytest cache write under /dev; all assertions passed"
   },
   "performance_probe": {
     "schema_version": 1,
