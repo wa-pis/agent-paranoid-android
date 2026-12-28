@@ -210,7 +210,7 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Maintained stable guidance</strong> · Package 1.8.2
   <br>Package source 8b3c5b8dfbf9ce3267d7b762fd31943dc865f694
-  <br>Documentation bc42e2fdd95bada6cbcbbbdbe47310c672a50500
+  <br>Documentation 73f3d88e5a3f405f4ddbb89838a76d8569c70434
   <br><a href="../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
 </aside>
 
@@ -533,6 +533,25 @@ Individual CSV sizes were not retained, so CSV-only/per-table forecast error
 remains unmeasured. Metadata-only duration is unknown, and the estimator supplies
 no RSS/scratch forecast; time and memory forecast errors remain open. No default,
 forecast model or runtime limit was changed on the basis of these two points.</p>
+<h3 id="metadata-retained-by-future-relational-runs">Metadata Retained By Future Relational Runs<a class="headerlink" href="#metadata-retained-by-future-relational-runs" title="Permanent link">&para;</a></h3>
+<p>The relational harness now retains <code>effective_spec_sha256</code> from the generated
+manifest after checking it against the saved effective <code>dataset_spec.yaml</code>
+with the existing canonical fingerprint function. This identifies the spec
+after generation preparation, including the selected seed, output format and
+embedded business rules. It does not publish the spec or generated rows in
+the metadata report.</p>
+<p>Each successful run also records <code>csv_file_bytes</code> for the three exact CSV
+filenames and their summed <code>csv_bytes</code>. The existing <code>output_bytes</code> remains
+the size of the whole bundle, including YAML/JSON control artifacts. Successful
+repeats of one row-count workload must agree on effective spec fingerprint,
+CSV hashes and individual CSV sizes before the report can be complete.
+These checks take place in the saved-artifact audit, outside the measured
+generation API interval.</p>
+<p>These fields improve future evidence retention. They do not fill missing
+fields in the historical reports above or measure CSV-only/per-table forecast
+error. A new forecast/actual comparison still needs its own bounded experiment;
+no new benchmark measurement, calibration, supported capacity or forecast
+coverage is established by this harness change.</p>
               
 </div>
 
