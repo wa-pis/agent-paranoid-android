@@ -1,0 +1,93 @@
+{
+  "completed": true,
+  "kind": "automated-installed-wheel-rehearsal",
+  "participant_pilot": false,
+  "source_base": "73f3d88e5a3f405f4ddbb89838a76d8569c70434",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "seed": 24680,
+  "wheel_sha256": "7f8d345af6d0e57b1302df910f73b24d3247f7e98a1f70eedd9160a6af38ab22",
+  "attempts": [
+    {
+      "step": "locked-core-sync",
+      "returncode": 0,
+      "seconds": 0.3103266669995719
+    },
+    {
+      "step": "install-built-wheel",
+      "returncode": 0,
+      "seconds": 0.07030529199982993
+    },
+    {
+      "step": "versions",
+      "returncode": 0,
+      "seconds": 0.04020833300000959
+    },
+    {
+      "step": "workflow-1",
+      "returncode": 0,
+      "seconds": 1.9399639160001243
+    },
+    {
+      "step": "etl-1",
+      "returncode": 0,
+      "seconds": 0.20017129200005002
+    },
+    {
+      "step": "workflow-2",
+      "returncode": 0,
+      "seconds": 1.142079250000279
+    },
+    {
+      "step": "etl-2",
+      "returncode": 0,
+      "seconds": 0.2012125000001106
+    }
+  ],
+  "environment": {
+    "python": "3.13.14 (main, Jun 11 2026, 03:58:32) [Clang 22.1.3 ]",
+    "packages": {
+      "agent-paranoid-android": "1.8.2",
+      "faker": "40.35.0",
+      "pydantic": "2.14.3",
+      "PyYAML": "6.0.3"
+    }
+  },
+  "first_valid_bundle_seconds": 2.561799374999282,
+  "etl_summary": {
+    "financial_totals_reconciled": true,
+    "rejected_invalid_mutations": 4,
+    "row_counts": {
+      "customers": 12,
+      "order_items": 12,
+      "orders": 12
+    },
+    "target": "sqlite_memory"
+  },
+  "csv_sha256": {
+    "customers.csv": "221b2da5837e430d98833f1c7087d617ad4dceee33fb7658f0bd887782564987",
+    "orders.csv": "b0a6ca612986cd6ea2107a9c815559dea2275cd28d952fe14c181cf93eeac8af",
+    "order_items.csv": "969bb109a5643e480988b9e588041feffaf8e2131ae6590965b495944f596930"
+  },
+  "seeded_csv_identical": true,
+  "scratch_removed": true,
+  "total_rehearsal_seconds": 4.041791791999458,
+  "source_sha256": {
+    "examples/relational_csv/check_etl.py": "9daaf054e741da2ca95132ac500f32fee7d724c8c1f99fbb7fa7540b94a88e2d",
+    "examples/relational_csv/configure_spec.py": "da435c1409f1d27c24f76216324caf434ff0d077a129a8af09c6f39ce9d6787c",
+    "examples/relational_csv/benchmark-rules.yaml": "f85f76fe8c95977e6e9607c5b2f8af2de55eac81e6d84e5b77c5b2551e76086c",
+    "examples/relational_csv/decimal-fields.yaml": "62700b102cd098d3684940de998b14fa9871b8ae9b902bf5fa38626fae52ea1c",
+    "examples/relational_csv/rules.yaml": "af7763a7ca3f4f05cf76f946d00192759ce4c12b9e5fb5131fae341ad0727d8a",
+    "examples/relational_csv/run.sh": "dbb51a33ec84c1b201c8601b2ca52c671ab8b8620c160f62aed7d342235e7839",
+    "src/test_data_agent/cli_parser.py": "61b3b9c7ef8f708ab9cc4152cbd97c04267dc370758f86594c8179121fb2d0e6",
+    "uv.lock": "97f73ea138221893e01460d4898f7d7e42a14049fc23a02b8e43dc7aeba1d7f9"
+  },
+  "retained_two_workflows_bytes_before_cleanup": 38562,
+  "method": "Offline installation using frozen lockfile and cached dependencies into a new temporary environment, followed by replacement of the editable package with the built wheel. Timing includes environment creation, installation, first 12-row-per-table launcher and independent saved-output/SQLite audit; excludes wheel building, downloads and human review. Second run checks byte-identical seeded CSVs. Source checkout supplies example scripts and authored fictional inputs.",
+  "preflight_failures": [
+    {
+      "step": "uv-build-offline",
+      "status": "blocked-by-cache-write-permissions",
+      "resolved_by": "pip wheel --no-deps --no-build-isolation using installed locked build backend"
+    }
+  ]
+}

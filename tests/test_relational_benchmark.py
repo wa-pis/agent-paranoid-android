@@ -30,7 +30,7 @@ def test_relational_worker_audits_saved_three_table_bundle(tmp_path: Path) -> No
     assert result["effective_spec_sha256"] == manifest["spec_sha256"] == dataset_spec_fingerprint(effective_spec)
     assert effective_spec.generation_settings.seed == 24680
     assert effective_spec.generation_settings.output_format == OutputFormat.CSV
-    assert effective_spec.business_rules == load_business_rules(relational.EXAMPLE / "rules.yaml")
+    assert effective_spec.business_rules == load_business_rules(relational.BENCHMARK_RULES)
     csv_file_bytes = {name: (output / name).stat().st_size
                       for name in ("customers.csv", "order_items.csv", "orders.csv")}
     assert result["csv_file_bytes"] == csv_file_bytes
@@ -107,6 +107,9 @@ def test_relational_failure_retained_without_worker_diagnostics(
     assert report["runs"][0]["status"] == "failed"
     assert report["runs"][0]["scratch_removed"]
     assert "synthetic private diagnostic" not in output.read_text()
+    rules_key = "examples/relational_csv/benchmark-rules.yaml"
+    assert report["source_sha256"][rules_key] == relational.digest(relational.BENCHMARK_RULES)
+    assert "examples/relational_csv/rules.yaml" not in report["source_sha256"]
 
 
 def test_relational_existing_evidence_is_preserved(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
