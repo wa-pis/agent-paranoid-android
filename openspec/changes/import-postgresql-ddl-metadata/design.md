@@ -26,3 +26,13 @@ spec artifact publication. It admits a fresh `.json` destination only. It never
 opens a database or executes input SQL. The command reports fixed assumptions
 and counts; the saved candidate requires separate human review before generation.
 Existing DatasetSpec scalar coercion is not PostgreSQL instance validation.
+
+Candidate admission is not a generation guarantee. DECIMAL mapping includes the
+fixed `decimal_generation_privacy_may_refuse` assumption, exposed in JSON and a
+human CLI warning. Final sampled-value privacy remains mandatory and may refuse
+separate generation before bundle publication. A fictional DECIMAL(8,4), seven
+rows, seed 0 regression retains that refusal without inferred numeric_measure.
+DDL-specific fixed parser errors apply before capture as well as workflow errors;
+malformed root/subcommand options cannot echo values. Other selected commands
+keep their existing parser behavior, including when a filename equals the DDL
+command word. The private fixed-message parser setting is not an approval gate.

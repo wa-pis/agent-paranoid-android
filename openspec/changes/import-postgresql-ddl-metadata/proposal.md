@@ -46,3 +46,13 @@ CSV validation; checks for PK/FK/DECIMAL and tampered bounds; malformed and
 unsupported syntax; resource/deadline limits; no provider/database execution;
 non-regular/changing input and no-overwrite/output-alias refusal; safe human,
 JSON and debug errors. Independent exact-SHA review and CI remain delivery gates.
+
+## Review-only admission and final privacy
+
+Import success never certifies later generation. DECIMAL candidates expose
+`decimal_generation_privacy_may_refuse` in metadata and a human CLI warning:
+endpoint admission cannot prove sampled interior values safe. The existing
+unconditional generation privacy check can reject a seeded candidate without
+publishing a bundle. No numeric_measure is inferred. Argument parsing is also
+value-free for this command, including root/subcommand flags, malformed numeric
+options and unknown/excess arguments; other command parser contracts remain.

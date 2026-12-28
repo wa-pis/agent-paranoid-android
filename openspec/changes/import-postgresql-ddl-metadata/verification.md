@@ -39,3 +39,27 @@ The full release gate, independent review of the final exact implementation SHA,
 remote CI, canonical-baseline reconciliation and release acceptance are separate
 outstanding delivery evidence. This note does not assert an external pilot,
 human audit, release or authorization of a dataset.
+
+## Independent-review corrections
+
+The first exact-SHA review found two P2 gaps rather than approving the initial
+candidate: final sampled DECIMAL privacy was not explicit in import assumptions,
+and argparse could echo untrusted invalid option values before the safe workflow.
+The correction does not change final-value policy or infer numeric_measure.
+DECIMAL candidates now expose a fixed warning/assumption, and fictional
+DECIMAL(8,4), seven rows, seed 0 demonstrates safe refusal before bundle
+publication. DDL-specific parser errors now use a fixed message for malformed
+count/seed, unknown/excess arguments and root/subcommand runtime flags. Other
+selected commands retain previous parsing behavior.
+
+The corrected DDL/contract/parser/architecture/documentation/activation and
+JSON-import suite passed **770 tests** before the final bilingual warning/example
+parity case was added. The new DDL suite includes 53 corrective regressions. Whole-source mypy (186 files) and Ruff passed. Exact corrected-SHA
+review and full combined compatibility gates apply to the correction, not the
+reviewer's rejected initial candidate.
+
+The first compatibility run named a nonexistent transformation test file, so no
+tests ran; the corrected combined invocation above passed. A separate existing
+transformation CLI run passed 32 cases and failed its fictional controlling-TTY
+case under sandbox restrictions; the permitted PTY-enabled retry passed all
+33 cases. These setup/environment failures are not counted as passed checks.

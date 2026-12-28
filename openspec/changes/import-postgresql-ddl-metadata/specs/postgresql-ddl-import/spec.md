@@ -12,7 +12,16 @@ other files. Explicit seed and row count SHALL determine synthetic assumptions.
   matching acyclic foreign keys and inclusive numeric CHECK constraints
 - **WHEN** import receives explicit admitted count and seed
 - **THEN** all admitted constraints have existing executable DatasetSpec semantics
-- **AND** synthetic ranges, scalar coercion and unknown semantics are disclosed.
+- **AND** synthetic ranges, scalar coercion and unknown semantics are disclosed
+- **AND** the candidate is not certified to generate successfully: DECIMAL
+  candidates expose `decimal_generation_privacy_may_refuse` and a human warning.
+
+#### Scenario: Safe endpoints do not certify interior DECIMAL privacy
+- **GIVEN** a DECIMAL candidate whose endpoints pass admission but a seeded
+  interior value triggers the existing unconditional generation privacy check
+- **WHEN** separate generation is requested after import
+- **THEN** generation refuses without publishing a bundle
+- **AND** the importer neither infers numeric_measure nor weakens final safety.
 
 #### Scenario: Unrepresentable constraints
 - **GIVEN** independent UNIQUE, composite keys, nullable columns, unsupported
@@ -32,6 +41,14 @@ text, identifiers, literals, paths, credentials and nested backend exceptions.
 - **GIVEN** malformed, unsupported, oversized, sensitive or expired input
 - **WHEN** capture, parsing or shared safety checks reject it
 - **THEN** only a fixed safe reason is returned and no artifact is published.
+
+#### Scenario: Argument errors precede the file workflow
+- **GIVEN** invalid count/seed, malformed root or subcommand flags, unknown options
+  or excess arguments for this DDL command
+- **WHEN** argparse refuses the invocation in human, JSON or debug mode
+- **THEN** a fixed DDL argument message and help command contain no raw values,
+  paths or inner errors
+- **AND** a different selected command retains its previous parser contract.
 
 ### Requirement: Review-only no-overwrite CLI
 

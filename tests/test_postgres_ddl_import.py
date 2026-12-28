@@ -255,3 +255,16 @@ def test_inherited_cell_length_restricts_synthetic_string_shapes(monkeypatch: py
     monkeypatch.setenv("TEST_DATA_AGENT_MAX_INPUT_CELL_CHARS", "16")
     with pytest.raises(DdlImportError, match="unsupported_type"):
         mapped(f"CREATE TABLE items (title {kind} NOT NULL);".encode())
+
+
+def test_decimal_candidate_admission_does_not_certify_sampled_value_privacy() -> None:
+    from test_data_agent.validation.reconciliation import GenerationValidationError
+
+    candidate = mapped(
+        b"CREATE TABLE fictional_values (amount_value DECIMAL(8,4) NOT NULL);",
+        row_count=7, seed=0,
+    )
+    assert "decimal_generation_privacy_may_refuse" in candidate.assumptions
+    assert candidate.spec.entity("fictional_values").field("amount_value").semantic_type is None
+    with pytest.raises(GenerationValidationError, match="post-solve privacy validation"):
+        generate_dataset(candidate.spec, seed=0)

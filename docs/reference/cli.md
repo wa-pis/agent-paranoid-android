@@ -542,8 +542,15 @@ that shared safety veto; use the documented BIGINT example or SMALLINT with a
 fitting seed/count. This importer does not waive the veto. Candidate validation
 uses existing DatasetSpec scalar coercion,
 including numeric/boolean text, and rejects empty non-nullable strings. It is
-not a PostgreSQL instance validator. Editing the spec or overriding the seed
-requires a fresh review; integer range rules still reject overflowing keys.
+not a PostgreSQL instance validator. Import success does not certify later
+generation. DECIMAL candidates report `decimal_generation_privacy_may_refuse`:
+safe bounds alone do not prove every sampled interior value is safe. For example,
+`DECIMAL(8,4)`, seven rows and seed 0 can pass import yet fail the unconditional
+post-solve privacy check. The separate generation operation then refuses without
+publishing a bundle. Review and revise the candidate through the existing spec
+workflow; the importer never assigns `numeric_measure` or weakens that check.
+Editing the spec or overriding the seed requires a fresh review; integer range
+rules still reject overflowing keys.
 
 All unsupported constructs fail the complete request: comments, quoted or
 schema-qualified identifiers, DEFAULT, SERIAL/identity, string literals,
@@ -559,7 +566,10 @@ original cooperative deadline apply through atomic publication.
 
 `--json` returns the existing envelope with counts, fixed assumptions,
 `review_required: true` and the explicitly selected artifact path. Human, JSON
-and `--debug` errors use fixed reasons such as `unsupported_constraint`,
+and `--debug` errors, including invalid count/seed, unknown options and extra
+arguments before the file workflow starts, are value-free. Parser failures use
+`invalid PostgreSQL DDL import arguments` and the help command; workflow failures
+use fixed reasons such as `unsupported_constraint`,
 `unsupported_type`, `key_domain` or `safety_conflict`, never SQL excerpts,
 identifiers, literals or raw file exceptions. This local candidate adds no MCP
 tool, package-root Python API, dataset approval or release publication.

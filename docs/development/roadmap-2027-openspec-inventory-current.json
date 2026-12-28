@@ -35,7 +35,7 @@
     },
     {
       "change": "import-postgresql-ddl-metadata",
-      "completed": 6,
+      "completed": 7,
       "open_tasks": [
         "Obtain independent review of the exact final implementation SHA and CI.",
         "Complete baseline reconciliation only after implementation acceptance."

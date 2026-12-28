@@ -205,3 +205,81 @@ def test_competing_destination_is_not_replaced_during_publication(tmp_path: Path
     with pytest.raises(workflow.DdlFileImportError):
         workflow.import_postgres_ddl_file(source, output, row_count=20, seed=7)
     assert output.read_bytes() == b"fictional-other-writer"
+
+
+def test_decimal_candidate_can_save_but_unsafe_generation_publishes_no_bundle(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    from test_data_agent.validation.reconciliation import GenerationValidationError
+
+    source, candidate = tmp_path / "schema.sql", tmp_path / "candidate.json"
+    source.write_text("CREATE TABLE fictional_values (amount_value DECIMAL(8,4) NOT NULL);")
+    assert main(["import-postgres-ddl", str(source), "--count", "7", "--seed", "0", "--output", str(candidate)]) == 0
+    stdout, stderr = capsys.readouterr()
+    assert "does not guarantee generation" in stdout
+    assert "sampled DECIMAL values may be refused" in stdout and not stderr
+    destination = tmp_path / "generated"
+    spec = load_dataset_spec(candidate)
+    with pytest.raises(GenerationValidationError, match="post-solve privacy validation"):
+        generate_dataset_bundle(spec, output_folder=destination, output_format=OutputFormat.CSV, seed=0)
+    assert not destination.exists()
+    assert set(tmp_path.iterdir()) == {source, candidate}
+
+
+@pytest.mark.parametrize("flags", [(), ("--json",), ("--debug",), ("--json", "--debug")])
+@pytest.mark.parametrize("root_flags", [False, True])
+@pytest.mark.parametrize("invalid", ["count", "seed", "unknown", "extra", "debug-assignment", "json-assignment"])
+def test_parser_errors_are_ddl_scoped_and_value_free(
+    capsys: pytest.CaptureFixture[str], flags: tuple[str, ...], root_flags: bool, invalid: str,
+) -> None:
+    args = ["import-postgres-ddl", "fictional_hidden_source.sql", "--count", "7", "--seed", "0",
+            "--output", "fictional_hidden_output.json"]
+    marker = "fictional_hidden_option"
+    if invalid in {"count", "seed"}:
+        args[args.index("--" + invalid) + 1] = marker
+    elif invalid == "unknown":
+        args.extend(["--unknown=" + marker])
+    elif invalid == "extra":
+        args.append(marker)
+    elif invalid == "debug-assignment":
+        args.insert(0 if root_flags else len(args), "--debug=" + marker)
+    else:
+        args.insert(0 if root_flags else len(args), "--json=" + marker)
+    args = [*flags, *args] if root_flags else [*args, *flags]
+    with pytest.raises(SystemExit) as caught:
+        main(args)
+    assert caught.value.code == 2
+    stdout, stderr = capsys.readouterr()
+    presentation = stdout + stderr
+    assert "invalid PostgreSQL DDL import arguments" in presentation
+    for value in (marker, "fictional_hidden_source", "fictional_hidden_output", "Traceback", "transformation"):
+        assert value not in presentation
+    if "--json" in flags or invalid == "json-assignment":
+        assert json.loads(stdout)["error"]["code"] == "invalid_arguments"
+        assert not stderr
+
+
+def test_invalid_root_option_value_before_ddl_is_also_redacted(capsys: pytest.CaptureFixture[str]) -> None:
+    with pytest.raises(SystemExit):
+        main(["--json", "--unknown", "fictional_hidden_option", "import-postgres-ddl"])
+    stdout, stderr = capsys.readouterr()
+    assert "fictional_hidden_option" not in stdout + stderr
+    assert "invalid PostgreSQL DDL import arguments" in stdout
+
+
+def test_ddl_word_as_other_command_filename_preserves_other_parser_contract() -> None:
+    from test_data_agent.cli import build_parser
+
+    parser = build_parser(["profile-csv", "import-postgres-ddl"])
+    assert parser._fixed_error_message is None
+
+
+def test_english_russian_ddl_examples_and_fixed_warnings_match() -> None:
+    import re
+
+    sections = []
+    for path in (Path("docs/reference/cli.md"), Path("docs/ru/reference/cli.md")):
+        section = path.read_text().split("## import-postgres-ddl (", 1)[1]
+        for detail in ("decimal_generation_privacy_may_refuse", "DECIMAL(8,4)", "seed 0",
+                       "invalid PostgreSQL DDL import arguments"):
+            assert detail in section
+        sections.append(re.findall(r"```bash\n(.*?)```", section, flags=re.DOTALL))
+    assert sections[0] == sections[1] and len(sections[0]) == 2

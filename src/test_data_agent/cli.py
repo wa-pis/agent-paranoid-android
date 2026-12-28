@@ -272,6 +272,25 @@ def build_parser(argv: list[str] | None = None) -> HelpfulArgumentParser:
         add_common_runtime_options(command_parser)
     configure_completion_inventory(subparsers)
 
+    ddl_command = "import-postgres-ddl"
+    ddl_arguments = selected_command == ddl_command or (
+        selected_command not in subparsers.choices and ddl_command in option_arguments
+    )
+    if ddl_arguments:
+        # Invalid options may contain SQL fragments or credentials before the
+        # file workflow exists. Keep this policy scoped to the DDL consumer;
+        # a different command using that word as a filename keeps its contract.
+        ddl_json_errors = any(
+            _common_runtime_option(argument.partition("=")[0]) == "--json"
+            for argument in option_arguments
+        )
+        for scoped_parser in (parser, *subparsers.choices.values()):
+            scoped_parser._fixed_error_message = (
+                "invalid PostgreSQL DDL import arguments; "
+                "use 'test-data-agent import-postgres-ddl --help'"
+            )
+            scoped_parser.json_errors = ddl_json_errors
+
     return parser
 
 

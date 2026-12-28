@@ -213,6 +213,8 @@ def _map_tables(
     assumptions = ["unknown_semantics", "synthetic_null_ratio_zero", "datasetspec_scalar_coercion"]
     if kinds & {*_INTEGER_BITS, "numeric", "decimal", "real", "double"}:
         assumptions.append("synthetic_numeric_ranges")
+    if kinds & {"numeric", "decimal"}:
+        assumptions.append("decimal_generation_privacy_may_refuse")
     if "text" in kinds:
         assumptions.append("synthetic_text_length_1_32")
     if "boolean" in kinds:

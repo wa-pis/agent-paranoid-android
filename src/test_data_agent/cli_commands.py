@@ -158,6 +158,8 @@ def _run_ddl_import_command(args: argparse.Namespace) -> int:
                 f"{result.rows_per_entity} planned rows per table. Review the saved spec before generation."
             )
             print("Synthetic ranges and DatasetSpec scalar conversions are assumptions; see the saved specification.")
+            if "decimal_generation_privacy_may_refuse" in result.assumptions:
+                print("Candidate import does not guarantee generation: sampled DECIMAL values may be refused by final privacy checks.")
         return 0
     except DdlFileImportError:
         raise

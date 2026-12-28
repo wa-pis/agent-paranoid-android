@@ -32,8 +32,11 @@ class HelpfulArgumentParser(argparse.ArgumentParser):
     ) -> None:
         super().__init__(*args, **kwargs)
         self.json_errors = json_errors
+        self._fixed_error_message: str | None = None
 
     def error(self, message: str) -> Never:
+        if self._fixed_error_message is not None:
+            message = self._fixed_error_message
         if self.json_errors:
             write_cli_error_response(
                 code=CliErrorCode.INVALID_ARGUMENTS,

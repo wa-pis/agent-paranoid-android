@@ -5,12 +5,12 @@ index 1fab1f450..bbaa8fdf1 100644
 @@ -300,7 +300,7 @@ Public dataset-oriented commands:
    `query-execute`; only local controlling-TTY approval can issue a receipt)
  - `generate-from-csv`
- 
+
 -The complete 31-command inventory and compatibility aliases are recorded in
 +The complete 32-command inventory and compatibility aliases are recorded in
  [Application Boundaries](reference/application-boundaries.md#cli-surface) and
  `tests/fixtures/contracts/cli-parser-surface.json`.
- 
+
 @@ -573,3 +573,19 @@ auto-detection or MCP tool is added. Core models and generation/validation
  semantics remain unchanged. The command saves an unapproved candidate only;
  review and the existing separate generation workflow remain operator actions.
@@ -36,9 +36,9 @@ index 0cbbb5185..e9e37bac4 100644
 --- a/docs/reference/application-boundaries.md
 +++ b/docs/reference/application-boundaries.md
 @@ -150,9 +150,9 @@ general traversal.
- 
+
  ## CLI Surface
- 
+
 -`cli-parser-surface.json` tracks these 31 commands in this local checkout: the 30
 -commands listed below and the local unreleased `import-json-schema` consumer
 -described above. The published stable `1.8.2` package does not provide that
@@ -47,7 +47,7 @@ index 0cbbb5185..e9e37bac4 100644
 +`import-postgres-ddl` consumers described in their ownership sections. The published stable `1.8.2` package does not provide that
  additional command. The inventory includes transformation entrances added after
  the original 1.0 baseline:
- 
+
 @@ -526,3 +526,16 @@ progress and atomic publication; `io.scalable_validation` rechecks generated
  bundles without reusing database/source read budgets. Agent lifecycle services
  retain exact-fingerprint human approval and recovery authority. Legacy generation
@@ -66,10 +66,10 @@ index 0cbbb5185..e9e37bac4 100644
 +explicitly. It adds no package-root Python export or MCP/transform registration.
 +See the [local contract](cli.md#import-postgres-ddl-local-unreleased).
 diff --git a/docs/reference/cli.md b/docs/reference/cli.md
-index 4843ee2fd..67bb30517 100644
+index 4843ee2fd..2e7837048 100644
 --- a/docs/reference/cli.md
 +++ b/docs/reference/cli.md
-@@ -485,3 +485,81 @@ its shutdown handler, including transport failures. The module-level SDK object
+@@ -485,3 +485,91 @@ its shutdown handler, including transport failures. The module-level SDK object
  does not create sessions; custom embedding must explicitly inject and close its
  own session owner. See [MCP session operations](../how-to/mcp.md#configured-sql-sessions-16-rc)
  and [session settings](configuration.md#configured-sql-session-bounds-16-rc).
@@ -130,8 +130,15 @@ index 4843ee2fd..67bb30517 100644
 +fitting seed/count. This importer does not waive the veto. Candidate validation
 +uses existing DatasetSpec scalar coercion,
 +including numeric/boolean text, and rejects empty non-nullable strings. It is
-+not a PostgreSQL instance validator. Editing the spec or overriding the seed
-+requires a fresh review; integer range rules still reject overflowing keys.
++not a PostgreSQL instance validator. Import success does not certify later
++generation. DECIMAL candidates report `decimal_generation_privacy_may_refuse`:
++safe bounds alone do not prove every sampled interior value is safe. For example,
++`DECIMAL(8,4)`, seven rows and seed 0 can pass import yet fail the unconditional
++post-solve privacy check. The separate generation operation then refuses without
++publishing a bundle. Review and revise the candidate through the existing spec
++workflow; the importer never assigns `numeric_measure` or weakens that check.
++Editing the spec or overriding the seed requires a fresh review; integer range
++rules still reject overflowing keys.
 +
 +All unsupported constructs fail the complete request: comments, quoted or
 +schema-qualified identifiers, DEFAULT, SERIAL/identity, string literals,
@@ -147,12 +154,15 @@ index 4843ee2fd..67bb30517 100644
 +
 +`--json` returns the existing envelope with counts, fixed assumptions,
 +`review_required: true` and the explicitly selected artifact path. Human, JSON
-+and `--debug` errors use fixed reasons such as `unsupported_constraint`,
++and `--debug` errors, including invalid count/seed, unknown options and extra
++arguments before the file workflow starts, are value-free. Parser failures use
++`invalid PostgreSQL DDL import arguments` and the help command; workflow failures
++use fixed reasons such as `unsupported_constraint`,
 +`unsupported_type`, `key_domain` or `safety_conflict`, never SQL excerpts,
 +identifiers, literals or raw file exceptions. This local candidate adds no MCP
 +tool, package-root Python API, dataset approval or release publication.
 diff --git a/src/test_data_agent/cli.py b/src/test_data_agent/cli.py
-index cf7413310..9b9430019 100644
+index cf7413310..c90ddf5fe 100644
 --- a/src/test_data_agent/cli.py
 +++ b/src/test_data_agent/cli.py
 @@ -57,6 +57,7 @@ from test_data_agent.cli_parser import (
@@ -162,8 +172,34 @@ index cf7413310..9b9430019 100644
 +from test_data_agent.io._postgres_ddl_import import DdlFileImportError
  from test_data_agent.postgres_config import PostgresConfigurationError
  from test_data_agent.version import __version__
- 
-@@ -337,7 +338,7 @@ def main(argv: list[str] | None = None) -> int:
+
+@@ -271,6 +272,25 @@ def build_parser(argv: list[str] | None = None) -> HelpfulArgumentParser:
+         add_common_runtime_options(command_parser)
+     configure_completion_inventory(subparsers)
+
++    ddl_command = "import-postgres-ddl"
++    ddl_arguments = selected_command == ddl_command or (
++        selected_command not in subparsers.choices and ddl_command in option_arguments
++    )
++    if ddl_arguments:
++        # Invalid options may contain SQL fragments or credentials before the
++        # file workflow exists. Keep this policy scoped to the DDL consumer;
++        # a different command using that word as a filename keeps its contract.
++        ddl_json_errors = any(
++            _common_runtime_option(argument.partition("=")[0]) == "--json"
++            for argument in option_arguments
++        )
++        for scoped_parser in (parser, *subparsers.choices.values()):
++            scoped_parser._fixed_error_message = (
++                "invalid PostgreSQL DDL import arguments; "
++                "use 'test-data-agent import-postgres-ddl --help'"
++            )
++            scoped_parser.json_errors = ddl_json_errors
++
+     return parser
+
+
+@@ -337,7 +357,7 @@ def main(argv: list[str] | None = None) -> int:
          if args.json_output and args.command not in _NATIVE_JSON_COMMANDS:
              return run_json_command(args)
          return run_command(args)
@@ -172,33 +208,33 @@ index cf7413310..9b9430019 100644
          return report_cli_error(
              args, code=CliErrorCode(exc.code), message=str(exc),
              exit_code={"io_failure": 74, "cancelled": 130, "internal_error": 70}.get(exc.code, 2),
-@@ -414,7 +415,7 @@ def main(argv: list[str] | None = None) -> int:
+@@ -414,7 +434,7 @@ def main(argv: list[str] | None = None) -> int:
          )
- 
- 
+
+
 -_NATIVE_JSON_COMMANDS = {"estimate-capacity", "import-json-schema",
 +_NATIVE_JSON_COMMANDS = {"estimate-capacity", "import-json-schema", "import-postgres-ddl",
      "agent-plan",
      "agent-approve",
      "agent-recover",
 diff --git a/src/test_data_agent/cli_commands.py b/src/test_data_agent/cli_commands.py
-index 4d5063af0..d9f02a47d 100644
+index 4d5063af0..711c1d035 100644
 --- a/src/test_data_agent/cli_commands.py
 +++ b/src/test_data_agent/cli_commands.py
 @@ -73,6 +73,9 @@ def run_dataset_command(
  ) -> int | None:
      """Run one dataset command, or return ``None`` when it is not dataset-owned."""
- 
+
 +    if args.command == "import-postgres-ddl":
 +        return _run_ddl_import_command(args)
 +
      if args.command == "import-json-schema":
          return _run_json_schema_import_command(args)
- 
-@@ -137,6 +140,36 @@ def run_dataset_command(
+
+@@ -137,6 +140,38 @@ def run_dataset_command(
      return None
- 
- 
+
+
 +def _run_ddl_import_command(args: argparse.Namespace) -> int:
 +    from test_data_agent.io._postgres_ddl_import import DdlFileImportError, import_postgres_ddl_file
 +
@@ -217,6 +253,8 @@ index 4d5063af0..d9f02a47d 100644
 +                f"{result.rows_per_entity} planned rows per table. Review the saved spec before generation."
 +            )
 +            print("Synthetic ranges and DatasetSpec scalar conversions are assumptions; see the saved specification.")
++            if "decimal_generation_privacy_may_refuse" in result.assumptions:
++                print("Candidate import does not guarantee generation: sampled DECIMAL values may be refused by final privacy checks.")
 +        return 0
 +    except DdlFileImportError:
 +        raise
@@ -233,13 +271,25 @@ index 4d5063af0..d9f02a47d 100644
      from test_data_agent.io._json_schema_import import (
          JsonSchemaFileImportError, import_json_schema_file,
 diff --git a/src/test_data_agent/cli_parser.py b/src/test_data_agent/cli_parser.py
-index 4ebc6c9e5..ba7a247ea 100644
+index 4ebc6c9e5..f99e4d686 100644
 --- a/src/test_data_agent/cli_parser.py
 +++ b/src/test_data_agent/cli_parser.py
-@@ -340,6 +340,22 @@ def register_dataset_commands(
+@@ -32,8 +32,11 @@ class HelpfulArgumentParser(argparse.ArgumentParser):
+     ) -> None:
+         super().__init__(*args, **kwargs)
+         self.json_errors = json_errors
++        self._fixed_error_message: str | None = None
+
+     def error(self, message: str) -> Never:
++        if self._fixed_error_message is not None:
++            message = self._fixed_error_message
+         if self.json_errors:
+             write_cli_error_response(
+                 code=CliErrorCode.INVALID_ARGUMENTS,
+@@ -340,6 +343,22 @@ def register_dataset_commands(
          help="Keep import failures sanitized; raw input tracebacks are suppressed.",
      )
- 
+
 +    ddl_import_parser = subparsers.add_parser(
 +        "import-postgres-ddl",
 +        help="Save a reviewable DatasetSpec from bounded local PostgreSQL DDL.",
