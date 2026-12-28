@@ -498,6 +498,7 @@ def test_completed_openspec_changes_are_archived_and_baselined() -> None:
         "port-local-improvements-1-7-1",
         "project-evidence-and-onboarding",
         "repair-relational-onboarding",
+        "seed-aware-identifier-forecast",
     } == active
 
     # Merged development has a baseline; package acceptance remains separate.

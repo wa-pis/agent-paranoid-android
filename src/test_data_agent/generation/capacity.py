@@ -35,7 +35,7 @@ class EntityCapacity(BaseModel):
 
 class CapacityEstimate(BaseModel):
     schema_version: Literal["1"] = "1"
-    estimator_version: Literal["1"] = "1"
+    estimator_version: Literal["1", "2"] = "2"
     spec_sha256: str
     output_format: str
     method: Literal["metadata", "synthetic_calibration"] = "metadata"
@@ -63,14 +63,35 @@ def total(ranges: list[EstimateRange]) -> EstimateRange:
                             for key in ("low", "expected", "high")})
 
 
-def field_width(field: FieldSpec, rows: int) -> tuple[float, float]:
+def _identifier_width(field: FieldSpec, rows: int, seed: int, domain: int, domains: int) -> float:
+    """Mean decimal width of the finite arithmetic progression; no row allocation."""
+    pool = min(rows, field.distribution.get("pool_size") or rows)
+
+    def digits(count: int) -> int:
+        if not count:
+            return 0
+        first = seed * 1_000_000 * domains + domain + 1
+        last = first + (count - 1) * domains
+        total_digits = count
+        boundary = 10
+        while boundary <= last:
+            # Number of ordinals whose value is at least this digit boundary.
+            below = max(0, min(count, (boundary - first + domains - 1) // domains))
+            total_digits += count - below
+            boundary *= 10
+        return total_digits
+
+    width = ((rows // pool) * digits(pool) + digits(rows % pool)) / rows if rows else 0.
+    return width + (0 if field.data_type == FieldType.INTEGER else len("synthetic_"))
+
+
+def field_width(field: FieldSpec, rows: int, *, identifier_width: float | None = None) -> tuple[float, float]:
     """Expected text and typed logical payload bytes; never returns field values."""
     kind = field.data_type
     distribution = field.distribution
     non_null = 1-field.null_ratio if field.nullable else 1.
     if field.is_identifier:
-        # Seed range is unknown here; include room for signed 64-bit seed expansion.
-        text = 24. if kind == FieldType.INTEGER else 34.
+        text = identifier_width if identifier_width is not None else (24. if kind == FieldType.INTEGER else 34.)
         logical = 8. if kind == FieldType.INTEGER else text
     elif kind == FieldType.BOOLEAN:
         text, logical = 4.5, 1.
@@ -109,6 +130,8 @@ def estimate_capacity(spec: DatasetSpec, *, database: Literal["logical", "postgr
     multiplier = (spec.generation_settings.load_multiplier
                   if spec.generation_settings.mode == "load_test" else 1)
     identifier_domains = max(1, sum(field.is_identifier for entity in spec.entities for field in entity.fields))
+    domains = {key: index for index, key in enumerate(sorted(
+        (entity.name, field.name) for entity in spec.entities for field in entity.fields if field.is_identifier))}
     reference_rows: dict[tuple[str, str], int] = {}
     policy = spec.generation_settings.execution_policy
     if policy is not None and policy.engine == 'scalable-relational-v1':
@@ -119,7 +142,11 @@ def estimate_capacity(spec: DatasetSpec, *, database: Literal["logical", "postgr
     for entity in spec.entities:
         rows = entity.row_count*multiplier
         widths = [field_width(field.model_copy(update={'is_identifier': True})
-            if (entity.name, field.name) in reference_rows else field, rows) for field in entity.fields]
+            if (entity.name, field.name) in reference_rows else field, rows,
+            identifier_width=(_identifier_width(field, rows, spec.generation_settings.seed or 0,
+                domains[(entity.name, field.name)], identifier_domains)
+                if field.is_identifier and rows and (entity.name, field.name) not in reference_rows else None))
+            for field in entity.fields]
         logical = sum(item[1] for item in widths)
         text = sum(item[0] for item in widths)
         headers = sum(len(field.name.encode("utf-8"))+1 for field in entity.fields)+2
@@ -157,6 +184,7 @@ def estimate_capacity(spec: DatasetSpec, *, database: Literal["logical", "postgr
         "Database logical payload uses int64/float64, boolean, date/timestamp, decimal and UTF-8 values.",
         "Database excludes indexes, WAL, replicas, backups and auxiliary storage.",
         "Metadata forecasts have low confidence; use representative synthetic calibration for files/time.",
+        "Identifier widths use the effective spec seed (default 0), finite ordinals and pools; relationship repairs and computed targets can change widths.",
         "Temporary disk and process memory are governed by execution policy, not predicted by file size.",
         "Duration covers standalone source-free bundle generation; attached-source profiling/reuse scans and human review add uncalibrated time.",
     ]

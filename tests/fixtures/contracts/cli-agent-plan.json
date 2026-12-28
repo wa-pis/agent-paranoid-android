@@ -57,6 +57,7 @@
         "Database logical payload uses int64/float64, boolean, date/timestamp, decimal and UTF-8 values.",
         "Database excludes indexes, WAL, replicas, backups and auxiliary storage.",
         "Metadata forecasts have low confidence; use representative synthetic calibration for files/time.",
+        "Identifier widths use the effective spec seed (default 0), finite ordinals and pools; relationship repairs and computed targets can change widths.",
         "Temporary disk and process memory are governed by execution policy, not predicted by file size.",
         "Duration covers standalone source-free bundle generation; attached-source profiling/reuse scans and human review add uncalibrated time."
       ],
@@ -77,9 +78,9 @@
           "cells": 9,
           "entity": "orders",
           "file_bytes": {
-            "expected": 431.75,
-            "high": 863.5,
-            "low": 215.875
+            "expected": 383.75,
+            "high": 767.5,
+            "low": 191.875
           },
           "logical_database_bytes": {
             "expected": 183.75,
@@ -90,11 +91,11 @@
           "rows": 3
         }
       ],
-      "estimator_version": "1",
+      "estimator_version": "2",
       "file_bytes": {
-        "expected": 431.75,
-        "high": 863.5,
-        "low": 215.875
+        "expected": 383.75,
+        "high": 767.5,
+        "low": 191.875
       },
       "logical_database_bytes": {
         "expected": 183.75,

@@ -14,6 +14,13 @@ All notable changes to this project are documented here.
   See the
   [CLI reference](docs/reference/cli.md#import-json-schema-local-unreleased).
 
+### Changed
+
+- Storage forecasts use the effective seed, identifier domain and pool to
+  estimate identifier widths. Estimator revision 2 retains revision-1 report
+  readability, invalidates older calibration caches and keeps low-confidence
+  intervals and execution limits unchanged.
+
 ### Fixed
 
 - Repair the fictional e-commerce walkthrough with exact DECIMAL money,
