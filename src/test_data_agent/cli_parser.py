@@ -340,6 +340,22 @@ def register_dataset_commands(
         help="Keep import failures sanitized; raw input tracebacks are suppressed.",
     )
 
+    ddl_import_parser = subparsers.add_parser(
+        "import-postgres-ddl",
+        help="Save a reviewable DatasetSpec from bounded local PostgreSQL DDL.",
+        description=(
+            "Parse a restricted local CREATE TABLE subset without executing SQL. "
+            "Writes a new JSON spec only; review it before generating rows. "
+            "Nullable columns and independent UNIQUE/composite keys are refused."
+        ),
+        formatter_class=PublicHelpFormatter,
+    )
+    ddl_import_parser.add_argument("input", type=Path, help="Local UTF-8 PostgreSQL DDL file (64 KiB maximum).")
+    ddl_import_parser.add_argument("--count", type=positive_int, required=True, help="Planned synthetic row count per table.")
+    ddl_import_parser.add_argument("--seed", type=non_negative_int, required=True, help="Explicit deterministic generation seed.")
+    ddl_import_parser.add_argument("--output", "-o", type=Path, required=True, help="New DatasetSpec .json file; existing files are refused.")
+    ddl_import_parser.add_argument("--debug", action="store_true", help="Keep DDL failures sanitized; raw input tracebacks are suppressed.")
+
     infer_spec_parser = subparsers.add_parser(
         "infer-spec",
         help="Infer a reusable DatasetSpec YAML from a safe profile.",

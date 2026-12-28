@@ -73,6 +73,9 @@ def run_dataset_command(
 ) -> int | None:
     """Run one dataset command, or return ``None`` when it is not dataset-owned."""
 
+    if args.command == "import-postgres-ddl":
+        return _run_ddl_import_command(args)
+
     if args.command == "import-json-schema":
         return _run_json_schema_import_command(args)
 
@@ -135,6 +138,36 @@ def run_dataset_command(
         return generate_dataset_from_example_command(args)
 
     return None
+
+
+def _run_ddl_import_command(args: argparse.Namespace) -> int:
+    from test_data_agent.io._postgres_ddl_import import DdlFileImportError, import_postgres_ddl_file
+
+    failure = "internal_error"
+    try:
+        result = import_postgres_ddl_file(args.input, args.output, row_count=args.count, seed=args.seed)
+        if getattr(args, "json_output", False):
+            response = CliSuccessResponse(
+                command="test-data-agent import-postgres-ddl", exit_code=0,
+                status="succeeded", artifacts=[str(args.output.expanduser())], result=result.as_dict(),
+            )
+            print(response.model_dump_json(indent=2))
+        else:
+            print(
+                f"Saved candidate specification: {result.entity_count} tables, {result.field_count} fields, "
+                f"{result.rows_per_entity} planned rows per table. Review the saved spec before generation."
+            )
+            print("Synthetic ranges and DatasetSpec scalar conversions are assumptions; see the saved specification.")
+        return 0
+    except DdlFileImportError:
+        raise
+    except OSError:
+        failure = "io_failure"
+    except KeyboardInterrupt:
+        failure = "cancelled"
+    except Exception:
+        pass
+    raise DdlFileImportError(failure)
 
 
 def _run_json_schema_import_command(args: argparse.Namespace) -> int:

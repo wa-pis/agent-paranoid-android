@@ -1,0 +1,273 @@
+diff --git a/docs/implementation_map.md b/docs/implementation_map.md
+index 1fab1f450..bbaa8fdf1 100644
+--- a/docs/implementation_map.md
++++ b/docs/implementation_map.md
+@@ -300,7 +300,7 @@ Public dataset-oriented commands:
+   `query-execute`; only local controlling-TTY approval can issue a receipt)
+ - `generate-from-csv`
+ 
+-The complete 31-command inventory and compatibility aliases are recorded in
++The complete 32-command inventory and compatibility aliases are recorded in
+ [Application Boundaries](reference/application-boundaries.md#cli-surface) and
+ `tests/fixtures/contracts/cli-parser-surface.json`.
+ 
+@@ -573,3 +573,19 @@ auto-detection or MCP tool is added. Core models and generation/validation
+ semantics remain unchanged. The command saves an unapproved candidate only;
+ review and the existing separate generation workflow remain operator actions.
+ See the [local CLI contract](reference/cli.md#import-json-schema-local-unreleased).
++
++## PostgreSQL DDL Import Candidate (Local, Unreleased)
++
++`adapters/_postgres_ddl_parse.py` owns a bounded nonrecursive token grammar for
++local CREATE TABLE metadata. `adapters/_postgres_ddl.py` maps admitted tables,
++integer PK/FK and inclusive numeric checks through existing DatasetSpec models,
++field rules, shared safety checks and the original GenerationBudget. Neither
++owner executes SQL, opens files/connections, calls providers or generates rows.
++
++`io/_postgres_ddl_import.py` reuses `_json_schema_import._capture_schema` for
++stable bounded regular-file capture, then saves a fresh review-only JSON spec
++through the existing no-overwrite artifact writer. CLI parsing and dispatch
++stay in `cli_parser.py`/`cli_commands.py`; safe errors include debug handling.
++There is no package-root Python export, MCP tool or new transformation surface.
++Unsupported constraints are refused. See the
++[local unreleased contract](reference/cli.md#import-postgres-ddl-local-unreleased).
+diff --git a/docs/reference/application-boundaries.md b/docs/reference/application-boundaries.md
+index 0cbbb5185..e9e37bac4 100644
+--- a/docs/reference/application-boundaries.md
++++ b/docs/reference/application-boundaries.md
+@@ -150,9 +150,9 @@ general traversal.
+ 
+ ## CLI Surface
+ 
+-`cli-parser-surface.json` tracks these 31 commands in this local checkout: the 30
+-commands listed below and the local unreleased `import-json-schema` consumer
+-described above. The published stable `1.8.2` package does not provide that
++`cli-parser-surface.json` tracks these 32 commands in this local checkout: the 30
++commands listed below and local unreleased `import-json-schema` and
++`import-postgres-ddl` consumers described in their ownership sections. The published stable `1.8.2` package does not provide that
+ additional command. The inventory includes transformation entrances added after
+ the original 1.0 baseline:
+ 
+@@ -526,3 +526,16 @@ progress and atomic publication; `io.scalable_validation` rechecks generated
+ bundles without reusing database/source read budgets. Agent lifecycle services
+ retain exact-fingerprint human approval and recovery authority. Legacy generation
+ and its seeded output remain the default. See [capacity usage](../how-to/dataset-capacity.md).
++
++## PostgreSQL DDL Import Ownership (Local, Unreleased)
++
++`import-postgres-ddl` delegates from CLI parsing/dispatch to the private
++`io/_postgres_ddl_import.py` workflow. Stable bounded capture reuses the existing
++metadata importer capture owner; candidate publication uses the existing
++atomic no-overwrite spec writer. One original budget spans those operations.
++The pure `adapters/_postgres_ddl_parse.py` grammar and `_postgres_ddl.py` mapper
++have no database, SQL execution, file publication, provider or generation
++capability. Existing typed models, rules and safety retain policy ownership.
++The command saves an unapproved recipe only; unsupported constraints fail
++explicitly. It adds no package-root Python export or MCP/transform registration.
++See the [local contract](cli.md#import-postgres-ddl-local-unreleased).
+diff --git a/docs/reference/cli.md b/docs/reference/cli.md
+index 4843ee2fd..67bb30517 100644
+--- a/docs/reference/cli.md
++++ b/docs/reference/cli.md
+@@ -485,3 +485,81 @@ its shutdown handler, including transport failures. The module-level SDK object
+ does not create sessions; custom embedding must explicitly inject and close its
+ own session owner. See [MCP session operations](../how-to/mcp.md#configured-sql-sessions-16-rc)
+ and [session settings](configuration.md#configured-sql-session-bounds-16-rc).
++
++## import-postgres-ddl (Local, Unreleased)
++
++This development checkout provides a bounded local PostgreSQL DDL importer for
++reviewable generation recipes. Published stable `1.8.2` does not provide it.
++It parses metadata only: no SQL execution, database connection, network access,
++provider call or generated rows. It requires a local regular UTF-8 input file,
++an explicit count per table and seed, and a fresh `.json` destination. Symlinks,
++input aliases and overwriting existing files are refused.
++
++From a source checkout, using the entirely fictional example:
++
++```bash
++mkdir -p out/ddl-review
++test-data-agent import-postgres-ddl examples/postgres_ddl/schema.sql \
++  --count 20 --seed 7 --output out/ddl-review/candidate.json
++```
++
++Review the saved candidate's field types, relationships, embedded field rules,
++synthetic ranges and seed. After that review, generate and independently reload
++and validate the saved bundle through the existing commands:
++
++```bash
++test-data-agent generate out/ddl-review/candidate.json \
++  --seed 7 --format csv --output out/ddl-review/generated
++test-data-agent validate out/ddl-review/candidate.json out/ddl-review/generated \
++  --output out/ddl-review/revalidation.json
++```
++
++The supported subset is deliberately explicit:
++
++| Declaration | Mapping and restrictions |
++| --- | --- |
++| `CREATE TABLE` | Unqualified, unquoted ASCII identifiers, folded to lowercase; one or more semicolon-terminated statements. Reserved keywords cannot be identifiers. |
++| `SMALLINT`, `INTEGER`/`INT`, `BIGINT` | Existing integer fields with bounded synthetic numeric ranges and embedded field rules. |
++| `REAL`, `DOUBLE PRECISION` | Existing approximate FLOAT fields; generated values use the existing six-decimal rounding. |
++| `DECIMAL(p,s)`, `NUMERIC(p,s)` | Exact DECIMAL, precision 1–38, scale 0–precision, with bounded base-ten ranges. Both arguments are required. |
++| `VARCHAR(n)`, `TEXT` | Plain synthetic strings; VARCHAR length 1–256, TEXT synthetic length 1–32. Generation and validation require nonempty strings. |
++| `BOOLEAN` | Synthetic true ratio 0.5. |
++| `DATE`, `TIMESTAMP [WITHOUT TIME ZONE]` | Synthetic 2020-01-01 through 2025-01-01 ranges; no timezone inference. |
++| `NOT NULL` | Required on every non-key column. Primary keys imply NOT NULL. Nullable declarations are refused. |
++| `PRIMARY KEY`, `FOREIGN KEY`/`REFERENCES` | Single integer columns; FK types must match and reference declared PKs. Forward references work; cycles, self-reference and shared PK/FK columns are refused. Seed/count/domain admission ensures generated identifiers fit the declared integer type. |
++| `UNIQUE` | Only the redundant declaration on the same primary-key column; independent UNIQUE and composite keys are refused because DatasetSpec has no equivalent constraint. |
++| `CHECK` | Numeric `field >= number`, `field <= number` or `field = number`, optionally joined by AND in one parenthesis pair. Magnitude at most 1,000,000; integer endpoints must be integral, DECIMAL endpoints fit the declared scale, FLOAT endpoints have at most six effective fractional digits. Checks on key columns are refused. |
++| `CONSTRAINT name` | Optional constraint labels are validated, then omitted; their admitted assertions remain executable. |
++
++Default generation ranges are synthetic subdomains of the admitted numeric
++constraints, usually 0–1,000 or the nearest bounded interval satisfying a CHECK.
++Embedded field rules retain the selected subdomain; DECIMAL keeps exact shape.
++This deliberately narrows the generated domain and does not infer a source
++distribution. Existing literal/privacy checks may reject a name or bound even
++when it is valid SQL. No sensitive field is declassified and no `numeric_measure`
++is inferred. In particular, the native INTEGER/INT key bounds currently trigger
++that shared safety veto; use the documented BIGINT example or SMALLINT with a
++fitting seed/count. This importer does not waive the veto. Candidate validation
++uses existing DatasetSpec scalar coercion,
++including numeric/boolean text, and rejects empty non-nullable strings. It is
++not a PostgreSQL instance validator. Editing the spec or overriding the seed
++requires a fresh review; integer range rules still reject overflowing keys.
++
++All unsupported constructs fail the complete request: comments, quoted or
++schema-qualified identifiers, DEFAULT, SERIAL/identity, string literals,
++independent UNIQUE/composite keys, nullable columns, expressions/functions,
++strict inequalities, OR, cascading/deferrable references, indexes and other SQL
++statements. No constraint is silently discarded.
++
++Admission ceilings are 64 KiB, 8,192 tokens, 16 tables, 128 columns total,
++63-character names, 64-character numeric tokens and 256 comparisons. The fixed
++grammar admits at most four nested parenthesis levels and cannot recurse over
++arbitrary expressions. Stricter inherited byte/cell/column/name limits and one
++original cooperative deadline apply through atomic publication.
++
++`--json` returns the existing envelope with counts, fixed assumptions,
++`review_required: true` and the explicitly selected artifact path. Human, JSON
++and `--debug` errors use fixed reasons such as `unsupported_constraint`,
++`unsupported_type`, `key_domain` or `safety_conflict`, never SQL excerpts,
++identifiers, literals or raw file exceptions. This local candidate adds no MCP
++tool, package-root Python API, dataset approval or release publication.
+diff --git a/src/test_data_agent/cli.py b/src/test_data_agent/cli.py
+index cf7413310..9b9430019 100644
+--- a/src/test_data_agent/cli.py
++++ b/src/test_data_agent/cli.py
+@@ -57,6 +57,7 @@ from test_data_agent.cli_parser import (
+ from test_data_agent.cli_presenter import friendly_error, report_cli_error
+ from test_data_agent.core.dataset import DatasetSpec
+ from test_data_agent.io._json_schema_import import JsonSchemaFileImportError
++from test_data_agent.io._postgres_ddl_import import DdlFileImportError
+ from test_data_agent.postgres_config import PostgresConfigurationError
+ from test_data_agent.version import __version__
+ 
+@@ -337,7 +338,7 @@ def main(argv: list[str] | None = None) -> int:
+         if args.json_output and args.command not in _NATIVE_JSON_COMMANDS:
+             return run_json_command(args)
+         return run_command(args)
+-    except JsonSchemaFileImportError as exc:
++    except (JsonSchemaFileImportError, DdlFileImportError) as exc:
+         return report_cli_error(
+             args, code=CliErrorCode(exc.code), message=str(exc),
+             exit_code={"io_failure": 74, "cancelled": 130, "internal_error": 70}.get(exc.code, 2),
+@@ -414,7 +415,7 @@ def main(argv: list[str] | None = None) -> int:
+         )
+ 
+ 
+-_NATIVE_JSON_COMMANDS = {"estimate-capacity", "import-json-schema",
++_NATIVE_JSON_COMMANDS = {"estimate-capacity", "import-json-schema", "import-postgres-ddl",
+     "agent-plan",
+     "agent-approve",
+     "agent-recover",
+diff --git a/src/test_data_agent/cli_commands.py b/src/test_data_agent/cli_commands.py
+index 4d5063af0..d9f02a47d 100644
+--- a/src/test_data_agent/cli_commands.py
++++ b/src/test_data_agent/cli_commands.py
+@@ -73,6 +73,9 @@ def run_dataset_command(
+ ) -> int | None:
+     """Run one dataset command, or return ``None`` when it is not dataset-owned."""
+ 
++    if args.command == "import-postgres-ddl":
++        return _run_ddl_import_command(args)
++
+     if args.command == "import-json-schema":
+         return _run_json_schema_import_command(args)
+ 
+@@ -137,6 +140,36 @@ def run_dataset_command(
+     return None
+ 
+ 
++def _run_ddl_import_command(args: argparse.Namespace) -> int:
++    from test_data_agent.io._postgres_ddl_import import DdlFileImportError, import_postgres_ddl_file
++
++    failure = "internal_error"
++    try:
++        result = import_postgres_ddl_file(args.input, args.output, row_count=args.count, seed=args.seed)
++        if getattr(args, "json_output", False):
++            response = CliSuccessResponse(
++                command="test-data-agent import-postgres-ddl", exit_code=0,
++                status="succeeded", artifacts=[str(args.output.expanduser())], result=result.as_dict(),
++            )
++            print(response.model_dump_json(indent=2))
++        else:
++            print(
++                f"Saved candidate specification: {result.entity_count} tables, {result.field_count} fields, "
++                f"{result.rows_per_entity} planned rows per table. Review the saved spec before generation."
++            )
++            print("Synthetic ranges and DatasetSpec scalar conversions are assumptions; see the saved specification.")
++        return 0
++    except DdlFileImportError:
++        raise
++    except OSError:
++        failure = "io_failure"
++    except KeyboardInterrupt:
++        failure = "cancelled"
++    except Exception:
++        pass
++    raise DdlFileImportError(failure)
++
++
+ def _run_json_schema_import_command(args: argparse.Namespace) -> int:
+     from test_data_agent.io._json_schema_import import (
+         JsonSchemaFileImportError, import_json_schema_file,
+diff --git a/src/test_data_agent/cli_parser.py b/src/test_data_agent/cli_parser.py
+index 4ebc6c9e5..ba7a247ea 100644
+--- a/src/test_data_agent/cli_parser.py
++++ b/src/test_data_agent/cli_parser.py
+@@ -340,6 +340,22 @@ def register_dataset_commands(
+         help="Keep import failures sanitized; raw input tracebacks are suppressed.",
+     )
+ 
++    ddl_import_parser = subparsers.add_parser(
++        "import-postgres-ddl",
++        help="Save a reviewable DatasetSpec from bounded local PostgreSQL DDL.",
++        description=(
++            "Parse a restricted local CREATE TABLE subset without executing SQL. "
++            "Writes a new JSON spec only; review it before generating rows. "
++            "Nullable columns and independent UNIQUE/composite keys are refused."
++        ),
++        formatter_class=PublicHelpFormatter,
++    )
++    ddl_import_parser.add_argument("input", type=Path, help="Local UTF-8 PostgreSQL DDL file (64 KiB maximum).")
++    ddl_import_parser.add_argument("--count", type=positive_int, required=True, help="Planned synthetic row count per table.")
++    ddl_import_parser.add_argument("--seed", type=non_negative_int, required=True, help="Explicit deterministic generation seed.")
++    ddl_import_parser.add_argument("--output", "-o", type=Path, required=True, help="New DatasetSpec .json file; existing files are refused.")
++    ddl_import_parser.add_argument("--debug", action="store_true", help="Keep DDL failures sanitized; raw input tracebacks are suppressed.")
++
+     infer_spec_parser = subparsers.add_parser(
+         "infer-spec",
+         help="Infer a reusable DatasetSpec YAML from a safe profile.",
+diff --git a/tests/fixtures/contracts/cli-parser-surface.json b/tests/fixtures/contracts/cli-parser-surface.json
+index 3951b5910..5cd34b6b5 100644
+--- a/tests/fixtures/contracts/cli-parser-surface.json
++++ b/tests/fixtures/contracts/cli-parser-surface.json
+@@ -22,6 +22,7 @@
+     "profile-example",
+     "discover-relationships",
+     "import-json-schema",
++    "import-postgres-ddl",
+     "infer-spec",
+     "profile-csv",
+     "profile-parquet",

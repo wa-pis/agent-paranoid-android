@@ -485,3 +485,81 @@ its shutdown handler, including transport failures. The module-level SDK object
 does not create sessions; custom embedding must explicitly inject and close its
 own session owner. See [MCP session operations](../how-to/mcp.md#configured-sql-sessions-16-rc)
 and [session settings](configuration.md#configured-sql-session-bounds-16-rc).
+
+## import-postgres-ddl (Local, Unreleased)
+
+This development checkout provides a bounded local PostgreSQL DDL importer for
+reviewable generation recipes. Published stable `1.8.2` does not provide it.
+It parses metadata only: no SQL execution, database connection, network access,
+provider call or generated rows. It requires a local regular UTF-8 input file,
+an explicit count per table and seed, and a fresh `.json` destination. Symlinks,
+input aliases and overwriting existing files are refused.
+
+From a source checkout, using the entirely fictional example:
+
+```bash
+mkdir -p out/ddl-review
+test-data-agent import-postgres-ddl examples/postgres_ddl/schema.sql \
+  --count 20 --seed 7 --output out/ddl-review/candidate.json
+```
+
+Review the saved candidate's field types, relationships, embedded field rules,
+synthetic ranges and seed. After that review, generate and independently reload
+and validate the saved bundle through the existing commands:
+
+```bash
+test-data-agent generate out/ddl-review/candidate.json \
+  --seed 7 --format csv --output out/ddl-review/generated
+test-data-agent validate out/ddl-review/candidate.json out/ddl-review/generated \
+  --output out/ddl-review/revalidation.json
+```
+
+The supported subset is deliberately explicit:
+
+| Declaration | Mapping and restrictions |
+| --- | --- |
+| `CREATE TABLE` | Unqualified, unquoted ASCII identifiers, folded to lowercase; one or more semicolon-terminated statements. Reserved keywords cannot be identifiers. |
+| `SMALLINT`, `INTEGER`/`INT`, `BIGINT` | Existing integer fields with bounded synthetic numeric ranges and embedded field rules. |
+| `REAL`, `DOUBLE PRECISION` | Existing approximate FLOAT fields; generated values use the existing six-decimal rounding. |
+| `DECIMAL(p,s)`, `NUMERIC(p,s)` | Exact DECIMAL, precision 1–38, scale 0–precision, with bounded base-ten ranges. Both arguments are required. |
+| `VARCHAR(n)`, `TEXT` | Plain synthetic strings; VARCHAR length 1–256, TEXT synthetic length 1–32. Generation and validation require nonempty strings. |
+| `BOOLEAN` | Synthetic true ratio 0.5. |
+| `DATE`, `TIMESTAMP [WITHOUT TIME ZONE]` | Synthetic 2020-01-01 through 2025-01-01 ranges; no timezone inference. |
+| `NOT NULL` | Required on every non-key column. Primary keys imply NOT NULL. Nullable declarations are refused. |
+| `PRIMARY KEY`, `FOREIGN KEY`/`REFERENCES` | Single integer columns; FK types must match and reference declared PKs. Forward references work; cycles, self-reference and shared PK/FK columns are refused. Seed/count/domain admission ensures generated identifiers fit the declared integer type. |
+| `UNIQUE` | Only the redundant declaration on the same primary-key column; independent UNIQUE and composite keys are refused because DatasetSpec has no equivalent constraint. |
+| `CHECK` | Numeric `field >= number`, `field <= number` or `field = number`, optionally joined by AND in one parenthesis pair. Magnitude at most 1,000,000; integer endpoints must be integral, DECIMAL endpoints fit the declared scale, FLOAT endpoints have at most six effective fractional digits. Checks on key columns are refused. |
+| `CONSTRAINT name` | Optional constraint labels are validated, then omitted; their admitted assertions remain executable. |
+
+Default generation ranges are synthetic subdomains of the admitted numeric
+constraints, usually 0–1,000 or the nearest bounded interval satisfying a CHECK.
+Embedded field rules retain the selected subdomain; DECIMAL keeps exact shape.
+This deliberately narrows the generated domain and does not infer a source
+distribution. Existing literal/privacy checks may reject a name or bound even
+when it is valid SQL. No sensitive field is declassified and no `numeric_measure`
+is inferred. In particular, the native INTEGER/INT key bounds currently trigger
+that shared safety veto; use the documented BIGINT example or SMALLINT with a
+fitting seed/count. This importer does not waive the veto. Candidate validation
+uses existing DatasetSpec scalar coercion,
+including numeric/boolean text, and rejects empty non-nullable strings. It is
+not a PostgreSQL instance validator. Editing the spec or overriding the seed
+requires a fresh review; integer range rules still reject overflowing keys.
+
+All unsupported constructs fail the complete request: comments, quoted or
+schema-qualified identifiers, DEFAULT, SERIAL/identity, string literals,
+independent UNIQUE/composite keys, nullable columns, expressions/functions,
+strict inequalities, OR, cascading/deferrable references, indexes and other SQL
+statements. No constraint is silently discarded.
+
+Admission ceilings are 64 KiB, 8,192 tokens, 16 tables, 128 columns total,
+63-character names, 64-character numeric tokens and 256 comparisons. The fixed
+grammar admits at most four nested parenthesis levels and cannot recurse over
+arbitrary expressions. Stricter inherited byte/cell/column/name limits and one
+original cooperative deadline apply through atomic publication.
+
+`--json` returns the existing envelope with counts, fixed assumptions,
+`review_required: true` and the explicitly selected artifact path. Human, JSON
+and `--debug` errors use fixed reasons such as `unsupported_constraint`,
+`unsupported_type`, `key_domain` or `safety_conflict`, never SQL excerpts,
+identifiers, literals or raw file exceptions. This local candidate adds no MCP
+tool, package-root Python API, dataset approval or release publication.

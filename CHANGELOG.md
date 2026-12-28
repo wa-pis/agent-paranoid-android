@@ -6,6 +6,13 @@ All notable changes to this project are documented here.
 
 ### Added
 
+- Add local `import-postgres-ddl` to save a reviewable multi-table DatasetSpec
+  from a bounded PostgreSQL CREATE TABLE subset without executing SQL or
+  connecting to a database. Supports non-null scalars, integer PK/FK and simple
+  numeric CHECK constraints; unsupported constraints fail explicitly. Generation
+  remains a separate reviewed step. See the
+  [unreleased CLI contract](docs/reference/cli.md#import-postgres-ddl-local-unreleased).
+
 - Add `import-json-schema` to save a reviewable DatasetSpec from a bounded,
   flat JSON Schema 2020-12 object with required, non-nullable boolean, integer
   and string fields. The command requires explicit entity, count, seed and
