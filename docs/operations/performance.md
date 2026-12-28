@@ -250,3 +250,13 @@ fields in the historical reports above or measure CSV-only/per-table forecast
 error. A new forecast/actual comparison still needs its own bounded experiment;
 no new benchmark measurement, calibration, supported capacity or forecast
 coverage is established by this harness change.
+
+## 1.9.0 Preparation: Fresh Forecast/Actual Campaign
+
+The [current-source campaign](../development/1.9.0-resource-evidence.md) adds
+three repeats per scenario on fetched main after #818: 1k/10k rows per related
+table and 100k/1M rows in the existing independent-table tiled workload. It
+retains separate CSV/control sizes, exact effective-spec identity, stage times,
+RSS and sampled temporary-disk accounting. All attempts and historical reports
+remain separate. Metadata duration, RSS and scratch forecast models are absent;
+the report distinguishes those gaps from successful measurements.
