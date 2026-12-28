@@ -14,6 +14,13 @@ All notable changes to this project are documented here.
   See the
   [CLI reference](docs/reference/cli.md#import-json-schema-local-unreleased).
 
+### Fixed
+
+- Repair the fictional e-commerce walkthrough with exact DECIMAL money,
+  reconciled order/item totals, independent SQLite checks and matching EN/RU
+  instructions. Repeat validation preserves the generation report and reuses
+  the same business rules. Existing example output must be regenerated.
+
 ### Security
 
 - Check staged-file identity before and after atomic publication, and preserve
