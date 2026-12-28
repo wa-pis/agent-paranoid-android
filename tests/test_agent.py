@@ -18,6 +18,7 @@ from test_data_agent.agent import (
     AgentPlanSummary,
     AgentRecoverySummary,
     AgentRequest,
+    AgentResult,
     AgentReviewReport,
     AgentReviewState,
     AgentRelationshipSummary,
@@ -381,14 +382,7 @@ def test_agent_recovery_rejects_tampered_rows_before_publication(
     tmp_path: Path,
 ) -> None:
     workspace = tmp_path / "agent"
-    planned = plan_agent_request(
-        AgentRequest(
-            source_type=AgentSourceType.CSV_FOLDER,
-            source_path=FIXTURE_EXAMPLE_DATASET,
-            workspace=workspace,
-            count=3,
-        )
-    )
+    planned = _plan_example_dataset(workspace)
     assert planned.review is not None
     original_publish = agent_approval_module.publish_agent_completion
     monkeypatch.setattr(
@@ -421,14 +415,7 @@ def test_agent_recovery_rejects_tampered_rows_before_publication(
 
 def test_agent_approve_is_idempotent_for_matching_completed_plan(tmp_path) -> None:
     workspace = tmp_path / "agent"
-    planned = plan_agent_request(
-        AgentRequest(
-            source_type=AgentSourceType.CSV_FOLDER,
-            source_path=FIXTURE_EXAMPLE_DATASET,
-            workspace=workspace,
-            count=3,
-        )
-    )
+    planned = _plan_example_dataset(workspace)
     assert planned.review is not None
     first = approve_agent_workspace(
         workspace,
@@ -449,14 +436,7 @@ def test_agent_approve_is_idempotent_for_matching_completed_plan(tmp_path) -> No
 
 def test_agent_recovery_restores_missing_approval_receipt(tmp_path) -> None:
     workspace = tmp_path / "agent"
-    planned = plan_agent_request(
-        AgentRequest(
-            source_type=AgentSourceType.CSV_FOLDER,
-            source_path=FIXTURE_EXAMPLE_DATASET,
-            workspace=workspace,
-            count=3,
-        )
-    )
+    planned = _plan_example_dataset(workspace)
     assert planned.review is not None
     approve_agent_workspace(
         workspace,
@@ -482,14 +462,7 @@ def test_agent_recovery_preflights_existing_result_before_writing_receipt(
     tmp_path: Path,
 ) -> None:
     workspace = tmp_path / "agent"
-    planned = plan_agent_request(
-        AgentRequest(
-            source_type=AgentSourceType.CSV_FOLDER,
-            source_path=FIXTURE_EXAMPLE_DATASET,
-            workspace=workspace,
-            count=3,
-        )
-    )
+    planned = _plan_example_dataset(workspace)
     assert planned.review is not None
     original_publish = agent_approval_module.publish_agent_completion
     monkeypatch.setattr(
@@ -522,14 +495,7 @@ def test_agent_recovery_preflights_existing_result_before_writing_receipt(
 
 def test_agent_status_tracks_reviewed_spec_edits(tmp_path) -> None:
     workspace = tmp_path / "agent"
-    result = plan_agent_request(
-        AgentRequest(
-            source_type=AgentSourceType.CSV_FOLDER,
-            source_path=FIXTURE_EXAMPLE_DATASET,
-            workspace=workspace,
-            count=3,
-        )
-    )
+    result = _plan_example_dataset(workspace)
     assert result.review is not None
     initial_sha256 = result.review.current_spec_sha256
     spec_path = workspace / "dataset_spec.yaml"
@@ -609,14 +575,7 @@ def test_agent_review_rejects_spec_changed_during_report(
     monkeypatch,
 ) -> None:
     workspace = tmp_path / "agent"
-    plan_agent_request(
-        AgentRequest(
-            source_type=AgentSourceType.CSV_FOLDER,
-            source_path=FIXTURE_EXAMPLE_DATASET,
-            workspace=workspace,
-            count=3,
-        )
-    )
+    _plan_example_dataset(workspace)
     original_load = agent_review_module.load_dataset_spec
     load_count = 0
 
@@ -642,14 +601,7 @@ def test_fake_provider_flow_excludes_source_values_and_requires_approval(
     tmp_path,
 ) -> None:
     workspace = tmp_path / "agent"
-    plan_agent_request(
-        AgentRequest(
-            source_type=AgentSourceType.CSV_FOLDER,
-            source_path=FIXTURE_EXAMPLE_DATASET,
-            workspace=workspace,
-            count=3,
-        )
-    )
+    _plan_example_dataset(workspace)
     client = RecordingRowCountClient(4)
     advisor = ExchangeDatasetAdvisor(client)
 
@@ -690,14 +642,7 @@ def test_fake_provider_flow_excludes_source_values_and_requires_approval(
 
 def test_external_advisor_request_is_safe_and_read_only(tmp_path) -> None:
     workspace = tmp_path / "agent"
-    plan_agent_request(
-        AgentRequest(
-            source_type=AgentSourceType.CSV_FOLDER,
-            source_path=FIXTURE_EXAMPLE_DATASET,
-            workspace=workspace,
-            count=3,
-        )
-    )
+    _plan_example_dataset(workspace)
     spec_before = (workspace / "dataset_spec.yaml").read_bytes()
 
     request = build_agent_advisor_request(workspace)
@@ -714,14 +659,7 @@ def test_external_advisor_proposal_is_applied_once_and_stops_for_review(
     tmp_path,
 ) -> None:
     workspace = tmp_path / "agent"
-    plan_agent_request(
-        AgentRequest(
-            source_type=AgentSourceType.CSV_FOLDER,
-            source_path=FIXTURE_EXAMPLE_DATASET,
-            workspace=workspace,
-            count=3,
-        )
-    )
+    _plan_example_dataset(workspace)
     request = build_agent_advisor_request(workspace)
     proposal = RowCountAdvisor(4).propose(request)
 
@@ -743,14 +681,7 @@ def test_external_advisor_proposal_is_applied_once_and_stops_for_review(
 
 def test_external_advisor_proposal_rejects_stale_request(tmp_path) -> None:
     workspace = tmp_path / "agent"
-    plan_agent_request(
-        AgentRequest(
-            source_type=AgentSourceType.CSV_FOLDER,
-            source_path=FIXTURE_EXAMPLE_DATASET,
-            workspace=workspace,
-            count=3,
-        )
-    )
+    _plan_example_dataset(workspace)
     request = build_agent_advisor_request(workspace)
     proposal = RowCountAdvisor(4).propose(request)
     spec_path = workspace / "dataset_spec.yaml"
@@ -770,14 +701,7 @@ def test_external_advisor_proposal_resumes_after_interrupted_spec_write(
     tmp_path: Path,
 ) -> None:
     workspace = tmp_path / "agent"
-    plan_agent_request(
-        AgentRequest(
-            source_type=AgentSourceType.CSV_FOLDER,
-            source_path=FIXTURE_EXAMPLE_DATASET,
-            workspace=workspace,
-            count=3,
-        )
-    )
+    _plan_example_dataset(workspace)
     request = build_agent_advisor_request(workspace)
     proposal = RowCountAdvisor(4).propose(request)
     original_write = agent_advising_module.write_dataset_spec_artifact_atomic
@@ -812,14 +736,7 @@ def test_advisor_workspace_handoff_recovers_without_recalling_provider(
     tmp_path: Path,
 ) -> None:
     workspace = tmp_path / "agent"
-    plan_agent_request(
-        AgentRequest(
-            source_type=AgentSourceType.CSV_FOLDER,
-            source_path=FIXTURE_EXAMPLE_DATASET,
-            workspace=workspace,
-            count=3,
-        )
-    )
+    _plan_example_dataset(workspace)
     advisor = RowCountAdvisor(4)
     original_write = agent_advising_module.write_dataset_spec_artifact_atomic
     monkeypatch.setattr(
@@ -855,14 +772,7 @@ def test_advisor_workspace_handoff_recovers_without_recalling_provider(
 
 def test_advisor_workspace_rejects_unsafe_proposal_without_changes(tmp_path) -> None:
     workspace = tmp_path / "agent"
-    plan_agent_request(
-        AgentRequest(
-            source_type=AgentSourceType.CSV_FOLDER,
-            source_path=FIXTURE_EXAMPLE_DATASET,
-            workspace=workspace,
-            count=3,
-        )
-    )
+    _plan_example_dataset(workspace)
     spec_before = (workspace / "dataset_spec.yaml").read_bytes()
 
     class UnsafeAdvisor:
@@ -887,14 +797,7 @@ def test_advisor_workspace_rejects_unsafe_proposal_without_changes(tmp_path) -> 
 
 def test_advisor_workspace_rejects_spec_changed_after_proposal(tmp_path) -> None:
     workspace = tmp_path / "agent"
-    plan_agent_request(
-        AgentRequest(
-            source_type=AgentSourceType.CSV_FOLDER,
-            source_path=FIXTURE_EXAMPLE_DATASET,
-            workspace=workspace,
-            count=3,
-        )
-    )
+    _plan_example_dataset(workspace)
     advise_agent_workspace(workspace, RowCountAdvisor(4))
     spec_path = workspace / "dataset_spec.yaml"
     spec = load_dataset_spec(spec_path)
@@ -911,14 +814,7 @@ def test_advisor_workspace_does_not_overwrite_edit_during_provider_call(
     tmp_path,
 ) -> None:
     workspace = tmp_path / "agent"
-    plan_agent_request(
-        AgentRequest(
-            source_type=AgentSourceType.CSV_FOLDER,
-            source_path=FIXTURE_EXAMPLE_DATASET,
-            workspace=workspace,
-            count=3,
-        )
-    )
+    _plan_example_dataset(workspace)
     spec_path = workspace / "dataset_spec.yaml"
 
     class EditingAdvisor(RowCountAdvisor):
@@ -937,14 +833,7 @@ def test_advisor_workspace_does_not_overwrite_edit_during_provider_call(
 
 def test_advisor_workspace_rejects_completed_run(tmp_path) -> None:
     workspace = tmp_path / "agent"
-    planned = plan_agent_request(
-        AgentRequest(
-            source_type=AgentSourceType.CSV_FOLDER,
-            source_path=FIXTURE_EXAMPLE_DATASET,
-            workspace=workspace,
-            count=3,
-        )
-    )
+    planned = _plan_example_dataset(workspace)
     assert planned.review is not None
     approve_agent_workspace(
         workspace,
@@ -957,14 +846,7 @@ def test_advisor_workspace_rejects_completed_run(tmp_path) -> None:
 
 def test_agent_approval_rejects_spec_changed_after_review(tmp_path) -> None:
     workspace = tmp_path / "agent"
-    result = plan_agent_request(
-        AgentRequest(
-            source_type=AgentSourceType.CSV_FOLDER,
-            source_path=FIXTURE_EXAMPLE_DATASET,
-            workspace=workspace,
-            count=3,
-        )
-    )
+    result = _plan_example_dataset(workspace)
     assert result.review is not None
     reviewed_sha256 = result.review.current_spec_sha256
     spec_path = workspace / "dataset_spec.yaml"
@@ -984,14 +866,7 @@ def test_agent_approval_rejects_spec_changed_after_review(tmp_path) -> None:
 
 def test_agent_approval_rejects_profile_tampering(tmp_path) -> None:
     workspace = tmp_path / "agent"
-    result = plan_agent_request(
-        AgentRequest(
-            source_type=AgentSourceType.CSV_FOLDER,
-            source_path=FIXTURE_EXAMPLE_DATASET,
-            workspace=workspace,
-            count=3,
-        )
-    )
+    result = _plan_example_dataset(workspace)
     assert result.review is not None
     profile_path = workspace / "profile.json"
     profile = json.loads(profile_path.read_text())
@@ -1009,14 +884,7 @@ def test_agent_approval_rejects_profile_tampering(tmp_path) -> None:
 
 def test_agent_approval_rejects_legacy_plan_without_review_state(tmp_path) -> None:
     workspace = tmp_path / "agent"
-    result = plan_agent_request(
-        AgentRequest(
-            source_type=AgentSourceType.CSV_FOLDER,
-            source_path=FIXTURE_EXAMPLE_DATASET,
-            workspace=workspace,
-            count=3,
-        )
-    )
+    result = _plan_example_dataset(workspace)
     assert result.review is not None
     plan_path = workspace / "agent_plan.json"
     plan = json.loads(plan_path.read_text())
@@ -1032,14 +900,7 @@ def test_agent_approval_rejects_legacy_plan_without_review_state(tmp_path) -> No
 
 def test_agent_approval_rejects_receipt_symlink(tmp_path) -> None:
     workspace = tmp_path / "agent"
-    result = plan_agent_request(
-        AgentRequest(
-            source_type=AgentSourceType.CSV_FOLDER,
-            source_path=FIXTURE_EXAMPLE_DATASET,
-            workspace=workspace,
-            count=3,
-        )
-    )
+    result = _plan_example_dataset(workspace)
     assert result.review is not None
     target = tmp_path / "outside.json"
     target.write_text("unchanged")
@@ -1126,6 +987,17 @@ def test_agent_plan_summary_keeps_older_persisted_shape_readable() -> None:
     assert summary.sensitive_fields == []
     assert summary.relationships == []
     assert summary.metadata_trust == "untrusted"
+
+
+def _plan_example_dataset(workspace: Path) -> AgentResult:
+    return plan_agent_request(
+        AgentRequest(
+            source_type=AgentSourceType.CSV_FOLDER,
+            source_path=FIXTURE_EXAMPLE_DATASET,
+            workspace=workspace,
+            count=3,
+        )
+    )
 
 
 def load_csv_folder(folder: Path) -> dict[str, list[dict[str, str]]]:
