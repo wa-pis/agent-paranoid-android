@@ -71,6 +71,8 @@ def test_failed_worker_retains_only_bounded_failure_metadata(
     assert result["completed"] is False
     assert result["runs"][0]["scratch_removed"]
     assert result["runs"][0]["error_type"] == "RuntimeError"
+    assert result["runs"][0]["samples"] == 0
+    assert result["runs"][0]["sampled_peak_tree_rss_bytes"] == 0
     assert "private synthetic" not in report.read_text()
 
 

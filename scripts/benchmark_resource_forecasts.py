@@ -158,7 +158,8 @@ def main() -> int:
     timeout = 90 if args.scenario == "relational" else monitor.WORKER_SECONDS + 60
     sources = [*sorted((ROOT / "src/test_data_agent").rglob("*.py")),
                *sorted((ROOT / "scripts").glob("benchmark_*.py")), ROOT / "uv.lock",
-               *sorted(relational.EXAMPLE.rglob("*.csv")), relational.EXAMPLE / "rules.yaml"]
+               *sorted(relational.EXAMPLE.rglob("*.csv")),
+               getattr(relational, "BENCHMARK_RULES", relational.EXAMPLE / "rules.yaml")]
     hashes = {str(p.relative_to(ROOT)): relational.digest(p) for p in sources}
     report: dict[str, Any] = {
         "completed": False, "started_at_utc": datetime.now(timezone.utc).isoformat(),
@@ -212,6 +213,10 @@ def main() -> int:
                                    sampled_peak_allocated_scratch_bytes=max(peak_allocated, allocated),
                                    samples=samples, status="succeeded")
                     finally:
+                        run.update(sampled_peak_tree_rss_bytes=peak_rss,
+                                   sampled_peak_scratch_bytes=max(peak_disk, run.get("sampled_peak_scratch_bytes", 0)),
+                                   sampled_peak_allocated_scratch_bytes=max(peak_allocated, run.get("sampled_peak_allocated_scratch_bytes", 0)),
+                                   samples=samples)
                         monitor.stop_group(process)
             except Exception as error:
                 run["error_type"] = type(error).__name__
