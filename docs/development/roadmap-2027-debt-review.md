@@ -1184,3 +1184,38 @@ maintenance benefit remains subject to independent exact-SHA review, remote CI
 and the next combined release/artifact gate. No public contract, privacy, budget,
 transformation activation, version or release changes are made; wider planner,
 serialization and complexity debt remain open.
+
+## Final preparation checkpoint: bounded Parquet boundary and combined gates
+
+The [refreshed readiness report](1.9.0-preparation.md) binds isolated integration
+`1b76a056c9c023af2c2807288ae6887b5fbc269d`: six implementation/evidence PRs
+(#819/#820/#821/#822/#823/#826) plus report #825, with all seven heads ancestral,
+89 changed paths independently reviewed and 224 focused tests. No GitHub merge,
+version change or publication is performed. The four first-qualification
+`9eee32ec7` JSON records remain byte-for-byte unchanged.
+
+The Parquet change preserves the scalar decision AST and schema/row/column error
+precedence; independent review includes 305 focused tests and 740 differential
+observations. Coordinator complexity 62→33 and helper 30 narrow ownership;
+module sum 154→155 and physical lines 430→434 do not reduce aggregate size.
+The six-process probe reports +2.88% median call time with overlapping ranges,
++690 B Python traced peak and identical IPC outputs. A small overhead remains
+possible; no global complexity or speedup claim is made. Current package census:
+184 files, 42,473 physical lines, 1,560 AST functions, Radon sum 10,165, five
+exact-body clone groups and zero eager/eight deferred cycle components.
+
+The first same-source full-gate attempt failed eight controlling-TTY fixtures in
+the filesystem sandbox (8,029 passed / 34 skipped); it remains a failed attempt.
+The proper TTY rerun passes **8,037 / 34 / 92.99%**, pytest 378.28 s and separately
+measured whole-gate wall 383.352630 s. New wheel/sdist artifacts remain internal
+1.8.2 builds and pass clean base plus locked optional Parquet checks. These new
+records qualify the helper; old artifacts do not. Maintainer retains failed and
+successful attempt hashes, distinct timing scopes and conditional skips.
+
+Observed #819/#820/#821/#822/#823 and prior #825 heads are green; #826 has
+40 passed / 5 skipped / 11 pending, no failures at poll. The resource history-scan
+false positives have a reviewed four-fingerprint correction and successful new
+scan. Fresh report-head CI/review, remaining PR CI/delivery and owner candidate
+version/build/artifact acceptance stay open. The five historical external-evidence
+changes and three new unmerged OpenSpec changes remain active; this entry archives
+nothing and supplies neither a human-SHA audit nor an actual participant pilot.
