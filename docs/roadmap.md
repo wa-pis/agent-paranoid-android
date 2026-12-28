@@ -147,38 +147,44 @@ time/RSS/scratch forecast errors, larger workloads and external pilots remain op
 
 ### 1.9.0 Preparation Checkpoint
 
-The [consolidated preparation report](development/1.9.0-preparation.md) records
-work proposed from fetched main `73f3d88e5`: whole-package census and measured
-relationship-validation allocation reduction ([#819](https://github.com/wa-pis/agent-paranoid-android/pull/819)),
-exact-money e-commerce onboarding ported from #756 ([#820](https://github.com/wa-pis/agent-paranoid-android/pull/820)),
-24 source-bound resource runs ([#821](https://github.com/wa-pis/agent-paranoid-android/pull/821))
-and seed-aware storage forecasts ([#822](https://github.com/wa-pis/agent-paranoid-android/pull/822)).
-Bounded PostgreSQL DDL is proposed separately in
-[#823](https://github.com/wa-pis/agent-paranoid-android/pull/823). All five draft PRs
-are unmerged. Exact local integration `9eee32ec7` passes independent agent review,
-the complete release gate (8,031 passed, 34 skipped; 92.97% coverage), strict
-docs/OpenSpec and separate wheel/sdist installed checks. Those are internal 1.8.2
-development builds; applicable remote CI/delivery and candidate acceptance remain
-pending. #821 history scanning found four verified source-SHA fingerprints; a
-four-fingerprint-only `.gitleaksignore` correction at `8579e0ab…` has separate
-exact-head review/fresh CI pending. It changes neither runtime nor the four
-immutable reports, and is not included in qualified source `9eee32ec7`.
-Authoritative main is unchanged.
+The [consolidated report](development/1.9.0-preparation.md) now records six
+implementation/evidence proposals plus report [#825](https://github.com/wa-pis/agent-paranoid-android/pull/825):
+whole-package audit/validator allocation [#819](https://github.com/wa-pis/agent-paranoid-android/pull/819),
+exact-money onboarding [#820](https://github.com/wa-pis/agent-paranoid-android/pull/820),
+24 source-bound resource runs [#821](https://github.com/wa-pis/agent-paranoid-android/pull/821),
+seed-aware forecasts [#822](https://github.com/wa-pis/agent-paranoid-android/pull/822),
+bounded PostgreSQL DDL [#823](https://github.com/wa-pis/agent-paranoid-android/pull/823)
+and Parquet scalar/column separation [#826](https://github.com/wa-pis/agent-paranoid-android/pull/826).
+All seven draft PRs are unmerged; authoritative main remains fetched `73f3d88e5`.
 
-Identifier-model CSV errors improve from +48.69%/+48.64% to +21.09%/+21.03%
-for related 1k/10k rows per table, and from +9.20%/+9.19% to +3.52%/+3.51%
-for independent 100k/1M rows. Control overhead remains uncertain; time/RSS/scratch
-have no metadata model. Validator auxiliary allocations fall 7.09%/7.21% without
-a speedup claim. A cached clean-wheel e-commerce rehearsal took 2.562 seconds;
-this excludes downloads/operator review and is not an external participant pilot.
+Exact integration `1b76a056c9` passes independent 89-path merge review, the full
+release gate (**8,037 passed, 34 skipped; 92.99% coverage**), strict docs/OpenSpec
+and new wheel/sdist base plus optional Parquet installed checks. Artifacts keep
+version 1.8.2 as internal development builds. A first sandbox attempt failed on
+eight controlling-TTY fixtures; the unchanged-source rerun with TTY access passes,
+and both attempt records are retained. The earlier `9eee32ec7` qualification and
+four raw snapshots remain historical and unchanged.
 
-Five pre-existing OpenSpec changes remain open for human review, participant
-pilots and historical external profile/Trino configuration evidence. New
-onboarding/DDL/estimator proposals stay active until delivered and reconciled
-with baseline; none is archived here. Stable 1.8.2 remains recommended.
-**1.9.0rc1 is not yet ready for publication**: applicable remote CI/delivery,
-final report review and owner candidate-version/artifact acceptance remain
-separate requirements; local gate success does not authorize publication.
+CSV forecast errors improve +48.69%/+48.64%→+21.09%/+21.03% for related 1k/10k
+rows per table and +9.20%/+9.19%→+3.52%/+3.51% for independent 100k/1M rows.
+Controls remain uncertain; time/RSS/scratch have no metadata model. Validator
+auxiliary allocations fall 7.09%/7.21% without a speedup claim. The Parquet split
+narrows ownership (coordinator complexity 62→33, helper 30), while module sum
+154→155 and physical lines 430→434 rise. Its six-process probe has **+2.88%**
+median call time with overlapping ranges and identical outputs; a small overhead
+remains possible. There is no global complexity reduction or speedup claim.
+The cached clean-wheel onboarding rehearsal takes 2.562 s, excluding downloads
+and operator review; this is not a participant pilot.
+
+Observed #819/#820/#821/#822/#823 and prior #825 heads are green. #821's narrow
+four-fingerprint correction passes history scanning after its recorded source-hash
+false positives. #826 still has 11 pending checks (40 passed / 5 skipped, no
+failures at poll); this refreshed #825 head requires fresh CI and review.
+Five pre-existing OpenSpec changes stay open for external evidence. New
+onboarding/DDL/estimator proposals stay active until delivered and reconciled;
+none is archived. Stable 1.8.2 remains recommended.
+**1.9.0rc1 is not ready for publication**: exact-head CI/delivery, final report
+review and owner candidate-version/artifact acceptance remain separate gates.
 
 ### Capability And Scale Backlog
 
