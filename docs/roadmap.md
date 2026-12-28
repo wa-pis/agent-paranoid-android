@@ -153,10 +153,13 @@ relationship-validation allocation reduction ([#819](https://github.com/wa-pis/a
 exact-money e-commerce onboarding ported from #756 ([#820](https://github.com/wa-pis/agent-paranoid-android/pull/820)),
 24 source-bound resource runs ([#821](https://github.com/wa-pis/agent-paranoid-android/pull/821))
 and seed-aware storage forecasts ([#822](https://github.com/wa-pis/agent-paranoid-android/pull/822)).
-These draft PRs are unmerged; applicable final CI and combined source/artifact
-qualification remain pending. Bounded PostgreSQL DDL implementation has a
-separate correction/review proposal with its PR number pending, not a released
-input adapter.
+Bounded PostgreSQL DDL is proposed separately in
+[#823](https://github.com/wa-pis/agent-paranoid-android/pull/823). All five draft PRs
+are unmerged. Exact local integration `9eee32ec7` passes independent agent review,
+the complete release gate (8,031 passed, 34 skipped; 92.97% coverage), strict
+docs/OpenSpec and separate wheel/sdist installed checks. Those are internal 1.8.2
+development builds; applicable remote CI/delivery and candidate acceptance remain
+pending. Authoritative main is unchanged.
 
 Identifier-model CSV errors improve from +48.69%/+48.64% to +21.09%/+21.03%
 for related 1k/10k rows per table, and from +9.20%/+9.19% to +3.52%/+3.51%
@@ -169,8 +172,9 @@ Five pre-existing OpenSpec changes remain open for human review, participant
 pilots and historical external profile/Trino configuration evidence. New
 onboarding/DDL/estimator proposals stay active until delivered and reconciled
 with baseline; none is archived here. Stable 1.8.2 remains recommended.
-**1.9.0rc1 is not yet ready for publication**: exact combined gates, applicable
-CI, artifact checks and owner authorization remain separate requirements.
+**1.9.0rc1 is not yet ready for publication**: applicable remote CI/delivery,
+final report review and owner candidate-version/artifact acceptance remain
+separate requirements; local gate success does not authorize publication.
 
 ### Capability And Scale Backlog
 
