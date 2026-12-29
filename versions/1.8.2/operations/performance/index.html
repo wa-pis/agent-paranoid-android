@@ -210,7 +210,7 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Maintained stable guidance</strong> · Package 1.8.2
   <br>Package source 8b3c5b8dfbf9ce3267d7b762fd31943dc865f694
-  <br>Documentation 3ed2a565b0e2798a4549ba5e857d4bb609b91354
+  <br>Documentation 53bc9ecb947e02f300dc5ed73b0a6a16903c5020
   <br><a href="../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
 </aside>
 
@@ -552,6 +552,14 @@ fields in the historical reports above or measure CSV-only/per-table forecast
 error. A new forecast/actual comparison still needs its own bounded experiment;
 no new benchmark measurement, calibration, supported capacity or forecast
 coverage is established by this harness change.</p>
+<h2 id="190-preparation-fresh-forecastactual-campaign">1.9.0 Preparation: Fresh Forecast/Actual Campaign<a class="headerlink" href="#190-preparation-fresh-forecastactual-campaign" title="Permanent link">&para;</a></h2>
+<p>The <a href="../../development/1.9.0-resource-evidence/">current-source campaign</a> adds
+three repeats per scenario on fetched main after #818: 1k/10k rows per related
+table and 100k/1M rows in the existing independent-table tiled workload. It
+retains separate CSV/control sizes, exact effective-spec identity, stage times,
+RSS and sampled temporary-disk accounting. All attempts and historical reports
+remain separate. Metadata duration, RSS and scratch forecast models are absent;
+the report distinguishes those gaps from successful measurements.</p>
               
 </div>
 

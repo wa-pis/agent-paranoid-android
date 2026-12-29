@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wa-pis.github.io/agent-paranoid-android/versions/1.8.2/development/1.9.0-resource-evidence/" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>Current-source resource evidence for 1.9.0 preparation - Agent Paranoid Android</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link href="../../css/print-site.css" rel="stylesheet" />
+        <link href="../../css/print-site-readthedocs.css" rel="stylesheet" />
+        <link href="../../stylesheets/handbook.css" rel="stylesheet" />
+        <link href="../../css/version-select.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Current-source resource evidence for 1.9.0 preparation";
+        var mkdocs_page_input_path = "development/1.9.0-resource-evidence.md";
+        var mkdocs_page_url = "/agent-paranoid-android/versions/1.8.2/development/1.9.0-resource-evidence/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+ 
+
+
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+
+          <a href="../.." class="icon icon-home"> Agent Paranoid Android
+        </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<div lang="en">
+
+  
+    
+
+<p class="caption"><span class="caption-text">Start Here</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../..">Overview</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/installation/">Installation</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/first-csv/">First CSV Dataset</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/related-tables/">Related Tables</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/review-output/">Review The Output</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">How-To Guides</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/business-rules/">Add Business Rules</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/postgresql/">Profile PostgreSQL</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/trino/">Profile Through Trino</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/transformation/">Transform Local Data</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/dataset-capacity/">Forecast And Scale Datasets</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/parallel-generation/">Parallel And Streaming CSV</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Integrations</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/mcp/">Connect An MCP Client</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../ai_integration/">Connect An AI Client</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../operations/containers/">Containers</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Reference</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../reference/">Reference Index</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../concepts/choosing-an-approach/">Choose An Approach</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../concepts/profiles-and-specs/">Profiles And Specs</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../concepts/safety-model/">Safety Model</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Help</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../operations/troubleshooting/">Troubleshooting</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../known-issues/">Known Issues</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Documentation</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../downloads/">Downloads</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../versions/">Versions</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../roadmap/">Roadmap</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<ul>
+  <li class="toctree-l1">
+    <a class="reference internal" href="../../history/">History And Maintenance</a>
+  </li>
+</ul>
+
+  
+
+  
+    
+  
+
+</div>
+
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+<i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+<a href="../..">Agent Paranoid Android</a>
+
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Current-source resource evidence for 1.9.0 preparation</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/wa-pis/agent-paranoid-android/edit/main/docs/development/1.9.0-resource-evidence.md">Edit on wa-pis/agent-paranoid-android</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+
+
+
+
+<nav class="language-switch" aria-label="Language / Язык">
+  
+    <strong lang="en" aria-current="true">English</strong> ·
+    <a href="../../ru/" hreflang="ru" lang="ru">Русский (главная)</a>
+  
+</nav>
+
+<div lang="en">
+
+<aside class="documentation-identity" aria-label="Documentation version">
+  <strong>Maintained stable guidance</strong> · Package 1.8.2
+  <br>Package source 8b3c5b8dfbf9ce3267d7b762fd31943dc865f694
+  <br>Documentation 53bc9ecb947e02f300dc5ed73b0a6a16903c5020
+  <br><a href="../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
+</aside>
+
+
+
+                <h1 id="current-source-resource-evidence-for-190-preparation">Current-source resource evidence for 1.9.0 preparation<a class="headerlink" href="#current-source-resource-evidence-for-190-preparation" title="Permanent link">&para;</a></h1>
+<p>Fetched default <code>main</code> was <code>73f3d88e5a3f405f4ddbb89838a76d8569c70434</code>.
+The original clean branch was <code>codex/fix-relational-scenario-row-aliases</code>,
+<code>f353a4ec1c8e671ae9b3441f1f1512b1982f1f26</code>, 0 ahead / 202 behind main
+and 0 ahead / 53 behind its upstream. A new clean feature branch fast-forwarded
+to fetched main; no user work was reset, stashed or discarded. GitHub's five
+post-#818 main workflows all completed successfully before this delivery.</p>
+<h2 id="campaign-and-limits">Campaign and limits<a class="headerlink" href="#campaign-and-limits" title="Permanent link">&para;</a></h2>
+<p>All inputs were the checked-in fictional fixtures. Four complete raw reports
+retain every attempted workload, dependency versions, configuration, file
+hashes, repeated output hashes, cleanup and results:</p>
+<ul>
+<li><a href="../evidence/1.9.0-relational-818-baseline.json">Unmodified #818 relational baseline</a>:
+  three repeats at 1,000 and 10,000 rows per table.</li>
+<li><a href="../evidence/1.9.0-capacity-current.json">Existing bounded capacity driver</a>:
+  three repeats at 100,000 and 1,000,000 rows, four tiled workers.</li>
+<li><a href="../evidence/1.9.0-relational-forecasts.json">Relational forecast and stage evidence</a>.</li>
+<li><a href="../evidence/1.9.0-independent-forecasts.json">Independent-table forecast and stage evidence</a>.</li>
+</ul>
+<p>The last two campaigns use driver implementation
+<code>09050206c5bd8c2f46721d208b4ce251fe331ec0</code>; their production sources match
+fetched main. Subsequent driver changes retain partial samples on failure and
+select the preserved benchmark-rules fixture after the onboarding split. These
+changes do not retroactively change any recorded source hashes or measurements.</p>
+<p>Admission observed 38,654,705,664 bytes physical RAM, 364,720,214,016 bytes free
+disk, and <code>(45,326 + 986,991 + 1,793) * 16,384</code> free/inactive/speculative bytes.
+The last quantity is a reclaimability estimate, not guaranteed available RAM.
+The first sandboxed resource-information query was refused before any workload;
+the permitted retry supplied these observations. Python was 3.13.14, macOS
+ARM64. Installed distribution metadata was 1.8.2rc1 while measured source version
+was 1.8.2; the reports preserve that difference. No dependency was upgraded.</p>
+<p>The existing relational caps remain 10,000 rows/table, 128 MiB output and
+60 seconds generation, 90 seconds outer timeout. Independent-table runs use the
+existing 1M-row/25M-cell, 4 GiB output, 600-second profile and sampled 4 GiB RSS
+stop. These benchmark profiles are explicit experimental settings, not higher
+runtime defaults. Larger related datasets with this rules workload were not
+attempted because they exceed the retained relational harness contract.</p>
+<h2 id="measured-results">Measured results<a class="headerlink" href="#measured-results" title="Permanent link">&para;</a></h2>
+<p>The table uses medians of three instrumented repeats, with maximum sampled RSS.
+All twelve enhanced-driver runs succeeded; no attempted worker failure was
+omitted. Repeated CSV bytes, hashes and effective-spec identities agree. The
+unmodified #818 and independent-capacity reports are additional separate repeats,
+not pooled timing samples.</p>
+<table>
+<thead>
+<tr>
+<th>Workload</th>
+<th style="text-align: right;">Bundle API</th>
+<th style="text-align: right;">Rows/s</th>
+<th style="text-align: right;">Max sampled RSS</th>
+<th style="text-align: right;">CSV bytes</th>
+<th style="text-align: right;">Full bundle bytes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Three tables, 1,000 each</td>
+<td style="text-align: right;">0.527601 s</td>
+<td style="text-align: right;">5,686</td>
+<td style="text-align: right;">76,496,896</td>
+<td style="text-align: right;">217,346</td>
+<td style="text-align: right;">234,853</td>
+</tr>
+<tr>
+<td>Three tables, 10,000 each</td>
+<td style="text-align: right;">5.090114 s</td>
+<td style="text-align: right;">5,894</td>
+<td style="text-align: right;">100,270,080</td>
+<td style="text-align: right;">2,173,086</td>
+<td style="text-align: right;">2,190,630</td>
+</tr>
+<tr>
+<td>Independent table, 100,000</td>
+<td style="text-align: right;">5.059389 s</td>
+<td style="text-align: right;">19,765</td>
+<td style="text-align: right;">499,957,760</td>
+<td style="text-align: right;">28,175,783</td>
+<td style="text-align: right;">28,186,458</td>
+</tr>
+<tr>
+<td>Independent table, 1,000,000</td>
+<td style="text-align: right;">46.347742 s</td>
+<td style="text-align: right;">21,576</td>
+<td style="text-align: right;">587,579,392</td>
+<td style="text-align: right;">281,763,054</td>
+<td style="text-align: right;">281,773,731</td>
+</tr>
+</tbody>
+</table>
+<p>For related tables, median profiling/inference were 0.002805/0.000388 seconds
+at 1k and 0.002964/0.000394 at 10k. The metadata-authored independent fixture has
+no profiling or inference stage; these are absent, not measured zeros.
+Per-CSV sizes are retained separately in the raw reports. Saved-output audits
+independently check schema, PK/FK, the original five rules, a corrupted formula,
+manifest hashes and private permissions. Order/item aggregate monetary coverage
+belongs to the separate onboarding improvement, not this historical workload.</p>
+<p>Exclusive stage observations are retained in <code>stage_seconds</code>: at 10k related
+rows/table, generation including solving/business processing took a median
+1.535548 s, native constraint validation 1.299608 s, privacy 0.638734 s and
+schema validation 0.205328 s. Other validation scopes are exclusive bookkeeping
+and residual checks; they must not be interpreted as additional full passes.
+The independent 1M run records 20.447239 s privacy, 11.130898 s schema and
+8.398068 s normalization in the observing process. <code>generation_ipc</code> includes
+parent waiting/coordination; it is not child CPU time. No stage is removed to
+make a throughput result faster.</p>
+<p>Sampled logical scratch peaks equalled final bundle bytes in this campaign.
+Maximum allocated-file scratch peaks were 249,856 / 2,203,648 / 28,766,208 /
+286,216,192 bytes in table order. Sampling may miss short staging peaks;
+allocated file blocks exclude directory/filesystem overhead. RSS sums a process
+tree and may count shared pages more than once. Neither is an OS hard cap.
+Every owned scratch directory was removed.</p>
+<h2 id="forecast-accuracy-and-diagnosis">Forecast accuracy and diagnosis<a class="headerlink" href="#forecast-accuracy-and-diagnosis" title="Permanent link">&para;</a></h2>
+<p><code>error_pct = (predicted - actual) / actual * 100</code>; positive values overpredict.
+The metadata forecast is captured before generation and must match both saved
+effective-spec and manifest fingerprints. It excludes measurement time from the
+observed generation API. Calibration is disabled.</p>
+<table>
+<thead>
+<tr>
+<th>Workload</th>
+<th style="text-align: right;">CSV error</th>
+<th style="text-align: right;">Control-artifact error</th>
+<th style="text-align: right;">Full-bundle error</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Related 1k/table</td>
+<td style="text-align: right;">+48.69%</td>
+<td style="text-align: right;">+352.63%</td>
+<td style="text-align: right;">+71.35%</td>
+</tr>
+<tr>
+<td>Related 10k/table</td>
+<td style="text-align: right;">+48.64%</td>
+<td style="text-align: right;">+351.71%</td>
+<td style="text-align: right;">+51.07%</td>
+</tr>
+<tr>
+<td>Independent 100k</td>
+<td style="text-align: right;">+9.20%</td>
+<td style="text-align: right;">+633.75%</td>
+<td style="text-align: right;">+9.43%</td>
+</tr>
+<tr>
+<td>Independent 1M</td>
+<td style="text-align: right;">+9.19%</td>
+<td style="text-align: right;">+633.63%</td>
+<td style="text-align: right;">+9.22%</td>
+</tr>
+</tbody>
+</table>
+<p>The earlier +71.35%/+51.07% whole-bundle results are reproduced against exact
+saved-spec identities, now with separate data/control accounting. Related
+controls occupy 17,507/17,544 bytes while the heuristic predicts 79,242/79,248.
+Its fixed 65,536-byte component explains why small bundles have larger relative
+error. Integer identifier widths are always estimated as 24 characters despite
+known finite seed/domain widths. Fixed datetime widths and rule-assigned fields
+add uncertainty. The independent fixture confirms overprediction extends beyond
+one relational dataset, but does not validate all distributions or formats.</p>
+<p>The separate seed-aware model change corrects the mathematically determined
+identifier component without fitted coefficients. It retains control overhead
+and uncertainty rather than replacing them with fixture-specific numbers.
+Metadata-only duration is unknown; RSS and scratch have no forecast models.
+Their forecast errors are explicitly absent. These observations do not establish
+statistical interval coverage, general supported capacity or an external pilot.</p>
+<h2 id="reproduction-and-verification">Reproduction and verification<a class="headerlink" href="#reproduction-and-verification" title="Permanent link">&para;</a></h2>
+<p>Use a new report path, explicit checkout <code>PYTHONPATH</code>, existing dependencies,
+enabled assertions and permitted system process statistics:</p>
+<pre><code class="language-bash">PYTHONPATH=src python scripts/benchmark_resource_forecasts.py \
+  --scenario relational --rows 1000 10000 --repeats 3 --output /tmp/apa-related-new.json
+PYTHONPATH=src python scripts/benchmark_resource_forecasts.py \
+  --scenario independent --rows 100000 1000000 --repeats 3 --output /tmp/apa-independent-new.json
+</code></pre>
+<p>Independent agent review of the initial complete driver SHA found no blocking
+findings. The new/relational/public-driver focused suite passed 32 tests after
+installing the current local package without dependencies to align distribution
+metadata. The first editable-install attempt failed because <code>editables</code> was not
+installed; the regular local wheel installation succeeded without changing
+dependencies. These setup failures are not benchmark worker failures.
+Final delivery SHA review and remote CI belong to the PR, separate from a human
+audit, release artifact acceptance and participant evidence.</p>
+              
+</div>
+
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/wa-pis/agent-paranoid-android" class="fa fa-code-fork" style="color: #fcfcfc"> wa-pis/agent-paranoid-android</a>
+        </span>
+    
+    
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../search/main.js"></script>
+      <script src="../../js/version-select.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

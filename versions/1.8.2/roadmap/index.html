@@ -157,6 +157,8 @@
     </li>
     <li class="toctree-l3"><a class="reference internal" href="#next-30-days-2026-12-09-to-2027-01-08">Next 30 Days: 2026-12-09 To 2027-01-08</a>
     </li>
+    <li class="toctree-l3"><a class="reference internal" href="#190-preparation-checkpoint">1.9.0 Preparation Checkpoint</a>
+    </li>
     <li class="toctree-l3"><a class="reference internal" href="#capability-and-scale-backlog">Capability And Scale Backlog</a>
     </li>
     <li class="toctree-l3"><a class="reference internal" href="#reliability-effort-and-product-measures">Reliability, Effort And Product Measures</a>
@@ -231,7 +233,7 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Maintained stable guidance</strong> · Package 1.8.2
   <br>Package source 8b3c5b8dfbf9ce3267d7b762fd31943dc865f694
-  <br>Documentation 3ed2a565b0e2798a4549ba5e857d4bb609b91354
+  <br>Documentation 53bc9ecb947e02f300dc5ed73b0a6a16903c5020
   <br><a href="../../../versions/stable/">Stable version selector</a> · <a href="../downloads/">Downloads</a>
 </aside>
 
@@ -394,6 +396,42 @@ overestimated whole-bundle bytes by 71.35% and 51.07%, respectively; both observ
 sizes were inside the summed ranges. These results cover one fictional workload
 on that source, not PR #815's merge or a release artifact. CSV-only forecast error,
 time/RSS/scratch forecast errors, larger workloads and external pilots remain open.</p>
+<h3 id="190-preparation-checkpoint">1.9.0 Preparation Checkpoint<a class="headerlink" href="#190-preparation-checkpoint" title="Permanent link">&para;</a></h3>
+<p>The <a href="../development/1.9.0-preparation/">consolidated report</a> now records six
+implementation/evidence proposals plus report <a href="https://github.com/wa-pis/agent-paranoid-android/pull/825">#825</a>:
+whole-package audit/validator allocation <a href="https://github.com/wa-pis/agent-paranoid-android/pull/819">#819</a>,
+exact-money onboarding <a href="https://github.com/wa-pis/agent-paranoid-android/pull/820">#820</a>,
+24 source-bound resource runs <a href="https://github.com/wa-pis/agent-paranoid-android/pull/821">#821</a>,
+seed-aware forecasts <a href="https://github.com/wa-pis/agent-paranoid-android/pull/822">#822</a>,
+bounded PostgreSQL DDL <a href="https://github.com/wa-pis/agent-paranoid-android/pull/823">#823</a>
+and Parquet scalar/column separation <a href="https://github.com/wa-pis/agent-paranoid-android/pull/826">#826</a>.
+All seven draft PRs are unmerged; authoritative main remains fetched <code>73f3d88e5</code>.</p>
+<p>Exact integration <code>1b76a056c9</code> passes independent 89-path merge review, the full
+release gate (<strong>8,037 passed, 34 skipped; 92.99% coverage</strong>), strict docs/OpenSpec
+and new wheel/sdist base plus optional Parquet installed checks. Artifacts keep
+version 1.8.2 as internal development builds. A first sandbox attempt failed on
+eight controlling-TTY fixtures; the unchanged-source rerun with TTY access passes,
+and both attempt records are retained. The earlier <code>9eee32ec7</code> qualification and
+four raw snapshots remain historical and unchanged.</p>
+<p>CSV forecast errors improve +48.69%/+48.64%→+21.09%/+21.03% for related 1k/10k
+rows per table and +9.20%/+9.19%→+3.52%/+3.51% for independent 100k/1M rows.
+Controls remain uncertain; time/RSS/scratch have no metadata model. Validator
+auxiliary allocations fall 7.09%/7.21% without a speedup claim. The Parquet split
+narrows ownership (coordinator complexity 62→33, helper 30), while module sum
+154→155 and physical lines 430→434 rise. Its six-process probe has <strong>+2.88%</strong>
+median call time with overlapping ranges and identical outputs; a small overhead
+remains possible. There is no global complexity reduction or speedup claim.
+The cached clean-wheel onboarding rehearsal takes 2.562 s, excluding downloads
+and operator review; this is not a participant pilot.</p>
+<p>Observed #819/#820/#821/#822/#823 and prior #825 heads are green. #821's narrow
+four-fingerprint correction passes history scanning after its recorded source-hash
+false positives. #826 still has 11 pending checks (40 passed / 5 skipped, no
+failures at poll); this refreshed #825 head requires fresh CI and review.
+Five pre-existing OpenSpec changes stay open for external evidence. New
+onboarding/DDL/estimator proposals stay active until delivered and reconciled;
+none is archived. Stable 1.8.2 remains recommended.
+<strong>1.9.0rc1 is not ready for publication</strong>: exact-head CI/delivery, final report
+review and owner candidate-version/artifact acceptance remain separate gates.</p>
 <h3 id="capability-and-scale-backlog">Capability And Scale Backlog<a class="headerlink" href="#capability-and-scale-backlog" title="Permanent link">&para;</a></h3>
 <p>Development main includes the local, metadata-only JSON Schema 2020-12 importer
 for flat, required, non-nullable boolean, bounded integer and bounded plain-string
@@ -524,6 +562,14 @@ are secondary outreach aspirations, not release gates or evidence of adoption.</
 completed with <a href="../release-evidence-1.6.0/">explicit coverage limits</a>.
 That grants no dataset permission. Changed public activation still requires
 matching specifications, executable evidence and independent exact-source review.</p>
+<p>Unreleased 1.9 preparation: a bounded local
+<a href="../reference/cli/#import-postgres-ddl-local-unreleased">PostgreSQL DDL importer</a>
+now saves reviewable DatasetSpec candidates from an explicit CREATE TABLE
+subset, including exact DECIMAL and declared integer PK/FK. Independent UNIQUE,
+composite keys and nullable columns are refused, not silently discarded. It
+executes no SQL and requires no database or provider. Exact-source independent
+review, full CI, baseline reconciliation and release acceptance remain separate
+gates; this implementation is not an external pilot or a published release.</p>
               
 </div>
 

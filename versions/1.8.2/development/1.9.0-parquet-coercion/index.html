@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wa-pis.github.io/agent-paranoid-android/versions/1.8.2/development/1.9.0-parquet-coercion/" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>Bounded Parquet scalar-coercion refactor - Agent Paranoid Android</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link href="../../css/print-site.css" rel="stylesheet" />
+        <link href="../../css/print-site-readthedocs.css" rel="stylesheet" />
+        <link href="../../stylesheets/handbook.css" rel="stylesheet" />
+        <link href="../../css/version-select.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Bounded Parquet scalar-coercion refactor";
+        var mkdocs_page_input_path = "development/1.9.0-parquet-coercion.md";
+        var mkdocs_page_url = "/agent-paranoid-android/versions/1.8.2/development/1.9.0-parquet-coercion/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+ 
+
+
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+
+          <a href="../.." class="icon icon-home"> Agent Paranoid Android
+        </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<div lang="en">
+
+  
+    
+
+<p class="caption"><span class="caption-text">Start Here</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../..">Overview</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/installation/">Installation</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/first-csv/">First CSV Dataset</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/related-tables/">Related Tables</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/review-output/">Review The Output</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">How-To Guides</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/business-rules/">Add Business Rules</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/postgresql/">Profile PostgreSQL</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/trino/">Profile Through Trino</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/transformation/">Transform Local Data</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/dataset-capacity/">Forecast And Scale Datasets</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/parallel-generation/">Parallel And Streaming CSV</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Integrations</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/mcp/">Connect An MCP Client</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../ai_integration/">Connect An AI Client</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../operations/containers/">Containers</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Reference</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../reference/">Reference Index</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../concepts/choosing-an-approach/">Choose An Approach</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../concepts/profiles-and-specs/">Profiles And Specs</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../concepts/safety-model/">Safety Model</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Help</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../operations/troubleshooting/">Troubleshooting</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../known-issues/">Known Issues</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Documentation</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../downloads/">Downloads</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../versions/">Versions</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../roadmap/">Roadmap</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<ul>
+  <li class="toctree-l1">
+    <a class="reference internal" href="../../history/">History And Maintenance</a>
+  </li>
+</ul>
+
+  
+
+  
+    
+  
+
+</div>
+
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+<i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+<a href="../..">Agent Paranoid Android</a>
+
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Bounded Parquet scalar-coercion refactor</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/wa-pis/agent-paranoid-android/edit/main/docs/development/1.9.0-parquet-coercion.md">Edit on wa-pis/agent-paranoid-android</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+
+
+
+
+<nav class="language-switch" aria-label="Language / Язык">
+  
+    <strong lang="en" aria-current="true">English</strong> ·
+    <a href="../../ru/" hreflang="ru" lang="ru">Русский (главная)</a>
+  
+</nav>
+
+<div lang="en">
+
+<aside class="documentation-identity" aria-label="Documentation version">
+  <strong>Maintained stable guidance</strong> · Package 1.8.2
+  <br>Package source 8b3c5b8dfbf9ce3267d7b762fd31943dc865f694
+  <br>Documentation 53bc9ecb947e02f300dc5ed73b0a6a16903c5020
+  <br><a href="../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
+</aside>
+
+
+
+                <h1 id="bounded-parquet-scalar-coercion-refactor">Bounded Parquet scalar-coercion refactor<a class="headerlink" href="#bounded-parquet-scalar-coercion-refactor" title="Permanent link">&para;</a></h1>
+<p>This internal proposal separates strict cell coercion from Arrow column encoding
+inside <code>io.writers.typed_parquet_table</code>. The implementation started on pinned
+integration <code>9eee32ec7d70488310719d5f6cdc05fc448c8a74</code>; that writer module is
+byte-identical to fetched main <code>73f3d88e5a3f405f4ddbb89838a76d8569c70434</code>.
+The focused PR is based on that fetched main, without the other preparation PRs.
+The <a href="../evidence/1.9.0-parquet-coercion.json">source-bound comparison</a> identifies
+both writer blobs, the branch AST comparison, focused tests and six probe runs.</p>
+<h2 id="maintenance-benefit-and-unchanged-contract">Maintenance benefit and unchanged contract<a class="headerlink" href="#maintenance-benefit-and-unchanged-contract" title="Permanent link">&para;</a></h2>
+<p>The original function owns three separate phases: all-row schema admission,
+row-major scalar validation/normalization, then field-major Arrow schema and
+special column encodings. The middle phase has one coherent contract and now
+lives in private <code>_coerce_parquet_cell(value, field)</code>, using the existing typed
+<code>FieldSpec</code>. No new module, configurable policy or abstraction is introduced.
+The planner's separate inference-policy arbitration was considered and left for
+its own evidence rather than combining two refactors.</p>
+<p>The null/type/date/Decimal branches are AST-identical to the extracted block.
+All rows' key sets are still checked before any scalar conversion; conversion
+still visits rows and then declared fields. Nullability precedes type parsing.
+Exact integer/float checks still reject booleans; date still rejects datetime.
+Decimal precision, scale, bounded formatting and range checks retain their
+order. Arrow timezone/mixed-offset handling, wide-integer encoding, native
+column schemas and recursive explicit-invalid fallback stay in the coordinator.
+Caller rows are not mutated. Public APIs, artifacts, privacy, limits, dependency
+versions and transformation registration do not change; no contract amendment
+or release-note entry is required for this internal extraction.</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th style="text-align: right;">Original writer</th>
+<th style="text-align: right;">Proposed writer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>typed_parquet_table</code> Radon complexity</td>
+<td style="text-align: right;">62</td>
+<td style="text-align: right;">33</td>
+</tr>
+<tr>
+<td>Private scalar helper complexity</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">30</td>
+</tr>
+<tr>
+<td>Module sum of function complexity</td>
+<td style="text-align: right;">154</td>
+<td style="text-align: right;">155</td>
+</tr>
+<tr>
+<td>Module physical lines / Radon source lines</td>
+<td style="text-align: right;">430 / 380</td>
+<td style="text-align: right;">434 / 381</td>
+</tr>
+<tr>
+<td>Focused characterization cases passed</td>
+<td style="text-align: right;">219</td>
+<td style="text-align: right;">219</td>
+</tr>
+</tbody>
+</table>
+<p>The added function contributes one complexity entry point; aggregate decisions
+and physical size have not been reduced. The maintenance benefit is the explicit
+scalar/column boundary, not a package-size, speed or broad complexity claim.
+Six new cases characterize later-row schema admission before an earlier null
+cell, row-major competing errors, no caller mutation, bool/numeric rejection and
+date/datetime distinction. Existing tests retain exact DECIMAL, malformed-cell,
+wide-integer, temporal, publication and shared-budget coverage.</p>
+<h2 id="bounded-performance-and-output-comparison">Bounded performance and output comparison<a class="headerlink" href="#bounded-performance-and-output-comparison" title="Permanent link">&para;</a></h2>
+<p>The committed <a href="https://github.com/wa-pis/agent-paranoid-android/blob/codex/refactor-parquet-cell-coercion/scripts/benchmark_parquet_coercion.py">probe</a> uses 10,000
+fictional rows with eight declared fields: integer, float, boolean, string,
+date, timestamp, exact DECIMAL and nullable integer. Three fresh processes per
+source alternate original/proposed. Optional Arrow imports and row/model setup
+precede measurement. The first typed Arrow construction belongs to the timed
+API call; hash/IPC serialization follows it. A separate call measures Python
+tracemalloc peak, excluding native Arrow allocations. Lifetime process RSS
+includes imports, setup, both calls and hash serialization. There is no full
+pipeline, capacity or general RSS claim.</p>
+<table>
+<thead>
+<tr>
+<th>Median</th>
+<th style="text-align: right;">Original</th>
+<th style="text-align: right;">Proposed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Untraced table call</td>
+<td style="text-align: right;">0.610800 s</td>
+<td style="text-align: right;">0.628361 s</td>
+</tr>
+<tr>
+<td>Python traced peak above starting trace</td>
+<td style="text-align: right;">6,429,522 B</td>
+<td style="text-align: right;">6,430,212 B</td>
+</tr>
+<tr>
+<td>Lifetime process maximum RSS</td>
+<td style="text-align: right;">109,379,584 B</td>
+<td style="text-align: right;">110,395,392 B</td>
+</tr>
+</tbody>
+</table>
+<p>The observed call-time median increases <strong>2.88%</strong>; the three-run ranges overlap
+(0.600–0.628 s versus 0.612–0.632 s). A small helper-call overhead remains
+possible. This supports neither a speedup nor a precise regression estimate.
+The traced peak changes by 690 B. All six IPC payloads have identical schema,
+682,512 bytes and SHA-256
+<code>824d070859da995bdcde7daa4d2710f14e4523a52ca48faaff0e1e6cc02e3cb8</code>;
+all source rows remain unchanged. The modest probe does not show a large cost
+that outweighs the narrower ownership boundary; independent acceptance remains
+required. Earlier exploratory timings were not pooled with these six runs.</p>
+<p>Reproduce the fixed probe in fresh processes, alternating sources three times,
+with the same interpreter/Arrow version. Run outside either checkout and select
+the source explicitly; retain every JSON result and the committed harness hash:</p>
+<pre><code class="language-sh">PYTHONPATH=/path/to/original/src /path/to/python /path/to/proposal/scripts/benchmark_parquet_coercion.py
+PYTHONPATH=/path/to/proposal/src /path/to/python /path/to/proposal/scripts/benchmark_parquet_coercion.py
+</code></pre>
+<p>Focused checks on both implementations use <code>test_io_writers.py</code>,
+<code>test_exact_decimal_dataset.py</code>, <code>test_decimal_encoding_limits.py</code>,
+<code>test_portable_scalar_artifacts.py</code>, <code>test_io_workflows.py</code> and
+<code>test_writer_generation_budget.py</code>. The added cases passed before extraction. The isolated original-source run used
+<code>-c /dev/null</code> and reported one refused pytest-cache write; assertions passed.
+Ruff and mypy pass for the writer and committed probe. Full combined release and
+installed-artifact qualification belong to the subsequent integrated source;
+previous <code>9eee32ec7</code> artifacts do not contain this helper.</p>
+              
+</div>
+
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/wa-pis/agent-paranoid-android" class="fa fa-code-fork" style="color: #fcfcfc"> wa-pis/agent-paranoid-android</a>
+        </span>
+    
+    
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../search/main.js"></script>
+      <script src="../../js/version-select.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

@@ -76,33 +76,15 @@
   
   <li class="toctree-l1 current"><a class="reference internal current" href="#">Связанные таблицы</a>
     <ul class="current">
-    <li class="toctree-l2"><a class="reference internal" href="#_2">Для чего это нужно</a>
+    <li class="toctree-l2"><a class="reference internal" href="#_2">Профилирование и вывод спецификации</a>
     </li>
-    <li class="toctree-l2"><a class="reference internal" href="#_3">Что получится в результате</a>
+    <li class="toctree-l2"><a class="reference internal" href="#_3">Проверка контракта</a>
     </li>
-    <li class="toctree-l2"><a class="reference internal" href="#_4">Предварительные требования</a>
+    <li class="toctree-l2"><a class="reference internal" href="#_4">Генерация и повторная валидация</a>
     </li>
-    <li class="toctree-l2"><a class="reference internal" href="#_5">Пошаговое выполнение</a>
-        <ul>
-    <li class="toctree-l3"><a class="reference internal" href="#1">Шаг 1. Постройте профиль</a>
+    <li class="toctree-l2"><a class="reference internal" href="#etl">Независимая проверка сохранённых данных и ETL</a>
     </li>
-    <li class="toctree-l3"><a class="reference internal" href="#2">Шаг 2. Составьте спецификацию</a>
-    </li>
-    <li class="toctree-l3"><a class="reference internal" href="#3">Шаг 3. Проверьте контракт</a>
-    </li>
-    <li class="toctree-l3"><a class="reference internal" href="#4">Шаг 4. Сгенерируйте новые значения</a>
-    </li>
-    <li class="toctree-l3"><a class="reference internal" href="#5">Шаг 5. Проверьте папку повторно</a>
-    </li>
-        </ul>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#_6">Проверка результата</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#_7">Типичные ошибки</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#_8">Упрощённые способы</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#_9">Следующий шаг</a>
+    <li class="toctree-l2"><a class="reference internal" href="#_5">Полный пример и восстановление</a>
     </li>
     </ul></li>
   
@@ -226,7 +208,7 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Maintained stable guidance</strong> · Package 1.8.2
   <br>Package source 8b3c5b8dfbf9ce3267d7b762fd31943dc865f694
-  <br>Documentation 3ed2a565b0e2798a4549ba5e857d4bb609b91354
+  <br>Documentation 53bc9ecb947e02f300dc5ed73b0a6a16903c5020
   <br><a href="../../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Скачать</a>
 </aside>
 
@@ -234,87 +216,85 @@
 
                 <h1 id="_1">Связанные таблицы<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
 <p><a href="../../../getting-started/related-tables/">English</a> · Русский</p>
-<h2 id="_2">Для чего это нужно<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
-<p>Разделите анализ входа и создание строк, чтобы проверить предположения до генерации. Для папки CSV это позволяет отдельно оценить найденные связи.</p>
-<h2 id="_3">Что получится в результате<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
-<p>В <code>out/ru-workflow</code> появятся профиль, проверенная спецификация и набор таблиц customers/orders.</p>
-<h2 id="_4">Предварительные требования<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
-<p>Установлен Python 3.11+ и пакет проекта. Терминал открыт в корне репозитория <code>agent-paranoid-android</code>; виртуальное окружение активно. Входы — только вымышленные файлы из репозитория. Папка назначения новая; есть права чтения входов и записи результата. Для команд ниже используйте macOS/Linux; в PowerShell вводите каждую команду одной строкой без <code>\</code>.</p>
-<h2 id="_5">Пошаговое выполнение<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
-<h3 id="1">Шаг 1. Постройте профиль<a class="headerlink" href="#1" title="Permanent link">&para;</a></h3>
-<p><strong>Что сделать:</strong> Прочитайте вымышленные связанные CSV без использования кеша.</p>
-<p><strong>Где выполнить:</strong> Корень checkout.</p>
-<p><strong>Команда или пример:</strong></p>
-<pre><code class="language-bash">test-data-agent profile-example examples/relational_csv/input --no-cache --output out/ru-workflow/profile.json
+<p>Вымышленный e-commerce пример создаёт <code>customers → orders → order_items</code>.
+Работайте из checkout с пакетом, установленным в активное Python-окружение.
+Выберите новую выходную папку; база данных, AI-провайдер и реальные данные
+не нужны.</p>
+<h2 id="_2">Профилирование и вывод спецификации<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<pre><code class="language-bash">test-data-agent profile-example examples/relational_csv/input \
+  --no-cache --output out/relational/profile.json
+
+test-data-agent infer-spec out/relational/profile.json \
+  --count 12 \
+  --decimal-fields examples/relational_csv/decimal-fields.yaml \
+  --output out/relational/inferred_dataset_spec.yaml
 </code></pre>
-<p><strong>Что должно произойти:</strong> Записаны метаданные двух сущностей и кандидаты зависимостей.</p>
-<p><strong>Как проверить:</strong> В JSON есть entities; исходные строки не возвращаются.</p>
-<p><strong>Если не получилось:</strong> Проверьте наличие папки и один CSV на сущность. При лимите уменьшите вход, не отключайте защиту.</p>
-<h3 id="2">Шаг 2. Составьте спецификацию<a class="headerlink" href="#2" title="Permanent link">&para;</a></h3>
-<p><strong>Что сделать:</strong> Задайте по 12 строк на сущность.</p>
-<p><strong>Где выполнить:</strong> Корень checkout.</p>
-<p><strong>Команда или пример:</strong></p>
-<pre><code class="language-bash">test-data-agent infer-spec out/ru-workflow/profile.json --count 12 --output out/ru-workflow/dataset_spec.yaml
+<p>Профиль содержит метаданные трёх сущностей. Десятичные декларации задают независимо
+написанные вымышленные границы, а не выводят min/max исходных денежных значений.</p>
+<h2 id="_3">Проверка контракта<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<pre><code class="language-bash">python examples/relational_csv/configure_spec.py \
+  out/relational/inferred_dataset_spec.yaml \
+  out/relational/dataset_spec.yaml
 </code></pre>
-<p><strong>Что должно произойти:</strong> Создан редактируемый контракт генерации.</p>
-<p><strong>Как проверить:</strong> Файл YAML читается; сущности и поля совпадают с профилем.</p>
-<p><strong>Если не получилось:</strong> Если профиль отклонён, создайте его заново текущей версией.</p>
-<h3 id="3">Шаг 3. Проверьте контракт<a class="headerlink" href="#3" title="Permanent link">&para;</a></h3>
-<p><strong>Что сделать:</strong> Откройте YAML в текстовом редакторе; проверьте row_count, primary_key, sensitive, распределения, relationships и constraints.</p>
-<p><strong>Где выполнить:</strong> Локальный редактор; файл out/ru-workflow/dataset_spec.yaml.</p>
-<p><strong>Команда или пример:</strong></p>
-<pre><code class="language-yaml">row_count: 12
+<p>Проверка этого примера отклоняет выведенную обратную связь <code>order_items → orders</code>
+и старую построчную формулу суммы заказа, сохраняя их как отклонённых кандидатов.
+Она подтверждает существующий native aggregate mapping: <code>orders.amount</code> равен
+сумме его <code>order_items.line_total</code>, включая ноль для заказа без позиций.
+Клиентский агрегат суммирует заказы этого клиента. Деньги используют точный
+<code>DECIMAL(8,2)</code>; количество и цена в заказе остаются отдельными синтетическими
+атрибутами.</p>
+<p>Проверьте <code>dataset_spec.yaml</code>: число строк, первичные ключи, чувствительность,
+распределения, границы дат, связи и ограничения. Должны быть две активные связи:
+<code>orders.customer_id → customers.customer_id</code> и
+<code>order_items.order_id → orders.order_id</code>. Confidence вывода не является
+одобрением бизнес-модели. Для нового домена самостоятельно проверьте кандидата
+и задайте настоящие бизнес-правила до генерации; готовый скрипт проверки
+применим только к вымышленному примеру.</p>
+<h2 id="_4">Генерация и повторная валидация<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<pre><code class="language-bash">test-data-agent generate out/relational/dataset_spec.yaml \
+  --seed 24680 --format csv \
+  --business-rules examples/relational_csv/rules.yaml \
+  --output out/relational/generated
+
+test-data-agent validate out/relational/dataset_spec.yaml out/relational/generated \
+  --business-rules examples/relational_csv/rules.yaml \
+  --output out/relational/revalidation_report.json
 </code></pre>
-<p><strong>Что должно произойти:</strong> Вы понимаете, какие поля и связи будут созданы.</p>
-<p><strong>Как проверить:</strong> У каждой связи существуют оба поля; категории не содержат чувствительных значений; даты соответствуют задаче.</p>
-<p><strong>Если не получилось:</strong> Если смысл связи неизвестен, остановитесь и уточните у владельца домена. Не считайте confidence доказательством.</p>
-<h3 id="4">Шаг 4. Сгенерируйте новые значения<a class="headerlink" href="#4" title="Permanent link">&para;</a></h3>
-<p><strong>Что сделать:</strong> Используйте проверенный контракт и явный seed.</p>
-<p><strong>Где выполнить:</strong> Корень checkout.</p>
-<p><strong>Команда или пример:</strong></p>
-<pre><code class="language-bash">test-data-agent generate out/ru-workflow/dataset_spec.yaml --seed 24680 --format csv --output out/ru-workflow/generated
+<p>Ожидаются по 12 строк в <code>customers.csv</code>, <code>orders.csv</code> и <code>order_items.csv</code>.
+Manifest должен содержать <code>synthetic=true</code>, <code>source_rows_copied=false</code> и
+<code>validation_valid=true</code>. Идентификаторы создаются заново, дочерние ключи ссылаются
+на созданных родителей. Повторная валидация использует ту же спецификацию и
+бизнес-правила, сохраняя <code>generated/validation_report.json</code>. Для следующего
+повтора выберите новое имя отчёта.</p>
+<h2 id="etl">Независимая проверка сохранённых данных и ETL<a class="headerlink" href="#etl" title="Permanent link">&para;</a></h2>
+<pre><code class="language-bash">python examples/relational_csv/check_etl.py out/relational/generated
 </code></pre>
-<p><strong>Что должно произойти:</strong> Появятся customers.csv, orders.csv и отчёты.</p>
-<p><strong>Как проверить:</strong> В manifest synthetic=true, source_rows_copied=false, validation_valid=true.</p>
-<p><strong>Если не получилось:</strong> При противоречащих правилах исправьте spec; не выключайте validation.</p>
-<h3 id="5">Шаг 5. Проверьте папку повторно<a class="headerlink" href="#5" title="Permanent link">&para;</a></h3>
-<p><strong>Что сделать:</strong> Передайте папку данных, а не отдельный CSV.</p>
-<p><strong>Где выполнить:</strong> Корень checkout.</p>
-<p><strong>Команда или пример:</strong></p>
-<pre><code class="language-bash">test-data-agent validate out/ru-workflow/dataset_spec.yaml out/ru-workflow/generated --output out/ru-workflow/revalidation.json
+<p>Проверка перечитывает сохранённый результат, проверяет PK/FK, сверяет каждую
+позицию точной формулой <code>quantity * unit_price</code> и каждый заказ с суммой его
+позиций, затем загружает данные в новую SQLite в памяти с деньгами в целых
+копейках. SQLite повторяет групповую сверку, включая пустые заказы. Должны быть
+отклонены четыре неверные правки: два внешних ключа, формула позиции и обратный
+порядок дат. Ожидаются <code>financial_totals_reconciled=true</code>,
+<code>rejected_invalid_mutations=4</code> и по 12 строк на таблицу. Проверка возвращает
+только счётчики и закрывает временную базу.
+Этот автоматический прогон не является внешним пользовательским пилотом и не
+доказывает соответствие выведенного контракта новому бизнесу.</p>
+<h2 id="_5">Полный пример и восстановление<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<pre><code class="language-bash">bash examples/relational_csv/run.sh out/relational-example
+python examples/relational_csv/check_etl.py out/relational-example/generated
 </code></pre>
-<p><strong>Что должно произойти:</strong> Выполнена независимая валидация по тому же контракту.</p>
-<p><strong>Как проверить:</strong> Код 0 и valid=true в отчёте.</p>
-<p><strong>Если не получилось:</strong> При коде 1 прочитайте секции отчёта; при коде 2 проверьте пути и параметры.</p>
-<h2 id="_6">Проверка результата<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
-<p>Убедитесь, что обе таблицы содержат по 12 строк. Повторная валидация должна включать schema, relationships, constraints и privacy. Совпадение отчёта с контрактом не доказывает, что автоматически выведенный контракт верно отражает бизнес.</p>
-<h2 id="_7">Типичные ошибки<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
-<table>
-<thead>
-<tr>
-<th>Ошибка</th>
-<th>Причина</th>
-<th>Решение</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>unsafe filesystem path</code></td>
-<td>Небезопасный путь</td>
-<td>Выберите обычный каталог без symlink-компонентов.</td>
-</tr>
-<tr>
-<td>Код 1 при validate</td>
-<td>Нарушен проверяемый контракт</td>
-<td>Прочитайте errors соответствующей секции и исправьте spec или генерацию.</td>
-</tr>
-</tbody>
-</table>
-<h2 id="_8">Упрощённые способы<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
-<p><code>generate-from-example</code> (синоним <code>generate-from-csv-folder</code>) выполняет весь процесс для папки: <code>test-data-agent generate-from-example examples/relational_csv/input --count 12 --seed 24680 --format csv --no-cache --output out/ru-folder</code>. Он создаёт <code>profile.json</code>, <code>dataset_spec.yaml</code>, файлы сущностей и отчёты. Этот сокращённый пример сверён с parser, но отдельно не запускался в аудите; для нового домена предпочтительны отдельные этапы с review.</p>
-<p>Кеш папочных профилей хранит метаданные и учитывает имена, размеры, время изменения файлов, sampling и нормализованную local-category политику; при чтении разрешения перепроверяются. Это не криптографическое доказательство неизменности: после изменения входов используйте <code>--no-cache</code>. <code>--rule-sample-rows</code> по умолчанию 50 000; найденные правила описывают ограниченную выборку. См. <a href="../../../agent-guides/profiling/">профилирование</a>.</p>
-<h2 id="_9">Следующий шаг<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h2>
-<p><a href="../../how-to/business-rules/">Бизнес-правила</a>.</p>
+<p>Скрипт повторяет все этапы для вымышленной фикстуры с seed <code>24680</code>.
+Используйте новую папку; не перезаписывайте сохранённые свидетельства. При ошибке
+валидации локально проверьте отчёт и контракт. После изменения входов используйте
+<code>--no-cache</code>: кеш метаданных учитывает файлы и разрешения, но не является
+криптографическим доказательством неизменности. Вывод правил использует не более
+заданного <code>--rule-sample-rows</code> (по умолчанию 50 000).</p>
+<p>Для явно проверенного нечувствительного enum в новом staged workflow добавьте
+тот же field-scoped <code>--local-category orders.status</code> при профилировании.
+Свободный текст <code>orders.cancellation_reason</code> не подходит. Исключение не копирует
+исходные строки и не раскрывает категории внешним advisors или default MCP.
+См. <a href="../../concepts/profiles-and-specs/">профили и спецификации</a> и
+<a href="../../../getting-started/product-validation-pilot/#pilot-scorecard">scorecard пилота — English</a>.</p>
               
 </div>
 

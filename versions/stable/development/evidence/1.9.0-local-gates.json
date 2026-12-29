@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "source": {
+    "fetched_main": "73f3d88e5a3f405f4ddbb89838a76d8569c70434",
+    "baseline_check_revision": "79df7887b24cbb03a9d005688382b70f252374e7",
+    "baseline_runtime_equivalent_to_fetched_main": true,
+    "integration_revision": "9eee32ec7d70488310719d5f6cdc05fc448c8a74",
+    "runtime_tree_sha256": "a706028f2c2d4c04130397d64a177b4945dbdf57cfc86274a1f23809bde5c169",
+    "integration_resource_revision": "79df7887b24cbb03a9d005688382b70f252374e7",
+    "subsequent_scanner_only_delivery_revision": "8579e0abefa830c43aafcb9a7d9dba20cae74597",
+    "scanner_followup_in_qualified_integration": false
+  },
+  "publication": {
+    "internal_development_artifact_version": "1.8.2",
+    "candidate_version_bumped": false,
+    "artifacts_published": false,
+    "github_main_unchanged": true,
+    "release_ready": false,
+    "owner_publication_authorized": false
+  },
+  "baseline_release_gate": {
+    "command": "scripts/check_release.sh",
+    "exit_code": 0,
+    "passed": 7757,
+    "skipped": 34,
+    "coverage_percent": 92.88,
+    "statements": 22573,
+    "missed_statements": 1608,
+    "log_sha256": "824502c1cce150aa328acbea8a24c98868b823e3ef7ae206b7c44ad66c4d7123",
+    "pytest_duration_seconds": 365.08,
+    "whole_gate_wall_time_measured": false
+  },
+  "integration_release_gate": {
+    "command": "scripts/check_release.sh",
+    "exit_code": 0,
+    "passed": 8031,
+    "skipped": 34,
+    "coverage_percent": 92.97,
+    "statements": 23195,
+    "missed_statements": 1631,
+    "log_sha256": "a0f62b9f463dcd5296cc8f2699f1bff86bccfe58e880f8c28160b49228d52a49",
+    "mypy_source_files": 186,
+    "separate_direct_api_privacy_sql_cases_passed": 28,
+    "checks_passed": [
+      "ruff",
+      "mypy",
+      "compile",
+      "dependency_licenses",
+      "dependency_compatibility",
+      "direct_safety_boundaries",
+      "full_pytest_coverage",
+      "operational_resource_budgets",
+      "dataset_spec_schema_freshness",
+      "business_rules_schema_freshness",
+      "quickstart"
+    ],
+    "pytest_duration_seconds": 392.02,
+    "whole_gate_wall_time_measured": false
+  },
+  "strict_integration_checks": {
+    "mkdocs_passed": true,
+    "openspec_passed": 37,
+    "openspec_failed": 0,
+    "frozen_offline_export_passed": true,
+    "offline_lock_check_passed": true,
+    "locked_packages": 117,
+    "dependencies_changed": false
+  },
+  "independent_agent_reviews": {
+    "human_review": false,
+    "integration": {
+      "revision": "9eee32ec7d70488310719d5f6cdc05fc448c8a74",
+      "changed_paths": 77,
+      "focused_passed": 241,
+      "unresolved_findings": 0
+    },
+    "corrected_ddl": {
+      "revision": "7c6be2715fca1f544a19679083b2d3cd028c4fbc",
+      "focused_passed": 774,
+      "new_ddl_tests": 205,
+      "unresolved_findings": 0
+    }
+  },
+  "artifacts": [
+    {
+      "kind": "wheel",
+      "filename": "agent_paranoid_android-1.8.2-py3-none-any.whl",
+      "bytes": 497141,
+      "sha256": "8c0cfb8bfd6fcbdafd817ec906060c70a1ba217d33a1e8ee64975b88d370de20"
+    },
+    {
+      "kind": "sdist",
+      "filename": "agent_paranoid_android-1.8.2.tar.gz",
+      "bytes": 3891005,
+      "sha256": "31dcd269369723a2b404a4a6b59e06b23be2a84232a8ec57f6ff7cc0b0757219"
+    }
+  ],
+  "installed_acceptance": {
+    "profile": "base",
+    "artifacts": [
+      "wheel",
+      "sdist"
+    ],
+    "separate_clean_virtual_environments": true,
+    "outside_checkout": true,
+    "pythonpath_unset": true,
+    "offline_locked_core_packages": 7,
+    "base_profile_passed": true,
+    "base_profile_log_sha256": "dee044e1915590f77229cff95c68da05bd95b48379caaf7242149e7e2887dfe7",
+    "workflow_record": "1.9.0-installed-acceptance.json",
+    "workflow_record_sha256": "0933378dd41d9dfc56b7043574b1b2a5f73ddece32120f997821f94987aa7510",
+    "local_harness_sha256": "c0de58cfcf32cc63c53394170efa175d47bcfd262609850bbbcc06ab247fc942",
+    "automated_only": true,
+    "participant_pilot": false
+  },
+  "census_records": [
+    {
+      "filename": "1.9.0-integrated-audit.json",
+      "sha256": "aa856b574f719b238de91bc6ddfa3c440b3951510d1af92467c9fd5644e5cbb8"
+    },
+    {
+      "filename": "1.9.0-integrated-imports.json",
+      "sha256": "3dc92a24bd881731359034cb1ea5e0bc676b3a877c501bd4969498aa1691e34f"
+    }
+  ],
+  "remote_delivery": {
+    "feature_prs": [
+      819,
+      820,
+      821,
+      822,
+      823
+    ],
+    "draft": true,
+    "merged": false,
+    "ci_at_checkpoint": "pending",
+    "final_report_review": "pending",
+    "requires_exact_delivered_head_ci": true,
+    "resource_ci_followup": {
+      "pr": 821,
+      "failed_head": "79df7887b24cbb03a9d005688382b70f252374e7",
+      "failed_job": "Secret history scan",
+      "rule": "generic-api-key",
+      "matches": 4,
+      "verified_match_kind": "tracked source_sha256[src/test_data_agent/trino_auth.py]",
+      "correction_head": "8579e0abefa830c43aafcb9a7d9dba20cae74597",
+      "changed_file": ".gitleaksignore",
+      "exact_commit_file_rule_line_fingerprints": 4,
+      "broad_allowlist_added": false,
+      "executable_source_changed": false,
+      "immutable_reports_changed": false,
+      "source_blob_report_hash_line_verification_passed": true,
+      "independent_exact_head_review": "pending",
+      "fresh_remote_ci": "pending",
+      "qualified_full_gate_and_artifact_source_remains": "9eee32ec7d70488310719d5f6cdc05fc448c8a74"
+    }
+  },
+  "openspec_debt": {
+    "preexisting_changes_open": [
+      "bounded-profile-statistics",
+      "external-feedback-1-6",
+      "trino-authenticated-profiling",
+      "port-local-improvements-1-7-1",
+      "project-evidence-and-onboarding"
+    ],
+    "new_changes_active_in_proposals": [
+      "repair-relational-onboarding",
+      "import-postgresql-ddl-metadata",
+      "seed-aware-identifier-forecast"
+    ],
+    "archived_by_this_report": []
+  }
+}

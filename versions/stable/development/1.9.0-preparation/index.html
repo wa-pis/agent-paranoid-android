@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wa-pis.github.io/agent-paranoid-android/versions/1.8.2/development/1.9.0-preparation/" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>1.9.0 preparation and release decision - Agent Paranoid Android</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link href="../../css/print-site.css" rel="stylesheet" />
+        <link href="../../css/print-site-readthedocs.css" rel="stylesheet" />
+        <link href="../../stylesheets/handbook.css" rel="stylesheet" />
+        <link href="../../css/version-select.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "1.9.0 preparation and release decision";
+        var mkdocs_page_input_path = "development/1.9.0-preparation.md";
+        var mkdocs_page_url = "/agent-paranoid-android/versions/1.8.2/development/1.9.0-preparation/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+ 
+
+
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+
+          <a href="../.." class="icon icon-home"> Agent Paranoid Android
+        </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<div lang="en">
+
+  
+    
+
+<p class="caption"><span class="caption-text">Start Here</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../..">Overview</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/installation/">Installation</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/first-csv/">First CSV Dataset</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/related-tables/">Related Tables</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/review-output/">Review The Output</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">How-To Guides</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/business-rules/">Add Business Rules</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/postgresql/">Profile PostgreSQL</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/trino/">Profile Through Trino</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/transformation/">Transform Local Data</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/dataset-capacity/">Forecast And Scale Datasets</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/parallel-generation/">Parallel And Streaming CSV</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Integrations</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/mcp/">Connect An MCP Client</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../ai_integration/">Connect An AI Client</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../operations/containers/">Containers</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Reference</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../reference/">Reference Index</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../concepts/choosing-an-approach/">Choose An Approach</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../concepts/profiles-and-specs/">Profiles And Specs</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../concepts/safety-model/">Safety Model</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Help</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../operations/troubleshooting/">Troubleshooting</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../known-issues/">Known Issues</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Documentation</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../downloads/">Downloads</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../versions/">Versions</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../roadmap/">Roadmap</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<ul>
+  <li class="toctree-l1">
+    <a class="reference internal" href="../../history/">History And Maintenance</a>
+  </li>
+</ul>
+
+  
+
+  
+    
+  
+
+</div>
+
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+<i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+<a href="../..">Agent Paranoid Android</a>
+
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">1.9.0 preparation and release decision</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/wa-pis/agent-paranoid-android/edit/main/docs/development/1.9.0-preparation.md">Edit on wa-pis/agent-paranoid-android</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+
+
+
+
+<nav class="language-switch" aria-label="Language / Язык">
+  
+    <strong lang="en" aria-current="true">English</strong> ·
+    <a href="../../ru/" hreflang="ru" lang="ru">Русский (главная)</a>
+  
+</nav>
+
+<div lang="en">
+
+<aside class="documentation-identity" aria-label="Documentation version">
+  <strong>Maintained stable guidance</strong> · Package 1.8.2
+  <br>Package source 8b3c5b8dfbf9ce3267d7b762fd31943dc865f694
+  <br>Documentation 53bc9ecb947e02f300dc5ed73b0a6a16903c5020
+  <br><a href="../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
+</aside>
+
+
+
+                <h1 id="190-preparation-and-release-decision">1.9.0 preparation and release decision<a class="headerlink" href="#190-preparation-and-release-decision" title="Permanent link">&para;</a></h1>
+<p><strong>Preparation is in progress; 1.9.0rc1 is not yet ready for publication.</strong> This
+checkpoint records separately reviewed proposals and available evidence. It does
+not declare them merged, packaged or released. Stable
+<a href="../../1.8.2-release-status/">1.8.2 remains the published recommendation</a>.
+No version bump, tag, package publication or GitHub merge is part of this report.</p>
+<h2 id="source-and-completed-work-reconciliation">Source and completed-work reconciliation<a class="headerlink" href="#source-and-completed-work-reconciliation" title="Permanent link">&para;</a></h2>
+<p>The authoritative remote default was resolved as <code>main</code> and fetched at
+<code>73f3d88e5a3f405f4ddbb89838a76d8569c70434</code> (merged #818). The original checkout
+was clean on <code>codex/fix-relational-scenario-row-aliases</code>,
+<code>f353a4ec1c8e671ae9b3441f1f1512b1982f1f26</code>: 0 ahead / 202 behind fetched main,
+0 ahead / 53 behind its upstream. Work was isolated on clean feature branches created from the fetched base;
+the original checkout was retained. No work was reset,
+stashed, rebased or discarded. Dependency versions and runtime defaults were
+retained.</p>
+<p>The base already includes <a href="https://github.com/wa-pis/agent-paranoid-android/pull/814">#814</a>
+(legacy-profile simplification), <a href="https://github.com/wa-pis/agent-paranoid-android/pull/815">#815</a>
+(bounded JSON Schema import), <a href="https://github.com/wa-pis/agent-paranoid-android/pull/816">#816</a>
+(source-bound relational measurements), <a href="https://github.com/wa-pis/agent-paranoid-android/pull/817">#817</a>
+(JSON Schema baseline/archive reconciliation), and
+<a href="https://github.com/wa-pis/agent-paranoid-android/pull/818">#818</a>
+(saved effective-spec fingerprints and individual CSV sizes in the benchmark).
+Those implementations were retained. Historical reports remain historical; the
+current #818-based campaign records its own repeats and preserves the originals.</p>
+<p>Draft <a href="https://github.com/wa-pis/agent-paranoid-android/pull/756">#756</a> remains
+open at <code>7e16db09584b6e920d777a6e1c64cc4c8f623231</code>. Its useful e-commerce work was
+ported onto the fetched base in #820. Old roadmap/inventory, documentation-build
+housekeeping and CI changes were excluded; old CI does not qualify the new head.
+The owner can disposition the superseded draft after reviewed replacement
+integration; this report does not close it.</p>
+<h2 id="delivery-queue-and-current-integration">Delivery queue and current integration<a class="headerlink" href="#delivery-queue-and-current-integration" title="Permanent link">&para;</a></h2>
+<p>Seven PRs are open/draft: six implementation/evidence proposals and this report.
+They are unmerged on GitHub. Implementation and integration review is independent
+agent review; it does not close the separate human-SHA evidence task. Live PR
+pages are authoritative after this checkpoint; the refreshed report head needs
+its own review and applicable CI.</p>
+<table>
+<thead>
+<tr>
+<th>PR / scope</th>
+<th>Exact implementation or delivery head</th>
+<th>Evidence / delivery status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/wa-pis/agent-paranoid-android/pull/819">#819</a>: relationship memory and package audit</td>
+<td><code>a45e502c70fc89ff537956a5e3eb6bea444d1c81</code></td>
+<td>Reviewed allocation improvement; draft, unmerged; final CI checkpoint below</td>
+</tr>
+<tr>
+<td><a href="https://github.com/wa-pis/agent-paranoid-android/pull/820">#820</a>: exact-money onboarding</td>
+<td><code>1b49841816cc539ae80b25498388318d9ef15355</code></td>
+<td>Saved-output/SQLite checks, repeatability and cached clean-wheel rehearsal; draft, unmerged</td>
+</tr>
+<tr>
+<td><a href="https://github.com/wa-pis/agent-paranoid-android/pull/821">#821</a>: resource evidence</td>
+<td>Delivery <code>8579e0abefa830c43aafcb9a7d9dba20cae74597</code>; original evidence <code>79df7887b24cbb03a9d005688382b70f252374e7</code></td>
+<td>Four immutable reports, 24 successful measured runs; narrow scanner correction reviewed; fresh history scan passed</td>
+</tr>
+<tr>
+<td><a href="https://github.com/wa-pis/agent-paranoid-android/pull/822">#822</a>: identifier forecast</td>
+<td><code>180aa005c9c3d72bfe7cf78505312989cb5e2655</code></td>
+<td>Four exact-spec comparisons and arithmetic/cache/contracts reviewed; draft, unmerged</td>
+</tr>
+<tr>
+<td><a href="https://github.com/wa-pis/agent-paranoid-android/pull/823">#823</a>: PostgreSQL DDL</td>
+<td><code>7c6be2715fca1f544a19679083b2d3cd028c4fbc</code></td>
+<td>Corrected head independently reviewed; 774 focused tests, including 205 new DDL tests; draft, unmerged</td>
+</tr>
+<tr>
+<td><a href="https://github.com/wa-pis/agent-paranoid-android/pull/825">#825</a>: readiness report</td>
+<td>This refresh; prior public head <code>f7fbf8e6698bd3de780dfcaf47971100cf96c00f</code></td>
+<td>New evidence/decision refresh; final exact-head review and fresh CI required</td>
+</tr>
+<tr>
+<td><a href="https://github.com/wa-pis/agent-paranoid-android/pull/826">#826</a>: Parquet scalar boundary</td>
+<td><code>837428605dfd3f4fbef3821e412c59ea0613aef9</code></td>
+<td>305 focused checks and 740 independent differential observations; draft, unmerged</td>
+</tr>
+</tbody>
+</table>
+<p>Evidence remains in its source proposals:
+<a href="https://github.com/wa-pis/agent-paranoid-android/blob/codex/prepare-1-9-resource-evidence/docs/development/1.9.0-resource-evidence.md">resource campaign</a>,
+<a href="https://github.com/wa-pis/agent-paranoid-android/blob/codex/prepare-1-9-audit/docs/development/1.9.0-refactor-audit.md">package audit</a>,
+<a href="https://github.com/wa-pis/agent-paranoid-android/blob/codex/prepare-1-9-onboarding/openspec/changes/repair-relational-onboarding/verification.md">onboarding verification</a>,
+<a href="https://github.com/wa-pis/agent-paranoid-android/blob/codex/prepare-1-9-ddl/openspec/changes/import-postgresql-ddl-metadata/verification.md">DDL verification</a>,
+<a href="https://github.com/wa-pis/agent-paranoid-android/blob/codex/refine-identifier-forecast/docs/development/1.9.0-identifier-forecast.md">forecast comparison</a>,
+and <a href="https://github.com/wa-pis/agent-paranoid-android/blob/codex/refactor-parquet-cell-coercion/docs/development/1.9.0-parquet-coercion.md">Parquet assessment</a>.
+Branch links can advance; exact heads and retained source fingerprints bind the
+reported checks.</p>
+<p>Current integration is <code>1b76a056c9c023af2c2807288ae6887b5fbc269d</code>: all seven
+proposal heads are ancestors, including the report's prior head and the six
+implementation/evidence heads. All 89 changed paths received independent merge
+review, with 224 focused tests and no unresolved finding. This is an isolated
+integration, not a GitHub merge, candidate release or owner acceptance. Main
+remains at fetched <code>73f3d88e5</code>.</p>
+<h3 id="remote-ci-follow-up-source-hash-detections">Remote CI follow-up: source-hash detections<a class="headerlink" href="#remote-ci-follow-up-source-hash-detections" title="Permanent link">&para;</a></h3>
+<p>At resource head <code>79df7887…</code>, #821's <strong>Secret history scan failed</strong> on four
+<code>generic-api-key</code> matches in immutable resource JSON reports. They were the
+verified tracked <code>source_sha256["src/test_data_agent/trino_auth.py"]</code>, not
+credentials. Follow-up <code>8579e0ab…</code> adds only four exact commit/file/rule/line
+fingerprints to <code>.gitleaksignore</code>, plus comments. Source/report hash and line
+verification plus independent exact-head review passed; no broad path/value
+allowlist or report/runtime change was introduced.</p>
+<p>The fresh <a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/52380802595/job/162020951447">history-scan job</a>
+passed. The failed original remains historical evidence. At the final poll, the observed heads of #819/#820/#821/#822/#823 and the prior</p>
+<h1 id="825-report-head-are-green-826-has-40-passed-5-skipped-11-pending-checks">825 report head are green. #826 has 40 passed / 5 skipped / 11 pending checks,<a class="headerlink" href="#825-report-head-are-green-826-has-40-passed-5-skipped-11-pending-checks" title="Permanent link">&para;</a></h1>
+<p>with no failures at that poll. This refresh creates a new #825 head requiring
+fresh CI; the snapshot is not an all-green claim for future heads.</p>
+<h2 id="stage-completion-criteria-and-actual-status">Stage completion criteria and actual status<a class="headerlink" href="#stage-completion-criteria-and-actual-status" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Completion criterion</th>
+<th>Current outcome / remaining gate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0: synchronize and avoid duplication</td>
+<td>Fetched default SHA, clean/dirty and divergence recorded; #814–#818/#756 reconciled</td>
+<td>Complete for the starting source; existing work retained and useful #756 changes ported</td>
+</tr>
+<tr>
+<td>1: resource measurement</td>
+<td>Three repeats of each admitted case; separate data/control errors, hashes, phases, RSS, scratch and failure records</td>
+<td>Local measurement complete: 24 successful runs in four reports cover 1k/10k per related table and independent 100k/1M totals; no larger related workload admitted by the unchanged harness. Revised identifier model is proposed separately</td>
+</tr>
+<tr>
+<td>2: architecture/performance</td>
+<td>Whole-package census, justified changes, behavior characterization and before/after evidence</td>
+<td>Local census and memory improvement complete for #819; #826 adds one cohesive scalar/column boundary with exact-output checks and an explicit possible small call overhead. Large-function, partial-duplication and deferred-cycle investigations remain scoped debt, not proved runtime defects or a completed human code audit</td>
+</tr>
+<tr>
+<td>3: onboarding/e-commerce</td>
+<td>Exact money and grouped sums including empty orders; saved-output/SQLite validation, fresh revalidation reports, seeded repeats, clean installation and EN/RU parity</td>
+<td>Local implementation, installed acceptance and integration complete for #820. Cached clean-wheel rehearsal reaches the first independently checked bundle in 2.562 s; actual participant usefulness and novice timing remain unverified</td>
+</tr>
+<tr>
+<td>4: local PostgreSQL DDL</td>
+<td>OpenSpec first; strict bounded metadata subset, no SQL execution/database connection, clear refusals, CLI/examples/tests</td>
+<td>Local implementation, independent re-review, integration and combined gate complete for #823; remote CI/delivery remain pending. Supported/rejected constraints must follow its contract; no blanket PostgreSQL compatibility claim</td>
+</tr>
+<tr>
+<td>5: OpenSpec/debt</td>
+<td>Inventory each active change and retain external gaps; archive only after delivery/baseline reconciliation</td>
+<td>Local inventory/reconciliation complete; five pre-existing changes remain open for external evidence. New onboarding, DDL and estimator changes remain active in their own PRs; no archive performed</td>
+</tr>
+<tr>
+<td>6: candidate preparation</td>
+<td>Exact combined regression, API/CLI/MCP, package builds/installs, strict docs/OpenSpec/security, CI and release decision</td>
+<td>Current source review, full gate, builds, base/optional installed acceptance and census complete. The retained sandbox attempt failed on TTY access; the same-source full rerun with controlling-TTY access passed. Remote CI/delivery, final report review and owner candidate-version/artifact decision remain pending. Version/publishing authorization has not been granted</td>
+</tr>
+</tbody>
+</table>
+<h2 id="measurements-before-and-after">Measurements before and after<a class="headerlink" href="#measurements-before-and-after" title="Permanent link">&para;</a></h2>
+<p>These scopes are intentionally separate: new metadata forecasts are compared to
+unchanged measured bytes; the internal validator benchmark measures allocations;
+the final combined code census measures the integrated source. No timing speedup
+is inferred from a forecast improvement or an allocation reduction.</p>
+<table>
+<thead>
+<tr>
+<th>Forecast workload</th>
+<th style="text-align: right;">CSV error, revision 1 → 2</th>
+<th style="text-align: right;">Full-bundle error, revision 1 → 2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Three tables, 1,000 each</td>
+<td style="text-align: right;">+48.69% → +21.09%</td>
+<td style="text-align: right;">+71.35% → +45.80%</td>
+</tr>
+<tr>
+<td>Three tables, 10,000 each</td>
+<td style="text-align: right;">+48.64% → +21.03%</td>
+<td style="text-align: right;">+51.07% → +23.68%</td>
+</tr>
+<tr>
+<td>Independent table, 100,000</td>
+<td style="text-align: right;">+9.20% → +3.52%</td>
+<td style="text-align: right;">+9.43% → +3.76%</td>
+</tr>
+<tr>
+<td>Independent table, 1,000,000</td>
+<td style="text-align: right;">+9.19% → +3.51%</td>
+<td style="text-align: right;">+9.22% → +3.54%</td>
+</tr>
+</tbody>
+</table>
+<p>Errors use <code>(predicted - actual) / actual * 100</code>. All four cases require the
+reconstructed effective spec to match the measured saved-spec fingerprint.
+The seed/domain/pool calculation changes a known arithmetic component without
+fitting coefficients to these datasets. Control artifacts still overpredict by
+approximately 352% for the relational fixture and 634% for the independent one;
+the fixed overhead was retained. Duration, RSS and scratch have no metadata
+forecast model, so forecast errors for them are absent, not zero.</p>
+<table>
+<thead>
+<tr>
+<th>Resource workload</th>
+<th style="text-align: right;">Median bundle API / rows per second</th>
+<th style="text-align: right;">Maximum sampled process-tree RSS</th>
+<th style="text-align: right;">CSV / full bundle bytes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Three tables, 1,000 each</td>
+<td style="text-align: right;">0.527601 s / 5,686</td>
+<td style="text-align: right;">76,496,896 B</td>
+<td style="text-align: right;">217,346 / 234,853</td>
+</tr>
+<tr>
+<td>Three tables, 10,000 each</td>
+<td style="text-align: right;">5.090114 s / 5,894</td>
+<td style="text-align: right;">100,270,080 B</td>
+<td style="text-align: right;">2,173,086 / 2,190,630</td>
+</tr>
+<tr>
+<td>Independent table, 100,000</td>
+<td style="text-align: right;">5.059389 s / 19,765</td>
+<td style="text-align: right;">499,957,760 B</td>
+<td style="text-align: right;">28,175,783 / 28,186,458</td>
+</tr>
+<tr>
+<td>Independent table, 1,000,000</td>
+<td style="text-align: right;">46.347742 s / 21,576</td>
+<td style="text-align: right;">587,579,392 B</td>
+<td style="text-align: right;">281,763,054 / 281,773,731</td>
+</tr>
+</tbody>
+</table>
+<p>Resource admission checked RAM/disk first: 38,654,705,664 B physical RAM and
+364,720,214,016 B free disk. The relational harness retained 10,000 rows per
+table, 128 MiB output, 60 s generation and 90 s outer timeout. The independent
+harness retained its explicit 1,000,000 rows / 25,000,000 cells, 4 GiB output,
+600 s timeout and 4 GiB sampled-RSS stop. These experimental caps do not raise
+runtime defaults. Sampling can miss peaks and shared-page RSS
+can be counted more than once. Each report retains per-CSV sizes, exclusive
+phase timings, hashes and removed owned scratch directories. The relational
+five-rule historical workload does not test the separate exact-money aggregate
+onboarding contract. Installed distribution metadata was 1.8.2rc1 while measured
+source was 1.8.2; immutable reports retain that difference. No dependency upgrade
+was performed. Later no-dependency local installation aligned package metadata
+for checks without relabeling these measurements.</p>
+<table>
+<thead>
+<tr>
+<th>Code / validation metric</th>
+<th style="text-align: right;">Fetched base</th>
+<th style="text-align: right;">Focused #819</th>
+<th style="text-align: right;">Current <code>1b76a056c9</code> integration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Runtime Python files</td>
+<td style="text-align: right;">181</td>
+<td style="text-align: right;">181</td>
+<td style="text-align: right;">184</td>
+</tr>
+<tr>
+<td>Physical runtime lines</td>
+<td style="text-align: right;">41,625</td>
+<td style="text-align: right;">41,627</td>
+<td style="text-align: right;">42,473</td>
+</tr>
+<tr>
+<td>Non-empty runtime lines</td>
+<td style="text-align: right;">36,964</td>
+<td style="text-align: right;">36,966</td>
+<td style="text-align: right;">37,729</td>
+</tr>
+<tr>
+<td>AST functions, nested/async included</td>
+<td style="text-align: right;">1,529</td>
+<td style="text-align: right;">1,529</td>
+<td style="text-align: right;">1,560</td>
+</tr>
+<tr>
+<td>Radon function census</td>
+<td style="text-align: right;">1,516</td>
+<td style="text-align: right;">1,516</td>
+<td style="text-align: right;">1,547</td>
+</tr>
+<tr>
+<td>Sum of Radon function complexity</td>
+<td style="text-align: right;">9,908</td>
+<td style="text-align: right;">9,908</td>
+<td style="text-align: right;">10,165</td>
+</tr>
+<tr>
+<td>Exact whole-function-body clone groups</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>Eager / deferred / typing import edges</td>
+<td style="text-align: right;">1,000 / 135 / 14</td>
+<td style="text-align: right;">same</td>
+<td style="text-align: right;">1,020 / 136 / 14</td>
+</tr>
+<tr>
+<td>Eager / eager+deferred cyclic components</td>
+<td style="text-align: right;">0 / 8</td>
+<td style="text-align: right;">same</td>
+<td style="text-align: right;">0 / 8</td>
+</tr>
+<tr>
+<td>Full-suite statement coverage</td>
+<td style="text-align: right;">92.88% (22,573 statements / 1,608 missed)</td>
+<td style="text-align: right;">No separate full gate</td>
+<td style="text-align: right;">92.99% (23,196 statements / 1,625 missed)</td>
+</tr>
+</tbody>
+</table>
+<p>The final full gate passes 8,037 tests / 34 skips, with 92.99% statement coverage.
+The 0.11-percentage-point change from baseline compares different statement
+sets; it is not a safety or performance score. Pytest takes 378.28 s; a separate
+wrapper measures the whole gate at 383.352630 s. Earlier gate timings below
+remain pytest-only observations.</p>
+<p>The immutable <a href="../evidence/1.9.0-final-audit.json">current code census</a> and
+<a href="../evidence/1.9.0-final-imports.json">import graph</a> bind runtime-tree digest
+<code>42af8477dfe6781d9eba2f764664ca0d47fed28462441ecacfb6ba913828b353</code>
+to <code>1b76a056c9c023af2c2807288ae6887b5fbc269d</code>. The 848-line increase from main
+primarily adds the DDL surface; package size and aggregate complexity were not
+reduced. Radon A/B/C/D/E/F counts are 1,012/241/193/62/22/17, versus
+995/237/188/57/21/18 at the base. Five exact-body clone groups retain distinct
+contracts. Partial/semantic duplication remains incompletely covered; zero eager
+cycles and eight deferred components do not prove every dynamic import order.
+Radon/Vulture are disposable analysis tools, not project dependencies.</p>
+<p>The #819 validator's auxiliary traced peaks change 11,287,936→10,487,220 B
+(−7.09%) for distinct children and 10,645,356→9,877,444 B (−7.21%) for duplicate
+children. Median calls change 43.947→45.461 ms and 44.813→45.918 ms. This is a
+narrow memory improvement with no speedup or full-pipeline RSS claim.</p>
+<p>The #826 Parquet coordinator's Radon complexity changes 62→33, with a private
+scalar helper at 30; module sum changes 154→155 and physical lines 430→434.
+It preserves the original conversion-branch AST, all-row schema admission before
+row-major coercion, exact scalar/DECIMAL semantics and Arrow encoding/fallbacks.
+Independent comparison records 740 identical IPC/exception/nonmutation outcomes.
+Its committed 10k×8 six-process probe has time medians 0.610800→0.628361 s
+(<strong>+2.88%</strong>, overlapping ranges), traced peaks 6,429,522→6,430,212 B and identical
+682,512-byte IPC payloads. A small call overhead remains possible. This is a
+cohesive ownership change, not a global complexity reduction or speedup.</p>
+<h3 id="historical-first-combined-qualification-9eee32ec7">Historical first combined qualification: <code>9eee32ec7</code><a class="headerlink" href="#historical-first-combined-qualification-9eee32ec7" title="Permanent link">&para;</a></h3>
+<p>The earlier integration <code>9eee32ec7d70488310719d5f6cdc05fc448c8a74</code> combined the
+first five proposals at resource/evidence head <code>79df7887…</code>; it excludes the
+scanner follow-up and Parquet extraction. It passed 8,031 tests / 34 skips with
+92.97% coverage (23,195 statements / 1,631 missed). Baseline was 7,757 / 34 /
+92.88%. Their 392.02 s and 365.08 s durations are <strong>pytest phases</strong>, not measured
+whole-gate wall times. No test-runtime speedup is inferred.</p>
+<p>Its <a href="../evidence/1.9.0-integrated-audit.json">census</a>,
+<a href="../evidence/1.9.0-integrated-imports.json">imports</a>,
+<a href="../evidence/1.9.0-installed-acceptance.json">installed acceptance</a> and
+<a href="../evidence/1.9.0-local-gates.json">local gate record</a> remain byte-for-byte unchanged.
+They bind the old <code>a706028f…</code> runtime digest and old wheel/sdist hashes, including
+the then-pending CI snapshot. Their acceptance does not qualify the later helper;
+the current artifacts and checks below are separate evidence.</p>
+<h2 id="current-internal-builds-and-installed-acceptance">Current internal builds and installed acceptance<a class="headerlink" href="#current-internal-builds-and-installed-acceptance" title="Permanent link">&para;</a></h2>
+<p>Both artifacts build from exact <code>1b76a056c9c023af2c2807288ae6887b5fbc269d</code>, with
+unchanged version <strong>1.8.2</strong>. They are internal development artifacts, not published
+packages or 1.9.0rc1 artifacts. This report refresh is later documentation; it is
+not claimed to be inside those already built artifacts.</p>
+<table>
+<thead>
+<tr>
+<th>Artifact</th>
+<th style="text-align: right;">Bytes</th>
+<th>SHA-256</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wheel</td>
+<td style="text-align: right;">497,200</td>
+<td><code>69726f12e847acc8f911f6443071286bc55a66a1d8c21a9f92cb815a20fdcf9e</code></td>
+</tr>
+<tr>
+<td>sdist</td>
+<td style="text-align: right;">3,912,312</td>
+<td><code>368ee8c19c61b0b4fa2673e80b0682c08e0b72e3b62ad7cc15159f7e6e65d027</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>check_installed_package.py --profile base</code> passes in two separate clean virtual
+environments outside the checkout with no <code>PYTHONPATH</code>, using seven locked core
+packages installed offline. Both logs hash to
+<code>dee044e1915590f77229cff95c68da05bd95b48379caaf7242149e7e2887dfe7</code>.
+The <a href="../evidence/1.9.0-final-installed-acceptance.json">current installed workflow record</a>
+separately verifies both artifacts:</p>
+<ul>
+<li>12 rows per e-commerce table at seed 24680, exact grouped money reconciled
+  independently through the in-memory SQLite target and four invalid mutations
+  refused; repeated CSV hashes are identical.</li>
+<li>Original generation reports survive two separate revalidations; DDL imports
+  and generates/validates 7 rows per table at seed 7.</li>
+<li>Malformed arguments stay value-free; owned temporary roots are removed.</li>
+</ul>
+<p>First already-installed workflows take 1.545680 s (wheel) and 1.568442 s (sdist).
+These exclude builds, downloads, artifact/dependency installation and operator
+review. The original #820 <strong>2.562 s</strong> rehearsal includes cached clean-wheel
+installation plus its first valid workflow, and excludes downloads/operator
+review. The historical <code>9eee32ec7</code> already-installed times are another scope.
+None measures novice experience or an actual participant pilot; do not pool them.
+The current workflow record hashes to
+<code>b18d9d4e36f54ba8569b98ed555acc581318d0134ffb4ba0bc016288835abb1d</code>;
+its local harness hashes to
+<code>69eacad9bed2f97e569cb42db2566f83cd4c5cedc6fa9aac0931ccb1d46453cd</code>.</p>
+<p>Only after base acceptance, existing locked <strong>PyArrow 26.0.1</strong> was installed
+offline into both environments. No dependency version changed. Both
+<code>check_installed_package.py --profile parquet</code> checks and the bounded probe pass;
+the <a href="../evidence/1.9.0-final-installed-parquet.json">optional installed record</a>
+retains log/probe hashes. The installed writer hash <code>141ca530…</code>, committed probe
+hash <code>99ab7912…</code>, schema and 682,512-byte IPC hash match #826. These are installed
+smokes during concurrent regression, not additional before/after performance
+measurements; their elapsed times must not be compared to source-probe medians.</p>
+<p>For reproduction, select absolute <code>PYTHON</code>, <code>CHECKOUT</code> and a fresh canonical
+<code>RUN_ROOT</code>, unset <code>PYTHONPATH</code>, and run outside the checkout:</p>
+<pre><code class="language-sh">unset PYTHONPATH
+cd &quot;$RUN_ROOT&quot;
+&quot;$PYTHON&quot; &quot;$CHECKOUT/scripts/check_installed_package.py&quot; --profile base
+TDA_PYTHON=&quot;$PYTHON&quot; bash &quot;$CHECKOUT/examples/relational_csv/run.sh&quot; &quot;$RUN_ROOT/first&quot;
+&quot;$PYTHON&quot; &quot;$CHECKOUT/examples/relational_csv/check_etl.py&quot; &quot;$RUN_ROOT/first/generated&quot;
+TDA_PYTHON=&quot;$PYTHON&quot; bash &quot;$CHECKOUT/examples/relational_csv/run.sh&quot; &quot;$RUN_ROOT/second&quot;
+&quot;$PYTHON&quot; -m test_data_agent.cli validate &quot;$RUN_ROOT/first/dataset_spec.yaml&quot; &quot;$RUN_ROOT/first/generated&quot; --business-rules &quot;$CHECKOUT/examples/relational_csv/rules.yaml&quot; --output &quot;$RUN_ROOT/revalidation-1.json&quot;
+&quot;$PYTHON&quot; -m test_data_agent.cli validate &quot;$RUN_ROOT/first/dataset_spec.yaml&quot; &quot;$RUN_ROOT/first/generated&quot; --business-rules &quot;$CHECKOUT/examples/relational_csv/rules.yaml&quot; --output &quot;$RUN_ROOT/revalidation-2.json&quot;
+&quot;$PYTHON&quot; -m test_data_agent.cli import-postgres-ddl &quot;$CHECKOUT/examples/postgres_ddl/schema.sql&quot; --count 7 --seed 7 --output &quot;$RUN_ROOT/ddl.json&quot;
+&quot;$PYTHON&quot; -m test_data_agent.cli generate &quot;$RUN_ROOT/ddl.json&quot; --seed 7 --format csv --output &quot;$RUN_ROOT/ddl-generated&quot;
+&quot;$PYTHON&quot; -m test_data_agent.cli validate &quot;$RUN_ROOT/ddl.json&quot; &quot;$RUN_ROOT/ddl-generated&quot; --output &quot;$RUN_ROOT/ddl-revalidation.json&quot;
+</code></pre>
+<p>Compare the three CSV hashes between first/second and the original report hash
+before/after revalidation. After adding locked PyArrow, run the <code>parquet</code>
+installed profile and <code>scripts/benchmark_parquet_coercion.py</code> with the installed
+interpreter. The command scope is portable; the recorded local harness uses
+fixed temporary paths and is not distributed as an installed application.</p>
+<h2 id="active-openspec-and-external-evidence">Active OpenSpec and external evidence<a class="headerlink" href="#active-openspec-and-external-evidence" title="Permanent link">&para;</a></h2>
+<p>The <a href="../roadmap-2027-openspec-inventory-current.json">current baseline inventory</a>
+contains five active changes. Each was reread against its task/verification
+records. Their historical checkpoints and shipped behavior remain intact; none
+is complete merely because present fictional tests pass.</p>
+<table>
+<thead>
+<tr>
+<th>Active change</th>
+<th>Implemented / shipped / verified</th>
+<th>Missing evidence and next owner action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bounded-profile-statistics</code></td>
+<td>Numeric prevalence, bounded Parquet distinctness, temporal boundary fixes and SQL aggregate batching delivered in the 1.7 line and retained in later releases; fictional regressions and source-bound checks are recorded</td>
+<td>S4 external profile provenance/version remains unknown. Evidence owner supplies sanitized provenance; maintainer reproduces any actual adapter gap with fictional inputs. Future temporal-grain/category proposals stay inactive</td>
+</tr>
+<tr>
+<td><code>external-feedback-1-6</code></td>
+<td>CLI recovery, numeric/relational/statistics work and safe Trino errors delivered; later release evidence supersedes historical unreleased checkpoints</td>
+<td>Historical application auth settings/version do not explain the old 401. Evidence owner supplies sanitized configuration metadata; maintainer compares it to the supported contract. No credential collection or live connection is authorized here</td>
+</tr>
+<tr>
+<td><code>trino-authenticated-profiling</code></td>
+<td>Existing auth modes/TLS/allowlists/budgets and detached errors verified with fake drivers; #640 delivery is recorded and retained in released runtime</td>
+<td>A3 historical application settings and actual authenticated environment acceptance remain unavailable. Maintainer plus configuration owner; server password requirements alone do not prove application Basic auth was enabled</td>
+</tr>
+<tr>
+<td><code>port-local-improvements-1-7-1</code></td>
+<td>Port, deterministic parity, streaming/validation work and the corrected 1.8.0rc1 artifact acceptance are recorded; retained in stable 1.8.2</td>
+<td>A human reviewer must record a decision against an explicit SHA. Owner assigns the reviewer; agent review, prior package publication and this census do not close it</td>
+</tr>
+<tr>
+<td><code>project-evidence-and-onboarding</code></td>
+<td>Three-table example, saved-row/SQLite rehearsal, resource methodology and pilot scorecard delivered in prior source/releases; #820 proposes improved exact-money onboarding</td>
+<td>Independent security review of a fixed revision and a real participant ETL pilot remain open. Owner recruits reviewer/participant and records approved value-free outcomes. Automated 2.562-second rehearsal is not either result</td>
+</tr>
+</tbody>
+</table>
+<p>New <code>repair-relational-onboarding</code>, <code>import-postgresql-ddl-metadata</code> and
+<code>seed-aware-identifier-forecast</code> work remains active in its proposed PR trees.
+Their own delivery, exact-source review, CI and canonical-baseline reconciliation
+must precede any archive decision. This docs-only proposal does not copy their
+specification changes or invent delivered status in the five-change base.</p>
+<h2 id="remaining-debt-and-190rc1-proposal">Remaining debt and 1.9.0rc1 proposal<a class="headerlink" href="#remaining-debt-and-190rc1-proposal" title="Permanent link">&para;</a></h2>
+<p>The proposed candidate scope is bounded PostgreSQL DDL metadata import,
+seed-aware identifier storage estimates, repaired exact-money onboarding and
+the measured internal validation-memory improvement and bounded Parquet scalar
+separation, retaining the already merged JSON Schema importer. Keep CLI/Python/MCP generation source-free and
+existing transformation/session approval boundaries unchanged. Broader DDL,
+composite/cyclic keys, global streaming rules, fitted control/time/RSS/scratch
+models and partial/semantic clone refactoring need their own evidence/contracts.
+Web UI, REST API, distributed generation and 2.0 are outside this work.</p>
+<h3 id="retained-failed-environment-attempt">Retained failed environment attempt<a class="headerlink" href="#retained-failed-environment-attempt" title="Permanent link">&para;</a></h3>
+<p>The first current-source <code>check_release.sh</code> attempt ran inside the filesystem
+sandbox and exited 1: <strong>8 failed, 8,029 passed, 34 skipped</strong>, pytest 380.66 s,
+separately measured whole-gate wall time 384.139287 s. All eight failures were
+controlling-TTY/receipt-to-CLI/MCP fixtures unable to access <code>/dev/tty</code>; this was
+not a passing coverage/release gate. No source was changed or test skipped to
+resolve it. The same-source rerun with controlling-TTY access passes all eight
+and the complete gate. Both failed and successful attempt hashes/results are
+retained in the <a href="../evidence/1.9.0-final-local-gates.json">current gate record</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Gate / blocker</th>
+<th>Current evidence</th>
+<th>Required next result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Starting-source release regression</td>
+<td>7,757 passed / 34 skipped / 92.88%; lint/types/compilation, dependency policy, safety boundaries, budgets, schemas and quickstart passed</td>
+<td>Historical baseline only; preserve its original source/log identity</td>
+</tr>
+<tr>
+<td>Final combined source and contracts</td>
+<td>Clean <code>1b76a056c9c023af2c2807288ae6887b5fbc269d</code>; all seven heads are ancestors, all 89 changed paths reviewed, 224 focused tests, no findings</td>
+<td>Final report exact-head review and remote delivery remain; agent review does not satisfy the human-SHA task</td>
+</tr>
+<tr>
+<td>Combined release gate, security and interfaces</td>
+<td>Proper controlling-TTY full gate exits 0: <strong>8,037 passed, 34 skipped, 92.99%</strong>; pytest 378.28 s, measured whole gate 383.352630 s. Separate 28 direct privacy/SQL cases pass. Ruff, mypy (186 files), compile, licenses/compatibility, budgets, both schemas and quickstart pass</td>
+<td>Re-run for changed implementation; retain the failed sandbox attempt separately and preserve conditional skips</td>
+</tr>
+<tr>
+<td>Wheel/sdist and clean installs</td>
+<td>New internal 1.8.2 artifacts pass separate clean base profiles, e-commerce/DDL acceptance and locked optional Parquet profiles/probes</td>
+<td>Rebuild/reaccept if source/version changes. These are not 1.9.0rc1 artifacts and do not have owner candidate acceptance</td>
+</tr>
+<tr>
+<td>Strict docs/OpenSpec and census</td>
+<td>Current integration passes strict MkDocs and all 37 OpenSpec items. New census/source digest is retained; frozen lock/dependency versions unchanged</td>
+<td>Check refreshed docs head separately; preserve old snapshots</td>
+</tr>
+<tr>
+<td>Remote CI</td>
+<td>Observed #819/#820/#821/#822/#823 and prior #825 heads green; #826 40 passed / 5 skipped / 11 pending, no failures at poll</td>
+<td>Complete #826 and fresh exact-head #825 CI; qualify delivered/combined heads and retain publication-job skips</td>
+</tr>
+<tr>
+<td>Candidate version/publication</td>
+<td>No version change, GitHub merge, tag or publication; main remains fetched <code>73f3d88e5</code></td>
+<td>Owner chooses 1.9.0rc1 scope/source/version and separately authorizes candidate build/artifact acceptance/publication</td>
+</tr>
+<tr>
+<td>External evidence</td>
+<td>Human-SHA review, participant pilot, independent security review and historical profile/configuration provenance remain open</td>
+<td>Assigned evidence owners/reviewer/participant supply approved value-free evidence; no fabricated closure</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Decision at this checkpoint:</strong> local source preparation and combined development
+qualification are complete for <code>1b76a056c9c023af2c2807288ae6887b5fbc269d</code>, with
+all failed attempts preserved. Complete final report review and pending exact-head
+remote CI/delivery. <strong>1.9.0rc1 publication is not ready:</strong> proposals are unmerged,
+main is unchanged, and no candidate version/source/artifact has owner acceptance.
+External evidence tasks stay open. A separately authorized candidate
+version/build/acceptance decision is required before any tag/package publication.</p>
+<h2 id="checks-for-this-documentation-checkpoint">Checks for this documentation checkpoint<a class="headerlink" href="#checks-for-this-documentation-checkpoint" title="Permanent link">&para;</a></h2>
+<p>The fetched-base report tree is checked separately with focused documentation/
+OpenSpec inventory tests, strict MkDocs, strict OpenSpec (34 items on this
+five-active-change base) and <code>git diff --check</code>. The integrated implementation
+has 37 OpenSpec items because its three new proposals remain active. No code,
+new OpenSpec change or inventory is copied into this docs-only report branch.</p>
+<p>The <a href="../evidence/1.9.0-final-local-gates.json">new local gate record</a> binds current
+source/runtime digests, failed/successful log/result hashes, artifact hashes,
+installed acceptance and pending remote gates. The original four <code>9eee32ec7</code>
+records are unchanged. This later report refresh is not claimed to be inside
+previously built artifacts or covered by their prior-head CI.</p>
+              
+</div>
+
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/wa-pis/agent-paranoid-android" class="fa fa-code-fork" style="color: #fcfcfc"> wa-pis/agent-paranoid-android</a>
+        </span>
+    
+    
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../search/main.js"></script>
+      <script src="../../js/version-select.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

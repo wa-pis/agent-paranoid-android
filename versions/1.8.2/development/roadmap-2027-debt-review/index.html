@@ -210,7 +210,7 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Maintained stable guidance</strong> · Package 1.8.2
   <br>Package source 8b3c5b8dfbf9ce3267d7b762fd31943dc865f694
-  <br>Documentation 3ed2a565b0e2798a4549ba5e857d4bb609b91354
+  <br>Documentation 53bc9ecb947e02f300dc5ed73b0a6a16903c5020
   <br><a href="../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
 </aside>
 
@@ -1192,6 +1192,122 @@ its then-open alias defect is closed by this later, separately reviewed delivery
 At this pre-publication checkpoint, the archival metadata was local pending
 its own delivery; this entry retains that historical status. No new runtime,
 dependency, activation, version, release or unrelated evidence task is changed.</p>
+<h2 id="190-preparation-bounded-progress-and-remaining-evidence">1.9.0 preparation: bounded progress and remaining evidence<a class="headerlink" href="#190-preparation-bounded-progress-and-remaining-evidence" title="Permanent link">&para;</a></h2>
+<p>The <a href="../1.9.0-preparation/">consolidated checkpoint</a> records proposals based on
+fetched main <code>73f3d88e5a3f405f4ddbb89838a76d8569c70434</code>:
+<a href="https://github.com/wa-pis/agent-paranoid-android/pull/819">#819</a> adds a whole-package
+static census and removes the redundant one-to-one child-key list;
+<a href="https://github.com/wa-pis/agent-paranoid-android/pull/820">#820</a> ports useful #756
+onboarding repairs; <a href="https://github.com/wa-pis/agent-paranoid-android/pull/821">#821</a>
+retains four resource reports with 24 successful runs;
+<a href="https://github.com/wa-pis/agent-paranoid-android/pull/822">#822</a> derives identifier
+forecast widths without workload-fitted coefficients. They are draft proposals,
+not merged or released work. Corrected DDL <a href="https://github.com/wa-pis/agent-paranoid-android/pull/823">#823</a>
+is locally integrated at <code>9eee32ec7d70488310719d5f6cdc05fc448c8a74</code>; its exact-head
+re-review and 77-path integration review pass without findings. The combined
+release gate and internal installed-artifact acceptance pass; remote CI/delivery
+and final candidate decisions remain open. The #821 history-scan failure was
+traced to four verified source-SHA values in immutable reports; scanner-only
+follow-up <code>8579e0abefa830c43aafcb9a7d9dba20cae74597</code> adds four exact ignore
+fingerprints, with independent review/fresh CI pending. It changes neither
+runtime nor reports and is not part of qualified integration <code>9eee32ec7</code>.
+No old evidence or active OpenSpec task is rewritten here.</p>
+<table>
+<thead>
+<tr>
+<th>Priority / item</th>
+<th>Verified progress / limitation</th>
+<th>Owner / next action / revisit trigger</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P1: unnecessary relationship-key allocation</td>
+<td>Three-repeat fictional probes show auxiliary traced peaks −7.09%/−7.21%; diagnostics, budget charges and caller rows retain their contract. There is no measured speedup</td>
+<td>Maintainer; integrate #819 only after exact-head review and applicable CI, then retain combined regressions</td>
+</tr>
+<tr>
+<td>P1: forecast accuracy</td>
+<td>Exact saved-spec comparisons separate CSV, controls and full bundle. Seed-aware widths reduce error in both related and independent fixtures; control overhead remains materially high, time/RSS/scratch models are absent</td>
+<td>Maintainer; integrate #822 after gates. Gather additional format/schema evidence before changing control heuristics or introducing timing/memory models</td>
+</tr>
+<tr>
+<td>P1: onboarding usefulness</td>
+<td>#820 independently reconciles exact saved money and SQLite imports; cached clean-wheel first result 2.562 s excludes downloads and human review</td>
+<td>Owner plus external participant; run the scorecard on an actual ETL task. Automated checks cannot close the pilot or human audit</td>
+</tr>
+<tr>
+<td>P2: structural complexity and duplication</td>
+<td>Baseline → integrated census: 181→184 files, 1,529→1,559 AST functions, complexity sum 9,908→10,164; five exact-body clone pairs and zero eager/eight deferred cycle components remain. The 844 added physical lines primarily implement DDL. Clone contracts justified retention; partial duplication is not fully covered</td>
+<td>Maintainer; characterize a cohesive high-complexity owner or reproduce an import-order/adapter defect before another extraction. Raw counts alone are not deletion authority</td>
+</tr>
+<tr>
+<td>Open: five historical evidence changes</td>
+<td>Current base retains profile provenance, external Trino application configuration, explicit human-SHA review and participant/security-audit tasks</td>
+<td>Evidence/configuration owners, designated human reviewer and participant; supply sanitized evidence or a recorded exact-SHA decision. No raw secrets, live source access or fabricated closure</td>
+</tr>
+<tr>
+<td>Release: combined source/artifact qualification</td>
+<td>Baseline: 7,757 tests / 34 skips / 92.88%; integration: 8,031 / 34 / 92.97%. Exact integration review, strict docs/OpenSpec, wheel/sdist builds and isolated installed acceptance pass. Internal artifacts retain 1.8.2 and are not candidate publication</td>
+<td>Maintainer plus owner; complete final report review, applicable remote CI/delivery and a separately authorized 1.9.0rc1 version/build/artifact-acceptance decision before publication</td>
+</tr>
+</tbody>
+</table>
+<p>The five pre-existing active changes remain open. New onboarding, DDL and model
+changes stay active in their own PRs until delivered and reconciled with canonical
+specifications. This inventory archives nothing and grants no dataset,
+preservation, transformation activation, merge or publication authority.</p>
+<h2 id="bounded-parquet-scalar-coercion-proposal">Bounded Parquet scalar-coercion proposal<a class="headerlink" href="#bounded-parquet-scalar-coercion-proposal" title="Permanent link">&para;</a></h2>
+<p>The <a href="../1.9.0-parquet-coercion/">source-bound assessment</a> separates strict scalar
+coercion from Arrow column encoding in <code>io.writers.typed_parquet_table</code>, based
+on fetched main <code>73f3d88e5a3f405f4ddbb89838a76d8569c70434</code>. Its writer is identical
+to the initial integrated preparation checkpoint <code>9eee32ec7</code>; other preparation
+PRs are not required by this focused branch.</p>
+<p>One private typed helper preserves the original conversion-branch AST, all-row
+schema admission, row-major error precedence, exact DECIMAL/null/type checks and
+unchanged native/marked column encoding. The coordinator's Radon complexity
+changes 62→33; the helper is 30, module sum 154→155 and physical lines 430→434.
+This narrows ownership without claiming aggregate code reduction or a speedup.
+The same 219 focused cases pass before/after, including six added boundary cases.</p>
+<p>Three fresh processes per source produce identical Arrow schema/IPC hashes and
+leave fictional inputs unchanged. The committed reproducible 10k×8 probe records
+median time 0.610800→0.628361 s (+2.88%, overlapping ranges) and Python traced
+peak 6,429,522→6,430,212 B; a small call overhead remains possible. Native Arrow
+allocations and full-pipeline capacity are outside this memory scope. The narrow
+maintenance benefit remains subject to independent exact-SHA review, remote CI
+and the next combined release/artifact gate. No public contract, privacy, budget,
+transformation activation, version or release changes are made; wider planner,
+serialization and complexity debt remain open.</p>
+<h2 id="final-preparation-checkpoint-bounded-parquet-boundary-and-combined-gates">Final preparation checkpoint: bounded Parquet boundary and combined gates<a class="headerlink" href="#final-preparation-checkpoint-bounded-parquet-boundary-and-combined-gates" title="Permanent link">&para;</a></h2>
+<p>The <a href="../1.9.0-preparation/">refreshed readiness report</a> binds isolated integration
+<code>1b76a056c9c023af2c2807288ae6887b5fbc269d</code>: six implementation/evidence PRs
+(#819/#820/#821/#822/#823/#826) plus report #825, with all seven heads ancestral,
+89 changed paths independently reviewed and 224 focused tests. No GitHub merge,
+version change or publication is performed. The four first-qualification
+<code>9eee32ec7</code> JSON records remain byte-for-byte unchanged.</p>
+<p>The Parquet change preserves the scalar decision AST and schema/row/column error
+precedence; independent review includes 305 focused tests and 740 differential
+observations. Coordinator complexity 62→33 and helper 30 narrow ownership;
+module sum 154→155 and physical lines 430→434 do not reduce aggregate size.
+The six-process probe reports +2.88% median call time with overlapping ranges,
++690 B Python traced peak and identical IPC outputs. A small overhead remains
+possible; no global complexity or speedup claim is made. Current package census:
+184 files, 42,473 physical lines, 1,560 AST functions, Radon sum 10,165, five
+exact-body clone groups and zero eager/eight deferred cycle components.</p>
+<p>The first same-source full-gate attempt failed eight controlling-TTY fixtures in
+the filesystem sandbox (8,029 passed / 34 skipped); it remains a failed attempt.
+The proper TTY rerun passes <strong>8,037 / 34 / 92.99%</strong>, pytest 378.28 s and separately
+measured whole-gate wall 383.352630 s. New wheel/sdist artifacts remain internal
+1.8.2 builds and pass clean base plus locked optional Parquet checks. These new
+records qualify the helper; old artifacts do not. Maintainer retains failed and
+successful attempt hashes, distinct timing scopes and conditional skips.</p>
+<p>Observed #819/#820/#821/#822/#823 and prior #825 heads are green; #826 has
+40 passed / 5 skipped / 11 pending, no failures at poll. The resource history-scan
+false positives have a reviewed four-fingerprint correction and successful new
+scan. Fresh report-head CI/review, remaining PR CI/delivery and owner candidate
+version/build/artifact acceptance stay open. The five historical external-evidence
+changes and three new unmerged OpenSpec changes remain active; this entry archives
+nothing and supplies neither a human-SHA audit nor an actual participant pilot.</p>
               
 </div>
 
