@@ -6,6 +6,7 @@ from test_data_agent.trino_work_budget import generation_budget_for_invocation
 
 import argparse
 import json
+import os
 import sys
 import webbrowser
 from pathlib import Path
@@ -258,7 +259,10 @@ def validate_dataset_artifacts(
     spec = load_dataset_spec(spec_path)
     if business_rules_path is not None:
         if output_path is not None:
-            ensure_paths_distinct(business_rules_path, output_path)
+            try:
+                ensure_paths_distinct(business_rules_path, output_path)
+            except RuntimeError:
+                raise ValueError("unsafe filesystem path") from None
         if spec.business_rules is not None:
             raise ValueError("business rules are already embedded in the reviewed spec; use one rule source")
         spec.business_rules = load_business_rules(business_rules_path)
@@ -280,6 +284,18 @@ def validate_dataset_artifacts(
     if output_path is not None:
         if report_budget is not None:
             report_budget.check("validation report preflight")
+        try:
+            ensure_paths_distinct(spec_path, output_path)
+            with os.scandir(rows_path) as entries:
+                for entry in entries:
+                    if report_budget is not None:
+                        report_budget.check("validation report input protection")
+                    ensure_paths_distinct(Path(entry.path), output_path)
+        except RuntimeError:
+            # Path.resolve raises RuntimeError for symlink loops on Python 3.11/3.12.
+            raise ValueError("unsafe filesystem path") from None
+        if report_budget is not None:
+            report_budget.check("validation report input protection")
         ensure_file_output_available(output_path, overwrite=overwrite)
         write_json_artifact(report, output_path, budget=report_budget, overwrite=overwrite)
     return report

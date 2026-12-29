@@ -2,7 +2,9 @@
 
 English · [Русский](../ru/reference/cli.md)
 
-This reference describes stable `1.8.1`. For complete tasks start with
+This reference describes stable `1.8.2`, with explicitly marked local unreleased
+additions. Check
+[publication status](../1.8.2-release-status.md) before installing. For complete tasks start with
 [the user guide](../index.md) or [Transform Local Data](../how-to/transformation.md).
 Historical anchors are retained so existing links keep working.
 
@@ -39,6 +41,13 @@ preserved, including at final installation. Explicit overwrite retains existing
 replacement behavior. This correction does not change installed release
 behavior or grant permission to replace input artifacts.
 
+Development follow-up (unreleased): `validate --output` rejects a destination
+that aliases its specification, external business rules or an existing top-level
+bundle entry, including hardlinks, even with `--overwrite`. Choose a distinct
+report path. An unrelated external report can still be replaced explicitly;
+a new report inside an ordinary bundle remains supported. Existing report
+deadlines and atomic publication checks still apply.
+
 ## Generate And Validate
 
 | Command | Purpose | Primary output |
@@ -53,17 +62,72 @@ behavior or grant permission to replace input artifacts.
 | `generate` | Generate from a spec or safe profile | Data file or dataset bundle |
 | `validate` | Validate generated data against a `DatasetSpec` | Validation report |
 
-Stable 1.8.1 includes [`estimate-capacity`](../how-to/dataset-capacity.md), which
+Stable 1.8.2 includes [`estimate-capacity`](../how-to/dataset-capacity.md), which
 forecasts file/database bytes and optionally local generation time. The same
 guide describes opt-in `scalable-v1` policy settings and their existing bounds
 and calibration limits.
 
-Stable 1.8.1 additionally provides explicit
+Stable 1.8.2 additionally provides explicit
 `generate --stream-csv [--workers 1..4]` and `doctor --require-extra profiling`.
 These new options are absent from published 1.7.1; check
-[release status](../1.8.1-release-status.md) and see
+[release status](../1.8.2-release-status.md) and see
 [Parallel Generation And Streaming CSV](../how-to/parallel-generation.md) for
 eligibility, fallback, limits and the separate deterministic `tiled-v1` stream.
+
+### Import JSON Schema (Local, Unreleased)
+
+`import-json-schema` is available only in the local development checkout. The
+published stable `1.8.2` package does not provide this command.
+It reads schema metadata and saves a reviewable `DatasetSpec` JSON candidate:
+
+```bash
+test-data-agent import-json-schema schema.json \
+  --entity widgets --count 100 --seed 7 --output dataset_spec.json
+```
+
+The local input path and all four options are required. `--count` must be
+positive and `--seed` non-negative, within existing generation limits. Choose a
+fresh `.json` destination: existing files are refused, including input aliases.
+Symlinks and non-regular input/output paths are refused. There is no
+`--overwrite`, stdin/stdout document mode or automatic generation.
+
+The schema must declare `$schema` exactly as
+`https://json-schema.org/draft/2020-12/schema`, `type: object` and
+`additionalProperties: false`. Every property must be required and non-nullable.
+The supported flat, single-entity subset is:
+
+- `boolean`, using an explicit synthetic 50/50 assumption;
+- `integer` with inclusive `minimum` and `maximum` between -1,000,000 and
+  1,000,000; the candidate includes matching validation rules;
+- `string` with explicit `minLength` and `maxLength` between 1 and 256.
+
+Optional fields, null/type unions, `number`, nested objects/arrays, references,
+URI resolution, enums, constants, defaults, examples, annotations and every
+other unsupported keyword are rejected. Admitted constraints are translated
+through existing DatasetSpec generation and normalization rules. Existing
+privacy checks can also reject a schema.
+
+This translates generation constraints; it does not add strict validation of raw
+JSON Schema instances. Later DatasetSpec validation accepts `0`/`1` and boolean
+text such as `"true"` for boolean fields, and integer text such as `"3"` for
+integer fields; an integral float such as `3.0` may be refused. Import summaries
+for candidates with boolean or integer fields report the fixed
+`datasetspec_scalar_coercion` assumption; string-only summaries omit it. Default
+valid generation produces correctly typed rows within the imported bounds and
+lengths. Null and empty strings remain invalid for every admitted non-nullable field.
+
+Input limits are 256 KiB, depth 8, 4,096 decoded nodes and 128 properties.
+Entity/property names use `[A-Za-z_][A-Za-z0-9_]*` and at most 64 ASCII
+characters; numeric tokens use at most 64 ASCII bytes. Stricter configured
+limits and one deadline apply through saving the candidate.
+
+Import makes no database, network or provider calls and creates no rows.
+Global `--json` returns the existing success envelope with counts, fixed
+assumptions, `review_required: true` and the selected artifact path. Human,
+JSON and `--debug` failure output use safe errors without schema contents.
+Review the saved candidate and its synthetic assumptions before using the
+separate [`generate` workflow](cli-workflows.md#reviewed-datasetspec).
+Saving it does not approve a dataset or establish source distributions.
 
 ## Selective Transformation (Review And Policy Decisions)
 
@@ -221,7 +285,7 @@ same digest and receipt. Editing an input, policy, mapping or output setting
 requires a fresh review; a receipt is not a reusable blanket approval. Agents
 can consume a matching receipt but cannot issue one.
 
-For these workflows install the recommended stable `1.8.1` release.
+For these workflows install the recommended stable `1.8.2` release.
 Installing `1.5.0` does not expose `transform-batch`. Keep ordinary source-free
 generation workflows separate and retain their existing schemas. A transformed
 bundle may deliberately contain preserved or explicitly mapped source values;
@@ -421,3 +485,91 @@ its shutdown handler, including transport failures. The module-level SDK object
 does not create sessions; custom embedding must explicitly inject and close its
 own session owner. See [MCP session operations](../how-to/mcp.md#configured-sql-sessions-16-rc)
 and [session settings](configuration.md#configured-sql-session-bounds-16-rc).
+
+## import-postgres-ddl (Local, Unreleased)
+
+This development checkout provides a bounded local PostgreSQL DDL importer for
+reviewable generation recipes. Published stable `1.8.2` does not provide it.
+It parses metadata only: no SQL execution, database connection, network access,
+provider call or generated rows. It requires a local regular UTF-8 input file,
+an explicit count per table and seed, and a fresh `.json` destination. Symlinks,
+input aliases and overwriting existing files are refused.
+
+From a source checkout, using the entirely fictional example:
+
+```bash
+mkdir -p out/ddl-review
+test-data-agent import-postgres-ddl examples/postgres_ddl/schema.sql \
+  --count 20 --seed 7 --output out/ddl-review/candidate.json
+```
+
+Review the saved candidate's field types, relationships, embedded field rules,
+synthetic ranges and seed. After that review, generate and independently reload
+and validate the saved bundle through the existing commands:
+
+```bash
+test-data-agent generate out/ddl-review/candidate.json \
+  --seed 7 --format csv --output out/ddl-review/generated
+test-data-agent validate out/ddl-review/candidate.json out/ddl-review/generated \
+  --output out/ddl-review/revalidation.json
+```
+
+The supported subset is deliberately explicit:
+
+| Declaration | Mapping and restrictions |
+| --- | --- |
+| `CREATE TABLE` | Unqualified, unquoted ASCII identifiers, folded to lowercase; one or more semicolon-terminated statements. Reserved keywords cannot be identifiers. |
+| `SMALLINT`, `INTEGER`/`INT`, `BIGINT` | Existing integer fields with bounded synthetic numeric ranges and embedded field rules. |
+| `REAL`, `DOUBLE PRECISION` | Existing approximate FLOAT fields; generated values use the existing six-decimal rounding. |
+| `DECIMAL(p,s)`, `NUMERIC(p,s)` | Exact DECIMAL, precision 1–38, scale 0–precision, with bounded base-ten ranges. Both arguments are required. |
+| `VARCHAR(n)`, `TEXT` | Plain synthetic strings; VARCHAR length 1–256, TEXT synthetic length 1–32. Generation and validation require nonempty strings. |
+| `BOOLEAN` | Synthetic true ratio 0.5. |
+| `DATE`, `TIMESTAMP [WITHOUT TIME ZONE]` | Synthetic 2020-01-01 through 2025-01-01 ranges; no timezone inference. |
+| `NOT NULL` | Required on every non-key column. Primary keys imply NOT NULL. Nullable declarations are refused. |
+| `PRIMARY KEY`, `FOREIGN KEY`/`REFERENCES` | Single integer columns; FK types must match and reference declared PKs. Forward references work; cycles, self-reference and shared PK/FK columns are refused. Seed/count/domain admission ensures generated identifiers fit the declared integer type. |
+| `UNIQUE` | Only the redundant declaration on the same primary-key column; independent UNIQUE and composite keys are refused because DatasetSpec has no equivalent constraint. |
+| `CHECK` | Numeric `field >= number`, `field <= number` or `field = number`, optionally joined by AND in one parenthesis pair. Magnitude at most 1,000,000; integer endpoints must be integral, DECIMAL endpoints fit the declared scale, FLOAT endpoints have at most six effective fractional digits. Checks on key columns are refused. |
+| `CONSTRAINT name` | Optional constraint labels are validated, then omitted; their admitted assertions remain executable. |
+
+Default generation ranges are synthetic subdomains of the admitted numeric
+constraints, usually 0–1,000 or the nearest bounded interval satisfying a CHECK.
+Embedded field rules retain the selected subdomain; DECIMAL keeps exact shape.
+This deliberately narrows the generated domain and does not infer a source
+distribution. Existing literal/privacy checks may reject a name or bound even
+when it is valid SQL. No sensitive field is declassified and no `numeric_measure`
+is inferred. In particular, the native INTEGER/INT key bounds currently trigger
+that shared safety veto; use the documented BIGINT example or SMALLINT with a
+fitting seed/count. This importer does not waive the veto. Candidate validation
+uses existing DatasetSpec scalar coercion,
+including numeric/boolean text, and rejects empty non-nullable strings. It is
+not a PostgreSQL instance validator. Import success does not certify later
+generation. DECIMAL candidates report `decimal_generation_privacy_may_refuse`:
+safe bounds alone do not prove every sampled interior value is safe. For example,
+`DECIMAL(8,4)`, seven rows and seed 0 can pass import yet fail the unconditional
+post-solve privacy check. The separate generation operation then refuses without
+publishing a bundle. Review and revise the candidate through the existing spec
+workflow; the importer never assigns `numeric_measure` or weakens that check.
+Editing the spec or overriding the seed requires a fresh review; integer range
+rules still reject overflowing keys.
+
+All unsupported constructs fail the complete request: comments, quoted or
+schema-qualified identifiers, DEFAULT, SERIAL/identity, string literals,
+independent UNIQUE/composite keys, nullable columns, expressions/functions,
+strict inequalities, OR, cascading/deferrable references, indexes and other SQL
+statements. No constraint is silently discarded.
+
+Admission ceilings are 64 KiB, 8,192 tokens, 16 tables, 128 columns total,
+63-character names, 64-character numeric tokens and 256 comparisons. The fixed
+grammar admits at most four nested parenthesis levels and cannot recurse over
+arbitrary expressions. Stricter inherited byte/cell/column/name limits and one
+original cooperative deadline apply through atomic publication.
+
+`--json` returns the existing envelope with counts, fixed assumptions,
+`review_required: true` and the explicitly selected artifact path. Human, JSON
+and `--debug` errors, including invalid count/seed, unknown options and extra
+arguments before the file workflow starts, are value-free. Parser failures use
+`invalid PostgreSQL DDL import arguments` and the help command; workflow failures
+use fixed reasons such as `unsupported_constraint`,
+`unsupported_type`, `key_domain` or `safety_conflict`, never SQL excerpts,
+identifiers, literals or raw file exceptions. This local candidate adds no MCP
+tool, package-root Python API, dataset approval or release publication.

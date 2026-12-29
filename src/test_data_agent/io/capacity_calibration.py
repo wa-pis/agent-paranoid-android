@@ -52,7 +52,7 @@ def calibrate_capacity(
     except importlib.metadata.PackageNotFoundError:
         raise ValueError('synthetic calibration requires the installed package and format dependencies; install the parquet extra for Parquet') from None
     cache_key = hashlib.sha256(json.dumps({
-        'spec': estimate.spec_sha256, 'rows': sample_rows, 'database': database, 'estimator': '1',
+        'spec': estimate.spec_sha256, 'rows': sample_rows, 'database': database, 'estimator': estimate.estimator_version,
         'machine': platform.node(), 'architecture': platform.machine(), 'cpus': os.cpu_count(),
         'python': sys.version, 'dependencies': dependencies,
     }, sort_keys=True).encode()).hexdigest()

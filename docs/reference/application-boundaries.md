@@ -69,6 +69,26 @@ These entry-point names and targets must continue to resolve throughout the
 refactor. A thin compatibility wrapper may retain an old target while the
 composition root moves internally.
 
+## JSON Schema Import Ownership (Local, Unreleased)
+
+The local `import-json-schema` command adds a review-only file consumer in this
+development checkout; it is absent from published stable `1.8.2`.
+`cli_parser.py` declares the required options and `cli_commands.py` delegates
+to the private `io/_json_schema_import.py:import_json_schema_file` workflow.
+That workflow owns bounded single-capture file access, identity/stability checks,
+safe failure conversion, the typed `JsonSchemaFileImportResult` summary and
+fresh-destination JSON publication through the existing artifact writer. It
+retains one original `GenerationBudget` throughout.
+
+The lower private `adapters/_json_schema.py` maps captured bytes with existing
+models, field rules and safety checks; `_json_schema_decode.py` owns bounded
+strict JSON decoding. These owners have no file publication, CLI/MCP, database,
+provider or generation dependency. Core models and shared generation/validation
+semantics remain unchanged. No package Python export, source auto-detection or
+MCP tool is added. The candidate requires review before separate generation;
+saving it does not approve a dataset. See the
+[local CLI contract](cli.md#import-json-schema-local-unreleased).
+
 ## Public Python Imports
 
 The current 67-name `test_data_agent.__all__` inventory is protected by
@@ -130,8 +150,11 @@ general traversal.
 
 ## CLI Surface
 
-`cli-parser-surface.json` tracks these 30 commands, including the transformation
-entrances added after the original 1.0 baseline:
+`cli-parser-surface.json` tracks these 32 commands in this local checkout: the 30
+commands listed below and local unreleased `import-json-schema` and
+`import-postgres-ddl` consumers described in their ownership sections. The published stable `1.8.2` package does not provide that
+additional command. The inventory includes transformation entrances added after
+the original 1.0 baseline:
 
 - `generate`, `export-postgres-sql`, `profile-example`, `infer-spec`, `discover-relationships`, `profile-csv`, `profile-parquet`,
   `transform-review`, `transform-execute`, `transform-approve`,
@@ -503,3 +526,16 @@ progress and atomic publication; `io.scalable_validation` rechecks generated
 bundles without reusing database/source read budgets. Agent lifecycle services
 retain exact-fingerprint human approval and recovery authority. Legacy generation
 and its seeded output remain the default. See [capacity usage](../how-to/dataset-capacity.md).
+
+## PostgreSQL DDL Import Ownership (Local, Unreleased)
+
+`import-postgres-ddl` delegates from CLI parsing/dispatch to the private
+`io/_postgres_ddl_import.py` workflow. Stable bounded capture reuses the existing
+metadata importer capture owner; candidate publication uses the existing
+atomic no-overwrite spec writer. One original budget spans those operations.
+The pure `adapters/_postgres_ddl_parse.py` grammar and `_postgres_ddl.py` mapper
+have no database, SQL execution, file publication, provider or generation
+capability. Existing typed models, rules and safety retain policy ownership.
+The command saves an unapproved recipe only; unsupported constraints fail
+explicitly. It adds no package-root Python export or MCP/transform registration.
+See the [local contract](cli.md#import-postgres-ddl-local-unreleased).

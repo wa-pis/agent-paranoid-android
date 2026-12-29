@@ -479,30 +479,9 @@ def approve_dataset_plan(
         workspace,
         reviewed_spec_sha256=reviewed_spec_sha256,
     )
-    artifacts = result.artifacts
-    if (
-        artifacts.generated_folder is None
-        or artifacts.validation_report_path is None
-        or artifacts.manifest_path is None
-        or artifacts.approval_receipt_path is None
-        or result.approval_receipt is None
-    ):
-        raise RuntimeError("approved agent plan did not produce expected artifacts")
-    return {
-        "operation": "approve_dataset_plan",
-        "approval_required": result.approval_required,
-        "workspace": workspace_path_label(artifacts.workspace),
-        "output_folder": workspace_path_label(artifacts.generated_folder),
-        "validation_report_path": workspace_path_label(
-            artifacts.validation_report_path
-        ),
-        "manifest_path": workspace_path_label(artifacts.manifest_path),
-        "approval_receipt_path": workspace_path_label(
-            artifacts.approval_receipt_path
-        ),
-        "approval_receipt": result.approval_receipt.model_dump(mode="json"),
-        **result.summary.model_dump(mode="json"),
-    }
+    return _completed_plan_response(
+        result, "approve_dataset_plan", "approved agent plan did not produce expected artifacts"
+    )
 
 
 def recover_dataset_plan(
@@ -520,6 +499,14 @@ def recover_dataset_plan(
         workspace,
         reviewed_spec_sha256=reviewed_spec_sha256,
     )
+    return _completed_plan_response(
+        result, "recover_dataset_plan", "recovered agent plan did not produce expected artifacts"
+    )
+
+
+def _completed_plan_response(
+    result: AgentResult, operation: str, missing_artifacts: str
+) -> dict[str, Any]:
     artifacts = result.artifacts
     if (
         artifacts.generated_folder is None
@@ -528,9 +515,9 @@ def recover_dataset_plan(
         or artifacts.approval_receipt_path is None
         or result.approval_receipt is None
     ):
-        raise RuntimeError("recovered agent plan did not produce expected artifacts")
+        raise RuntimeError(missing_artifacts)
     return {
-        "operation": "recover_dataset_plan",
+        "operation": operation,
         "approval_required": result.approval_required,
         "workspace": workspace_path_label(artifacts.workspace),
         "output_folder": workspace_path_label(artifacts.generated_folder),

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import shlex
 from pathlib import Path
 from typing import Any
 
@@ -31,6 +32,70 @@ def test_root_help_matches_public_command_contract(capsys) -> None:
         assert command in output.out
     for alias, canonical in contract["aliases"].items():
         assert f"{canonical} ({alias})" in output.out
+
+
+def test_validate_help_example_preserves_generation_report(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys,
+) -> None:
+    with pytest.raises(SystemExit) as exc_info:
+        cli_module.main(["validate", "--help"])
+    output = capsys.readouterr()
+    assert exc_info.value.code == 0
+    assert output.err == ""
+    example = output.out.split("Example:\n", 1)[1].split("\n\n", 1)[0]
+    command = shlex.split(example.replace("\\\n", ""))
+    assert command[0] == "test-data-agent"
+    arguments = command[1:]
+
+    monkeypatch.chdir(tmp_path)
+    spec_path = Path(arguments[1])
+    rows_dir = Path(arguments[2])
+    spec_path.write_text(
+        json.dumps(
+            {
+                "entities": [
+                    {
+                        "name": "customers",
+                        "row_count": 2,
+                        "primary_key": "customer_id",
+                        "fields": [
+                            {
+                                "name": "customer_id",
+                                "data_type": "integer",
+                                "is_identifier": True,
+                            }
+                        ],
+                    }
+                ]
+            }
+        )
+    )
+    assert (
+        cli_module.main(
+            [
+                "generate",
+                str(spec_path),
+                "--seed",
+                "24680",
+                "--format",
+                "csv",
+                "--output",
+                str(rows_dir),
+            ]
+        )
+        == 0
+    )
+    original_report = rows_dir / "validation_report.json"
+    original_bytes = original_report.read_bytes()
+
+    assert cli_module.main(arguments) == 0
+
+    assert original_report.read_bytes() == original_bytes
+    revalidation_report = Path(arguments[arguments.index("--output") + 1])
+    assert revalidation_report != original_report
+    assert json.loads(revalidation_report.read_text())["valid"] is True
 
 
 def test_parser_errors_escape_control_characters(capsys) -> None:
@@ -212,6 +277,64 @@ def test_abbreviated_json_preserves_transformation_parser_error_mode(position: s
     assert output.err == ""
     assert json.loads(output.out)["error"]["message"] == "invalid transformation arguments"
     assert "fictional-private-marker" not in output.out
+
+
+@pytest.mark.parametrize("flag", ["--json", "--jso", "--j", "--debug", "--debu", "--d"])
+@pytest.mark.parametrize("command", ["transform-execute", "transform-approve", "transform-batch"])
+def test_transformation_rejects_attached_root_flag_values_without_disclosure(
+    flag: str, command: str, monkeypatch: pytest.MonkeyPatch, capsys,
+) -> None:
+    marker = "fictional-private-root-option"
+    arguments = [f"{flag}={marker}", command, "fictional.csv", "fictional.yaml",
+                 "fictional-destination"]
+    _assert_transformation_root_error(arguments, marker, flag.startswith("--j"), monkeypatch, capsys)
+
+
+@pytest.mark.parametrize("prefix", ["--", "-"])
+@pytest.mark.parametrize("json_output", [False, True])
+@pytest.mark.parametrize("command", ["transform-execute", "transform-approve", "transform-batch"])
+def test_transformation_rejects_unknown_leading_flags_without_disclosure(
+    prefix: str, json_output: bool, command: str, monkeypatch: pytest.MonkeyPatch, capsys,
+) -> None:
+    marker = "fictional-private-root-option"
+    arguments = [f"{prefix}{marker}", *(["--json"] if json_output else []), command,
+                 "fictional.csv", "fictional.yaml", "fictional-destination"]
+    _assert_transformation_root_error(arguments, marker, json_output, monkeypatch, capsys)
+
+
+def _assert_transformation_root_error(
+    arguments: list[str], marker: str, json_output: bool,
+    monkeypatch: pytest.MonkeyPatch, capsys,
+) -> None:
+    from test_data_agent import cli_transformation_candidate
+
+    def unexpected_dispatch(*args, **kwargs):
+        pytest.fail("rejected arguments reached a command handler")
+
+    monkeypatch.setattr(cli_module, "run_command", unexpected_dispatch)
+    monkeypatch.setattr(cli_transformation_candidate, "_candidate_common_main", unexpected_dispatch)
+    with pytest.raises(SystemExit) as exc_info:
+        cli_module.main(arguments)
+    output = capsys.readouterr()
+    assert exc_info.value.code == 2
+    assert marker not in output.out + output.err
+    if json_output:
+        assert output.err == ""
+        document = json.loads(output.out)
+        assert document["error"]["code"] == "invalid_arguments"
+        assert document["error"]["message"] == "invalid transformation arguments"
+    else:
+        assert output.out == ""
+        assert "invalid transformation arguments" in output.err
+
+
+def test_root_literal_delimiter_does_not_select_a_later_transformation_command(capsys) -> None:
+    arguments = ["--", "transform-execute", "--fictional-unknown-option"]
+    with pytest.raises(SystemExit) as exc_info:
+        cli_module.build_parser(arguments).parse_args(arguments)
+    output = capsys.readouterr()
+    assert exc_info.value.code == 2
+    assert "invalid transformation arguments" not in output.err
 
 
 @pytest.mark.parametrize("flags", [["--j"], ["--debu"], ["--de", "--jso"], ["--js", "--d"]])

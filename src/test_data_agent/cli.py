@@ -56,6 +56,8 @@ from test_data_agent.cli_parser import (
 )
 from test_data_agent.cli_presenter import friendly_error, report_cli_error
 from test_data_agent.core.dataset import DatasetSpec
+from test_data_agent.io._json_schema_import import JsonSchemaFileImportError
+from test_data_agent.io._postgres_ddl_import import DdlFileImportError
 from test_data_agent.postgres_config import PostgresConfigurationError
 from test_data_agent.version import __version__
 
@@ -206,14 +208,18 @@ def build_parser(argv: list[str] | None = None) -> HelpfulArgumentParser:
     """Build the public CLI parser for the requested output mode."""
     arguments = list(sys.argv[1:] if argv is None else argv)
     option_arguments = arguments[:arguments.index("--")] if "--" in arguments else arguments
+    selected_command = next((argument for argument in option_arguments
+                             if not argument.startswith("-")), None)
+    transformation = selected_command in {"transform-execute", "transform-approve", "transform-batch"}
+    if transformation:
+        # Invalid root flags still need value-free diagnostics before argparse rejects them.
+        option_arguments = [argument.partition("=")[0] for argument in option_arguments]
     json_errors = (any(_common_runtime_option(argument) == "--json" for argument in option_arguments)
                    or arguments[:1] == ["agent-advisor-request"])
     from functools import partial
     from typing import cast
     from test_data_agent.cli_transformation_candidate import _CandidateArgumentParser
 
-    _, selected_command = _root_runtime_options(arguments)
-    transformation = selected_command in {"transform-execute", "transform-approve", "transform-batch"}
     parser_type = _CandidateArgumentParser if transformation else HelpfulArgumentParser
     command_parser_type = (cast(type[HelpfulArgumentParser],
                                partial(_CandidateArgumentParser, json_errors=json_errors)) if transformation
@@ -265,6 +271,25 @@ def build_parser(argv: list[str] | None = None) -> HelpfulArgumentParser:
         seen.add(id(command_parser))
         add_common_runtime_options(command_parser)
     configure_completion_inventory(subparsers)
+
+    ddl_command = "import-postgres-ddl"
+    ddl_arguments = selected_command == ddl_command or (
+        selected_command not in subparsers.choices and ddl_command in option_arguments
+    )
+    if ddl_arguments:
+        # Invalid options may contain SQL fragments or credentials before the
+        # file workflow exists. Keep this policy scoped to the DDL consumer;
+        # a different command using that word as a filename keeps its contract.
+        ddl_json_errors = any(
+            _common_runtime_option(argument.partition("=")[0]) == "--json"
+            for argument in option_arguments
+        )
+        for scoped_parser in (parser, *subparsers.choices.values()):
+            scoped_parser._fixed_error_message = (
+                "invalid PostgreSQL DDL import arguments; "
+                "use 'test-data-agent import-postgres-ddl --help'"
+            )
+            scoped_parser.json_errors = ddl_json_errors
 
     return parser
 
@@ -332,6 +357,11 @@ def main(argv: list[str] | None = None) -> int:
         if args.json_output and args.command not in _NATIVE_JSON_COMMANDS:
             return run_json_command(args)
         return run_command(args)
+    except (JsonSchemaFileImportError, DdlFileImportError) as exc:
+        return report_cli_error(
+            args, code=CliErrorCode(exc.code), message=str(exc),
+            exit_code={"io_failure": 74, "cancelled": 130, "internal_error": 70}.get(exc.code, 2),
+        )
     except SystemExit as exc:
         if isinstance(exc.code, str):
             return report_cli_error(
@@ -404,7 +434,7 @@ def main(argv: list[str] | None = None) -> int:
         )
 
 
-_NATIVE_JSON_COMMANDS = {"estimate-capacity",
+_NATIVE_JSON_COMMANDS = {"estimate-capacity", "import-json-schema", "import-postgres-ddl",
     "agent-plan",
     "agent-approve",
     "agent-recover",

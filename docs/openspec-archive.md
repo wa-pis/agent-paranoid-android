@@ -10,6 +10,47 @@ behavior is described by the canonical
 [OpenSpec capabilities](https://github.com/wa-pis/agent-paranoid-android/tree/main/openspec/specs)
 and the task-oriented documentation site.
 
+## 2026-12-27 JSON Schema reconciliation
+
+Archived [import-json-schema-metadata](https://github.com/wa-pis/agent-paranoid-android/tree/main/openspec/changes/archive/2026-12-27-import-json-schema-metadata)
+after verifying reviewed head
+[`2ebc8c6`](https://github.com/wa-pis/agent-paranoid-android/commit/2ebc8c622c1222ce96dea3c41478bb4eacb79456)
+and merge
+[`f450359`](https://github.com/wa-pis/agent-paranoid-android/commit/f45035920c4d4bc372728ff5543eed6e1a65f790)
+in [PR #815](https://github.com/wa-pis/agent-paranoid-android/pull/815), independent
+correction review, applicable source gates and successful remote CI. Normal
+archival adopts all four complete requirements and 16 scenarios in the canonical
+[json-schema-import capability](https://github.com/wa-pis/agent-paranoid-android/blob/main/openspec/specs/json-schema-import/spec.md)
+for merged development.
+
+All four original proposal/design/tasks/delta files retain their bytes. The
+separate [archive disposition](https://github.com/wa-pis/agent-paranoid-android/blob/main/openspec/changes/archive/2026-12-27-import-json-schema-metadata/disposition.md)
+closes baseline reconciliation without rewriting historical checkpoints; the
+[report and compact manifest](development/json-schema-import-baseline-review.md)
+record the evidence and retained identities. Five evidence/work-dependent
+changes remain active. This reconciliation changes no runtime, activation,
+dependency, version or release publication. Product-release acceptance remains
+separate; published stable 1.8.2 does not include this command.
+
+## 2026-12-25 RC2 reconciliation
+
+Archived `feedback-release-1-8-2rc2`,
+`fix-transformation-root-option-diagnostics` and
+`preserve-cli-artifact-no-overwrite` after confirming delivered behavior in
+accepted 1.8.2rc2 and its separately verified public documentation.
+Normal archival adds two complete requirements and eight scenarios to
+`artifact-contract` and `selective-source-transformation`. The release-only
+change has no spec delta and uses its declared `--skip-specs` scope.
+
+All twelve original files retain their bytes and modes. Separate dispositions
+close delivery/reconciliation without rewriting historical checkpoints.
+The [report and compact manifest](development/rc2-openspec-archive-review.md)
+record the evidence, exact baseline bodies and unchanged payload groups.
+Five evidence-dependent proposals remain open. This local reconciliation
+changes no runtime, activation, dependency, version or release publication;
+stable/default remains 1.8.1. The next step is the
+[stable 1.8.2 plan](development/stable-release-1.8.2-plan.md).
+
 ## 2026-10-25 reconciliation
 
 Fourteen completed changes were archived after checking their actual merge,

@@ -1,4 +1,5 @@
 import json
+from pathlib import Path
 
 import pytest
 from pydantic import ValidationError
@@ -24,6 +25,27 @@ from test_data_agent.rules.scenarios import apply_scenarios as apply_neutral_sce
 from test_data_agent.cli import main
 from test_data_agent.rules_engine import GenerationMode, apply_business_rules
 from test_data_agent.scenario import apply_scenarios as apply_legacy_scenarios
+
+
+def _generate_csv_with_business_rules(output: Path, rules_path: Path) -> int:
+    return main(
+        [
+            "generate-from-csv",
+            "tests/fixtures/customers.csv",
+            "--count",
+            "5",
+            "--mode",
+            "valid",
+            "--seed",
+            "9",
+            "--format",
+            "json",
+            "--output",
+            str(output),
+            "--business-rules",
+            str(rules_path),
+        ]
+    )
 
 
 def test_legacy_rules_engine_mode_aliases_core_generation_mode() -> None:
@@ -595,24 +617,7 @@ field_rules:
 """
     )
 
-    exit_code = main(
-        [
-            "generate-from-csv",
-            "tests/fixtures/customers.csv",
-            "--count",
-            "5",
-            "--mode",
-            "valid",
-            "--seed",
-            "9",
-            "--format",
-            "json",
-            "--output",
-            str(output),
-            "--business-rules",
-            str(rules_path),
-        ]
-    )
+    exit_code = _generate_csv_with_business_rules(output, rules_path)
 
     report = json.loads((output.parent / "business_validation_report.json").read_text())
 
@@ -634,24 +639,7 @@ cross_table_rules:
 """
     )
 
-    exit_code = main(
-        [
-            "generate-from-csv",
-            "tests/fixtures/customers.csv",
-            "--count",
-            "5",
-            "--mode",
-            "valid",
-            "--seed",
-            "9",
-            "--format",
-            "json",
-            "--output",
-            str(output),
-            "--business-rules",
-            str(rules_path),
-        ]
-    )
+    exit_code = _generate_csv_with_business_rules(output, rules_path)
 
     assert exit_code == 2
     assert not output.exists()
@@ -670,24 +658,7 @@ field_rules:
 """
     )
 
-    exit_code = main(
-        [
-            "generate-from-csv",
-            "tests/fixtures/customers.csv",
-            "--count",
-            "5",
-            "--mode",
-            "valid",
-            "--seed",
-            "9",
-            "--format",
-            "json",
-            "--output",
-            str(output),
-            "--business-rules",
-            str(rules_path),
-        ]
-    )
+    exit_code = _generate_csv_with_business_rules(output, rules_path)
 
     assert exit_code == 2
     assert not output.exists()

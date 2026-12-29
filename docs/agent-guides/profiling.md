@@ -128,11 +128,11 @@ and the remaining iterator to a streaming DuckDB/Arrow backend. This is an
 entry threshold across columns, not a row limit; the input is not reread.
 The former CSV distinct-count censor no longer stops counting at 10,000 values.
 
-DuckDB and Arrow are an optional `profiling` extra in stable 1.8.1.
-Install the [stable release](../1.8.1-release-status.md) with:
+DuckDB and Arrow are an optional `profiling` extra in stable 1.8.2.
+Install the [verified stable release](../1.8.2-release-status.md) with:
 
 ```bash
-python -m pip install "agent-paranoid-android[profiling]==1.8.1"
+python -m pip install "agent-paranoid-android[profiling]==1.8.2"
 ```
 
 The published 1.7.1 package does not contain this extra. Small CSV

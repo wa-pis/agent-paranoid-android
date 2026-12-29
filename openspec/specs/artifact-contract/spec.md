@@ -385,3 +385,93 @@ both validation policies; input artifacts SHALL remain unchanged.
 - **WHEN** validation and report publication finish on time without a competing destination
 - **THEN** ordinary and scalable CSV, JSON and Parquet validation retain their report bytes and CLI results
 - **AND** no-output validation, MCP publication and recovery retain their existing behavior
+
+### Requirement: Standalone validation reports preserve input artifacts
+
+For ordinary and scalable local dataset validation with a report destination,
+the artifact boundary SHALL reject a destination that resolves to, or shares
+existing-file identity with, the explicit DatasetSpec, optional external
+business-rule file or any existing top-level bundle entry, even with explicit
+overwrite. Bundle comparisons SHALL stream under the original report deadline
+without resetting it or charging rule-work units. Collision errors SHALL omit
+paths and input contents. Rejection SHALL preserve input bytes and identities
+and create no staged or final report.
+
+#### Scenario: Explicit overwrite targets an input or its alias
+
+- **GIVEN** a valid fictional ordinary or scalable bundle
+- **WHEN** the report targets the spec, data, manifest, existing report or another bundle entry, directly or through a symlink/hardlink alias
+- **THEN** validation refuses publication and all input bytes and identities remain unchanged
+- **AND** the scalable bundle remains independently verifiable
+
+#### Scenario: External business rules are protected
+
+- **GIVEN** validation using an external business-rule file
+- **WHEN** the report aliases that file with explicit overwrite
+- **THEN** the existing collision check refuses and preserves the rules and bundle
+
+#### Scenario: A distinct report retains existing behavior
+
+- **GIVEN** a report path that aliases no existing validation input
+- **WHEN** validation writes a new report or explicitly overwrites an unrelated external report
+- **THEN** report bytes, successful CLI status and existing deadline/publication policy are retained
+- **AND** a new ordinary in-folder report remains supported
+- **AND** an existing unrelated report is preserved when overwrite is omitted
+
+#### Scenario: Validation returns no local report file
+
+- **WHEN** the local artifact helper is called without a report destination
+- **THEN** no report-input inventory is performed and validation retains its original behavior
+- **AND** MCP retains its separate workspace-confined publication policy
+
+#### Scenario: An input path cannot be resolved safely on a supported Python
+
+- **GIVEN** a symlink loop that raises a path-bearing resolution error
+- **WHEN** report-input admission compares that path
+- **THEN** the CLI refuses with a value-free filesystem error and no report is created
+- **AND** existing input bytes and identities remain unchanged
+
+### Requirement: Standalone CLI Artifact Publication Retains Explicit Overwrite Permission
+
+Standalone `infer-spec`, `profile-csv`, `profile-example` and its
+`profile-csv-folder` alias, `profile-postgres`, `profile-query`,
+`discover-relationships` and `export-postgres-sql` SHALL pass the CLI's explicit
+overwrite choice through destination admission to the existing atomic file
+writer. Without that permission, a destination created after preflight or at
+final installation SHALL be preserved with its bytes and identity unchanged.
+Refusal SHALL clean the attempted writer's staged files and retain the existing
+sanitized CLI error. Explicit overwrite SHALL retain the existing replacement
+and budget rollback contract. Existing invocation budgets, privacy checks,
+source-access policy, artifact bytes and direct-Python helper defaults SHALL
+remain unchanged. This applies to every supported inferred-spec serialization
+and both SQL query-profile adapters.
+
+#### Scenario: Another writer creates an artifact after CLI preflight
+
+- **WHEN** another writer creates a destination after successful CLI preflight without overwrite permission
+- **THEN** publication fails without changing the competing bytes or inode
+- **AND** no success response or staged artifact remains
+
+#### Scenario: Another writer wins the final installation race
+
+- **WHEN** another writer acquires the destination after the last userspace check but before installation without overwrite permission
+- **THEN** the installation operation atomically refuses replacement
+- **AND** cleanup preserves the competing file and removes only the attempted writer's staging
+
+#### Scenario: Overwrite was explicitly authorized
+
+- **WHEN** the caller supplies `--overwrite` and existing admission and budget checks allow publication
+- **THEN** replacement retains the artifact bytes produced by uncontended execution
+- **AND** the existing identity-aware deadline rollback remains in effect
+
+#### Scenario: An uncontended destination remains absent
+
+- **WHEN** publication completes within its original limits without a competing destination
+- **THEN** successful results and complete artifact bytes are retained across the supported commands, formats, aliases and adapters
+- **AND** distinct input artifacts remain unchanged
+
+#### Scenario: Internal Python helpers omit overwrite
+
+- **WHEN** an existing direct Python caller omits overwrite on a CSV/folder profile helper or the SQL file exporter
+- **THEN** the previous replacement default remains compatible
+- **AND** MCP, Parquet profiling, validation and generation bundles retain their existing policies
