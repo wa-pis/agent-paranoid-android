@@ -1,4 +1,9 @@
 """Repository-only inventory must distinguish evidence gaps from completion."""
+import os
+import subprocess
+import sys
+from pathlib import Path
+
 from scripts.inventory_openspec import inventory
 
 
@@ -44,3 +49,22 @@ def test_shorter_fence_inside_example_cannot_hide_actual_open_work(tmp_path):
     assert row.completed == 0
     assert row.open_tasks == ("Actual work",)
     assert row.disposition == "open-work-or-evidence"
+
+
+def test_checked_in_inventory_matches_generator_output():
+    root = Path(__file__).resolve().parents[1]
+    generated = subprocess.run(
+        [sys.executable, str(root / "scripts/inventory_openspec.py"), "--root", str(root)],
+        cwd=root,
+        check=True,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        env={**os.environ, "PYTHONIOENCODING": "utf-8"},
+        timeout=30,
+    )
+    snapshot = root / "docs/development/roadmap-2027-openspec-inventory-current.json"
+    assert generated.stdout == snapshot.read_text(encoding="utf-8"), (
+        "Regenerate docs/development/roadmap-2027-openspec-inventory-current.json "
+        "with python scripts/inventory_openspec.py."
+    )
