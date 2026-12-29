@@ -6,6 +6,7 @@ from test_data_agent.mcp_transformation_candidate import _mcp_transformation_bud
 import json
 import os
 import sys
+import itertools
 from collections.abc import Callable
 from dataclasses import replace
 from functools import partial
@@ -37,6 +38,7 @@ from test_data_agent.core.dataset import DatasetProfile, DatasetSpec
 from test_data_agent.core.inference import parse_inference_options
 from test_data_agent.core.execution_policy import GenerationExecutionPolicy
 from test_data_agent.core.limits import (
+    GenerationBudget,
     enforce_business_rules_payload_size,
     enforce_profile_payload_size,
     read_limited_text,
@@ -65,6 +67,7 @@ from test_data_agent.io.workspace_paths import (
 from test_data_agent.io.artifacts import (
     business_validation_manifest,
     validate_generation_bundle,
+    write_json_artifact,
 )
 from test_data_agent.rules.business_config import make_business_rules_applier
 from test_data_agent.rules.contract import validate_business_rules_for_spec
@@ -77,8 +80,10 @@ from test_data_agent.rules.validation import BusinessValidationReport
 from test_data_agent.safety import assert_profile_safe
 from test_data_agent.trino_work_budget import (
     DEFAULT_QUERY_WORK_LIMITS,
+    InvocationGenerationBudget,
     QueryWorkBudget,
     QueryWorkLimits,
+    current_query_work_budget,
     with_query_work_budget,
 )
 from test_data_agent.version import __version__
@@ -156,7 +161,6 @@ def profile_parquet(input_path: str, output_path: str, table_name: str | None = 
     )
     from test_data_agent.core.limits import max_local_profile_seconds
     from test_data_agent.core.privacy import infer_sensitive_value_type
-    from test_data_agent.io import write_dataset_profile_artifact
     from test_data_agent.io.path_policy import open_regular_file
     from test_data_agent.trino_work_budget import generation_budget_for_invocation
 
@@ -178,15 +182,19 @@ def profile_parquet(input_path: str, output_path: str, table_name: str | None = 
             "Install agent-paranoid-android[mcp,parquet] in the server environment."
         ) from None
     entity = profile.entities[0]
-    if any(infer_sensitive_value_type(name) for name in (entity.name, *(field.name for field in entity.fields))):
-        raise ValueError("Parquet schema names contain recognizable sensitive values")
-    assert_profile_safe(profile)
+    for name in itertools.chain((entity.name,), (field.name for field in entity.fields)):
+        budget.check("Parquet schema name safety")
+        detected = infer_sensitive_value_type(name)
+        budget.check("Parquet schema name safety")
+        if detected:
+            raise ValueError("Parquet schema names contain recognizable sensitive values")
+    assert_profile_safe(profile, budget=budget)
     summary = {
         "operation": "profile_parquet",
         "profile_path": profile_path,
         **profile_summary(profile),
     }
-    write_dataset_profile_artifact(profile, output, budget=budget, overwrite=False)
+    write_json_artifact(profile, output, budget=budget, overwrite=False)
     return summary
 
 
@@ -199,33 +207,43 @@ def infer_dataset_spec(
 ) -> dict[str, Any]:
     """Infer and persist a versioned DatasetSpec from safe profile metadata."""
 
+    from test_data_agent.trino_work_budget import generation_budget_for_invocation
+
+    budget = generation_budget_for_invocation()
+    budget.check("spec inference preflight")
     output = resolve_workspace_path(output_path)
     _require_suffix(output, {".json", ".yaml", ".yml"}, "spec output")
     _require_new_output(output)
     if (profile_path is None) == (profile_payload is None):
         raise ValueError("provide exactly one of profile_path or profile_payload")
+    budget.check("spec profile loading")
     if profile_path is not None:
         source = resolve_workspace_path(profile_path, must_exist=True, expect_file=True)
         _require_suffix(source, {".json"}, "profile input")
         _require_distinct(source, output)
-        loaded = load_profile_or_spec(source)
+        loaded = load_profile_or_spec(source, budget=budget)
         if isinstance(loaded, DatasetSpec):
             raise ValueError("infer_dataset_spec expects a dataset profile, not a dataset spec")
     else:
-        loaded = load_inline_profile_payload(profile_payload or {})
-    assert_profile_safe(loaded)
+        loaded = load_inline_profile_payload(profile_payload or {}, budget=budget)
+    budget.check("spec profile loading")
+    assert_profile_safe(loaded, budget=budget)
+    budget.check("spec profile safety")
     try:
         spec = infer_dataset_spec_artifact(
             loaded, output_path=output, count=count,
             inference_options=parse_inference_options(inference_options) if inference_options is not None else None,
+            budget=budget, overwrite=False,
         )
     except InferenceMetadataError as exc:
         raise _safe_tool_error(str(exc)) from None
-    return {
+    summary = {
         "operation": "infer_dataset_spec",
         "spec_path": workspace_path_label(output),
         **spec_summary(spec),
     }
+    budget.check("spec inference response")
+    return summary
 
 
 def generate_dataset(
@@ -258,18 +276,32 @@ def validate_dataset(
 ) -> dict[str, Any]:
     """Validate generated workspace artifacts against a DatasetSpec."""
 
+    request_budget = current_query_work_budget()
+    # Keep the request's ceiling; the validation engines retain their own limits.
+    budget = (
+        InvocationGenerationBudget(request_budget, max_seconds=request_budget.limits.max_invocation_seconds)
+        if request_budget is not None else None
+    )
+    if budget is not None:
+        budget.check("validation preflight")
     spec = resolve_workspace_path(spec_path, must_exist=True, expect_file=True)
     rows = resolve_workspace_path(rows_folder, must_exist=True, expect_directory=True)
     _require_suffix(spec, {".json", ".yaml", ".yml"}, "spec input")
     if not (rows / "generation_manifest.json").is_file():
         raise WorkspacePathError("rows folder is not a synthetic generation bundle")
+    if budget is not None:
+        budget.check("validation path resolution")
     try:
         manifest = validate_generation_bundle(rows)
     except ValueError as exc:
         raise WorkspacePathError("generation bundle is incomplete or invalid") from exc
+    if budget is not None:
+        budget.check("validation bundle verification")
     loaded_spec = load_dataset_spec(spec)
     if manifest.spec_sha256 != dataset_spec_fingerprint(loaded_spec):
         raise WorkspacePathError("generation manifest does not match the dataset spec")
+    if budget is not None:
+        budget.check("validation spec verification")
     business_report_path = rows / "business_validation_report.json"
     if manifest.business_validation is not None:
         if not business_report_path.is_file():
@@ -289,8 +321,12 @@ def validate_dataset(
         report_path = resolve_workspace_path(output_path)
         _require_suffix(report_path, {".json"}, "validation output")
         _require_new_output(report_path)
-    report = validate_dataset_artifacts(spec, rows, output_path=report_path)
-    return {
+    if budget is not None:
+        budget.check("validation input verification")
+    report = validate_dataset_artifacts(spec, rows)
+    if budget is not None:
+        budget.check("dataset validation")
+    summary = {
         "operation": "validate_dataset",
         "rows_folder": workspace_path_label(rows),
         "report_path": workspace_path_label(report_path) if report_path is not None else None,
@@ -306,6 +342,11 @@ def validate_dataset(
             else None
         ),
     }
+    if budget is not None:
+        budget.check("validation response preparation")
+    if report_path is not None:
+        write_json_artifact(report, report_path, budget=budget, overwrite=False)
+    return summary
 
 
 def plan_trino_dataset(
@@ -438,30 +479,9 @@ def approve_dataset_plan(
         workspace,
         reviewed_spec_sha256=reviewed_spec_sha256,
     )
-    artifacts = result.artifacts
-    if (
-        artifacts.generated_folder is None
-        or artifacts.validation_report_path is None
-        or artifacts.manifest_path is None
-        or artifacts.approval_receipt_path is None
-        or result.approval_receipt is None
-    ):
-        raise RuntimeError("approved agent plan did not produce expected artifacts")
-    return {
-        "operation": "approve_dataset_plan",
-        "approval_required": result.approval_required,
-        "workspace": workspace_path_label(artifacts.workspace),
-        "output_folder": workspace_path_label(artifacts.generated_folder),
-        "validation_report_path": workspace_path_label(
-            artifacts.validation_report_path
-        ),
-        "manifest_path": workspace_path_label(artifacts.manifest_path),
-        "approval_receipt_path": workspace_path_label(
-            artifacts.approval_receipt_path
-        ),
-        "approval_receipt": result.approval_receipt.model_dump(mode="json"),
-        **result.summary.model_dump(mode="json"),
-    }
+    return _completed_plan_response(
+        result, "approve_dataset_plan", "approved agent plan did not produce expected artifacts"
+    )
 
 
 def recover_dataset_plan(
@@ -479,6 +499,14 @@ def recover_dataset_plan(
         workspace,
         reviewed_spec_sha256=reviewed_spec_sha256,
     )
+    return _completed_plan_response(
+        result, "recover_dataset_plan", "recovered agent plan did not produce expected artifacts"
+    )
+
+
+def _completed_plan_response(
+    result: AgentResult, operation: str, missing_artifacts: str
+) -> dict[str, Any]:
     artifacts = result.artifacts
     if (
         artifacts.generated_folder is None
@@ -487,9 +515,9 @@ def recover_dataset_plan(
         or artifacts.approval_receipt_path is None
         or result.approval_receipt is None
     ):
-        raise RuntimeError("recovered agent plan did not produce expected artifacts")
+        raise RuntimeError(missing_artifacts)
     return {
-        "operation": "recover_dataset_plan",
+        "operation": operation,
         "approval_required": result.approval_required,
         "workspace": workspace_path_label(artifacts.workspace),
         "output_folder": workspace_path_label(artifacts.generated_folder),
@@ -745,7 +773,9 @@ def load_mcp_business_rules(
     return rules
 
 
-def load_inline_profile_payload(payload: dict[str, Any]) -> DatasetProfile:
+def load_inline_profile_payload(
+    payload: dict[str, Any], *, budget: GenerationBudget | None = None,
+) -> DatasetProfile:
     try:
         serialized = json.dumps(
             payload,
@@ -755,8 +785,8 @@ def load_inline_profile_payload(payload: dict[str, Any]) -> DatasetProfile:
     except (TypeError, ValueError, RecursionError) as exc:
         raise ValueError("profile payload must be JSON-compatible") from exc
     enforce_profile_payload_size(len(serialized))
-    profile = json_payload_to_dataset_profile(payload)
-    assert_profile_safe(profile)
+    profile = json_payload_to_dataset_profile(payload, budget=budget)
+    assert_profile_safe(profile, budget=budget)
     return profile
 
 

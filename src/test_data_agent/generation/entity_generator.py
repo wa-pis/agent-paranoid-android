@@ -85,12 +85,12 @@ def _generate_dataset_candidates(
         raise GenerationLimitError("seed must be a signed 64-bit integer")
     if spec.generation_settings.execution_policy is not None:
         raise ValueError("scalable-v1 streams to files; use generate_dataset_bundle instead of in-memory generate_dataset")
-    assert_spec_safe(spec)
+    budget = budget or GenerationBudget()
+    assert_spec_safe(spec, budget=budget)
     spec = spec.model_copy(deep=True)
     if spec.generation_settings.mode == GenerationMode.LOAD_TEST:
         for entity in spec.entities:
             entity.row_count *= spec.generation_settings.load_multiplier
-    budget = budget or GenerationBudget()
     budget.check("generation allocation preflight")
     enforce_output_payload_size(estimate_dataset_output_bytes(spec), label="estimated generated data")
     budget.check("generation allocation preflight")

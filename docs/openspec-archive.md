@@ -10,6 +10,47 @@ behavior is described by the canonical
 [OpenSpec capabilities](https://github.com/wa-pis/agent-paranoid-android/tree/main/openspec/specs)
 and the task-oriented documentation site.
 
+## 2026-12-27 JSON Schema reconciliation
+
+Archived [import-json-schema-metadata](https://github.com/wa-pis/agent-paranoid-android/tree/main/openspec/changes/archive/2026-12-27-import-json-schema-metadata)
+after verifying reviewed head
+[`2ebc8c6`](https://github.com/wa-pis/agent-paranoid-android/commit/2ebc8c622c1222ce96dea3c41478bb4eacb79456)
+and merge
+[`f450359`](https://github.com/wa-pis/agent-paranoid-android/commit/f45035920c4d4bc372728ff5543eed6e1a65f790)
+in [PR #815](https://github.com/wa-pis/agent-paranoid-android/pull/815), independent
+correction review, applicable source gates and successful remote CI. Normal
+archival adopts all four complete requirements and 16 scenarios in the canonical
+[json-schema-import capability](https://github.com/wa-pis/agent-paranoid-android/blob/main/openspec/specs/json-schema-import/spec.md)
+for merged development.
+
+All four original proposal/design/tasks/delta files retain their bytes. The
+separate [archive disposition](https://github.com/wa-pis/agent-paranoid-android/blob/main/openspec/changes/archive/2026-12-27-import-json-schema-metadata/disposition.md)
+closes baseline reconciliation without rewriting historical checkpoints; the
+[report and compact manifest](development/json-schema-import-baseline-review.md)
+record the evidence and retained identities. Five evidence/work-dependent
+changes remain active. This reconciliation changes no runtime, activation,
+dependency, version or release publication. Product-release acceptance remains
+separate; published stable 1.8.2 does not include this command.
+
+## 2026-12-25 RC2 reconciliation
+
+Archived `feedback-release-1-8-2rc2`,
+`fix-transformation-root-option-diagnostics` and
+`preserve-cli-artifact-no-overwrite` after confirming delivered behavior in
+accepted 1.8.2rc2 and its separately verified public documentation.
+Normal archival adds two complete requirements and eight scenarios to
+`artifact-contract` and `selective-source-transformation`. The release-only
+change has no spec delta and uses its declared `--skip-specs` scope.
+
+All twelve original files retain their bytes and modes. Separate dispositions
+close delivery/reconciliation without rewriting historical checkpoints.
+The [report and compact manifest](development/rc2-openspec-archive-review.md)
+record the evidence, exact baseline bodies and unchanged payload groups.
+Five evidence-dependent proposals remain open. This local reconciliation
+changes no runtime, activation, dependency, version or release publication;
+stable/default remains 1.8.1. The next step is the
+[stable 1.8.2 plan](development/stable-release-1.8.2-plan.md).
+
 ## 2026-10-25 reconciliation
 
 Fourteen completed changes were archived after checking their actual merge,
@@ -156,3 +197,49 @@ retain exact source/head/merge/review identities. Normalization/privacy traversa
 hard CPU/RSS limits and other evidence gaps stay separate. No runtime, budget
 ceiling, source authority, approval, registration, activation, dependency,
 version or release changes with this archive.
+
+
+## 2026-12-16 PR #759 reconciliation
+
+Archived `bound-generated-privacy-validation-deadlines`,
+`bound-dataset-normalization-deadlines`, `extract-scalable-entity-writer` and
+`extract-capacity-calibration` after verifying the exact reviewed head and
+ordinary merge in [PR #759](https://github.com/wa-pis/agent-paranoid-android/pull/759).
+The head has 50 successful GitHub checks, five conditional skips and a separate
+successful Read the Docs status; main has 51 successful checks, four conditional
+skips and all five successful post-merge workflows. Normal archival newly
+integrated all four complete requirements and 21 scenarios into
+`dataset-validation` and `public-contracts`. Every whole body was absent from the
+fetched baselines and now occurs exactly once; specification updates were not
+skipped.
+
+All 28 original files and fourteen retained activation patches remain
+byte-for-byte unchanged. Separate dispositions close reviewed delivery without
+rewriting historical unchecked tasks, manifests or local-only evidence. The
+[archival review and compact manifest](development/pr759-refactor-archive-review.md)
+retain exact source/head/merge/review identities and all 27 source-baseline
+hashes. Other evidence gaps, spec/profile scans and broader adapter/performance
+work remain separate. This archive changes no runtime, budget ceiling, source
+authority, approval, registration, activation, dependency, version or release.
+
+## 2026-12-23 validation report overwrite reconciliation
+
+Archived `preserve-validation-report-no-overwrite` after verifying the exact
+reviewed head and signed merge in
+[PR #799](https://github.com/wa-pis/agent-paranoid-android/pull/799), successful
+head checks and all five successful post-merge workflows. Normal archival
+newly integrates one complete requirement and five scenarios into
+`artifact-contract`; the whole body was absent from the fetched baseline and
+now occurs exactly once.
+
+All five original files remain byte-for-byte unchanged. The separate
+disposition closes reviewed delivery and baseline reconciliation while
+retaining historical unchecked tasks and local checkpoint statements.
+The [compact manifest](development/evidence/2027-validation-report-no-overwrite-archive.json)
+records exact source/head/merge identities and retained historical patch hashes.
+It also records the confirmed open input/report alias implementation gap;
+closure is limited to #799's delivered overwrite-policy/race fix and baseline
+integration, without claiming universal input-immutability compliance.
+The current inventory contains five remaining active changes; their evidence
+gaps are unchanged. This archive changes no runtime, source access, dependency,
+activation, version or release.

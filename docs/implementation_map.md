@@ -300,7 +300,7 @@ Public dataset-oriented commands:
   `query-execute`; only local controlling-TTY approval can issue a receipt)
 - `generate-from-csv`
 
-The complete 30-command inventory and compatibility aliases are recorded in
+The complete 32-command inventory and compatibility aliases are recorded in
 [Application Boundaries](reference/application-boundaries.md#cli-surface) and
 `tests/fixtures/contracts/cli-parser-surface.json`.
 
@@ -546,3 +546,46 @@ typed inputs and the findings callback without a reverse coordinator import.
 Its worker calls bundle generation lazily; the old `io.capacity` module entry
 and same-function worker alias remain compatible. Pure `generation/capacity.py`
 retains the forecast model and arithmetic; no public contract or limit changes.
+
+## JSON Schema Import Candidate (Local, Unreleased)
+
+`adapters/_json_schema.py` maps captured schema bytes to a reviewable DatasetSpec
+candidate using existing models, field rules and safety checks. Its private
+`_json_schema_decode.py` owns strict UTF-8/JSON decoding, duplicate-key refusal
+and bounded depth, numeric tokens and node traversal. Both retain one explicit
+caller deadline; neither reads files, generates rows or publishes artifacts.
+The first subset admits only a flat all-required non-nullable object with
+boolean, bounded integer and positive-length string properties. Null/type unions,
+references, literal dictionaries and unsupported assertions fail closed.
+
+The local `import-json-schema` CLI delegates through `cli_commands.py` to
+`io/_json_schema_import.py:import_json_schema_file`. This private workflow owns
+bounded local-file capture, input identity/stability checks, safe workflow
+errors, the typed `JsonSchemaFileImportResult` metadata-only summary and
+fresh-destination JSON publication through `io/artifacts.py`. One original
+`GenerationBudget` spans capture, mapping, safety checks, serialization and
+atomic no-overwrite publication. Input bytes are captured once; mapping does
+not reopen the file or resolve references.
+
+This is local unreleased work under `import-json-schema-metadata`; published
+stable `1.8.2` does not provide the command. No package Python export, source
+auto-detection or MCP tool is added. Core models and generation/validation
+semantics remain unchanged. The command saves an unapproved candidate only;
+review and the existing separate generation workflow remain operator actions.
+See the [local CLI contract](reference/cli.md#import-json-schema-local-unreleased).
+
+## PostgreSQL DDL Import Candidate (Local, Unreleased)
+
+`adapters/_postgres_ddl_parse.py` owns a bounded nonrecursive token grammar for
+local CREATE TABLE metadata. `adapters/_postgres_ddl.py` maps admitted tables,
+integer PK/FK and inclusive numeric checks through existing DatasetSpec models,
+field rules, shared safety checks and the original GenerationBudget. Neither
+owner executes SQL, opens files/connections, calls providers or generates rows.
+
+`io/_postgres_ddl_import.py` reuses `_json_schema_import._capture_schema` for
+stable bounded regular-file capture, then saves a fresh review-only JSON spec
+through the existing no-overwrite artifact writer. CLI parsing and dispatch
+stay in `cli_parser.py`/`cli_commands.py`; safe errors include debug handling.
+There is no package-root Python export, MCP tool or new transformation surface.
+Unsupported constraints are refused. See the
+[local unreleased contract](reference/cli.md#import-postgres-ddl-local-unreleased).

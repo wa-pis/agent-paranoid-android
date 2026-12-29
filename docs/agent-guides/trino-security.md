@@ -163,6 +163,15 @@ generation deadline also applies. Detached parser failures are rechecked at the
 adapter boundary to retain typed deadline diagnostics; cleanup-incomplete errors
 retain precedence over deadline reporting.
 
+MCP `infer_dataset_spec` passes the captured invocation budget to its existing
+safety scans of a parsed `DatasetProfile`. Saved profiles use the post-load
+scan; inline profiles also use the loader's safety scan. The next checkpoint
+refuses expiry before another candidate or artifact work, using the existing
+value-free error. Legacy JSON `columns` normalization uses the same deadline
+during its metadata traversal, before either completed-profile scan. Parsing,
+an individual classifier call, and the fixed-size numeric-summary privacy
+check finish at their existing boundaries; the next checkpoint refuses expiry.
+
 Rule residual queries reject sensitive-name target and arithmetic/value operands before execution. Formula dependencies share the existing name sensitivity classifier; aggregate mappings guard parent values and numeric child values. Relationship keys remain usable without returning their values. These checks do not claim content detection for innocuously named source columns.
 
 SQL-query exact local categories require an authorized direct physical-column projection. Both physical source and output names must pass the shared sensitive, identifier and quasi-identifier policy. Aliases cannot grant disclosure permission; derived expressions and manually constructed plans without explicit category authorization fail closed. This applies to PostgreSQL and Trino.

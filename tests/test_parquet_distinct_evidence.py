@@ -106,7 +106,7 @@ def test_incomplete_scan_cannot_certify_distinctness(tmp_path, monkeypatch):
             return getattr(original, name)
         def iter_batches(self, **kwargs):
             yield next(original.iter_batches(**kwargs))
-    monkeypatch.setattr(pq, "ParquetFile", lambda *args: Incomplete())
+    monkeypatch.setattr(pq, "ParquetFile", lambda *args, **kwargs: Incomplete())
     with pytest.raises(InputLimitError, match="row count"):
         adapter.parquet_file_to_dataset_profile(path)
 

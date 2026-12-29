@@ -174,6 +174,19 @@ to existing decisions without inventing a new decision or activation authority.
 | [selective-source-transformation](https://github.com/wa-pis/agent-paranoid-android/blob/main/openspec/specs/selective-source-transformation/spec.md) | ADR-0020, ADR-0021, ADR-0023, ADR-0029 |
 | [synthetic-data-generation](https://github.com/wa-pis/agent-paranoid-android/blob/main/openspec/specs/synthetic-data-generation/spec.md) | ADR-0002, ADR-0005, ADR-0006, ADR-0008 |
 
+## Capability navigation added after archival — 2026-12-27
+
+The JSON Schema baseline records PR #815's merged development contract, absent
+from published stable 1.8.2. The
+[reconciliation](../development/json-schema-import-baseline-review.md) and
+[archive disposition](https://github.com/wa-pis/agent-paranoid-android/blob/main/openspec/changes/archive/2026-12-27-import-json-schema-metadata/disposition.md)
+retain its original evidence. The existing decisions below govern the local,
+metadata-only importer; this navigation changes no decision or release authority.
+
+| OpenSpec capability | Governing records |
+| --- | --- |
+| [json-schema-import](https://github.com/wa-pis/agent-paranoid-android/blob/main/openspec/specs/json-schema-import/spec.md) | [ADR-0002](0002-source-free-generation.md), [ADR-0003](0003-layered-typed-core.md), [ADR-0014](0014-filesystem-publication.md), [ADR-0015](0015-resource-limits.md), [ADR-0016](0016-compatibility-packaging.md) |
+
 ## Implementation and acceptance snapshot
 
 Owner successor [ADR-0029: unified replacement contract](0029-unified-replacement-contract.md)

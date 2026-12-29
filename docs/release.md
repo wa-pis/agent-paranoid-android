@@ -3,8 +3,42 @@
 Use this process before merging release candidates or creating tags.
 
 The [project-feedback handoff](development/project-feedback-review.md) preserves
-the preparation context. [1.8.2rc1 acceptance](release-evidence-1.8.2rc1.md)
+the preparation context. [1.8.2rc2 acceptance](release-evidence-1.8.2rc2.md)
 records the actual signed release, exact-source gates and public artifacts.
+
+## 1.8.2 Stable Publication
+
+Stable [1.8.2](1.8.2-release-status.md) is published from the accepted RC2
+runtime through the permitted version and documentation changes. Fresh exact-main
+review/gates, Ubuntu acceptance, signed publication and
+[public artifact verification](https://github.com/wa-pis/agent-paranoid-android/actions/runs/51802205606)
+passed. The [release evidence](release-evidence-1.8.2.md) retains their exact
+identities and scopes separately from candidate history.
+The first stable documentation checkpoint passed Pages publication, native
+retention, independent EN/RU/same-build export checks and full verification at
+C1 revision `e6269d2370385525aa1d23bf64271b4e93e67e9c`; see the
+[exact evidence](release-evidence-1.8.2.md). Later documentation revisions have
+their own metadata and publication checks under the
+[plan](development/stable-release-1.8.2-plan.md).
+
+## 1.8.2rc2 Candidate
+
+Candidate [1.8.2rc2](1.8.2rc2-release-status.md) is published with publicly
+verified artifacts. It packages the full post-RC1 main delta, including merged
+fixes, refactoring, the fictional banking rehearsal and the value-free parser
+diagnostic correction found during final source review. Exact-main technical
+source/artifact review, five main gates, Ubuntu preflight and signed acceptance
+are recorded in its [release evidence](release-evidence-1.8.2rc2.md).
+
+Post-publication EN/RU guides and four download formats passed independent
+candidate verification; the release evidence records its proof and the separate
+Pages/full-release verification scopes. Stable 1.8.1 remains recommended.
+Historical evidence retains its own source and artifacts; publication does not
+authorize a dataset, preservation consent or new transformation activation.
+
+The [stable 1.8.2 plan](development/stable-release-1.8.2-plan.md) records the
+permitted promotion diff, fresh exact-source/artifact gates and separate stable
+documentation publication. It prepares no tag or stable publication.
 
 ## 1.8.2rc1 Feedback Candidate
 

@@ -9,6 +9,7 @@ from test_data_agent.core.entity import EntitySpec
 from test_data_agent.core.distribution import DecimalRangeDistribution
 from test_data_agent.core.field import FieldSpec, FieldProfile, FieldType
 from test_data_agent.core.inference import FieldInferenceEffect, InferenceEvidence, InferenceOptions
+from test_data_agent.core.limits import GenerationBudget
 from test_data_agent.core.privacy import is_sensitive_field, validate_local_category_field
 from test_data_agent.safety import assert_profile_safe, assert_spec_safe
 
@@ -23,8 +24,10 @@ def infer_dataset_spec(
     entity_counts: Mapping[str, int] | None = None,
     max_total_rows: int | None = None,
     inference_options: InferenceOptions | None = None,
+    budget: GenerationBudget | None = None,
 ) -> DatasetSpec:
-    assert_profile_safe(profile)
+    """Infer a specification, checking an explicit budget during its safety scans."""
+    assert_profile_safe(profile, budget=budget)
     if profile.source_type in {"postgres_query", "trino_query"} and profile.has_unmodeled_expressions is None:
         raise InferenceMetadataError("SQL query profile requires reprofiling for expression dependency checks")
     if profile.has_unmodeled_expressions:
@@ -120,7 +123,7 @@ def infer_dataset_spec(
         ) if inference_options is not None else None,
     )
     if overrides or inference_options is not None:
-        assert_spec_safe(spec)
+        assert_spec_safe(spec, budget=budget)
     return spec
 
 

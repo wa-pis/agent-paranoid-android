@@ -152,3 +152,111 @@ python scripts/benchmark_relational_csv.py --rows 1000 --repeats 2 --output /tmp
 
 Use new report paths, enabled assertions and system process statistics. Preserve
 failed or budget-rejected attempts; review available disk/RSS before larger runs.
+
+## 2027 Roadmap: Current Relational Measurement
+
+On 2026-12-27, fetched development commit
+`6ec9ddbf60aa9d226203f81d4cf243665301e787` passed four serial runs of the existing
+customers/orders/order_items harness. The source checkout was clean before
+evidence creation. Runtime, harness and fictional input files were unchanged;
+the report retains all 183 measured-file hashes. `PYTHONPATH=src` selected this
+checkout; Python 3.13.14 and installed package metadata 1.8.2 describe the
+environment, not acceptance of another release artifact.
+
+| Rows per table / total | Repeats | Generation API time | Saved-row audit time | Maximum process RSS | Output bytes per run |
+| --- | ---: | --- | --- | ---: | ---: |
+| 1,000 / 3,000 | 2 | 0.5393–0.5656 s | 0.1143–0.1196 s | 70.33 MiB | 234,853 |
+| 10,000 / 30,000 | 2 | 5.1131–5.1460 s | 1.1291–1.1433 s | 91.56 MiB | 2,190,630 |
+
+Generation API time covers `generate_dataset_bundle` only. Profiling/inference
+preparation took 0.0042–0.0058 s separately; audit time includes reloading saved
+rows, schema/FK validation, five external business rules and a rejected
+broken-formula control. Both repeats produced identical CSV hashes at each size.
+Manifest hashes, private permissions and temporary-directory cleanup passed in
+all four runs; source hashes remained unchanged. No failed attempt was omitted.
+
+The [resource admission](../development/evidence/2027-relational-measurement-admission.json)
+records 52,838,400,000 free disk bytes and a 12,890,095,616-byte free/inactive/
+speculative-page estimate before the run. The latter is not guaranteed available
+RAM. Workers retained the existing 10,000-row-per-entity, 128 MiB output and
+60-second generation limits, with a 90-second outer timeout and seed 24680.
+A post-run environment check found no additional `TEST_DATA_AGENT_*` overrides.
+Dependencies and limits were not upgraded.
+
+The [raw report](../development/evidence/2027-relational-current-measurement.json)
+records every attempt. RSS is one serial worker's high-water mark including
+preparation and audit, with no child generation workers or hard memory cap.
+Order totals are not reconciled against item sums. Two repeats of this small
+fictional workload do not establish general capacity, forecast accuracy,
+regression/speedup, larger supported limits or participant-pilot evidence.
+The historical smoke above is retained separately.
+
+```sh
+PYTHONPATH=src python scripts/benchmark_relational_csv.py \
+  --rows 1000 10000 --repeats 2 --output /tmp/apa-relational-current.json
+```
+
+Use a fresh report path and repeat resource admission before another measurement.
+
+### Retrospective Storage Estimate Check
+
+A same-source follow-up compared the existing metadata-only capacity estimator
+with the measured whole-bundle bytes. The unchanged fictional CSV fixtures were
+read again, without caching, to reconstruct the inferred specification. Existing
+generation preparation selected CSV, seed 24680, legacy valid mode and the five
+configured rules before `estimate_dataset_capacity(..., calibrate=False)`.
+No calibration or new generation was performed.
+
+| Rows per table | Expected whole-bundle bytes | Observed whole-bundle bytes | Signed expected error | Observed inside summed range |
+| ---: | ---: | ---: | ---: | --- |
+| 1,000 | 402,421 | 234,853 | +71.35% | Yes: 201,210.5–804,842 |
+| 10,000 | 3,309,427 | 2,190,630 | +51.07% | Yes: 1,654,713.5–6,618,854 |
+
+Expected bundle bytes sum the separate data-file and control-artifact estimates.
+The observed bundle includes CSV files and their control artifacts. Signed error
+is `(expected - observed) / observed`; a positive value means overestimation.
+The [numeric comparison](../development/evidence/2027-relational-metadata-forecast-comparison.json)
+binds the raw measurement digest, all 183 verified source hashes and both
+reconstructed spec fingerprints. The original effective spec was not saved by
+the measurement harness, so direct fingerprint equality with that original
+cannot be checked. The comparison is retrospective and low confidence.
+
+The estimator overpredicted the expected total at both observed sizes; interval
+inclusion here is not a statistical coverage probability or a capacity guarantee.
+Individual CSV sizes were not retained, so CSV-only/per-table forecast error
+remains unmeasured. Metadata-only duration is unknown, and the estimator supplies
+no RSS/scratch forecast; time and memory forecast errors remain open. No default,
+forecast model or runtime limit was changed on the basis of these two points.
+
+### Metadata Retained By Future Relational Runs
+
+The relational harness now retains `effective_spec_sha256` from the generated
+manifest after checking it against the saved effective `dataset_spec.yaml`
+with the existing canonical fingerprint function. This identifies the spec
+after generation preparation, including the selected seed, output format and
+embedded business rules. It does not publish the spec or generated rows in
+the metadata report.
+
+Each successful run also records `csv_file_bytes` for the three exact CSV
+filenames and their summed `csv_bytes`. The existing `output_bytes` remains
+the size of the whole bundle, including YAML/JSON control artifacts. Successful
+repeats of one row-count workload must agree on effective spec fingerprint,
+CSV hashes and individual CSV sizes before the report can be complete.
+These checks take place in the saved-artifact audit, outside the measured
+generation API interval.
+
+These fields improve future evidence retention. They do not fill missing
+fields in the historical reports above or measure CSV-only/per-table forecast
+error. A new forecast/actual comparison still needs its own bounded experiment;
+no new benchmark measurement, calibration, supported capacity or forecast
+coverage is established by this harness change.
+
+## 1.9.0 Preparation: Fresh Forecast/Actual Campaign
+
+The [current-source campaign](../development/1.9.0-resource-evidence.md) adds
+three repeats per scenario on fetched main after #818: 1k/10k rows per related
+table and 100k/1M rows in the existing independent-table tiled workload. It
+retains separate CSV/control sizes, exact effective-spec identity, stage times,
+RSS and sampled temporary-disk accounting. All attempts and historical reports
+remain separate. Metadata duration, RSS and scratch forecast models are absent;
+the report distinguishes those gaps from successful measurements.

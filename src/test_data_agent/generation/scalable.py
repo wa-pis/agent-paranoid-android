@@ -54,15 +54,22 @@ def resident_high_water_bytes() -> int:
     return int(amount if sys.platform == "darwin" else amount*1024)
 
 
-def check_scalable_spec(spec: DatasetSpec, *, budget: GenerationBudget | None = None) -> RelationalPlan | None:
+def check_scalable_spec(
+    spec: DatasetSpec, *, budget: GenerationBudget | None = None,
+    _admitted_plan: RelationalPlan | None = None,
+) -> RelationalPlan | None:
     policy = spec.generation_settings.execution_policy
     if policy is None:
         raise ValueError("scalable generation requires an explicit execution policy")
-    budget = budget or GenerationBudget(policy.max_seconds)
+    graph_budget = budget if budget is not None else GenerationBudget(policy.max_seconds)
     if policy.engine not in {'scalable-v1', RELATIONAL_ENGINE}:
         raise ValueError('unsupported scalable generation engine')
-    plan = plan_relational_spec(spec, budget=budget) if policy.engine == RELATIONAL_ENGINE else None
-    assert_spec_safe(spec)
+    plan = None
+    if policy.engine == RELATIONAL_ENGINE:
+        plan = _admitted_plan if _admitted_plan is not None else plan_relational_spec(spec, budget=graph_budget)
+    # Forecast and approval prechecks retain the graph's resource limits without
+    # applying the execution deadline to specification safety.
+    assert_spec_safe(spec, budget=budget)
     if (plan is None and spec.relationships) or spec.constraints or spec.business_rules or spec.relational_scenarios:
         raise ValueError("scalable-v1 supports independent tables only; scalable engines reject global rules, constraints and scenarios")
     if spec.generation_settings.mode not in {"valid", "edge"}:

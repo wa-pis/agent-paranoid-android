@@ -1,15 +1,22 @@
 # Установка
 
-Кандидат `1.8.2rc1` опубликован и публично проверен; [статус кандидата](../../1.8.2rc1-release-status.md)
-описан на английском. Рекомендуемая стабильная версия остаётся `1.8.1`.
+Кандидат `1.8.2rc2` опубликован; публичные артефакты проверены.
+Точные идентификаторы и проверка документации после публикации записаны в
+[статусе кандидата — English](../../1.8.2rc2-release-status.md).
+Стабильная `1.8.2` опубликована; публичные артефакты проверены.
+См. [статус — English](../../1.8.2-release-status.md) и первую принятую контрольную
+точку документации — [C1 (`e6269d2`) — English](../../release-evidence-1.8.2.md#first-accepted-documentation-checkpoint-c1),
+прошедшую отдельную публикацию и проверку. Последующие редакции требуют
+собственных проверок.
 
 
 [English](../../getting-started/installation.md) · Русский
 
-Рекомендуемая стабильная версия — **1.8.1**. Нужны Python 3.11+, место для результата и отдельная рабочая папка. CI поддерживает CPython 3.11–3.15.
+Рекомендуемая стабильная версия — **1.8.2**. Нужны Python 3.11+, место для результата и отдельная рабочая папка. CI поддерживает CPython 3.11–3.15.
 
 
-Перед установкой проверьте [статус выпуска](../../1.8.1-release-status.md).
+Перед установкой проверьте [статус выпуска](../../1.8.2-release-status.md).
+Команды ниже используют опубликованную 1.8.2; для примеров с `examples/` нужен checkout той же версии.
 
 Для `generate --stream-csv [--workers 1..4]` достаточно base. Дополнение
 `profiling` нужно для точного подсчёта distinct в больших входных CSV через
@@ -23,12 +30,12 @@ DuckDB/Arrow, а не для генерации. Ограничения, fallbac
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install "agent-paranoid-android==1.8.1"
+python -m pip install "agent-paranoid-android==1.8.2"
 test-data-agent --version
 test-data-agent doctor
 ```
 
-Ожидается версия 1.8.1 и doctor passed. Если команда не найдена, активируйте окружение и проверьте путь команды. Doctor использует временную вымышленную фикстуру и не обращается к внешним сервисам. Ошибка TLS при установке требует исправления сертификатов/индекса, а не отключения проверки.
+Ожидается версия 1.8.2 и doctor passed. Если команда не найдена, активируйте окружение и проверьте путь команды. Doctor использует временную вымышленную фикстуру и не обращается к внешним сервисам. Ошибка TLS при установке требует исправления сертификатов/индекса, а не отключения проверки.
 
 Установка из индекса и загрузка зависимостей **не проверялись выполнением** этим аудитом. Локальный wheel 1.6.0 и доступные зависимости проверены отдельно; это не доказательство чистой PyPI installation.
 
@@ -38,22 +45,40 @@ test-data-agent doctor
 
 ```powershell
 py -3.11 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install "agent-paranoid-android==1.8.1"
+.\.venv\Scripts\python.exe -m pip install "agent-paranoid-android==1.8.2"
 .\.venv\Scripts\test-data-agent.exe --version
 .\.venv\Scripts\test-data-agent.exe doctor
 ```
 
-Ожидается 1.8.1 и doctor passed. При отсутствии launcher установите поддерживаемый Python. Windows-выполнение здесь не проверено. В следующих инструкциях заменяйте python и test-data-agent этими путями; вводите Bash-команды с продолжением строки одной строкой.
+Ожидается 1.8.2 и doctor passed. При отсутствии launcher установите поддерживаемый Python. Windows-выполнение здесь не проверено. В следующих инструкциях заменяйте python и test-data-agent этими путями; вводите Bash-команды с продолжением строки одной строкой.
 
 ## Необязательные extras
 
-Base поддерживает CSV, JSON и SQL export. Устанавливайте нужный extra с тем же точным pin: например, python -m pip install "agent-paranoid-android[parquet]==1.8.1". Доступны parquet, profiling, mcp, trino, postgres, openai и gigachat; all предназначен для разработки/демо/контейнеров.
+Base поддерживает CSV, JSON и SQL export. Устанавливайте нужный extra с тем же точным pin: например, python -m pip install "agent-paranoid-android[parquet]==1.8.2". Доступны parquet, profiling, mcp, trino, postgres, openai и gigachat; all предназначен для разработки/демо/контейнеров.
 
 Проверьте extra локально через test-data-agent doctor --require-extra parquet, заменив имя. Это не проверка сети, credentials или подключения БД/provider. GigaChat и OpenAI adapters остаются experimental. См. [поддержку](../reference/support-policy.md) и [footprint — English](../../reference/dependency-compatibility.md#installation-footprint).
 
+## Проверка кандидата
+
+Стабильная 1.8.2 — рекомендуемый публично проверенный выпуск. Для проверки
+[опубликованного кандидата — English](../../1.8.2rc2-release-status.md) выберите
+один точный вариант установки в отдельном окружении:
+
+```bash
+python3 -m pip install "agent-paranoid-android==1.8.2rc2"
+python3 -m pip install "agent-paranoid-android[parquet]==1.8.2rc2"
+python3 -m pip install "agent-paranoid-android[mcp]==1.8.2rc2"
+python3 -m pip install "agent-paranoid-android[mcp,trino]==1.8.2rc2"
+python3 -m pip install "agent-paranoid-android[openai]==1.8.2rc2"
+python3 -m pip install "agent-paranoid-android[gigachat]==1.8.2rc2"
+```
+
+Это альтернативные варианты, а не последовательные шаги. Кандидат не разрешает
+доступ к исходным строкам и не заменяет проверку спецификации и одобрение набора.
+
 ## Когда нужна копия репозитория
 
-Демо ниже работает без Git. Примеры с examples/ требуют checkout 1.8.1, например отдельный clone тега v1.8.1. Не переключайте изменённую или старую рабочую копию автоматически. Разработка описана в [Contributing](https://github.com/wa-pis/agent-paranoid-android/blob/main/CONTRIBUTING.md), сборка сайта — в [Publishing Documentation — English](../../development/documentation.md).
+Демо ниже работает без Git. Примеры с examples/ требуют checkout 1.8.2, например отдельный clone тега v1.8.2. Не переключайте изменённую или старую рабочую копию автоматически. Разработка описана в [Contributing](https://github.com/wa-pis/agent-paranoid-android/blob/main/CONTRIBUTING.md), сборка сайта — в [Publishing Documentation — English](../../development/documentation.md).
 
 Перед обновлением существующих фикстур прочитайте [миграцию](../reference/generation-contract-migration.md). Package version и DatasetSpec schema_version различаются.
 

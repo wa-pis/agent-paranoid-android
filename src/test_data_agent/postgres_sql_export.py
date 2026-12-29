@@ -46,7 +46,7 @@ def render_postgres_sql(
         for entity, rows in rows_by_entity.items()
     }
     try:
-        assert_spec_safe(spec)
+        assert_spec_safe(spec, budget=budget)
     except SpecSafetyError:
         raise PostgresSqlExportError("PostgreSQL SQL export requires a safe dataset") from None
     if validate_generated_row_privacy(normalized_rows, spec, parse_numeric_strings=True, budget=budget):
@@ -73,6 +73,7 @@ def write_postgres_sql(
     output: Path,
     *,
     budget: GenerationBudget | None = None,
+    overwrite: bool = True,
 ) -> None:
     """Atomically publish a complete PostgreSQL SQL file."""
 
@@ -83,7 +84,10 @@ def write_postgres_sql(
     payload = render_postgres_sql(spec, rows_by_entity, budget=budget).encode("utf-8")
     enforce_output_payload_size(len(payload), label="PostgreSQL SQL output")
     budget.check("PostgreSQL SQL serialization")
-    with atomic_binary_writer(output, check_publication=lambda: budget.check("PostgreSQL SQL publication")) as handle:
+    with atomic_binary_writer(
+        output, overwrite=overwrite,
+        check_publication=lambda: budget.check("PostgreSQL SQL publication"),
+    ) as handle:
         handle.write(payload)
 
 

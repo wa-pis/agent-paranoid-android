@@ -21,7 +21,7 @@ ROOT = Path(__file__).parent.parent
 PROJECT_VERSION = tomllib.loads((ROOT / "pyproject.toml").read_text())["project"][
     "version"
 ]
-STABLE_VERSION = "1.8.1"
+STABLE_VERSION = "1.8.2"
 LOCAL_LINK = re.compile(r"(?<!!)\[[^\]]+\]\(([^)]+)\)")
 REQUIRED_NAV_DOCS = {
     "adr/index.md",
@@ -497,11 +497,24 @@ def test_completed_openspec_changes_are_archived_and_baselined() -> None:
         "trino-authenticated-profiling", "bounded-profile-statistics",
         "port-local-improvements-1-7-1",
         "project-evidence-and-onboarding",
-        "bound-generated-privacy-validation-deadlines",
-        "bound-dataset-normalization-deadlines",
-        "extract-scalable-entity-writer",
-        "extract-capacity-calibration",
+        "repair-relational-onboarding",
+        "seed-aware-identifier-forecast",
+        "import-postgresql-ddl-metadata",
     } == active
+
+    # Merged development has a baseline; package acceptance remains separate.
+    json_schema_import = (
+        changes / "archive" / "2026-12-27-import-json-schema-metadata"
+    )
+    assert not (changes / "import-json-schema-metadata").exists()
+    assert (ROOT / "openspec/specs/json-schema-import/spec.md").is_file()
+    assert (json_schema_import / "specs/json-schema-import/spec.md").is_file()
+    json_schema_tasks = (json_schema_import / "tasks.md").read_text()
+    assert "- [ ] Run applicable full CI/coverage and release gates;" in json_schema_tasks
+    assert (
+        "- [ ] Reconcile the complete accepted baseline before archiving this change."
+        in json_schema_tasks
+    )
 
     for change_id, capability in (
         ("dataset-scale-estimation-performance", "dataset-capacity"),
@@ -688,6 +701,72 @@ def test_completed_openspec_changes_are_archived_and_baselined() -> None:
         spec = (ROOT / "openspec" / "specs" / capability / "spec.md").read_text()
         for heading in headings:
             assert f"### Requirement: {heading}" in spec
+
+
+def test_json_schema_archive_retains_reviewed_contract_and_original_bytes() -> None:
+    import hashlib
+
+    archive_path = "openspec/changes/archive/2026-12-27-import-json-schema-metadata"
+    archive = ROOT / archive_path
+    manifest = json.loads(
+        (ROOT / "docs/development/evidence/2027-json-schema-import-archive.json")
+        .read_text()
+    )
+    assert manifest["source_commit"] == "91e86dd5f460c8e80e2cec128bdf3c96fa3ef32f"
+    expected = {
+        "proposal.md": "97fe241c1eadafc02a3a2a9c916274e0a2a23394d43da50e3f5e3192250e389f",
+        "design.md": "ed6dd305ea40980b685538c57c441f41c1263c0b8af6e55ed759713ab982b566",
+        "tasks.md": "8e9919ff012a78ec6424f65f3c76ccbb44eca9fda0e9de012e97dc3ba1bfc61e",
+        "specs/json-schema-import/spec.md": "49acf731a76eeaff93a993033371b0fde9c4f1d359a481039489b94ecce980c4",
+    }
+    files = {
+        item["previous_path"].removeprefix("openspec/changes/import-json-schema-metadata/"): item
+        for item in manifest["files"]
+    }
+    assert set(files) == set(expected)
+    for relative, digest in expected.items():
+        item = files[relative]
+        assert item["archive_path"] == f"{archive_path}/{relative}"
+        assert item["sha256"] == digest
+        assert item["git_mode"] == "100644"
+        assert int(item["mode"], 0) == 0o644
+        # Git preserves the executable bit; checkout read/write bits follow umask.
+        assert (archive / relative).stat().st_mode & 0o111 == 0
+        assert hashlib.sha256((archive / relative).read_bytes()).hexdigest() == digest
+
+    source_body = (archive / "specs/json-schema-import/spec.md").read_text().split(
+        "## ADDED Requirements\n", 1
+    )[1].strip()
+    metadata = manifest["baseline"]
+    source_digest = "58e38cf037fdb1b4660cebec87b496666236720596cdee1851ca3c0fbe320692"
+    normalized_digest = "a963e58e3a31975a6e4afda7a7355bccd85da1480589ba5e4deefabdac80eea9"
+    assert hashlib.sha256(source_body.encode()).hexdigest() == source_digest
+    assert metadata["source_delta_body_sha256"] == source_digest
+    body = source_body
+    assert len(metadata["phase_only_replacements"]) == 8
+    for replacement in metadata["phase_only_replacements"]:
+        assert body.count(replacement["before"]) == 1
+        body = body.replace(replacement["before"], replacement["after"])
+    assert hashlib.sha256(body.encode()).hexdigest() == normalized_digest
+    assert metadata["normalized_body_sha256"] == normalized_digest
+    baseline = (ROOT / metadata["path"]).read_text()
+    assert baseline.count(body) == metadata["normalized_body_occurrences"] == 1
+    assert body.count("### Requirement:") == metadata["requirement_count"] == 4
+    assert body.count("#### Scenario:") == metadata["scenario_count"] == 16
+    assert metadata["normal_archive_skip_specs"] is False
+    assert metadata["normal_archive_skip_validation"] is False
+    assert "stable 1.8.2 does not include this command" in " ".join(baseline.split())
+    assert (archive / "tasks.md").read_text().count("- [ ]") == 2
+    assert "package release remains separate" in (archive / "disposition.md").read_text()
+
+    delivery = manifest["delivery"]
+    assert delivery["reviewed_head"] == "2ebc8c622c1222ce96dea3c41478bb4eacb79456"
+    assert delivery["merge_commit"] == "f45035920c4d4bc372728ff5543eed6e1a65f790"
+    assert delivery["head_tree"] == delivery["merge_tree"] == "fce3792bdad3c796176b28661aac0e7aef1a781d"
+    patches = manifest["preserved_activation_patches"]
+    assert "tests/fixtures/activation/json-schema-import-overlay.patch" in patches
+    for path, digest in patches.items():
+        assert hashlib.sha256((ROOT / path).read_bytes()).hexdigest() == digest
 
 
 def test_database_source_openspecs_require_runnable_examples() -> None:
@@ -2032,6 +2111,253 @@ def test_schema_deadline_archive_retains_compact_exact_delivery_proof() -> None:
     assert status["url"] == "https://agent-paranoid-android--758.org.readthedocs.build/en/758/"
 
 
+def test_archived_dataset_spec_deadline_retains_body_and_source_bytes() -> None:
+    import hashlib
+
+    archive = ROOT / "openspec/changes/archive/2026-12-18-bound-dataset-spec-safety-deadlines"
+    manifest = json.loads((ROOT / "docs/development/evidence/2027-dataset-spec-safety-deadline-archive.json").read_text())
+    expected = {"proposal.md", "design.md", "tasks.md", "local-verification.md", "specs/dataset-validation/spec.md"}
+    files = manifest["files"]
+    assert len(files) == len(expected)
+    assert {entry["archive_path"] for entry in files} == {
+        (archive / name).relative_to(ROOT).as_posix() for name in expected
+    }
+    for entry in files:
+        assert hashlib.sha256((ROOT / entry["archive_path"]).read_bytes()).hexdigest() == entry["sha256"]
+
+    integration = manifest["integrated_requirement"]
+    delta = archive / "specs/dataset-validation/spec.md"
+    baseline = ROOT / "openspec/specs/dataset-validation/spec.md"
+    assert integration["archive_path"] == delta.relative_to(ROOT).as_posix()
+    assert integration["baseline_path"] == baseline.relative_to(ROOT).as_posix()
+    body = delta.read_text().split("## ADDED Requirements\n\n", 1)[1].strip()
+    assert body.startswith("### Requirement: Dataset Specification Safety Shares Its Invocation Deadline\n")
+    assert body.count("#### Scenario:") == 7
+    assert hashlib.sha256(body.encode()).hexdigest() == integration["body_sha256"]
+    assert baseline.read_text().count(body) == 1
+
+
+def test_archived_profile_workflow_deadline_retains_body_and_source_bytes() -> None:
+    import hashlib
+
+    archive = ROOT / "openspec/changes/archive/2026-12-18-bound-profile-workflow-safety-deadlines"
+    manifest_path = ROOT / "docs/development/evidence/2027-profile-workflow-safety-deadline-archive.json"
+    manifest = json.loads(manifest_path.read_text())
+    expected = {"proposal.md", "design.md", "tasks.md", "local-verification.md", "specs/artifact-contract/spec.md"}
+    files = manifest["files"]
+    assert len(files) == len(expected)
+    assert {entry["archive_path"] for entry in files} == {
+        (archive / name).relative_to(ROOT).as_posix() for name in expected
+    }
+    for entry in files:
+        assert hashlib.sha256((ROOT / entry["archive_path"]).read_bytes()).hexdigest() == entry["sha256"]
+
+    integration = manifest["integrated_requirement"]
+    delta = archive / "specs/artifact-contract/spec.md"
+    baseline = ROOT / "openspec/specs/artifact-contract/spec.md"
+    assert integration["archive_path"] == delta.relative_to(ROOT).as_posix()
+    assert integration["baseline_path"] == baseline.relative_to(ROOT).as_posix()
+    body = delta.read_text().split("## ADDED Requirements\n\n", 1)[1].strip()
+    assert body.startswith("### Requirement: Profile Safety Checks Share the Artifact Workflow Deadline\n")
+    assert body.count("#### Scenario:") == 3
+    assert hashlib.sha256(body.encode()).hexdigest() == integration["body_sha256"]
+    assert baseline.read_text().count(body) == 1
+
+
+def test_archived_inference_planner_deadline_retains_body_and_source_bytes() -> None:
+    import hashlib
+
+    archive = ROOT / "openspec/changes/archive/2026-12-18-bound-inference-planner-safety-deadlines"
+    manifest_path = ROOT / "docs/development/evidence/2027-inference-planner-safety-deadline-archive.json"
+    manifest = json.loads(manifest_path.read_text())
+    expected = {"proposal.md", "design.md", "tasks.md", "local-verification.md", "specs/artifact-contract/spec.md"}
+    files = manifest["files"]
+    assert len(files) == len(expected)
+    assert {entry["archive_path"] for entry in files} == {
+        (archive / name).relative_to(ROOT).as_posix() for name in expected
+    }
+    for entry in files:
+        assert hashlib.sha256((ROOT / entry["archive_path"]).read_bytes()).hexdigest() == entry["sha256"]
+
+    integration = manifest["integrated_requirement"]
+    delta = archive / "specs/artifact-contract/spec.md"
+    baseline = ROOT / "openspec/specs/artifact-contract/spec.md"
+    assert integration["archive_path"] == delta.relative_to(ROOT).as_posix()
+    assert integration["baseline_path"] == baseline.relative_to(ROOT).as_posix()
+    body = delta.read_text().split("## ADDED Requirements\n\n", 1)[1].strip()
+    assert body.startswith("### Requirement: Planner Safety Scans Share the Inference Artifact Deadline\n")
+    assert body.count("#### Scenario:") == 2
+    assert hashlib.sha256(body.encode()).hexdigest() == integration["body_sha256"]
+    assert baseline.read_text().count(body) == 1
+
+
+@pytest.mark.parametrize(
+    ("archive_name", "evidence_name", "operation", "requirement", "scenarios", "capability", "verification"),
+    [
+        (
+            "2026-12-18-bound-mcp-inference-profile-input-deadlines",
+            "mcp-inference-profile-input-deadline",
+            "MODIFIED",
+            "Inferred Specification Publication Shares Its Invocation Deadline",
+            6,
+            "safe-mcp-workflow",
+            "local-verification.md",
+        ),
+        (
+            "2026-12-19-bound-mcp-legacy-profile-normalization-deadlines",
+            "mcp-legacy-profile-normalization-deadline",
+            "ADDED",
+            "Legacy Profile Normalization Shares the MCP Inference Deadline",
+            2,
+            "safe-mcp-workflow",
+            "local-verification.md",
+        ),
+        (
+            "2026-12-20-bound-mcp-validation-report-deadlines",
+            "mcp-validation-report-deadline",
+            "ADDED",
+            "MCP Validation Report Publication Shares the Request Deadline",
+            4,
+            "safe-mcp-workflow",
+            "local-verification.md",
+        ),
+        (
+            "2026-12-21-bound-mcp-parquet-profile-finalization-deadlines",
+            "mcp-parquet-profile-finalization-deadline",
+            "ADDED",
+            "MCP Parquet Profile Finalization Shares Its Invocation Deadline",
+            3,
+            "safe-mcp-workflow",
+            "local-verification.md",
+        ),
+        (
+            "2026-12-21-bound-parquet-row-group-read-deadlines",
+            "parquet-row-group-read-deadline",
+            "ADDED",
+            "Parquet Profiling Checks Its Deadline Before Row-Group and Batch Reads",
+            4,
+            "safe-csv-profiling",
+            "verification.md",
+        ),
+        (
+            "2026-12-22-bound-cli-parquet-profile-finalization-deadlines",
+            "cli-parquet-profile-finalization-deadline",
+            "ADDED",
+            "CLI Parquet Profile Finalization Uses the Original Local Deadline",
+            5,
+            "safe-csv-profiling",
+            "verification.md",
+        ),
+        (
+            "2026-12-22-bound-parquet-validation-read-deadlines",
+            "parquet-validation-read-deadline",
+            "ADDED",
+            "Standalone Parquet Validation Reads Share the Local Input Deadline",
+            5,
+            "artifact-contract",
+            "verification.md",
+        ),
+        (
+            "2026-12-22-bound-scalable-parquet-validation-read-deadlines",
+            "scalable-parquet-validation-read-deadline",
+            "ADDED",
+            "Scalable Parquet Validation Reads Share the Execution Deadline",
+            5,
+            "artifact-contract",
+            "verification.md",
+        ),
+        (
+            "2026-12-22-bound-scalable-validation-report-deadlines",
+            "scalable-validation-report-deadline",
+            "ADDED",
+            "Scalable CLI Validation Report Publication Shares the Execution Deadline",
+            4,
+            "artifact-contract",
+            "verification.md",
+        ),
+        (
+            "2026-12-22-bound-csv-validation-read-deadlines",
+            "csv-validation-read-deadline",
+            "ADDED",
+            "Ordinary CSV Validation Reads Share the Local Input Deadline",
+            5,
+            "artifact-contract",
+            "verification.md",
+        ),
+        (
+            "2026-12-23-bound-json-validation-read-deadlines",
+            "json-validation-read-deadline",
+            "ADDED",
+            "Ordinary JSON Validation Reads Share the Local Input Deadline",
+            6,
+            "artifact-contract",
+            "verification.md",
+        ),
+        (
+            "2026-12-23-bound-ordinary-validation-report-deadlines",
+            "ordinary-validation-report-deadline",
+            "ADDED",
+            "Ordinary CLI Validation Report Publication Shares the Validation Deadline",
+            4,
+            "artifact-contract",
+            "verification.md",
+        ),
+        (
+            "2026-12-23-preserve-validation-report-no-overwrite",
+            "validation-report-no-overwrite",
+            "ADDED",
+            "Validation Report Publication Retains Explicit Overwrite Permission",
+            5,
+            "artifact-contract",
+            "verification.md",
+        ),
+        (
+            "2026-12-24-protect-validation-input-artifacts",
+            "validation-input-protection",
+            "ADDED",
+            "Standalone validation reports preserve input artifacts",
+            5,
+            "artifact-contract",
+            "verification.md",
+        ),
+    ],
+)
+def test_archived_deadlines_retain_bodies_and_source_bytes(
+    archive_name: str, evidence_name: str, operation: str, requirement: str, scenarios: int,
+    capability: str, verification: str,
+) -> None:
+    import hashlib
+
+    archive = ROOT / "openspec/changes/archive" / archive_name
+    manifest_path = ROOT / "docs/development/evidence" / f"2027-{evidence_name}-archive.json"
+    manifest = json.loads(manifest_path.read_text())
+    expected = {"proposal.md", "design.md", "tasks.md", verification, f"specs/{capability}/spec.md"}
+    files = manifest["files"]
+    assert len(files) == len(expected)
+    assert {entry["archive_path"] for entry in files} == {
+        (archive / name).relative_to(ROOT).as_posix() for name in expected
+    }
+    for entry in files:
+        archived = ROOT / entry["archive_path"]
+        source = Path("openspec/changes") / archive_name[11:] / archived.relative_to(archive)
+        assert entry["previous_path"] == source.as_posix()
+        assert not (ROOT / source).exists()
+        assert hashlib.sha256((ROOT / entry["archive_path"]).read_bytes()).hexdigest() == entry["sha256"]
+
+    integration = manifest["integrated_requirement"]
+    delta = archive / f"specs/{capability}/spec.md"
+    baseline = ROOT / f"openspec/specs/{capability}/spec.md"
+    assert integration["archive_path"] == delta.relative_to(ROOT).as_posix()
+    assert integration["baseline_path"] == baseline.relative_to(ROOT).as_posix()
+    body = delta.read_text().split(f"## {operation} Requirements\n\n", 1)[1].strip()
+    assert integration["requirement"] == requirement
+    assert body.startswith(f"### Requirement: {requirement}\n")
+    assert body.count("#### Scenario:") == integration["scenario_count"] == scenarios
+    assert hashlib.sha256(body.encode()).hexdigest() == integration["body_sha256"]
+    assert baseline.read_text().count(body) == 1
+    assert baseline.read_text().count(f"### Requirement: {integration['requirement']}\n") == 1
+
+
 def test_current_openspec_inventory_matches_remaining_active_changes() -> None:
     from dataclasses import asdict
 
@@ -2040,3 +2366,100 @@ def test_current_openspec_inventory_matches_remaining_active_changes() -> None:
     expected = {"schema_version": 1, "changes": [asdict(row) for row in inventory(ROOT)]}
     actual = json.loads((ROOT / "docs/development/roadmap-2027-openspec-inventory-current.json").read_text())
     assert actual == json.loads(json.dumps(expected))
+
+
+def test_archived_pr759_changes_retain_complete_bodies_and_source_bytes() -> None:
+    import hashlib
+
+    manifest = json.loads((ROOT / "docs/development/evidence/2027-pr759-refactor-archive.json").read_text())
+    merge = "ed700595bb3d422ad321dc8ee8ead7da3e5403a5"
+    assert manifest["source_commit"] == merge
+    assert manifest["archive_date"] == "2026-12-16"
+    assert manifest["timezone"] == "Europe/Samara"
+    expected = {
+        "bound-generated-privacy-validation-deadlines": ("dataset-validation", 5, "bdf394353ea807b69a16882a6d5ccc656caadc957212c9d5bafa18b1e22b8536"),
+        "bound-dataset-normalization-deadlines": ("dataset-validation", 5, "9242fc957ad458d8ee77c2eefc1e43fc3aac5d91e554342dea69454b64cbcac4"),
+        "extract-scalable-entity-writer": ("public-contracts", 5, "eb398212b4f5dd36663fa8813d1775368261e8fb0f79c46353a58deaec092036"),
+        "extract-capacity-calibration": ("public-contracts", 6, "729fa8fd466abd36e0c89d5ff76da9a060d96fa8bc44d79d24712e3544fddad7"),
+    }
+    original_paths = {
+        f"openspec/changes/{change}/{name}"
+        for change, (capability, _, _) in expected.items()
+        for name in ("proposal.md", "design.md", "tasks.md", "local-verification.md", "independent-review.md", "reviewed-files.json", f"specs/{capability}/spec.md")
+    }
+    assert len(manifest["files"]) == len(original_paths) == 28
+    assert {item["previous_path"] for item in manifest["files"]} == original_paths
+    for item in manifest["files"]:
+        assert item["archive_path"] == item["previous_path"].replace("openspec/changes/", "openspec/changes/archive/2026-12-16-", 1)
+        assert not (ROOT / item["previous_path"]).exists()
+        assert hashlib.sha256((ROOT / item["archive_path"]).read_bytes()).hexdigest() == item["sha256"]
+    integrations = manifest["integrated_requirements"]
+    assert len(integrations) == 4
+    assert sum(item["scenario_count"] for item in integrations) == 21
+    assert {item["archive_path"] for item in integrations} == {
+        f"openspec/changes/archive/2026-12-16-{change}/specs/{capability}/spec.md"
+        for change, (capability, _, _) in expected.items()
+    }
+    for change, (capability, scenarios, digest) in expected.items():
+        archived = ROOT / "openspec/changes/archive" / f"2026-12-16-{change}"
+        item = next(row for row in integrations if row["archive_path"] == str((archived / f"specs/{capability}/spec.md").relative_to(ROOT)))
+        body = (ROOT / item["archive_path"]).read_text().split("## ADDED Requirements\n\n", 1)[1].strip()
+        assert body.startswith(f"### Requirement: {item['requirement']}\n")
+        assert item["requirement_count"] == body.count("### Requirement:") == 1
+        assert item["scenario_count"] == body.count("#### Scenario:") == scenarios
+        assert item["body_sha256"] == hashlib.sha256(body.encode()).hexdigest() == digest
+        assert item["absent_at_source"] is True
+        assert item["baseline_path"] == f"openspec/specs/{capability}/spec.md"
+        assert (ROOT / item["baseline_path"]).read_text().count(body) == 1
+        disposition = (archived / "disposition.md").read_text()
+        assert "# Disposition: Completed and baselined" in disposition
+        assert merge in disposition and "6371712687" in disposition
+        assert "historical" in disposition.lower()
+        tasks = (archived / "tasks.md").read_text()
+        assert tasks.count("- [x]") == 8
+        assert "- [ ] Commit, push, pass remote CI and record reviewed merged delivery before archival." in tasks
+    previous = json.loads((ROOT / "docs/development/evidence/2027-schema-deadline-archive.json").read_text())
+    assert manifest["retained_activation_patches"] == previous["retained_activation_patches"]
+    assert len(manifest["retained_activation_patches"]) == 14
+    for item in manifest["retained_activation_patches"]:
+        assert hashlib.sha256((ROOT / item["path"]).read_bytes()).hexdigest() == item["sha256"]
+
+
+def test_pr759_archive_binds_reviewed_delivery_and_separate_ci_statuses() -> None:
+    manifest = json.loads((ROOT / "docs/development/evidence/2027-pr759-refactor-archive.json").read_text())
+    delivery = manifest["delivery"]
+    head = "560990c089ed8f349e576e7281381adbf4674304"
+    merge = "ed700595bb3d422ad321dc8ee8ead7da3e5403a5"
+    assert delivery["pr"]["number"] == 759
+    assert delivery["pr"]["state"] == "MERGED"
+    assert delivery["pr"]["head"] == head
+    assert delivery["pr"]["merge"] == manifest["source_commit"] == merge
+    assert delivery["pr"]["identical_tree"] == "c3dc093d98b63a9e7150b0cd4609d3af766f8a00"
+    assert delivery["review"]["id"] == 6371712687
+    assert delivery["review"]["head"] == head
+    assert delivery["review"]["state"] == "COMMENTED"
+    assert delivery["review"]["body_sha256"] == "d86ccef000fa5c1879597b6b27761b4f2215a6dda2ff371db0e987def90ef0e7"
+    for snapshot, sha, success, skipped in (("reviewed_head", head, 50, 5), ("merged_main", merge, 51, 4)):
+        result = delivery["checks"][snapshot]
+        assert (result["success"], result["skipped"]) == (success, skipped)
+        assert result["failed"] == result["pending"] == 0
+        assert sha in result["url"] and "checks" not in result
+    status = delivery["head_external_status"]
+    assert status["context"] == "docs/readthedocs.org:agent-paranoid-android"
+    assert status["state"] == "success"
+    assert status["url"] == "https://agent-paranoid-android--759.org.readthedocs.build/en/759/"
+    workflows = delivery["main_workflows"]
+    assert len(workflows) == 5
+    assert {row["name"] for row in workflows} == {"CI", "Documentation", "Security", "Containers", "OpenSSF Scorecard"}
+    assert all(row["head_sha"] == merge and row["event"] == "push" and row["status"] == "completed" and row["conclusion"] == "success" for row in workflows)
+
+
+def test_relational_walkthrough_commands_and_results_match_between_languages() -> None:
+    english = (ROOT / "docs/getting-started/related-tables.md").read_text()
+    russian = (ROOT / "docs/ru/getting-started/related-tables.md").read_text()
+    commands = r"```bash\n(.*?)\n```"
+    assert re.findall(commands, english, re.DOTALL) == re.findall(commands, russian, re.DOTALL)
+    for result in ("DECIMAL(8,2)", "financial_totals_reconciled=true",
+                   "rejected_invalid_mutations=4", "source_rows_copied=false",
+                   "validation_valid=true", "--rule-sample-rows"):
+        assert result in english and result in russian

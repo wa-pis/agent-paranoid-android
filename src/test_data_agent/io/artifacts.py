@@ -17,7 +17,7 @@ from faker.config import DEFAULT_LOCALE
 
 from test_data_agent.core.dataset import DatasetProfile, DatasetSpec
 from test_data_agent.core.fingerprints import model_fingerprint
-from test_data_agent.core.limits import GenerationBudget, max_input_file_bytes, max_output_bytes
+from test_data_agent.core.limits import DeadlineBudget, GenerationBudget, max_input_file_bytes, max_output_bytes
 from test_data_agent.core.settings import GenerationMode, OutputFormat, ValidationSettings
 from test_data_agent.io.writers import (
     dataset_spec_to_json,
@@ -102,11 +102,18 @@ class GenerationManifest(BaseModel):
         return payload
 
 
-def write_json_artifact(payload: Any, output: Path) -> None:
+def write_json_artifact(
+    payload: Any, output: Path, *, budget: DeadlineBudget | None = None, overwrite: bool = True,
+) -> None:
+    if budget is not None:
+        budget.check("JSON artifact serialization")
     if hasattr(payload, "model_dump_json"):
-        write_bounded_text(payload.model_dump_json(indent=2), output)
-        return
-    write_bounded_text(json.dumps(payload, indent=2, sort_keys=True, default=str), output)
+        text = payload.model_dump_json(indent=2)
+    else:
+        text = json.dumps(payload, indent=2, sort_keys=True, default=str)
+    if budget is not None:
+        budget.check("JSON artifact serialization")
+    write_bounded_text(text, output, budget=budget, overwrite=overwrite)
 
 
 def write_json_artifact_atomic(payload: Any, output: Path) -> None:
@@ -120,11 +127,19 @@ def write_dataset_profile_artifact(
     write_bounded_text(profile.model_dump_json(indent=2), output, budget=budget, overwrite=overwrite)
 
 
-def write_dataset_spec_artifact(spec: DatasetSpec, output: Path) -> None:
+def write_dataset_spec_artifact(
+    spec: DatasetSpec, output: Path, *, budget: GenerationBudget | None = None,
+    overwrite: bool = True,
+) -> None:
+    if budget is not None:
+        budget.check("spec serialization")
     if output.suffix.lower() == ".json":
-        write_bounded_text(dataset_spec_to_json(spec), output)
+        text = dataset_spec_to_json(spec)
     else:
-        write_bounded_text(dataset_spec_to_yaml(spec), output)
+        text = dataset_spec_to_yaml(spec)
+    if budget is not None:
+        budget.check("spec serialization")
+    write_bounded_text(text, output, budget=budget, overwrite=overwrite)
 
 
 def write_dataset_spec_artifact_atomic(spec: DatasetSpec, output: Path) -> None:

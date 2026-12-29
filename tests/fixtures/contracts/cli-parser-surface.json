@@ -21,6 +21,8 @@
     "export-postgres-sql",
     "profile-example",
     "discover-relationships",
+    "import-json-schema",
+    "import-postgres-ddl",
     "infer-spec",
     "profile-csv",
     "profile-parquet",

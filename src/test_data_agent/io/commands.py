@@ -6,6 +6,7 @@ from test_data_agent.trino_work_budget import generation_budget_for_invocation
 
 import argparse
 import json
+import os
 import sys
 import webbrowser
 from pathlib import Path
@@ -44,6 +45,7 @@ from test_data_agent.io.workflows import (
     write_csv_profile_artifact,
 )
 from test_data_agent.profiling import profile_example_folder
+from test_data_agent.profiling.budget import LocalProfileBudget
 from test_data_agent.postgres_client import PostgresClient, PostgresClientError
 from test_data_agent.postgres_config import PostgresConfig
 from test_data_agent.postgres_profiler import PostgresProfileError, dataset_profile_from_postgres
@@ -168,7 +170,7 @@ def export_postgres_sql_command(args: argparse.Namespace) -> int:
             raise ValueError("business rules are already embedded in the reviewed spec; use one rule source")
         spec.business_rules = load_business_rules(rules_path)
     rows_by_entity = generate_dataset(spec, seed=seed, budget=budget)
-    write_postgres_sql(spec, rows_by_entity, args.output, budget=budget)
+    write_postgres_sql(spec, rows_by_entity, args.output, budget=budget, overwrite=args.overwrite)
     print(
         "Wrote PostgreSQL SQL: "
         f"{display_untrusted_text(str(args.output), limit=240)}",
@@ -240,6 +242,7 @@ def profile_example_command(args: argparse.Namespace) -> int:
         cache_dir=args.cache_dir,
         use_cache=not args.no_cache,
         rule_sample_rows=args.rule_sample_rows,
+        overwrite=getattr(args, "overwrite", False),
     )
     write_profile_summary(args.output)
     return 0
@@ -256,7 +259,10 @@ def validate_dataset_artifacts(
     spec = load_dataset_spec(spec_path)
     if business_rules_path is not None:
         if output_path is not None:
-            ensure_paths_distinct(business_rules_path, output_path)
+            try:
+                ensure_paths_distinct(business_rules_path, output_path)
+            except RuntimeError:
+                raise ValueError("unsafe filesystem path") from None
         if spec.business_rules is not None:
             raise ValueError("business rules are already embedded in the reviewed spec; use one rule source")
         spec.business_rules = load_business_rules(business_rules_path)
@@ -264,15 +270,34 @@ def validate_dataset_artifacts(
         raise ValueError(
             "validate expects a dataset output folder; pass the folder containing generated entity files"
         )
-    if spec.generation_settings.execution_policy is not None:
+    policy = spec.generation_settings.execution_policy
+    report_budget = None
+    if policy is not None:
         from test_data_agent.io.scalable_validation import validate_scalable_bundle
-        report = validate_scalable_bundle(spec, rows_path)
+        if output_path is not None:
+            report_budget = generation_budget_for_invocation(max_seconds=policy.max_seconds)
+        report = validate_scalable_bundle(spec, rows_path, budget=report_budget)
     else:
         rows_by_entity = load_dataset_rows(rows_path)
-        report = validate_dataset(rows_by_entity, spec, budget=generation_budget_for_invocation())
+        report_budget = generation_budget_for_invocation()
+        report = validate_dataset(rows_by_entity, spec, budget=report_budget)
     if output_path is not None:
+        if report_budget is not None:
+            report_budget.check("validation report preflight")
+        try:
+            ensure_paths_distinct(spec_path, output_path)
+            with os.scandir(rows_path) as entries:
+                for entry in entries:
+                    if report_budget is not None:
+                        report_budget.check("validation report input protection")
+                    ensure_paths_distinct(Path(entry.path), output_path)
+        except RuntimeError:
+            # Path.resolve raises RuntimeError for symlink loops on Python 3.11/3.12.
+            raise ValueError("unsafe filesystem path") from None
+        if report_budget is not None:
+            report_budget.check("validation report input protection")
         ensure_file_output_available(output_path, overwrite=overwrite)
-        write_json_artifact(report, output_path)
+        write_json_artifact(report, output_path, budget=report_budget, overwrite=overwrite)
     return report
 
 
@@ -302,7 +327,8 @@ def discover_relationships_command(args: argparse.Namespace) -> int:
     enforce_output_payload_size(len(payload), label="relationship report")
     budget.check_deadline("relationship report serialization")
     with atomic_binary_writer(
-        args.output, check_publication=lambda: budget.check_deadline("relationship report publication"),
+        args.output, overwrite=getattr(args, "overwrite", False),
+        check_publication=lambda: budget.check_deadline("relationship report publication"),
     ) as handle:
         handle.write(payload)
     return 0
@@ -354,6 +380,7 @@ def infer_dataset_spec_command(args: argparse.Namespace) -> int:
         entity_counts=entity_counts, max_total_rows=getattr(args, "max_total_rows", None),
         business_rules=load_business_rules(rules_path) if rules_path is not None else None,
         inference_options=inference_options,
+        overwrite=getattr(args, "overwrite", False),
     )
     print(
         "Wrote dataset spec: "
@@ -368,13 +395,16 @@ def profile_parquet_command(args: argparse.Namespace) -> int:
     from test_data_agent.adapters.parquet_dataset import parquet_file_to_dataset_profile
     from test_data_agent.safety import assert_profile_safe
 
+    budget = LocalProfileBudget()
+    budget.check_deadline("Parquet CLI preflight")
+    overwrite = getattr(args, "overwrite", False)
     ensure_paths_distinct(args.input, args.output)
     require_output_suffix(args.output, {".json"}, "profile output")
-    ensure_file_output_available(args.output, overwrite=getattr(args, "overwrite", False))
-    profile = parquet_file_to_dataset_profile(args.input, table_name=args.table)
-    assert_profile_safe(profile)
-    write_dataset_profile_artifact(profile, args.output)
-    write_profile_summary(args.output)
+    ensure_file_output_available(args.output, overwrite=overwrite)
+    profile = parquet_file_to_dataset_profile(args.input, table_name=args.table, budget=budget)
+    assert_profile_safe(profile, budget=budget)
+    write_json_artifact(profile, args.output, budget=budget, overwrite=overwrite)
+    _print_profile_summary(args.output, profile.source_type, len(profile.entities))
     return 0
 
 
@@ -385,6 +415,7 @@ def profile_csv_command(args: argparse.Namespace) -> int:
         output_path=args.output,
         table_name=args.table,
         local_category_fields=tuple(getattr(args, "local_category_fields", ())),
+        overwrite=getattr(args, "overwrite", False),
     )
     write_profile_summary(args.output)
     return 0
@@ -400,7 +431,7 @@ def profile_postgres_command(args: argparse.Namespace, *, driver: Any) -> int:
         )
     except (PostgresClientError, PostgresProfileError) as exc:
         raise CliExternalServiceError(str(exc)) from None
-    write_dataset_profile_artifact(profile, args.output)
+    write_dataset_profile_artifact(profile, args.output, overwrite=getattr(args, "overwrite", False))
     write_profile_summary(args.output)
     return 0
 
@@ -445,7 +476,7 @@ def profile_query_command(args: argparse.Namespace, *, driver: Any) -> int:
             )
     except (SqlQueryProfileError, SqlQuerySourceError) as exc:
         raise CliExternalServiceError(str(exc)) from None
-    write_dataset_profile_artifact(profile, args.output)
+    write_dataset_profile_artifact(profile, args.output, overwrite=getattr(args, "overwrite", False))
     write_profile_summary(args.output)
     return 0
 
@@ -523,6 +554,7 @@ def profile_example_artifacts(
     use_cache: bool = True,
     rule_sample_rows: int = 50_000,
     local_category_fields: tuple[LocalCategoryField, ...] = (),
+    overwrite: bool = True,
 ) -> DatasetProfile:
     require_output_suffix(output_path, {".json"}, "profile output")
     input_folder_resolved = input_folder.resolve(strict=True)
@@ -537,7 +569,7 @@ def profile_example_artifacts(
         local_category_fields=local_category_fields,
     )
     assert_profile_safe(profile)
-    write_json_artifact(profile, output_path)
+    write_json_artifact(profile, output_path, overwrite=overwrite)
     return profile
 
 
@@ -626,10 +658,12 @@ def write_profile_summary(profile_path: Path) -> None:
             file=sys.stderr,
         )
         return
-    entity_count = len(profile.get("entities", []))
-    source_type = profile.get("source_type", "profile")
+    _print_profile_summary(profile_path, str(profile.get("source_type", "profile")), len(profile.get("entities", [])))
+
+
+def _print_profile_summary(profile_path: Path, source_type: str, entity_count: int) -> None:
     print(
-        f"Wrote safe {display_untrusted_text(str(source_type))} profile: "
+        f"Wrote safe {display_untrusted_text(source_type)} profile: "
         f"{display_untrusted_text(str(profile_path), limit=240)} "
         f"({entity_count} entities)",
         file=sys.stderr,

@@ -1,0 +1,308 @@
+diff --git a/docs/implementation_map.md b/docs/implementation_map.md
+index 1d2fb3860..1fab1f450 100644
+--- a/docs/implementation_map.md
++++ b/docs/implementation_map.md
+@@ -300,7 +300,7 @@ Public dataset-oriented commands:
+   `query-execute`; only local controlling-TTY approval can issue a receipt)
+ - `generate-from-csv`
+ 
+-The complete 30-command inventory and compatibility aliases are recorded in
++The complete 31-command inventory and compatibility aliases are recorded in
+ [Application Boundaries](reference/application-boundaries.md#cli-surface) and
+ `tests/fixtures/contracts/cli-parser-surface.json`.
+ 
+@@ -546,3 +546,30 @@ typed inputs and the findings callback without a reverse coordinator import.
+ Its worker calls bundle generation lazily; the old `io.capacity` module entry
+ and same-function worker alias remain compatible. Pure `generation/capacity.py`
+ retains the forecast model and arithmetic; no public contract or limit changes.
++
++## JSON Schema Import Candidate (Local, Unreleased)
++
++`adapters/_json_schema.py` maps captured schema bytes to a reviewable DatasetSpec
++candidate using existing models, field rules and safety checks. Its private
++`_json_schema_decode.py` owns strict UTF-8/JSON decoding, duplicate-key refusal
++and bounded depth, numeric tokens and node traversal. Both retain one explicit
++caller deadline; neither reads files, generates rows or publishes artifacts.
++The first subset admits only a flat all-required non-nullable object with
++boolean, bounded integer and positive-length string properties. Null/type unions,
++references, literal dictionaries and unsupported assertions fail closed.
++
++The local `import-json-schema` CLI delegates through `cli_commands.py` to
++`io/_json_schema_import.py:import_json_schema_file`. This private workflow owns
++bounded local-file capture, input identity/stability checks, safe workflow
++errors, the typed `JsonSchemaFileImportResult` metadata-only summary and
++fresh-destination JSON publication through `io/artifacts.py`. One original
++`GenerationBudget` spans capture, mapping, safety checks, serialization and
++atomic no-overwrite publication. Input bytes are captured once; mapping does
++not reopen the file or resolve references.
++
++This is local unreleased work under `import-json-schema-metadata`; published
++stable `1.8.2` does not provide the command. No package Python export, source
++auto-detection or MCP tool is added. Core models and generation/validation
++semantics remain unchanged. The command saves an unapproved candidate only;
++review and the existing separate generation workflow remain operator actions.
++See the [local CLI contract](reference/cli.md#import-json-schema-local-unreleased).
+diff --git a/docs/reference/application-boundaries.md b/docs/reference/application-boundaries.md
+index 975514e7e..0cbbb5185 100644
+--- a/docs/reference/application-boundaries.md
++++ b/docs/reference/application-boundaries.md
+@@ -69,6 +69,26 @@ These entry-point names and targets must continue to resolve throughout the
+ refactor. A thin compatibility wrapper may retain an old target while the
+ composition root moves internally.
+ 
++## JSON Schema Import Ownership (Local, Unreleased)
++
++The local `import-json-schema` command adds a review-only file consumer in this
++development checkout; it is absent from published stable `1.8.2`.
++`cli_parser.py` declares the required options and `cli_commands.py` delegates
++to the private `io/_json_schema_import.py:import_json_schema_file` workflow.
++That workflow owns bounded single-capture file access, identity/stability checks,
++safe failure conversion, the typed `JsonSchemaFileImportResult` summary and
++fresh-destination JSON publication through the existing artifact writer. It
++retains one original `GenerationBudget` throughout.
++
++The lower private `adapters/_json_schema.py` maps captured bytes with existing
++models, field rules and safety checks; `_json_schema_decode.py` owns bounded
++strict JSON decoding. These owners have no file publication, CLI/MCP, database,
++provider or generation dependency. Core models and shared generation/validation
++semantics remain unchanged. No package Python export, source auto-detection or
++MCP tool is added. The candidate requires review before separate generation;
++saving it does not approve a dataset. See the
++[local CLI contract](cli.md#import-json-schema-local-unreleased).
++
+ ## Public Python Imports
+ 
+ The current 67-name `test_data_agent.__all__` inventory is protected by
+@@ -130,8 +150,11 @@ general traversal.
+ 
+ ## CLI Surface
+ 
+-`cli-parser-surface.json` tracks these 30 commands, including the transformation
+-entrances added after the original 1.0 baseline:
++`cli-parser-surface.json` tracks these 31 commands in this local checkout: the 30
++commands listed below and the local unreleased `import-json-schema` consumer
++described above. The published stable `1.8.2` package does not provide that
++additional command. The inventory includes transformation entrances added after
++the original 1.0 baseline:
+ 
+ - `generate`, `export-postgres-sql`, `profile-example`, `infer-spec`, `discover-relationships`, `profile-csv`, `profile-parquet`,
+   `transform-review`, `transform-execute`, `transform-approve`,
+diff --git a/docs/reference/cli.md b/docs/reference/cli.md
+index 3b8e9ba2b..4843ee2fd 100644
+--- a/docs/reference/cli.md
++++ b/docs/reference/cli.md
+@@ -2,7 +2,8 @@
+ 
+ English · [Русский](../ru/reference/cli.md)
+ 
+-This reference describes stable `1.8.2`. Check
++This reference describes stable `1.8.2`, with explicitly marked local unreleased
++additions. Check
+ [publication status](../1.8.2-release-status.md) before installing. For complete tasks start with
+ [the user guide](../index.md) or [Transform Local Data](../how-to/transformation.md).
+ Historical anchors are retained so existing links keep working.
+@@ -73,6 +74,61 @@ These new options are absent from published 1.7.1; check
+ [Parallel Generation And Streaming CSV](../how-to/parallel-generation.md) for
+ eligibility, fallback, limits and the separate deterministic `tiled-v1` stream.
+ 
++### Import JSON Schema (Local, Unreleased)
++
++`import-json-schema` is available only in the local development checkout. The
++published stable `1.8.2` package does not provide this command.
++It reads schema metadata and saves a reviewable `DatasetSpec` JSON candidate:
++
++```bash
++test-data-agent import-json-schema schema.json \
++  --entity widgets --count 100 --seed 7 --output dataset_spec.json
++```
++
++The local input path and all four options are required. `--count` must be
++positive and `--seed` non-negative, within existing generation limits. Choose a
++fresh `.json` destination: existing files are refused, including input aliases.
++Symlinks and non-regular input/output paths are refused. There is no
++`--overwrite`, stdin/stdout document mode or automatic generation.
++
++The schema must declare `$schema` exactly as
++`https://json-schema.org/draft/2020-12/schema`, `type: object` and
++`additionalProperties: false`. Every property must be required and non-nullable.
++The supported flat, single-entity subset is:
++
++- `boolean`, using an explicit synthetic 50/50 assumption;
++- `integer` with inclusive `minimum` and `maximum` between -1,000,000 and
++  1,000,000; the candidate includes matching validation rules;
++- `string` with explicit `minLength` and `maxLength` between 1 and 256.
++
++Optional fields, null/type unions, `number`, nested objects/arrays, references,
++URI resolution, enums, constants, defaults, examples, annotations and every
++other unsupported keyword are rejected. Admitted constraints are translated
++through existing DatasetSpec generation and normalization rules. Existing
++privacy checks can also reject a schema.
++
++This translates generation constraints; it does not add strict validation of raw
++JSON Schema instances. Later DatasetSpec validation accepts `0`/`1` and boolean
++text such as `"true"` for boolean fields, and integer text such as `"3"` for
++integer fields; an integral float such as `3.0` may be refused. Import summaries
++for candidates with boolean or integer fields report the fixed
++`datasetspec_scalar_coercion` assumption; string-only summaries omit it. Default
++valid generation produces correctly typed rows within the imported bounds and
++lengths. Null and empty strings remain invalid for every admitted non-nullable field.
++
++Input limits are 256 KiB, depth 8, 4,096 decoded nodes and 128 properties.
++Entity/property names use `[A-Za-z_][A-Za-z0-9_]*` and at most 64 ASCII
++characters; numeric tokens use at most 64 ASCII bytes. Stricter configured
++limits and one deadline apply through saving the candidate.
++
++Import makes no database, network or provider calls and creates no rows.
++Global `--json` returns the existing success envelope with counts, fixed
++assumptions, `review_required: true` and the selected artifact path. Human,
++JSON and `--debug` failure output use safe errors without schema contents.
++Review the saved candidate and its synthetic assumptions before using the
++separate [`generate` workflow](cli-workflows.md#reviewed-datasetspec).
++Saving it does not approve a dataset or establish source distributions.
++
+ ## Selective Transformation (Review And Policy Decisions)
+ 
+ `transform-review SOURCE POLICY.yaml` reads a fixed local source snapshot and
+diff --git a/src/test_data_agent/cli.py b/src/test_data_agent/cli.py
+index 9a50288c5..cf7413310 100644
+--- a/src/test_data_agent/cli.py
++++ b/src/test_data_agent/cli.py
+@@ -56,6 +56,7 @@ from test_data_agent.cli_parser import (
+ )
+ from test_data_agent.cli_presenter import friendly_error, report_cli_error
+ from test_data_agent.core.dataset import DatasetSpec
++from test_data_agent.io._json_schema_import import JsonSchemaFileImportError
+ from test_data_agent.postgres_config import PostgresConfigurationError
+ from test_data_agent.version import __version__
+ 
+@@ -336,6 +337,11 @@ def main(argv: list[str] | None = None) -> int:
+         if args.json_output and args.command not in _NATIVE_JSON_COMMANDS:
+             return run_json_command(args)
+         return run_command(args)
++    except JsonSchemaFileImportError as exc:
++        return report_cli_error(
++            args, code=CliErrorCode(exc.code), message=str(exc),
++            exit_code={"io_failure": 74, "cancelled": 130, "internal_error": 70}.get(exc.code, 2),
++        )
+     except SystemExit as exc:
+         if isinstance(exc.code, str):
+             return report_cli_error(
+@@ -408,7 +414,7 @@ def main(argv: list[str] | None = None) -> int:
+         )
+ 
+ 
+-_NATIVE_JSON_COMMANDS = {"estimate-capacity",
++_NATIVE_JSON_COMMANDS = {"estimate-capacity", "import-json-schema",
+     "agent-plan",
+     "agent-approve",
+     "agent-recover",
+diff --git a/src/test_data_agent/cli_commands.py b/src/test_data_agent/cli_commands.py
+index 271cb21c0..4d5063af0 100644
+--- a/src/test_data_agent/cli_commands.py
++++ b/src/test_data_agent/cli_commands.py
+@@ -10,7 +10,7 @@ from dataclasses import asdict
+ from typing import Any, Protocol
+ 
+ from test_data_agent.audit import verify_audit_log_from_env
+-from test_data_agent.cli_contract import DoctorReport
++from test_data_agent.cli_contract import CliSuccessResponse, DoctorReport
+ from test_data_agent.cli_dependencies import DEFAULT_CLI_DEPENDENCY_RESOLVER
+ from test_data_agent.cli_presenter import (
+     write_audit_verification_result,
+@@ -73,6 +73,9 @@ def run_dataset_command(
+ ) -> int | None:
+     """Run one dataset command, or return ``None`` when it is not dataset-owned."""
+ 
++    if args.command == "import-json-schema":
++        return _run_json_schema_import_command(args)
++
+     configured_applier = _prepare_dataset_business_rules(args, business_rules_applier)
+ 
+     if args.command == "estimate-capacity":
+@@ -134,6 +137,43 @@ def run_dataset_command(
+     return None
+ 
+ 
++def _run_json_schema_import_command(args: argparse.Namespace) -> int:
++    from test_data_agent.io._json_schema_import import (
++        JsonSchemaFileImportError, import_json_schema_file,
++    )
++
++    failure = "internal_error"
++    try:
++        result = import_json_schema_file(
++            args.input, args.output, entity_name=args.entity,
++            row_count=args.count, seed=args.seed,
++        )
++        if getattr(args, "json_output", False):
++            response = CliSuccessResponse(
++                command="test-data-agent import-json-schema", exit_code=0,
++                status="succeeded", artifacts=[str(args.output.expanduser())],
++                result=result.as_dict(),
++            )
++            print(response.model_dump_json(indent=2))
++        else:
++            print(
++                f"Saved candidate specification: {result.field_count} fields, "
++                f"{result.row_count} planned rows. Review the saved spec before generation."
++            )
++            if "datasetspec_scalar_coercion" in result.assumptions:
++                print("Validation uses DatasetSpec scalar conversions, not raw JSON Schema type checks.")
++        return 0
++    except JsonSchemaFileImportError:
++        raise
++    except OSError:
++        failure = "io_failure"
++    except KeyboardInterrupt:
++        failure = "cancelled"
++    except Exception:
++        pass
++    raise JsonSchemaFileImportError(failure)
++
++
+ def _prepare_dataset_business_rules(
+     args: argparse.Namespace,
+     business_rules_applier: BusinessRulesApplier | None,
+diff --git a/src/test_data_agent/cli_parser.py b/src/test_data_agent/cli_parser.py
+index 6032a620e..4ebc6c9e5 100644
+--- a/src/test_data_agent/cli_parser.py
++++ b/src/test_data_agent/cli_parser.py
+@@ -320,6 +320,26 @@ def register_dataset_commands(
+     discovery_parser.add_argument("--output", "-o", type=Path, required=True, help="Review-only candidate JSON report.")
+     discovery_parser.add_argument("--overwrite", action="store_true", help="Allow replacing an existing candidate report.")
+ 
++    schema_import_parser = subparsers.add_parser(
++        "import-json-schema",
++        help="Save a reviewable DatasetSpec from a bounded local JSON Schema.",
++        description=(
++            "Import a flat, required, non-nullable JSON Schema subset. "
++            "Writes a new JSON spec only; review it before generating rows. "
++            "DatasetSpec validation retains scalar coercion; it is not raw JSON Schema validation."
++        ),
++        formatter_class=PublicHelpFormatter,
++    )
++    schema_import_parser.add_argument("input", type=Path, help="Local UTF-8 JSON Schema file.")
++    schema_import_parser.add_argument("--entity", required=True, help="Entity name for the candidate spec.")
++    schema_import_parser.add_argument("--count", type=positive_int, required=True, help="Planned synthetic row count.")
++    schema_import_parser.add_argument("--seed", type=non_negative_int, required=True, help="Explicit deterministic generation seed.")
++    schema_import_parser.add_argument("--output", "-o", type=Path, required=True, help="New DatasetSpec .json file; existing files are refused.")
++    schema_import_parser.add_argument(
++        "--debug", action="store_true",
++        help="Keep import failures sanitized; raw input tracebacks are suppressed.",
++    )
++
+     infer_spec_parser = subparsers.add_parser(
+         "infer-spec",
+         help="Infer a reusable DatasetSpec YAML from a safe profile.",
+diff --git a/tests/fixtures/contracts/cli-parser-surface.json b/tests/fixtures/contracts/cli-parser-surface.json
+index aaae3ed4c..3951b5910 100644
+--- a/tests/fixtures/contracts/cli-parser-surface.json
++++ b/tests/fixtures/contracts/cli-parser-surface.json
+@@ -21,6 +21,7 @@
+     "export-postgres-sql",
+     "profile-example",
+     "discover-relationships",
++    "import-json-schema",
+     "infer-spec",
+     "profile-csv",
+     "profile-parquet",

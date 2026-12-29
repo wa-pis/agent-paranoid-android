@@ -4,22 +4,118 @@ All notable changes to this project are documented here.
 
 ## Unreleased
 
+### Added
+
+- Add local `import-postgres-ddl` to save a reviewable multi-table DatasetSpec
+  from a bounded PostgreSQL CREATE TABLE subset without executing SQL or
+  connecting to a database. Supports non-null scalars, integer PK/FK and simple
+  numeric CHECK constraints; unsupported constraints fail explicitly. Generation
+  remains a separate reviewed step. See the
+  [unreleased CLI contract](docs/reference/cli.md#import-postgres-ddl-local-unreleased).
+
+- Add `import-json-schema` to save a reviewable DatasetSpec from a bounded,
+  flat JSON Schema 2020-12 object with required, non-nullable boolean, integer
+  and string fields. The command requires explicit entity, count, seed and
+  a new JSON destination; generation remains a separate step. Saved specs retain
+  DatasetSpec scalar conversions rather than strict raw JSON Schema validation.
+  See the
+  [CLI reference](docs/reference/cli.md#import-json-schema-local-unreleased).
+
+### Changed
+
+- Storage forecasts use the effective seed, identifier domain and pool to
+  estimate identifier widths. Estimator revision 2 retains revision-1 report
+  readability, invalidates older calibration caches and keeps low-confidence
+  intervals and execution limits unchanged.
+
+### Fixed
+
+- Repair the fictional e-commerce walkthrough with exact DECIMAL money,
+  reconciled order/item totals, independent SQLite checks and matching EN/RU
+  instructions. Repeat validation preserves the generation report and reuses
+  the same business rules. Existing example output must be regenerated.
+
 ### Security
 
-- Enforce the remaining invocation deadline inside dataset normalization,
-  including report, combined writer validation and PostgreSQL SQL rendering.
-  Check after parsing before copying a row; preserve normalization results,
-  caller inputs and native/business-rule work counters with sufficient time.
-- Enforce the remaining invocation deadline inside generated-row privacy checks,
-  including mixed/negative generation with optional reports disabled, dataset
-  reports and PostgreSQL SQL export. Privacy checks retain the existing
-  native/business-rule work counter and privacy policy.
-- Stop schema validation at cooperative deadline checkpoints using the original
-  invocation budget in dataset validation, generation and transformation batches.
-  Schema checks retain the existing rule-work counter semantics.
+- Check staged-file identity before and after atomic publication, and preserve
+  another writer's replacement during temporary-file cleanup. This bounded
+  protection rejects detected staging substitution without claiming a general
+  filesystem transaction. Setup failures close the descriptor and leave an
+  unverified temporary name untouched when ownership cannot be established.
+
+## [1.8.2] - 2026-12-25
+
+Published stable promotion of the accepted 1.8.2rc2 runtime. Exact-source and
+artifact acceptance, GitHub/PyPI/container publication and public artifact
+verification passed; see [release status](docs/1.8.2-release-status.md).
+The first stable documentation checkpoint passed publication and acceptance;
+its exact C1 revision and checks are recorded in the
+[release evidence](docs/release-evidence-1.8.2.md).
+
+This version and release-documentation update retains the candidate's fixes,
+refactoring and fictional banking example. It adds no runtime behavior,
+dependency, source-access or transformation activation change. The RC2 entry
+below retains the accepted changes and their original release identity.
+
+## [1.8.2rc2] - 2026-12-24
+
+Published candidate with publicly verified artifacts. Stable 1.8.1 remains
+recommended. See [candidate status](docs/1.8.2rc2-release-status.md) for exact
+acceptance identities and post-publication documentation verification.
+
+### Added
+
+- Add a [fictional banking reconciliation example](examples/banking/README.md)
+  with four accounts, 24 transactions and independent saved-row balance checks
+  using exact `Decimal` arithmetic. It uses the existing serial generator;
+  it does not add a banking integration or double-entry accounting engine.
+
+### Fixed
+
+- Reject relational-scenario inputs that reuse the same mutable key cell before
+  changing caller rows; independent key cells retain their existing behavior.
+- Clean the newly installed scalable output after a failed no-overwrite
+  publication, without deleting a competing replacement destination.
+
+### Security
+
+- Reject local validation report destinations that alias the input specification,
+  external business rules or an existing bundle entry, including hardlink aliases,
+  even with `--overwrite`. Independent external report overwrite remains supported.
+- Preserve competing standalone CLI profiles, inferred specifications,
+  relationship reports, PostgreSQL SQL exports and validation reports unless
+  `--overwrite` is explicit, including races at final installation. Direct
+  Python helper replacement defaults stay compatible.
+- Retain the original local or MCP Parquet profiling deadline through row-group
+  and batch reads, footer statistics, safety checks, summary preparation and
+  profile publication. Late runs publish no partial profile; a late CLI
+  replacement restores its previous profile.
+- Apply the original input deadline through ordinary CSV, JSON and Parquet
+  validation reads, including JSON parsing, row inspection and end of file.
+  Scalable Parquet reads retain their execution-policy deadline; late input
+  cannot reach validation or its report.
+- Keep ordinary/scalable CLI validation deadlines through report serialization
+  and atomic publication, including rollback of late new or overwritten reports.
+  MCP validation also keeps its invocation deadline through response preparation
+  and report publication.
+- Reject expired profile-to-spec inference before the next phase or atomic
+  publication, retaining the original invocation budget through profile safety,
+  planner scans and legacy-profile normalization. MCP publication also preserves
+  destinations created concurrently after preflight.
+- Keep the remaining invocation deadline and existing work-counter semantics
+  throughout schema validation, value normalization and generated-row privacy
+  checks. Coverage includes validation, generation and transformation batches,
+  mixed/negative generation with optional reports disabled, combined reports
+  and PostgreSQL SQL export.
 - Apply the remaining invocation time and rule-work allowance during final
   validation of synthesized transformation output, rejecting exhausted runs
   before successful results or publication.
+- Retain the operator-selected workspace boundary if its canonical root changes;
+  later path resolution cannot acquire authority through a replacement symlink.
+- Preserve safe transformation diagnostics and JSON errors when the CLI's
+  existing `--json` and `--debug` abbreviations are used before the command.
+  Malformed leading options, including rejected attached boolean values,
+  also retain value-free errors and stop before command handlers.
 - Exclude the vulnerable orjson backend from Trino installations by temporarily
   constraining the `trino` and `all` extras to Trino `>=0.330.0,<0.336.0` and
   Requests `>=2.32.4`. The reviewed Trino 0.335.0 client uses standard-library
@@ -28,6 +124,8 @@ All notable changes to this project are documented here.
   before upgrading an existing Trino environment.
 - Detach unexpected PostgreSQL query-profiling failures from driver exception
   objects while retaining the fixed public error message and cleanup behavior.
+- Require the reviewed Bookworm `login` and `passwd` packages in the shared
+  container runtime, retaining minimum-version checks for all three targets.
 
 ## [1.8.2rc1] - 2026-12-09
 

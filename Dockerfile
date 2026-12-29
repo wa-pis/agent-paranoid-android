@@ -42,6 +42,7 @@ RUN apt-get update \
         libssl3=3.0.22-1~deb12u2 openssl=3.0.22-1~deb12u2 \
         libpam-modules=1.5.2-6+deb12u3 libpam-modules-bin=1.5.2-6+deb12u3 \
         libpam-runtime=1.5.2-6+deb12u3 libpam0g=1.5.2-6+deb12u3 \
+        login=1:4.13.1+dfsg1-0+deb12u1 passwd=1:4.13.1+dfsg1-0+deb12u1 \
         libzstd1=1.5.4+dfsg2-5+deb12u1 \
         zlib1g=1:1.2.13.dfsg-1+deb12u1 \
         bsdutils=1:2.38.1-5+deb12u4 \
@@ -64,6 +65,8 @@ RUN apt-get update \
     && dpkg --compare-versions "$(dpkg-query -W -f='${Version}' libpam-modules-bin)" ge 1.5.2-6+deb12u3 \
     && dpkg --compare-versions "$(dpkg-query -W -f='${Version}' libpam-runtime)" ge 1.5.2-6+deb12u3 \
     && dpkg --compare-versions "$(dpkg-query -W -f='${Version}' libpam0g)" ge 1.5.2-6+deb12u3 \
+    && dpkg --compare-versions "$(dpkg-query -W -f='${Version}' login)" ge 1:4.13.1+dfsg1-0+deb12u1 \
+    && dpkg --compare-versions "$(dpkg-query -W -f='${Version}' passwd)" ge 1:4.13.1+dfsg1-0+deb12u1 \
     && dpkg --compare-versions "$(dpkg-query -W -f='${Version}' libzstd1)" ge 1.5.4+dfsg2-5+deb12u1 \
     && dpkg --compare-versions "$(dpkg-query -W -f='${Version}' zlib1g)" ge 1:1.2.13.dfsg-1+deb12u1 \
     && dpkg --compare-versions "$(dpkg-query -W -f='${Version}' bsdutils)" ge 1:2.38.1-5+deb12u4 \

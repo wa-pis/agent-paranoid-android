@@ -691,3 +691,171 @@ workspace-relative artifact path, operation, source type and entity summaries.
 - **WHEN** a client calls `profile_parquet` with otherwise valid paths
 - **THEN** it receives a fixed instruction to install the `parquet` extra
 - **AND** no profile is written and the other tools remain available
+
+### Requirement: Inferred Specification Publication Shares Its Invocation Deadline
+
+Generator MCP `infer_dataset_spec` SHALL capture its original invocation budget
+before profile loading and check it before and after loading and its outer
+profile safety phase. Both existing input safety scans of a completed
+`DatasetProfile` SHALL receive that same budget: the inline loader's safety
+scan and the post-load scan used by saved and inline inputs. They SHALL check
+it at the existing safety checkpoints, including after a classifier returns.
+The artifact inference workflow SHALL receive the same budget,
+check its existing safety, planning and optional business-rule phases, and pass
+the original budget through JSON/YAML serialization and atomic publication.
+An artifact-workflow call omitting a budget SHALL create one bounded invocation
+budget. These checks SHALL NOT consume or reset deterministic rule-work counters.
+MCP SHALL also check the original budget after constructing its metadata-only
+response summary and before returning success.
+
+#### Scenario: An existing inference phase returns after expiry
+
+- **GIVEN** a safe inline or saved fictional profile and an admitted request
+- **WHEN** loading, safety inspection, planning, business-rule validation or
+  serialization completes after the captured deadline
+- **THEN** the next checkpoint refuses before the next phase or publication
+- **AND** no new successful inferred-spec artifact is returned
+- **AND** individual phase traversal remains cooperative rather than preemptive
+
+#### Scenario: A completed profile safety scan expires between categories
+
+- **GIVEN** a saved or inline fictional profile with more than one candidate category
+- **WHEN** a classifier call in an input safety scan finishes after the captured deadline
+- **THEN** the scan refuses before processing the next candidate or calling the artifact workflow
+- **AND** MCP returns the existing value-free deadline error and publishes no specification
+- **AND** the request work counters are unchanged by these safety checkpoints
+
+#### Scenario: Expiry occurs during atomic publication
+
+- **WHEN** the original budget expires during flush/fsync or publication
+- **THEN** the existing atomic publication boundary rejects the inference
+- **AND** rollback restores prior output or removes newly published output only
+  while the invocation-owned identity still matches
+- **AND** concurrent replacements are preserved and unverifiable rollback fails
+
+#### Scenario: Another writer creates the MCP destination after preflight
+
+- **WHEN** a concurrent file appears before atomic inferred-spec publication
+- **THEN** MCP inference refuses without replacing that file
+- **AND** workspace confinement and existing sanitized transport errors apply
+
+#### Scenario: Inference finishes with sufficient budget
+
+- **WHEN** supported profile metadata completes all existing phases in time
+- **THEN** JSON, YAML and YML retain their full existing specification bytes,
+  ordering, fingerprints, source-free safety and unknown-evidence decisions
+- **AND** direct writer calls retain their optional budget and default overwrite
+  behavior without changing the root public Python planner signature
+
+#### Scenario: Summary preparation expires after a timely commit
+
+- **GIVEN** atomic specification publication completed within the budget
+- **WHEN** preparing the metadata-only response summary exceeds that budget
+- **THEN** MCP returns an existing sanitized deadline error
+- **AND** the committed artifact remains because later response failure has no
+  authority to delete it or a subsequent writer's replacement
+
+### Requirement: Legacy Profile Normalization Shares the MCP Inference Deadline
+
+When Generator MCP `infer_dataset_spec` accepts a saved or inline legacy JSON
+profile, normalization of the existing `columns` metadata SHALL use the
+original captured invocation budget. The adapter SHALL check that deadline
+cooperatively during its existing column and evidence traversal, including
+after classifying a top value. These checkpoints SHALL NOT charge or reset
+deterministic work counters. Existing input dispatch, privacy decisions and
+public tool arguments SHALL remain unchanged.
+
+#### Scenario: Legacy profile normalization expires during classification
+
+- **GIVEN** a saved or inline fictional legacy profile with several top values
+- **WHEN** a classifier returns after the captured invocation deadline
+- **THEN** normalization refuses before the next category, another column,
+  or the completed-profile safety and artifact workflow phases
+- **AND** MCP returns its existing value-free deadline error and publishes
+  no specification
+
+#### Scenario: Legacy profile normalization finishes within the budget
+
+- **WHEN** saved or inline legacy profile metadata is normalized within the deadline
+- **THEN** MCP inference preserves its existing output bytes, ordering and
+  privacy and unknown-evidence decisions
+- **AND** callers omitting the optional internal budget retain their existing
+  normalization behavior
+
+### Requirement: MCP Validation Report Publication Shares the Request Deadline
+
+Generator MCP `validate_dataset` SHALL capture the original request deadline
+at entry and check it cooperatively at the existing workspace preflight,
+bundle verification, spec and business-report checks, validation and response
+preparation boundaries. It SHALL finish preparing and checking its existing
+row-free response before serializing an optional report. Report serialization
+and the existing atomic publication checks SHALL use that same deadline. MCP
+report publication SHALL refuse an existing destination, including one created
+after preflight. Deadline checks SHALL NOT consume or reset work counters or
+replace existing non-scalable limits or reviewed scalable policy.
+
+#### Scenario: An existing phase or response preparation returns after expiry
+
+- **GIVEN** an admitted MCP validation request for a fictional generated bundle
+- **WHEN** an existing validation phase or preparation of the response completes
+  after the request deadline
+- **THEN** the next checkpoint refuses with the existing value-free deadline error
+- **AND** no optional report is serialized or published
+- **AND** a call without an output path also refuses instead of returning success
+
+#### Scenario: Report serialization or publication expires
+
+- **GIVEN** the response was prepared within the deadline and a report was requested
+- **WHEN** report serialization or atomic publication reaches a checkpoint after expiry
+- **THEN** MCP refuses without returning a successful validation response
+- **AND** rollback checks the installed report's file identity before removal
+- **AND** a replacement detected by that check is left in place and the tool
+  returns a sanitized failure
+
+#### Scenario: Another writer creates the report destination after preflight
+
+- **WHEN** a file or symlink appears at the destination before atomic publication
+- **THEN** MCP refuses without replacing it
+- **AND** existing workspace confinement and sanitized errors still apply
+
+#### Scenario: Validation completes within the request deadline
+
+- **WHEN** all requested MCP validation phases and any optional write complete on time
+- **THEN** the response, optional JSON report bytes and synthetic-data safety
+  checks remain unchanged
+- **AND** the existing work counters, validation limits and CLI behavior remain unchanged
+
+### Requirement: MCP Parquet Profile Finalization Shares Its Invocation Deadline
+
+After the existing Parquet adapter returns, Generator MCP `profile_parquet`
+SHALL use its captured invocation budget for schema-name classification, the
+completed-profile safety scan and profile publication. It SHALL
+check before and after each schema-name classifier and after building the
+metadata response summary before serializing the profile. It SHALL check
+again after JSON serialization before entering the bounded writer and retain
+the existing no-overwrite atomic publication checks. These checkpoints SHALL
+NOT consume or reset work counters or change adapter limits.
+
+#### Scenario: An existing safety classifier or profiling phase returns after expiry
+
+- **GIVEN** a bounded fictional Parquet file with several named fields
+- **WHEN** the adapter or an existing schema-name or completed-profile safety
+  classifier returns after the captured deadline
+- **THEN** the next checkpoint refuses before processing another name, field
+  or artifact phase
+- **AND** MCP returns its existing value-free deadline error and publishes
+  no profile
+
+#### Scenario: Summary or JSON serialization returns after expiry
+
+- **WHEN** response summary construction or JSON serialization returns after expiry
+- **THEN** the next checkpoint refuses before serialization or the bounded
+  text writer respectively
+- **AND** the request publishes no profile
+
+#### Scenario: Finalization completes within the deadline
+
+- **WHEN** a supported workspace Parquet request completes on time
+- **THEN** the metadata response and profile JSON bytes remain unchanged
+- **AND** schema-name privacy checks, unknown evidence, no-overwrite
+  publication and workspace confinement retain their existing behavior

@@ -11,7 +11,7 @@ from typing import Any
 from test_data_agent.core.dataset import DatasetSpec
 from test_data_agent.core.execution_policy import MAX_SCALABLE_JSON_ROW_CHARS
 from test_data_agent.core.csv_reader import ScopedDictReader
-from test_data_agent.core.limits import GenerationLimitError, output_folder_size, read_limited_text
+from test_data_agent.core.limits import GenerationBudget, GenerationLimitError, output_folder_size, read_limited_text
 from test_data_agent.core.settings import OutputFormat
 from test_data_agent.generation.entity_generator import synthetic_identifier
 from test_data_agent.generation.scalable import check_scalable_spec, resident_high_water_bytes
@@ -69,15 +69,41 @@ def _json_rows(handle: Any) -> Iterator[dict[str, Any]]:
             raise GenerationLimitError('streamed JSON row exceeds bounded decode buffer')
 
 
-def _rows(path: Path, fmt: OutputFormat, columns: list[str], batch_size: int) -> Iterator[dict[str, Any]]:
+def _rows(
+    path: Path, fmt: OutputFormat, columns: list[str], batch_size: int, *,
+    check_deadline: Callable[[str], None] | None = None,
+) -> Iterator[dict[str, Any]]:
+    def check_parquet(stage: str) -> None:
+        if check_deadline is not None:
+            check_deadline(stage)
+
+    open_stage = 'streaming Parquet file open'
+    if fmt == OutputFormat.PARQUET:
+        check_parquet(open_stage)
     with open_regular_file(path) as binary:
         if fmt == OutputFormat.PARQUET:
+            check_parquet(open_stage)
             import pyarrow.parquet as pq
+            check_parquet(open_stage)
             parquet = pq.ParquetFile(binary)
-            if parquet.schema_arrow.names != columns:
+            check_parquet(open_stage)
+            actual = parquet.schema_arrow.names
+            check_parquet('streaming Parquet schema')
+            if actual != columns:
                 raise ValueError('Parquet schema does not match reviewed fields')
-            for batch in parquet.iter_batches(batch_size=batch_size):
-                yield from batch.to_pylist()
+            read_stage = 'streaming Parquet batch read'
+            check_parquet(read_stage)
+            batches = iter(parquet.iter_batches(batch_size=batch_size))
+            while True:
+                check_parquet(read_stage)
+                batch = next(batches, None)
+                check_parquet(read_stage)
+                if batch is None:
+                    break
+                rows = batch.to_pylist()
+                check_parquet('streaming Parquet row conversion')
+                yield from rows
+                del rows  # Release this Python batch before decoding the next one.
         else:
             with io.TextIOWrapper(binary, encoding='utf-8', newline='') as handle:
                 if fmt == OutputFormat.CSV:
@@ -94,10 +120,12 @@ def _rows(path: Path, fmt: OutputFormat, columns: list[str], batch_size: int) ->
 
 def validate_scalable_bundle(spec: DatasetSpec, folder: Path, *,
                              check_batch: Callable[[dict[str, list[dict[str, Any]]]], None] | None = None,
+                             budget: GenerationBudget | None = None,
 ) -> DatasetValidationReport:
     policy = spec.generation_settings.execution_policy
     assert policy is not None
-    budget = generation_budget_for_invocation(max_seconds=policy.max_seconds)
+    if budget is None:
+        budget = generation_budget_for_invocation(max_seconds=policy.max_seconds)
     plan = check_scalable_spec(spec, budget=budget)
     relationship_metrics: list[RelationshipMetrics] = []
     manifest = validate_generation_bundle(folder)
@@ -129,7 +157,10 @@ def validate_scalable_bundle(spec: DatasetSpec, folder: Path, *,
         count = 0
         batch = []
         path = safe_entity_artifact_path(folder, entity.name, '.'+manifest.output_format.value)
-        for row in _rows(path, manifest.output_format, [f.name for f in entity.fields], policy.batch_size):
+        for row in _rows(
+            path, manifest.output_format, [f.name for f in entity.fields], policy.batch_size,
+            check_deadline=budget.check,
+        ):
             budget.check('streaming validation')
             if not isinstance(row, dict) or set(row) != {f.name for f in entity.fields}:
                 raise ValueError('streamed row schema mismatch')

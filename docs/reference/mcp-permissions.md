@@ -3,7 +3,8 @@
 Use this reference to decide which MCP tools a client may call and which local
 resources each server process needs. Start with the
 [generator-only quickstart](../how-to/mcp.md#generator-only-quickstart).
-The tables describe stable `1.8.1`. Check the installed version
+The tables describe stable `1.8.2`; see
+[publication status](../1.8.2-release-status.md). Check the installed version
 and its `tools/list` response.
 Discovery is an inventory, not authorization to use a dataset or activate a
 gated transformation extension.
@@ -91,6 +92,15 @@ including otherwise read-only tools.
 | `execute_transformation` | Exact reviewed local snapshot, policy/mappings and any required existing receipt | New labelled mixed-origin bundle and temporary work | Requires `snapshot_sha256`; preservation additionally needs a matching human local-CLI receipt. |
 | `common_transformation` | Saved batch profile and its local inputs/policies/mappings | `review`: no retained output; `validate`: temporary output; `execute`: temporary output or new selected destination | Validate/execute bind the exact digest; preservation consumes an existing local receipt. Cannot issue approval. |
 | `configured_query_session` | Batch profile, bounded SQL references and configured database on `open`; frozen captures afterward | Owned temporary captures; `execute` publishes selected output; `close`, expiry and shutdown clean up | `open` needs separate database authority. Validate/execute bind the digest; preservation consumes local approval. Review/validate/execute never reconnect. |
+
+`validate_dataset` prepares its response before writing the optional report.
+The original request deadline applies at validation checkpoints and through
+report publication. Publication refuses an occupied destination and uses the
+writer's existing file identity checks when rolling back a failed write.
+
+`profile_parquet` keeps the request deadline while checking schema names and
+the completed profile, preparing its summary and writing the JSON artifact.
+If a phase finishes after expiry, the next checkpoint refuses the request.
 
 The generator **console entrypoint** injects a workspace and session owner and
 registers all 16 tools above. The module-level SDK object has only the 14 base

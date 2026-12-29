@@ -87,26 +87,47 @@ def load_dataset_rows(input_folder: Path) -> dict[str, list[dict[str, Any]]]:
     for path in input_paths:
         entity_name = artifact_entities.get(path.name, path.stem)
         if path.suffix == ".csv":
+            admission = "dataset CSV admission"
+            budget.check_deadline(admission)
             encoding = detect_csv_encoding(path)
+            budget.check_deadline(admission)
             with path.open(newline="", encoding=encoding) as handle:
+                budget.check_deadline(admission)
                 sample = handle.read(8192)
+                budget.check_deadline(admission)
                 handle.seek(0)
-                reader = ScopedDictReader(handle, dialect=detect_csv_dialect(sample))
+                budget.check_deadline(admission)
+                dialect = detect_csv_dialect(sample)
+                budget.check_deadline(admission)
+                reader = ScopedDictReader(handle, dialect=dialect)
                 headers = reader.fieldnames
+                budget.check_deadline(admission)
                 if csv_encoding == CSV_ENCODING and headers is not None:
                     headers = [decode_csv_cell(name) or "" for name in headers]
                 fieldnames = validate_csv_headers(headers)
                 enforce_input_column_count(len(fieldnames), label=f"CSV {path.name!r}")
                 reader.fieldnames = fieldnames
+                budget.check_deadline(admission)
                 rows: list[dict[str, Any]] = []
-                for row in reader:
-                    rows.append({name: decode_csv_cell(value) for name, value in row.items()}
-                                if csv_encoding == CSV_ENCODING else dict(row))
+                read_stage = "dataset CSV row read"
+                while True:
+                    budget.check_deadline(read_stage)
+                    row = next(reader, None)
+                    budget.check_deadline(read_stage)
+                    if row is None:
+                        break
+                    converted = (
+                        {name: decode_csv_cell(value) for name, value in row.items()}
+                        if csv_encoding == CSV_ENCODING else dict(row)
+                    )
+                    budget.check_deadline("dataset CSV row conversion")
+                    rows.append(converted)
                     total_rows += 1
                     total_cells += len(fieldnames)
                     enforce_input_row_count(total_rows, label="dataset")
                     enforce_input_cell_count(total_cells, label="dataset")
-                rows_by_entity[entity_name] = rows
+            budget.check_deadline("dataset CSV read completion")
+            rows_by_entity[entity_name] = rows
         elif path.suffix == ".sql":
             from test_data_agent.io.sql_rows import read_insert_rows
             rows = read_insert_rows(read_limited_text(path), entity_name, budget=budget,
@@ -115,19 +136,22 @@ def load_dataset_rows(input_folder: Path) -> dict[str, list[dict[str, Any]]]:
             total_cells += sum(len(row) for row in rows)
             rows_by_entity[entity_name] = rows
         elif path.suffix == ".json":
-            payload = load_limited_json(
-                read_limited_text(path),
-                label=f"JSON {path.name!r}",
-            )
+            read_stage = "dataset JSON file read"
+            budget.check_deadline(read_stage)
+            text = read_limited_text(path)
+            budget.check_deadline(read_stage)
+            label = f"JSON {path.name!r}"
+            payload = load_limited_json(text, label=label, check_deadline=budget.check_deadline)
+            del text
             if isinstance(payload, list):
                 row_count, cell_count = inspect_json_rows(
-                    payload,
-                    label=f"JSON {path.name!r}",
+                    payload, label=label, check_deadline=budget.check_deadline,
                 )
                 total_rows += row_count
                 total_cells += cell_count
                 enforce_input_row_count(total_rows, label="dataset")
                 enforce_input_cell_count(total_cells, label="dataset")
+                budget.check_deadline("dataset JSON read completion")
                 rows_by_entity[entity_name] = payload
         elif path.suffix == ".parquet":
             try:
@@ -136,22 +160,46 @@ def load_dataset_rows(input_folder: Path) -> dict[str, list[dict[str, Any]]]:
                 raise ValueError(
                     "Parquet input requires agent-paranoid-android[parquet]"
                 ) from exc
+            from test_data_agent.io.parquet_encoding import decode_batch_rows
+
+            open_stage = "dataset Parquet file open"
+            budget.check_deadline(open_stage)
             parquet_file = pq.ParquetFile(path)
+            budget.check_deadline(open_stage)
             metadata = parquet_file.metadata
             parquet_expanded_bytes = enforce_parquet_metadata_limits(
                 metadata, label="dataset Parquet input", prior_expanded_bytes=parquet_expanded_bytes,
+                check_deadline=budget.check_deadline,
             )
-            enforce_input_row_count(total_rows + metadata.num_rows, label="dataset")
-            enforce_input_cell_count(total_cells + metadata.num_rows * metadata.num_columns, label="dataset")
+            metadata_stage = "dataset Parquet metadata admission"
+            file_rows = metadata.num_rows
+            budget.check_deadline(metadata_stage)
+            enforce_input_row_count(total_rows + file_rows, label="dataset")
+            file_columns = metadata.num_columns
+            budget.check_deadline(metadata_stage)
+            enforce_input_cell_count(total_cells + file_rows * file_columns, label="dataset")
             rows = []
-            for batch in parquet_file.iter_batches(batch_size=256):
+            read_stage = "dataset Parquet batch read"
+            budget.check_deadline(read_stage)
+            batches = iter(parquet_file.iter_batches(batch_size=256))
+            while True:
+                budget.check_deadline(read_stage)
+                batch = next(batches, None)
+                budget.check_deadline(read_stage)
+                if batch is None:
+                    break
                 total_rows += batch.num_rows
                 enforce_input_row_count(total_rows, label="dataset")
+                budget.check_deadline("dataset Parquet batch inspection")
                 # Arrow allocates a batch before this check; reject before Python rows.
                 decoded_bytes, total_cells = inspect_parquet_batch(
                     batch, decoded_bytes=decoded_bytes, total_cells=total_cells,
+                    check_deadline=budget.check_deadline,
                 )
-                from test_data_agent.io.parquet_encoding import decode_batch_rows
-                rows.extend(decode_batch_rows(batch))
+                conversion_stage = "dataset Parquet row conversion"
+                budget.check_deadline(conversion_stage)
+                batch_rows = decode_batch_rows(batch)
+                budget.check_deadline(conversion_stage)
+                rows.extend(batch_rows)
             rows_by_entity[entity_name] = rows
     return rows_by_entity

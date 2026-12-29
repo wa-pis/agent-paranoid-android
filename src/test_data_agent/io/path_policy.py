@@ -27,6 +27,11 @@ def _file_version(value: os.stat_result) -> tuple[PathIdentity, int, int]:
     return _identity(value), value.st_ctime_ns, value.st_size
 
 
+def _file_content_version(value: os.stat_result) -> tuple[PathIdentity, int, int]:
+    # The writer's links and renames can change ctime without changing the file.
+    return _identity(value), value.st_mtime_ns, value.st_size
+
+
 def _publication_version(
     value: os.stat_result | None,
 ) -> PathIdentity | tuple[PathIdentity, int, int] | None:
@@ -130,11 +135,16 @@ def atomic_binary_writer(
             0o600,
             dir_fd=parent,
         )
-        handle = os.fdopen(descriptor, "wb")
+        staged_identity = None
+        handle: BinaryIO | None = None
         try:
+            staged_identity = _identity(os.fstat(descriptor))
+            # Retain the descriptor after closing the buffered handle to pin its inode.
+            handle = os.fdopen(descriptor, "wb", closefd=False)
             yield handle
             handle.flush()
             os.fsync(handle.fileno())
+            staged = _file_content_version(os.fstat(handle.fileno()))
             handle.close()
             current = _stat_at(parent, name)
             if original is None:
@@ -147,6 +157,7 @@ def atomic_binary_writer(
             backup_created = False
             retain_backup = False
             published = False
+            replacement = None
             try:
                 if check_publication is not None:
                     check_publication()
@@ -156,8 +167,7 @@ def atomic_binary_writer(
                         backup_created = True
                         backup = _stat_at(parent, backup_name)
                         # Creating our hard link changes ctime; retain identity/content checks.
-                        if (backup is None or _identity(backup) != _identity(original)
-                                or (backup.st_mtime_ns, backup.st_size) != (original.st_mtime_ns, original.st_size)):
+                        if backup is None or _file_content_version(backup) != _file_content_version(original):
                             raise ValueError("output path changed during publication")
                 if check_publication is not None:
                     current = _stat_at(parent, name)
@@ -165,21 +175,30 @@ def atomic_binary_writer(
                     if ((expected is None and current is not None)
                             or (expected is not None and (current is None or _file_version(current) != _file_version(expected)))):
                         raise ValueError("output path changed during publication")
+                temporary = _stat_at(parent, temporary_name)
+                if temporary is None or _file_content_version(temporary) != staged:
+                    raise ValueError("staging path changed during publication")
                 if overwrite:
                     os.replace(temporary_name, name, src_dir_fd=parent, dst_dir_fd=parent)
                 else:
                     # Publish atomically only if the destination is still absent.
                     os.link(temporary_name, name, src_dir_fd=parent, dst_dir_fd=parent, follow_symlinks=False)
                 published = True
-                replacement = _stat_at(parent, name if overwrite else temporary_name)
+                replacement = _stat_at(parent, name)
+                if replacement is None or _file_content_version(replacement) != staged:
+                    raise ValueError("output path changed during publication")
                 os.fsync(parent)
                 if check_publication is not None:
                     check_publication()
+                current = _stat_at(parent, name)
+                if current is None or _file_version(current) != _file_version(replacement):
+                    raise ValueError("output path changed during publication")
             except BaseException:
                 if published and check_publication is not None:
                     retain_backup = backup_created
                     current = _stat_at(parent, name)
-                    if replacement is None or current is None or _file_version(current) != _file_version(replacement):
+                    if (replacement is None or _file_content_version(replacement) != staged
+                            or current is None or _file_version(current) != _file_version(replacement)):
                         raise ValueError("output path changed during rollback") from None
                     if backup_name is None:
                         os.unlink(name, dir_fd=parent)
@@ -195,12 +214,22 @@ def atomic_binary_writer(
                     except FileNotFoundError:
                         pass
         finally:
-            if not handle.closed:
-                handle.close()
             try:
-                os.unlink(temporary_name, dir_fd=parent)
-            except FileNotFoundError:
-                pass
+                if handle is not None and not handle.closed:
+                    handle.close()
+            finally:
+                try:
+                    # A failed identity capture cannot authorize pathname cleanup.
+                    temporary = _stat_at(parent, temporary_name) if staged_identity is not None else None
+                    if temporary is not None:
+                        if _identity(temporary) != staged_identity:
+                            raise ValueError("staging path changed during cleanup")
+                        try:
+                            os.unlink(temporary_name, dir_fd=parent)
+                        except FileNotFoundError:
+                            pass
+                finally:
+                    os.close(descriptor)
 
 
 def atomic_write_bytes(path: Path, payload: bytes) -> None:

@@ -105,6 +105,101 @@ byte and deadline limits SHALL continue to apply to the complete scan.
 - **WHEN** inspection fails a budget or observed row count differs from metadata
 - **THEN** no trusted partial profile is returned
 
+### Requirement: Parquet Profiling Checks Its Deadline Before Row-Group and Batch Reads
+
+The shared Parquet profiler SHALL apply its existing local deadline and
+any captured MCP request deadline before requesting each row group's
+payload and before advancing a native batch iterator. Each iterator SHALL
+request only the current row group and yield batches of at most 256 rows.
+The profiler SHALL check after the native advance, including exhaustion,
+before inspecting a yielded batch or proceeding to a later group.
+The footer expanded-size walk and per-field null-statistics walk SHALL
+check that same budget between group and column or statistics operations
+and before accepting their results. Checks SHALL NOT reset or replace
+any profiling deadline or cumulative work limit. These are cooperative
+boundaries; a running native operation is not preempted.
+
+#### Scenario: An invocation expires before selecting a row group or pulling a batch
+
+- **GIVEN** a bounded fictional Parquet file with several row groups
+- **WHEN** a deadline expires before opening the first or a later group,
+  or before pulling another batch in the current group
+- **THEN** the profiler refuses before requesting that group or batch
+- **AND** it returns no partial profile and uses the existing deadline error
+
+#### Scenario: A native batch advance completes after expiry
+
+- **WHEN** Arrow returns a batch or reports exhaustion after a deadline
+- **THEN** the profiler refuses before inspecting that batch or opening
+  the next group
+- **AND** the calling interfaces publish no profile after the adapter fails
+
+#### Scenario: A footer size or null-statistics operation finishes after expiry
+
+- **WHEN** a metadata operation reaches a checkpoint after the deadline
+- **THEN** the profiler refuses before visiting the next chunk or group
+  or accepting a complete or unknown result
+- **AND** expiry in the footer size check prevents any payload decode
+
+#### Scenario: All groups fit the existing limits and complete on time
+
+- **WHEN** a multi-group file is admitted by both scans and completes
+  within the limits
+- **THEN** the resulting source-free profile bytes, sensitivity,
+  distinctness and unknown evidence match the earlier profile
+- **AND** logical cells and decoded bytes, including dictionary expansion,
+  remain cumulative across groups under the existing limits
+
+### Requirement: CLI Parquet Profile Finalization Uses the Original Local Deadline
+
+The local `profile-parquet` command SHALL carry one profiling deadline
+from before command preflight through the adapter, completed-profile safety
+checks, JSON serialization and atomic artifact commit. These phases SHALL
+use the existing local profiling limit without restarting the timer and
+SHALL stop at the next checkpoint after expiry with the existing local
+profiling deadline error if recovery succeeds. Publication SHALL require
+`--overwrite` to replace a destination and SHALL limit rollback to the
+file installed by this invocation. These are cooperative checkpoints and
+do not preempt an operation already in progress.
+
+#### Scenario: The adapter or a profile safety operation completes after expiry
+
+- **WHEN** the Parquet adapter or a completed-profile safety operation
+  finishes after the deadline
+- **THEN** the CLI refuses before starting the next safety operation or
+  serializing the profile
+- **AND** it publishes no profile and does not expose source values
+
+#### Scenario: Serialization or staged-file sync completes after expiry
+
+- **WHEN** the deadline expires during profile JSON serialization or
+  staged-file sync
+- **THEN** the CLI fails before installing a profile
+- **AND** an absent destination stays absent and an existing destination
+  stays unchanged
+
+#### Scenario: Directory sync after installing the profile completes after expiry
+
+- **WHEN** the CLI detects expiry after syncing the destination directory
+- **THEN** it removes its newly installed profile or restores the previous
+  destination if the invocation still owns the installed file
+- **AND** it cleans up temporary files and returns a deadline failure after
+  successful rollback
+
+#### Scenario: A competing destination is detected
+
+- **WHEN** a competing file appears at publication without `--overwrite`
+  or a competing replacement is detected during rollback
+- **THEN** the CLI leaves the competing file in place and does not report
+  success
+
+#### Scenario: A profile completes on time
+
+- **WHEN** the CLI finishes within the existing limits
+- **THEN** the saved JSON bytes and the successful CLI summary are
+  unchanged
+- **AND** the source remains unchanged and its rows are not retained
+
 ### Requirement: Bounded Local Category Validation Work
 
 Local category validation SHALL verify field eligibility and positive integer

@@ -7,7 +7,7 @@ import shutil
 import time
 from collections.abc import Iterable, Iterator
 from pathlib import Path
-from typing import Any, Callable, TypeVar
+from typing import Any, Callable, Protocol, TypeVar
 
 
 MAX_GENERATION_COUNT_ENV = "TEST_DATA_AGENT_MAX_GENERATION_COUNT"
@@ -65,6 +65,12 @@ class GenerationLimitError(ValueError):
 
 
 _RuleItem = TypeVar("_RuleItem")
+
+
+class DeadlineBudget(Protocol):
+    """The cooperative check needed by safety scans and publication."""
+
+    def check(self, stage: str, /) -> None: ...
 
 
 class GenerationBudget:
@@ -313,8 +319,15 @@ def enforce_input_cell_count(cell_count: int, *, label: str = "input") -> None:
         raise InputLimitError(f"{label} must contain <= {limit} cells")
 
 
-def inspect_json_rows(payload: Any, *, label: str) -> tuple[int, int]:
+def inspect_json_rows(
+    payload: Any, *,
+    label: str,
+    check_deadline: Callable[[str], None] | None = None,
+) -> tuple[int, int]:
     """Count JSON rows and nested values without recursive traversal."""
+    stage = "JSON row inspection"
+    if check_deadline is not None:
+        check_deadline(stage)
     if not isinstance(payload, list):
         return 0, 0
 
@@ -323,29 +336,38 @@ def inspect_json_rows(payload: Any, *, label: str) -> tuple[int, int]:
     depth_limit = max_json_depth()
     value_char_limit = max_input_cell_chars()
     cell_count = 0
-    stack = [(value, 1) for row in payload for value in _json_row_values(row)]
-    while stack:
-        value, depth = stack.pop()
-        if depth > depth_limit:
-            raise InputLimitError(f"{label} values must have depth <= {depth_limit}")
-        if isinstance(value, dict):
-            stack.extend((nested, depth + 1) for nested in value.values())
-        elif isinstance(value, list):
-            stack.extend((nested, depth + 1) for nested in value)
-        else:
-            cell_count += 1
-            enforce_input_cell_count(cell_count, label=label)
-            if isinstance(value, str) and len(value) > value_char_limit:
-                raise InputLimitError(
-                    f"{label} values must contain <= {value_char_limit} characters"
-                )
+    end = object()
+    stack: list[tuple[Iterator[Any], int]] = []
+    # Keep the prior last-first error order without copying all row values.
+    for row in reversed(payload):
+        if check_deadline is not None:
+            check_deadline(stage)
+        values = reversed(row.values()) if isinstance(row, dict) else iter((row,))
+        stack.append((values, 1))
+        while stack:
+            if check_deadline is not None:
+                check_deadline(stage)
+            children, depth = stack[-1]
+            value = next(children, end)
+            if value is end:
+                stack.pop()
+                continue
+            if depth > depth_limit:
+                raise InputLimitError(f"{label} values must have depth <= {depth_limit}")
+            if isinstance(value, dict):
+                stack.append((reversed(value.values()), depth + 1))
+            elif isinstance(value, list):
+                stack.append((reversed(value), depth + 1))
+            else:
+                cell_count += 1
+                enforce_input_cell_count(cell_count, label=label)
+                if isinstance(value, str) and len(value) > value_char_limit:
+                    raise InputLimitError(
+                        f"{label} values must contain <= {value_char_limit} characters"
+                    )
+    if check_deadline is not None:
+        check_deadline(stage)
     return row_count, cell_count
-
-
-def _json_row_values(row: Any) -> list[Any]:
-    if isinstance(row, dict):
-        return list(row.values())
-    return [row]
 
 
 
@@ -386,17 +408,38 @@ def enforce_business_rule_evaluations(count: int) -> None:
 
 def enforce_parquet_metadata_limits(
     metadata: Any, *, label: str, prior_expanded_bytes: int = 0,
+    check_deadline: Callable[[str], None] | None = None,
 ) -> int:
+    stage = "Parquet expanded-size metadata"
+    if check_deadline is not None:
+        check_deadline(stage)
     if metadata is None:
         raise InputLimitError(f"{label} metadata is required")
-    enforce_input_row_count(int(metadata.num_rows), label=label)
-    enforce_input_column_count(int(metadata.num_columns), label=label)
-    enforce_input_cell_count(int(metadata.num_rows) * int(metadata.num_columns), label=label)
-    expanded_size = prior_expanded_bytes + sum(
-        int(metadata.row_group(row_group).column(column).total_uncompressed_size)
-        for row_group in range(metadata.num_row_groups)
-        for column in range(metadata.num_columns)
-    )
+    rows = int(metadata.num_rows)
+    if check_deadline is not None:
+        check_deadline(stage)
+    enforce_input_row_count(rows, label=label)
+    columns = int(metadata.num_columns)
+    if check_deadline is not None:
+        check_deadline(stage)
+    enforce_input_column_count(columns, label=label)
+    enforce_input_cell_count(rows * columns, label=label)
+    expanded_size = prior_expanded_bytes
+    group_count = metadata.num_row_groups
+    if columns:
+        for index in range(group_count):
+            if check_deadline is not None:
+                check_deadline(stage)
+            group = metadata.row_group(index)
+            for column_index in range(columns):
+                if check_deadline is not None:
+                    check_deadline(stage)
+                column = group.column(column_index)
+                if check_deadline is not None:
+                    check_deadline(stage)
+                expanded_size += int(column.total_uncompressed_size)
+    if check_deadline is not None:
+        check_deadline(stage)
     expanded_limit = max_parquet_expanded_bytes()
     if expanded_size > expanded_limit:
         raise InputLimitError(f"{label} expanded size must be <= {expanded_limit} bytes")

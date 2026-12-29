@@ -149,6 +149,76 @@ ordered errors, input identity, copy-on-write behavior, text/DECIMAL and caller
 immutability stay unchanged. Internal omitted budgets get one bounded default.
 The direct mandatory generation validator and transformation synthesis do not
 use this helper. Spec/profile scans and hard CPU/RSS preemption remain separate.
+
+The ordinary dataset reader applies the existing local input deadline to
+Parquet opening, footer checks, batch iteration (including exhaustion),
+inspection and conversion. For MCP validation of a non-scalable synthetic
+bundle, it also honors the original request deadline. A late read fails
+before validation receives the dataset, so neither interface writes a report.
+Timely behavior and cumulative input limits stay the same. These checks are
+separate from the validation engine and scalable bundle reader.
+
+Ordinary CSV validation applies that same input deadline during encoding
+and header admission, row reads including end of file, and scalar conversion.
+The reader checks any captured MCP deadline first. A late read returns no
+partial dataset or report; on-time CSV parsing and limits are unchanged.
+
+Ordinary JSON validation checks the same deadline around bounded text reads
+and parsing, during the depth scan, and while inspecting nested row values.
+The reader checks any captured MCP deadline first. It rejects late input
+before returning a dataset, without changing the existing row and cell
+limits or the handling of on-time JSON metadata.
+
+Scalable Parquet revalidation uses the execution-policy deadline while
+opening the file, checking its schema, advancing Arrow batches and
+converting rows. The captured MCP request deadline still takes precedence.
+Checks at native boundaries reject late batches or exhaustion before
+validation can publish a report. Successful reports, the policy batch
+size and resource limits are unchanged. Manifest verification and
+validation report publication retain their separate contracts.
+
+For scalable `validate --output`, the local artifact helper uses the same
+execution-policy budget for dataset validation and report publication. The
+JSON writer rejects late serialization and checks the deadline during atomic
+publication. Its existing rollback removes an expired new report or restores
+the previous report when it still owns the installed artifact. Timely report
+bytes and overwrite behavior are unchanged. MCP publication retains the
+captured request deadline.
+
+For ordinary `validate --output`, the invocation budget created after input
+reading also covers report destination preflight, JSON serialization and
+atomic publication. Elapsed validation time remains part of that budget.
+Late publication uses the writer's existing identity-aware rollback to remove
+the new report or restore the previous report after an authorized overwrite.
+Timely report bytes and CLI results are unchanged. The bounded input reader
+keeps its separate local deadline.
+
+Both ordinary and scalable `validate --output` pass the caller's explicit
+`--overwrite` choice through destination preflight and atomic publication.
+Without it, a report created by another writer during serialization or at
+final installation is preserved and the call fails with the existing
+sanitized path error. Explicit overwrite retains the existing replacement
+and deadline rollback behavior. MCP uses its separate no-overwrite writer.
+
+Local validation report admission also protects the explicit specification,
+external business rules and every existing top-level bundle entry from report
+replacement, including resolved-path and hardlink aliases, even with overwrite.
+Bundle comparisons stream under the original report deadline. New ordinary
+in-folder reports and independent external report overwrite remain supported.
+No-output validation and MCP's separate publication policy keep their scope.
+
+Dataset specification safety scans on budgeted generation preflight, mandatory
+post-solve validation, validation reports, PostgreSQL rendering, scalable
+admission, tiled generation and streaming CSV share the original generation
+deadline. The local scalable bundle workflow passes the same finite policy
+budget from early admission to writer admission, so elapsed time is carried
+forward. A standalone scalable writer still starts its own policy budget.
+Check before traversing another entity, field, classification rule,
+category, masked pattern or exact DECIMAL candidate, and after detector work
+before accepting the result. These checks do not consume rule units. Mandatory
+scans still run when optional privacy reporting is disabled. Unbudgeted direct
+spec checks and profile safety keep their existing scope; the checkpoints do not
+interrupt a classifier or guarantee hard CPU/RSS bounds.
 Native/business-rule row, field, expression and relationship-graph loops check
 the cooperative deadline and charge cumulative work against
 `TEST_DATA_AGENT_MAX_BUSINESS_RULE_EVALUATIONS`. Direct Python entry points also

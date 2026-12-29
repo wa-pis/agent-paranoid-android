@@ -8,19 +8,26 @@ explicit specification, then review the plan before generating fresh values.
 
 <a id="project-status"></a>
 
-Stable `1.8.1` is the recommended release.
+Stable `1.8.2` is the recommended release.
 
-Candidate `1.8.2rc1` is published and publicly verified. See [candidate status](1.8.2rc1-release-status.md).
+The stable package and all three container images passed
+[public artifact verification](1.8.2-release-status.md). The first accepted stable
+documentation checkpoint is [C1 (`e6269d2`)](release-evidence-1.8.2.md#first-accepted-documentation-checkpoint-c1).
+Later revisions require their own publication, retention and public-byte checks.
+
+Candidate `1.8.2rc2` is published with publicly verified artifacts.
+See [candidate status](1.8.2rc2-release-status.md) for exact identities and
+post-publication documentation verification.
 
 Use the CLI below or the runnable
-[Python API example](https://github.com/wa-pis/agent-paranoid-android/tree/v1.8.1/examples/python_api).
+[Python API example](https://github.com/wa-pis/agent-paranoid-android/tree/v1.8.2/examples/python_api).
 
-See [publication status](1.8.1-release-status.md) before installing.
+See [publication status](1.8.2-release-status.md) before installing.
 
 ## Five-Minute Check
 
 ```bash
-python3 -m pip install "agent-paranoid-android==1.8.1"
+python3 -m pip install "agent-paranoid-android==1.8.2"
 test-data-agent doctor
 test-data-agent demo --output out/demo
 ```

@@ -40,6 +40,7 @@ from test_data_agent.generation.limits import (
     estimate_field_output_bytes as estimate_field_output_bytes,
 )
 from test_data_agent.generation.planner import infer_dataset_spec
+from test_data_agent.generation.relational import RelationalPlan
 from test_data_agent.io.artifacts import (
     write_dataset_generation_artifacts,
     write_dataset_profile_artifact,
@@ -95,6 +96,8 @@ class _PreparedDatasetGeneration:
     output_format: OutputFormat
     use_streaming: bool
     combine_csv_validation: bool
+    scalable_budget: GenerationBudget | None
+    scalable_plan: RelationalPlan | None
 
 
 def _prepare_dataset_generation(
@@ -160,7 +163,13 @@ def _prepare_dataset_generation(
             for entity in effective_spec.entities:
                 entity.row_count *= effective_spec.generation_settings.load_multiplier
         effective_spec.generation_settings.load_multiplier = 1
-    enforce_generation_row_count_limits(effective_spec, max_count=max_count)
+    scalable_budget = (
+        generation_budget_for_invocation(max_seconds=execution_policy.max_seconds)
+        if execution_policy is not None else None
+    )
+    scalable_plan = enforce_generation_row_count_limits(
+        effective_spec, max_count=max_count, budget=scalable_budget,
+    )
     effective_seed = effective_spec.generation_settings.seed if seed is None else seed
     if effective_seed is None:
         effective_seed = 0
@@ -175,6 +184,8 @@ def _prepare_dataset_generation(
         output_format=effective_output_format,
         use_streaming=use_streaming,
         combine_csv_validation=combine_csv_validation,
+        scalable_budget=scalable_budget,
+        scalable_plan=scalable_plan,
     )
 
 
@@ -219,6 +230,7 @@ def generate_dataset_bundle(
             raise ValueError("scalable-v1 does not support callback business rules")
         return generate_scalable_bundle(effective_spec, output_folder=output_folder,
             seed=effective_seed, profile=profile, overwrite=overwrite, progress=progress,
+            budget=prepared.scalable_budget, _admitted_plan=prepared.scalable_plan,
             check_batch=(lambda rows: assert_no_csv_folder_source_rows(source_folder, rows)) if source_folder is not None else None)
     if use_streaming:
         enforce_output_capacity(output_folder.parent)
@@ -371,17 +383,25 @@ def infer_dataset_spec_artifact(
     decimal_fields: dict[str, FieldSpec] | None = None,
     business_rules: BusinessRules | None = None,
     inference_options: InferenceOptions | None = None,
+    budget: GenerationBudget | None = None,
+    overwrite: bool = True,
 ) -> DatasetSpec:
-    assert_profile_safe(profile)
+    budget = budget if budget is not None else generation_budget_for_invocation()
+    budget.check("spec inference preflight")
+    assert_profile_safe(profile, budget=budget)
+    budget.check("spec profile safety")
     spec = infer_dataset_spec(
         profile, count=count, decimal_fields=decimal_fields,
         entity_counts=entity_counts, max_total_rows=max_total_rows, inference_options=inference_options,
+        budget=budget,
     )
+    budget.check("spec planning")
     if business_rules is not None:
         from test_data_agent.rules.contract import validate_business_rules_for_spec
         validate_business_rules_for_spec(business_rules, spec)
         spec.business_rules = business_rules
-    write_dataset_spec_artifact(spec, output_path)
+        budget.check("spec business rules")
+    write_dataset_spec_artifact(spec, output_path, budget=budget, overwrite=overwrite)
     return spec
 
 
@@ -391,6 +411,7 @@ def write_csv_profile_artifact(
     output_path: Path,
     table_name: str | None = None,
     local_category_fields: tuple[LocalCategoryField, ...] = (),
+    overwrite: bool = True,
 ) -> DatasetProfile:
     ensure_paths_distinct(input_path, output_path)
     require_output_suffix(output_path, {".json"}, "profile output")
@@ -402,8 +423,8 @@ def write_csv_profile_artifact(
         local_category_fields=local_category_fields,
         budget=budget,
     )
-    assert_profile_safe(profile)
-    write_dataset_profile_artifact(profile, output_path, budget=budget)
+    assert_profile_safe(profile, budget=budget)
+    write_dataset_profile_artifact(profile, output_path, budget=budget, overwrite=overwrite)
     return profile
 
 
@@ -683,17 +704,22 @@ def max_generation_count() -> int:
     return configured_max_generation_count()
 
 
-def enforce_generation_row_count_limits(spec: DatasetSpec, *, max_count: int | None = None) -> None:
-    if spec.generation_settings.execution_policy is not None:
+def enforce_generation_row_count_limits(
+    spec: DatasetSpec, *, max_count: int | None = None, budget: GenerationBudget | None = None,
+) -> RelationalPlan | None:
+    policy = spec.generation_settings.execution_policy
+    plan = None
+    if policy is not None:
         from test_data_agent.generation.scalable import check_scalable_spec
-        check_scalable_spec(spec)
-        max_count = spec.generation_settings.execution_policy.max_rows
+        plan = check_scalable_spec(spec, budget=budget)
+        max_count = policy.max_rows
     for entity in spec.entities:
         try:
             enforce_row_count_limit(entity.row_count, max_count=max_count)
         except ValueError as exc:
             effective_max = max_generation_count() if max_count is None else max_count
             raise ValueError(f"entity row_count must be <= {effective_max}: {entity.name}; for supported independent tables, review an explicit finite execution_policy") from exc
+    return plan
 
 
 def prepare_generation_budget(spec: DatasetSpec, output_path: Path | None) -> GenerationBudget:

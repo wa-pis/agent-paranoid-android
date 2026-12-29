@@ -1,9 +1,9 @@
 # Forecast And Generate Larger Synthetic Datasets
 
-This page describes stable `1.8.1`; see [publication status](../1.8.1-release-status.md).
+This page describes stable `1.8.2`; see [publication status](../1.8.2-release-status.md).
 Capacity forecasts and independent scalable generation were introduced in
 `1.7.0rc2`; linked-table support followed in `1.7.0rc3`. Both are retained in
-stable `1.8.1`, the recommended release.
+stable `1.8.2`, the recommended release.
 
 ## Preview Storage And Time
 
@@ -51,6 +51,17 @@ reused. `--no-cache` / MCP `use_cache=false` forces a fresh measurement.
 
 ## Opt Into Bounded Streaming
 
+Development after stable 1.8.2 uses estimator revision 2 for identifier widths:
+the effective seed (default 0), sorted synthetic domains, finite row counts and
+optional identifier pools replace the unknown-seed constant. This is bounded
+metadata arithmetic, not sample generation. Integer logical payload remains
+eight bytes; string logical payload follows its UTF-8 identifier width. Existing
+relationship repairs and calculated targets can change widths, and the control-
+artifact heuristic remains uncertain. Revision-1 reports remain readable; older
+calibration cache identities are invalidated. See the
+[independent comparison and limits](../development/1.9.0-identifier-forecast.md).
+No row/output/time limit or safety allocation estimate changes.
+
 Keep ordinary generation unchanged, or put an explicit policy in the reviewed
 specification for independent tables:
 
@@ -83,7 +94,7 @@ Existing administrator output/disk and MCP invocation limits remain additional
 ceilings. The policy does not widen database or filesystem authority.
 
 `scalable-v1` supports independent tables in valid/edge modes and CSV/JSON/Parquet.
-Use Linux or macOS for scalable execution in stable `1.8.1`; native Windows execution
+Use Linux or macOS for scalable execution in stable `1.8.2`; native Windows execution
 of this engine is unsupported.
 Relationships, global constraints, business rules, scenarios and negative/mixed
 modes reject before generation; use the legacy engine for those bounded cases.
@@ -113,7 +124,7 @@ statistics and informational progress are not deterministic data artifacts.
 
 ## Recipe: 750,000 Distinct CSV Rows
 
-Use the scalable engine with stable CLI version `1.8.1` on Linux or
+Use the scalable engine with stable CLI version `1.8.2` on Linux or
 macOS. Start in a fresh working directory. The synthetic integer primary
 key makes every complete row distinct.
 
@@ -264,7 +275,7 @@ accounting; memory checks and finite policy ceilings remain enabled.
 
 ## Linked Tables (1.7.0rc3)
 
-Introduced in `1.7.0rc3`, linked-table generation is included in stable `1.8.1`.
+Introduced in `1.7.0rc3`, linked-table generation is included in stable `1.8.2`.
 
 ### Recipe: Customers And Orders
 

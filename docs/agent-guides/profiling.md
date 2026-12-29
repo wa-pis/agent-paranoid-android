@@ -39,6 +39,37 @@ existing query language, grouped-aggregate restrictions, batched summaries,
 allowlists and database work budgets remain unchanged. Policy fingerprints
 change; reprofile query sources before a new review.
 
+## Inferred specification publication
+
+MCP `infer_dataset_spec` captures the original invocation budget before loading
+inline or saved profiles and forwards it through artifact inference, JSON/YAML
+serialization and atomic publication. Phase checkpoints reject expired work
+before the next phase. Calls to the artifact inference workflow without a budget
+create one bounded invocation budget; direct spec-writer calls retain their
+optional budget and existing overwrite default. MCP publication refuses a
+concurrently created destination.
+
+The standalone CLI carries its explicit `--overwrite` choice through CSV and
+folder profiling, database profile publication, inferred JSON/YAML specs and
+relationship reports. No-overwrite publication preserves a competing destination
+even at final installation. The existing direct Python profile helpers retain
+their replacement default; CLI permission is passed explicitly. This does not
+change source access, profile contents, deadlines or MCP publication policy.
+
+The CSV profile artifact writer and the inferred-spec artifact workflow's
+profile precheck also check their original deadlines during profile safety
+traversal. An expired classifier result stops the scan before the next
+candidate. Artifact inference forwards the same budget into the planner's
+profile safety scan and its conditional safety check of the built specification
+when reviewed overrides or inference options apply. The checkpoints do not
+charge rule-work units. General planner traversal keeps its existing phase
+boundaries. MCP uses that same deadline in both existing safety scans of
+completed profiles and while normalizing legacy JSON `columns` metadata for
+inference. Publication rollback remains limited to the captured output
+identity.
+A response failure after a successful atomic commit retains the completed
+artifact; it does not authorize deleting a concurrent replacement.
+
 ## Shared semantic and privacy evidence
 
 Column semantics use counters over the complete available population, with
@@ -97,11 +128,11 @@ and the remaining iterator to a streaming DuckDB/Arrow backend. This is an
 entry threshold across columns, not a row limit; the input is not reread.
 The former CSV distinct-count censor no longer stops counting at 10,000 values.
 
-DuckDB and Arrow are an optional `profiling` extra in stable 1.8.1.
-Install the [stable release](../1.8.1-release-status.md) with:
+DuckDB and Arrow are an optional `profiling` extra in stable 1.8.2.
+Install the [verified stable release](../1.8.2-release-status.md) with:
 
 ```bash
-python -m pip install "agent-paranoid-android[profiling]==1.8.1"
+python -m pip install "agent-paranoid-android[profiling]==1.8.2"
 ```
 
 The published 1.7.1 package does not contain this extra. Small CSV
@@ -208,7 +239,23 @@ Dataset validation reads Parquet in256-row batches. Actual batch bytes and retai
 
 Single-file CSV profiling carries an explicit budget through preflight, row/cell inspection and column finalization. Its default local deadline uses `TEST_DATA_AGENT_MAX_LOCAL_PROFILE_SECONDS`; an inherited MCP request deadline is checked at the same checkpoints. Profile serialization, temporary-file flush/fsync and post-replacement directory fsync are covered. Expiry restores an existing output through a same-directory rollback link, or removes a newly published output; temporary files/links are cleaned and a typed invocation-limit failure is returned. Concurrent replacement fails without overwriting the other writer. CSV row-digest profiling and generation retain the inherited request deadline through staged single-entity publication; expiry during replacements uses the existing rollback path. Checks are cooperative boundaries, not preemption of an active parser or filesystem operation.
 
-Parquet metadata adapters now share the same pre-conversion Arrow leaf/depth/size and cumulative cell/decoded-byte checks as dataset readers. Bounded composites remain conservatively sensitive; limits fail before nested Python conversion. Native batch decode still precedes inspection and is not a peak-RSS guarantee.
+Parquet profiling shares the dataset reader's Arrow leaf, depth, and size
+checks and cumulative cell and decoded-byte limits before Python conversion.
+Bounded composites remain conservatively sensitive. The profiler uses one
+local budget and any captured MCP request deadline through footer size checks,
+null-statistics checks, and payload reads. It disables Arrow prebuffering,
+selects one row group at a time, and checks before each advance of the
+256-row iterator and after it returns, including on exhaustion. The profiler
+discards a late batch without inspecting it and returns no partial profile.
+These checks cannot interrupt a native operation already running or bound OS
+read-ahead or native decoder peak RSS.
+
+CLI `profile-parquet` carries the same local deadline from preflight through
+the completed profile's safety checks, JSON serialization, and file sync.
+If it expires during atomic publication, the CLI removes its newly installed
+profile or restores the previous one when the output still belongs to that
+publication. `--overwrite` is required at commit as well as preflight.
+On success the CLI reports the profile summary without reopening the file.
 
 Folder formula, temporal, conditional, aggregate and relationship mining share one cumulative inference-evaluation allowance, using `TEST_DATA_AGENT_MAX_BUSINESS_RULE_EVALUATIONS` (default5,000,000). Candidate work and row comparisons are charged inside loops. Existing local and captured MCP deadlines are checked there; exhaustion returns no trusted profile/cache. Public mining helpers accept an optional explicit `LocalProfileBudget` and preserve their normal candidate ordering and confidence semantics.
 

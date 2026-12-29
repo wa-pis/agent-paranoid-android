@@ -1,0 +1,33 @@
+# Disposition: Completed and baselined
+
+Recorded 2026-12-16 (Europe/Samara). Generated-row privacy deadlines was delivered
+in [PR #759](https://github.com/wa-pis/agent-paranoid-android/pull/759), reviewed
+head `560990c089ed8f349e576e7281381adbf4674304`, ordinary merge
+`ed700595bb3d422ad321dc8ee8ead7da3e5403a5`. Both commits have Git tree
+`c3dc093d98b63a9e7150b0cd4609d3af766f8a00`.
+
+[Independent review 6371712687](https://github.com/wa-pis/agent-paranoid-android/pull/759#pullrequestreview-6371712687)
+covers that complete exact head with no remaining findings. Its 50 successful
+GitHub checks, five conditional skips and separate successful Read the Docs
+status are verified. Merged main has 51 successful checks and four conditional
+skips; all five main workflows succeeded. This closes the scoped remote-CI and
+reviewed merged-delivery task. The review is independent AI technical review,
+not human acceptance or a GitHub approving review.
+
+Normal archival newly integrated the complete **Generated-row privacy traversal shares the invocation deadline**
+requirement and all 5 scenarios into
+`openspec/specs/dataset-validation/spec.md`. The whole body was absent from the
+fetched baseline and now occurs exactly once; specification updates were not
+skipped. All seven original files retain their exact historical bytes,
+including the independent review and file manifest. Their unchecked delivery
+task and local-only statements remain historical snapshots; closure is recorded
+here. The [archival review and source-bound manifest](../../../../docs/development/pr759-refactor-archive-review.md)
+record the file/body hashes, unchanged fourteen activation patches and compact
+public delivery proof.
+
+Privacy traversal retains its original three caller budgets and unchanged native/business-rule accounting and content decisions. Normalization is covered by its separate delivered change; spec/profile scans and hard CPU/RSS interruption remain outside this correction.
+
+This bookkeeping adds no runtime behavior, dependency, source access, receipt
+authority, approval, registration, activation, capacity ceiling, version or
+release. Human/external evidence gaps remain separate; no dataset is authorized
+here.
