@@ -36,12 +36,23 @@ bounds and optional-extra support follow the
 
 The delivered base also reduces one-to-one relationship validation retention,
 consolidates legacy-profile conversion and isolates Parquet cell coercion.
-The separate stabilization wave targets internal duplication, complexity,
-deferred import coupling and documentation-build lifecycle. Its final integrated
-source and measurements are still pending. No new public feature, blanket code
-reduction or runtime speedup is inferred from those refactors. Original resource
-reports retain their source, environment and admitted workload caps; they are
-not new measurements of the final candidate.
+The local stabilization composition shares result-model ownership while retaining
+compatibility re-exports and historical pickle imports, bounds provider formula
+projection, reuses capacity metadata traversal and numeric dispatch, and shares
+CLI relationship presentation and per-batch validation metadata. Existing
+callbacks, budgets and seeded behavior remain covered by the recorded checks.
+Documentation build cleanup and the prepared inventory guard are maintenance
+work, without new user-facing execution authority.
+
+The [qualification handoff](development/1.9.0rc1-readiness.md) records the corrected
+`5939563` development-`1.8.2` gate and the later `53bc9ec`/`f86e12b` serialized
+comparison: all 60 attempts across ten cases passed, with three repeats per side
+preserving spec/data hashes, data-file bytes and row counts. No median API-time
+regression exceeded 5%; no end-to-end speedup is claimed. The proposed global
+10% code/complexity reduction was not achieved. Cold Parquet ranges and the
+28-row banking workload remain explicit limits. Original resource reports keep
+their source, environment and admitted caps. Final complete-candidate gates,
+artifact checks and the exact-SHA qualification receipt are still pending.
 
 ## Migration from 1.8.2
 

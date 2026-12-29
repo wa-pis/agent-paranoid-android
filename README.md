@@ -8,7 +8,7 @@ a `DatasetSpec`, generate reproducible datasets, and validate the result.
 
 Stable `1.8.2` is the recommended release. See [publication status](docs/1.8.2-release-status.md) before installing; if publication is pending, use the verified stable release listed there.
 
-Candidate `1.9.0rc1` is being prepared locally. Its [status](docs/1.9.0rc1-release-status.md) and [release notes](docs/release-notes-1.9.0rc1.md) describe the unpublished checkpoint; final source and artifact acceptance are pending.
+Candidate `1.9.0rc1` is being prepared locally. Its [status](docs/1.9.0rc1-release-status.md), [release notes](docs/release-notes-1.9.0rc1.md) and [qualification handoff](docs/development/1.9.0rc1-readiness.md) describe the unpublished checkpoint; final source and artifact acceptance are pending.
 
 Read the [documentation](https://wa-pis.github.io/agent-paranoid-android/)
 for task guides, [offline downloads](docs/downloads.md), and
@@ -53,7 +53,7 @@ those properties.
 | PostgreSQL | [PostgreSQL Workflow](https://wa-pis.github.io/agent-paranoid-android/how-to/postgresql/) |
 | Trino | [Trino Workflow](https://wa-pis.github.io/agent-paranoid-android/how-to/trino/) |
 | Existing `DatasetSpec` | [Profiles And Specs](https://wa-pis.github.io/agent-paranoid-android/concepts/profiles-and-specs/) |
-| JSON Schema (unreleased development checkout only) | [Review-only import](docs/reference/cli.md#import-json-schema-local-unreleased) |
+| JSON Schema (local checkout or locally built unpublished candidate) | [Review-only import](docs/reference/cli.md#import-json-schema-local-unreleased) |
 
 CSV and JSON workflows are included in the base package. Install optional
 database, Parquet, MCP, or AI support only when you need it; see

@@ -81,7 +81,8 @@ composition root moves internally.
 ## JSON Schema Import Ownership (Local, Unreleased)
 
 The local `import-json-schema` command adds a review-only file consumer in this
-development checkout; it is absent from published stable `1.8.2`.
+development checkout and locally built unpublished `1.9.0rc1` artifacts; it is
+absent from published stable `1.8.2`.
 `cli_parser.py` declares the required options and `cli_commands.py` delegates
 to the private `io/_json_schema_import.py:import_json_schema_file` workflow.
 That workflow owns bounded single-capture file access, identity/stability checks,
@@ -524,9 +525,14 @@ RC5 publication is recorded separately from this ownership map. Registration
 is not dataset authorization or completion of the broader transformation/session
 acceptance campaign.
 
-## Capacity And Scalable Generation (Unreleased)
+<a id="capacity-and-scalable-generation-unreleased"></a>
 
-`estimate_dataset_capacity` is an additive workspace-scoped generator MCP tool.
+## Capacity And Scalable Generation
+
+Stable `1.8.2` already provides the workspace-scoped generator MCP tool
+`estimate_dataset_capacity` and the capacity/scalable generation owners below.
+The unpublished `1.9.0rc1` refinements retain these public execution boundaries;
+their final acceptance is tracked in the [candidate status](../1.9.0rc1-release-status.md).
 The CLI `estimate-capacity` and Python `io.capacity.estimate_dataset_capacity`
 share the pure `generation.capacity` forecast and bounded synthetic calibration.
 `core.execution_policy` owns the finite opt-in policy; `generation.scalable` owns
@@ -537,6 +543,9 @@ retain exact-fingerprint human approval and recovery authority. Legacy generatio
 and its seeded output remain the default. See [capacity usage](../how-to/dataset-capacity.md).
 
 ## PostgreSQL DDL Import Ownership (Local, Unreleased)
+
+This owner is available in the development checkout and locally built unpublished
+`1.9.0rc1` artifacts; published stable `1.8.2` does not include the command.
 
 `import-postgres-ddl` delegates from CLI parsing/dispatch to the private
 `io/_postgres_ddl_import.py` workflow. Stable bounded capture reuses the existing
