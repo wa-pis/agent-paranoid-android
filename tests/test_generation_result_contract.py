@@ -69,7 +69,9 @@ def test_every_bundle_engine_returns_the_public_result(tmp_path: Path, engine: s
         }],
         "generation_settings": {
             "seed": 7, "output_format": "csv",
-            **({"execution_policy": {"engine": engine, "workers": 1, "batch_size": 1}}
+            # Match scalable functional fixtures after earlier suite allocations.
+            **({"execution_policy": {"engine": engine, "workers": 1, "batch_size": 1,
+                                    "max_memory_bytes": 4 * 1024**3}}
                if engine is not None else {}),
         },
     })
