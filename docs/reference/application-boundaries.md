@@ -44,6 +44,15 @@ alias and live JSON-row-limit override; completed progress remains after
 publication. This internal boundary changes no public import, seed stream,
 limit or publication contract.
 
+`io.generation_result` owns the metadata-only `DatasetGenerationResult` contract
+shared by the workflow and scalable bundle engines. The established
+`io.workflows`, `io` and package-root exports refer to that same class, with the
+same fields, schema and origin literals. The model owner imports only typed
+settings and validation contracts, so constructing a scalable result has no
+reverse workflow dependency. Generation, budgets and publication remain with
+their existing engine and workflow owners. Explicit compatibility metadata keeps
+the historical `test_data_agent.io.workflows` class module reference.
+
 ## Capacity Calibration Ownership
 
 `io.capacity` retains public safety/schema admission, pure forecasting, initial

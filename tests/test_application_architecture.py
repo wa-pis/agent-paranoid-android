@@ -11,6 +11,7 @@ PACKAGE_ROOT = Path(__file__).parents[1] / "src" / "test_data_agent"
 
 LOWER_LAYER_MODULES = {
     "test_data_agent._jdbc",
+    "test_data_agent.io.generation_result",
     "test_data_agent.io.workspace_paths",
     "test_data_agent.io.scalable_writer",
     "test_data_agent.io.capacity_calibration",
@@ -66,6 +67,7 @@ REQUIRED_POLICY_IMPORTS = {
 }
 
 POLICY_SYMBOL_OWNERS = {
+    "DatasetGenerationResult": "test_data_agent.io.generation_result",
     "calibrate_capacity": "test_data_agent.io.capacity_calibration",
     "_calibrate": "test_data_agent.io.capacity_calibration",
     "_budget_findings": "test_data_agent.io.capacity",
@@ -259,6 +261,22 @@ def test_scalable_entity_writer_stays_below_bundle_composition() -> None:
         or prefix.endswith("_") and name.startswith(prefix)
         for name in imports for prefix in forbidden)
     assert module in imported_modules("test_data_agent.io.scalable")
+
+
+def test_generation_result_is_shared_without_a_reverse_workflow_import() -> None:
+    owner = "test_data_agent.io.generation_result"
+    assert imported_modules(owner) == {
+        "typing", "pydantic", "test_data_agent.core.settings",
+        "test_data_agent.validation.reconciliation",
+    }
+    assert owner in imported_modules("test_data_agent.io.workflows")
+    assert owner in imported_modules("test_data_agent.io.scalable")
+    scalable_imports = imported_modules("test_data_agent.io.scalable")
+    scalable_imports.update(f"{node.module}.{alias.name}"
+        for node in ast.walk(module_tree("test_data_agent.io.scalable"))
+        if isinstance(node, ast.ImportFrom) and node.module
+        for alias in node.names)
+    assert "test_data_agent.io.workflows" not in scalable_imports
 
 
 def test_scalable_entity_writer_cannot_create_or_publish_an_invocation() -> None:

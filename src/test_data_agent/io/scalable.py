@@ -5,7 +5,6 @@ import multiprocessing
 import time
 from collections.abc import Callable, Generator
 from pathlib import Path
-from typing import TYPE_CHECKING
 
 from test_data_agent.core.dataset import DatasetProfile, DatasetSpec
 from test_data_agent.core.execution_policy import MAX_SCALABLE_JSON_ROW_CHARS
@@ -16,6 +15,7 @@ from test_data_agent.generation.relational import RelationalPlan
 from test_data_agent.validation.relationship_validator import RelationshipMetrics
 from test_data_agent.generation.scalable import RowTask, RowBatch, check_scalable_spec, generate_task, resident_high_water_bytes
 from test_data_agent.io.artifacts import write_dataset_spec_artifact, write_dataset_profile_artifact, write_dataset_validation_report, write_generation_manifest, write_json_artifact
+from test_data_agent.io.generation_result import DatasetGenerationResult
 from test_data_agent.io.path_policy import make_staging_directory, discard_staging_directory, path_identity, publish_directory, remove_tree_if_identity
 from test_data_agent.validation.reconciliation import DatasetValidationReport, ValidationSection, ValidationUtilityEvidence
 from test_data_agent.core.fingerprints import model_fingerprint
@@ -24,10 +24,6 @@ from test_data_agent.io.scalable_writer import _LimitedWriter as _LimitedWriter
 
 
 from test_data_agent.trino_work_budget import generation_budget_for_invocation, current_query_work_budget
-
-if TYPE_CHECKING:
-    from test_data_agent.io.workflows import DatasetGenerationResult
-
 
 BeforePublish = Callable[[Path, DatasetValidationReport], None]
 
@@ -80,7 +76,6 @@ def generate_scalable_bundle(
     budget: GenerationBudget | None = None,
     _admitted_plan: RelationalPlan | None = None,
 ) -> DatasetGenerationResult:
-    from test_data_agent.io.workflows import DatasetGenerationResult
     if type(seed) is not int or not 0 <= seed <= MAX_GENERATION_SEED:
         raise GenerationLimitError('scalable bundle seed must be a nonnegative signed 64-bit integer')
     if spec.generation_settings.seed not in (None, seed):
