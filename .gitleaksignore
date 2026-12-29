@@ -31,3 +31,7 @@ b9703784ee5c30a2e6964045a000b1fe2ca47a39:openspec/changes/port-local-improvement
 79df7887b24cbb03a9d005688382b70f252374e7:docs/development/evidence/1.9.0-relational-forecasts.json:generic-api-key:196
 79df7887b24cbb03a9d005688382b70f252374e7:docs/development/evidence/1.9.0-independent-forecasts.json:generic-api-key:196
 79df7887b24cbb03a9d005688382b70f252374e7:docs/development/evidence/1.9.0-relational-818-baseline.json:generic-api-key:195
+
+# Verified digest of tracked OpenSpec task bytes in the immutable 1.9 baseline manifest.
+# Scope only this exact commit/file/rule/line; reports and scanner rules are unchanged.
+8cf872652ef350271eff450d70eed58e95d7521f:docs/development/evidence/2027-1.9.0-baseline-reconciliation.json:generic-api-key:209

@@ -187,6 +187,19 @@ metadata-only importer; this navigation changes no decision or release authority
 | --- | --- |
 | [json-schema-import](https://github.com/wa-pis/agent-paranoid-android/blob/main/openspec/specs/json-schema-import/spec.md) | [ADR-0002](0002-source-free-generation.md), [ADR-0003](0003-layered-typed-core.md), [ADR-0014](0014-filesystem-publication.md), [ADR-0015](0015-resource-limits.md), [ADR-0016](0016-compatibility-packaging.md) |
 
+## Capability navigation added after archival — 2026-12-29
+
+The [1.9 development reconciliation](../development/1.9.0-baseline-reconciliation.md)
+adds the merged, unreleased PostgreSQL DDL baseline and integrates the reviewed
+onboarding and identifier-forecast requirements. ADR-0005/0007/0008 also govern
+deterministic forecasts and exact-money examples. This navigation changes no
+decision, public contract semantics, source authority, transformation activation
+or release acceptance.
+
+| OpenSpec capability | Governing records |
+| --- | --- |
+| [postgresql-ddl-import](https://github.com/wa-pis/agent-paranoid-android/blob/main/openspec/specs/postgresql-ddl-import/spec.md) | [ADR-0002](0002-source-free-generation.md), [ADR-0003](0003-layered-typed-core.md), [ADR-0004](0004-profile-spec-evidence.md), [ADR-0008](0008-exact-decimal.md), [ADR-0014](0014-filesystem-publication.md), [ADR-0015](0015-resource-limits.md), [ADR-0016](0016-compatibility-packaging.md) |
+
 ## Implementation and acceptance snapshot
 
 Owner successor [ADR-0029: unified replacement contract](0029-unified-replacement-contract.md)
