@@ -41,6 +41,8 @@ def _compose_activation_patches(root: Path, destination: Path) -> None:
     patches.append(root / "tests/fixtures/activation/json-schema-import-overlay.patch")
     # Unwind the local DDL CLI before the earlier metadata importer.
     patches.append(root / "tests/fixtures/activation/postgres-ddl-import-overlay.patch")
+    # Unwind current maturity wording before historical documentation context.
+    patches.append(root / "tests/fixtures/activation/documentation-maturity-overlay.patch")
     # Handle both Git-style and unified patches, including newly created files.
     targets = {line[6:] for patch in patches for line in patch.read_text().splitlines()
         if line.startswith("+++ b/")}
@@ -107,3 +109,7 @@ def test_activation_patches_compose_with_current_contracts(tmp_path):
     assert (tmp_path / parser).read_bytes() == (root / parser).read_bytes()
     mcp = Path("src/test_data_agent/mcp_generator_server.py")
     assert (tmp_path / mcp).read_bytes() == (root / mcp).read_bytes()
+    boundaries = Path("docs/reference/application-boundaries.md")
+    assert (tmp_path / boundaries).read_bytes() == (root / boundaries).read_bytes()
+    cli_docs = Path("docs/reference/cli.md")
+    assert (tmp_path / cli_docs).read_bytes() == (root / cli_docs).read_bytes()
