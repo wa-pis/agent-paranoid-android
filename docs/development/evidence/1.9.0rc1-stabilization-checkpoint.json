@@ -4202,5 +4202,24 @@
         }
       }
     ]
+  },
+  "qualified_refactored_distributions": {
+    "source_sha": "59395633695cbcc6448436c868354553ffc97c91",
+    "receipt_path": "/private/tmp/apa-190-rc1-refactored-qualified-build-retry.json",
+    "receipt_sha256": "7a94e58430d1beeb8fc180bc0e7362dddf20cb12f06829ee1972918a18b5f987",
+    "source_date_epoch": "1798531745",
+    "artifacts": [
+      {
+        "path": "/private/tmp/apa-190-rc1-distributions-refactored-qualified/agent_paranoid_android-1.8.2-py3-none-any.whl",
+        "bytes": 497920,
+        "sha256": "411ea493229501bf775c0996cd7bb4b4f280c6180e6bf4f7e4f53b992828346c"
+      },
+      {
+        "path": "/private/tmp/apa-190-rc1-distributions-refactored-qualified/agent_paranoid_android-1.8.2.tar.gz",
+        "bytes": 3940674,
+        "sha256": "310facff2d3fd484089142de581445c40f9816cfe45129351a0a5d3675bc4140"
+      }
+    ],
+    "scope": "Local checkpoint comparison only; not the published stable1.8.2 upgrade input. Earlier c768 build and first cache-permission failure remain separate historical attempts."
   }
 }
