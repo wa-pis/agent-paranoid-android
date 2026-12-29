@@ -76,8 +76,9 @@ eligibility, fallback, limits and the separate deterministic `tiled-v1` stream.
 
 ### Import JSON Schema (Local, Unreleased)
 
-`import-json-schema` is available only in the local development checkout. The
-published stable `1.8.2` package does not provide this command.
+`import-json-schema` is available in the local development checkout or locally
+built unpublished `1.9.0rc1` artifacts. The published stable `1.8.2` package does
+not provide this command. See the [candidate status](../1.9.0rc1-release-status.md).
 It reads schema metadata and saves a reviewable `DatasetSpec` JSON candidate:
 
 ```bash
@@ -488,8 +489,10 @@ and [session settings](configuration.md#configured-sql-session-bounds-16-rc).
 
 ## import-postgres-ddl (Local, Unreleased)
 
-This development checkout provides a bounded local PostgreSQL DDL importer for
-reviewable generation recipes. Published stable `1.8.2` does not provide it.
+The local development checkout and locally built unpublished `1.9.0rc1` artifacts
+provide a bounded local PostgreSQL DDL importer for reviewable generation recipes.
+Published stable `1.8.2` does not provide it. See the
+[candidate status](../1.9.0rc1-release-status.md).
 It parses metadata only: no SQL execution, database connection, network access,
 provider call or generated rows. It requires a local regular UTF-8 input file,
 an explicit count per table and seed, and a fresh `.json` destination. Symlinks,

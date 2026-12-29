@@ -19,11 +19,21 @@ The version/documentation input starts from this source. It changes project
 metadata, the package version constant and only the root package version in
 `uv.lock`; dependency resolution and upgrades are outside its scope.
 
-The final integrated candidate commit/tree is **pending**. The consolidated
-readiness report, complete independent source review, fresh gate links and
-artifact identities must bind that exact candidate after integration. Individual
-PR checks and historical source-bound reports remain evidence for their own
-revisions. None is promoted to final-candidate evidence here.
+The final integrated candidate commit/tree is **pending**. The
+[qualification handoff](development/1.9.0rc1-readiness.md) records completed
+source-scoped checkpoints: the corrected full gate at development version
+`1.8.2`, SHA `59395633695cbcc6448436c868354553ffc97c91` passed 8,089 tests,
+34 conditional skips and 93.00% coverage; paired measurements at versioned
+`f86e12b5f5beafd7b3cd988e156e83ac4c8d1b14` passed all 60 attempts with matching
+spec/data identities across three repeats per side in all ten cases.
+
+PR #824 subsequently merged externally as main
+`36189ab4b3a432ac54a7676932ea782accdd7154`; the original benchmark base stays
+pinned. The RC PR's final qualification receipt must bind the completed source
+SHA/tree, independent review, fresh gate links and exact distribution identities
+after integration. Individual PR checks and prior source-bound reports retain
+their own revisions. This checklist does not promote them to final-SHA evidence
+or embed a circular self-source/artifact hash.
 
 ## Required final-candidate evidence
 
@@ -39,9 +49,10 @@ revisions. None is promoted to final-candidate evidence here.
   transformation contracts with fictional inputs only.
 - [ ] Validate strict OpenSpec, generated inventory and strict EN/RU documentation;
   review compatibility, migration, known debt and classified changelog entries.
-- [ ] Complete serialized baseline/candidate measurements and the unified readiness
-  report. Bind metrics to source/environment and preserve functional equivalence;
-  do not infer performance from forecast accuracy or code census.
+- [ ] Bind the completed serialized 53bc9ec/f86e12b measurements and unified
+  readiness handoff to the final qualification receipt, preserving their exact
+  source/environment scope and functional equivalence. Do not infer performance
+  from forecast accuracy or code census.
 - [ ] Build wheel and sdist from the frozen source with the recorded toolchain
   and `SOURCE_DATE_EPOCH`; record exact payload inventories and SHA-256 digests.
 - [ ] Independently inspect/install those exact distributions in bounded isolated

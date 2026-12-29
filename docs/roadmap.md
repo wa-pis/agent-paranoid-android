@@ -171,6 +171,32 @@ Stable 1.8.2 remains recommended. The next candidate requires separately
 qualified final source, version and installed artifacts; no publication is
 approved by this reconciliation.
 
+### Current Candidate And Planning Disposition
+
+The [unpublished 1.9.0rc1 handoff](development/1.9.0rc1-readiness.md) adds the
+corrected `5939563` development-1.8.2 gate and serialized `53bc9ec`/`f86e12b`
+measurements without replacing the historical checkpoints above. PR #824 later
+merged externally into main `36189ab4b3a432ac54a7676932ea782accdd7154`; the
+benchmark baseline stays pinned. Final candidate review, gates and installed
+artifacts require the exact-source receipt described in the
+[candidate status](1.9.0rc1-release-status.md). Concurrent draft #835 is outside
+this candidate preparation.
+
+The unmerged [planning PR #756](https://github.com/wa-pis/agent-paranoid-android/pull/756)
+retains these dispositions; its original proposal and historical dates remain
+historical evidence, not current delivery commitments.
+
+| Planning item | Current disposition |
+| --- | --- |
+| P0 DDL, first-run onboarding and relational checks | Delivered only within reviewed, scoped development main and its recorded workloads; this does not establish final RC artifact acceptance or a participant pilot. |
+| Baseline/archive reconciliation and P1 inventory guard | #827 and #828 are prepared for separate acceptance; the guard must retain five external-evidence tasks. |
+| Bounded capacity progression | Retain 100K → 1M total rows across 5–10 tables as future gated work, with relationship shape, per-entity counts, rules, output format and resource admission defined before measurement. It is not supported capacity or completed evidence. |
+| Proposed pilot metrics | First successful demo within 3 minutes, a useful validated scenario within 15 minutes, successful target ETL loads in at least 80% of pilots and at least 50% repeat use after 30 days remain **unaccepted hypotheses** requiring a real participant pilot. Record denominators, measurement conditions and operator help; fictional automated checks cannot accept them. |
+| Dedicated 1.11.x integration/version window | Defer the version and integration-window choice to the owner and current planning. The proposed December 14, 2026 checkpoint and its 30-day dates are obsolete as current schedule commitments. |
+
+Do not close #756 at this checkpoint. Propose closure only after #827/#828 are
+accepted and these planning dispositions are retained in the current roadmap.
+
 ### Capability And Scale Backlog
 
 Development main includes the local, metadata-only JSON Schema 2020-12 importer
@@ -186,8 +212,9 @@ close baseline/archive work for merged development; product-release acceptance
 remains separate. Stable 1.8.2 does not include this command; broader JSON Schema
 support is uncommitted.
 
-SQL DDL import remains a separate usability proposal; ORM models and dbt
-schema.yml follow confirmed demand. OpenAPI, registry/diff tools
+Broader SQL DDL import remains future usability work beyond the reviewed bounded
+local importer in development main; ORM models and dbt schema.yml follow confirmed
+demand. OpenAPI, registry/diff tools
 and a plugin SDK require concrete integration cases. REST, a Web UI and
 remote/distributed generation are deferred until demand justifies their attack
 surface and operating cost. Existing CLI/Python/MCP adapters must keep shared

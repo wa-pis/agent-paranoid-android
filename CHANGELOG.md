@@ -9,7 +9,9 @@ All notable changes to this project are documented here.
 Local candidate preparation; final source and artifact acceptance are pending.
 Stable 1.8.2 remains recommended. See the
 [candidate status](docs/1.9.0rc1-release-status.md) and
-[release notes](docs/release-notes-1.9.0rc1.md) for scope and limits.
+[release notes](docs/release-notes-1.9.0rc1.md) for scope and limits. The
+[qualification handoff](docs/development/1.9.0rc1-readiness.md) retains earlier
+source-bound checks; the final candidate receipt is pending.
 
 ### Added
 
