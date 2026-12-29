@@ -134,6 +134,42 @@ def test_unsupported_meaningful_formula_rejects_without_source_echo(expression):
     assert CANARY not in str(error.value)
 
 
+@pytest.mark.parametrize("expression", [
+    "sum('customer_id') + count() + 1",
+    "sum('customer_id') + sum('customer_id')",
+    "customer_id * 2 + 1",
+])
+def test_formula_projection_keeps_numeric_and_aggregate_schema_metadata(expression):
+    profile = safe_exchange().request.profile.model_copy(deep=True)
+    profile.constraints = [Constraint(type="formula", entity="customers", fields=["customer_id"],
+        confidence=1.0, expression=expression)]
+    request = build_advisor_request(profile)
+    original = request.model_dump(mode="json")
+    payload, _ = _provider_safe_request(request)
+    for name in ("profile", "baseline_spec"):
+        assert payload[name]["constraints"][0]["expression"] == expression
+    assert request.model_dump(mode="json") == original
+
+
+@pytest.mark.parametrize("expression", [
+    "sum('customer_id') + 'customer_id'",
+    "sum('customer_id') + True",
+    "sum('customer_id') + None",
+    "sum('unknown_field') + 1",
+    "sum('customer_id') + unknown_field",
+])
+def test_formula_projection_only_admits_field_literals_in_their_aggregate_position(expression):
+    profile = safe_exchange().request.profile.model_copy(deep=True)
+    profile.constraints = [Constraint(type="formula", entity="customers", fields=["customer_id"],
+        confidence=1.0, expression=expression)]
+    request = build_advisor_request(profile)
+    original = request.model_dump(mode="json")
+    with pytest.raises(AdvisorContractError, match="formula metadata") as error:
+        _provider_safe_request(request)
+    assert expression not in str(error.value)
+    assert request.model_dump(mode="json") == original
+
+
 @pytest.mark.parametrize("provider", ["openai", "gigachat", "custom"])
 def test_mutated_supported_request_rejects_before_transport_without_echo(provider):
     from pydantic import ValidationError
