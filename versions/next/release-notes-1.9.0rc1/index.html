@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc1/release-notes-1.9.0rc1/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>1.9.0rc1 Release Notes - Agent Paranoid Android</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link href="../css/print-site.css" rel="stylesheet" />
+        <link href="../css/print-site-readthedocs.css" rel="stylesheet" />
+        <link href="../stylesheets/handbook.css" rel="stylesheet" />
+        <link href="../css/version-select.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "1.9.0rc1 Release Notes";
+        var mkdocs_page_input_path = "release-notes-1.9.0rc1.md";
+        var mkdocs_page_url = "/agent-paranoid-android/versions/1.9.0rc1/release-notes-1.9.0rc1/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+ 
+<meta name="robots" content="noindex">
+
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+
+          <a href=".." class="icon icon-home"> Agent Paranoid Android
+        </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<div lang="en">
+
+  
+    
+
+<p class="caption"><span class="caption-text">Start Here</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="..">Overview</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../getting-started/installation/">Installation</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../getting-started/first-csv/">First CSV Dataset</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../getting-started/related-tables/">Related Tables</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../getting-started/review-output/">Review The Output</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">How-To Guides</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../how-to/business-rules/">Add Business Rules</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../how-to/postgresql/">Profile PostgreSQL</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../how-to/trino/">Profile Through Trino</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../how-to/transformation/">Transform Local Data</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../how-to/dataset-capacity/">Forecast And Scale Datasets</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../how-to/parallel-generation/">Parallel And Streaming CSV</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Integrations</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../how-to/mcp/">Connect An MCP Client</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../ai_integration/">Connect An AI Client</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../operations/containers/">Containers</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Reference</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../reference/">Reference Index</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../concepts/choosing-an-approach/">Choose An Approach</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../concepts/profiles-and-specs/">Profiles And Specs</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../concepts/safety-model/">Safety Model</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Help</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../operations/troubleshooting/">Troubleshooting</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../known-issues/">Known Issues</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Documentation</span></p>
+<ul class="current">
+  
+  <li class="toctree-l1"><a class="reference internal" href="../downloads/">Downloads</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../versions/">Versions</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../roadmap/">Roadmap</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../1.9.0rc1-release-status/">1.9.0rc1 Status (Unpublished)</a></li>
+  
+  <li class="toctree-l1 current"><a class="reference internal current" href="#">1.9.0rc1 Release Notes</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#user-facing-changes-since-182">User-facing changes since 1.8.2</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#compatibility-and-internal-stabilization">Compatibility and internal stabilization</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#migration-from-182">Migration from 1.8.2</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#remaining-debt-and-acceptance-boundaries">Remaining debt and acceptance boundaries</a>
+    </li>
+    </ul></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<ul>
+  <li class="toctree-l1">
+    <a class="reference internal" href="../history/">History And Maintenance</a>
+  </li>
+</ul>
+
+  
+
+  
+    
+  
+
+</div>
+
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+<i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+<a href="..">Agent Paranoid Android</a>
+
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Documentation</li>
+      <li class="breadcrumb-item active">1.9.0rc1 Release Notes</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/wa-pis/agent-paranoid-android/edit/main/docs/release-notes-1.9.0rc1.md">Edit on wa-pis/agent-paranoid-android</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+
+
+
+
+<nav class="language-switch" aria-label="Language / Язык">
+  
+    <strong lang="en" aria-current="true">English</strong> ·
+    <a href="../ru/release-notes-1.9.0rc1/" hreflang="ru" lang="ru">Русский</a>
+  
+</nav>
+
+<div lang="en">
+
+<aside class="documentation-identity" aria-label="Documentation version">
+  <strong>Historical / maintainer material</strong> · Package 1.9.0rc1
+  <br>Package source 21e4b9c80f3ee7c5a439bc27222326569c457879
+  <br>Documentation 21e4b9c80f3ee7c5a439bc27222326569c457879
+  <br><a href="../../../versions/stable/">Stable version selector</a> · <a href="../downloads/">Downloads</a>
+</aside>
+
+
+
+                <h1 id="190rc1-release-notes">1.9.0rc1 release notes<a class="headerlink" href="#190rc1-release-notes" title="Permanent link">&para;</a></h1>
+<p>English · <a href="../ru/release-notes-1.9.0rc1/">Русский</a></p>
+<p><strong>Unpublished candidate preparation.</strong> Stable 1.8.2 remains recommended.
+These notes classify the delivered development changes since stable <code>v1.8.2</code>;
+they do not announce publication. See <a href="../1.9.0rc1-release-status/">candidate status</a>
+and the <a href="../release-evidence-1.9.0rc1/">pending acceptance checklist</a>.</p>
+<h2 id="user-facing-changes-since-182">User-facing changes since 1.8.2<a class="headerlink" href="#user-facing-changes-since-182" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Change</th>
+<th>Scope and limits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Added</td>
+<td>Local <code>import-postgres-ddl</code> saves a reviewable multi-table DatasetSpec without SQL execution or a database connection.</td>
+<td>Bounded PostgreSQL <code>CREATE TABLE</code> subset: non-null scalars, integer PK/FK and simple numeric CHECK constraints. Unsupported constraints fail explicitly; generation is separate.</td>
+</tr>
+<tr>
+<td>Added</td>
+<td>Local <code>import-json-schema</code> saves a reviewable DatasetSpec.</td>
+<td>Flat JSON Schema 2020-12 objects with required, non-nullable boolean, integer and string fields; explicit entity/count/seed and a new JSON destination. DatasetSpec scalar conversions apply, rather than strict raw JSON Schema validation.</td>
+</tr>
+<tr>
+<td>Changed</td>
+<td>Identifier storage forecasts use the effective seed, domain and pool.</td>
+<td>Estimator revision 2 retains old report readability, invalidates old calibration caches and retains low-confidence intervals and execution limits. It does not model elapsed time, RSS or scratch capacity.</td>
+</tr>
+<tr>
+<td>Fixed</td>
+<td>Fictional e-commerce onboarding uses exact DECIMAL money and reconciled order/item totals.</td>
+<td>Saved-output and independent SQLite checks, matching EN/RU instructions and repeat validation with the same business rules. Existing example output must be regenerated.</td>
+</tr>
+<tr>
+<td>Security</td>
+<td>Staged-file publication checks identity and cleanup preserves competing replacements.</td>
+<td>Detected staging substitution is rejected. This is bounded ownership protection, not a general filesystem transaction. Setup failures close their descriptor and retain an unverified temporary name.</td>
+</tr>
+</tbody>
+</table>
+<p>The <a href="../reference/cli/#import-postgres-ddl-local-unreleased">CLI reference</a>
+and <a href="../reference/cli/#import-json-schema-local-unreleased">JSON Schema contract</a>
+define accepted inputs and refusals. DDL import is metadata interpretation,
+not PostgreSQL round-trip compatibility. Nullable or composite keys, cyclic
+relationships and unsupported constraints must not be silently approximated.
+Privacy classification can still reject an imported spec or its generated
+values; an imported schema is not dataset authorization.</p>
+<h2 id="compatibility-and-internal-stabilization">Compatibility and internal stabilization<a class="headerlink" href="#compatibility-and-internal-stabilization" title="Permanent link">&para;</a></h2>
+<p>Existing generation, validation, CLI/MCP and artifact contracts remain the
+compatibility target. Python 3.11–3.15 stays the configured support matrix;
+final exact-candidate results are pending. Dependency ranges and locked
+dependency versions are unchanged by this preparation. Existing Trino client
+bounds and optional-extra support follow the
+<a href="../reference/dependency-compatibility/">dependency policy</a>.</p>
+<p>The delivered base also reduces one-to-one relationship validation retention,
+consolidates legacy-profile conversion and isolates Parquet cell coercion.
+The local stabilization composition shares result-model ownership while retaining
+compatibility re-exports and historical pickle imports, bounds provider formula
+projection, reuses capacity metadata traversal and numeric dispatch, and shares
+CLI relationship presentation and per-batch validation metadata. Existing
+callbacks, budgets and seeded behavior remain covered by the recorded checks.
+Documentation build cleanup and the prepared inventory guard are maintenance
+work, without new user-facing execution authority.</p>
+<p>The <a href="../development/1.9.0rc1-readiness/">qualification handoff</a> records the corrected
+<code>5939563</code> development-<code>1.8.2</code> gate and the later <code>53bc9ec</code>/<code>f86e12b</code> serialized
+comparison: all 60 attempts across ten cases passed, with three repeats per side
+preserving spec/data hashes, data-file bytes and row counts. No median API-time
+regression exceeded 5%; no end-to-end speedup is claimed. The proposed global
+10% code/complexity reduction was not achieved. Cold Parquet ranges and the
+28-row banking workload remain explicit limits. Original resource reports keep
+their source, environment and admitted caps. Final complete-candidate gates,
+artifact checks and the exact-SHA qualification receipt are still pending.</p>
+<h2 id="migration-from-182">Migration from 1.8.2<a class="headerlink" href="#migration-from-182" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Keep the stable 1.8.2 environment for normal use until a candidate is accepted
+   and made available. This preparation supplies no public RC installation.</li>
+<li>Regenerate fictional e-commerce output with the matching checkout, preserve
+   the original generation report, and pass the same business rules when
+   validating again. Do not mix earlier rounded-money output with the repaired
+   exact-money example.</li>
+<li>Retain the spec, rules, seed and recorded package/dependency environment when
+   comparing datasets. Generated values and bytes are not promised identical
+   across package, Python, dependency, locale or serializer changes.</li>
+<li>Recalibrate estimator-revision-2 forecasts. Old report readability does not
+   make an old calibration cache or historical measurement current evidence.</li>
+<li>Review imported specs before generation. Treat unknown semantics as unknown;
+   rejected DDL/JSON Schema features require an explicit supported specification,
+   not a bypass of privacy, constraint or resource checks.</li>
+</ol>
+<h2 id="remaining-debt-and-acceptance-boundaries">Remaining debt and acceptance boundaries<a class="headerlink" href="#remaining-debt-and-acceptance-boundaries" title="Permanent link">&para;</a></h2>
+<p>Human security audit, participant onboarding/ETL usefulness, authenticated Trino
+configuration provenance, independent competitor comparison and larger
+relational capacity remain separate evidence tasks. A fictional example or
+passing fake-driver test cannot satisfy them. Current measurements do not raise
+generation defaults or prove unlimited scale. See
+<a href="../known-issues/">known issues</a> and the
+<a href="../development/1.9.0-preparation/">historical preparation checkpoint</a>.</p>
+<p>Source rows remain excluded from synthetic generation. Database access remains
+read-only, allowlisted and bounded; provider/transport summaries remain safe.
+Selective transformation remains a separate mixed-origin route under its
+existing per-field rules and local approval receipts. Neither release
+preparation nor automated acceptance approves a dataset or activates a new
+transformation extension.</p>
+              
+</div>
+
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../1.9.0rc1-release-status/" class="btn btn-neutral float-left" title="1.9.0rc1 Status (Unpublished)"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../history/" class="btn btn-neutral float-right" title="History And Maintenance">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/wa-pis/agent-paranoid-android" class="fa fa-code-fork" style="color: #fcfcfc"> wa-pis/agent-paranoid-android</a>
+        </span>
+    
+    
+      <span><a href="../1.9.0rc1-release-status/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../history/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../search/main.js"></script>
+      <script src="../js/version-select.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

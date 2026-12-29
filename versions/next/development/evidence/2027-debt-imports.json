@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "source_tree_sha256": "0dfd2e4ef4f50007eba6e6fbfd926f42a1de857471947f6ee0f51d7d392fcca4",
+  "tool_sha256": "4aedd88f553b7a6cf152186f41253b37177d3e4407715b9925f78887bf4492f8",
+  "modules": 174,
+  "eager_edges": 955,
+  "deferred_edges": 135,
+  "typing_edges": 14,
+  "eager_components": [],
+  "with_deferred_components": [
+    [
+      "test_data_agent.advisor",
+      "test_data_agent.providers.category_privacy"
+    ],
+    [
+      "test_data_agent.cli_parser",
+      "test_data_agent.cli_presenter",
+      "test_data_agent.cli_transformation_candidate"
+    ],
+    [
+      "test_data_agent.core.dataset",
+      "test_data_agent.core.fingerprints",
+      "test_data_agent.core.inference"
+    ],
+    [
+      "test_data_agent.generation.constraint_solver",
+      "test_data_agent.generation.relational_scenarios"
+    ],
+    [
+      "test_data_agent.io.scalable",
+      "test_data_agent.io.workflows"
+    ],
+    [
+      "test_data_agent.io.transformation_batch",
+      "test_data_agent.io.transformation_batch_profile",
+      "test_data_agent.io.transformation_batch_receipt",
+      "test_data_agent.io.transformation_execute",
+      "test_data_agent.io.transformation_output",
+      "test_data_agent.io.transformation_parquet",
+      "test_data_agent.io.transformation_publish",
+      "test_data_agent.io.transformation_sql"
+    ],
+    [
+      "test_data_agent.io.transformation_query_sessions",
+      "test_data_agent.mcp_generator_server",
+      "test_data_agent.mcp_transformation_candidate"
+    ],
+    [
+      "test_data_agent.trino_auth",
+      "test_data_agent.trino_config",
+      "test_data_agent.trino_work_budget"
+    ]
+  ],
+  "source_commit": "213b0232fa8783bca9dc0f49af4ee1f2defa96d9",
+  "date": "2026-12-09"
+}

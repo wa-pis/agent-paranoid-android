@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc1/development/1.9.0-baseline-reconciliation/" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>1.9 development baseline reconciliation - Agent Paranoid Android</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link href="../../css/print-site.css" rel="stylesheet" />
+        <link href="../../css/print-site-readthedocs.css" rel="stylesheet" />
+        <link href="../../stylesheets/handbook.css" rel="stylesheet" />
+        <link href="../../css/version-select.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "1.9 development baseline reconciliation";
+        var mkdocs_page_input_path = "development/1.9.0-baseline-reconciliation.md";
+        var mkdocs_page_url = "/agent-paranoid-android/versions/1.9.0rc1/development/1.9.0-baseline-reconciliation/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+ 
+
+
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+
+          <a href="../.." class="icon icon-home"> Agent Paranoid Android
+        </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<div lang="en">
+
+  
+    
+
+<p class="caption"><span class="caption-text">Start Here</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../..">Overview</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/installation/">Installation</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/first-csv/">First CSV Dataset</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/related-tables/">Related Tables</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/review-output/">Review The Output</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">How-To Guides</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/business-rules/">Add Business Rules</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/postgresql/">Profile PostgreSQL</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/trino/">Profile Through Trino</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/transformation/">Transform Local Data</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/dataset-capacity/">Forecast And Scale Datasets</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/parallel-generation/">Parallel And Streaming CSV</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Integrations</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/mcp/">Connect An MCP Client</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../ai_integration/">Connect An AI Client</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../operations/containers/">Containers</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Reference</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../reference/">Reference Index</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../concepts/choosing-an-approach/">Choose An Approach</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../concepts/profiles-and-specs/">Profiles And Specs</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../concepts/safety-model/">Safety Model</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Help</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../operations/troubleshooting/">Troubleshooting</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../known-issues/">Known Issues</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Documentation</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../downloads/">Downloads</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../versions/">Versions</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../roadmap/">Roadmap</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../1.9.0rc1-release-status/">1.9.0rc1 Status (Unpublished)</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../release-notes-1.9.0rc1/">1.9.0rc1 Release Notes</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<ul>
+  <li class="toctree-l1">
+    <a class="reference internal" href="../../history/">History And Maintenance</a>
+  </li>
+</ul>
+
+  
+
+  
+    
+  
+
+</div>
+
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+<i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+<a href="../..">Agent Paranoid Android</a>
+
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">1.9 development baseline reconciliation</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/wa-pis/agent-paranoid-android/edit/main/docs/development/1.9.0-baseline-reconciliation.md">Edit on wa-pis/agent-paranoid-android</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+
+
+
+
+<nav class="language-switch" aria-label="Language / Язык">
+  
+    <strong lang="en" aria-current="true">English</strong> ·
+    <a href="../../ru/" hreflang="ru" lang="ru">Русский (главная)</a>
+  
+</nav>
+
+<div lang="en">
+
+<aside class="documentation-identity" aria-label="Documentation version">
+  <strong>Release candidate / not stable</strong> · Package 1.9.0rc1
+  <br>Package source 21e4b9c80f3ee7c5a439bc27222326569c457879
+  <br>Documentation 21e4b9c80f3ee7c5a439bc27222326569c457879
+  <br><a href="../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
+</aside>
+
+
+
+                <h1 id="19-development-baseline-reconciliation">1.9 development baseline reconciliation<a class="headerlink" href="#19-development-baseline-reconciliation" title="Permanent link">&para;</a></h1>
+<p>Recorded 2026-12-29 against freshly fetched default main
+<code>53bc9ecb947e02f300dc5ed73b0a6a16903c5020</code> (tree
+<code>70dccfad6225f7ea73ceca2ac09305659a02e472</code>). This report reconciles three
+completed development changes. It does not accept or publish a package.
+The <a href="../1.9.0-preparation/">earlier preparation report</a> remains an immutable
+historical checkpoint: its pending/unmerged statements describe its original
+source and observation time, not the current delivery state.</p>
+<h2 id="reviewed-delivery">Reviewed delivery<a class="headerlink" href="#reviewed-delivery" title="Permanent link">&para;</a></h2>
+<p>The owner-authorized merge campaign delivered #819–#823, #825 and #826.</p>
+<h1 id="819-merged-normally-as-3ed2a565b0e2798a4549ba5e857d4bb609b91354">819 merged normally as <code>3ed2a565b0e2798a4549ba5e857d4bb609b91354</code>.<a class="headerlink" href="#819-merged-normally-as-3ed2a565b0e2798a4549ba5e857d4bb609b91354" title="Permanent link">&para;</a></h1>
+<p><a href="https://github.com/wa-pis/agent-paranoid-android/pull/825">PR #825</a> then merged
+normally at the exact main above, retaining every original head. GitHub recorded</p>
+<h1 id="820821822823826-as-indirectly-merged-through-that-history-these-are">820/#821/#822/#823/#826 as indirectly merged through that history. These are<a class="headerlink" href="#820821822823826-as-indirectly-merged-through-that-history-these-are" title="Permanent link">&para;</a></h1>
+<p>two ordinary protected merges and five indirect merges; branch protection and
+required checks were unchanged. Unrelated #824 was not part of that merge.</p>
+<table>
+<thead>
+<tr>
+<th>Change</th>
+<th>Complete independently reviewed feature head</th>
+<th>Canonical development contract</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/wa-pis/agent-paranoid-android/pull/823">PostgreSQL DDL #823</a></td>
+<td><code>7c6be2715fca1f544a19679083b2d3cd028c4fbc</code></td>
+<td><code>postgresql-ddl-import</code>: 3 requirements / 7 scenarios</td>
+</tr>
+<tr>
+<td><a href="https://github.com/wa-pis/agent-paranoid-android/pull/820">Relational onboarding #820</a></td>
+<td><code>1b49841816cc539ae80b25498388318d9ef15355</code></td>
+<td><code>public-documentation</code>: 2 requirements / 2 scenarios</td>
+</tr>
+<tr>
+<td><a href="https://github.com/wa-pis/agent-paranoid-android/pull/822">Seed-aware forecast #822</a></td>
+<td><code>180aa005c9c3d72bfe7cf78505312989cb5e2655</code></td>
+<td><code>dataset-capacity</code>: 1 requirement / 2 scenarios</td>
+</tr>
+</tbody>
+</table>
+<p>The complete aggregate head <code>588853b622ef6a9d85a5dee006e39bfb4864f251</code>
+received independent agent technical/safety review before normal merge. Its
+<a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/52465128765">fresh full-code CI</a>
+finished with 51 successful checks and five conditional skips. All seven required
+contexts passed against incorporated main. The final main tree is byte-identical
+to that aggregate and the previously reviewed integration <code>49842679d3515b7714b03a80854e9628afb0f290</code>.
+Independent exact-main composition review found no blocking issue and passed
+224 focused contracts/architecture/activation/documentation/parser tests.
+These are agent reviews, not human audit or GitHub approving reviews.</p>
+<p>All five actual-main push workflows completed successfully:</p>
+<ul>
+<li><a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/52467685005">CI</a></li>
+<li><a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/52467685217">Security</a></li>
+<li><a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/52467684918">Documentation</a></li>
+<li><a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/52467684829">Containers</a></li>
+<li><a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/52467684846">OpenSSF Scorecard</a></li>
+</ul>
+<p>The observed main checks are 51 successful / four conditional skips; all five
+Python 3.11–3.15 jobs installed their environments and ran coverage successfully.
+The actual-main local release gate recorded in #825 passed <strong>8,037 tests, 34
+conditional skips and 92.99% coverage</strong> (390.14 s pytest; 402.667336792 s whole
+gate). Strict MkDocs, strict OpenSpec (37/0), lock validation and rebuilt
+wheel/sdist clean base-plus-Parquet installations passed on that exact source;
+all 184 runtime Python payloads matched both archives and both installations.
+These retained merge-qualification results are not newly executed archive-time
+runtime measurements or final 1.9.0rc1 acceptance.</p>
+<h2 id="complete-canonical-reconciliation">Complete canonical reconciliation<a class="headerlink" href="#complete-canonical-reconciliation" title="Permanent link">&para;</a></h2>
+<p>Normal <code>openspec archive CHANGE --yes --json</code>, with <code>TZ=Europe/Samara</code> and
+<code>OPENSPEC_TELEMETRY=0</code>, integrated all <strong>six requirements and eleven scenarios</strong>.
+No <code>--skip-specs</code> or validation bypass was used. Complete requirement bodies
+occur once, verbatim, in their canonical specs. The only generated boilerplate
+replacement is the new DDL capability's Purpose: it now identifies merged,
+unreleased development rather than the tool's placeholder. No requirement or
+scenario normalization was needed.</p>
+<table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Source implementation and existing regression anchors at fetched main</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bounded local metadata-only PostgreSQL DDL subset</td>
+<td><code>_postgres_ddl_parse.py:parse_ddl</code>, <code>_postgres_ddl.py:import_postgres_ddl</code>; <code>test_postgres_ddl_import.py</code> covers deterministic relational/scalar mapping, unsupported semantics and sampled DECIMAL refusal</td>
+</tr>
+<tr>
+<td>Shared safety and bounded diagnostics</td>
+<td><code>_postgres_ddl_parse.py:DdlLimits</code>, shared mapping safety and DDL-specific parser handling; <code>test_postgres_ddl_import.py</code> and <code>test_postgres_ddl_cli.py</code> cover limits/deadlines, name sensitivity and value-free human/JSON/debug refusals</td>
+</tr>
+<tr>
+<td>Review-only no-overwrite CLI</td>
+<td><code>io/_postgres_ddl_import.py:import_postgres_ddl_file</code> and existing atomic writer; <code>test_postgres_ddl_cli.py</code> covers capture/mutation/links, aliases, collisions, publication and saved-spec generation/validation</td>
+</tr>
+<tr>
+<td>Repeat Validation Preserves Generation Evidence</td>
+<td><code>examples/relational_csv/run.sh</code>, aligned EN/RU walkthroughs and CLI help; <code>test_relational_etl_reconciliation.py</code> and documentation workflows preserve original report bytes and use the same rules</td>
+</tr>
+<tr>
+<td>Fictional E-commerce Totals Reconcile Independently</td>
+<td><code>examples/relational_csv/check_etl.py:reconcile_financial_totals</code> and <code>verify_etl</code>; <code>test_relational_etl_reconciliation.py</code> covers exact cents, empty orders and four target refusals</td>
+</tr>
+<tr>
+<td>Seed-aware identifier metadata widths</td>
+<td><code>generation/capacity.py:_identifier_width</code>, <code>estimate_capacity</code> and calibration cache identity; <code>test_dataset_capacity.py</code> and <code>test_capacity_calibration.py</code> cover seeds/domains/pools/load counts, bounded arithmetic and old-report/cache compatibility</td>
+</tr>
+</tbody>
+</table>
+<p>Anchors describe inspected source and existing coverage; they do not claim new
+execution of those runtime suites during archival. The source paths are under
+<code>src/test_data_agent</code>, regression paths under <code>tests</code>, unless explicitly shown
+under <code>examples</code>.</p>
+<p>The <a href="../evidence/2027-1.9.0-baseline-reconciliation.json">source-bound manifest</a>
+binds every one of the <strong>14 original files</strong> by source SHA, Git blob, mode,
+length and SHA-256, all complete delta bodies and <strong>23 historical activation
+patches</strong>. All original proposal/task/verification/measurement bytes remain
+unchanged, including unchecked tasks and earlier pending statements. Separate
+archive dispositions close only reviewed development delivery and baseline
+reconciliation. Old benchmark/source identities are not re-dated or replaced.</p>
+<p>The two complete public-documentation requirement bodies proposed by draft
+<a href="https://github.com/wa-pis/agent-paranoid-android/pull/756">#756</a> exactly match
+the delivered onboarding delta and canonical additions, including every
+assertion and scenario. This closes that baseline-salvage item; independent
+build-maintenance/inventory/CI leftovers and the decision about closing #756
+remain separate work. The draft is not declared fully superseded here.</p>
+<h2 id="remaining-evidence-and-release-boundaries">Remaining evidence and release boundaries<a class="headerlink" href="#remaining-evidence-and-release-boundaries" title="Permanent link">&para;</a></h2>
+<p>The regenerated <a href="../roadmap-2027-openspec-inventory-current.json">current inventory</a>
+contains five historical evidence-dependent changes. Their task files retain
+exact source hashes: external profile provenance, historical Trino application
+configuration, explicit human-SHA review, human security audit and participant
+pilot evidence remain open. No agent review, automated demo or fictional ETL
+result substitutes for those inputs.</p>
+<p>A read-only check on 2026-12-29 found no GitHub tag or Release for
+<code>v1.9.0rc1</code>; the official <a href="https://pypi.org/pypi/agent-paranoid-android/1.9.0rc1/json">PyPI version endpoint</a>
+returned 404. This observes publication state at this checkpoint, not a promise
+about later state. Current source remains version 1.8.2, and published stable
+1.8.2 does not acquire these unreleased changes through archival. A later
+candidate needs its own authorized version, final-source review/CI, builds,
+clean installed acceptance and exact artifact digests.</p>
+<p>This change modifies no runtime, public contract semantics, dependency, source
+access, source rows, budget ceiling, transformation approval/receipt authority,
+registration, activation, version, release, tag or package publication. Existing
+main container checks validate builds; registry publication remains tag-gated.</p>
+<h2 id="bookkeeping-verification">Bookkeeping verification<a class="headerlink" href="#bookkeeping-verification" title="Permanent link">&para;</a></h2>
+<p>The focused archive/documentation/inventory suite passed <strong>94 tests</strong>. Strict
+OpenSpec passed <strong>35 entries, zero failures</strong>; strict MkDocs, Ruff for both
+changed Python tests and Git whitespace checks passed. The first focused run
+reported one missing explicit DDL capability link in the ADR index (93 passed /
+one failed); adding its governed capability navigation corrected that failure.
+The failed attempt remains separate from the successful rerun.</p>
+<p>These checks cover documentation, complete canonical-body preservation and
+historical integrity. They do not repeat the runtime release campaign, capacity
+measurements, human audit or participant pilot. Fresh PR CI and independent
+review of this archive commit are separate delivery gates.</p>
+              
+</div>
+
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/wa-pis/agent-paranoid-android" class="fa fa-code-fork" style="color: #fcfcfc"> wa-pis/agent-paranoid-android</a>
+        </span>
+    
+    
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../search/main.js"></script>
+      <script src="../../js/version-select.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

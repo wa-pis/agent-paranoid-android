@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc1/ru/reference/cli/" />
+      <link rel="shortcut icon" href="../../../img/favicon.ico" />
+    <title>Команды CLI - Agent Paranoid Android</title>
+    <link rel="stylesheet" href="../../../css/theme.css" />
+    <link rel="stylesheet" href="../../../css/theme_extra.css" />
+        <link href="../../../css/print-site.css" rel="stylesheet" />
+        <link href="../../../css/print-site-readthedocs.css" rel="stylesheet" />
+        <link href="../../../stylesheets/handbook.css" rel="stylesheet" />
+        <link href="../../../css/version-select.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "\u041a\u043e\u043c\u0430\u043d\u0434\u044b CLI";
+        var mkdocs_page_input_path = "ru/reference/cli.md";
+        var mkdocs_page_url = "/agent-paranoid-android/versions/1.9.0rc1/ru/reference/cli/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../../js/html5shiv.min.js"></script>
+    <![endif]-->
+ 
+
+
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+
+<a href="../../" class="icon icon-home">Agent Paranoid Android</a>
+
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Поиск по документации" aria-label="Поиск по документации" title="Введите поисковый запрос" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Навигационное меню">
+<div lang="ru">
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+    
+      
+
+<p class="caption"><span class="caption-text">Начало</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../">Обзор</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/installation/">Установка</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/first-csv/">Первый набор CSV</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/related-tables/">Связанные таблицы</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/review-output/">Проверить результат</a></li>
+  
+</ul>
+
+
+<p class="caption"><span class="caption-text">Инструкции</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/business-rules/">Бизнес-правила</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/postgresql/">Профилирование PostgreSQL</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/trino/">Профилирование Trino</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/transformation/">Трансформация локальных данных</a></li>
+  
+</ul>
+
+
+<p class="caption"><span class="caption-text">Интеграции</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/mcp/">MCP-клиент</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../ai_integration/">AI-клиент</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../operations/containers/">Контейнеры</a></li>
+  
+</ul>
+
+
+<p class="caption"><span class="caption-text">Справочник</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../">Индекс справочника</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../concepts/choosing-an-approach/">Выбрать подход</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../concepts/profiles-and-specs/">Профили и спецификации</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../concepts/safety-model/">Модель безопасности</a></li>
+  
+</ul>
+
+
+<p class="caption"><span class="caption-text">Помощь</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../operations/troubleshooting/">Диагностика</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../known-issues/">Известные проблемы</a></li>
+  
+</ul>
+
+
+<p class="caption"><span class="caption-text">Документация</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../downloads/">Скачать</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../versions/">Версии</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../roadmap/">Дорожная карта</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../1.9.0rc1-release-status/">Статус 1.9.0rc1 (не опубликован)</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../release-notes-1.9.0rc1/">Изменения 1.9.0rc1</a></li>
+  
+</ul>
+
+
+<ul>
+  <li class="toctree-l1">
+    <a class="reference internal" href="../../history/">История и сопровождение</a>
+  </li>
+</ul>
+
+    
+  
+
+</div>
+
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Мобильная версия навигации">
+<i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+<a href="../../">Agent Paranoid Android</a>
+
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../../" class="icon icon-home" aria-label="Документация"></a></li>
+      <li class="breadcrumb-item active">Команды CLI</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/wa-pis/agent-paranoid-android/edit/main/docs/ru/reference/cli.md">Редактировать в wa-pis/agent-paranoid-android</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+
+
+
+
+<nav class="language-switch" aria-label="Language / Язык">
+  
+    <a href="../../../reference/cli/" hreflang="en" lang="en">English</a>
+    · <strong lang="ru" aria-current="true">Русский</strong>
+  
+</nav>
+
+<div lang="ru">
+
+<aside class="documentation-identity" aria-label="Documentation version">
+  <strong>Release candidate / not stable</strong> · Package 1.9.0rc1
+  <br>Package source 21e4b9c80f3ee7c5a439bc27222326569c457879
+  <br>Documentation 21e4b9c80f3ee7c5a439bc27222326569c457879
+  <br><a href="../../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Скачать</a>
+</aside>
+
+
+
+                <h1 id="cli">Команды CLI<a class="headerlink" href="#cli" title="Permanent link">&para;</a></h1>
+<p>В development после stable 1.8.2 оценка размера использует ревизию модели 2:
+ширина синтетических идентификаторов учитывает эффективный seed (по умолчанию
+0), домены, число строк и фиксированные пулы. Это ограниченная арифметика
+метаданных без генерации строк. Логический размер INTEGER остаётся равным
+8 байтам, строковые ключи учитываются по UTF-8. Старые отчёты ревизии 1 читаются,
+кеши калибровки прежней ревизии обновляются. Диапазоны неопределённости,
+эвристика служебных файлов и лимиты выполнения сохранены; формулы и связи
+могут изменить ширину значений. См. <a href="../../../development/1.9.0-identifier-forecast/">сравнение и ограничения</a>.</p>
+<p><a href="../../../reference/cli/">English</a> · Русский</p>
+<p>Команда пакета — test-data-agent. Справка установленной версии является точным источником options:</p>
+<pre><code class="language-bash">test-data-agent --version
+test-data-agent --help
+</code></pre>
+<p>Для конкретной команды используйте test-data-agent COMMAND --help. Вызов без команды показывает доступные операции и безопасные начальные действия, затем возвращает 0.</p>
+<p>Изменение в разработке, ещё не выпущено: команды сохранения профиля,
+вывода спецификации, отчёта о связях и экспорта PostgreSQL SQL передают
+<code>--overwrite</code> до атомарной записи. Без этого флага сохраняется файл другого
+процесса, появившийся после предварительной проверки или непосредственно при
+установке результата. Явное разрешение сохраняет прежнюю замену файла.
+Исправление не меняет уже установленные выпуски и не разрешает заменять входы.</p>
+<p>Изменение в разработке, ещё не выпущено: <code>validate --output</code> отклоняет путь,
+совпадающий со спецификацией, внешними бизнес-правилами или существующей записью
+каталога набора, включая жёсткие ссылки, даже с <code>--overwrite</code>. Выбирайте отдельный
+путь отчёта. Явная перезапись независимого внешнего отчёта и создание нового
+отчёта внутри обычного набора сохраняются вместе с дедлайном и атомарной записью.</p>
+<h2 id="_1">Генерация и проверка<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Команда</th>
+<th>Назначение</th>
+<th>Результат</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>demo</td>
+<td>Встроенный вымышленный пример</td>
+<td>Синтетический CSV bundle</td>
+</tr>
+<tr>
+<td>profile-csv</td>
+<td>Один CSV</td>
+<td>Безопасный profile JSON</td>
+</tr>
+<tr>
+<td>profile-parquet</td>
+<td>Один Parquet с extra parquet</td>
+<td>Безопасный profile JSON</td>
+</tr>
+<tr>
+<td>profile-example</td>
+<td>Папка CSV, файл на сущность</td>
+<td>Relational profile JSON</td>
+</tr>
+<tr>
+<td>infer-spec</td>
+<td>Вывод проверяемого DatasetSpec</td>
+<td>YAML/JSON spec</td>
+</tr>
+<tr>
+<td>generate-from-csv</td>
+<td>Сокращённый путь одной таблицы</td>
+<td>Файл и проверочные артефакты</td>
+</tr>
+<tr>
+<td>generate-from-example</td>
+<td>Сокращённый путь связанных таблиц</td>
+<td>Bundle</td>
+</tr>
+<tr>
+<td>generate</td>
+<td>По spec или безопасному профилю</td>
+<td>Файл или bundle</td>
+</tr>
+<tr>
+<td>validate</td>
+<td>Проверка bundle по spec</td>
+<td>Validation report</td>
+</tr>
+</tbody>
+</table>
+<p>Стабильная 1.8.2 предоставляет <code>generate --stream-csv [--workers 1..4]</code> и
+<code>doctor --require-extra profiling</code>. Эти опции отсутствуют
+в стабильной 1.7.1. См. <a href="../../../1.8.2-release-status/">статус выпуска</a> и
+<a href="../../../how-to/parallel-generation/">ограничения потокового CSV — English</a>.</p>
+<h3 id="json-schema">Импорт JSON Schema (локально, ещё не выпущен)<a class="headerlink" href="#json-schema" title="Permanent link">&para;</a></h3>
+<p><code>import-json-schema</code> доступна в локальной рабочей копии или локально собранных
+неопубликованных артефактах <code>1.9.0rc1</code>. См. <a href="../../1.9.0rc1-release-status/">статус кандидата</a>.
+Опубликованный стабильный пакет <code>1.8.2</code> этой команды не содержит.
+Команда читает метаданные схемы и сохраняет JSON-кандидат <code>DatasetSpec</code>
+для рассмотрения:</p>
+<pre><code class="language-bash">test-data-agent import-json-schema schema.json \
+  --entity widgets --count 100 --seed 7 --output dataset_spec.json
+</code></pre>
+<p>Локальный входной путь и все четыре параметра обязательны. <code>--count</code> должен
+быть положительным, <code>--seed</code> — неотрицательным, в пределах действующих лимитов
+генерации. Выберите новый путь <code>.json</code>: существующий файл и путь, совпадающий
+со входом, отклоняются. Символические ссылки и входы/выходы, не являющиеся
+обычными файлами, запрещены. Нет <code>--overwrite</code>, передачи документа через
+stdin/stdout или автоматической генерации.</p>
+<p>Схема должна явно задавать <code>$schema</code> как
+<code>https://json-schema.org/draft/2020-12/schema</code>, <code>type: object</code> и
+<code>additionalProperties: false</code>. Все свойства обязательны и не допускают null.
+Поддерживается одна сущность с плоскими полями:</p>
+<ul>
+<li><code>boolean</code> с явным синтетическим допущением 50/50;</li>
+<li><code>integer</code> с включительными <code>minimum</code> и <code>maximum</code> от -1 000 000 до
+  1 000 000; кандидат содержит соответствующие правила проверки;</li>
+<li><code>string</code> с явными <code>minLength</code> и <code>maxLength</code> от 1 до 256.</li>
+</ul>
+<p>Необязательные поля, null/type unions, <code>number</code>, вложенные объекты/массивы,
+ссылки, разрешение URI, enum, константы, defaults, examples, аннотации и все
+остальные неподдерживаемые ключевые слова отклоняются. Поддерживаемые ограничения
+переносятся в действующие правила генерации и нормализации DatasetSpec.
+Проверки приватности также могут отклонить схему.</p>
+<p>Импорт переносит ограничения генерации и не добавляет строгую проверку исходных
+JSON-значений по JSON Schema. Последующая проверка DatasetSpec принимает <code>0</code>/<code>1</code>
+и логический текст, например <code>"true"</code>, для boolean-полей, а также целочисленный
+текст, например <code>"3"</code>, для integer-полей; число с плавающей точкой без дробной
+части, например <code>3.0</code>, может быть отклонено. Сводка импорта схемы с boolean- или
+integer-полями содержит фиксированное допущение <code>datasetspec_scalar_coercion</code>;
+сводка для схемы только со string-полями его не содержит. Обычная генерация в
+режиме valid создаёт строки с правильными типами в заданных пределах и с
+допустимой длиной текста. Null и пустые строки остаются недопустимыми для всех
+поддерживаемых non-nullable полей.</p>
+<p>Лимиты входа: 256 KiB, глубина 8, 4 096 декодированных узлов и 128 свойств.
+Имена сущности и свойств соответствуют <code>[A-Za-z_][A-Za-z0-9_]*</code> и содержат
+не более 64 ASCII-символов; числовой токен — не более 64 ASCII-байт.
+Более строгие настроенные лимиты и единый дедлайн действуют до сохранения кандидата.</p>
+<p>Импорт не обращается к БД, сети или провайдеру и не создаёт строки.
+Глобальный <code>--json</code> возвращает существующий конверт ответа со счётчиками,
+фиксированными допущениями, <code>review_required: true</code> и выбранным путём артефакта.
+Обычный, JSON и <code>--debug</code> вывод ошибок не раскрывает содержимое схемы.
+Рассмотрите сохранённый кандидат и синтетические допущения перед отдельным
+<a href="../../../reference/cli-workflows/#reviewed-datasetspec">запуском <code>generate</code></a>.
+Сохранение не одобряет набор и не подтверждает распределения исходных данных.</p>
+<h2 id="_2">Базы данных<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Команда</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>profile-postgres</td>
+<td>Ограниченный read-only профиль PostgreSQL</td>
+</tr>
+<tr>
+<td>profile-query</td>
+<td>Aggregate-only профиль виртуальной сущности из проверенного PostgreSQL/Trino SELECT</td>
+</tr>
+<tr>
+<td>export-postgres-sql</td>
+<td>Новый PostgreSQL DDL/INSERT script из проверенного контракта</td>
+</tr>
+</tbody>
+</table>
+<p>SQL export создаёт файл. Ни экспорт, ни validate сгенерированного SQL bundle не исполняют SQL в БД. Прямой команды profile-trino нет: используйте Trino MCP или документированный Python API.</p>
+<h2 id="review-first">Review-first агент<a class="headerlink" href="#review-first" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Команда</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>agent-plan</td>
+<td>Создать профиль и spec; остановиться до generation</td>
+</tr>
+<tr>
+<td>agent-review</td>
+<td>Metadata checklist и текущий fingerprint</td>
+</tr>
+<tr>
+<td>agent-advise</td>
+<td>Проверяемое предложение optional provider</td>
+</tr>
+<tr>
+<td>agent-advisor-request</td>
+<td>Локальный AdvisorRequest/Exchange</td>
+</tr>
+<tr>
+<td>agent-advisor-apply</td>
+<td>Проверить и применить proposal, сохранив review gate</td>
+</tr>
+<tr>
+<td>agent-status</td>
+<td>Прочитать фазу и next action</td>
+</tr>
+<tr>
+<td>agent-approve</td>
+<td>Генерация по конкретному одобренному spec</td>
+</tr>
+<tr>
+<td>agent-recover</td>
+<td>Проверить опубликованный checkpoint и завершить metadata без новых строк</td>
+</tr>
+</tbody>
+</table>
+<p>Локальный exchange не следует отправлять провайдеру без provider-safe projection. Review fingerprint не заменяет фактического рассмотрения spec человеком.</p>
+<h2 id="_3">Отдельная трансформация<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<p>Transform-review читает fixed source/policy/mappings и возвращает value-free решения и snapshot_sha256. --trace добавляет ограниченные ordinal events без literals. --decide редактирует уже валидную policy; SAVE не является approval. --edit-actions/--edit-formats требуют --decide.</p>
+<p>Transform-approve — локальный controlling-TTY issuer receipt для eligible preservation. Transform-execute потребляет exact digest и matching receipt, когда сохранение требуется. Agents/MCP receipt не выдают.</p>
+<p>Transform-batch имеет create, review, approve, validate, execute и query-execute. Создание profile не одобряет решения. Configured SQL acquisition захватывает разрешённые результаты один раз; дальнейшие session consumers используют frozen capture без reconnect, с конечными admission/expiry/cleanup budgets.</p>
+<p>Вход review выбирается policy: CSV, ограниченный Parquet либо captured-query envelope, а не SQL-script. Mapping paths относительны policy. Native Parquet transformation имеет более узкий контракт, чем генерация Parquet; произвольные nested/timestamp shapes не обещаются.</p>
+<p>Finite fictional stable campaign завершена с <a href="../../../release-evidence-1.6.0/">записанными ограничениями</a>; она не одобряет пользовательский набор или изменённую activation. Полные options и форматы: <a href="../../../reference/cli/">оригинальный CLI contract — English</a>. Готовый проверенный пример: <a href="../../how-to/transformation/">локальная трансформация</a>.</p>
+<h2 id="aliases">Утилиты и aliases<a class="headerlink" href="#aliases" title="Permanent link">&para;</a></h2>
+<p>Examples показывает рецепты; doctor выполняет локальный smoke; completion печатает сценарий оболочки; audit-verify проверяет HMAC log.</p>
+<p>Profile-csv-folder — alias profile-example; generate-from-csv-folder — alias generate-from-example. Они сохраняют options канонических команд.</p>
+<p>Далее: <a href="../cli-workflows/">workflow</a>, <a href="../cli-automation/">JSON</a>, <a href="../cli-errors/">ошибки</a>.</p>
+<p><a id="import-postgres-ddl-local-unreleased"></a></p>
+<h2 id="import-postgres-ddl">import-postgres-ddl (Локально, ещё не выпущено)<a class="headerlink" href="#import-postgres-ddl" title="Permanent link">&para;</a></h2>
+<p>В локальной рабочей копии и локально собранных неопубликованных артефактах
+<code>1.9.0rc1</code> есть ограниченный импорт PostgreSQL DDL в спецификацию генерации
+для проверки. См. <a href="../../1.9.0rc1-release-status/">статус кандидата</a>.
+В опубликованной stable <code>1.8.2</code> команды
+нет. Разбираются только метаданные: SQL не выполняется, подключения к БД, сети
+и провайдеру нет, строки не генерируются. Нужен локальный обычный UTF-8 файл,
+явные количество строк на таблицу и seed, новый путь <code>.json</code>. Символические
+ссылки, совпадение со входом и перезапись существующих файлов запрещены.</p>
+<p>Из исходников, используя полностью вымышленный пример:</p>
+<pre><code class="language-bash">mkdir -p out/ddl-review
+test-data-agent import-postgres-ddl examples/postgres_ddl/schema.sql \
+  --count 20 --seed 7 --output out/ddl-review/candidate.json
+</code></pre>
+<p>Проверьте типы полей, связи, встроенные правила, синтетические диапазоны и seed
+сохранённого кандидата. После проверки создайте набор, затем независимо
+перезагрузите и проверьте сохранённые данные существующими командами:</p>
+<pre><code class="language-bash">test-data-agent generate out/ddl-review/candidate.json \
+  --seed 7 --format csv --output out/ddl-review/generated
+test-data-agent validate out/ddl-review/candidate.json out/ddl-review/generated \
+  --output out/ddl-review/revalidation.json
+</code></pre>
+<p>Поддерживается явно ограниченное подмножество:</p>
+<table>
+<thead>
+<tr>
+<th>Объявление</th>
+<th>Отображение и ограничения</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CREATE TABLE</code></td>
+<td>Неквалифицированные ASCII-имена без кавычек, приведённые к нижнему регистру; одно или несколько объявлений с завершающей точкой с запятой. Зарезервированные слова не могут быть именами.</td>
+</tr>
+<tr>
+<td><code>SMALLINT</code>, <code>INTEGER</code>/<code>INT</code>, <code>BIGINT</code></td>
+<td>Существующие целочисленные поля с ограниченными синтетическими диапазонами и встроенными правилами.</td>
+</tr>
+<tr>
+<td><code>REAL</code>, <code>DOUBLE PRECISION</code></td>
+<td>Существующий приблизительный FLOAT; генерация округляет до шести десятичных знаков.</td>
+</tr>
+<tr>
+<td><code>DECIMAL(p,s)</code>, <code>NUMERIC(p,s)</code></td>
+<td>Точный DECIMAL, precision 1–38, scale 0–precision и ограниченные десятичные диапазоны. Оба аргумента обязательны.</td>
+</tr>
+<tr>
+<td><code>VARCHAR(n)</code>, <code>TEXT</code></td>
+<td>Обычные синтетические строки; VARCHAR длиной 1–256, TEXT — 1–32. Генерация и проверка требуют непустые строки.</td>
+</tr>
+<tr>
+<td><code>BOOLEAN</code></td>
+<td>Синтетическая доля true — 0.5.</td>
+</tr>
+<tr>
+<td><code>DATE</code>, <code>TIMESTAMP [WITHOUT TIME ZONE]</code></td>
+<td>Синтетические диапазоны от 2020-01-01 до 2025-01-01; часовой пояс не выводится.</td>
+</tr>
+<tr>
+<td><code>NOT NULL</code></td>
+<td>Обязательно для каждого неключевого столбца. PRIMARY KEY подразумевает NOT NULL. Nullable-объявления отклоняются.</td>
+</tr>
+<tr>
+<td><code>PRIMARY KEY</code>, <code>FOREIGN KEY</code>/<code>REFERENCES</code></td>
+<td>Одиночные целочисленные столбцы; типы FK совпадают, цель — объявленный PK. Ссылки на последующие таблицы допустимы; циклы, ссылки на себя и общий столбец PK/FK отклоняются. Проверка seed/count/доменов гарантирует попадание идентификаторов в объявленный целый тип.</td>
+</tr>
+<tr>
+<td><code>UNIQUE</code></td>
+<td>Только избыточное объявление на том же столбце PRIMARY KEY; самостоятельный UNIQUE и составные ключи отклоняются из-за отсутствия эквивалентного ограничения в DatasetSpec.</td>
+</tr>
+<tr>
+<td><code>CHECK</code></td>
+<td>Числовые <code>field &gt;= number</code>, <code>field &lt;= number</code>, <code>field = number</code>, при необходимости соединённые AND внутри одной пары скобок. Модуль не больше 1 000 000; целые границы — целочисленные, DECIMAL соответствует scale, FLOAT имеет максимум шесть значащих дробных знаков. CHECK на ключевых столбцах отклоняется.</td>
+</tr>
+<tr>
+<td><code>CONSTRAINT name</code></td>
+<td>Необязательные имена ограничений проверяются и опускаются; принятые утверждения остаются исполнимыми.</td>
+</tr>
+</tbody>
+</table>
+<p>Диапазоны генерации — синтетические подмножества принятых числовых ограничений,
+обычно 0–1 000 либо ближайший ограниченный интервал, удовлетворяющий CHECK.
+Встроенные правила сохраняют выбранное подмножество; DECIMAL — точную форму.
+Это явно сужает генерируемый домен и не выводит распределение источника.
+Существующие проверки литералов и приватности могут отклонить допустимое в SQL
+имя или границу. В частности, границы ключевого INTEGER/INT сейчас попадают под
+это общее вето; используйте показанный BIGINT либо SMALLINT с подходящими
+seed/count. Импортёр не отменяет это вето. Чувствительность не снимается, <code>numeric_measure</code> не выводится.
+Валидация кандидата использует существующие преобразования скаляров DatasetSpec,
+включая числовой/булев текст, и отклоняет пустые non-nullable строки. Это не
+валидатор экземпляров PostgreSQL. Успешный импорт не гарантирует последующую
+генерацию. DECIMAL-кандидаты сообщают <code>decimal_generation_privacy_may_refuse</code>:
+безопасные границы не доказывают безопасность каждого внутреннего значения.
+Например, <code>DECIMAL(8,4)</code>, семь строк и seed 0 проходят импорт, но могут нарушить
+безусловную post-solve проверку приватности. Отдельная генерация тогда отказывает
+без публикации набора. Проверяйте и исправляйте кандидата существующим процессом
+работы со спецификациями; импортёр не назначает <code>numeric_measure</code> и не ослабляет
+проверку. Изменение спецификации или seed требует новой проверки; правила целых
+диапазонов всё равно отклоняют переполнение ключей.</p>
+<p>Каждая неподдерживаемая конструкция отклоняет весь запрос: комментарии, имена
+в кавычках или со схемой, DEFAULT, SERIAL/identity, строковые литералы,
+самостоятельный UNIQUE/составные ключи, nullable-столбцы, выражения/функции,
+строгие неравенства, OR, каскадные/отложенные ссылки, индексы и другие SQL-команды.
+Ни одно ограничение не теряется молча.</p>
+<p>Лимиты: 64 KiB, 8 192 токена, 16 таблиц, всего 128 столбцов, 63 символа в имени,
+64 символа в числовом токене и 256 сравнений. Фиксированная грамматика допускает
+не более четырёх вложенных уровней скобок и не разбирает произвольные рекурсивные
+выражения. Более строгие унаследованные лимиты байтов/ячеек/столбцов/имён и один
+исходный кооперативный дедлайн действуют до атомарного сохранения.</p>
+<p><code>--json</code> возвращает существующий конверт со счётчиками, фиксированными
+допущениями, <code>review_required: true</code> и выбранным путём артефакта. Обычные, JSON и
+<code>--debug</code> ошибки не раскрывают значения, включая неверные count/seed, неизвестные
+опции и лишние аргументы до начала файлового процесса. Ошибки разбора аргументов
+сообщают <code>invalid PostgreSQL DDL import arguments</code> и команду справки; файловый
+процесс использует фиксированные причины <code>unsupported_constraint</code>,
+<code>unsupported_type</code>, <code>key_domain</code>, <code>safety_conflict</code> без SQL, имён, литералов и
+исходных файловых исключений. Локальный кандидат не добавляет MCP-инструмент,
+Python API в корне пакета, разрешение на набор данных или публикацию релиза.</p>
+              
+</div>
+
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Собрано в <a href="https://www.mkdocs.org/">MkDocs</a> с использованием <a href="https://github.com/readthedocs/sphinx_rtd_theme">темы</a> от <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Версии">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/wa-pis/agent-paranoid-android" class="fa fa-code-fork" style="color: #fcfcfc"> wa-pis/agent-paranoid-android</a>
+        </span>
+    
+    
+    
+  </span>
+</div>
+    <script src="../../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../../..";</script>
+    <script src="../../../js/theme_extra.js"></script>
+    <script src="../../../js/theme.js"></script>
+      <script src="../../../search/main.js"></script>
+      <script src="../../../js/version-select.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

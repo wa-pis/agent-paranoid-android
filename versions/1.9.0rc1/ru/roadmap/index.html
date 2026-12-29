@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc1/ru/roadmap/" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>Дорожная карта - Agent Paranoid Android</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link href="../../css/print-site.css" rel="stylesheet" />
+        <link href="../../css/print-site-readthedocs.css" rel="stylesheet" />
+        <link href="../../stylesheets/handbook.css" rel="stylesheet" />
+        <link href="../../css/version-select.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "\u0414\u043e\u0440\u043e\u0436\u043d\u0430\u044f \u043a\u0430\u0440\u0442\u0430";
+        var mkdocs_page_input_path = "ru/roadmap.md";
+        var mkdocs_page_url = "/agent-paranoid-android/versions/1.9.0rc1/ru/roadmap/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+ 
+
+
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+
+<a href="../" class="icon icon-home">Agent Paranoid Android</a>
+
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Поиск по документации" aria-label="Поиск по документации" title="Введите поисковый запрос" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Навигационное меню">
+<div lang="ru">
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+    
+      
+
+<p class="caption"><span class="caption-text">Начало</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../">Обзор</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../getting-started/installation/">Установка</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../getting-started/first-csv/">Первый набор CSV</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../getting-started/related-tables/">Связанные таблицы</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../getting-started/review-output/">Проверить результат</a></li>
+  
+</ul>
+
+
+<p class="caption"><span class="caption-text">Инструкции</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../how-to/business-rules/">Бизнес-правила</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../how-to/postgresql/">Профилирование PostgreSQL</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../how-to/trino/">Профилирование Trino</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../how-to/transformation/">Трансформация локальных данных</a></li>
+  
+</ul>
+
+
+<p class="caption"><span class="caption-text">Интеграции</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../how-to/mcp/">MCP-клиент</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../ai_integration/">AI-клиент</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../operations/containers/">Контейнеры</a></li>
+  
+</ul>
+
+
+<p class="caption"><span class="caption-text">Справочник</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../reference/">Индекс справочника</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../concepts/choosing-an-approach/">Выбрать подход</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../concepts/profiles-and-specs/">Профили и спецификации</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../concepts/safety-model/">Модель безопасности</a></li>
+  
+</ul>
+
+
+<p class="caption"><span class="caption-text">Помощь</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../operations/troubleshooting/">Диагностика</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../known-issues/">Известные проблемы</a></li>
+  
+</ul>
+
+
+<p class="caption"><span class="caption-text">Документация</span></p>
+<ul class="current">
+  
+  <li class="toctree-l1"><a class="reference internal" href="../downloads/">Скачать</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../versions/">Версии</a></li>
+  
+  <li class="toctree-l1 current"><a class="reference internal current" href="#">Дорожная карта</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#_2">Сейчас</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#2027">Направление развития на 2027 год</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#_3">Последовательность И Критерии Завершения</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#30-2026-12-09-2027-01-08">Ближайшие 30 Дней: 2026-12-09 — 2027-01-08</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#190-development">Подготовка 1.9.0: изменения вошли в development</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#_4">Текущий Кандидат И Решения По Планированию</a>
+    </li>
+        </ul>
+    </li>
+    </ul></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../1.9.0rc1-release-status/">Статус 1.9.0rc1 (не опубликован)</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../release-notes-1.9.0rc1/">Изменения 1.9.0rc1</a></li>
+  
+</ul>
+
+
+<ul>
+  <li class="toctree-l1">
+    <a class="reference internal" href="../history/">История и сопровождение</a>
+  </li>
+</ul>
+
+    
+  
+
+</div>
+
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Мобильная версия навигации">
+<i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+<a href="../">Agent Paranoid Android</a>
+
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../" class="icon icon-home" aria-label="Документация"></a></li>
+          <li class="breadcrumb-item">Русский</li>
+          <li class="breadcrumb-item">Документация</li>
+      <li class="breadcrumb-item active">Дорожная карта</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/wa-pis/agent-paranoid-android/edit/main/docs/ru/roadmap.md">Редактировать в wa-pis/agent-paranoid-android</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+
+
+
+
+<nav class="language-switch" aria-label="Language / Язык">
+  
+    <a href="../../roadmap/" hreflang="en" lang="en">English</a>
+    · <strong lang="ru" aria-current="true">Русский</strong>
+  
+</nav>
+
+<div lang="ru">
+
+<aside class="documentation-identity" aria-label="Documentation version">
+  <strong>Release candidate / not stable</strong> · Package 1.9.0rc1
+  <br>Package source 21e4b9c80f3ee7c5a439bc27222326569c457879
+  <br>Documentation 21e4b9c80f3ee7c5a439bc27222326569c457879
+  <br><a href="../../../../versions/stable/">Stable version selector</a> · <a href="../downloads/">Скачать</a>
+</aside>
+
+
+
+                <h1 id="_1">Дорожная карта<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
+<p><a href="../../roadmap/">English</a> · Русский</p>
+<p>Это направления, а не обещанные даты. <a href="../../1.8.2-release-status/">Стабильная 1.8.2 опубликована — English</a>;
+публичные артефакты проверены; первая контрольная точка документации
+<a href="../../release-evidence-1.8.2/#first-accepted-documentation-checkpoint-c1">C1 (<code>e6269d2</code>) — English</a>
+прошла отдельную публикацию и приёмку. Последующие редакции требуют собственных
+проверок. <a href="../../1.8.2rc2-release-status/">1.8.2rc2</a>
+опубликован; публичные артефакты проверены. В состав входят влитые исправления,
+рефакторинг и вымышленный banking-пример. <a href="../../release-evidence-1.8.2rc2/">Свидетельства — English</a>
+различают приёмку исходников/артефактов и проверку документации после публикации.
+Уже выпущены ограниченная потоковая и
+параллельная генерация, оценка ресурсов, CPython 3.11–3.15, MCP, настраиваемый
+вывод спецификации и общая приватность профилирования. Перед планированием
+новых функций сверяться с <a href="../history/">историей</a> и поддерживаемыми границами.</p>
+<h2 id="_2">Сейчас<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Сохранять <a href="../../release-evidence-1.8.2/#first-accepted-documentation-checkpoint-c1">принятую контрольную точку документации C1 — English</a>
+  для stable 1.8.2 с привязкой к редакции по
+  <a href="../../development/stable-release-1.8.2-plan/">плану продвижения — English</a>.
+  Последующие редакции требуют свежих проверок публикации, сохранения состояния
+  и побайтового соответствия. Опубликованный пакет сохраняет принятый runtime RC2. <a href="../../development/rc2-openspec-archive-review/">Сверка OpenSpec RC2 — English</a>
+  закрывает три подтверждённых изменения; пять предложений с недостающими
+  свидетельствами остаются открытыми.</li>
+<li>
+<p>Использовать готовый трёхтабличный пример/SQLite из
+  <a href="../../development/project-feedback-review/">работ по фидбеку</a>; отслеживать
+  <a href="../../1.8.2rc2-release-status/">приёмку кандидата 1.8.2rc2 — English</a> отдельно от
+  <a href="../../release-evidence-1.8.2/">свидетельств stable 1.8.2 — English</a>. Исторические 100k/1M/10M сохраняют прежние SHA и не подтверждают
+  текущую производительность. Независимые технические ИИ-ревью записаны в PR;
+  человеческий аудит и пилот с внешним участником остаются открытыми.</p>
+</li>
+<li>
+<p>Сопровождать <a href="../../1.8.2-release-status/">стабильную 1.8.2</a>: общую
+  семантику и приватность, точный CSV distinct и opt-in потоковую генерацию.
+  Прежние проверки и бенчмарки сохраняют
+  привязку к своим SHA; <a href="../../release-evidence-1.8.0/">исторические свидетельства 1.8.0 — English</a> записаны отдельно.
+  <a href="../../release-evidence-1.8.1/">Исторические свидетельства приёмки 1.8.1 — English</a> ведутся отдельно.</p>
+</li>
+<li>
+<p>Собрать недостающие исторические сведения: настройки авторизации приложения Trino и происхождение внешних профилей. Числовое профилирование, relational planning/utility, bounded statistics и исправления CLI уже вошли в 1.7.0. Первые проверки описаны в отчёте <a href="../../feedback-acceptance-1.7.0rc1/">1.7.0rc1</a>. Проверки на вымышленных данных не воспроизводят отсутствующие частные входы или прежний 401.</p>
+</li>
+<li>Учитывать границы проверок преобразования. В архиве OpenSpec записаны
+  36 комбинаций форматов на целевом объёме, три проверки отказа и ревью
+  границы доверия. Результаты относятся к проверенным маршрутам и пакету;
+  они не дают разрешения на работу с данными.</li>
+<li>Улучшать инструкции по отзывам пилотов. Версионная документация и четыре формата скачивания уже <a href="../versions/">опубликованы</a>.</li>
+<li>Проводить пилоты разработки и аналитики.</li>
+<li>Исправлять подтверждённые client defects, migration feedback и зависимости.</li>
+<li>Следить за source/output consistency, portable business rules и MCP permissions.</li>
+</ul>
+<h2 id="2027">Направление развития на 2027 год<a class="headerlink" href="#2027" title="Permanent link">&para;</a></h2>
+<p>План проверен 2026-12-09 по свидетельствам релизов, карте публичных контрактов,
+матрице источников/вывода и руководству пилотов. Приоритет — полезные,
+детерминированные тестовые данные для разработчиков, data engineers и
+ИИ-клиентов. Корпоративное применение — цель, а не подтверждённый аудитом
+статус. Локальное детерминированное ядро сохраняет независимость от
+ИИ-провайдеров; ИИ остаётся необязательным советником.</p>
+<p>Присланная стратегия — вход для планирования, а не спецификация функций или
+приёмка релиза. Сроки, версии и показатели ниже предварительные: проект ведёт
+один основной сопровождающий с помощью ИИ; бюджет и доступность внешних
+участников не подтверждены. Полезность пилотов и повторное использование
+важнее звёзд и количества функций.</p>
+<h3 id="_3">Последовательность И Критерии Завершения<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Период</th>
+<th>Предлагаемая линия</th>
+<th>Результат и необходимые свидетельства</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Декабрь 2026 — март 2027</td>
+<td>1.8.x</td>
+<td>Раздельно завершить приёмку кандидата и stable, разобрать активные OpenSpec, исправить подтверждённые клиентские дефекты. Стабильный релиз требует отсутствия известных блокирующих дефектов и подтверждённых неисправленных критических уязвимостей в поддерживаемых маршрутах.</td>
+</tr>
+<tr>
+<td>Январь — июнь 2027</td>
+<td>1.9.x</td>
+<td>Проверить onboarding и спрос на schema-only импорт в пилотах. Цель: первый полезный валидный набор менее чем за 15 минут на стандартном вымышленном сценарии; фиксировать время, помощь и версию клиента.</td>
+</tr>
+<tr>
+<td>Апрель — сентябрь 2027</td>
+<td>1.10.x</td>
+<td>Измерить связанные таблицы/бизнес-правила и ошибку прогноза ресурсов на текущих исходниках до расширения поддерживаемых лимитов.</td>
+</tr>
+<tr>
+<td>Июль — декабрь 2027</td>
+<td>1.x или кандидат 2.0</td>
+<td>Независимый человеческий аудит и проверка совместимости. 2.0 нужен только для необходимых несовместимых публичных изменений с миграцией; календарь и корпоративное позиционирование не являются основанием.</td>
+</tr>
+</tbody>
+</table>
+<p>Периоды пересекаются: сопровождение продолжается. Каждый релиз требует своего
+OpenSpec, исполняемых проверок, независимого ревью точных исходников и приёмки
+артефактов. Roadmap не расширяет доступ к источникам и не активирует новые
+преобразования.</p>
+<h3 id="30-2026-12-09-2027-01-08">Ближайшие 30 Дней: 2026-12-09 — 2027-01-08<a class="headerlink" href="#30-2026-12-09-2027-01-08" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>P0 — релизные свидетельства:</strong> сохранять <a href="../../release-evidence-1.8.2rc2/">проверенную приёмку кандидата
+  1.8.2rc2 и документации — English</a> отдельно от
+  <a href="../../release-evidence-1.8.2/">приёмки пакета stable 1.8.2 — English</a> и его
+  <a href="../../release-evidence-1.8.2/#first-accepted-documentation-checkpoint-c1">первой принятой контрольной точки документации C1 — English</a>.
+  Каждую последующую редакцию документации связывать с её собственными проверками. Сохранять
+  <a href="../../release-evidence-1.8.2rc1/">проверенные свидетельства 1.8.2rc1</a> с привязкой
+  к прежнему артефакту; рекомендовать опубликованную стабильную 1.8.2.</li>
+<li><strong>P0 — сверка работ:</strong> инвентаризировать верхнеуровневые активные OpenSpec,
+  отделив выпущенное, но не архивированное, недостающие свидетельства и новые
+  предложения. Архивировать только после сверки baseline/spec. В реестре долга
+  записывать влияние, владельца, свидетельства и условие пересмотра; проверить
+  циклы модулей, границы Python API, дублирование адаптеров и измеренные узкие места.
+  Использовать <a href="../reference/stability/">карту стабильности</a>,
+  <a href="../../reference/application-boundaries/">границы приложения — English</a> и
+  <a href="../../operations/repository-footprint/">диагностику Git-репозитория — English</a>.</li>
+<li><strong>P1 — полезность пилотов:</strong> использовать готовый трёхтабличный пример/SQLite,
+  установку в чистом окружении и <a href="../../getting-started/product-validation-pilot/#pilot-scorecard">scorecard — English</a>.
+  Привлечь внешних участников, фиксировать неудачные попытки и необходимую
+  помощь. Запуск сопровождающим не считается внешним пилотом. Сначала исправлять
+  повторяющиеся пользовательские затруднения.</li>
+<li><strong>P1 — сначала один сценарий:</strong> предложить ограниченный вымышленный banking
+  со счетами, транзакциями и проверкой остатков. Нужны проверенный DatasetSpec,
+  структурированные правила, ожидаемая валидация и запуск с seed. E-commerce,
+  warehouse/SCD2, telecom и ERP добавлять по полезности для реальных пилотов.</li>
+<li><strong>P1 — новые измерения:</strong> сохранить привязанные к исходникам измерения
+  связанных таблиц ниже; перед большими нагрузками проверить ресурсы и диск.
+  Сохранять ошибки и отказы по бюджету; прежние 100k/1M/10M не считать текущей
+  производительностью. Использовать <a href="../../operations/performance/">реестр измерений — English</a>.</li>
+<li><strong>P2 — удобство работы только со схемой:</strong> ограниченная <a href="../reference/cli/#json-schema">CLI-команда импорта JSON Schema</a>
+  слита в development main через <a href="https://github.com/wa-pis/agent-paranoid-android/pull/815">PR #815</a>
+  и отсутствует в опубликованной стабильной 1.8.2. SQL DDL остаётся отдельным
+  предложением локального metadata-only импорта: до реализации описать диалекты,
+  неподдерживаемые конструкции, лимиты и преобразование в DatasetSpec, без
+  выполнения SQL и подключения к источнику. SQL query-файлы и SQL-экспорт
+  не являются DDL-импортерами.</li>
+<li><strong>P2 — объяснить и проверить:</strong> подготовить практическую статью/демо и собрать
+  отзывы до публикации и заявок в каталоги. Уточнять README по измеренным
+  результатам, без неподтверждённых корпоративных или privacy-гарантий.</li>
+</ul>
+<p>Первый срез P0: <a href="../../development/roadmap-2027-triage/">датированная инвентаризация OpenSpec и дальнейшая сверка долга — English</a>. Отчёт не архивирует изменения и не закрывает внешние пробелы в свидетельствах.</p>
+<p>Продолжение P0 от 2026-12-27: <a href="../../development/json-schema-import-baseline-review/">сверка baseline JSON Schema — English</a>
+переносит четыре требования и 16 сценариев, вошедших в development main
+через PR #815. <a href="https://github.com/wa-pis/agent-paranoid-android/blob/main/openspec/changes/archive/2026-12-27-import-json-schema-metadata/disposition.md">Отдельное решение об архивации — English</a>
+сохраняет исторические контрольные точки. Приёмка продуктового релиза остаётся
+отдельной; опубликованная стабильная 1.8.2 не содержит эту команду.</p>
+<p>Первый сценарий P1 реализован: <a href="https://github.com/wa-pis/agent-paranoid-android/tree/main/examples/banking">вымышленный banking</a> с фиксированным seed, точными DECIMAL-проводками и независимой проверкой сохранённых остатков. Это пример в репозитории, не свидетельство внешнего пилота.</p>
+<p>Продолжение P1 от 2026-12-27: <a href="../../operations/performance/#2027-roadmap-current-relational-measurement">измерение связанных таблиц — English</a>
+на исходниках <code>6ec9ddbf60aa9d226203f81d4cf243665301e787</code> прошло по два повтора
+на 1 000 и 10 000 строк на таблицу, с проверкой ресурсов, связей и правил на
+сохранённых данных. <a href="../../operations/performance/#retrospective-storage-estimate-check">Ретроспективное сравнение прогноза объёма — English</a>
+с низкой уверенностью показало завышение размера всего bundle на 71,35% и
+51,07% соответственно; оба фактических размера попали внутрь суммарных диапазонов.
+Это один вымышленный сценарий на указанных исходниках, не измерение merge #815
+или релизного артефакта. Ошибка прогноза только CSV, ошибки прогноза времени,
+RSS/scratch, большие нагрузки и внешние пилоты остаются открытыми.</p>
+<h3 id="190-development">Подготовка 1.9.0: изменения вошли в development<a class="headerlink" href="#190-development" title="Permanent link">&para;</a></h3>
+<p><a href="../../development/1.9.0-preparation/">Прежний сводный отчёт — English</a> сохраняет
+исходный исторический срез до слияний. <a href="../../development/1.9.0-baseline-reconciliation/">Текущая сверка — English</a>
+фиксирует доставку всех семи PR #819–#823, #825 и #826 в main
+<code>53bc9ecb947e02f300dc5ed73b0a6a16903c5020</code>: память валидатора, точные деньги и
+onboarding, ресурсные измерения, seed-aware прогноз, ограниченный PostgreSQL
+DDL, отчёт о готовности и разделение scalar/column в Parquet. #819 и #825 слиты
+обычным merge; остальные пять вошли через сохранённую историю #825.</p>
+<p>Независимое техническое ревью агента не выявило блокирующих замечаний.
+Все пять workflow main успешны; локальный release gate зафиксировал 8 037
+тестов, 34 условных пропуска и покрытие 92,99%. Новые проверки wheel/sdist с
+base и optional Parquet подтвердили все 184 Python-файла runtime. Это внутренние
+артефакты development 1.8.2 с привязкой к исходникам, не приёмка или публикация
+пакета 1.9.0rc1.</p>
+<p>Обычная архивация полностью сверяет требования onboarding, DDL и прогноза после
+проверенной доставки; исходные байты предложений и свидетельств, включая прежние
+незакрытые задачи, сохранены. Обновлённый inventory оставляет открытыми пять
+изменений с внешними свидетельствами, человеческим аудитом и пилотом. Прежние
+ресурсные и Parquet-измерения сохраняют свои SHA и погрешность: новые ускорение,
+глобальное сокращение сложности или модели времени/RSS/scratch не заявляются.
+Рекомендуется stable 1.8.2. Следующему кандидату нужны отдельные проверки финальных
+исходников, версии и установленных артефактов; эта сверка не разрешает публикацию.</p>
+<h3 id="_4">Текущий Кандидат И Решения По Планированию<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
+<p><a href="../../development/1.9.0rc1-readiness/">Отчёт неопубликованного 1.9.0rc1 — English</a>
+добавляет исправленный gate <code>5939563</code> development-1.8.2 и последовательные
+измерения <code>53bc9ec</code>/<code>f86e12b</code>, сохраняя исторические срезы выше. Позднее #824
+слит внешним действием в main <code>36189ab4b3a432ac54a7676932ea782accdd7154</code>;
+основа измерений остаётся закреплённой. Ревью, gates и установленные артефакты
+итогового кандидата требуют receipt точных исходников, описанной в
+<a href="../1.9.0rc1-release-status/">статусе кандидата</a>. Позднее #835 был слит внешним
+действием в main <code>99f7812fde7619ee7316e9a6eb6ecbf495fbc83d</code>; его рефакторинг
+тестов и документ планирования включены перед итоговой проверкой кандидата.</p>
+<p>Для неслитого <a href="https://github.com/wa-pis/agent-paranoid-android/pull/756">планирования #756</a>
+сохраняются следующие решения. Исходное предложение и прежние даты остаются
+историческими свидетельствами, а не текущими обязательствами поставки.</p>
+<table>
+<thead>
+<tr>
+<th>Пункт плана</th>
+<th>Текущее решение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P0 DDL, первый запуск и реляционные проверки</td>
+<td>Доставлены только в проверенном ограниченном development main и записанных нагрузках; это не приёмка итоговых RC-артефактов и не пилот с участниками.</td>
+</tr>
+<tr>
+<td>Сверка baseline/архива и P1 inventory guard</td>
+<td>#827 и #828 подготовлены к отдельной приёмке; guard должен сохранять пять задач с внешними свидетельствами.</td>
+</tr>
+<tr>
+<td>Ограниченное увеличение нагрузки</td>
+<td>Сохранить 100K → 1M суммарных строк в 5–10 таблицах как будущую работу с gates; до измерений определить связи, размеры сущностей, правила, формат и допуск ресурсов. Это не поддерживаемый объём и не готовое свидетельство.</td>
+</tr>
+<tr>
+<td>Предлагаемые метрики пилота</td>
+<td>Первое успешное демо за 3 минуты, полезный валидный сценарий за 15 минут, успешная целевая ETL-загрузка не менее чем в 80% пилотов и повторное использование через 30 дней не менее чем в 50% остаются <strong>непринятыми гипотезами</strong>, требующими реального пилота с участниками. Фиксировать знаменатели, условия замера и помощь; вымышленные автоматические проверки их не принимают.</td>
+</tr>
+<tr>
+<td>Отдельная интеграция и окно версии 1.11.x</td>
+<td>Версию и окно интеграции выбирают владелец и актуальное планирование. Предложенный срез 14 декабря 2026 года и его 30-дневные даты устарели как текущие обязательства графика.</td>
+</tr>
+</tbody>
+</table>
+<p>На этом срезе #756 не закрывать. Предлагать закрытие только после приёмки</p>
+<h1 id="827828-roadmap">827/#828 и сохранения этих решений в актуальной roadmap.<a class="headerlink" href="#827828-roadmap" title="Permanent link">&para;</a></h1>
+<h3 id="backlog">Функциональный И Масштабный Backlog<a class="headerlink" href="#backlog" title="Permanent link">&para;</a></h3>
+<p>Development main содержит локальный metadata-only импорт JSON Schema 2020-12
+для плоского объекта с обязательными, не допускающими null полями boolean,
+ограниченными integer и обычными строками с ограничением длины. Команда сохраняет
+кандидат DatasetSpec; генерация остаётся отдельным шагом. Применяются обычные
+преобразования скалярных типов DatasetSpec, а не строгая проверка экземпляра
+исходной JSON Schema; сводки с boolean/integer содержат
+<code>datasetspec_scalar_coercion</code>. <a href="../reference/cli/#json-schema">Контракт CLI</a>
+и <a href="https://github.com/wa-pis/agent-paranoid-android/blob/main/openspec/specs/json-schema-import/spec.md">каноническая capability OpenSpec — English</a>
+описывают отказы и лимиты. <a href="../../development/json-schema-import-baseline-review/">Сверка baseline — English</a>
+и <a href="https://github.com/wa-pis/agent-paranoid-android/blob/main/openspec/changes/archive/2026-12-27-import-json-schema-metadata/disposition.md">решение об архивации — English</a>
+закрывают baseline/архив для merged development; приёмка продуктового релиза
+остаётся отдельной. Стабильная 1.8.2 не содержит эту команду; расширение поддержки
+JSON Schema требует отдельного решения.</p>
+<p>Более широкий SQL DDL остаётся будущей задачей сверх проверенного ограниченного
+локального импортера в development main; ORM-модели и dbt schema.yml — после
+подтверждения спроса. OpenAPI, registry/diff и Plugin SDK
+требуют конкретных интеграционных задач. REST, Web UI и удалённая/распределённая
+генерация отложены до подтверждения спроса, оправдывающего поверхность атаки и
+сопровождение. CLI/Python/MCP сохраняют общие безопасность, генерацию и валидацию.</p>
+<p>Матрица исследовательских целей, <strong>не поддерживаемые объёмы и не результаты</strong>.
+Строки означают суммарное число сгенерированных строк набора. В каждом предложении
+отдельно указывать размеры сущностей, связи, правила и формат вывода.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Всего строк</th>
+<th style="text-align: right;">Полей в строке</th>
+<th style="text-align: right;">Таблиц</th>
+<th>Статус</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">10 000</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">1</td>
+<td>Кандидат smoke-нагрузки</td>
+</tr>
+<tr>
+<td style="text-align: right;">100 000</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">5</td>
+<td>Предлагаемая связанная нагрузка</td>
+</tr>
+<tr>
+<td style="text-align: right;">1 000 000</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">10</td>
+<td>Предлагаемый ограниченный scale-тест</td>
+</tr>
+<tr>
+<td style="text-align: right;">10 000 000</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">20</td>
+<td>Исследование; сначала оценка ресурсов</td>
+</tr>
+<tr>
+<td style="text-align: right;">100 000 000</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">50</td>
+<td>Только исследовательская цель, не условие релиза</td>
+</tr>
+</tbody>
+</table>
+<p>Фиксировать оборудование, SHA/артефакты, seed/workers, время profile/generate/
+validate, метод измерения process-tree RSS, output/scratch и ошибку прогноза.
+Где доступны — применять жёсткие лимиты; sampled RSS описывать с ограничениями.
+Неподдерживаемую или недоступную по ресурсам задачу отклонять, не повышая молча
+runtime-бюджеты. Циклы, общие/составные PK/FK, глобальные потоковые правила,
+Parquet и масштабирование Windows требуют отдельных ограниченных контрактов,
+проверок детерминизма, ресурсов и целостности. Distributed — низкий приоритет.</p>
+<h3 id="_5">Надёжность, Усилия И Показатели<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
+<p>Поддерживать threat model и регрессии SQL/allowlist, файловой системы,
+MCP/инъекций через метаданные, утечек, парсеров и исчерпания ресурсов.
+Человеческий аудит планировать после выбора ревьюера и бюджета; ИИ-ревью и CI
+его не заменяют. False-positive/false-negative PII измерять на разрешённых
+вымышленных корпусах с явной разметкой и границами применимости. Формальная
+приватность, реидентификация и differential privacy — отдельное исследование.</p>
+<p>Предварительное распределение: надёжность/безопасность 25%, пилоты/сценарии 25%,
+производительность 20%, новые функции 15%, материалы/сообщество 15%.
+Пересматривать по затратам сопровождения и пилотам; это не штатное расписание
+и не обязательство финансирования.</p>
+<p>Предлагаемые цели 2027: 5–10 внешних пилотов, три регулярно использующие команды,
+пять проверенных вымышленных сценариев, один человеческий аудит и релизное
+покрытие не менее 90%. Исходное внедрение и число сценариев не установлены;
+перед заявлениями о прогрессе создать датированный реестр свидетельств.
+100 звёзд/10 forks — вторичная коммуникационная цель, не релизный gate и не
+доказательство внедрения.</p>
+<h2 id="_6">Далее<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
+<ul>
+<li>
+<p>Поддерживать матрицу настраиваемого вывода при изменении источников, форматов
+  и интерфейсов. OpenSpec <code>configurable-inference-heuristics</code> фиксирует покрытие
+  эквивалентных безопасных профилей для Python, CLI и MCP.</p>
+</li>
+<li>
+<p>Сохранить GitHub Pages основным хостингом документации с версиями mike,
+  двумя языками, поиском и четырьмя проверенными форматами скачивания. Владелец
+  отменил перенос в Cloudflare 2026-11-01: он публиковал тот же MkDocs и не добавлял
+  управляемые возможности документации. Издатели Cloudflare и PR-превью отключены;
+  результаты эксперимента сохранены в <a href="../../development/cloudflare-pages/">журнале</a>.
+  RTD заменён этим решением; владелец отключает сборки проекта вручную.
+  Возврат на GitHub Pages проверен сборкой 41336088977, включая публичные файлы
+  и сохранение версий. Отменённые предложения архивированы без принятия их требований.</p>
+</li>
+<li>Оценить расширение генерации связанных таблиц. Циклы, общие PK/FK и
+  глобальные правила не входят в выпущенный режим; для них нужен отдельный
+  OpenSpec с планом проверок и лимитами.</li>
+<li>Упростить CSV/DB workflow по итогам пилотов.</li>
+<li>Публиковать runnable examples и короткие кейсы с синтетическими входами.</li>
+<li>Улучшать повторно затрудняющую пользователей диагностику.</li>
+</ul>
+<h2 id="_7">Позднее<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
+<p>Преобразование исходных EAV-строк (pivot/unpivot) отложено. Условные формулы
+и синтетическая EAV-модель вошли в 1.7.0 (впервые в rc1); для преобразования существующих
+строк нужен отдельный проект с правилами изменения количества строк,
+дубликатов, null, типов и происхождения данных, а также явное разрешение
+на доступ к источнику. Синтетическая генерация и преобразование один-к-одному
+такого разрешения не дают.</p>
+<p>Распознавание месячных категорий дат и настраиваемый предел локальных категорий
+отложены и не реализованы. Действующий предел сохранения — 20 нечувствительных
+значений длиной до 64 символов с обязательной проверкой содержимого.</p>
+<p>Новые интеграции — только после подтверждённого спроса. Reporting/validation adapters — для конкретных задач; публичные контракты развиваются по compatibility/deprecation policy.</p>
+<p>Конечная fictional transformation/session campaign для stable завершена с <a href="../../release-evidence-1.6.0/">ограниченным покрытием</a>. Это не разрешение на набор данных и не подтверждение оставшихся нагрузочных или иных непроверенных сценариев. Изменённая public activation по-прежнему требует specifications, executable evidence и независимого exact-source safety review.</p>
+<p>Подготовка 1.9, ещё не выпущено: ограниченный локальный
+<a href="../reference/cli/#import-postgres-ddl-local-unreleased">импорт PostgreSQL DDL</a>
+сохраняет кандидаты DatasetSpec из явного подмножества CREATE TABLE, включая
+точный DECIMAL и объявленные целочисленные PK/FK. Самостоятельный UNIQUE,
+составные ключи и nullable-столбцы отклоняются, а не теряются молча. SQL не
+выполняется, БД и провайдер не нужны. Независимое ревью точного SHA, полный CI,
+сверка baseline и приёмка релиза остаются отдельными этапами; реализация не
+является внешним пилотом или опубликованным релизом.</p>
+              
+</div>
+
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Навигация по странице">
+        <a href="../versions/" class="btn btn-neutral float-left" title="Версии"><span class="icon icon-circle-arrow-left"></span> Назад</a>
+        <a href="../1.9.0rc1-release-status/" class="btn btn-neutral float-right" title="Статус 1.9.0rc1 (не опубликован)">Вперед <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Собрано в <a href="https://www.mkdocs.org/">MkDocs</a> с использованием <a href="https://github.com/readthedocs/sphinx_rtd_theme">темы</a> от <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Версии">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/wa-pis/agent-paranoid-android" class="fa fa-code-fork" style="color: #fcfcfc"> wa-pis/agent-paranoid-android</a>
+        </span>
+    
+    
+      <span><a href="../versions/" style="color: #fcfcfc">&laquo; Назад</a></span>
+    
+    
+      <span><a href="../1.9.0rc1-release-status/" style="color: #fcfcfc">Вперед &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../search/main.js"></script>
+      <script src="../../js/version-select.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

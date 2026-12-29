@@ -1,0 +1,199 @@
+{
+  "schema_version": 1,
+  "review_type": "independent accumulated-local-diff IO runtime and architecture review",
+  "base_commit": "31ed9b3595c7da1f8255b05acfc225af82bbdc38",
+  "candidate_branch": "codex/final-accumulated-review-20261216",
+  "candidate": "/Users/agrudin/.codex/worktrees/final-accumulated-review-20261216/agent-paranoid-android",
+  "status": "no actionable findings in assigned scope",
+  "files": [
+    {
+      "path": "src/test_data_agent/io/capacity.py",
+      "scope": "full runtime/test file review",
+      "bytes": 3096,
+      "sha256": "83a5d690b1e699d2fe64580d57ed42121e218abdfccfee7e6cd819ae2d4599f1",
+      "base_sha256": "4dabd2c9cf80d36cd9694862cd902f6303e3611300f3ac5aed6cc4cee86b96fa"
+    },
+    {
+      "path": "src/test_data_agent/io/capacity_calibration.py",
+      "scope": "full runtime/test file review",
+      "bytes": 12944,
+      "sha256": "8bf8a3daa9d4edc0b923087534f17ef080408327dc4a733ed716cf5e66d596ff",
+      "base_sha256": null
+    },
+    {
+      "path": "src/test_data_agent/io/scalable.py",
+      "scope": "full runtime/test file review",
+      "bytes": 10629,
+      "sha256": "6205fe1b1e624324b3d4ef0d020b2200f04184226a8b9a962c6c86834639f925",
+      "base_sha256": "bb3ab17b7d02e15e650f0551bcb317b857025d5a010eb3b7bcd1da2eb3766d90"
+    },
+    {
+      "path": "src/test_data_agent/io/scalable_writer.py",
+      "scope": "full runtime/test file review",
+      "bytes": 7787,
+      "sha256": "920f8922ace657764f75d12fced392cedb2fba83b4e26236cf160e24d78b34d6",
+      "base_sha256": null
+    },
+    {
+      "path": "tests/test_capacity_calibration.py",
+      "scope": "full runtime/test file review",
+      "bytes": 13854,
+      "sha256": "9b067b9ed1f27132c55ed1ea8acda45a80dd19df1eacfcec3ea04590e58f8b7d",
+      "base_sha256": null
+    },
+    {
+      "path": "tests/test_scalable_writer.py",
+      "scope": "full runtime/test file review",
+      "bytes": 15109,
+      "sha256": "6e3c2215883106fbb7b6e0eb549c4e884fc2086235387709100510ecf6437253",
+      "base_sha256": null
+    },
+    {
+      "path": "tests/test_application_architecture.py",
+      "scope": "full runtime/test file review",
+      "bytes": 11996,
+      "sha256": "bd934cba34253b9d9660c00f9ef49bc2b13198c6950502179327b53c34befd1e",
+      "base_sha256": "a683f8608dfd3e13276ed7faf2b03cac863eb410be5771ddd4a97d839d627790"
+    },
+    {
+      "path": "docs/implementation_map.md",
+      "scope": "changed ownership/specification contract review",
+      "bytes": 28982,
+      "sha256": "ea8b23b6b4d8e75daaf4a8b92b49875141794e211c8a44fd87308174748d1353",
+      "base_sha256": "b903d7a7202712b3f270c160886216a9918bf41cc7024b7e7c336ffc6d429729"
+    },
+    {
+      "path": "docs/reference/application-boundaries.md",
+      "scope": "changed ownership/specification contract review",
+      "bytes": 29869,
+      "sha256": "9518c13a29cc1ec214cad641d849c9601ad0031babd6f9a0cd6fb63e5d7606d7",
+      "base_sha256": "45e954a5069c850945c1147f51e9bfeb8b413c11cd96171cad3c7b65cfd3e77f"
+    },
+    {
+      "path": "openspec/changes/extract-capacity-calibration/proposal.md",
+      "scope": "changed ownership/specification contract review",
+      "bytes": 1902,
+      "sha256": "e6a223021292ea10672627546c6a8be57fd30364ea0d8bcc5bade7ffcc8e9d7b",
+      "base_sha256": null
+    },
+    {
+      "path": "openspec/changes/extract-capacity-calibration/design.md",
+      "scope": "changed ownership/specification contract review",
+      "bytes": 2771,
+      "sha256": "e9a1d4c834474012f3dc638e9619ed42b813a48ff31208b2f9182543d0c16be4",
+      "base_sha256": null
+    },
+    {
+      "path": "openspec/changes/extract-capacity-calibration/tasks.md",
+      "scope": "changed ownership/specification contract review",
+      "bytes": 735,
+      "sha256": "41ad0aaac0ec7263621f38619576c7f9733a4ca58c9f0d391fa481ce8ad8a34d",
+      "base_sha256": null
+    },
+    {
+      "path": "openspec/changes/extract-capacity-calibration/specs/public-contracts/spec.md",
+      "scope": "changed ownership/specification contract review",
+      "bytes": 2901,
+      "sha256": "8445e104e2f7ae853935fad9fd264809ad502a93e1c6799ff12d3e5072674376",
+      "base_sha256": null
+    },
+    {
+      "path": "openspec/changes/extract-scalable-entity-writer/proposal.md",
+      "scope": "changed ownership/specification contract review",
+      "bytes": 2002,
+      "sha256": "a208a7fdb082884a751f5f9e59734973d520bc1ea9de2f6bc618f118bdd433e5",
+      "base_sha256": null
+    },
+    {
+      "path": "openspec/changes/extract-scalable-entity-writer/design.md",
+      "scope": "changed ownership/specification contract review",
+      "bytes": 2508,
+      "sha256": "8323bd7cbfd3b893d4315f740ab9476258c46bc4b5b871c67ba9752dc9c6479c",
+      "base_sha256": null
+    },
+    {
+      "path": "openspec/changes/extract-scalable-entity-writer/tasks.md",
+      "scope": "changed ownership/specification contract review",
+      "bytes": 699,
+      "sha256": "2c0fd76b4a1f3a7303e3ffb6622c6dffe9020fa78387cdfb2dccf31eada229ba",
+      "base_sha256": null
+    },
+    {
+      "path": "openspec/changes/extract-scalable-entity-writer/specs/public-contracts/spec.md",
+      "scope": "changed ownership/specification contract review",
+      "bytes": 2549,
+      "sha256": "99810aca9bbd63c867323f78b5bc9480976c3ad462fd6bb06b277762b8ab1d18",
+      "base_sha256": null
+    },
+    {
+      "path": "AGENTS.md",
+      "scope": "policy and integration context",
+      "bytes": 11807,
+      "sha256": "1fb339603aedb97769dcbb46d939e7edcabb5c18e3cb067a6e23710d33c92aa8",
+      "base_sha256": "1fb339603aedb97769dcbb46d939e7edcabb5c18e3cb067a6e23710d33c92aa8"
+    },
+    {
+      "path": "docs/agent-guides/generation-and-rules.md",
+      "scope": "policy and integration context",
+      "bytes": 16841,
+      "sha256": "4d9efddb33853ceb081f229adbf90356c30ef14b811b86f14e61365b52a5b404",
+      "base_sha256": "93f94efea4e330e1c0e7be8e34afd71c861e29d115ad2a767c11dad25e124956"
+    },
+    {
+      "path": "docs/adr/0003-layered-typed-core.md",
+      "scope": "policy and integration context",
+      "bytes": 2017,
+      "sha256": "3b71da7b8dd8b16d5fe4b17bf19562e524a7062500b392451b2c2b2a1b643b5f",
+      "base_sha256": "3b71da7b8dd8b16d5fe4b17bf19562e524a7062500b392451b2c2b2a1b643b5f"
+    },
+    {
+      "path": "docs/adr/0005-determinism-provenance.md",
+      "scope": "policy and integration context",
+      "bytes": 2175,
+      "sha256": "b64b697d0623774f0ecd960455aebc1da93b408beecc7b19e7fd3b22f3fbe7ed",
+      "base_sha256": "b64b697d0623774f0ecd960455aebc1da93b408beecc7b19e7fd3b22f3fbe7ed"
+    },
+    {
+      "path": "docs/adr/0014-filesystem-publication.md",
+      "scope": "policy and integration context",
+      "bytes": 2224,
+      "sha256": "d3d048674ccc80b8582f8f7aa306dca88453705e1df4d59133f2c67e63b5b896",
+      "base_sha256": "d3d048674ccc80b8582f8f7aa306dca88453705e1df4d59133f2c67e63b5b896"
+    },
+    {
+      "path": "docs/adr/0015-resource-limits.md",
+      "scope": "policy and integration context",
+      "bytes": 2643,
+      "sha256": "8fcbf062ec1d73b6c3af044902c62112f9a47c16d9fb0915e42e9d2bf7b79eab",
+      "base_sha256": "8fcbf062ec1d73b6c3af044902c62112f9a47c16d9fb0915e42e9d2bf7b79eab"
+    },
+    {
+      "path": "src/test_data_agent/generation/scalable.py",
+      "scope": "policy and integration context",
+      "bytes": 7545,
+      "sha256": "dba3a9f92c101c3645c97560539f66a180e524992d6797f45c6555620c5c307d",
+      "base_sha256": "dba3a9f92c101c3645c97560539f66a180e524992d6797f45c6555620c5c307d"
+    },
+    {
+      "path": "tests/test_dataset_capacity.py",
+      "scope": "policy and integration context",
+      "bytes": 21427,
+      "sha256": "90177e6ca7b88a705ac857eb63cb6dbb58b7477712e9631bb18da6a004103757",
+      "base_sha256": "90177e6ca7b88a705ac857eb63cb6dbb58b7477712e9631bb18da6a004103757"
+    },
+    {
+      "path": "tests/test_scalable_relational.py",
+      "scope": "policy and integration context",
+      "bytes": 13740,
+      "sha256": "7bd9c3b7310e4fe86f72408b31ba0cae441fd451b421d6993821788575e3698d",
+      "base_sha256": "7bd9c3b7310e4fe86f72408b31ba0cae441fd451b421d6993821788575e3698d"
+    },
+    {
+      "path": "tests/test_scalable_publication.py",
+      "scope": "policy and integration context",
+      "bytes": 5981,
+      "sha256": "32feb19998090925b0dce0f72c1abb4ebe4112ab8b96c7c1a7c06fdc13028461",
+      "base_sha256": "32feb19998090925b0dce0f72c1abb4ebe4112ab8b96c7c1a7c06fdc13028461"
+    }
+  ]
+}
