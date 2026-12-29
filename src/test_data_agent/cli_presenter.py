@@ -16,6 +16,7 @@ from test_data_agent.agent import (
     AgentGenerationSummary,
     AgentPlanSummary,
     AgentRecoverySummary,
+    AgentRelationshipSummary,
     AgentResult,
     AgentReviewReport,
     AgentReviewState,
@@ -339,6 +340,27 @@ def write_agent_status_summary(
     )
 
 
+def _write_agent_relationships(relationships: list[AgentRelationshipSummary]) -> None:
+    """Render the shared ordered, escaped relationship section on stderr."""
+    if not relationships:
+        return
+    print("Relationships:", file=sys.stderr)
+    for relationship in relationships:
+        child = (
+            f"{display_untrusted_name(relationship.child_entity)}."
+            f"{display_untrusted_name(relationship.child_field)}"
+        )
+        parent = (
+            f"{display_untrusted_name(relationship.parent_entity)}."
+            f"{display_untrusted_name(relationship.parent_field)}"
+        )
+        print(
+            f"  {child} -> {parent} | {relationship.relationship_type.value} | "
+            f"confidence: {relationship.confidence:.2f}",
+            file=sys.stderr,
+        )
+
+
 def write_agent_review_report(report: AgentReviewReport) -> None:
     """Write a bounded metadata-only DatasetSpec review."""
     workspace_text = display_untrusted_name(str(report.workspace), limit=240)
@@ -428,23 +450,7 @@ def write_agent_review_report(report: AgentReviewReport) -> None:
                 f"    +{omitted} more fields; inspect dataset_spec.yaml",
                 file=sys.stderr,
             )
-    if report.relationships:
-        print("Relationships:", file=sys.stderr)
-        for relationship in report.relationships:
-            child = (
-                f"{display_untrusted_name(relationship.child_entity)}."
-                f"{display_untrusted_name(relationship.child_field)}"
-            )
-            parent = (
-                f"{display_untrusted_name(relationship.parent_entity)}."
-                f"{display_untrusted_name(relationship.parent_field)}"
-            )
-            print(
-                f"  {child} -> {parent} | "
-                f"{relationship.relationship_type.value} | "
-                f"confidence: {relationship.confidence:.2f}",
-                file=sys.stderr,
-            )
+    _write_agent_relationships(report.relationships)
     print(f"Constraints: {report.constraint_count}", file=sys.stderr)
     for assumption in report.assumptions:
         print(f"Assumption: {display_untrusted_text(assumption)}", file=sys.stderr)
@@ -503,22 +509,7 @@ def write_agent_plan_review(
         f"Sensitive fields: {format_review_items(sensitive) if sensitive else 'none detected'}",
         file=sys.stderr,
     )
-    if summary.relationships:
-        print("Relationships:", file=sys.stderr)
-        for relationship in summary.relationships:
-            child = (
-                f"{display_untrusted_name(relationship.child_entity)}."
-                f"{display_untrusted_name(relationship.child_field)}"
-            )
-            parent = (
-                f"{display_untrusted_name(relationship.parent_entity)}."
-                f"{display_untrusted_name(relationship.parent_field)}"
-            )
-            print(
-                f"  {child} -> {parent} | {relationship.relationship_type.value} | "
-                f"confidence: {relationship.confidence:.2f}",
-                file=sys.stderr,
-            )
+    _write_agent_relationships(summary.relationships)
     for assumption in summary.assumptions:
         print(f"Assumption: {display_untrusted_text(assumption)}", file=sys.stderr)
     for warning in summary.warnings:
