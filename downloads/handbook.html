@@ -39,7 +39,7 @@
 <aside aria-label="Documentation version" class="documentation-identity">
 <strong>Maintained stable guidance</strong> · Package 1.8.2
   <br/>Package source 8b3c5b8dfbf9ce3267d7b762fd31943dc865f694
-  <br/>Documentation 3ed2a565b0e2798a4549ba5e857d4bb609b91354
+  <br/>Documentation 53bc9ecb947e02f300dc5ed73b0a6a16903c5020
   <br/><a href="https://wa-pis.github.io/agent-paranoid-android/versions/stable/">Stable version selector</a> · <a href="https://wa-pis.github.io/agent-paranoid-android/downloads/">Downloads</a>
 </aside>
 <section class="handbook-cover"><h1>Agent Paranoid Android</h1><p>User Handbook / Руководство пользователя</p><p>Reproducible synthetic test data for CSV and database workflows</p></section>
@@ -335,75 +335,84 @@ keys or distributions. For exact category limits, distinct-count evidence and
 identifier behavior, see <a href="https://wa-pis.github.io/agent-paranoid-android/reference/profiling/">CSV Profiling Details</a>.</p>
 <p>Next, read <a href="#getting-started-review-output">Review The Output</a>.</p></section><section class="print-page" heading-number="1.4" id="getting-started-related-tables"><h1 aria-level="2" id="getting-started-related-tables-related-tables">Related Tables<a class="headerlink" href="#getting-started-related-tables-related-tables" title="Permanent link">¶</a></h1>
 <p>English · <a href="#ru-getting-started-related-tables">Русский</a></p>
-<p>Use this workflow when a folder contains one CSV file per related table.
-The file stem becomes the entity name.</p>
-<h2 aria-level="3" id="getting-started-related-tables-input-layout">Input Layout<a class="headerlink" href="#getting-started-related-tables-input-layout" title="Permanent link">¶</a></h2>
-<pre><code class="language-text">example_dataset/
-  customers.csv
-  orders.csv
-</code></pre>
-<p>The checked-in fixture already has this shape.</p>
-<p>For an executable version with synthetic inputs and business rules, run
-<a href="https://github.com/wa-pis/agent-paranoid-android/tree/main/examples/relational_csv"><code>examples/relational_csv/run.sh</code></a>.</p>
-<h2 aria-level="3" id="getting-started-related-tables-generate-the-dataset">Generate The Dataset<a class="headerlink" href="#getting-started-related-tables-generate-the-dataset" title="Permanent link">¶</a></h2>
-<pre><code class="language-bash">test-data-agent generate-from-example tests/fixtures/example_dataset \
-  --count 25 \
-  --seed 12345 \
-  --format csv \
-  --output out/example_dataset
-</code></pre>
-<p>Expected summary:</p>
-<pre><code class="language-text">Generated synthetic dataset: out/example_dataset | rows: customers=25, orders=25 | seed: 12345 | validation: passed | source rows copied: no
-</code></pre>
-<p>The output contains:</p>
-<pre><code class="language-text">out/example_dataset/
-  customers.csv
-  orders.csv
-  profile.json
-  dataset_spec.yaml
-  generation_manifest.json
-  validation_report.json
-</code></pre>
-<h2 aria-level="3" id="getting-started-related-tables-review-the-relationship">Review The Relationship<a class="headerlink" href="#getting-started-related-tables-review-the-relationship" title="Permanent link">¶</a></h2>
-<p>Open <code>out/example_dataset/dataset_spec.yaml</code> and locate <code>relationships</code>.
-The inferred customer/order relationship should name:</p>
-<pre><code class="language-yaml">parent_entity: customers
-parent_field: customer_id
-child_entity: orders
-child_field: customer_id
-</code></pre>
-<p>The generator creates new parent identifiers first and assigns child foreign
-keys from those generated values. Source identifiers are not reused.</p>
-<h2 aria-level="3" id="getting-started-related-tables-run-the-stages-separately">Run The Stages Separately<a class="headerlink" href="#getting-started-related-tables-run-the-stages-separately" title="Permanent link">¶</a></h2>
-<p>Use separate commands when the inferred specification needs review or editing:</p>
-<pre><code class="language-bash">test-data-agent profile-example tests/fixtures/example_dataset \
-  --output out/profile.json
+<p>Use the bundled fictional e-commerce example to create <code>customers → orders →
+order_items</code>. Run from a source checkout with the package installed in your
+active Python environment. Choose a new output directory; no database, AI
+provider or production data is needed.</p>
+<h2 aria-level="3" id="getting-started-related-tables-profile-and-infer">Profile And Infer<a class="headerlink" href="#getting-started-related-tables-profile-and-infer" title="Permanent link">¶</a></h2>
+<pre><code class="language-bash">test-data-agent profile-example examples/relational_csv/input \
+  --no-cache --output out/relational/profile.json
 
-test-data-agent infer-spec out/profile.json \
-  --count 25 \
-  --output out/dataset_spec.yaml
-
-test-data-agent generate out/dataset_spec.yaml \
-  --seed 12345 \
-  --format csv \
-  --output out/generated
-
-test-data-agent validate out/dataset_spec.yaml out/generated \
-  --output out/generated/validation_report.json
+test-data-agent infer-spec out/relational/profile.json \
+  --count 12 \
+  --decimal-fields examples/relational_csv/decimal-fields.yaml \
+  --output out/relational/inferred_dataset_spec.yaml
 </code></pre>
-<p>Do not generate until a reviewer accepts inferred relationships and
-constraints for a new domain.</p>
-<p>To preserve one reviewed local enum across the staged workflow, pass the same
-field-scoped selector while profiling:</p>
-<pre><code class="language-bash">test-data-agent profile-example tests/fixtures/example_dataset \
-  --local-category orders.status \
-  --output out/profile-with-status.json
+<p>The profile contains metadata for three entities. The decimal declarations use
+independently authored fictional bounds; they do not infer source money extrema.</p>
+<h2 aria-level="3" id="getting-started-related-tables-review-the-contract">Review The Contract<a class="headerlink" href="#getting-started-related-tables-review-the-contract" title="Permanent link">¶</a></h2>
+<pre><code class="language-bash">python examples/relational_csv/configure_spec.py \
+  out/relational/inferred_dataset_spec.yaml \
+  out/relational/dataset_spec.yaml
 </code></pre>
-<p><code>orders.cancellation_reason</code> is free text and is not eligible. The allowlist
-does not copy source rows or expose exact values to external advisors or
-default MCP responses.</p>
-<p>See <a href="#concepts-profiles-and-specs">Profiles And Specs</a> for the purpose of
-each stage.</p></section><section class="print-page" heading-number="1.5" id="getting-started-review-output"><h1 aria-level="2" id="getting-started-review-output-review-the-output">Review The Output<a class="headerlink" href="#getting-started-review-output-review-the-output" title="Permanent link">¶</a></h1>
+<p>This example-specific review rejects the inferred reverse <code>order_items → orders</code>
+relationship and the old order row-total formula, retaining both as rejected
+candidates. It confirms the existing native aggregate mapping: each
+<code>orders.amount</code> is the sum of its <code>order_items.line_total</code> values, including zero
+for an order without items. The customer aggregate sums that customer's orders.
+Money uses exact <code>DECIMAL(8,2)</code>; order quantity and unit price remain independent
+synthetic attributes.</p>
+<p>Inspect <code>dataset_spec.yaml</code>: row counts, primary keys, sensitivity, distributions,
+date ranges, relationships and constraints. The two active links must be
+<code>orders.customer_id → customers.customer_id</code> and
+<code>order_items.order_id → orders.order_id</code>. An inference confidence is not domain
+approval. For a new domain, review the candidate yourself and define its actual
+business rules before generation; this fixed review script is only for the
+fictional example.</p>
+<h2 aria-level="3" id="getting-started-related-tables-generate-and-revalidate">Generate And Revalidate<a class="headerlink" href="#getting-started-related-tables-generate-and-revalidate" title="Permanent link">¶</a></h2>
+<pre><code class="language-bash">test-data-agent generate out/relational/dataset_spec.yaml \
+  --seed 24680 --format csv \
+  --business-rules examples/relational_csv/rules.yaml \
+  --output out/relational/generated
+
+test-data-agent validate out/relational/dataset_spec.yaml out/relational/generated \
+  --business-rules examples/relational_csv/rules.yaml \
+  --output out/relational/revalidation_report.json
+</code></pre>
+<p>Expect 12 rows in each of <code>customers.csv</code>, <code>orders.csv</code> and <code>order_items.csv</code>.
+The manifest must report <code>synthetic=true</code>, <code>source_rows_copied=false</code> and
+<code>validation_valid=true</code>. Generated identifiers are new, and child keys reference
+generated parents. Repeat validation uses the same specification and business
+rules, preserving <code>generated/validation_report.json</code>. For another repeat, choose
+a new report filename.</p>
+<h2 aria-level="3" id="getting-started-related-tables-independently-check-saved-data-and-etl">Independently Check Saved Data And ETL<a class="headerlink" href="#getting-started-related-tables-independently-check-saved-data-and-etl" title="Permanent link">¶</a></h2>
+<pre><code class="language-bash">python examples/relational_csv/check_etl.py out/relational/generated
+</code></pre>
+<p>The checker reloads saved output, checks PK/FK, reconciles each item using exact
+<code>quantity * unit_price</code> and every order against its item sum, then imports into
+fresh in-memory SQLite tables storing money as integer cents. SQLite repeats the
+grouped-sum check, including empty orders. It must reject four invalid mutations:
+two foreign keys, an item formula and reversed dates. Expect
+<code>financial_totals_reconciled=true</code>, <code>rejected_invalid_mutations=4</code> and 12 rows per
+table. The checker returns counts only and closes the temporary database.
+This automated rehearsal is not an external participant pilot or proof that an
+inferred contract correctly describes a new business.</p>
+<h2 aria-level="3" id="getting-started-related-tables-complete-example-and-recovery">Complete Example And Recovery<a class="headerlink" href="#getting-started-related-tables-complete-example-and-recovery" title="Permanent link">¶</a></h2>
+<pre><code class="language-bash">bash examples/relational_csv/run.sh out/relational-example
+python examples/relational_csv/check_etl.py out/relational-example/generated
+</code></pre>
+<p>The launcher repeats all stages for this fictional fixture with seed <code>24680</code>.
+Use a new output directory; do not overwrite existing evidence. If validation
+fails, inspect the saved report and contract locally. When input changes, use
+<code>--no-cache</code>; the metadata cache fingerprints files and permissions but is not
+cryptographic proof of unchanged input. Rule inference uses at most the configured
+<code>--rule-sample-rows</code> (default 50,000).</p>
+<p>For an explicitly reviewed non-sensitive enum in a new staged workflow, add the
+same field-scoped <code>--local-category orders.status</code> during profiling. Free-text
+<code>orders.cancellation_reason</code> is not eligible. The exception does not copy source
+rows or expose categories to external advisors or default MCP responses.
+See <a href="#concepts-profiles-and-specs">Profiles And Specs</a> and the
+<a href="https://wa-pis.github.io/agent-paranoid-android/getting-started/product-validation-pilot/#pilot-scorecard">pilot scorecard</a>.</p></section><section class="print-page" heading-number="1.5" id="getting-started-review-output"><h1 aria-level="2" id="getting-started-review-output-review-the-output">Review The Output<a class="headerlink" href="#getting-started-review-output-review-the-output" title="Permanent link">¶</a></h1>
 <p>English · <a href="#ru-getting-started-review-output">Русский</a></p>
 <p>A successful command is not the end of the review. Use the artifacts in the
 bundle to decide whether the synthetic dataset is safe and useful.</p>
@@ -1275,6 +1284,16 @@ It expires after one hour; the key binds the spec, format, policy, sample size,
 estimator/dependency versions and machine. Only numeric cached values are
 reused. <code>--no-cache</code> / MCP <code>use_cache=false</code> forces a fresh measurement.</p>
 <h2 aria-level="3" id="how-to-dataset-capacity-opt-into-bounded-streaming">Opt Into Bounded Streaming<a class="headerlink" href="#how-to-dataset-capacity-opt-into-bounded-streaming" title="Permanent link">¶</a></h2>
+<p>Development after stable 1.8.2 uses estimator revision 2 for identifier widths:
+the effective seed (default 0), sorted synthetic domains, finite row counts and
+optional identifier pools replace the unknown-seed constant. This is bounded
+metadata arithmetic, not sample generation. Integer logical payload remains
+eight bytes; string logical payload follows its UTF-8 identifier width. Existing
+relationship repairs and calculated targets can change widths, and the control-
+artifact heuristic remains uncertain. Revision-1 reports remain readable; older
+calibration cache identities are invalidated. See the
+<a href="https://wa-pis.github.io/agent-paranoid-android/development/1.9.0-identifier-forecast/">independent comparison and limits</a>.
+No row/output/time limit or safety allocation estimate changes.</p>
 <p>Keep ordinary generation unchanged, or put an explicit policy in the reviewed
 specification for independent tables:</p>
 <pre><code class="language-yaml">generation_settings:
@@ -3488,87 +3507,85 @@ python -c "import csv; from pathlib import Path; f=Path('out/ru-csv/customers.cs
 <h3 aria-level="5" id="ru-getting-started-first-csv-_15">Следующий шаг<a class="headerlink" href="#ru-getting-started-first-csv-_15" title="Permanent link">¶</a></h3>
 <p><a href="#ru-getting-started-review-output">Проверка результата</a>.</p></section><section class="print-page" heading-number="6.1.4" id="ru-getting-started-related-tables"><h1 aria-level="3" id="ru-getting-started-related-tables-_1">Связанные таблицы<a class="headerlink" href="#ru-getting-started-related-tables-_1" title="Permanent link">¶</a></h1>
 <p><a href="#getting-started-related-tables">English</a> · Русский</p>
-<h2 aria-level="4" id="ru-getting-started-related-tables-_2">Для чего это нужно<a class="headerlink" href="#ru-getting-started-related-tables-_2" title="Permanent link">¶</a></h2>
-<p>Разделите анализ входа и создание строк, чтобы проверить предположения до генерации. Для папки CSV это позволяет отдельно оценить найденные связи.</p>
-<h2 aria-level="4" id="ru-getting-started-related-tables-_3">Что получится в результате<a class="headerlink" href="#ru-getting-started-related-tables-_3" title="Permanent link">¶</a></h2>
-<p>В <code>out/ru-workflow</code> появятся профиль, проверенная спецификация и набор таблиц customers/orders.</p>
-<h2 aria-level="4" id="ru-getting-started-related-tables-_4">Предварительные требования<a class="headerlink" href="#ru-getting-started-related-tables-_4" title="Permanent link">¶</a></h2>
-<p>Установлен Python 3.11+ и пакет проекта. Терминал открыт в корне репозитория <code>agent-paranoid-android</code>; виртуальное окружение активно. Входы — только вымышленные файлы из репозитория. Папка назначения новая; есть права чтения входов и записи результата. Для команд ниже используйте macOS/Linux; в PowerShell вводите каждую команду одной строкой без <code>\</code>.</p>
-<h2 aria-level="4" id="ru-getting-started-related-tables-_5">Пошаговое выполнение<a class="headerlink" href="#ru-getting-started-related-tables-_5" title="Permanent link">¶</a></h2>
-<h3 aria-level="5" id="ru-getting-started-related-tables-1">Шаг 1. Постройте профиль<a class="headerlink" href="#ru-getting-started-related-tables-1" title="Permanent link">¶</a></h3>
-<p><strong>Что сделать:</strong> Прочитайте вымышленные связанные CSV без использования кеша.</p>
-<p><strong>Где выполнить:</strong> Корень checkout.</p>
-<p><strong>Команда или пример:</strong></p>
-<pre><code class="language-bash">test-data-agent profile-example examples/relational_csv/input --no-cache --output out/ru-workflow/profile.json
+<p>Вымышленный e-commerce пример создаёт <code>customers → orders → order_items</code>.
+Работайте из checkout с пакетом, установленным в активное Python-окружение.
+Выберите новую выходную папку; база данных, AI-провайдер и реальные данные
+не нужны.</p>
+<h2 aria-level="4" id="ru-getting-started-related-tables-_2">Профилирование и вывод спецификации<a class="headerlink" href="#ru-getting-started-related-tables-_2" title="Permanent link">¶</a></h2>
+<pre><code class="language-bash">test-data-agent profile-example examples/relational_csv/input \
+  --no-cache --output out/relational/profile.json
+
+test-data-agent infer-spec out/relational/profile.json \
+  --count 12 \
+  --decimal-fields examples/relational_csv/decimal-fields.yaml \
+  --output out/relational/inferred_dataset_spec.yaml
 </code></pre>
-<p><strong>Что должно произойти:</strong> Записаны метаданные двух сущностей и кандидаты зависимостей.</p>
-<p><strong>Как проверить:</strong> В JSON есть entities; исходные строки не возвращаются.</p>
-<p><strong>Если не получилось:</strong> Проверьте наличие папки и один CSV на сущность. При лимите уменьшите вход, не отключайте защиту.</p>
-<h3 aria-level="5" id="ru-getting-started-related-tables-2">Шаг 2. Составьте спецификацию<a class="headerlink" href="#ru-getting-started-related-tables-2" title="Permanent link">¶</a></h3>
-<p><strong>Что сделать:</strong> Задайте по 12 строк на сущность.</p>
-<p><strong>Где выполнить:</strong> Корень checkout.</p>
-<p><strong>Команда или пример:</strong></p>
-<pre><code class="language-bash">test-data-agent infer-spec out/ru-workflow/profile.json --count 12 --output out/ru-workflow/dataset_spec.yaml
+<p>Профиль содержит метаданные трёх сущностей. Десятичные декларации задают независимо
+написанные вымышленные границы, а не выводят min/max исходных денежных значений.</p>
+<h2 aria-level="4" id="ru-getting-started-related-tables-_3">Проверка контракта<a class="headerlink" href="#ru-getting-started-related-tables-_3" title="Permanent link">¶</a></h2>
+<pre><code class="language-bash">python examples/relational_csv/configure_spec.py \
+  out/relational/inferred_dataset_spec.yaml \
+  out/relational/dataset_spec.yaml
 </code></pre>
-<p><strong>Что должно произойти:</strong> Создан редактируемый контракт генерации.</p>
-<p><strong>Как проверить:</strong> Файл YAML читается; сущности и поля совпадают с профилем.</p>
-<p><strong>Если не получилось:</strong> Если профиль отклонён, создайте его заново текущей версией.</p>
-<h3 aria-level="5" id="ru-getting-started-related-tables-3">Шаг 3. Проверьте контракт<a class="headerlink" href="#ru-getting-started-related-tables-3" title="Permanent link">¶</a></h3>
-<p><strong>Что сделать:</strong> Откройте YAML в текстовом редакторе; проверьте row_count, primary_key, sensitive, распределения, relationships и constraints.</p>
-<p><strong>Где выполнить:</strong> Локальный редактор; файл out/ru-workflow/dataset_spec.yaml.</p>
-<p><strong>Команда или пример:</strong></p>
-<pre><code class="language-yaml">row_count: 12
+<p>Проверка этого примера отклоняет выведенную обратную связь <code>order_items → orders</code>
+и старую построчную формулу суммы заказа, сохраняя их как отклонённых кандидатов.
+Она подтверждает существующий native aggregate mapping: <code>orders.amount</code> равен
+сумме его <code>order_items.line_total</code>, включая ноль для заказа без позиций.
+Клиентский агрегат суммирует заказы этого клиента. Деньги используют точный
+<code>DECIMAL(8,2)</code>; количество и цена в заказе остаются отдельными синтетическими
+атрибутами.</p>
+<p>Проверьте <code>dataset_spec.yaml</code>: число строк, первичные ключи, чувствительность,
+распределения, границы дат, связи и ограничения. Должны быть две активные связи:
+<code>orders.customer_id → customers.customer_id</code> и
+<code>order_items.order_id → orders.order_id</code>. Confidence вывода не является
+одобрением бизнес-модели. Для нового домена самостоятельно проверьте кандидата
+и задайте настоящие бизнес-правила до генерации; готовый скрипт проверки
+применим только к вымышленному примеру.</p>
+<h2 aria-level="4" id="ru-getting-started-related-tables-_4">Генерация и повторная валидация<a class="headerlink" href="#ru-getting-started-related-tables-_4" title="Permanent link">¶</a></h2>
+<pre><code class="language-bash">test-data-agent generate out/relational/dataset_spec.yaml \
+  --seed 24680 --format csv \
+  --business-rules examples/relational_csv/rules.yaml \
+  --output out/relational/generated
+
+test-data-agent validate out/relational/dataset_spec.yaml out/relational/generated \
+  --business-rules examples/relational_csv/rules.yaml \
+  --output out/relational/revalidation_report.json
 </code></pre>
-<p><strong>Что должно произойти:</strong> Вы понимаете, какие поля и связи будут созданы.</p>
-<p><strong>Как проверить:</strong> У каждой связи существуют оба поля; категории не содержат чувствительных значений; даты соответствуют задаче.</p>
-<p><strong>Если не получилось:</strong> Если смысл связи неизвестен, остановитесь и уточните у владельца домена. Не считайте confidence доказательством.</p>
-<h3 aria-level="5" id="ru-getting-started-related-tables-4">Шаг 4. Сгенерируйте новые значения<a class="headerlink" href="#ru-getting-started-related-tables-4" title="Permanent link">¶</a></h3>
-<p><strong>Что сделать:</strong> Используйте проверенный контракт и явный seed.</p>
-<p><strong>Где выполнить:</strong> Корень checkout.</p>
-<p><strong>Команда или пример:</strong></p>
-<pre><code class="language-bash">test-data-agent generate out/ru-workflow/dataset_spec.yaml --seed 24680 --format csv --output out/ru-workflow/generated
+<p>Ожидаются по 12 строк в <code>customers.csv</code>, <code>orders.csv</code> и <code>order_items.csv</code>.
+Manifest должен содержать <code>synthetic=true</code>, <code>source_rows_copied=false</code> и
+<code>validation_valid=true</code>. Идентификаторы создаются заново, дочерние ключи ссылаются
+на созданных родителей. Повторная валидация использует ту же спецификацию и
+бизнес-правила, сохраняя <code>generated/validation_report.json</code>. Для следующего
+повтора выберите новое имя отчёта.</p>
+<h2 aria-level="4" id="ru-getting-started-related-tables-etl">Независимая проверка сохранённых данных и ETL<a class="headerlink" href="#ru-getting-started-related-tables-etl" title="Permanent link">¶</a></h2>
+<pre><code class="language-bash">python examples/relational_csv/check_etl.py out/relational/generated
 </code></pre>
-<p><strong>Что должно произойти:</strong> Появятся customers.csv, orders.csv и отчёты.</p>
-<p><strong>Как проверить:</strong> В manifest synthetic=true, source_rows_copied=false, validation_valid=true.</p>
-<p><strong>Если не получилось:</strong> При противоречащих правилах исправьте spec; не выключайте validation.</p>
-<h3 aria-level="5" id="ru-getting-started-related-tables-5">Шаг 5. Проверьте папку повторно<a class="headerlink" href="#ru-getting-started-related-tables-5" title="Permanent link">¶</a></h3>
-<p><strong>Что сделать:</strong> Передайте папку данных, а не отдельный CSV.</p>
-<p><strong>Где выполнить:</strong> Корень checkout.</p>
-<p><strong>Команда или пример:</strong></p>
-<pre><code class="language-bash">test-data-agent validate out/ru-workflow/dataset_spec.yaml out/ru-workflow/generated --output out/ru-workflow/revalidation.json
+<p>Проверка перечитывает сохранённый результат, проверяет PK/FK, сверяет каждую
+позицию точной формулой <code>quantity * unit_price</code> и каждый заказ с суммой его
+позиций, затем загружает данные в новую SQLite в памяти с деньгами в целых
+копейках. SQLite повторяет групповую сверку, включая пустые заказы. Должны быть
+отклонены четыре неверные правки: два внешних ключа, формула позиции и обратный
+порядок дат. Ожидаются <code>financial_totals_reconciled=true</code>,
+<code>rejected_invalid_mutations=4</code> и по 12 строк на таблицу. Проверка возвращает
+только счётчики и закрывает временную базу.
+Этот автоматический прогон не является внешним пользовательским пилотом и не
+доказывает соответствие выведенного контракта новому бизнесу.</p>
+<h2 aria-level="4" id="ru-getting-started-related-tables-_5">Полный пример и восстановление<a class="headerlink" href="#ru-getting-started-related-tables-_5" title="Permanent link">¶</a></h2>
+<pre><code class="language-bash">bash examples/relational_csv/run.sh out/relational-example
+python examples/relational_csv/check_etl.py out/relational-example/generated
 </code></pre>
-<p><strong>Что должно произойти:</strong> Выполнена независимая валидация по тому же контракту.</p>
-<p><strong>Как проверить:</strong> Код 0 и valid=true в отчёте.</p>
-<p><strong>Если не получилось:</strong> При коде 1 прочитайте секции отчёта; при коде 2 проверьте пути и параметры.</p>
-<h2 aria-level="4" id="ru-getting-started-related-tables-_6">Проверка результата<a class="headerlink" href="#ru-getting-started-related-tables-_6" title="Permanent link">¶</a></h2>
-<p>Убедитесь, что обе таблицы содержат по 12 строк. Повторная валидация должна включать schema, relationships, constraints и privacy. Совпадение отчёта с контрактом не доказывает, что автоматически выведенный контракт верно отражает бизнес.</p>
-<h2 aria-level="4" id="ru-getting-started-related-tables-_7">Типичные ошибки<a class="headerlink" href="#ru-getting-started-related-tables-_7" title="Permanent link">¶</a></h2>
-<table>
-<thead>
-<tr>
-<th>Ошибка</th>
-<th>Причина</th>
-<th>Решение</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>unsafe filesystem path</code></td>
-<td>Небезопасный путь</td>
-<td>Выберите обычный каталог без symlink-компонентов.</td>
-</tr>
-<tr>
-<td>Код 1 при validate</td>
-<td>Нарушен проверяемый контракт</td>
-<td>Прочитайте errors соответствующей секции и исправьте spec или генерацию.</td>
-</tr>
-</tbody>
-</table>
-<h2 aria-level="4" id="ru-getting-started-related-tables-_8">Упрощённые способы<a class="headerlink" href="#ru-getting-started-related-tables-_8" title="Permanent link">¶</a></h2>
-<p><code>generate-from-example</code> (синоним <code>generate-from-csv-folder</code>) выполняет весь процесс для папки: <code>test-data-agent generate-from-example examples/relational_csv/input --count 12 --seed 24680 --format csv --no-cache --output out/ru-folder</code>. Он создаёт <code>profile.json</code>, <code>dataset_spec.yaml</code>, файлы сущностей и отчёты. Этот сокращённый пример сверён с parser, но отдельно не запускался в аудите; для нового домена предпочтительны отдельные этапы с review.</p>
-<p>Кеш папочных профилей хранит метаданные и учитывает имена, размеры, время изменения файлов, sampling и нормализованную local-category политику; при чтении разрешения перепроверяются. Это не криптографическое доказательство неизменности: после изменения входов используйте <code>--no-cache</code>. <code>--rule-sample-rows</code> по умолчанию 50 000; найденные правила описывают ограниченную выборку. См. <a href="https://wa-pis.github.io/agent-paranoid-android/agent-guides/profiling/">профилирование</a>.</p>
-<h2 aria-level="4" id="ru-getting-started-related-tables-_9">Следующий шаг<a class="headerlink" href="#ru-getting-started-related-tables-_9" title="Permanent link">¶</a></h2>
-<p><a href="#ru-how-to-business-rules">Бизнес-правила</a>.</p></section><section class="print-page" heading-number="6.1.5" id="ru-getting-started-review-output"><h1 aria-level="3" id="ru-getting-started-review-output-_1">Проверить результат<a class="headerlink" href="#ru-getting-started-review-output-_1" title="Permanent link">¶</a></h1>
+<p>Скрипт повторяет все этапы для вымышленной фикстуры с seed <code>24680</code>.
+Используйте новую папку; не перезаписывайте сохранённые свидетельства. При ошибке
+валидации локально проверьте отчёт и контракт. После изменения входов используйте
+<code>--no-cache</code>: кеш метаданных учитывает файлы и разрешения, но не является
+криптографическим доказательством неизменности. Вывод правил использует не более
+заданного <code>--rule-sample-rows</code> (по умолчанию 50 000).</p>
+<p>Для явно проверенного нечувствительного enum в новом staged workflow добавьте
+тот же field-scoped <code>--local-category orders.status</code> при профилировании.
+Свободный текст <code>orders.cancellation_reason</code> не подходит. Исключение не копирует
+исходные строки и не раскрывает категории внешним advisors или default MCP.
+См. <a href="#ru-concepts-profiles-and-specs">профили и спецификации</a> и
+<a href="https://wa-pis.github.io/agent-paranoid-android/getting-started/product-validation-pilot/#pilot-scorecard">scorecard пилота — English</a>.</p></section><section class="print-page" heading-number="6.1.5" id="ru-getting-started-review-output"><h1 aria-level="3" id="ru-getting-started-review-output-_1">Проверить результат<a class="headerlink" href="#ru-getting-started-review-output-_1" title="Permanent link">¶</a></h1>
 <p><a href="#getting-started-review-output">English</a> · Русский</p>
 <h2 aria-level="4" id="ru-getting-started-review-output-_2">Для чего это нужно<a class="headerlink" href="#ru-getting-started-review-output-_2" title="Permanent link">¶</a></h2>
 <p>Валидация сверяет данные с DatasetSpec; manifest помогает восстановить условия генерации. Это обязательные технические проверки перед использованием фикстуры, но предметную полезность оценивает человек.</p>
@@ -5271,4 +5288,4 @@ test-data-agent doctor --json
         });
     </script>
 </body>
-</html><!--Generated by HTMLArk 2026-12-29 06:29:00.746382. Original URL /home/runner/work/agent-paranoid-android/agent-paranoid-android/.apa-docs-7z67bill/current/handbook/attachment.html-->
+</html><!--Generated by HTMLArk 2026-12-29 06:52:48.759948. Original URL /home/runner/work/agent-paranoid-android/agent-paranoid-android/.apa-docs-mx4jr8uo/current/handbook/attachment.html-->

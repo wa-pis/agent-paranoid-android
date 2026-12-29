@@ -234,7 +234,7 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Maintained stable guidance</strong> · Package 1.8.2
   <br>Package source 8b3c5b8dfbf9ce3267d7b762fd31943dc865f694
-  <br>Documentation 3ed2a565b0e2798a4549ba5e857d4bb609b91354
+  <br>Documentation 53bc9ecb947e02f300dc5ed73b0a6a16903c5020
   <br><a href="../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
 </aside>
 
@@ -283,6 +283,16 @@ It expires after one hour; the key binds the spec, format, policy, sample size,
 estimator/dependency versions and machine. Only numeric cached values are
 reused. <code>--no-cache</code> / MCP <code>use_cache=false</code> forces a fresh measurement.</p>
 <h2 id="opt-into-bounded-streaming">Opt Into Bounded Streaming<a class="headerlink" href="#opt-into-bounded-streaming" title="Permanent link">&para;</a></h2>
+<p>Development after stable 1.8.2 uses estimator revision 2 for identifier widths:
+the effective seed (default 0), sorted synthetic domains, finite row counts and
+optional identifier pools replace the unknown-seed constant. This is bounded
+metadata arithmetic, not sample generation. Integer logical payload remains
+eight bytes; string logical payload follows its UTF-8 identifier width. Existing
+relationship repairs and calculated targets can change widths, and the control-
+artifact heuristic remains uncertain. Revision-1 reports remain readable; older
+calibration cache identities are invalidated. See the
+<a href="../../development/1.9.0-identifier-forecast/">independent comparison and limits</a>.
+No row/output/time limit or safety allocation estimate changes.</p>
 <p>Keep ordinary generation unchanged, or put an explicit policy in the reviewed
 specification for independent tables:</p>
 <pre><code class="language-yaml">generation_settings:

@@ -60,13 +60,15 @@
   
   <li class="toctree-l1 current"><a class="reference internal current" href="#">Related Tables</a>
     <ul class="current">
-    <li class="toctree-l2"><a class="reference internal" href="#input-layout">Input Layout</a>
+    <li class="toctree-l2"><a class="reference internal" href="#profile-and-infer">Profile And Infer</a>
     </li>
-    <li class="toctree-l2"><a class="reference internal" href="#generate-the-dataset">Generate The Dataset</a>
+    <li class="toctree-l2"><a class="reference internal" href="#review-the-contract">Review The Contract</a>
     </li>
-    <li class="toctree-l2"><a class="reference internal" href="#review-the-relationship">Review The Relationship</a>
+    <li class="toctree-l2"><a class="reference internal" href="#generate-and-revalidate">Generate And Revalidate</a>
     </li>
-    <li class="toctree-l2"><a class="reference internal" href="#run-the-stages-separately">Run The Stages Separately</a>
+    <li class="toctree-l2"><a class="reference internal" href="#independently-check-saved-data-and-etl">Independently Check Saved Data And ETL</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#complete-example-and-recovery">Complete Example And Recovery</a>
     </li>
     </ul></li>
   
@@ -220,7 +222,7 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Maintained stable guidance</strong> · Package 1.8.2
   <br>Package source 8b3c5b8dfbf9ce3267d7b762fd31943dc865f694
-  <br>Documentation 3ed2a565b0e2798a4549ba5e857d4bb609b91354
+  <br>Documentation 53bc9ecb947e02f300dc5ed73b0a6a16903c5020
   <br><a href="../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
 </aside>
 
@@ -228,75 +230,84 @@
 
                 <h1 id="related-tables">Related Tables<a class="headerlink" href="#related-tables" title="Permanent link">&para;</a></h1>
 <p>English · <a href="../../ru/getting-started/related-tables/">Русский</a></p>
-<p>Use this workflow when a folder contains one CSV file per related table.
-The file stem becomes the entity name.</p>
-<h2 id="input-layout">Input Layout<a class="headerlink" href="#input-layout" title="Permanent link">&para;</a></h2>
-<pre><code class="language-text">example_dataset/
-  customers.csv
-  orders.csv
-</code></pre>
-<p>The checked-in fixture already has this shape.</p>
-<p>For an executable version with synthetic inputs and business rules, run
-<a href="https://github.com/wa-pis/agent-paranoid-android/tree/main/examples/relational_csv"><code>examples/relational_csv/run.sh</code></a>.</p>
-<h2 id="generate-the-dataset">Generate The Dataset<a class="headerlink" href="#generate-the-dataset" title="Permanent link">&para;</a></h2>
-<pre><code class="language-bash">test-data-agent generate-from-example tests/fixtures/example_dataset \
-  --count 25 \
-  --seed 12345 \
-  --format csv \
-  --output out/example_dataset
-</code></pre>
-<p>Expected summary:</p>
-<pre><code class="language-text">Generated synthetic dataset: out/example_dataset | rows: customers=25, orders=25 | seed: 12345 | validation: passed | source rows copied: no
-</code></pre>
-<p>The output contains:</p>
-<pre><code class="language-text">out/example_dataset/
-  customers.csv
-  orders.csv
-  profile.json
-  dataset_spec.yaml
-  generation_manifest.json
-  validation_report.json
-</code></pre>
-<h2 id="review-the-relationship">Review The Relationship<a class="headerlink" href="#review-the-relationship" title="Permanent link">&para;</a></h2>
-<p>Open <code>out/example_dataset/dataset_spec.yaml</code> and locate <code>relationships</code>.
-The inferred customer/order relationship should name:</p>
-<pre><code class="language-yaml">parent_entity: customers
-parent_field: customer_id
-child_entity: orders
-child_field: customer_id
-</code></pre>
-<p>The generator creates new parent identifiers first and assigns child foreign
-keys from those generated values. Source identifiers are not reused.</p>
-<h2 id="run-the-stages-separately">Run The Stages Separately<a class="headerlink" href="#run-the-stages-separately" title="Permanent link">&para;</a></h2>
-<p>Use separate commands when the inferred specification needs review or editing:</p>
-<pre><code class="language-bash">test-data-agent profile-example tests/fixtures/example_dataset \
-  --output out/profile.json
+<p>Use the bundled fictional e-commerce example to create <code>customers → orders →
+order_items</code>. Run from a source checkout with the package installed in your
+active Python environment. Choose a new output directory; no database, AI
+provider or production data is needed.</p>
+<h2 id="profile-and-infer">Profile And Infer<a class="headerlink" href="#profile-and-infer" title="Permanent link">&para;</a></h2>
+<pre><code class="language-bash">test-data-agent profile-example examples/relational_csv/input \
+  --no-cache --output out/relational/profile.json
 
-test-data-agent infer-spec out/profile.json \
-  --count 25 \
-  --output out/dataset_spec.yaml
-
-test-data-agent generate out/dataset_spec.yaml \
-  --seed 12345 \
-  --format csv \
-  --output out/generated
-
-test-data-agent validate out/dataset_spec.yaml out/generated \
-  --output out/generated/validation_report.json
+test-data-agent infer-spec out/relational/profile.json \
+  --count 12 \
+  --decimal-fields examples/relational_csv/decimal-fields.yaml \
+  --output out/relational/inferred_dataset_spec.yaml
 </code></pre>
-<p>Do not generate until a reviewer accepts inferred relationships and
-constraints for a new domain.</p>
-<p>To preserve one reviewed local enum across the staged workflow, pass the same
-field-scoped selector while profiling:</p>
-<pre><code class="language-bash">test-data-agent profile-example tests/fixtures/example_dataset \
-  --local-category orders.status \
-  --output out/profile-with-status.json
+<p>The profile contains metadata for three entities. The decimal declarations use
+independently authored fictional bounds; they do not infer source money extrema.</p>
+<h2 id="review-the-contract">Review The Contract<a class="headerlink" href="#review-the-contract" title="Permanent link">&para;</a></h2>
+<pre><code class="language-bash">python examples/relational_csv/configure_spec.py \
+  out/relational/inferred_dataset_spec.yaml \
+  out/relational/dataset_spec.yaml
 </code></pre>
-<p><code>orders.cancellation_reason</code> is free text and is not eligible. The allowlist
-does not copy source rows or expose exact values to external advisors or
-default MCP responses.</p>
-<p>See <a href="../../concepts/profiles-and-specs/">Profiles And Specs</a> for the purpose of
-each stage.</p>
+<p>This example-specific review rejects the inferred reverse <code>order_items → orders</code>
+relationship and the old order row-total formula, retaining both as rejected
+candidates. It confirms the existing native aggregate mapping: each
+<code>orders.amount</code> is the sum of its <code>order_items.line_total</code> values, including zero
+for an order without items. The customer aggregate sums that customer's orders.
+Money uses exact <code>DECIMAL(8,2)</code>; order quantity and unit price remain independent
+synthetic attributes.</p>
+<p>Inspect <code>dataset_spec.yaml</code>: row counts, primary keys, sensitivity, distributions,
+date ranges, relationships and constraints. The two active links must be
+<code>orders.customer_id → customers.customer_id</code> and
+<code>order_items.order_id → orders.order_id</code>. An inference confidence is not domain
+approval. For a new domain, review the candidate yourself and define its actual
+business rules before generation; this fixed review script is only for the
+fictional example.</p>
+<h2 id="generate-and-revalidate">Generate And Revalidate<a class="headerlink" href="#generate-and-revalidate" title="Permanent link">&para;</a></h2>
+<pre><code class="language-bash">test-data-agent generate out/relational/dataset_spec.yaml \
+  --seed 24680 --format csv \
+  --business-rules examples/relational_csv/rules.yaml \
+  --output out/relational/generated
+
+test-data-agent validate out/relational/dataset_spec.yaml out/relational/generated \
+  --business-rules examples/relational_csv/rules.yaml \
+  --output out/relational/revalidation_report.json
+</code></pre>
+<p>Expect 12 rows in each of <code>customers.csv</code>, <code>orders.csv</code> and <code>order_items.csv</code>.
+The manifest must report <code>synthetic=true</code>, <code>source_rows_copied=false</code> and
+<code>validation_valid=true</code>. Generated identifiers are new, and child keys reference
+generated parents. Repeat validation uses the same specification and business
+rules, preserving <code>generated/validation_report.json</code>. For another repeat, choose
+a new report filename.</p>
+<h2 id="independently-check-saved-data-and-etl">Independently Check Saved Data And ETL<a class="headerlink" href="#independently-check-saved-data-and-etl" title="Permanent link">&para;</a></h2>
+<pre><code class="language-bash">python examples/relational_csv/check_etl.py out/relational/generated
+</code></pre>
+<p>The checker reloads saved output, checks PK/FK, reconciles each item using exact
+<code>quantity * unit_price</code> and every order against its item sum, then imports into
+fresh in-memory SQLite tables storing money as integer cents. SQLite repeats the
+grouped-sum check, including empty orders. It must reject four invalid mutations:
+two foreign keys, an item formula and reversed dates. Expect
+<code>financial_totals_reconciled=true</code>, <code>rejected_invalid_mutations=4</code> and 12 rows per
+table. The checker returns counts only and closes the temporary database.
+This automated rehearsal is not an external participant pilot or proof that an
+inferred contract correctly describes a new business.</p>
+<h2 id="complete-example-and-recovery">Complete Example And Recovery<a class="headerlink" href="#complete-example-and-recovery" title="Permanent link">&para;</a></h2>
+<pre><code class="language-bash">bash examples/relational_csv/run.sh out/relational-example
+python examples/relational_csv/check_etl.py out/relational-example/generated
+</code></pre>
+<p>The launcher repeats all stages for this fictional fixture with seed <code>24680</code>.
+Use a new output directory; do not overwrite existing evidence. If validation
+fails, inspect the saved report and contract locally. When input changes, use
+<code>--no-cache</code>; the metadata cache fingerprints files and permissions but is not
+cryptographic proof of unchanged input. Rule inference uses at most the configured
+<code>--rule-sample-rows</code> (default 50,000).</p>
+<p>For an explicitly reviewed non-sensitive enum in a new staged workflow, add the
+same field-scoped <code>--local-category orders.status</code> during profiling. Free-text
+<code>orders.cancellation_reason</code> is not eligible. The exception does not copy source
+rows or expose categories to external advisors or default MCP responses.
+See <a href="../../concepts/profiles-and-specs/">Profiles And Specs</a> and the
+<a href="../product-validation-pilot/#pilot-scorecard">pilot scorecard</a>.</p>
               
 </div>
 

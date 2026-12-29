@@ -209,7 +209,7 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Maintained stable guidance</strong> · Package 1.8.2
   <br>Package source 8b3c5b8dfbf9ce3267d7b762fd31943dc865f694
-  <br>Documentation 3ed2a565b0e2798a4549ba5e857d4bb609b91354
+  <br>Documentation 53bc9ecb947e02f300dc5ed73b0a6a16903c5020
   <br><a href="../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
 </aside>
 
@@ -388,7 +388,7 @@ need before trusting the result.</p>
 <li>the generated data is usable in the stated development or analytics task;</li>
 <li>the participant would use the workflow again or can name a concrete blocker.</li>
 </ul>
-<p>Suggested initial targets are less than 30 minutes to the first useful bundle,
+<p>The standard fictional onboarding target is less than 15 minutes to the first useful bundle,
 no unresolved critical relationship errors, and no source-derived literals in
 profiles, prompts, logs, or generated artifacts.</p>
 <h2 id="feedback-questions">Feedback Questions<a class="headerlink" href="#feedback-questions" title="Permanent link">&para;</a></h2>
@@ -476,12 +476,16 @@ local target database from an installed development checkout:</p>
 <p>Choose a new output directory. The second command loads three generated CSVs
 into in-memory SQLite tables, checks row counts and verifies that the target
 rejects two foreign-key violations, an incorrect item total and a reversed date
-range. It returns counts only and closes the database; it never opens or changes
-an external source database. Existing bundle/schema checks remain enabled.</p>
+range. Before loading, it independently checks saved item arithmetic and each
+order total against its item sum using exact decimal money. SQLite stores cents
+as integers and repeats the grouped-sum check, including orders without items.
+It returns counts and a reconciliation flag, closes the database and never opens
+or changes an external source database. Existing bundle/schema checks remain enabled.</p>
 <p>This rehearsal establishes that this particular generated fixture can be loaded
 into an enforcing target. A participant must still try their actual ETL task and
 complete the scorecard; the rehearsal does not demonstrate adoption or production
-fitness. The schema deliberately does not reconcile order totals to item sums.</p>
+fitness. The example uses its existing native per-order aggregate constraint;
+this is not new support for global rules in scalable generation routes.</p>
 <p>The local <a href="https://github.com/wa-pis/agent-paranoid-android/blob/fcd2790b7b78cb9e79df33d5a4fc5de3ee7f3ed4/openspec/changes/project-evidence-and-onboarding/etl-rehearsal-results.json">rehearsal result</a>
 records counts, seed, versions, CSV hashes and temporary-output cleanup. It is
 historical rehearsal evidence from the 1.5.0-based development checkout, not
