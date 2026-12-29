@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+import pickle
 
 import pytest
 from pydantic import ValidationError
@@ -21,6 +22,21 @@ def test_generation_result_public_exports_share_one_class() -> None:
     assert DatasetGenerationResult is WorkflowResult
     assert DatasetGenerationResult is test_data_agent.DatasetGenerationResult
     assert DatasetGenerationResult is SharedResult
+    assert DatasetGenerationResult.__module__ == "test_data_agent.io.workflows"
+
+
+def test_generation_result_retains_the_historical_pickle_type_reference() -> None:
+    result = DatasetGenerationResult.model_validate({
+        "seed": 7, "output_format": "csv", "mode": "valid",
+        "row_counts": {"widgets": 2}, "validation": {"valid": True, "sections": []},
+    })
+    # Only this locally constructed fictional metadata object is deserialized.
+    payload = pickle.dumps(result, protocol=4)
+    assert b"test_data_agent.io.workflows" in payload
+    assert b"test_data_agent.io.generation_result" not in payload
+    restored = pickle.loads(payload)
+    assert type(restored) is DatasetGenerationResult
+    assert restored.model_dump() == result.model_dump()
 
 
 def test_generation_result_metadata_schema_preserves_origin_literals() -> None:

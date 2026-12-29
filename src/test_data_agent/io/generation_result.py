@@ -9,6 +9,9 @@ from test_data_agent.validation.reconciliation import DatasetValidationReport
 
 
 class DatasetGenerationResult(BaseModel):
+    # Keep historical public type metadata while the definition has one shared owner.
+    __module__ = "test_data_agent.io.workflows"
+
     seed: int
     output_format: OutputFormat
     mode: GenerationMode
