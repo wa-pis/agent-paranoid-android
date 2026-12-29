@@ -12,7 +12,7 @@ from typing import Any
 from test_data_agent.advisor import AdvisorContractError, AdvisorProposal, AdvisorRequest
 from test_data_agent.core.distribution import parse_date_bound, parse_datetime_bound
 from test_data_agent.core.privacy import SENSITIVE_SEMANTIC_TYPES
-from test_data_agent.rules.expressions import parse_safe_expression
+from test_data_agent.rules.expressions import expect_field_name, parse_safe_expression
 
 
 class _ProviderRestorations(dict[tuple[str, str, str], Any]):
@@ -71,18 +71,20 @@ def _semantic_projection(dataset: dict[str, Any]) -> None:
         elif constraint.get("expression") is not None:
             try:
                 tree = parse_safe_expression(constraint["expression"])
+                nodes = tuple(ast.walk(tree))
                 known_fields = {field["name"] for entity in dataset["entities"]
                                 if entity["name"] == constraint["entity"] for field in entity["fields"]}
-                for node in ast.walk(tree):
-                    if isinstance(node, ast.Constant) and type(node.value) not in (int, float):
-                        # sum accepts a schema field name; other strings are data.
-                        if not any(isinstance(parent, ast.Call) and isinstance(parent.func, ast.Name)
-                                   and parent.func.id == "sum" and parent.args == [node]
-                                   and node.value in known_fields
-                                   for parent in ast.walk(tree)):
-                            raise ValueError
-                for node in ast.walk(tree):
-                    if isinstance(node, ast.Name) and node.id not in known_fields | {"sum", "count"}:
+                # Track nodes, not values: the same text outside sum() is data.
+                field_literals = {
+                    node.args[0] for node in nodes
+                    if isinstance(node, ast.Call) and isinstance(node.func, ast.Name)
+                    and node.func.id == "sum" and expect_field_name(node.args[0]) in known_fields
+                }
+                for node in nodes:
+                    if (isinstance(node, ast.Constant) and type(node.value) not in (int, float)
+                            and node not in field_literals):
+                        raise ValueError
+                    elif isinstance(node, ast.Name) and node.id not in known_fields | {"sum", "count"}:
                         raise ValueError
                 constraint["expression"] = ast.unparse(tree)
             except (ValueError, TypeError, SyntaxError):
