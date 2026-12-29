@@ -4,6 +4,13 @@ All notable changes to this project are documented here.
 
 ## Unreleased
 
+## [1.9.0rc1] - Unpublished
+
+Local candidate preparation; final source and artifact acceptance are pending.
+Stable 1.8.2 remains recommended. See the
+[candidate status](docs/1.9.0rc1-release-status.md) and
+[release notes](docs/release-notes-1.9.0rc1.md) for scope and limits.
+
 ### Added
 
 - Add local `import-postgres-ddl` to save a reviewable multi-table DatasetSpec
@@ -42,6 +49,15 @@ All notable changes to this project are documented here.
   protection rejects detected staging substitution without claiming a general
   filesystem transaction. Setup failures close the descriptor and leave an
   unverified temporary name untouched when ownership cannot be established.
+
+### Migration
+
+- Regenerate existing e-commerce example output before comparing exact-money
+  totals. Keep the spec, business rules and recorded environment together when
+  comparing seeded runs; byte identity across package versions is not promised.
+- Recalibrate storage forecasts when moving to estimator revision 2. Earlier
+  reports remain readable; their measurements retain their original source and
+  do not qualify the new candidate.
 
 ## [1.8.2] - 2026-12-25
 

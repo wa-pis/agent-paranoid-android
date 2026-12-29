@@ -6,6 +6,20 @@ The [project-feedback handoff](development/project-feedback-review.md) preserves
 the preparation context. [1.8.2rc2 acceptance](release-evidence-1.8.2rc2.md)
 records the actual signed release, exact-source gates and public artifacts.
 
+## 1.9.0rc1 Local Preparation
+
+Candidate [1.9.0rc1](1.9.0rc1-release-status.md) is unpublished. The owner has
+authorized the version bump, local builds/testing and an RC pull request.
+Tags, GitHub Releases, PyPI packages and container publication remain outside
+that authorization. Stable 1.8.2 remains the recommended installation.
+
+The [release notes](release-notes-1.9.0rc1.md) classify the changes since stable
+1.8.2. The [acceptance checklist](release-evidence-1.9.0rc1.md) records the
+source checkpoint and pending exact-candidate review, full gates, distribution
+acceptance and no-publish preflight. It is not a completed release manifest.
+Historical preparation and release evidence retain their own source identities;
+their results cannot be reused as final 1.9.0rc1 qualification.
+
 ## 1.8.2 Stable Publication
 
 Stable [1.8.2](1.8.2-release-status.md) is published from the accepted RC2
