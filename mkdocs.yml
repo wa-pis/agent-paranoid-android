@@ -92,6 +92,8 @@ nav:
       - Downloads: downloads.md
       - Versions: versions.md
       - Roadmap: roadmap.md
+      - 1.9.0rc1 Status (Unpublished): 1.9.0rc1-release-status.md
+      - 1.9.0rc1 Release Notes: release-notes-1.9.0rc1.md
   - History And Maintenance: history.md
   - Русский:
       - Начало:
@@ -121,4 +123,6 @@ nav:
         - Скачать: ru/downloads.md
         - Версии: ru/versions.md
         - Дорожная карта: ru/roadmap.md
+        - Статус 1.9.0rc1 (не опубликован): ru/1.9.0rc1-release-status.md
+        - Изменения 1.9.0rc1: ru/release-notes-1.9.0rc1.md
       - История и сопровождение: ru/history.md

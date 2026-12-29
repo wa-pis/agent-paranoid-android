@@ -147,9 +147,11 @@ def test_public_docs_disclose_ai_assisted_development() -> None:
 
 def test_pypi_readme_starts_with_public_installation() -> None:
     readme = (ROOT / "README.md").read_text()
+    recommended = re.search(r"Stable `([^`]+)` is the recommended release\.", readme)
 
+    assert recommended is not None
     assert (
-        f'python3 -m pip install "agent-paranoid-android=={PROJECT_VERSION}"'
+        f'python3 -m pip install "agent-paranoid-android=={recommended.group(1)}"'
         in readme
     )
     assert "PyPI Trusted Publishing" in readme
