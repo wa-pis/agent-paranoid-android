@@ -39,6 +39,8 @@ def _compose_activation_patches(root: Path, destination: Path) -> None:
     patches.append(root / "tests/fixtures/activation/transformation-root-option-diagnostics-overlay.patch")
     # Unwind the local JSON Schema CLI before historical registrations; reapply last.
     patches.append(root / "tests/fixtures/activation/json-schema-import-overlay.patch")
+    # Unwind the local DDL CLI before the earlier metadata importer.
+    patches.append(root / "tests/fixtures/activation/postgres-ddl-import-overlay.patch")
     # Handle both Git-style and unified patches, including newly created files.
     targets = {line[6:] for patch in patches for line in patch.read_text().splitlines()
         if line.startswith("+++ b/")}

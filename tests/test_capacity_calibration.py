@@ -284,3 +284,20 @@ def test_direct_calibration_uses_original_estimate_and_explicit_findings_callbac
 def test_existing_calibration_worker_alias_is_the_same_function() -> None:
     from test_data_agent.io import capacity, capacity_calibration
     assert capacity._calibrate is capacity_calibration._calibrate
+
+
+def test_changed_estimator_version_invalidates_numeric_cache(
+    tmp_path: Path, measured_child: SimpleNamespace,
+) -> None:
+    from test_data_agent.generation.capacity import estimate_capacity
+    from test_data_agent.io.capacity_calibration import calibrate_capacity
+    data = calibration_spec()
+    previous = estimate_capacity(data).model_copy(update={"estimator_version": "1"})
+    calibrate_capacity(data, estimate=previous, database="logical", sample_rows=100,
+                       workspace=tmp_path, use_cache=True, budget_findings=lambda *_: [])
+    current = estimate_capacity(data)
+    calibrated = calibrate_capacity(data, estimate=current, database="logical", sample_rows=100,
+                                    workspace=tmp_path, use_cache=True, budget_findings=lambda *_: [])
+    assert calibrated.estimator_version == "2"
+    assert calibrated.calibration is not None and calibrated.calibration.get("cache") != "hit"
+    assert len(measured_child.processes) == 2

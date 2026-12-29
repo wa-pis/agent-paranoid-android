@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import csv
+from copy import deepcopy
 from datetime import date, datetime, timedelta, timezone
 from io import StringIO
 from pathlib import Path
@@ -15,6 +16,7 @@ from test_data_agent.io.writers import (
     rows_to_csv,
     rows_to_sql,
     sql_literal,
+    typed_parquet_table,
     write_dataset_rows,
     write_parquet,
 )
@@ -106,6 +108,39 @@ def test_parquet_without_spec_rejects_mixed_types_instead_of_stringifying(tmp_pa
         write_parquet([{"amount": 3}, {"amount": "not-a-number"}], output)
 
     assert not output.exists()
+
+
+def test_typed_parquet_coercion_keeps_row_major_error_precedence() -> None:
+    pa = pytest.importorskip("pyarrow")
+    fields = [FieldSpec(name="count", data_type="integer"),
+              FieldSpec(name="active", data_type="boolean")]
+    rows = [{"count": 1, "active": "fictional"}, {"count": True, "active": False}]
+    before = deepcopy(rows)
+
+    with pytest.raises(TypeError, match="^boolean field has incompatible value$"):
+        typed_parquet_table(rows, fields, pa)
+
+    assert rows == before
+
+
+def test_typed_parquet_schema_check_precedes_scalar_coercion() -> None:
+    pa = pytest.importorskip("pyarrow")
+    fields = [FieldSpec(name="count", data_type="integer")]
+    with pytest.raises(ValueError, match="^Parquet row schema differs from declared fields$"):
+        typed_parquet_table([{"count": None}, {"count": 1, "extra": "fictional"}], fields, pa)
+
+
+@pytest.mark.parametrize(("kind", "value", "message"), [
+    ("integer", True, "integer field has incompatible value"),
+    ("float", True, "float field has incompatible value"),
+    ("date", datetime(2024, 1, 2), "date field has incompatible value"),
+    ("datetime", date(2024, 1, 2), "timestamp field has incompatible value"),
+])
+def test_typed_parquet_coercion_keeps_strict_scalar_families(kind, value, message) -> None:
+    pa = pytest.importorskip("pyarrow")
+    with pytest.raises(TypeError, match=f"^{message}$"):
+        typed_parquet_table([{"value": value}],
+                            [FieldSpec(name="value", data_type=kind)], pa)
 
 
 def test_csv_writer_neutralizes_formula_cells_and_headers() -> None:

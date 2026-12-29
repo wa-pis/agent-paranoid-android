@@ -1,0 +1,26 @@
+# Independently authored fictional money bounds, never inferred source extrema.
+customers.orders_amount_total:
+  name: orders_amount_total
+  data_type: decimal
+  semantic_type: numeric_measure
+  distribution: {kind: decimal_range, precision: 8, scale: 2, min: "0.00", max: "999999.99"}
+orders.unit_price:
+  name: unit_price
+  data_type: decimal
+  semantic_type: numeric_measure
+  distribution: {kind: decimal_range, precision: 8, scale: 2, min: "1.00", max: "100.00"}
+orders.amount:
+  name: amount
+  data_type: decimal
+  semantic_type: numeric_measure
+  distribution: {kind: decimal_range, precision: 8, scale: 2, min: "0.00", max: "999999.99"}
+order_items.unit_price:
+  name: unit_price
+  data_type: decimal
+  semantic_type: numeric_measure
+  distribution: {kind: decimal_range, precision: 8, scale: 2, min: "1.00", max: "100.00"}
+order_items.line_total:
+  name: line_total
+  data_type: decimal
+  semantic_type: numeric_measure
+  distribution: {kind: decimal_range, precision: 8, scale: 2, min: "0.00", max: "999999.99"}

@@ -497,6 +497,9 @@ def test_completed_openspec_changes_are_archived_and_baselined() -> None:
         "trino-authenticated-profiling", "bounded-profile-statistics",
         "port-local-improvements-1-7-1",
         "project-evidence-and-onboarding",
+        "repair-relational-onboarding",
+        "seed-aware-identifier-forecast",
+        "import-postgresql-ddl-metadata",
     } == active
 
     # Merged development has a baseline; package acceptance remains separate.
@@ -2449,3 +2452,14 @@ def test_pr759_archive_binds_reviewed_delivery_and_separate_ci_statuses() -> Non
     assert len(workflows) == 5
     assert {row["name"] for row in workflows} == {"CI", "Documentation", "Security", "Containers", "OpenSSF Scorecard"}
     assert all(row["head_sha"] == merge and row["event"] == "push" and row["status"] == "completed" and row["conclusion"] == "success" for row in workflows)
+
+
+def test_relational_walkthrough_commands_and_results_match_between_languages() -> None:
+    english = (ROOT / "docs/getting-started/related-tables.md").read_text()
+    russian = (ROOT / "docs/ru/getting-started/related-tables.md").read_text()
+    commands = r"```bash\n(.*?)\n```"
+    assert re.findall(commands, english, re.DOTALL) == re.findall(commands, russian, re.DOTALL)
+    for result in ("DECIMAL(8,2)", "financial_totals_reconciled=true",
+                   "rejected_invalid_mutations=4", "source_rows_copied=false",
+                   "validation_valid=true", "--rule-sample-rows"):
+        assert result in english and result in russian
