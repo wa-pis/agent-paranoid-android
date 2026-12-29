@@ -35,3 +35,32 @@ b9703784ee5c30a2e6964045a000b1fe2ca47a39:openspec/changes/port-local-improvement
 # Verified digest of tracked OpenSpec task bytes in the immutable 1.9 baseline manifest.
 # Scope only this exact commit/file/rule/line; reports and scanner rules are unchanged.
 8cf872652ef350271eff450d70eed58e95d7521f:docs/development/evidence/2027-1.9.0-baseline-reconciliation.json:generic-api-key:209
+
+# Source-digest metadata in immutable source reports and published documentation copies.
+# Each exact finding was verified against the tracked source bytes; no credential or broad ignore.
+d05d28dc17698499de94b62ad0909a5c238c5e46:development/evidence/1.9.0-relational-818-baseline.json:generic-api-key:195
+d05d28dc17698499de94b62ad0909a5c238c5e46:development/evidence/1.9.0-capacity-current.json:generic-api-key:205
+d05d28dc17698499de94b62ad0909a5c238c5e46:development/evidence/1.9.0-relational-forecasts.json:generic-api-key:196
+d05d28dc17698499de94b62ad0909a5c238c5e46:development/evidence/1.9.0-independent-forecasts.json:generic-api-key:196
+08c35dbfb19a6d8c7248f3d63d321a3bc0664cac:versions/1.8.2/development/evidence/1.9.0-capacity-current.json:generic-api-key:205
+08c35dbfb19a6d8c7248f3d63d321a3bc0664cac:versions/1.8.2/development/evidence/1.9.0-relational-818-baseline.json:generic-api-key:195
+08c35dbfb19a6d8c7248f3d63d321a3bc0664cac:versions/1.8.2/development/evidence/1.9.0-relational-forecasts.json:generic-api-key:196
+08c35dbfb19a6d8c7248f3d63d321a3bc0664cac:versions/1.8.2/development/evidence/1.9.0-independent-forecasts.json:generic-api-key:196
+08c35dbfb19a6d8c7248f3d63d321a3bc0664cac:versions/stable/development/evidence/1.9.0-capacity-current.json:generic-api-key:205
+08c35dbfb19a6d8c7248f3d63d321a3bc0664cac:versions/stable/development/evidence/1.9.0-relational-818-baseline.json:generic-api-key:195
+08c35dbfb19a6d8c7248f3d63d321a3bc0664cac:versions/stable/development/evidence/1.9.0-independent-forecasts.json:generic-api-key:196
+08c35dbfb19a6d8c7248f3d63d321a3bc0664cac:versions/stable/development/evidence/1.9.0-relational-forecasts.json:generic-api-key:196
+add73253f4d9be7a936e54265b21046c984ddcd3:development/evidence/2027-relational-current-measurement.json:generic-api-key:192
+2f5d3e15a32fb301d26f4533207dda4198f6904e:versions/1.8.2/development/evidence/2027-relational-current-measurement.json:generic-api-key:192
+2f5d3e15a32fb301d26f4533207dda4198f6904e:versions/stable/development/evidence/2027-relational-current-measurement.json:generic-api-key:192
+4fb12e6710cc46d54e6e4539b3969ef1139d853a:docs/development/evidence/2027-relational-current-measurement.json:generic-api-key:192
+f75da3a0a9b337e0485f062a8be57c295a90d4ff:development/evidence/2027-smoke-csv.json:generic-api-key:194
+f75da3a0a9b337e0485f062a8be57c295a90d4ff:development/evidence/2027-smoke-relational.json:generic-api-key:187
+f94ee08264b5b210a37eaf04fb1f3856128af820:versions/1.8.2/development/evidence/2027-smoke-csv.json:generic-api-key:194
+f94ee08264b5b210a37eaf04fb1f3856128af820:versions/1.8.2/development/evidence/2027-smoke-relational.json:generic-api-key:187
+f94ee08264b5b210a37eaf04fb1f3856128af820:versions/stable/development/evidence/2027-smoke-csv.json:generic-api-key:194
+f94ee08264b5b210a37eaf04fb1f3856128af820:versions/stable/development/evidence/2027-smoke-relational.json:generic-api-key:187
+fd8e007bf1f5c94d134892060a88c58567671531:versions/next/development/evidence/2027-smoke-relational.json:generic-api-key:187
+fd8e007bf1f5c94d134892060a88c58567671531:versions/next/development/evidence/2027-smoke-csv.json:generic-api-key:194
+b763c844be6918ae7c04f015b77706496d14e4ae:versions/1.8.2rc2/development/evidence/2027-smoke-csv.json:generic-api-key:194
+b763c844be6918ae7c04f015b77706496d14e4ae:versions/1.8.2rc2/development/evidence/2027-smoke-relational.json:generic-api-key:187
