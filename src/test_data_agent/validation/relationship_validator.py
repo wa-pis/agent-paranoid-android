@@ -58,12 +58,14 @@ def validate_relationships(
             if value not in parent_values:
                 errors.append(f"{relationship.child_entity}[{index}].{relationship.child_field} has no parent")
         if relationship.relationship_type == RelationshipType.ONE_TO_ONE:
-            child_values = [
-                row.get(relationship.child_field)
-                for row in budget.iter_rule_work(rows_by_entity.get(relationship.child_entity, []))
-                if row.get(relationship.child_field) not in null_values
-            ]
-            duplicates = len(child_values) - len(set(child_values))
+            child_values: set[Any] = set()
+            present_children = 0
+            for row in budget.iter_rule_work(rows_by_entity.get(relationship.child_entity, [])):
+                value = row.get(relationship.child_field)
+                if value not in null_values:
+                    child_values.add(value)
+                    present_children += 1
+            duplicates = present_children - len(child_values)
             errors.extend(
                 f"{relationship.child_entity}.{relationship.child_field} violates one_to_one cardinality"
                 for _ in budget.iter_rule_work(range(max(0, duplicates)))

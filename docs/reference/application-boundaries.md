@@ -150,9 +150,9 @@ general traversal.
 
 ## CLI Surface
 
-`cli-parser-surface.json` tracks these 31 commands in this local checkout: the 30
-commands listed below and the local unreleased `import-json-schema` consumer
-described above. The published stable `1.8.2` package does not provide that
+`cli-parser-surface.json` tracks these 32 commands in this local checkout: the 30
+commands listed below and local unreleased `import-json-schema` and
+`import-postgres-ddl` consumers described in their ownership sections. The published stable `1.8.2` package does not provide that
 additional command. The inventory includes transformation entrances added after
 the original 1.0 baseline:
 
@@ -526,3 +526,16 @@ progress and atomic publication; `io.scalable_validation` rechecks generated
 bundles without reusing database/source read budgets. Agent lifecycle services
 retain exact-fingerprint human approval and recovery authority. Legacy generation
 and its seeded output remain the default. See [capacity usage](../how-to/dataset-capacity.md).
+
+## PostgreSQL DDL Import Ownership (Local, Unreleased)
+
+`import-postgres-ddl` delegates from CLI parsing/dispatch to the private
+`io/_postgres_ddl_import.py` workflow. Stable bounded capture reuses the existing
+metadata importer capture owner; candidate publication uses the existing
+atomic no-overwrite spec writer. One original budget spans those operations.
+The pure `adapters/_postgres_ddl_parse.py` grammar and `_postgres_ddl.py` mapper
+have no database, SQL execution, file publication, provider or generation
+capability. Existing typed models, rules and safety retain policy ownership.
+The command saves an unapproved recipe only; unsupported constraints fail
+explicitly. It adds no package-root Python export or MCP/transform registration.
+See the [local contract](cli.md#import-postgres-ddl-local-unreleased).

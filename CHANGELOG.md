@@ -6,6 +6,13 @@ All notable changes to this project are documented here.
 
 ### Added
 
+- Add local `import-postgres-ddl` to save a reviewable multi-table DatasetSpec
+  from a bounded PostgreSQL CREATE TABLE subset without executing SQL or
+  connecting to a database. Supports non-null scalars, integer PK/FK and simple
+  numeric CHECK constraints; unsupported constraints fail explicitly. Generation
+  remains a separate reviewed step. See the
+  [unreleased CLI contract](docs/reference/cli.md#import-postgres-ddl-local-unreleased).
+
 - Add `import-json-schema` to save a reviewable DatasetSpec from a bounded,
   flat JSON Schema 2020-12 object with required, non-nullable boolean, integer
   and string fields. The command requires explicit entity, count, seed and
@@ -13,6 +20,20 @@ All notable changes to this project are documented here.
   DatasetSpec scalar conversions rather than strict raw JSON Schema validation.
   See the
   [CLI reference](docs/reference/cli.md#import-json-schema-local-unreleased).
+
+### Changed
+
+- Storage forecasts use the effective seed, identifier domain and pool to
+  estimate identifier widths. Estimator revision 2 retains revision-1 report
+  readability, invalidates older calibration caches and keeps low-confidence
+  intervals and execution limits unchanged.
+
+### Fixed
+
+- Repair the fictional e-commerce walkthrough with exact DECIMAL money,
+  reconciled order/item totals, independent SQLite checks and matching EN/RU
+  instructions. Repeat validation preserves the generation report and reuses
+  the same business rules. Existing example output must be regenerated.
 
 ### Security
 

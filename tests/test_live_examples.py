@@ -98,9 +98,11 @@ def test_relational_csv_example_preserves_generated_relationships_and_rules(tmp_
     order_ids = {row["order_id"] for row in orders}
     assert len(items) == 12
     assert {row["order_id"] for row in items} <= order_ids
-    for rows, total in ((orders, "amount"), (items, "line_total")):
-        for row in rows:
-            assert abs(Decimal(row[total]) - Decimal(row["quantity"]) * Decimal(row["unit_price"])) < Decimal("0.000001")
+    totals = {order_id: Decimal("0.00") for order_id in order_ids}
+    for row in items:
+        assert Decimal(row["line_total"]) == Decimal(row["quantity"]) * Decimal(row["unit_price"])
+        totals[row["order_id"]] += Decimal(row["line_total"])
+    assert all(Decimal(row["amount"]) == totals[row["order_id"]] for row in orders)
 
     # Independently recheck saved CSV rules, then prove a broken total is rejected.
     from test_data_agent.io.readers import load_dataset_rows, load_dataset_spec
@@ -109,15 +111,16 @@ def test_relational_csv_example_preserves_generated_relationships_and_rules(tmp_
     from test_data_agent.rules.validation import validate_business_rules
 
     rules = load_business_rules(REPOSITORY_ROOT / "examples/relational_csv/rules.yaml")
+    saved_spec = load_dataset_spec(output / "dataset_spec.yaml")
     saved_rows, errors = normalize_dataset_values(
         load_dataset_rows(output / "generated"),
-        load_dataset_spec(output / "dataset_spec.yaml"),
+        saved_spec,
     )
     assert not errors
-    assert validate_business_rules(saved_rows, rules).valid
+    assert validate_business_rules(saved_rows, rules, spec=saved_spec).valid
     broken = deepcopy(saved_rows)
     broken["order_items"][0]["line_total"] = -1
-    rejected = validate_business_rules(broken, rules)
+    rejected = validate_business_rules(broken, rules, spec=saved_spec)
     assert not rejected.valid
     assert any(result.rule_type == "formula" and result.failed > 0 for result in rejected.results)
 
@@ -134,12 +137,17 @@ def test_relational_csv_example_preserves_generated_relationships_and_rules(tmp_
     assert etl_summary["target"] == "sqlite_memory"
     assert etl_summary["row_counts"] == {"customers": 12, "orders": 12, "order_items": 12}
     assert etl_summary["rejected_invalid_mutations"] == 4
+    assert etl_summary["financial_totals_reconciled"] is True
 
     for filename, field, invalid in (
         ("orders.csv", "customer_id", "synthetic_missing_customer"),
         ("order_items.csv", "order_id", "synthetic_missing_order"),
         ("order_items.csv", "line_total", "-1"),
         ("orders.csv", "fulfilled_at", "1900-01-01T00:00:00"),
+        ("orders.csv", "amount", "999999.99"),
+        ("orders.csv", "amount", "NaN"),
+        ("order_items.csv", "unit_price", "0.001"),
+        ("order_items.csv", "quantity", "10001"),
     ):
         csv_path = output / "generated" / filename
         original = csv_path.read_bytes()
@@ -171,6 +179,31 @@ def test_relational_csv_example_preserves_generated_relationships_and_rules(tmp_
     assert report["valid"] is True
     assert report["rule_fail_count"] == 0
     assert revalidation["valid"] is True
+    assert revalidation["business_validation"]["valid"] is True
+    assert revalidation["business_validation"]["rules_sha256"] == report["rules_sha256"]
+    assert revalidation["business_validation"]["rule_count"] == report["rule_count"] == 4
+
+    # A second seeded workflow must reproduce every saved CSV byte.
+    repeated = tmp_path / "relational-repeat"
+    subprocess.run(
+        [REPOSITORY_ROOT / "examples/relational_csv/run.sh", repeated],
+        cwd=REPOSITORY_ROOT, env=environment, check=True, capture_output=True, text=True,
+    )
+    for name in ("customers", "orders", "order_items"):
+        assert (output / "generated" / f"{name}.csv").read_bytes() == (
+            repeated / "generated" / f"{name}.csv"
+        ).read_bytes()
+    original_generation = (output / "generated/validation_report.json").read_bytes()
+    original_revalidation = (output / "revalidation_report.json").read_bytes()
+    subprocess.run(
+        [installed_cli, "validate", output / "dataset_spec.yaml", output / "generated",
+         "--business-rules", REPOSITORY_ROOT / "examples/relational_csv/rules.yaml",
+         "--output", output / "second_revalidation_report.json"],
+        cwd=tmp_path, env=environment, check=True, capture_output=True, text=True,
+    )
+    assert (output / "generated/validation_report.json").read_bytes() == original_generation
+    assert (output / "revalidation_report.json").read_bytes() == original_revalidation
+    assert json.loads((output / "second_revalidation_report.json").read_text())["valid"]
 
 
 def test_python_api_example_is_installed_deterministic_and_valid(tmp_path: Path) -> None:

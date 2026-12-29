@@ -34,6 +34,22 @@
       "disposition": "open-work-or-evidence"
     },
     {
+      "change": "import-postgresql-ddl-metadata",
+      "completed": 7,
+      "open_tasks": [
+        "Obtain independent review of the exact final implementation SHA and CI.",
+        "Complete baseline reconciliation only after implementation acceptance."
+      ],
+      "missing_documents": [],
+      "spec_files": [
+        "specs/postgresql-ddl-import/spec.md"
+      ],
+      "evidence_files": [
+        "verification.md"
+      ],
+      "disposition": "open-work-or-evidence"
+    },
+    {
       "change": "port-local-improvements-1-7-1",
       "completed": 14,
       "open_tasks": [
@@ -71,6 +87,37 @@
         "review-inventory-current.json",
         "smoke-results.json"
       ],
+      "disposition": "open-work-or-evidence"
+    },
+    {
+      "change": "repair-relational-onboarding",
+      "completed": 6,
+      "open_tasks": [
+        "Obtain independent review of the final SHA and fix confirmed findings.",
+        "Complete applicable remote checks through the normal PR process."
+      ],
+      "missing_documents": [],
+      "spec_files": [
+        "specs/public-documentation/spec.md"
+      ],
+      "evidence_files": [
+        "installed-wheel-results.json",
+        "verification.md"
+      ],
+      "disposition": "open-work-or-evidence"
+    },
+    {
+      "change": "seed-aware-identifier-forecast",
+      "completed": 4,
+      "open_tasks": [
+        "Complete focused checks and independent exact-SHA review.",
+        "Record PR/CI and reconcile baseline only after delivery."
+      ],
+      "missing_documents": [],
+      "spec_files": [
+        "specs/dataset-capacity/spec.md"
+      ],
+      "evidence_files": [],
       "disposition": "open-work-or-evidence"
     },
     {
