@@ -27,6 +27,31 @@ from test_data_agent.io.workflows import (
 from test_data_agent.safety import SourceRowReuseError
 
 
+def _status_orders_profile() -> DatasetProfile:
+    return DatasetProfile(
+        source_type="json_profile",
+        entities=[
+            EntityProfile(
+                name="orders",
+                row_count=1,
+                fields=[FieldProfile(name="status", data_type="string")],
+            )
+        ],
+    )
+
+
+def _status_orders_spec() -> DatasetSpec:
+    return DatasetSpec(
+        entities=[
+            EntitySpec(
+                name="orders",
+                row_count=1,
+                fields=[FieldSpec(name="status", data_type="string")],
+            )
+        ]
+    )
+
+
 def test_generated_parquet_uses_declared_date_and_timestamp_types(tmp_path: Path) -> None:
     pq = pytest.importorskip("pyarrow.parquet")
     spec = DatasetSpec(
@@ -255,16 +280,7 @@ def test_validate_generation_bundle_rejects_incomplete_artifacts(
     capsys,
     failure,
 ) -> None:
-    profile = DatasetProfile(
-        source_type="json_profile",
-        entities=[
-            EntityProfile(
-                name="orders",
-                row_count=1,
-                fields=[FieldProfile(name="status", data_type="string")],
-            )
-        ],
-    )
+    profile = _status_orders_profile()
     output_path = tmp_path / "generated" / "orders.json"
     generate_dataset_from_profile_artifacts(
         profile,
@@ -288,16 +304,7 @@ def test_validate_generation_bundle_rejects_incomplete_artifacts(
 
 
 def test_single_entity_bundle_requires_approval_to_replace_siblings(tmp_path) -> None:
-    profile = DatasetProfile(
-        source_type="json_profile",
-        entities=[
-            EntityProfile(
-                name="orders",
-                row_count=1,
-                fields=[FieldProfile(name="status", data_type="string")],
-            )
-        ],
-    )
+    profile = _status_orders_profile()
     output_path = tmp_path / "generated" / "orders.json"
     output_path.parent.mkdir()
     existing_profile = output_path.parent / "profile.json"
@@ -562,15 +569,7 @@ def test_generate_dataset_from_csv_rejects_source_output_collision(tmp_path: Pat
 
 
 def test_generation_manifest_includes_business_validation_status(tmp_path: Path) -> None:
-    spec = DatasetSpec(
-        entities=[
-            EntitySpec(
-                name="orders",
-                row_count=1,
-                fields=[FieldSpec(name="status", data_type="string")],
-            )
-        ]
-    )
+    spec = _status_orders_spec()
 
     class InvalidBusinessReport:
         valid = False
@@ -761,15 +760,7 @@ def test_generate_dataset_bundle_rejects_estimated_oversized_output(
 ) -> None:
     monkeypatch.setenv("TEST_DATA_AGENT_MAX_OUTPUT_BYTES", "100")
     monkeypatch.setenv("TEST_DATA_AGENT_MIN_FREE_DISK_BYTES", "1")
-    spec = DatasetSpec(
-        entities=[
-            EntitySpec(
-                name="orders",
-                row_count=1,
-                fields=[FieldSpec(name="status", data_type="string")],
-            )
-        ]
-    )
+    spec = _status_orders_spec()
 
     with pytest.raises(GenerationLimitError, match="estimated generated data"):
         generate_dataset_bundle(spec, output_folder=tmp_path / "generated")
@@ -796,16 +787,7 @@ def test_staged_workflows_remove_temp_output_when_time_budget_expires(
         "test_data_agent.io.workflows.prepare_generation_budget",
         lambda spec, output_path: ExportDeadline(),
     )
-    profile = DatasetProfile(
-        source_type="json_profile",
-        entities=[
-            EntityProfile(
-                name="orders",
-                row_count=1,
-                fields=[FieldProfile(name="status", data_type="string")],
-            )
-        ],
-    )
+    profile = _status_orders_profile()
     spec = infer_dataset_spec_artifact(
         profile,
         output_path=tmp_path / "dataset_spec.yaml",
@@ -859,15 +841,7 @@ def test_generate_dataset_bundle_removes_staging_on_cancellation(
     monkeypatch: pytest.MonkeyPatch,
     tmp_path: Path,
 ) -> None:
-    spec = DatasetSpec(
-        entities=[
-            EntitySpec(
-                name="orders",
-                row_count=1,
-                fields=[FieldSpec(name="status", data_type="string")],
-            )
-        ]
-    )
+    spec = _status_orders_spec()
     monkeypatch.setattr(
         "test_data_agent.io.workflows.write_dataset_rows",
         lambda *args, **kwargs: (_ for _ in ()).throw(KeyboardInterrupt()),
@@ -884,16 +858,7 @@ def test_review_bundle_removes_staging_on_cancellation(
     monkeypatch: pytest.MonkeyPatch,
     tmp_path: Path,
 ) -> None:
-    profile = DatasetProfile(
-        source_type="json_profile",
-        entities=[
-            EntityProfile(
-                name="orders",
-                row_count=1,
-                fields=[FieldProfile(name="status", data_type="string")],
-            )
-        ],
-    )
+    profile = _status_orders_profile()
     spec = infer_dataset_spec_artifact(
         profile,
         output_path=tmp_path / "dataset_spec.yaml",
@@ -921,16 +886,7 @@ def test_single_entity_bundle_removes_staging_on_cancellation(
     monkeypatch: pytest.MonkeyPatch,
     tmp_path: Path,
 ) -> None:
-    profile = DatasetProfile(
-        source_type="json_profile",
-        entities=[
-            EntityProfile(
-                name="orders",
-                row_count=1,
-                fields=[FieldProfile(name="status", data_type="string")],
-            )
-        ],
-    )
+    profile = _status_orders_profile()
     output_path = tmp_path / "generated" / "orders.json"
     monkeypatch.setattr(
         "test_data_agent.io.workflows.write_single_entity_rows",
@@ -956,16 +912,7 @@ def test_staged_workflows_remove_partial_output_on_disk_exhaustion(
     tmp_path: Path,
     workflow: str,
 ) -> None:
-    profile = DatasetProfile(
-        source_type="json_profile",
-        entities=[
-            EntityProfile(
-                name="orders",
-                row_count=1,
-                fields=[FieldProfile(name="status", data_type="string")],
-            )
-        ],
-    )
+    profile = _status_orders_profile()
     spec = infer_dataset_spec_artifact(
         profile,
         output_path=tmp_path / "dataset_spec.yaml",
@@ -1037,16 +984,7 @@ def test_folder_publication_rolls_back_interruption_after_atomic_rename(
     tmp_path: Path,
     workflow: str,
 ) -> None:
-    profile = DatasetProfile(
-        source_type="json_profile",
-        entities=[
-            EntityProfile(
-                name="orders",
-                row_count=1,
-                fields=[FieldProfile(name="status", data_type="string")],
-            )
-        ],
-    )
+    profile = _status_orders_profile()
     spec = infer_dataset_spec_artifact(
         profile,
         output_path=tmp_path / "dataset_spec.yaml",
@@ -1082,16 +1020,7 @@ def test_single_entity_commit_restores_existing_files_when_interrupted(
     monkeypatch: pytest.MonkeyPatch,
     tmp_path: Path,
 ) -> None:
-    profile = DatasetProfile(
-        source_type="json_profile",
-        entities=[
-            EntityProfile(
-                name="orders",
-                row_count=1,
-                fields=[FieldProfile(name="status", data_type="string")],
-            )
-        ],
-    )
+    profile = _status_orders_profile()
     output_folder = tmp_path / "single"
     output_path = output_folder / "orders.json"
     generate_dataset_from_profile_artifacts(
