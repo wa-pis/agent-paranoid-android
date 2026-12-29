@@ -1219,3 +1219,20 @@ scan. Fresh report-head CI/review, remaining PR CI/delivery and owner candidate
 version/build/artifact acceptance stay open. The five historical external-evidence
 changes and three new unmerged OpenSpec changes remain active; this entry archives
 nothing and supplies neither a human-SHA audit nor an actual participant pilot.
+
+
+## 2026-12-29 source-delivery follow-up
+
+The earlier 1.9 preparation proposals and their pending CI statements above
+retain their original checkpoint. The [new reconciliation](1.9.0-baseline-reconciliation.md)
+records all seven authorized merges at main `53bc9ecb947e02f300dc5ed73b0a6a16903c5020`,
+independent exact-main technical review, five successful main workflows and the
+source-qualified 8,037 / 34 / 92.99% local gate. The three delivered onboarding,
+DDL and identifier-forecast changes now have complete canonical baselines and
+separate archive dispositions; all original files and historical tests remain.
+
+The current inventory retains five external-evidence changes. Human audit,
+participant usefulness, profile provenance and historical Trino configuration
+are still open. Forecast-control uncertainty, missing time/RSS/scratch models,
+structural complexity and further regression investigation remain engineering
+work; this archive does not claim their resolution or candidate publication.
