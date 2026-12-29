@@ -243,6 +243,10 @@ profile handoff, validation and staged publication. Its private typed
 flags before allocation; shared budgets, engine invocation and publication
 remain in the bundle workflow. `io/writers.py` and `io/readers.py` handle
 output representations and bounded reloading.
+`io/generation_result.py` owns the shared metadata-only `DatasetGenerationResult`
+model for ordinary and scalable engines. `io/workflows.py`, `io/__init__.py`
+and the package root retain their existing same-class exports; the scalable
+engine no longer imports the workflow coordinator to construct its result.
 `io/csv_encoding.py` declares reversible manifest-bound CSV scalars;
 `io/parquet_encoding.py` declares marked Parquet scalar encodings;
 `io/sql_rows.py` decodes only generated INSERT data and never executes SQL.
