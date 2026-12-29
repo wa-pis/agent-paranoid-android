@@ -179,8 +179,9 @@ measurements without replacing the historical checkpoints above. PR #824 later
 merged externally into main `36189ab4b3a432ac54a7676932ea782accdd7154`; the
 benchmark baseline stays pinned. Final candidate review, gates and installed
 artifacts require the exact-source receipt described in the
-[candidate status](1.9.0rc1-release-status.md). Concurrent draft #835 is outside
-this candidate preparation.
+[candidate status](1.9.0rc1-release-status.md). PR #835 subsequently merged
+externally into main `99f7812fde7619ee7316e9a6eb6ecbf495fbc83d`; its test-only
+refactoring and planning document are included before final qualification.
 
 The unmerged [planning PR #756](https://github.com/wa-pis/agent-paranoid-android/pull/756)
 retains these dispositions; its original proposal and historical dates remain
