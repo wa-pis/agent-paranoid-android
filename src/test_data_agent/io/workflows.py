@@ -5,9 +5,7 @@ from __future__ import annotations
 import inspect
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Callable, Literal, cast
-
-from pydantic import BaseModel
+from typing import Any, Callable, cast
 
 from test_data_agent.adapters import (
     csv_file_to_dataset_profile,
@@ -49,6 +47,7 @@ from test_data_agent.io.artifacts import (
     write_generation_manifest,
     write_json_artifact,
 )
+from test_data_agent.io.generation_result import DatasetGenerationResult as DatasetGenerationResult
 from test_data_agent.io.path_policy import (
     PathIdentity,
     ensure_directory,
@@ -76,17 +75,6 @@ from test_data_agent.validation.reconciliation import (
 
 
 BusinessRulesApplier = Callable[..., Any | None]
-
-
-class DatasetGenerationResult(BaseModel):
-    seed: int
-    output_format: OutputFormat
-    mode: GenerationMode
-    row_counts: dict[str, int]
-    validation: DatasetValidationReport
-    business_validation: Any | None = None
-    synthetic: Literal[True] = True
-    source_rows_copied: Literal[False] = False
 
 
 @dataclass(frozen=True)

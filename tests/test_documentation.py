@@ -124,7 +124,7 @@ def test_readme_is_a_focused_entrypoint() -> None:
 
     assert len(readme.splitlines()) <= 140
     assert (
-        f'python3 -m pip install "agent-paranoid-android=={PROJECT_VERSION}"'
+        f'python3 -m pip install "agent-paranoid-android=={STABLE_VERSION}"'
         in readme
     )
     assert "agent-paranoid-android[mcp,trino]" not in readme
@@ -132,7 +132,17 @@ def test_readme_is_a_focused_entrypoint() -> None:
     if PROJECT_VERSION != STABLE_VERSION:
         assert re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+rc[0-9]+", PROJECT_VERSION)
         evidence = ROOT / "docs" / f"release-evidence-{PROJECT_VERSION}.md"
-        if evidence.is_file():
+        unpublished_checklist = evidence.is_file() and (
+            "**Unpublished acceptance checklist.**" in evidence.read_text()
+        )
+        if unpublished_checklist:
+            assert f"Candidate `{PROJECT_VERSION}` is being prepared locally" in readme
+            assert f"docs/{PROJECT_VERSION}-release-status.md" in readme
+            status = (ROOT / "docs" / f"{PROJECT_VERSION}-release-status.md").read_text()
+            assert "**Unpublished candidate preparation.**" in status
+            assert f"Candidate `{PROJECT_VERSION}` is published" not in readme
+            assert f'pip install "agent-paranoid-android=={PROJECT_VERSION}"' not in readme
+        elif evidence.is_file():
             assert f"Candidate `{PROJECT_VERSION}` is published" in readme
         else:
             assert f"docs/{PROJECT_VERSION}-release-status.md" in readme
@@ -497,9 +507,6 @@ def test_completed_openspec_changes_are_archived_and_baselined() -> None:
         "trino-authenticated-profiling", "bounded-profile-statistics",
         "port-local-improvements-1-7-1",
         "project-evidence-and-onboarding",
-        "repair-relational-onboarding",
-        "seed-aware-identifier-forecast",
-        "import-postgresql-ddl-metadata",
     } == active
 
     # Merged development has a baseline; package acceptance remains separate.
@@ -1219,10 +1226,10 @@ def test_installation_documents_dependency_budgets() -> None:
     for maximum in (10, 11, 20, 25, 35):
         assert f"| {maximum} |" in footprint
     assert 'pip install "agent-paranoid-android[all]"' not in installation
-    assert f'"agent-paranoid-android=={PROJECT_VERSION}"' in installation
+    assert f'"agent-paranoid-android=={STABLE_VERSION}"' in installation
     for extra in ("parquet", "mcp", "mcp,trino", "openai"):
         assert (
-            f'"agent-paranoid-android[{extra}]=={PROJECT_VERSION}"'
+            f'"agent-paranoid-android[{extra}]=={STABLE_VERSION}"'
             in installation
         )
     assert f"The stable release is `{STABLE_VERSION}`" in installation
@@ -1509,7 +1516,7 @@ def test_gigachat_documentation_matches_provider_boundary() -> None:
     assert "--provider gigachat" in cli
     assert "OpenAI remains the default provider" in cli
     assert f'agent-paranoid-android[gigachat]=={STABLE_VERSION}' in guide
-    assert f'agent-paranoid-android[gigachat]=={PROJECT_VERSION}' in installation
+    assert f'agent-paranoid-android[gigachat]=={STABLE_VERSION}' in installation
     assert "TLS verification cannot be disabled" in configuration
 
 

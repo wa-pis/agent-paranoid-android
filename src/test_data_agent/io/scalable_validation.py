@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Any
 
 from test_data_agent.core.dataset import DatasetSpec
+from test_data_agent.core.field import FieldSpec
 from test_data_agent.core.execution_policy import MAX_SCALABLE_JSON_ROW_CHARS
 from test_data_agent.core.csv_reader import ScopedDictReader
 from test_data_agent.core.limits import GenerationBudget, GenerationLimitError, output_folder_size, read_limited_text
@@ -152,23 +153,33 @@ def validate_scalable_bundle(spec: DatasetSpec, folder: Path, *,
         raise ValueError('scalable bundle contains untracked artifacts')
     domains = {key: index for index, key in enumerate(sorted(
         (entity.name, field.name) for entity in spec.entities for field in entity.fields if field.is_identifier))}
+    domain_count = max(1, len(domains))
     for entity_index in (plan.entity_order if plan is not None else range(len(spec.entities))):
         entity = spec.entities[entity_index]
         count = 0
         batch = []
+        expected_names: set[str] | None = None
+        primary_field: FieldSpec | None = None
+        primary_domain = 0
         path = safe_entity_artifact_path(folder, entity.name, '.'+manifest.output_format.value)
         for row in _rows(
             path, manifest.output_format, [f.name for f in entity.fields], policy.batch_size,
             check_deadline=budget.check,
         ):
             budget.check('streaming validation')
-            if not isinstance(row, dict) or set(row) != {f.name for f in entity.fields}:
+            if not isinstance(row, dict):
+                raise ValueError('streamed row schema mismatch')
+            if expected_names is None:
+                expected_names = {f.name for f in entity.fields}
+            if set(row) != expected_names:
                 raise ValueError('streamed row schema mismatch')
             if entity.primary_key is not None:
-                field = entity.field(entity.primary_key)
-                expected = synthetic_identifier(entity.name, field, count, manifest.seed,
-                    domain=domains[(entity.name, field.name)], domain_count=max(1, len(domains)))
-                if str(row.get(field.name)) != str(expected):
+                if primary_field is None:
+                    primary_field = entity.field(entity.primary_key)
+                    primary_domain = domains[(entity.name, primary_field.name)]
+                expected = synthetic_identifier(entity.name, primary_field, count, manifest.seed,
+                    domain=primary_domain, domain_count=domain_count)
+                if str(row.get(primary_field.name)) != str(expected):
                     raise ValueError('streamed synthetic key range or ordering is invalid')
             count += 1
             if count > entity.row_count:
@@ -180,6 +191,9 @@ def validate_scalable_bundle(spec: DatasetSpec, folder: Path, *,
                     merge_relationship_metrics(relationship_metrics, validate_relational_rows(
                         spec, plan, entity_index, batch, start=count-len(batch), seed=manifest.seed, budget=budget))
                 batch = []
+                # Callbacks can edit the live specification between batches.
+                expected_names = None
+                primary_field = None
             if resident_high_water_bytes() > policy.max_memory_bytes:
                 raise GenerationLimitError('streaming validation exceeded memory policy')
         if batch:

@@ -1,0 +1,70 @@
+diff --git a/docs/reference/application-boundaries.md b/docs/reference/application-boundaries.md
+index 5f6e84a19..020d0cf8d 100644
+--- a/docs/reference/application-boundaries.md
++++ b/docs/reference/application-boundaries.md
+@@ -81,7 +81,8 @@ composition root moves internally.
+ ## JSON Schema Import Ownership (Local, Unreleased)
+ 
+ The local `import-json-schema` command adds a review-only file consumer in this
+-development checkout; it is absent from published stable `1.8.2`.
++development checkout and locally built unpublished `1.9.0rc1` artifacts; it is
++absent from published stable `1.8.2`.
+ `cli_parser.py` declares the required options and `cli_commands.py` delegates
+ to the private `io/_json_schema_import.py:import_json_schema_file` workflow.
+ That workflow owns bounded single-capture file access, identity/stability checks,
+@@ -524,9 +525,14 @@ RC5 publication is recorded separately from this ownership map. Registration
+ is not dataset authorization or completion of the broader transformation/session
+ acceptance campaign.
+ 
+-## Capacity And Scalable Generation (Unreleased)
++<a id="capacity-and-scalable-generation-unreleased"></a>
+ 
+-`estimate_dataset_capacity` is an additive workspace-scoped generator MCP tool.
++## Capacity And Scalable Generation
++
++Stable `1.8.2` already provides the workspace-scoped generator MCP tool
++`estimate_dataset_capacity` and the capacity/scalable generation owners below.
++The unpublished `1.9.0rc1` refinements retain these public execution boundaries;
++their final acceptance is tracked in the [candidate status](../1.9.0rc1-release-status.md).
+ The CLI `estimate-capacity` and Python `io.capacity.estimate_dataset_capacity`
+ share the pure `generation.capacity` forecast and bounded synthetic calibration.
+ `core.execution_policy` owns the finite opt-in policy; `generation.scalable` owns
+@@ -538,6 +544,9 @@ and its seeded output remain the default. See [capacity usage](../how-to/dataset
+ 
+ ## PostgreSQL DDL Import Ownership (Local, Unreleased)
+ 
++This owner is available in the development checkout and locally built unpublished
++`1.9.0rc1` artifacts; published stable `1.8.2` does not include the command.
++
+ `import-postgres-ddl` delegates from CLI parsing/dispatch to the private
+ `io/_postgres_ddl_import.py` workflow. Stable bounded capture reuses the existing
+ metadata importer capture owner; candidate publication uses the existing
+diff --git a/docs/reference/cli.md b/docs/reference/cli.md
+index 2e7837048..7c295a045 100644
+--- a/docs/reference/cli.md
++++ b/docs/reference/cli.md
+@@ -76,8 +76,9 @@ eligibility, fallback, limits and the separate deterministic `tiled-v1` stream.
+ 
+ ### Import JSON Schema (Local, Unreleased)
+ 
+-`import-json-schema` is available only in the local development checkout. The
+-published stable `1.8.2` package does not provide this command.
++`import-json-schema` is available in the local development checkout or locally
++built unpublished `1.9.0rc1` artifacts. The published stable `1.8.2` package does
++not provide this command. See the [candidate status](../1.9.0rc1-release-status.md).
+ It reads schema metadata and saves a reviewable `DatasetSpec` JSON candidate:
+ 
+ ```bash
+@@ -488,8 +489,10 @@ and [session settings](configuration.md#configured-sql-session-bounds-16-rc).
+ 
+ ## import-postgres-ddl (Local, Unreleased)
+ 
+-This development checkout provides a bounded local PostgreSQL DDL importer for
+-reviewable generation recipes. Published stable `1.8.2` does not provide it.
++The local development checkout and locally built unpublished `1.9.0rc1` artifacts
++provide a bounded local PostgreSQL DDL importer for reviewable generation recipes.
++Published stable `1.8.2` does not provide it. See the
++[candidate status](../1.9.0rc1-release-status.md).
+ It parses metadata only: no SQL execution, database connection, network access,
+ provider call or generated rows. It requires a local regular UTF-8 input file,
+ an explicit count per table and seed, and a fresh `.json` destination. Symlinks,

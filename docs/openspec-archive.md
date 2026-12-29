@@ -243,3 +243,23 @@ integration, without claiming universal input-immutability compliance.
 The current inventory contains five remaining active changes; their evidence
 gaps are unchanged. This archive changes no runtime, source access, dependency,
 activation, version or release.
+
+
+## 2026-12-29 merged 1.9 development reconciliation
+
+Normal archival of `import-postgresql-ddl-metadata`,
+`repair-relational-onboarding` and `seed-aware-identifier-forecast` integrates
+six complete requirements and eleven scenarios after source delivery through
+reviewed #823/#820/#822 and aggregate #825 at exact main `53bc9ecb947e02f300dc5ed73b0a6a16903c5020`.
+The [reconciliation](development/1.9.0-baseline-reconciliation.md) and
+[manifest](development/evidence/2027-1.9.0-baseline-reconciliation.json) bind all
+14 original files, full canonical bodies and 23 historical activation patches.
+Original unchecked tasks and verification checkpoints remain unchanged; separate
+dispositions close only reviewed development delivery and baseline integration.
+The two public-documentation bodies also match draft #756's proposed additions
+verbatim; other draft leftovers and closure remain separate work.
+
+The current inventory again contains five historical evidence-dependent
+changes. Human review, participant pilot, historical Trino configuration and
+profile provenance gaps remain open. No runtime, budget, approval, activation,
+dependency, version or release publication changes with this bookkeeping.

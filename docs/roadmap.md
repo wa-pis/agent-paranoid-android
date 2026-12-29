@@ -145,46 +145,58 @@ sizes were inside the summed ranges. These results cover one fictional workload
 on that source, not PR #815's merge or a release artifact. CSV-only forecast error,
 time/RSS/scratch forecast errors, larger workloads and external pilots remain open.
 
-### 1.9.0 Preparation Checkpoint
+### 1.9.0 Development Integration
 
-The [consolidated report](development/1.9.0-preparation.md) now records six
-implementation/evidence proposals plus report [#825](https://github.com/wa-pis/agent-paranoid-android/pull/825):
-whole-package audit/validator allocation [#819](https://github.com/wa-pis/agent-paranoid-android/pull/819),
-exact-money onboarding [#820](https://github.com/wa-pis/agent-paranoid-android/pull/820),
-24 source-bound resource runs [#821](https://github.com/wa-pis/agent-paranoid-android/pull/821),
-seed-aware forecasts [#822](https://github.com/wa-pis/agent-paranoid-android/pull/822),
-bounded PostgreSQL DDL [#823](https://github.com/wa-pis/agent-paranoid-android/pull/823)
-and Parquet scalar/column separation [#826](https://github.com/wa-pis/agent-paranoid-android/pull/826).
-All seven draft PRs are unmerged; authoritative main remains fetched `73f3d88e5`.
+The [preparation report](development/1.9.0-preparation.md) preserves its original
+unmerged checkpoint. The [current source-bound reconciliation](development/1.9.0-baseline-reconciliation.md)
+records all seven delivered PRs #819–#823, #825 and #826 on main
+`53bc9ecb947e02f300dc5ed73b0a6a16903c5020`: validator allocation, exact-money
+onboarding, resource evidence, seed-aware forecasts, bounded PostgreSQL DDL,
+readiness documentation and Parquet scalar/column separation. #819 and #825
+merged normally; the other five entered through #825's preserved history.
 
-Exact integration `1b76a056c9` passes independent 89-path merge review, the full
-release gate (**8,037 passed, 34 skipped; 92.99% coverage**), strict docs/OpenSpec
-and new wheel/sdist base plus optional Parquet installed checks. Artifacts keep
-version 1.8.2 as internal development builds. A first sandbox attempt failed on
-eight controlling-TTY fixtures; the unchanged-source rerun with TTY access passes,
-and both attempt records are retained. The earlier `9eee32ec7` qualification and
-four raw snapshots remain historical and unchanged.
+Exact-main independent agent review found no blocking issue. Its five push
+workflows passed; the local release gate recorded 8,037 passed / 34 conditional
+skips / 92.99% coverage. Rebuilt wheel/sdist base and optional Parquet checks
+matched all 184 runtime Python payloads. These are source-qualified internal
+1.8.2 development artifacts, not 1.9.0rc1 package acceptance or publication.
 
-CSV forecast errors improve +48.69%/+48.64%→+21.09%/+21.03% for related 1k/10k
-rows per table and +9.20%/+9.19%→+3.52%/+3.51% for independent 100k/1M rows.
-Controls remain uncertain; time/RSS/scratch have no metadata model. Validator
-auxiliary allocations fall 7.09%/7.21% without a speedup claim. The Parquet split
-narrows ownership (coordinator complexity 62→33, helper 30), while module sum
-154→155 and physical lines 430→434 rise. Its six-process probe has **+2.88%**
-median call time with overlapping ranges and identical outputs; a small overhead
-remains possible. There is no global complexity reduction or speedup claim.
-The cached clean-wheel onboarding rehearsal takes 2.562 s, excluding downloads
-and operator review; this is not a participant pilot.
+Normal archival reconciles the complete onboarding, DDL and identifier-forecast
+requirements after reviewed delivery, preserving original proposal/evidence
+bytes and historical unchecked task lines. The regenerated inventory retains
+five changes with absent external/human/pilot evidence. Source-bound prior
+resource/Parquet measurements keep their original SHA and uncertainty; no new
+speedup, global complexity reduction or time/RSS/scratch forecast model is claimed.
+Stable 1.8.2 remains recommended. The next candidate requires separately
+qualified final source, version and installed artifacts; no publication is
+approved by this reconciliation.
 
-Observed #819/#820/#821/#822/#823 and prior #825 heads are green. #821's narrow
-four-fingerprint correction passes history scanning after its recorded source-hash
-false positives. #826 still has 11 pending checks (40 passed / 5 skipped, no
-failures at poll); this refreshed #825 head requires fresh CI and review.
-Five pre-existing OpenSpec changes stay open for external evidence. New
-onboarding/DDL/estimator proposals stay active until delivered and reconciled;
-none is archived. Stable 1.8.2 remains recommended.
-**1.9.0rc1 is not ready for publication**: exact-head CI/delivery, final report
-review and owner candidate-version/artifact acceptance remain separate gates.
+### Current Candidate And Planning Disposition
+
+The [unpublished 1.9.0rc1 handoff](development/1.9.0rc1-readiness.md) adds the
+corrected `5939563` development-1.8.2 gate and serialized `53bc9ec`/`f86e12b`
+measurements without replacing the historical checkpoints above. PR #824 later
+merged externally into main `36189ab4b3a432ac54a7676932ea782accdd7154`; the
+benchmark baseline stays pinned. Final candidate review, gates and installed
+artifacts require the exact-source receipt described in the
+[candidate status](1.9.0rc1-release-status.md). PR #835 subsequently merged
+externally into main `99f7812fde7619ee7316e9a6eb6ecbf495fbc83d`; its test-only
+refactoring and planning document are included before final qualification.
+
+The unmerged [planning PR #756](https://github.com/wa-pis/agent-paranoid-android/pull/756)
+retains these dispositions; its original proposal and historical dates remain
+historical evidence, not current delivery commitments.
+
+| Planning item | Current disposition |
+| --- | --- |
+| P0 DDL, first-run onboarding and relational checks | Delivered only within reviewed, scoped development main and its recorded workloads; this does not establish final RC artifact acceptance or a participant pilot. |
+| Baseline/archive reconciliation and P1 inventory guard | #827 and #828 are prepared for separate acceptance; the guard must retain five external-evidence tasks. |
+| Bounded capacity progression | Retain 100K → 1M total rows across 5–10 tables as future gated work, with relationship shape, per-entity counts, rules, output format and resource admission defined before measurement. It is not supported capacity or completed evidence. |
+| Proposed pilot metrics | First successful demo within 3 minutes, a useful validated scenario within 15 minutes, successful target ETL loads in at least 80% of pilots and at least 50% repeat use after 30 days remain **unaccepted hypotheses** requiring a real participant pilot. Record denominators, measurement conditions and operator help; fictional automated checks cannot accept them. |
+| Dedicated 1.11.x integration/version window | Defer the version and integration-window choice to the owner and current planning. The proposed December 14, 2026 checkpoint and its 30-day dates are obsolete as current schedule commitments. |
+
+Do not close #756 at this checkpoint. Propose closure only after #827/#828 are
+accepted and these planning dispositions are retained in the current roadmap.
 
 ### Capability And Scale Backlog
 
@@ -201,8 +213,9 @@ close baseline/archive work for merged development; product-release acceptance
 remains separate. Stable 1.8.2 does not include this command; broader JSON Schema
 support is uncommitted.
 
-SQL DDL import remains a separate usability proposal; ORM models and dbt
-schema.yml follow confirmed demand. OpenAPI, registry/diff tools
+Broader SQL DDL import remains future usability work beyond the reviewed bounded
+local importer in development main; ORM models and dbt schema.yml follow confirmed
+demand. OpenAPI, registry/diff tools
 and a plugin SDK require concrete integration cases. REST, a Web UI and
 remote/distributed generation are deferred until demand justifies their attack
 surface and operating cost. Existing CLI/Python/MCP adapters must keep shared

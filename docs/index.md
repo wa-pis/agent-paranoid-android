@@ -10,6 +10,10 @@ explicit specification, then review the plan before generating fresh values.
 
 Stable `1.8.2` is the recommended release.
 
+Candidate `1.9.0rc1` is being prepared locally and is unpublished. See its
+[status](1.9.0rc1-release-status.md) and [release notes](release-notes-1.9.0rc1.md).
+Final source review, combined gates and artifact acceptance are pending.
+
 The stable package and all three container images passed
 [public artifact verification](1.8.2-release-status.md). The first accepted stable
 documentation checkpoint is [C1 (`e6269d2`)](release-evidence-1.8.2.md#first-accepted-documentation-checkpoint-c1).

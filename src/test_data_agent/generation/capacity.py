@@ -129,9 +129,12 @@ def estimate_capacity(spec: DatasetSpec, *, database: Literal["logical", "postgr
         raise ValueError("capacity estimation requires entities")
     multiplier = (spec.generation_settings.load_multiplier
                   if spec.generation_settings.mode == "load_test" else 1)
-    identifier_domains = max(1, sum(field.is_identifier for entity in spec.entities for field in entity.fields))
-    domains = {key: index for index, key in enumerate(sorted(
-        (entity.name, field.name) for entity in spec.entities for field in entity.fields if field.is_identifier))}
+    identifier_keys = sorted(
+        (entity.name, field.name) for entity in spec.entities for field in entity.fields if field.is_identifier)
+    identifier_domains = max(1, len(identifier_keys))
+    domains = {key: index for index, key in enumerate(identifier_keys)}
+    del identifier_keys
+    seed = spec.generation_settings.seed or 0
     reference_rows: dict[tuple[str, str], int] = {}
     policy = spec.generation_settings.execution_policy
     if policy is not None and policy.engine == 'scalable-relational-v1':
@@ -141,25 +144,33 @@ def estimate_capacity(spec: DatasetSpec, *, database: Literal["logical", "postgr
     entities = []
     for entity in spec.entities:
         rows = entity.row_count*multiplier
-        widths = [field_width(field.model_copy(update={'is_identifier': True})
-            if (entity.name, field.name) in reference_rows else field, rows,
-            identifier_width=(_identifier_width(field, rows, spec.generation_settings.seed or 0,
-                domains[(entity.name, field.name)], identifier_domains)
-                if field.is_identifier and rows and (entity.name, field.name) not in reference_rows else None))
-            for field in entity.fields]
+        widths = []
+        for field in entity.fields:
+            key = (entity.name, field.name)
+            if key in reference_rows:
+                width_field = field.model_copy(update={'is_identifier': True})
+                identifier_width = None
+            else:
+                width_field = field
+                identifier_width = (_identifier_width(field, rows, seed, domains[key], identifier_domains)
+                                    if field.is_identifier and rows else None)
+            widths.append(field_width(width_field, rows, identifier_width=identifier_width))
         logical = sum(item[1] for item in widths)
         text = sum(item[0] for item in widths)
-        headers = sum(len(field.name.encode("utf-8"))+1 for field in entity.fields)+2
+        column_count = len(entity.fields)
+        field_name_bytes = sum(len(field.name.encode("utf-8")) for field in entity.fields)
+        headers = field_name_bytes+column_count+2
         if fmt == "json":
-            per_row = text+sum(len(field.name.encode("utf-8"))+10 for field in entity.fields)+8
+            property_bytes = field_name_bytes+10*column_count
+            per_row = text+property_bytes+8
             size = rows*per_row+2
         elif fmt == "csv":
-            size = headers+rows*(text+len(entity.fields)+2)
+            size = headers+rows*(text+column_count+2)
         else:
             size = 2048+rows*logical*.65
         # PostgreSQL estimate: approximate MAXALIGN'd tuple plus line pointer;
         # page occupancy varies with types, nulls and wide-value externalization.
-        tuple_bytes = math.ceil((24+math.ceil(len(entity.fields)/8)+logical
+        tuple_bytes = math.ceil((24+math.ceil(column_count/8)+logical
                                  +4*sum(field.data_type == FieldType.STRING for field in entity.fields))/8)*8+4
         wide_values = any(field.data_type == FieldType.STRING and (
             int(field.distribution.get("max_length", 128))*4 > 1800
@@ -167,7 +178,7 @@ def estimate_capacity(spec: DatasetSpec, *, database: Literal["logical", "postgr
                    for item in field.distribution.get("categories", []))) for field in entity.fields)
         outside_int64 = any(field.data_type == FieldType.INTEGER and (
             ((field.is_identifier or (entity.name, field.name) in reference_rows)
-                and ((spec.generation_settings.seed or 0)*1_000_000
+                and (seed*1_000_000
                      +reference_rows.get((entity.name, field.name), rows)+1)*identifier_domains > 2**63-1)
             or (field.distribution.get('kind') == 'numeric_shape' and field.distribution['max_abs_magnitude'] >= 18)
             or any(abs(field.distribution.get(key) or 0)*field.distribution.get('scale_factor', 1) > 2**63-1
@@ -175,7 +186,7 @@ def estimate_capacity(spec: DatasetSpec, *, database: Literal["logical", "postgr
         ) for field in entity.fields)
         pg = (spread(math.ceil(rows*tuple_bytes/8168)*8192, .8, 1.5)
               if database == "postgresql" and not wide_values and not outside_int64 else None)
-        entities.append(EntityCapacity(entity=entity.name, rows=rows, cells=rows*len(entity.fields),
+        entities.append(EntityCapacity(entity=entity.name, rows=rows, cells=rows*column_count,
             file_bytes=spread(size, .35 if fmt == "parquet" else .5, 3. if fmt == "parquet" else 2.),
             logical_database_bytes=spread(rows*logical, .7, 1.4), postgres_table_bytes=pg))
     assumptions = [

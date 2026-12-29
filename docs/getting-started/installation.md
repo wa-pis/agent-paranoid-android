@@ -4,6 +4,10 @@ English · [Русский](../ru/getting-started/installation.md)
 
 Stable `1.8.2` is the recommended default.
 
+Candidate `1.9.0rc1` is unpublished local preparation. Its
+[status](../1.9.0rc1-release-status.md) tracks pending source and artifact
+acceptance. The installation commands below continue to use stable `1.8.2`.
+
 The stable package is published and its public artifacts are verified.
 See [1.8.2 release status](../1.8.2-release-status.md) for exact identities. The
 [first accepted documentation checkpoint, C1 (`e6269d2`)](../release-evidence-1.8.2.md#first-accepted-documentation-checkpoint-c1)

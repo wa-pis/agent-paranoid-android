@@ -250,10 +250,12 @@ def test_failed_rollback_retains_previous_site_outside_staging(tmp_path, monkeyp
     ("1.7.0rc1", "1.7.0rc1", "Release candidate / not stable"),
 ])
 def test_standard_plugins_preserve_stable_and_old_versions_in_preview(
-    tmp_path, version, target, status,
+    tmp_path, monkeypatch, version, target, status,
 ):
     pytest.importorskip("mkdocs")
     pytest.importorskip("mike")
+    trace = tmp_path / "git-lifecycle.jsonl"
+    monkeypatch.setenv("GIT_TRACE2_EVENT", str(trace))
     source = tmp_path / "source"
     source_tree(source)
     (source / "scripts").mkdir()
@@ -292,6 +294,7 @@ nav:
         ["-c", "commit.gpgsign=false", "commit", "-m", "fictional docs"],
     ):
         docs.command(["git", *args], cwd=source)
+    original_config = (source / ".git/config").read_bytes()
     browser = tmp_path / "fictional-browser"
     browser.write_text(
         f'#!{sys.executable}\nfrom pathlib import Path\nimport sys\nfor arg in sys.argv:\n if arg.startswith("--print-to-pdf="): Path(arg.split("=",1)[1]).write_bytes(b"%PDF-fictional")\n'
@@ -364,6 +367,7 @@ nav:
         (source / "docs/index.md").write_text("# SECOND CANDIDATE ONLY\n")
         docs.build(source, output, str(browser))
         assert (output / "index.html").read_bytes() == before
+
         assert (output / f"versions/{target}/index.html").read_bytes() == first_candidate
         second = json.loads((output / "versions/1.7.0rc2/documentation.json").read_text())
         assert second["package_commit"] == tag_commit
@@ -377,6 +381,30 @@ nav:
         versions = json.loads((output / "versions/versions.json").read_text())
         assert {entry["version"] for entry in versions} == {"1.6.0", target, "1.7.0rc2", "next"}
         assert (output / "index.html").read_bytes() == before
+
+    events = [json.loads(line) for line in trace.read_text().splitlines()]
+    repositories = {
+        event["sid"]: Path(event["worktree"])
+        for event in events
+        if event["event"] == "def_repo" and "worktree" in event
+    }
+    maintenance = [
+        event for event in events
+        if event["event"] == "child_start"
+        and "maintenance" in event.get("argv", ())
+        and event["sid"] in repositories
+        and repositories[event["sid"]].parent.name.startswith(".apa-docs-")
+    ]
+    assert maintenance
+    assert all("--no-detach" in event["argv"] for event in maintenance)
+    completed = {
+        (event["sid"], event["child_id"])
+        for event in events
+        if event["event"] == "child_exit" and event["code"] == 0
+    }
+    assert all((event["sid"], event["child_id"]) in completed for event in maintenance)
+    assert all(not repositories[event["sid"]].exists() for event in maintenance)
+    assert (source / ".git/config").read_bytes() == original_config
 
 
 def test_russian_search_and_navigation_keep_the_language(tmp_path, monkeypatch):
