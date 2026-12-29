@@ -255,14 +255,12 @@ def generate_field_value(
     typed_distribution = field.typed_distribution if resolved_distribution is False else resolved_distribution
     if isinstance(typed_distribution, CategoricalDistribution) and typed_distribution.categories:
         return weighted_choice(typed_distribution.categories, rng)
-    if field.data_type == FieldType.INTEGER:
-        numeric_distribution = typed_distribution if isinstance(typed_distribution, NumericDistribution) else None
-        numeric_shape = typed_distribution if isinstance(typed_distribution, NumericShapeDistribution) else None
-        return int(round(ranged_number(numeric_distribution, numeric_shape, distribution, rng, default_min=0, default_max=1000)))
-    if field.data_type == FieldType.FLOAT:
+    if field.data_type in {FieldType.INTEGER, FieldType.FLOAT}:
         numeric_distribution = typed_distribution if isinstance(typed_distribution, NumericDistribution) else None
         numeric_shape = typed_distribution if isinstance(typed_distribution, NumericShapeDistribution) else None
         value = ranged_number(numeric_distribution, numeric_shape, distribution, rng, default_min=0.0, default_max=1000.0)
+        if field.data_type == FieldType.INTEGER:
+            return int(round(value))
         return value if numeric_shape is not None and numeric_shape.subunit_ratio else round(value, 6)
     if field.data_type == FieldType.DECIMAL:
         assert isinstance(typed_distribution, DecimalRangeDistribution)
