@@ -7,6 +7,7 @@ from datetime import date, datetime
 from decimal import Decimal
 from typing import Literal
 
+from test_data_agent.core.detached_errors import raise_detached
 from test_data_agent.core.limits import GenerationBudget
 from test_data_agent.core.transformation_policy import BehaviorPolicy, DropAction
 
@@ -135,8 +136,4 @@ def summarize_source_retention(
         return retention_summary_from_counts(unchanged, compared, dropped)
     except (ValueError, TypeError, AttributeError, ArithmeticError):
         pass
-    try:
-        raise TransformationReportError("invalid transformation retention report")
-    except TransformationReportError as error:
-        error.__context__ = None
-        raise
+    raise_detached(TransformationReportError("invalid transformation retention report"))
