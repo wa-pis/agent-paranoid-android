@@ -9,6 +9,7 @@ from enum import StrEnum
 from typing import TYPE_CHECKING
 from urllib.parse import unquote, urlsplit
 
+from test_data_agent._trino_errors import TrinoConfigurationError as TrinoConfigurationError
 from test_data_agent._jdbc import unique_jdbc_properties, validate_jdbc_url_text
 from test_data_agent.core.sql_config import SqlConfigParser
 
@@ -36,10 +37,6 @@ TRINO_DEPLOYMENT_PROFILE_ENV = "TRINO_DEPLOYMENT_PROFILE"
 class TrinoDeploymentProfile(StrEnum):
     TRUSTED_LOCAL = "trusted-local"
     SHARED_HARDENED = "shared-hardened"
-
-
-class TrinoConfigurationError(ValueError):
-    """Raised when Trino safety boundaries are not explicitly configured."""
 
 
 _CONFIG_PARSER = SqlConfigParser(TrinoConfigurationError, "TRINO_JDBC_URL")

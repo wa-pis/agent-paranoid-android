@@ -10,11 +10,13 @@ import time
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Literal, cast
+from typing import TYPE_CHECKING, Any, Literal, cast
 from urllib.parse import urlsplit
 
-from test_data_agent.trino_config import TrinoConfigurationError
-from test_data_agent.trino_work_budget import QueryWorkBudget
+from test_data_agent._trino_errors import TrinoConfigurationError
+
+if TYPE_CHECKING:
+    from test_data_agent.trino_work_budget import QueryWorkBudget
 
 AuthMethod = Literal["none", "basic", "jwt", "kerberos", "gssapi", "oauth2", "certificate"]
 _METHODS = {"none", "basic", "jwt", "kerberos", "gssapi", "oauth2", "certificate"}
