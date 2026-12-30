@@ -12,7 +12,7 @@ import os
 from collections.abc import Callable, Iterator
 from contextlib import AbstractContextManager
 from dataclasses import dataclass, field
-from typing import Any
+from typing import Any, Protocol
 
 from test_data_agent.core.limits import (
     DEFAULT_MAX_INPUT_COLUMNS, GenerationBudget,
@@ -29,6 +29,50 @@ from test_data_agent.sql_query_source import (
     QUERY_SOURCE_POLICY_VERSION, QuerySourceColumn, SqlQueryProfileRequest,
     authorize_query_source, inspect_query_source,
 )
+
+
+class _CaptureColumn(Protocol):
+    @property
+    def name(self) -> str: ...
+
+    @property
+    def data_type(self) -> str: ...
+
+    @property
+    def nullable(self) -> bool: ...
+
+
+def _native_capture_schema(
+    columns: tuple[_CaptureColumn, ...], *,
+    column_type: type[_CaptureColumn], types: dict[str, Any],
+    decimal_pattern: str, regex: Any, arrow: Any, max_columns: int, error: str,
+) -> Any:
+    """Validate bounded native metadata without retaining backend diagnostics."""
+    try:
+        if (type(columns) is not tuple or not 0 < len(columns) <= max_columns
+                or any(type(item) is not column_type for item in columns)
+                or len({item.name for item in columns}) != len(columns)):
+            raise ValueError
+        fields = []
+        for item in columns:
+            if (type(item.name) is not str or not item.name or len(item.name) > 256
+                    or type(item.data_type) is not str or len(item.data_type) > 128
+                    or type(item.nullable) is not bool):
+                raise ValueError
+            kind = types.get(item.data_type)
+            if kind is None:
+                match = regex.fullmatch(decimal_pattern, item.data_type)
+                if match is None:
+                    raise ValueError
+                precision, scale = map(int, match.groups())
+                if not 1 <= precision <= 38 or not 0 <= scale <= precision:
+                    raise ValueError
+                kind = arrow.decimal128(precision, scale)
+            fields.append(arrow.field(item.name, kind, nullable=item.nullable))
+        return arrow.schema(fields)
+    except Exception:
+        pass
+    raise ValueError(error) from None
 
 
 @dataclass(frozen=True, repr=False)
