@@ -11,23 +11,32 @@ RC2 source, gate, Ubuntu and installed-artifact results are pending. Stable
 
 | Identity | Value |
 | --- | --- |
-| Accepted runtime baseline | Signed `v1.9.0rc1`, source `21e4b9c80f3ee7c5a439bc27222326569c457879` |
-| Preparation base | Main merge `4816f84cc640f3963cbe27a6c036fa33f5cde3a4` |
+| Published comparison baseline | Signed `v1.9.0rc1`, source `21e4b9c80f3ee7c5a439bc27222326569c457879` |
+| Integrated preparation base | Main merge `f99231876089c4b24c5e58fefb0546b99d16731e`, [PR #845](https://github.com/wa-pis/agent-paranoid-android/pull/845) |
 | Test-only repair | [PR #844](https://github.com/wa-pis/agent-paranoid-android/pull/844), head `cb746fd62342b6076d4f88b01841fb7bf0791282` |
+| Earlier RC2 feature-head qualification | `b80c9a6c764e519943bdd6809d1364b4b505c12e`; excluded #845 and does not qualify the integrated candidate |
 | Final frozen RC2 source and tree | Pending; preparation base is not the final candidate identity |
 | Commit-derived `SOURCE_DATE_EPOCH` | Pending final frozen commit |
 
-The test delta is limited to the publication-documentation overlay fixture,
+The #844 test delta is limited to the publication-documentation overlay fixture,
 its activation-patch composition and the controlling-TTY quiet-startup
 regression. The latter retains its shared 15-second deadline and existing
 approval/privacy/receipt assertions while covering a 1.1-second startup delay.
-Release-version and documentation metadata are the remaining permitted changes.
-There is no runtime change from accepted RC1; PRs #838, #839 and #840 are excluded.
+The integrated scope also includes #845 and its PR #838/#839/#840 refactoring
+stack: shared SQL configuration and aggregate normalization, detached value-free
+error boundaries, per-entity capacity forecasts and relational capacity
+preflight, with regression tests and the documentation-workflow classification
+guard. Release-version and documentation metadata complete the preparation.
+The [refactoring ledger](development/deep-refactor-original-targets.md) records
+the increments; the broader numerical goals remain open.
 
-Compare every hunk against `v1.9.0rc1`, identify the three test paths separately
-from subsequent documentation history, and reject any additional runtime,
-dependency, workflow, container, schema or activation change. The
-[RC1 evidence](release-evidence-1.9.0rc1.md) remains historical and is not new RC2
+Compare every hunk against `v1.9.0rc1`, identify the #844 test paths, #845
+runtime/test/workflow scope and subsequent documentation history separately,
+and review every included change at the final SHA. Dependency, container,
+schema and public activation changes are outside this scope. The #845 runtime
+must match reviewed main `f99231876089c4b24c5e58fefb0546b99d16731e` unless a
+specific fix receives its own review. The [RC1 evidence](release-evidence-1.9.0rc1.md)
+and earlier RC2 feature-head receipts remain historical; neither is final-main
 qualification.
 
 ## Required exact-source acceptance
