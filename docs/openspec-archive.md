@@ -10,6 +10,24 @@ behavior is described by the canonical
 [OpenSpec capabilities](https://github.com/wa-pis/agent-paranoid-android/tree/main/openspec/specs)
 and the task-oriented documentation site.
 
+## 2026-12-30 RC1 publication recheck
+
+The [1.9.0rc1 reconciliation](development/1.9.0rc1-openspec-reconciliation.md)
+rechecks four changes already archived on December 27 and 29: JSON Schema
+import, PostgreSQL DDL import, relational onboarding and seed-aware identifier
+forecasts. Their ten requirements and 27 scenarios are present in canonical
+baselines, including the JSON Schema phase normalizations recorded by its
+original manifest. Archive payloads and historical task/evidence bytes are
+unchanged. No additional active change is confirmed closed or moved in this
+checkpoint.
+
+Two capability Purpose sections now identify published candidate 1.9.0rc1;
+requirement and scenario bodies are unchanged. Five active proposals retain
+six unresolved external/human evidence tasks. The
+[stable 1.9.0 plan](development/stable-release-1.9.0-plan.md) uses the accepted
+candidate runtime and requires fresh stable-source/artifact acceptance and a
+separate publication decision. Stable 1.8.2 remains recommended.
+
 ## 2026-12-27 JSON Schema reconciliation
 
 Archived [import-json-schema-metadata](https://github.com/wa-pis/agent-paranoid-android/tree/main/openspec/changes/archive/2026-12-27-import-json-schema-metadata)

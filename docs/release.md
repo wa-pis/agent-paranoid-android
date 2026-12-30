@@ -21,6 +21,13 @@ source, signed acceptance, gates, Ubuntu preflight and publication results.
 Historical preparation and release evidence retain their own source identities;
 their results cannot be reused as final 1.9.0rc1 qualification.
 
+The [post-publication OpenSpec recheck](development/1.9.0rc1-openspec-reconciliation.md)
+confirms four existing archives without closing the five evidence-dependent
+proposals. The [stable 1.9.0 plan](development/stable-release-1.9.0-plan.md)
+prepares a metadata-only promotion of the accepted RC1 runtime, fresh exact-stable
+source/artifact gates and separate stable documentation acceptance. Preparing
+this plan does not authorize stable publication or include later refactoring.
+
 ## 1.8.2 Stable Publication
 
 Stable [1.8.2](1.8.2-release-status.md) is published from the accepted RC2

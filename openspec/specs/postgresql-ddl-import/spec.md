@@ -1,9 +1,11 @@
 # postgresql-ddl-import Specification
 
 ## Purpose
-Record the merged, unreleased development contract for bounded local PostgreSQL
-DDL metadata import into an unapproved DatasetSpec. Stable 1.8.2 does not include
-this command; package acceptance and publication are separate release gates.
+Record the reviewed contract for bounded local PostgreSQL DDL metadata import
+into an unapproved DatasetSpec, included in published candidate 1.9.0rc1.
+Stable 1.8.2 does not include this command. Exact-source package and public-artifact
+acceptance are recorded in `docs/release-evidence-1.9.0rc1.md`; baseline
+reconciliation and release acceptance remain separate decisions.
 
 ## Requirements
 
