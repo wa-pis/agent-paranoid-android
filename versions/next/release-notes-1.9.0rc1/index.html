@@ -149,7 +149,7 @@
   
   <li class="toctree-l1"><a class="reference internal" href="../roadmap/">Roadmap</a></li>
   
-  <li class="toctree-l1"><a class="reference internal" href="../1.9.0rc1-release-status/">1.9.0rc1 Status (Unpublished)</a></li>
+  <li class="toctree-l1"><a class="reference internal" href="../1.9.0rc1-release-status/">1.9.0rc1 Status</a></li>
   
   <li class="toctree-l1 current"><a class="reference internal current" href="#">1.9.0rc1 Release Notes</a>
     <ul class="current">
@@ -225,7 +225,7 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Historical / maintainer material</strong> · Package 1.9.0rc1
   <br>Package source 21e4b9c80f3ee7c5a439bc27222326569c457879
-  <br>Documentation 21e4b9c80f3ee7c5a439bc27222326569c457879
+  <br>Documentation 6e858d70434b6854cd2659d7a7fe356c0b72102a
   <br><a href="../../../versions/stable/">Stable version selector</a> · <a href="../downloads/">Downloads</a>
 </aside>
 
@@ -233,10 +233,10 @@
 
                 <h1 id="190rc1-release-notes">1.9.0rc1 release notes<a class="headerlink" href="#190rc1-release-notes" title="Permanent link">&para;</a></h1>
 <p>English · <a href="../ru/release-notes-1.9.0rc1/">Русский</a></p>
-<p><strong>Unpublished candidate preparation.</strong> Stable 1.8.2 remains recommended.
-These notes classify the delivered development changes since stable <code>v1.8.2</code>;
-they do not announce publication. See <a href="../1.9.0rc1-release-status/">candidate status</a>
-and the <a href="../release-evidence-1.9.0rc1/">pending acceptance checklist</a>.</p>
+<p><strong>Published candidate; public artifacts verified.</strong> Stable 1.8.2 remains
+recommended. These notes classify the candidate changes since stable <code>v1.8.2</code>.
+See <a href="../1.9.0rc1-release-status/">candidate status</a> and
+<a href="../release-evidence-1.9.0rc1/">release evidence</a> before installing the candidate.</p>
 <h2 id="user-facing-changes-since-182">User-facing changes since 1.8.2<a class="headerlink" href="#user-facing-changes-since-182" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -284,8 +284,10 @@ values; an imported schema is not dataset authorization.</p>
 <h2 id="compatibility-and-internal-stabilization">Compatibility and internal stabilization<a class="headerlink" href="#compatibility-and-internal-stabilization" title="Permanent link">&para;</a></h2>
 <p>Existing generation, validation, CLI/MCP and artifact contracts remain the
 compatibility target. Python 3.11–3.15 stays the configured support matrix;
-final exact-candidate results are pending. Dependency ranges and locked
-dependency versions are unchanged by this preparation. Existing Trino client
+exact-source CI and installed-artifact qualification are recorded in the
+<a href="../release-evidence-1.9.0rc1/">release evidence</a>, separately from completed public
+artifact acceptance and later documentation revisions. Dependency ranges and locked dependency versions are retained.
+Existing Trino client
 bounds and optional-extra support follow the
 <a href="../reference/dependency-compatibility/">dependency policy</a>.</p>
 <p>The delivered base also reduces one-to-one relationship validation retention,
@@ -305,11 +307,13 @@ regression exceeded 5%; no end-to-end speedup is claimed. The proposed global
 10% code/complexity reduction was not achieved. Cold Parquet ranges and the
 28-row banking workload remain explicit limits. Original resource reports keep
 their source, environment and admitted caps. Final complete-candidate gates,
-artifact checks and the exact-SHA qualification receipt are still pending.</p>
+artifact checks and the exact-SHA qualification receipt are recorded separately
+in the <a href="../release-evidence-1.9.0rc1/">release evidence</a>.</p>
 <h2 id="migration-from-182">Migration from 1.8.2<a class="headerlink" href="#migration-from-182" title="Permanent link">&para;</a></h2>
 <ol>
-<li>Keep the stable 1.8.2 environment for normal use until a candidate is accepted
-   and made available. This preparation supplies no public RC installation.</li>
+<li>Keep the stable 1.8.2 environment for normal use. Check the candidate's
+   publication and public-acceptance state before installing it into a separate
+   evaluation environment.</li>
 <li>Regenerate fictional e-commerce output with the matching checkout, preserve
    the original generation report, and pass the same business rules when
    validating again. Do not mix earlier rounded-money output with the repaired
@@ -343,7 +347,7 @@ transformation extension.</p>
             </div>
           </div><footer>
     <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
-        <a href="../1.9.0rc1-release-status/" class="btn btn-neutral float-left" title="1.9.0rc1 Status (Unpublished)"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../1.9.0rc1-release-status/" class="btn btn-neutral float-left" title="1.9.0rc1 Status"><span class="icon icon-circle-arrow-left"></span> Previous</a>
         <a href="../history/" class="btn btn-neutral float-right" title="History And Maintenance">Next <span class="icon icon-circle-arrow-right"></span></a>
     </div>
 

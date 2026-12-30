@@ -1,7 +1,7 @@
 {
   "package_version": "1.9.0rc1",
   "package_commit": "21e4b9c80f3ee7c5a439bc27222326569c457879",
-  "documentation_revision": "21e4b9c80f3ee7c5a439bc27222326569c457879",
+  "documentation_revision": "6e858d70434b6854cd2659d7a7fe356c0b72102a",
   "status": "Release candidate / not stable",
   "chapters": [
     "index.md",
@@ -47,11 +47,11 @@
     "ru/1.9.0rc1-release-status.md",
     "ru/release-notes-1.9.0rc1.md"
   ],
-  "index_sha256": "abecab8ffaa217aa91f3c9ef0c97b0c12bc3beaf7f05c7b89c81d93880c9c4bc",
+  "index_sha256": "4236a2de75402391825b6fb39bc0893bba2f455dc364b2f0a1336fe1b0eff161",
   "sha256": {
-    "handbook.pdf": "81dd4475043f4e543b14ba7b1d9826119fc68dd6d043b00906c61d2bf4b1360d",
-    "handbook.html": "41e9735c88d5547325355a0316735b470db993eb2258cf9973a30de602dec930",
-    "handbook.md.zip": "e53ba16e08e8ab0c9204a7a1351559f1f7844d28bac5451f933ef9ce97dbe06c",
-    "site.zip": "ce9836bd702d0e120d217d1101d1300f320a8e7316f8a61312b1bbaedd1c7eca"
+    "handbook.pdf": "353eeed0893e30e6ee063b1fdbaca3c73bb091facc91c30e89ad21ef82074d9f",
+    "handbook.html": "fd91d922505e11104e48dc5a5ec005ad6b37422144d4cf6d6b285b76cba777ea",
+    "handbook.md.zip": "a59864f7d22c77da8368c9d888e27882c17d617413876c89c418f018eb228a64",
+    "site.zip": "36f575562a9b6db1d3478b6299081a587842be1b59a7c0f8b94f9937ef3ac98c"
   }
 }

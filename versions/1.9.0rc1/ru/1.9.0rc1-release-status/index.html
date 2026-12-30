@@ -5,7 +5,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc1/ru/1.9.0rc1-release-status/" />
       <link rel="shortcut icon" href="../../img/favicon.ico" />
-    <title>Статус 1.9.0rc1 (не опубликован) - Agent Paranoid Android</title>
+    <title>Статус 1.9.0rc1 - Agent Paranoid Android</title>
     <link rel="stylesheet" href="../../css/theme.css" />
     <link rel="stylesheet" href="../../css/theme_extra.css" />
         <link href="../../css/print-site.css" rel="stylesheet" />
@@ -15,7 +15,7 @@
     
       <script>
         // Current page data
-        var mkdocs_page_name = "\u0421\u0442\u0430\u0442\u0443\u0441 1.9.0rc1 (\u043d\u0435 \u043e\u043f\u0443\u0431\u043b\u0438\u043a\u043e\u0432\u0430\u043d)";
+        var mkdocs_page_name = "\u0421\u0442\u0430\u0442\u0443\u0441 1.9.0rc1";
         var mkdocs_page_input_path = "ru/1.9.0rc1-release-status.md";
         var mkdocs_page_url = "/agent-paranoid-android/versions/1.9.0rc1/ru/1.9.0rc1-release-status/";
       </script>
@@ -140,13 +140,13 @@
   
   <li class="toctree-l1"><a class="reference internal" href="../roadmap/">Дорожная карта</a></li>
   
-  <li class="toctree-l1 current"><a class="reference internal current" href="#">Статус 1.9.0rc1 (не опубликован)</a>
+  <li class="toctree-l1 current"><a class="reference internal current" href="#">Статус 1.9.0rc1</a>
     <ul class="current">
-    <li class="toctree-l2"><a class="reference internal" href="#_1">Контрольная точка исходников</a>
+    <li class="toctree-l2"><a class="reference internal" href="#_1">Зафиксированный объём</a>
     </li>
-    <li class="toctree-l2"><a class="reference internal" href="#_2">Состояние приёмки</a>
+    <li class="toctree-l2"><a class="reference internal" href="#_2">Завершённая приёмка исходников</a>
     </li>
-    <li class="toctree-l2"><a class="reference internal" href="#_3">Совместимость и ограничения</a>
+    <li class="toctree-l2"><a class="reference internal" href="#_3">Совместимость и границы</a>
     </li>
     </ul></li>
   
@@ -182,7 +182,7 @@
     <li><a href="../" class="icon icon-home" aria-label="Документация"></a></li>
           <li class="breadcrumb-item">Русский</li>
           <li class="breadcrumb-item">Документация</li>
-      <li class="breadcrumb-item active">Статус 1.9.0rc1 (не опубликован)</li>
+      <li class="breadcrumb-item active">Статус 1.9.0rc1</li>
     <li class="wy-breadcrumbs-aside">
           <a href="https://github.com/wa-pis/agent-paranoid-android/edit/main/docs/ru/1.9.0rc1-release-status.md">Редактировать в wa-pis/agent-paranoid-android</a>
     </li>
@@ -208,7 +208,7 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Release candidate / not stable</strong> · Package 1.9.0rc1
   <br>Package source 21e4b9c80f3ee7c5a439bc27222326569c457879
-  <br>Documentation 21e4b9c80f3ee7c5a439bc27222326569c457879
+  <br>Documentation 6e858d70434b6854cd2659d7a7fe356c0b72102a
   <br><a href="../../../../versions/stable/">Stable version selector</a> · <a href="../downloads/">Скачать</a>
 </aside>
 
@@ -216,112 +216,55 @@
 
                 <h1 id="190rc1">Статус выпуска 1.9.0rc1<a class="headerlink" href="#190rc1" title="Permanent link">&para;</a></h1>
 <p><a href="../../1.9.0rc1-release-status/">English</a> · Русский</p>
-<p><strong>Подготовка неопубликованного кандидата.</strong> Рекомендуемой остаётся стабильная
-<a href="../../1.8.2-release-status/">1.8.2</a>. В метаданных указана версия <code>1.9.0rc1</code>
-со статусом Beta; это не подтверждает выпуск или приёмку артефакта.
-Публикация тега, GitHub Release, пакетов PyPI и контейнеров в эту подготовку
-не входит и не разрешена.</p>
-<h2 id="_1">Контрольная точка исходников<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
-<p>Основа подготовки — полученная с сервера ветка <code>main</code>, commit
-<a href="https://github.com/wa-pis/agent-paranoid-android/commit/53bc9ecb947e02f300dc5ed73b0a6a16903c5020"><code>53bc9ecb947e02f300dc5ed73b0a6a16903c5020</code></a>.
-Сравнение ведётся со стабильным <code>v1.8.2</code>, commit
-<a href="https://github.com/wa-pis/agent-paranoid-android/commit/8b3c5b8dfbf9ce3267d7b762fd31943dc865f694"><code>8b3c5b8dfbf9ce3267d7b762fd31943dc865f694</code></a>.
-В основе уже объединены #819–#823, #825 и #826: ограниченный импорт DDL,
-прогноз идентификаторов, реляционный пример, измерения с привязкой к исходникам
-и рефакторинг Parquet. Ограниченный импорт JSON Schema также входит в основу.
-Пользовательские изменения и границы описаны в
-<a href="../release-notes-1.9.0rc1/">заметках к кандидату</a>.</p>
-<p><a href="../../development/1.9.0rc1-readiness/">Отчёт о готовности — English</a> фиксирует
-локальную композицию, независимые технические AI-ревью и сохранённые неудачные
-попытки. Исправленная контрольная точка рефакторинга
-<code>59395633695cbcc6448436c868354553ffc97c91</code> всё ещё имеет development-версию
-<code>1.8.2</code>: полный release gate дал 8 089 успешных тестов, 34 условных пропуска,
-покрытие 93,00% и 397,11 секунды pytest. Этот результат не подтверждает целиком
-более позднюю версию исходников кандидата.</p>
-<p>Последовательные измерения сравнивают закреплённую основу <code>53bc9ec</code> с версией
-<code>f86e12b5f5beafd7b3cd988e156e83ac4c8d1b14</code>. Все 60 запусков в десяти сценариях
-успешны; три повтора каждой стороны сохранили одинаковые spec, хеши данных,
-размеры файлов данных и количества строк. Ни одна медиана времени API не выросла
-более чем на 5%; ускорение полного workflow не заявляется. Отчёт сохраняет
-разброс, ресурсы, холодные запуски Parquet и ограниченный банковский пример
-из 28 строк.</p>
-<p>Позднее PR #824 был слит внешним действием в main как
-<code>36189ab4b3a432ac54a7676932ea782accdd7154</code>; позднее #835 слит внешним действием
-в main <code>99f7812fde7619ee7316e9a6eb6ecbf495fbc83d</code>. Оба включены в кандидат;
-агент этих merge не выполнял. Основа измерений остаётся закреплённой.
-Итоговые объединение, ревью точных
-исходников и свежая приёмка должны охватить полный кандидат после этой правки
-документации. Итоговая qualification receipt в RC PR свяжет полный SHA/tree,
-ссылки на проверки, хеши локальных дистрибутивов и результаты их установки.
-Эти страницы не могут содержать собственный окончательный хеш исходников
-или переносить прежние результаты на новый SHA.</p>
-<h2 id="_2">Состояние приёмки<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
-<table>
-<thead>
-<tr>
-<th>Обязательство</th>
-<th>Состояние в этой контрольной точке</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Версия и текущая документация EN/RU</td>
-<td>Изменение версии независимо проверено; этой сводке ещё нужно ревью итоговой композиции</td>
-</tr>
-<tr>
-<td>Итоговые SHA/tree и независимое ревью всей разницы</td>
-<td>Предстоят</td>
-</tr>
-<tr>
-<td>Полные локальные release checks, строгие docs/OpenSpec и проверки безопасности</td>
-<td>Предстоят на итоговом кандидате</td>
-</tr>
-<tr>
-<td>Последовательные измерения основы и кандидата, общий отчёт</td>
-<td>Завершены для закреплённых 53bc9ec/f86e12b; итоговая receipt должна сохранить эти границы</td>
-</tr>
-<tr>
-<td>Wheel/sdist, точные хеши и независимая проверка установки</td>
-<td>Предстоят</td>
-</tr>
-<tr>
-<td>Свежие CI, Containers, Documentation, Security и Scorecard</td>
-<td>Предстоят на итоговом кандидате</td>
-</tr>
-<tr>
-<td>Ubuntu preflight без публикации для того же SHA</td>
-<td>Предстоит</td>
-</tr>
-<tr>
-<td>Merge, подписанная приёмка/тег и публичные артефакты</td>
-<td>Не разрешены этой подготовкой</td>
-</tr>
-</tbody>
-</table>
-<p><a href="../release-evidence-1.9.0rc1/">Список приёмки</a> описывает необходимые
-доказательства. Локальные сборки и тестирование разрешены; итоговые хеши
-артефактов и успешные release gates итогового кандидата здесь не заявлены.
-Прежний <a href="../../development/1.9.0-preparation/">отчёт о подготовке — English</a>
-сохраняет исторические исходники, измерения и действовавшие тогда разрешения.</p>
-<h2 id="_3">Совместимость и ограничения<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
-<p>Минимум — Python 3.11; настроенная матрица CI охватывает CPython 3.11–3.15.
-Результаты этой матрицы для итогового кандидата ещё нужны. Диапазоны зависимостей,
-extras и зафиксированные версии зависимостей сохранены; в lock меняется только
-версия корневого пакета. См.
-<a href="../../reference/dependency-compatibility/">политику совместимости — English</a>.</p>
-<p>Воспроизводимость требует записанных версии пакета, Python, зависимостей,
-locale, serializer, spec и правил. Побайтовое совпадение между версиями пакета
-не обещано. Estimator revision 2 читает прежние отчёты, но не использует старые
-кэши калибровки; результаты примера с точными денежными значениями нужно создать
-заново. См. <a href="../release-notes-1.9.0rc1/#182">переход с 1.8.2</a>.</p>
-<p>Независимый человеческий аудит безопасности, ETL-пилот с участниками,
-подтверждение конфигурации аутентификации Trino, сравнение с альтернативами
-и крупные реляционные нагрузки остаются открытыми в своих планах.
-Автоматические проверки на вымышленных данных их не закрывают. Готовность
-к enterprise, статистическая анонимность и приёмка реального источника
-не заявлены. Прежние границы генерации без исходных строк, read-only доступа
-к БД и отдельной трансформации с local receipt сохраняются. Подготовка выпуска
-не одобряет набор данных и не активирует новые маршруты трансформации.</p>
+<p><strong>Кандидат опубликован; публичные артефакты проверены.</strong>
+Рекомендуемой остаётся стабильная <a href="../../1.8.2-release-status/">1.8.2</a>.
+Владелец разрешил выпуск этого точного кандидата 2026-12-30. Подписанный
+annotated tag <code>v1.9.0rc1</code> указывает на исходники пакета <code>21e4b9c80f3ee7c5a439bc27222326569c457879</code>, tree <code>b088eb42a291cd2a18a09421efedda3181f59697</code>.
+<a href="../release-evidence-1.9.0rc1/">Свидетельства выпуска</a> разделяют завершённые
+проверки исходников, публичных артефактов и последующих редакций документации.</p>
+<h2 id="_1">Зафиксированный объём<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p><a href="https://github.com/wa-pis/agent-paranoid-android/pull/836">PR #836</a> объединил полностью проверенный кандидат в main
+с указанным SHA пакета. Последующие PR рефакторинга в тег не входят.
+<a href="../release-notes-1.9.0rc1/">Изменения</a> описывают ограниченный импорт PostgreSQL
+DDL и JSON Schema, прогноз идентификаторов, пример с точными денежными суммами,
+защиту staged-файлов и внутреннюю стабилизацию.</p>
+<p><a href="../../development/1.9.0rc1-readiness/">Исторический отчёт о готовности</a> сохраняет
+привязку измерений к их исходникам. Парное сравнение 53bc/f86 дало 60 запусков
+с одинаковыми spec/данными; ни одна медиана API не ухудшилась более чем на 5%.
+Общее ускорение не заявляется. Большие цели сокращения production-кода
+остаются незавершёнными.</p>
+<h2 id="_2">Завершённая приёмка исходников<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Независимые технические AI-ревью исходников, policy, артефактов и свидетельств
+  не нашли блокирующих замечаний на полном кандидате и точном main.</li>
+<li>CI, Containers, Documentation, Security и Scorecard прошли на SHA <code>21e4b9c80f3ee7c5a439bc27222326569c457879</code>;
+  настроенная матрица Python — 3.11–3.15.</li>
+<li>Ubuntu preflight: 8 042 успешных теста, 35 условных пропусков, 93,00693%
+  покрытия строк. Docs-кейсы проверены отдельным Documentation job.</li>
+<li>Успешны 22 профиля установки: wheel/sdist, 7 фактических MCP-профилей и 2
+  обновления с официальной stable 1.8.2. Сетевые отказы сохранены отдельно
+  от успешных частей 19+2+1.</li>
+<li>Подписанный schema-1 manifest связывает точный source, findings, AI approval,
+  четыре main gate и два хеша реальных Ubuntu distributions. Workflows
+  независимо проверяют это соответствие до публикации.</li>
+</ul>
+<p><a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/52735539635">Публичный verifier</a> прошёл все 13 jobs: восемь профилей установки, Python workflow, три
+подписанных multi-platform образа и проверку неизменяемой идентичности выпуска.
+GitHub/PyPI hashes совпали с signed acceptance. Публичные контейнеры запускались
+на AMD64; ARM64 workloads прошли отдельные проверки до публикации.
+<a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc1/">Версионное руководство</a>
+разделяет SHA пакета и последующие редакции документации. Root/stable
+остаются на 1.8.2.</p>
+<h2 id="_3">Совместимость и границы<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<p>Минимум — Python 3.11. Диапазоны зависимостей, extras и lock сохранены. Estimator
+revision 2 читает старые отчёты, но инвалидирует старые calibration caches;
+результаты примера с точными денежными суммами нужно сгенерировать заново.
+См. <a href="../release-notes-1.9.0rc1/">переход со stable</a>.</p>
+<p>Человеческий security-аудит, ETL-пилот с участником, Trino provenance,
+сравнение конкурентов и большая реляционная ёмкость остаются открытыми.
+AI-ревью не является человеческим аудитом или согласием на датасет. Выпуск
+не подтверждает enterprise readiness, статистическую анонимность, приёмку
+реальных источников, новую transformation activation или preserve approval.</p>
               
 </div>
 

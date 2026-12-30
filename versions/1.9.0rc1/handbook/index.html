@@ -149,7 +149,7 @@
   
   <li class="toctree-l1"><a class="reference internal" href="../roadmap/">Roadmap</a></li>
   
-  <li class="toctree-l1"><a class="reference internal" href="../1.9.0rc1-release-status/">1.9.0rc1 Status (Unpublished)</a></li>
+  <li class="toctree-l1"><a class="reference internal" href="../1.9.0rc1-release-status/">1.9.0rc1 Status</a></li>
   
   <li class="toctree-l1"><a class="reference internal" href="../release-notes-1.9.0rc1/">1.9.0rc1 Release Notes</a></li>
   
@@ -213,7 +213,7 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Release candidate / not stable</strong> · Package 1.9.0rc1
   <br>Package source 21e4b9c80f3ee7c5a439bc27222326569c457879
-  <br>Documentation 21e4b9c80f3ee7c5a439bc27222326569c457879
+  <br>Documentation 6e858d70434b6854cd2659d7a7fe356c0b72102a
   <br><a href="../../../versions/stable/">Stable version selector</a> · <a href="../downloads/">Downloads</a>
 </aside>
 
@@ -238,7 +238,7 @@
 <ul><li><a href="#operations-troubleshooting">Troubleshooting</a></li><li><a href="#known-issues">Known Issues</a></li></ul>
 
 <h2><a href="#section-6">Documentation</a></h2>
-<ul><li><a href="#1.9.0rc1-release-status">1.9.0rc1 Status (Unpublished)</a></li><li><a href="#release-notes-1.9.0rc1">1.9.0rc1 Release Notes</a></li></ul>
+<ul><li><a href="#1.9.0rc1-release-status">1.9.0rc1 Status</a></li><li><a href="#release-notes-1.9.0rc1">1.9.0rc1 Release Notes</a></li></ul>
 
 <h2><a href="#section-7">Русский</a></h2>
 <ul><li><a href="#section-7-1">Начало</a></li><li><a href="#section-7-2">Инструкции</a></li><li><a href="#section-7-3">Интеграции</a></li><li><a href="#section-7-4">Справочник</a></li><li><a href="#section-7-5">Помощь</a></li><li><a href="#section-7-6">Документация</a></li></ul>
@@ -253,9 +253,10 @@ without copying source rows. Start with a file, safe database metadata, or an
 explicit specification, then review the plan before generating fresh values.</p>
 <p><a id="index-project-status"></a></p>
 <p>Stable <code>1.8.2</code> is the recommended release.</p>
-<p>Candidate <code>1.9.0rc1</code> is being prepared locally and is unpublished. See its
+<p>Candidate <code>1.9.0rc1</code> is published; public artifacts are verified. See its
 <a href="#1.9.0rc1-release-status">status</a> and <a href="#release-notes-1.9.0rc1">release notes</a>.
-Final source review, combined gates and artifact acceptance are pending.</p>
+The <a href="../release-evidence-1.9.0rc1/">release evidence</a> records exact-source
+qualification separately from public package, image and documentation checks.</p>
 <p>The stable package and all three container images passed
 <a href="../1.8.2-release-status/">public artifact verification</a>. The first accepted stable
 documentation checkpoint is <a href="../release-evidence-1.8.2/#first-accepted-documentation-checkpoint-c1">C1 (<code>e6269d2</code>)</a>.
@@ -3395,113 +3396,60 @@ resource and artifact durability limits remain in their respective guides.</p>
 <p>Resolved findings and their original risk dispositions are retained in
 <a href="../security-history/">Historical Security Findings</a>.</p></section></section><section class='print-page md-section' id='section-6' heading-number='6'><h1>Documentation<a class='headerlink' href='#section-6' title='Permanent link'></a></h1><section class="print-page" id="1.9.0rc1-release-status" heading-number="6.1"><h1 aria-level="2" id="1.9.0rc1-release-status-190rc1-release-status">1.9.0rc1 release status<a class="headerlink" href="#1.9.0rc1-release-status-190rc1-release-status" title="Permanent link">&para;</a></h1>
 <p>English · <a href="#ru-1.9.0rc1-release-status">Русский</a></p>
-<p><strong>Unpublished candidate preparation.</strong> Stable
-<a href="../1.8.2-release-status/">1.8.2 remains recommended</a>. Version metadata identifies
-<code>1.9.0rc1</code> with Beta maturity; this does not establish a released or accepted
-artifact. No candidate tag, GitHub Release, PyPI package or container publication
-is authorized by this preparation.</p>
-<h2 aria-level="3" id="1.9.0rc1-release-status-source-checkpoint">Source checkpoint<a class="headerlink" href="#1.9.0rc1-release-status-source-checkpoint" title="Permanent link">&para;</a></h2>
-<p>This preparation starts from fetched default <code>main</code>
-<a href="https://github.com/wa-pis/agent-paranoid-android/commit/53bc9ecb947e02f300dc5ed73b0a6a16903c5020"><code>53bc9ecb947e02f300dc5ed73b0a6a16903c5020</code></a>.
-The comparison release is stable <code>v1.8.2</code>, commit
-<a href="https://github.com/wa-pis/agent-paranoid-android/commit/8b3c5b8dfbf9ce3267d7b762fd31943dc865f694"><code>8b3c5b8dfbf9ce3267d7b762fd31943dc865f694</code></a>.
-The checkpoint already contains merged #819–#823, #825 and #826, including
-reviewed DDL import, identifier forecasts, relational onboarding, source-bound
-measurements and Parquet refactoring. Bounded JSON Schema import is also in this
-base. See <a href="#release-notes-1.9.0rc1">release notes</a> for user impact and limits.</p>
-<p>The <a href="../development/1.9.0rc1-readiness/">qualification handoff</a> records the local
-composition, independent technical AI reviews and retained failed attempts.
-The corrected refactoring checkpoint
-<code>59395633695cbcc6448436c868354553ffc97c91</code> is still development version <code>1.8.2</code>:
-its full release gate passed 8,089 tests with 34 conditional skips, 93.00%
-coverage and 397.11 seconds of pytest time. Those results do not qualify the
-later versioned candidate as a complete source revision.</p>
-<p>Serialized measurements compare the pinned <code>53bc9ec</code> baseline with versioned
-checkpoint <code>f86e12b5f5beafd7b3cd988e156e83ac4c8d1b14</code>. All 60 attempts across
-10 cases succeeded; three repeats per side retained identical specs, data hashes,
-data-file bytes and row counts. No median API-time regression exceeded 5%; no
-end-to-end speedup is claimed. The handoff retains full ranges, resource results,
-cold Parquet observations and the limited 28-row banking scope.</p>
-<p>PR #824 subsequently merged externally into main as
-<code>36189ab4b3a432ac54a7676932ea782accdd7154</code>; PR #835 later merged externally
-at <code>99f7812fde7619ee7316e9a6eb6ecbf495fbc83d</code>. Both are included in the
-candidate; neither was merged by this task. The benchmark baseline remains
-pinned. Final integration, exact-source review and
-fresh qualification must cover the completed candidate after this documentation.
-The RC PR's final qualification receipt will bind its complete SHA/tree, gate
-links, local distribution hashes and installed-artifact results. These pages
-cannot embed their own final source hash or promote earlier results to that SHA.</p>
-<h2 aria-level="3" id="1.9.0rc1-release-status-acceptance-state">Acceptance state<a class="headerlink" href="#1.9.0rc1-release-status-acceptance-state" title="Permanent link">&para;</a></h2>
-<table>
-<thead>
-<tr>
-<th>Obligation</th>
-<th>State at this checkpoint</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Version and current EN/RU release documentation</td>
-<td>Version input independently reviewed; this handoff update requires final composition review</td>
-</tr>
-<tr>
-<td>Final integrated candidate SHA/tree and whole-delta independent review</td>
-<td>Pending</td>
-</tr>
-<tr>
-<td>Fresh full local release checks, strict docs/OpenSpec and security checks</td>
-<td>Pending on the final candidate</td>
-</tr>
-<tr>
-<td>Serialized baseline/candidate measurements and unified readiness report</td>
-<td>Completed for pinned 53bc9ec/f86e12b checkpoints; final receipt must retain that scope</td>
-</tr>
-<tr>
-<td>Wheel/sdist builds, exact hashes and independent installed-artifact checks</td>
-<td>Pending</td>
-</tr>
-<tr>
-<td>Fresh applicable CI, Containers, Documentation, Security and Scorecard</td>
-<td>Pending on the final candidate</td>
-</tr>
-<tr>
-<td>Ubuntu no-publish preflight for that exact SHA</td>
-<td>Pending</td>
-</tr>
-<tr>
-<td>Merge, signed acceptance/tag and public distribution</td>
-<td>Not authorized by this preparation</td>
-</tr>
-</tbody>
-</table>
-<p>The <a href="../release-evidence-1.9.0rc1/">acceptance checklist</a> defines the remaining
-evidence. Local builds and testing are permitted; no final artifact hashes or
-successful final-candidate release-gate results are claimed here. The earlier
-<a href="../development/1.9.0-preparation/">1.9.0 preparation report</a> remains a historical
-checkpoint with its original source, measurements and then-current permissions.</p>
-<h2 aria-level="3" id="1.9.0rc1-release-status-compatibility-and-retained-limits">Compatibility and retained limits<a class="headerlink" href="#1.9.0rc1-release-status-compatibility-and-retained-limits" title="Permanent link">&para;</a></h2>
-<p>Python 3.11 remains the minimum; the configured CI support matrix is
-CPython 3.11–3.15. Final candidate results for that matrix are pending. Dependency
-ranges, optional extras and locked dependency versions are retained; only the
-root package version changes in the lock. See the
-<a href="../reference/dependency-compatibility/">compatibility policy</a>.</p>
-<p>Seeded reproducibility depends on the recorded package, Python, dependencies,
-locale, serializer, spec and rules. Cross-version byte identity is not promised.
-Estimator revision 2 reads older reports but invalidates earlier calibration
-caches; exact-money example output must be regenerated. See the
-<a href="#release-notes-1.9.0rc1-migration-from-182">migration notes</a>.</p>
-<p>Human security audit, participant ETL pilot, authenticated Trino configuration
-provenance, competitor comparison and larger relational capacity evidence remain
-open where their own plans require them. Fictional automated checks cannot close
-those tasks. No enterprise-readiness, statistical-anonymity or live-source
-acceptance claim is made. Existing source-free generation, read-only database
-boundaries and separate receipt-gated transformation contracts remain in force.
-Release preparation grants no dataset consent or new transformation activation.</p></section><section class="print-page" id="release-notes-1.9.0rc1" heading-number="6.2"><h1 aria-level="2" id="release-notes-1.9.0rc1-190rc1-release-notes">1.9.0rc1 release notes<a class="headerlink" href="#release-notes-1.9.0rc1-190rc1-release-notes" title="Permanent link">&para;</a></h1>
+<p><strong>Published candidate; public artifacts verified.</strong>
+Stable <a href="../1.8.2-release-status/">1.8.2 remains recommended</a>. The owner authorized
+publication of this exact candidate on 2026-12-30. The signed annotated
+<code>v1.9.0rc1</code> tag identifies package source <code>21e4b9c80f3ee7c5a439bc27222326569c457879</code>, tree <code>b088eb42a291cd2a18a09421efedda3181f59697</code>.
+The <a href="../release-evidence-1.9.0rc1/">release evidence</a> records completed checks and
+the completed public-artifact checks separately from documentation revisions.</p>
+<h2 aria-level="3" id="1.9.0rc1-release-status-frozen-candidate">Frozen candidate<a class="headerlink" href="#1.9.0rc1-release-status-frozen-candidate" title="Permanent link">&para;</a></h2>
+<p><a href="https://github.com/wa-pis/agent-paranoid-android/pull/836">PR #836</a> merged the independently reviewed complete candidate
+into main at the package SHA above. Later refactoring PRs are outside this tag.
+The <a href="#release-notes-1.9.0rc1">release notes</a> describe bounded PostgreSQL DDL and
+JSON Schema import, identifier forecasts, exact-money onboarding and staged-file
+ownership protection, alongside internal stabilization.</p>
+<p>The <a href="../development/1.9.0rc1-readiness/">qualification handoff</a> retains historical
+source-scoped measurements; it is not relabelled as a later package run. The
+paired 53bc/f86 benchmark completed 60 runs with matching spec/data identities;
+no median API regression exceeded 5%, and no general speedup is claimed. The
+broader production-code reduction goals remain unfinished.</p>
+<h2 aria-level="3" id="1.9.0rc1-release-status-completed-source-acceptance">Completed source acceptance<a class="headerlink" href="#1.9.0rc1-release-status-completed-source-acceptance" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Independent technical AI source/policy and artifact/evidence reviews found
+  no blocking findings on the complete candidate and its exact-main binding.</li>
+<li>CI, Containers, Documentation, Security and Scorecard passed on exact SHA
+  <code>21e4b9c80f3ee7c5a439bc27222326569c457879</code>; the configured Python matrix is 3.11–3.15.</li>
+<li>Ubuntu preflight passed 8,042 tests with 35 conditional skips and 93.00693%
+  line coverage. Dedicated Documentation jobs covered the docs-group cases.</li>
+<li>Twenty-two isolated installed-artifact profiles passed, including wheel and
+  sdist, seven actual MCP profiles and two upgrades from official stable 1.8.2.
+  Retained network failures and 19+2+1 successful partitions are distinguished.</li>
+<li>The signed schema-1 tag binds exact source, findings, AI approval, four main
+  gates and the two actual Ubuntu distribution hashes. The release workflows
+  independently enforce this identity before publication.</li>
+</ul>
+<p><a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/52735539635">Public artifact verification</a> passed all 13 jobs: eight installation profiles, the Python workflow,
+three signed multi-platform images and immutable release resolution. GitHub/PyPI
+hashes match the signed acceptance. Public container execution was on AMD64;
+ARM64 workloads passed the separate pre-publication image checks.
+The numbered <a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc1/">candidate guide</a>
+keeps package identity separate from later documentation revisions; root/stable
+guidance stays on 1.8.2.</p>
+<h2 aria-level="3" id="1.9.0rc1-release-status-compatibility-and-limits">Compatibility and limits<a class="headerlink" href="#1.9.0rc1-release-status-compatibility-and-limits" title="Permanent link">&para;</a></h2>
+<p>Python 3.11 remains the minimum. Dependency ranges, extras and locked versions
+are retained. Estimator revision 2 reads earlier reports and invalidates older
+calibration caches; regenerate the exact-money example output. See
+<a href="#release-notes-1.9.0rc1-migration-from-182">migration guidance</a>.</p>
+<p>Human security audit, participant ETL pilot, authenticated Trino provenance,
+competitor comparison and larger relational capacity remain open. The reviews
+are technical AI reviews, not human audit or dataset consent. No enterprise
+readiness, statistical anonymity, real-source acceptance, new transformation
+activation or local preservation approval is granted by this publication.</p></section><section class="print-page" id="release-notes-1.9.0rc1" heading-number="6.2"><h1 aria-level="2" id="release-notes-1.9.0rc1-190rc1-release-notes">1.9.0rc1 release notes<a class="headerlink" href="#release-notes-1.9.0rc1-190rc1-release-notes" title="Permanent link">&para;</a></h1>
 <p>English · <a href="#ru-release-notes-1.9.0rc1">Русский</a></p>
-<p><strong>Unpublished candidate preparation.</strong> Stable 1.8.2 remains recommended.
-These notes classify the delivered development changes since stable <code>v1.8.2</code>;
-they do not announce publication. See <a href="#1.9.0rc1-release-status">candidate status</a>
-and the <a href="../release-evidence-1.9.0rc1/">pending acceptance checklist</a>.</p>
+<p><strong>Published candidate; public artifacts verified.</strong> Stable 1.8.2 remains
+recommended. These notes classify the candidate changes since stable <code>v1.8.2</code>.
+See <a href="#1.9.0rc1-release-status">candidate status</a> and
+<a href="../release-evidence-1.9.0rc1/">release evidence</a> before installing the candidate.</p>
 <h2 aria-level="3" id="release-notes-1.9.0rc1-user-facing-changes-since-182">User-facing changes since 1.8.2<a class="headerlink" href="#release-notes-1.9.0rc1-user-facing-changes-since-182" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -3549,8 +3497,10 @@ values; an imported schema is not dataset authorization.</p>
 <h2 aria-level="3" id="release-notes-1.9.0rc1-compatibility-and-internal-stabilization">Compatibility and internal stabilization<a class="headerlink" href="#release-notes-1.9.0rc1-compatibility-and-internal-stabilization" title="Permanent link">&para;</a></h2>
 <p>Existing generation, validation, CLI/MCP and artifact contracts remain the
 compatibility target. Python 3.11–3.15 stays the configured support matrix;
-final exact-candidate results are pending. Dependency ranges and locked
-dependency versions are unchanged by this preparation. Existing Trino client
+exact-source CI and installed-artifact qualification are recorded in the
+<a href="../release-evidence-1.9.0rc1/">release evidence</a>, separately from completed public
+artifact acceptance and later documentation revisions. Dependency ranges and locked dependency versions are retained.
+Existing Trino client
 bounds and optional-extra support follow the
 <a href="../reference/dependency-compatibility/">dependency policy</a>.</p>
 <p>The delivered base also reduces one-to-one relationship validation retention,
@@ -3570,11 +3520,13 @@ regression exceeded 5%; no end-to-end speedup is claimed. The proposed global
 10% code/complexity reduction was not achieved. Cold Parquet ranges and the
 28-row banking workload remain explicit limits. Original resource reports keep
 their source, environment and admitted caps. Final complete-candidate gates,
-artifact checks and the exact-SHA qualification receipt are still pending.</p>
+artifact checks and the exact-SHA qualification receipt are recorded separately
+in the <a href="../release-evidence-1.9.0rc1/">release evidence</a>.</p>
 <h2 aria-level="3" id="release-notes-1.9.0rc1-migration-from-182">Migration from 1.8.2<a class="headerlink" href="#release-notes-1.9.0rc1-migration-from-182" title="Permanent link">&para;</a></h2>
 <ol>
-<li>Keep the stable 1.8.2 environment for normal use until a candidate is accepted
-   and made available. This preparation supplies no public RC installation.</li>
+<li>Keep the stable 1.8.2 environment for normal use. Check the candidate's
+   publication and public-acceptance state before installing it into a separate
+   evaluation environment.</li>
 <li>Regenerate fictional e-commerce output with the matching checkout, preserve
    the original generation report, and pass the same business rules when
    validating again. Do not mix earlier rounded-money output with the repaired
@@ -3613,9 +3565,10 @@ transformation extension.</p></section></section><section class='print-page md-s
 <p><a href="#index">English</a> · Русский</p>
 <p>Agent Paranoid Android создаёт воспроизводимые синтетические тестовые данные по структуре CSV, безопасному профилю или проверенному <code>DatasetSpec</code>. Он нужен, когда важны схема, связи и бизнес-правила, а исходные строки нельзя передавать разработчикам.</p>
 <p>Рекомендуемая стабильная версия — <strong>1.8.2</strong>. См. <a href="../1.8.2-release-status/">статус выпуска</a>.</p>
-<p>Кандидат <code>1.9.0rc1</code> готовится локально и не опубликован. См.
+<p>Кандидат <code>1.9.0rc1</code> опубликован; публичные артефакты проверены. См.
 <a href="#ru-1.9.0rc1-release-status">статус</a> и <a href="#ru-release-notes-1.9.0rc1">изменения</a>.
-Итоговое ревью исходников, общие проверки и приёмка артефактов ещё предстоят.</p>
+<a href="../ru/release-evidence-1.9.0rc1/">Свидетельства выпуска</a> отделяют квалификацию
+точных исходников от проверок публичных пакетов, образов и документации.</p>
 <p>Для команд и примеров с <code>examples/</code> используйте опубликованную 1.8.2 и checkout той же версии.</p>
 <h2 aria-level="4" id="ru-_1">С чего начать<a class="headerlink" href="#ru-_1" title="Permanent link">&para;</a></h2>
 <table>
@@ -5405,117 +5358,61 @@ test-data-agent doctor --json
 <p>Более широкая transformation/session acceptance campaign, включая требуемое настоящее local-terminal preservation acceptance, остаётся открытой. При этом конечный набор вымышленных stable-проверок завершён с <a href="../release-evidence-1.6.0/">записанными пределами</a>; эти два scope нельзя смешивать. Автотесты не доказывают пригодность приватного набора. Provider adapters остаются experimental, resource/artifact durability имеют отдельные ограничения.</p>
 <p><a href="../ru/quality-report/">Отчёт перевода</a> перечисляет непроверенные здесь сценарии. Исторические исправления и risk dispositions сохранены в <a href="../security-history/">Security History — English</a>.</p></section></section><section class='print-page md-section' id='section-7-6' heading-number='7.6'><h1 aria-level="2">Документация<a class='headerlink' href='#section-7-6' title='Permanent link'></a></h1><section class="print-page" id="ru-1.9.0rc1-release-status" heading-number="7.6.1"><h1 aria-level="3" id="ru-1.9.0rc1-release-status-190rc1">Статус выпуска 1.9.0rc1<a class="headerlink" href="#ru-1.9.0rc1-release-status-190rc1" title="Permanent link">&para;</a></h1>
 <p><a href="#1.9.0rc1-release-status">English</a> · Русский</p>
-<p><strong>Подготовка неопубликованного кандидата.</strong> Рекомендуемой остаётся стабильная
-<a href="../1.8.2-release-status/">1.8.2</a>. В метаданных указана версия <code>1.9.0rc1</code>
-со статусом Beta; это не подтверждает выпуск или приёмку артефакта.
-Публикация тега, GitHub Release, пакетов PyPI и контейнеров в эту подготовку
-не входит и не разрешена.</p>
-<h2 aria-level="4" id="ru-1.9.0rc1-release-status-_1">Контрольная точка исходников<a class="headerlink" href="#ru-1.9.0rc1-release-status-_1" title="Permanent link">&para;</a></h2>
-<p>Основа подготовки — полученная с сервера ветка <code>main</code>, commit
-<a href="https://github.com/wa-pis/agent-paranoid-android/commit/53bc9ecb947e02f300dc5ed73b0a6a16903c5020"><code>53bc9ecb947e02f300dc5ed73b0a6a16903c5020</code></a>.
-Сравнение ведётся со стабильным <code>v1.8.2</code>, commit
-<a href="https://github.com/wa-pis/agent-paranoid-android/commit/8b3c5b8dfbf9ce3267d7b762fd31943dc865f694"><code>8b3c5b8dfbf9ce3267d7b762fd31943dc865f694</code></a>.
-В основе уже объединены #819–#823, #825 и #826: ограниченный импорт DDL,
-прогноз идентификаторов, реляционный пример, измерения с привязкой к исходникам
-и рефакторинг Parquet. Ограниченный импорт JSON Schema также входит в основу.
-Пользовательские изменения и границы описаны в
-<a href="#ru-release-notes-1.9.0rc1">заметках к кандидату</a>.</p>
-<p><a href="../development/1.9.0rc1-readiness/">Отчёт о готовности — English</a> фиксирует
-локальную композицию, независимые технические AI-ревью и сохранённые неудачные
-попытки. Исправленная контрольная точка рефакторинга
-<code>59395633695cbcc6448436c868354553ffc97c91</code> всё ещё имеет development-версию
-<code>1.8.2</code>: полный release gate дал 8 089 успешных тестов, 34 условных пропуска,
-покрытие 93,00% и 397,11 секунды pytest. Этот результат не подтверждает целиком
-более позднюю версию исходников кандидата.</p>
-<p>Последовательные измерения сравнивают закреплённую основу <code>53bc9ec</code> с версией
-<code>f86e12b5f5beafd7b3cd988e156e83ac4c8d1b14</code>. Все 60 запусков в десяти сценариях
-успешны; три повтора каждой стороны сохранили одинаковые spec, хеши данных,
-размеры файлов данных и количества строк. Ни одна медиана времени API не выросла
-более чем на 5%; ускорение полного workflow не заявляется. Отчёт сохраняет
-разброс, ресурсы, холодные запуски Parquet и ограниченный банковский пример
-из 28 строк.</p>
-<p>Позднее PR #824 был слит внешним действием в main как
-<code>36189ab4b3a432ac54a7676932ea782accdd7154</code>; позднее #835 слит внешним действием
-в main <code>99f7812fde7619ee7316e9a6eb6ecbf495fbc83d</code>. Оба включены в кандидат;
-агент этих merge не выполнял. Основа измерений остаётся закреплённой.
-Итоговые объединение, ревью точных
-исходников и свежая приёмка должны охватить полный кандидат после этой правки
-документации. Итоговая qualification receipt в RC PR свяжет полный SHA/tree,
-ссылки на проверки, хеши локальных дистрибутивов и результаты их установки.
-Эти страницы не могут содержать собственный окончательный хеш исходников
-или переносить прежние результаты на новый SHA.</p>
-<h2 aria-level="4" id="ru-1.9.0rc1-release-status-_2">Состояние приёмки<a class="headerlink" href="#ru-1.9.0rc1-release-status-_2" title="Permanent link">&para;</a></h2>
-<table>
-<thead>
-<tr>
-<th>Обязательство</th>
-<th>Состояние в этой контрольной точке</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Версия и текущая документация EN/RU</td>
-<td>Изменение версии независимо проверено; этой сводке ещё нужно ревью итоговой композиции</td>
-</tr>
-<tr>
-<td>Итоговые SHA/tree и независимое ревью всей разницы</td>
-<td>Предстоят</td>
-</tr>
-<tr>
-<td>Полные локальные release checks, строгие docs/OpenSpec и проверки безопасности</td>
-<td>Предстоят на итоговом кандидате</td>
-</tr>
-<tr>
-<td>Последовательные измерения основы и кандидата, общий отчёт</td>
-<td>Завершены для закреплённых 53bc9ec/f86e12b; итоговая receipt должна сохранить эти границы</td>
-</tr>
-<tr>
-<td>Wheel/sdist, точные хеши и независимая проверка установки</td>
-<td>Предстоят</td>
-</tr>
-<tr>
-<td>Свежие CI, Containers, Documentation, Security и Scorecard</td>
-<td>Предстоят на итоговом кандидате</td>
-</tr>
-<tr>
-<td>Ubuntu preflight без публикации для того же SHA</td>
-<td>Предстоит</td>
-</tr>
-<tr>
-<td>Merge, подписанная приёмка/тег и публичные артефакты</td>
-<td>Не разрешены этой подготовкой</td>
-</tr>
-</tbody>
-</table>
-<p><a href="../ru/release-evidence-1.9.0rc1/">Список приёмки</a> описывает необходимые
-доказательства. Локальные сборки и тестирование разрешены; итоговые хеши
-артефактов и успешные release gates итогового кандидата здесь не заявлены.
-Прежний <a href="../development/1.9.0-preparation/">отчёт о подготовке — English</a>
-сохраняет исторические исходники, измерения и действовавшие тогда разрешения.</p>
-<h2 aria-level="4" id="ru-1.9.0rc1-release-status-_3">Совместимость и ограничения<a class="headerlink" href="#ru-1.9.0rc1-release-status-_3" title="Permanent link">&para;</a></h2>
-<p>Минимум — Python 3.11; настроенная матрица CI охватывает CPython 3.11–3.15.
-Результаты этой матрицы для итогового кандидата ещё нужны. Диапазоны зависимостей,
-extras и зафиксированные версии зависимостей сохранены; в lock меняется только
-версия корневого пакета. См.
-<a href="../reference/dependency-compatibility/">политику совместимости — English</a>.</p>
-<p>Воспроизводимость требует записанных версии пакета, Python, зависимостей,
-locale, serializer, spec и правил. Побайтовое совпадение между версиями пакета
-не обещано. Estimator revision 2 читает прежние отчёты, но не использует старые
-кэши калибровки; результаты примера с точными денежными значениями нужно создать
-заново. См. <a href="#ru-release-notes-1.9.0rc1-182">переход с 1.8.2</a>.</p>
-<p>Независимый человеческий аудит безопасности, ETL-пилот с участниками,
-подтверждение конфигурации аутентификации Trino, сравнение с альтернативами
-и крупные реляционные нагрузки остаются открытыми в своих планах.
-Автоматические проверки на вымышленных данных их не закрывают. Готовность
-к enterprise, статистическая анонимность и приёмка реального источника
-не заявлены. Прежние границы генерации без исходных строк, read-only доступа
-к БД и отдельной трансформации с local receipt сохраняются. Подготовка выпуска
-не одобряет набор данных и не активирует новые маршруты трансформации.</p></section><section class="print-page" id="ru-release-notes-1.9.0rc1" heading-number="7.6.2"><h1 aria-level="3" id="ru-release-notes-1.9.0rc1-190rc1">Изменения 1.9.0rc1<a class="headerlink" href="#ru-release-notes-1.9.0rc1-190rc1" title="Permanent link">&para;</a></h1>
+<p><strong>Кандидат опубликован; публичные артефакты проверены.</strong>
+Рекомендуемой остаётся стабильная <a href="../1.8.2-release-status/">1.8.2</a>.
+Владелец разрешил выпуск этого точного кандидата 2026-12-30. Подписанный
+annotated tag <code>v1.9.0rc1</code> указывает на исходники пакета <code>21e4b9c80f3ee7c5a439bc27222326569c457879</code>, tree <code>b088eb42a291cd2a18a09421efedda3181f59697</code>.
+<a href="../ru/release-evidence-1.9.0rc1/">Свидетельства выпуска</a> разделяют завершённые
+проверки исходников, публичных артефактов и последующих редакций документации.</p>
+<h2 aria-level="4" id="ru-1.9.0rc1-release-status-_1">Зафиксированный объём<a class="headerlink" href="#ru-1.9.0rc1-release-status-_1" title="Permanent link">&para;</a></h2>
+<p><a href="https://github.com/wa-pis/agent-paranoid-android/pull/836">PR #836</a> объединил полностью проверенный кандидат в main
+с указанным SHA пакета. Последующие PR рефакторинга в тег не входят.
+<a href="#ru-release-notes-1.9.0rc1">Изменения</a> описывают ограниченный импорт PostgreSQL
+DDL и JSON Schema, прогноз идентификаторов, пример с точными денежными суммами,
+защиту staged-файлов и внутреннюю стабилизацию.</p>
+<p><a href="../development/1.9.0rc1-readiness/">Исторический отчёт о готовности</a> сохраняет
+привязку измерений к их исходникам. Парное сравнение 53bc/f86 дало 60 запусков
+с одинаковыми spec/данными; ни одна медиана API не ухудшилась более чем на 5%.
+Общее ускорение не заявляется. Большие цели сокращения production-кода
+остаются незавершёнными.</p>
+<h2 aria-level="4" id="ru-1.9.0rc1-release-status-_2">Завершённая приёмка исходников<a class="headerlink" href="#ru-1.9.0rc1-release-status-_2" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Независимые технические AI-ревью исходников, policy, артефактов и свидетельств
+  не нашли блокирующих замечаний на полном кандидате и точном main.</li>
+<li>CI, Containers, Documentation, Security и Scorecard прошли на SHA <code>21e4b9c80f3ee7c5a439bc27222326569c457879</code>;
+  настроенная матрица Python — 3.11–3.15.</li>
+<li>Ubuntu preflight: 8 042 успешных теста, 35 условных пропусков, 93,00693%
+  покрытия строк. Docs-кейсы проверены отдельным Documentation job.</li>
+<li>Успешны 22 профиля установки: wheel/sdist, 7 фактических MCP-профилей и 2
+  обновления с официальной stable 1.8.2. Сетевые отказы сохранены отдельно
+  от успешных частей 19+2+1.</li>
+<li>Подписанный schema-1 manifest связывает точный source, findings, AI approval,
+  четыре main gate и два хеша реальных Ubuntu distributions. Workflows
+  независимо проверяют это соответствие до публикации.</li>
+</ul>
+<p><a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/52735539635">Публичный verifier</a> прошёл все 13 jobs: восемь профилей установки, Python workflow, три
+подписанных multi-platform образа и проверку неизменяемой идентичности выпуска.
+GitHub/PyPI hashes совпали с signed acceptance. Публичные контейнеры запускались
+на AMD64; ARM64 workloads прошли отдельные проверки до публикации.
+<a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc1/">Версионное руководство</a>
+разделяет SHA пакета и последующие редакции документации. Root/stable
+остаются на 1.8.2.</p>
+<h2 aria-level="4" id="ru-1.9.0rc1-release-status-_3">Совместимость и границы<a class="headerlink" href="#ru-1.9.0rc1-release-status-_3" title="Permanent link">&para;</a></h2>
+<p>Минимум — Python 3.11. Диапазоны зависимостей, extras и lock сохранены. Estimator
+revision 2 читает старые отчёты, но инвалидирует старые calibration caches;
+результаты примера с точными денежными суммами нужно сгенерировать заново.
+См. <a href="#ru-release-notes-1.9.0rc1">переход со stable</a>.</p>
+<p>Человеческий security-аудит, ETL-пилот с участником, Trino provenance,
+сравнение конкурентов и большая реляционная ёмкость остаются открытыми.
+AI-ревью не является человеческим аудитом или согласием на датасет. Выпуск
+не подтверждает enterprise readiness, статистическую анонимность, приёмку
+реальных источников, новую transformation activation или preserve approval.</p></section><section class="print-page" id="ru-release-notes-1.9.0rc1" heading-number="7.6.2"><h1 aria-level="3" id="ru-release-notes-1.9.0rc1-190rc1">Изменения 1.9.0rc1<a class="headerlink" href="#ru-release-notes-1.9.0rc1-190rc1" title="Permanent link">&para;</a></h1>
 <p><a href="#release-notes-1.9.0rc1">English</a> · Русский</p>
-<p><strong>Подготовка неопубликованного кандидата.</strong> Рекомендуемой остаётся стабильная
-1.8.2. Здесь классифицированы изменения разработки после <code>v1.8.2</code>;
-публикация не объявлена. См. <a href="#ru-1.9.0rc1-release-status">статус кандидата</a>
-и <a href="../ru/release-evidence-1.9.0rc1/">незавершённый список приёмки</a>.</p>
+<p><strong>Кандидат опубликован; публичные артефакты проверены.</strong>
+Рекомендуемой остаётся стабильная 1.8.2. Здесь классифицированы изменения
+кандидата после <code>v1.8.2</code>. Перед его установкой см.
+<a href="#ru-1.9.0rc1-release-status">статус кандидата</a> и
+<a href="../ru/release-evidence-1.9.0rc1/">свидетельства выпуска</a>.</p>
 <h2 aria-level="4" id="ru-release-notes-1.9.0rc1-182">Пользовательские изменения после 1.8.2<a class="headerlink" href="#ru-release-notes-1.9.0rc1-182" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -5563,8 +5460,10 @@ locale, serializer, spec и правил. Побайтовое совпаден�
 <h2 aria-level="4" id="ru-release-notes-1.9.0rc1-_1">Совместимость и внутренняя стабилизация<a class="headerlink" href="#ru-release-notes-1.9.0rc1-_1" title="Permanent link">&para;</a></h2>
 <p>Цель совместимости — существующие контракты генерации, валидации, CLI/MCP
 и артефактов. Настроенная матрица поддержки остаётся Python 3.11–3.15;
-итоговые результаты для кандидата ещё нужны. Эта подготовка сохраняет диапазоны
-зависимостей и их версии в lock. Ограничения клиента Trino и optional extras
+CI точных исходников и квалификация установленных артефактов записаны в
+<a href="../ru/release-evidence-1.9.0rc1/">свидетельствах выпуска</a> отдельно от завершённой
+приёмки публичных артефактов и последующих редакций документации. Диапазоны зависимостей и их версии в lock сохранены.
+Ограничения клиента Trino и optional extras
 следуют <a href="../reference/dependency-compatibility/">политике зависимостей — English</a>.</p>
 <p>В основе уже уменьшено удержание ключей при one-to-one валидации, объединено
 преобразование legacy profile и выделено преобразование Parquet-ячеек.
@@ -5584,12 +5483,14 @@ inventory guard относятся к сопровождению и не рас�
 на 10% не достигнута. Разброс холодных запусков Parquet и банковский пример
 из 28 строк остаются явными ограничениями. Прежние ресурсные отчёты сохраняют
 исходники, среду и лимиты. Проверки полного итогового кандидата, артефактов
-и qualification receipt с точным SHA ещё предстоят.</p>
+и qualification receipt с точным SHA записаны отдельно в
+<a href="../ru/release-evidence-1.9.0rc1/">свидетельствах выпуска</a>.</p>
 <p><a id="ru-release-notes-1.9.0rc1-182"></a></p>
 <h2 aria-level="4" id="ru-release-notes-1.9.0rc1-182_1">Переход с 1.8.2<a class="headerlink" href="#ru-release-notes-1.9.0rc1-182_1" title="Permanent link">&para;</a></h2>
 <ol>
-<li>Для обычной работы сохраняйте стабильную среду 1.8.2 до приёмки и появления
-   доступного кандидата. Эта подготовка не предоставляет публичную установку RC.</li>
+<li>Для обычной работы сохраняйте стабильную среду 1.8.2. Перед установкой
+   кандидата в отдельную среду оценки проверьте состояние его публикации
+   и приёмки публичных артефактов.</li>
 <li>Создайте e-commerce output заново из соответствующего checkout, сохраните
    generation report и передайте те же business rules при повторной валидации.
    Не смешивайте прежний результат с округлёнными деньгами и исправленный пример.</li>

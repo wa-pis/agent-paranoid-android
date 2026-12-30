@@ -140,7 +140,7 @@
   
   <li class="toctree-l1"><a class="reference internal" href="../roadmap/">Дорожная карта</a></li>
   
-  <li class="toctree-l1"><a class="reference internal" href="../1.9.0rc1-release-status/">Статус 1.9.0rc1 (не опубликован)</a></li>
+  <li class="toctree-l1"><a class="reference internal" href="../1.9.0rc1-release-status/">Статус 1.9.0rc1</a></li>
   
   <li class="toctree-l1 current"><a class="reference internal current" href="#">Изменения 1.9.0rc1</a>
     <ul class="current">
@@ -210,7 +210,7 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Historical / maintainer material</strong> · Package 1.9.0rc1
   <br>Package source 21e4b9c80f3ee7c5a439bc27222326569c457879
-  <br>Documentation 21e4b9c80f3ee7c5a439bc27222326569c457879
+  <br>Documentation 6e858d70434b6854cd2659d7a7fe356c0b72102a
   <br><a href="../../../../versions/stable/">Stable version selector</a> · <a href="../downloads/">Скачать</a>
 </aside>
 
@@ -218,10 +218,11 @@
 
                 <h1 id="190rc1">Изменения 1.9.0rc1<a class="headerlink" href="#190rc1" title="Permanent link">&para;</a></h1>
 <p><a href="../../release-notes-1.9.0rc1/">English</a> · Русский</p>
-<p><strong>Подготовка неопубликованного кандидата.</strong> Рекомендуемой остаётся стабильная
-1.8.2. Здесь классифицированы изменения разработки после <code>v1.8.2</code>;
-публикация не объявлена. См. <a href="../1.9.0rc1-release-status/">статус кандидата</a>
-и <a href="../release-evidence-1.9.0rc1/">незавершённый список приёмки</a>.</p>
+<p><strong>Кандидат опубликован; публичные артефакты проверены.</strong>
+Рекомендуемой остаётся стабильная 1.8.2. Здесь классифицированы изменения
+кандидата после <code>v1.8.2</code>. Перед его установкой см.
+<a href="../1.9.0rc1-release-status/">статус кандидата</a> и
+<a href="../release-evidence-1.9.0rc1/">свидетельства выпуска</a>.</p>
 <h2 id="182">Пользовательские изменения после 1.8.2<a class="headerlink" href="#182" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -269,8 +270,10 @@
 <h2 id="_1">Совместимость и внутренняя стабилизация<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
 <p>Цель совместимости — существующие контракты генерации, валидации, CLI/MCP
 и артефактов. Настроенная матрица поддержки остаётся Python 3.11–3.15;
-итоговые результаты для кандидата ещё нужны. Эта подготовка сохраняет диапазоны
-зависимостей и их версии в lock. Ограничения клиента Trino и optional extras
+CI точных исходников и квалификация установленных артефактов записаны в
+<a href="../release-evidence-1.9.0rc1/">свидетельствах выпуска</a> отдельно от завершённой
+приёмки публичных артефактов и последующих редакций документации. Диапазоны зависимостей и их версии в lock сохранены.
+Ограничения клиента Trino и optional extras
 следуют <a href="../../reference/dependency-compatibility/">политике зависимостей — English</a>.</p>
 <p>В основе уже уменьшено удержание ключей при one-to-one валидации, объединено
 преобразование legacy profile и выделено преобразование Parquet-ячеек.
@@ -290,12 +293,14 @@ inventory guard относятся к сопровождению и не рас�
 на 10% не достигнута. Разброс холодных запусков Parquet и банковский пример
 из 28 строк остаются явными ограничениями. Прежние ресурсные отчёты сохраняют
 исходники, среду и лимиты. Проверки полного итогового кандидата, артефактов
-и qualification receipt с точным SHA ещё предстоят.</p>
+и qualification receipt с точным SHA записаны отдельно в
+<a href="../release-evidence-1.9.0rc1/">свидетельствах выпуска</a>.</p>
 <p><a id="182"></a></p>
 <h2 id="182_1">Переход с 1.8.2<a class="headerlink" href="#182_1" title="Permanent link">&para;</a></h2>
 <ol>
-<li>Для обычной работы сохраняйте стабильную среду 1.8.2 до приёмки и появления
-   доступного кандидата. Эта подготовка не предоставляет публичную установку RC.</li>
+<li>Для обычной работы сохраняйте стабильную среду 1.8.2. Перед установкой
+   кандидата в отдельную среду оценки проверьте состояние его публикации
+   и приёмки публичных артефактов.</li>
 <li>Создайте e-commerce output заново из соответствующего checkout, сохраните
    generation report и передайте те же business rules при повторной валидации.
    Не смешивайте прежний результат с округлёнными деньгами и исправленный пример.</li>
@@ -328,7 +333,7 @@ read-only, allowlisted и ограниченным; сводки provider/transp
             </div>
           </div><footer>
     <div class="rst-footer-buttons" role="navigation" aria-label="Навигация по странице">
-        <a href="../1.9.0rc1-release-status/" class="btn btn-neutral float-left" title="Статус 1.9.0rc1 (не опубликован)"><span class="icon icon-circle-arrow-left"></span> Назад</a>
+        <a href="../1.9.0rc1-release-status/" class="btn btn-neutral float-left" title="Статус 1.9.0rc1"><span class="icon icon-circle-arrow-left"></span> Назад</a>
         <a href="../history/" class="btn btn-neutral float-right" title="История и сопровождение">Вперед <span class="icon icon-circle-arrow-right"></span></a>
     </div>
 

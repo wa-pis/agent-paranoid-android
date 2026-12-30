@@ -149,7 +149,7 @@
   
   <li class="toctree-l1"><a class="reference internal" href="../../roadmap/">Roadmap</a></li>
   
-  <li class="toctree-l1"><a class="reference internal" href="../../1.9.0rc1-release-status/">1.9.0rc1 Status (Unpublished)</a></li>
+  <li class="toctree-l1"><a class="reference internal" href="../../1.9.0rc1-release-status/">1.9.0rc1 Status</a></li>
   
   <li class="toctree-l1"><a class="reference internal" href="../../release-notes-1.9.0rc1/">1.9.0rc1 Release Notes</a></li>
   
@@ -214,7 +214,7 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Release candidate / not stable</strong> · Package 1.9.0rc1
   <br>Package source 21e4b9c80f3ee7c5a439bc27222326569c457879
-  <br>Documentation 21e4b9c80f3ee7c5a439bc27222326569c457879
+  <br>Documentation 6e858d70434b6854cd2659d7a7fe356c0b72102a
   <br><a href="../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
 </aside>
 
@@ -222,8 +222,9 @@
 
                 <h1 id="cli-command-index">CLI Command Index<a class="headerlink" href="#cli-command-index" title="Permanent link">&para;</a></h1>
 <p>English · <a href="../../ru/reference/cli/">Русский</a></p>
-<p>This reference describes stable <code>1.8.2</code>, with explicitly marked local unreleased
-additions. Check
+<p>This reference describes stable <code>1.8.2</code>, with explicitly marked <code>1.9.0rc1</code>
+additions. The candidate is published; check its
+<a href="../../1.9.0rc1-release-status/">status</a> before installing it. Check
 <a href="../../1.8.2-release-status/">publication status</a> before installing. For complete tasks start with
 <a href="../../">the user guide</a> or <a href="../../how-to/transformation/">Transform Local Data</a>.
 Historical anchors are retained so existing links keep working.</p>
@@ -248,13 +249,12 @@ points, then exits successfully.</p>
 <li><a href="../cli-errors/">CLI Errors And Exit Codes</a></li>
 <li><a href="../shell-completion/">Shell Completion</a></li>
 </ul>
-<p>Development follow-up (unreleased): standalone profile, inference, relationship
-report and PostgreSQL SQL-export commands carry <code>--overwrite</code> through atomic
+<p>Stable 1.8.2 standalone profile, inference, relationship-report and PostgreSQL
+SQL-export commands carry <code>--overwrite</code> through atomic
 publication. Without it, a competing destination created after preflight is
 preserved, including at final installation. Explicit overwrite retains existing
-replacement behavior. This correction does not change installed release
-behavior or grant permission to replace input artifacts.</p>
-<p>Development follow-up (unreleased): <code>validate --output</code> rejects a destination
+replacement behavior. This does not grant permission to replace input artifacts.</p>
+<p>Stable 1.8.2 <code>validate --output</code> rejects a destination
 that aliases its specification, external business rules or an existing top-level
 bundle entry, including hardlinks, even with <code>--overwrite</code>. Choose a distinct
 report path. An unrelated external report can still be replaced explicitly;
@@ -327,10 +327,11 @@ These new options are absent from published 1.7.1; check
 <a href="../../1.8.2-release-status/">release status</a> and see
 <a href="../../how-to/parallel-generation/">Parallel Generation And Streaming CSV</a> for
 eligibility, fallback, limits and the separate deterministic <code>tiled-v1</code> stream.</p>
-<h3 id="import-json-schema-local-unreleased">Import JSON Schema (Local, Unreleased)<a class="headerlink" href="#import-json-schema-local-unreleased" title="Permanent link">&para;</a></h3>
-<p><code>import-json-schema</code> is available in the local development checkout or locally
-built unpublished <code>1.9.0rc1</code> artifacts. The published stable <code>1.8.2</code> package does
-not provide this command. See the <a href="../../1.9.0rc1-release-status/">candidate status</a>.
+<p><a id="import-json-schema-local-unreleased"></a></p>
+<h3 id="import-json-schema-190rc1">Import JSON Schema (1.9.0rc1)<a class="headerlink" href="#import-json-schema-190rc1" title="Permanent link">&para;</a></h3>
+<p><code>1.9.0rc1</code> adds <code>import-json-schema</code>. The published stable <code>1.8.2</code> package does
+not provide this command. The candidate is published; check the
+<a href="../../1.9.0rc1-release-status/">candidate status</a> before installing it.
 It reads schema metadata and saves a reviewable <code>DatasetSpec</code> JSON candidate:</p>
 <pre><code class="language-bash">test-data-agent import-json-schema schema.json \
   --entity widgets --count 100 --seed 7 --output dataset_spec.json
@@ -776,11 +777,12 @@ its shutdown handler, including transport failures. The module-level SDK object
 does not create sessions; custom embedding must explicitly inject and close its
 own session owner. See <a href="../../how-to/mcp/#configured-sql-sessions-16-rc">MCP session operations</a>
 and <a href="../configuration/#configured-sql-session-bounds-16-rc">session settings</a>.</p>
-<h2 id="import-postgres-ddl-local-unreleased">import-postgres-ddl (Local, Unreleased)<a class="headerlink" href="#import-postgres-ddl-local-unreleased" title="Permanent link">&para;</a></h2>
-<p>The local development checkout and locally built unpublished <code>1.9.0rc1</code> artifacts
-provide a bounded local PostgreSQL DDL importer for reviewable generation recipes.
-Published stable <code>1.8.2</code> does not provide it. See the
-<a href="../../1.9.0rc1-release-status/">candidate status</a>.
+<p><a id="import-postgres-ddl-local-unreleased"></a></p>
+<h2 id="import-postgres-ddl-190rc1">import-postgres-ddl (1.9.0rc1)<a class="headerlink" href="#import-postgres-ddl-190rc1" title="Permanent link">&para;</a></h2>
+<p><code>1.9.0rc1</code> adds a bounded local PostgreSQL DDL importer for reviewable generation
+recipes. Published stable <code>1.8.2</code> does not provide it. The candidate is
+published; check the <a href="../../1.9.0rc1-release-status/">candidate status</a> before
+installing it.
 It parses metadata only: no SQL execution, database connection, network access,
 provider call or generated rows. It requires a local regular UTF-8 input file,
 an explicit count per table and seed, and a fresh <code>.json</code> destination. Symlinks,
