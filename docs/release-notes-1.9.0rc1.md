@@ -2,10 +2,10 @@
 
 English · [Русский](ru/release-notes-1.9.0rc1.md)
 
-**Unpublished candidate preparation.** Stable 1.8.2 remains recommended.
-These notes classify the delivered development changes since stable `v1.8.2`;
-they do not announce publication. See [candidate status](1.9.0rc1-release-status.md)
-and the [pending acceptance checklist](release-evidence-1.9.0rc1.md).
+**Published candidate; public artifacts verified.** Stable 1.8.2 remains
+recommended. These notes classify the candidate changes since stable `v1.8.2`.
+See [candidate status](1.9.0rc1-release-status.md) and
+[release evidence](release-evidence-1.9.0rc1.md) before installing the candidate.
 
 ## User-facing changes since 1.8.2
 
@@ -29,8 +29,10 @@ values; an imported schema is not dataset authorization.
 
 Existing generation, validation, CLI/MCP and artifact contracts remain the
 compatibility target. Python 3.11–3.15 stays the configured support matrix;
-final exact-candidate results are pending. Dependency ranges and locked
-dependency versions are unchanged by this preparation. Existing Trino client
+exact-source CI and installed-artifact qualification are recorded in the
+[release evidence](release-evidence-1.9.0rc1.md), separately from completed public
+artifact acceptance and later documentation revisions. Dependency ranges and locked dependency versions are retained.
+Existing Trino client
 bounds and optional-extra support follow the
 [dependency policy](reference/dependency-compatibility.md).
 
@@ -52,12 +54,14 @@ regression exceeded 5%; no end-to-end speedup is claimed. The proposed global
 10% code/complexity reduction was not achieved. Cold Parquet ranges and the
 28-row banking workload remain explicit limits. Original resource reports keep
 their source, environment and admitted caps. Final complete-candidate gates,
-artifact checks and the exact-SHA qualification receipt are still pending.
+artifact checks and the exact-SHA qualification receipt are recorded separately
+in the [release evidence](release-evidence-1.9.0rc1.md).
 
 ## Migration from 1.8.2
 
-1. Keep the stable 1.8.2 environment for normal use until a candidate is accepted
-   and made available. This preparation supplies no public RC installation.
+1. Keep the stable 1.8.2 environment for normal use. Check the candidate's
+   publication and public-acceptance state before installing it into a separate
+   evaluation environment.
 2. Regenerate fictional e-commerce output with the matching checkout, preserve
    the original generation report, and pass the same business rules when
    validating again. Do not mix earlier rounded-money output with the repaired

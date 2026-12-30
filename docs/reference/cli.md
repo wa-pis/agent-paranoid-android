@@ -2,8 +2,9 @@
 
 English · [Русский](../ru/reference/cli.md)
 
-This reference describes stable `1.8.2`, with explicitly marked local unreleased
-additions. Check
+This reference describes stable `1.8.2`, with explicitly marked `1.9.0rc1`
+additions. The candidate is published; check its
+[status](../1.9.0rc1-release-status.md) before installing it. Check
 [publication status](../1.8.2-release-status.md) before installing. For complete tasks start with
 [the user guide](../index.md) or [Transform Local Data](../how-to/transformation.md).
 Historical anchors are retained so existing links keep working.
@@ -34,14 +35,13 @@ Use these focused references for task detail:
 - [CLI Errors And Exit Codes](cli-errors.md)
 - [Shell Completion](shell-completion.md)
 
-Development follow-up (unreleased): standalone profile, inference, relationship
-report and PostgreSQL SQL-export commands carry `--overwrite` through atomic
+Stable 1.8.2 standalone profile, inference, relationship-report and PostgreSQL
+SQL-export commands carry `--overwrite` through atomic
 publication. Without it, a competing destination created after preflight is
 preserved, including at final installation. Explicit overwrite retains existing
-replacement behavior. This correction does not change installed release
-behavior or grant permission to replace input artifacts.
+replacement behavior. This does not grant permission to replace input artifacts.
 
-Development follow-up (unreleased): `validate --output` rejects a destination
+Stable 1.8.2 `validate --output` rejects a destination
 that aliases its specification, external business rules or an existing top-level
 bundle entry, including hardlinks, even with `--overwrite`. Choose a distinct
 report path. An unrelated external report can still be replaced explicitly;
@@ -74,11 +74,13 @@ These new options are absent from published 1.7.1; check
 [Parallel Generation And Streaming CSV](../how-to/parallel-generation.md) for
 eligibility, fallback, limits and the separate deterministic `tiled-v1` stream.
 
-### Import JSON Schema (Local, Unreleased)
+<a id="import-json-schema-local-unreleased"></a>
 
-`import-json-schema` is available in the local development checkout or locally
-built unpublished `1.9.0rc1` artifacts. The published stable `1.8.2` package does
-not provide this command. See the [candidate status](../1.9.0rc1-release-status.md).
+### Import JSON Schema (1.9.0rc1)
+
+`1.9.0rc1` adds `import-json-schema`. The published stable `1.8.2` package does
+not provide this command. The candidate is published; check the
+[candidate status](../1.9.0rc1-release-status.md) before installing it.
 It reads schema metadata and saves a reviewable `DatasetSpec` JSON candidate:
 
 ```bash
@@ -487,12 +489,14 @@ does not create sessions; custom embedding must explicitly inject and close its
 own session owner. See [MCP session operations](../how-to/mcp.md#configured-sql-sessions-16-rc)
 and [session settings](configuration.md#configured-sql-session-bounds-16-rc).
 
-## import-postgres-ddl (Local, Unreleased)
+<a id="import-postgres-ddl-local-unreleased"></a>
 
-The local development checkout and locally built unpublished `1.9.0rc1` artifacts
-provide a bounded local PostgreSQL DDL importer for reviewable generation recipes.
-Published stable `1.8.2` does not provide it. See the
-[candidate status](../1.9.0rc1-release-status.md).
+## import-postgres-ddl (1.9.0rc1)
+
+`1.9.0rc1` adds a bounded local PostgreSQL DDL importer for reviewable generation
+recipes. Published stable `1.8.2` does not provide it. The candidate is
+published; check the [candidate status](../1.9.0rc1-release-status.md) before
+installing it.
 It parses metadata only: no SQL execution, database connection, network access,
 provider call or generated rows. It requires a local regular UTF-8 input file,
 an explicit count per table and seed, and a fresh `.json` destination. Symlinks,
