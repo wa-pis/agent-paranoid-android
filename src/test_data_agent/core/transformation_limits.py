@@ -6,6 +6,7 @@ from enum import StrEnum
 from typing import Annotated
 
 from pydantic import BaseModel, ConfigDict, Field, StrictInt
+from test_data_agent.core.detached_errors import raise_detached
 from test_data_agent.core.limits import InputLimitError
 
 PositiveLimit = Annotated[StrictInt, Field(gt=0, le=2**63 - 1)]
@@ -86,12 +87,8 @@ class EffectiveInputLimit:
 
     def check(self, amount: int, *, requested: bool = False) -> None:
         if amount > self.value:
-            try:
-                raise TransformationLimitError(self.dimension, amount, self.value, self.origin,
-                    requested=requested)
-            except TransformationLimitError as error:
-                error.__context__ = None
-                raise
+            raise_detached(TransformationLimitError(self.dimension, amount, self.value, self.origin,
+                    requested=requested))
 
 
 def resolve_input_limit(dimension: InputDimension, profile: TransformationInputLimits | None,
