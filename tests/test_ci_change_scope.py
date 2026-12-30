@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import shlex
 from pathlib import Path
 
 import yaml
@@ -20,6 +21,9 @@ def test_documentation_paths_skip_heavy_checks() -> None:
     paths = (
         "README.md",
         "docs/operations.md",
+        "docs/implementation_map.md",
+        "docs/reference/application-boundaries.md",
+        "docs/reference/cli.md",
         "openspec/specs/public-contracts/spec.md",
         "mkdocs.yml",
     )
@@ -75,6 +79,21 @@ def test_unknown_or_release_events_fail_closed() -> None:
         )
         is True
     )
+
+
+def test_documentation_job_always_checks_activation_patch_composition() -> None:
+    build = yaml.safe_load(
+        (ROOT / ".github/workflows/docs.yml").read_text()
+    )["jobs"]["build"]
+    assert "if" not in build
+    contracts = next(
+        step for step in build["steps"]
+        if step.get("name") == "Check documentation contracts"
+    )
+    assert "if" not in contracts
+    arguments = shlex.split(contracts["run"], comments=True)
+    assert arguments[:4] == ["uv", "run", "--no-sync", "pytest"]
+    assert "tests/test_activation_patches.py" in arguments[4:]
 
 
 def test_heavy_workflow_jobs_use_change_scope() -> None:
