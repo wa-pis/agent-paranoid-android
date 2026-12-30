@@ -9,7 +9,7 @@ from enum import StrEnum
 from typing import TYPE_CHECKING
 from urllib.parse import unquote, urlsplit
 
-from test_data_agent._trino_errors import TrinoConfigurationError
+from test_data_agent._trino_errors import TrinoConfigurationError as TrinoConfigurationError
 from test_data_agent._jdbc import unique_jdbc_properties, validate_jdbc_url_text
 from test_data_agent.core.sql_config import SqlConfigParser
 
