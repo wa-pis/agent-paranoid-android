@@ -9,6 +9,7 @@ from typing import Annotated, Literal, TypeAlias
 
 from pydantic import BaseModel, BeforeValidator, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr, TypeAdapter, ValidationError
 
+from test_data_agent.core.detached_errors import raise_detached
 from test_data_agent.core.limits import DEFAULT_MAX_INPUT_COLUMNS, DEFAULT_MAX_INPUT_ROWS
 from test_data_agent.core.field import FieldType
 from test_data_agent.core.decimal_units import decimal_to_units, decimal_from_units
@@ -73,11 +74,7 @@ def parse_mapping_declaration(payload: object) -> MappingSource:
     except ValidationError:
         pass
     # Also detach an ambient caller exception, not just Pydantic's context.
-    try:
-        raise MappingDeclarationError("invalid mapping declaration")
-    except MappingDeclarationError as error:
-        error.__context__ = None
-        raise
+    raise_detached(MappingDeclarationError("invalid mapping declaration"))
 
 
 def validate_inline_mapping_shape(payload: object, *, key_width: int) -> InlineMapping:
@@ -97,11 +94,7 @@ def validate_inline_mapping_shape(payload: object, *, key_width: int) -> InlineM
             seen.add(key)
         if valid:
             return declaration
-    try:
-        raise MappingDeclarationError("invalid inline mapping shape")
-    except MappingDeclarationError as error:
-        error.__context__ = None
-        raise
+    raise_detached(MappingDeclarationError("invalid inline mapping shape"))
 
 
 def validate_inline_scalar_mapping(
@@ -140,11 +133,7 @@ def validate_inline_scalar_mapping(
                 nullable=nullable)
         except (ValueError, TypeError):
             pass
-        try:
-            raise MappingDeclarationError("invalid typed inline mapping")
-        except MappingDeclarationError as error:
-            error.__context__ = None
-            raise
+        raise_detached(MappingDeclarationError("invalid typed inline mapping"))
     scalar_types = {FieldType.STRING: str, FieldType.INTEGER: int,
                     FieldType.FLOAT: float, FieldType.BOOLEAN: bool,
                     FieldType.DATE: str, FieldType.DATETIME: str}
@@ -178,8 +167,4 @@ def validate_inline_scalar_mapping(
                                 valid = False
     if valid:
         return declaration
-    try:
-        raise MappingDeclarationError("invalid typed inline mapping")
-    except MappingDeclarationError as error:
-        error.__context__ = None
-        raise
+    raise_detached(MappingDeclarationError("invalid typed inline mapping"))

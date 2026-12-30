@@ -195,3 +195,118 @@ def test_mismatched_key_types_fail_before_allocation():
 def test_declaration_count_is_bounded_before_edge_iteration():
     with pytest.raises(RelationalScenarioError, match="count exceeds"):
         prepare(spec(), [scenario()] * 1001)
+
+
+@pytest.mark.parametrize(("mode", "mismatched_type", "invalid_ratio", "pool", "orphans", "counts", "message"), [
+    pytest.param("mixed", True, 0.25, None, 7, (2, 0),
+                 "relational scenarios require matching integer or string key types", id="key-types-before-policy"),
+    pytest.param("valid", False, 0, None, 7, (2, 0),
+                 "controlled orphans require mixed or negative mode", id="mode-before-capacity"),
+    pytest.param("mixed", False, 0.25, None, 7, (2, 0),
+                 "relational scenarios cannot combine an unscoped invalid ratio", id="ratio-before-capacity"),
+    pytest.param("negative", False, 0, None, 7, (2, 0),
+                 "relational scenarios cannot combine negative business-rule injection", id="business-mode-before-capacity"),
+    pytest.param("mixed", False, 0, None, 7, (2, 0),
+                 "controlled orphan count exceeds eligible children", id="orphans-before-width"),
+    pytest.param("mixed", False, 0, 2, 2, (2, 0),
+                 "fan-out counts must match bounded generated parent ordinals", id="width-before-parent-pool"),
+    pytest.param("mixed", False, 0, 2, 2, (2, 0, 0),
+                 "fan-out requires distinct non-null generated parent keys", id="parent-pool-before-unique-children"),
+    pytest.param("mixed", False, 0, None, 2, (2, 0, 0),
+                 "fan-out conflicts with unique child keys", id="unique-children-before-total"),
+    pytest.param("mixed", False, 0, None, 2, (1, 1, 1),
+                 "fan-out and orphan totals must match eligible children", id="total-before-capacity"),
+    pytest.param("mixed", False, 0, None, 2, None,
+                 "generated parent capacity cannot satisfy the scenario", id="capacity-before-key-writers"),
+    pytest.param("mixed", False, 0, None, 3, (1, 1, 1),
+                 "relational scenario conflicts with a key field rule", id="key-writers-after-capacity"),
+])
+def test_policy_and_capacity_error_order_with_simultaneous_violations(
+    mode, mismatched_type, invalid_ratio, pool, orphans, counts, message,
+):
+    from test_data_agent.rules.models import BusinessRules
+    source = spec(mode=mode, one_to_one=True)
+    source.business_rules = BusinessRules(field_rules=[{
+        "table": "children", "field": "parent_key", "required": True,
+    }])
+    source.generation_settings.invalid_ratio = invalid_ratio
+    if mismatched_type:
+        source.entities[1].fields[0].data_type = "string"
+    if pool is not None:
+        source.entities[0].primary_key = None
+        source.entities[0].fields[0].distribution = {"kind": "synthetic_identifier", "pool_size": pool}
+    before = source.model_dump_json()
+    with pytest.raises(RelationalScenarioError) as caught:
+        prepare(source, [scenario(orphan_count=orphans, fanout_counts=counts)])
+    assert str(caught.value) == message
+    assert source.model_dump_json() == before
+
+
+class RecordingBudget(GenerationBudget):
+    """Record original checkpoints and cumulative work without changing either."""
+
+    def __init__(self):
+        self.trace = []
+        super().__init__(clock=lambda: 0.0)
+
+    def check(self, stage):
+        self.trace.append((stage, self._rule_evaluations))
+        super().check(stage)
+
+
+@pytest.mark.parametrize(("case", "tail", "work", "message"), [
+    pytest.param("success", (6, 6, 7, 8, 9, 9, 9, 9), 9, None, id="complete-fanout"),
+    pytest.param("unique", (6, 6), 7, "fan-out conflicts with unique child keys", id="first-fanout-failure"),
+    pytest.param("total", (6, 6, 7, 8, 9), 9,
+                 "fan-out and orphan totals must match eligible children", id="completed-fanout-failure"),
+    pytest.param("capacity", (), 6, "generated parent capacity cannot satisfy the scenario", id="capacity-without-fanout"),
+    pytest.param("writer", (6, 6, 7, 8, 9, 9, 9, 9, 9), 10,
+                 "relational scenario conflicts with a key field rule", id="key-writer-after-fanout"),
+    pytest.param("quota", (6, 6), 7, "deterministic rules exceeded 6 evaluations", id="shared-work-exhaustion"),
+])
+def test_capacity_preflight_preserves_original_budget_work_and_checkpoint_trace(case, tail, work, message, monkeypatch):
+    from test_data_agent.rules.models import BusinessRules
+    if case == "quota":
+        monkeypatch.setenv("TEST_DATA_AGENT_MAX_BUSINESS_RULE_EVALUATIONS", "6")
+    source = spec(mode="mixed", one_to_one=case in {"unique", "capacity"})
+    declaration = scenario(fanout_counts=(1, 2, 2) if case == "total" else (1, 2, 3))
+    if case == "unique":
+        declaration = scenario(orphan_count=3, fanout_counts=(2, 1, 0))
+    elif case == "capacity":
+        declaration = scenario(orphan_count=2)
+    elif case == "writer":
+        source.business_rules = BusinessRules(field_rules=[{
+            "table": "children", "field": "parent_key", "required": True,
+        }])
+    budget = RecordingBudget()
+    if message is None:
+        prepare_relational_scenarios(source, (declaration,), seed=7, budget=budget)
+    else:
+        with pytest.raises(GenerationLimitError if case == "quota" else RelationalScenarioError) as caught:
+            prepare_relational_scenarios(source, (declaration,), seed=7, budget=budget)
+        assert str(caught.value) == message
+    # Exact baseline trace through sizes, active edges and the selected edge.
+    counts = (0, 0, 1, 2, 2, 2, 3, 3, 3, 4, 4, 5, 5, 5, 6) + tail
+    expected = [("relational scenario preflight", 0)]
+    expected += [("deterministic rule evaluation", count) for count in counts]
+    if message is None:
+        expected.append(("relational scenario binding", work))
+    assert budget.trace == expected
+    assert budget._rule_evaluations == work
+
+
+def test_empty_declarations_keep_binding_trace_and_skip_scenario_policy():
+    from test_data_agent.rules.models import BusinessRules
+    source = spec(mode="negative", one_to_one=True)
+    source.generation_settings.invalid_ratio = 0.25
+    source.business_rules = BusinessRules(field_rules=[{
+        "table": "children", "field": "parent_key", "required": True,
+    }])
+    budget = RecordingBudget()
+    plan = prepare_relational_scenarios(source, (), seed=7, budget=budget)
+    assert plan.scenarios == ()
+    assert budget.trace == [
+        ("relational scenario preflight", 0),
+        *[("deterministic rule evaluation", count) for count in (0, 0, 1, 2, 2, 2, 3, 3, 3)],
+        ("relational scenario binding", 3),
+    ]

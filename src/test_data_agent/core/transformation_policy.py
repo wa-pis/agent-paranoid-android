@@ -10,6 +10,7 @@ from zoneinfo import ZoneInfo
 
 from pydantic import Field, StrictBool, StrictInt, StrictStr, ValidationError, model_validator
 
+from test_data_agent.core.detached_errors import raise_detached
 from test_data_agent.core.dataset import DatasetProfile
 from test_data_agent.core.field import FieldProfile, FieldType
 from test_data_agent.core.limits import DEFAULT_MAX_INPUT_COLUMNS
@@ -128,11 +129,7 @@ class TemporalType(_PrivateModel):
             return parsed.strftime(self.output_format)
         except (ValueError, TypeError, OverflowError, KeyError, re.error):
             pass
-        try:
-            raise BehaviorPolicyError("invalid temporal conversion")
-        except BehaviorPolicyError as error:
-            error.__context__ = None
-            raise
+        raise_detached(BehaviorPolicyError("invalid temporal conversion"))
 
     @model_validator(mode="after")
     def validate_settings(self) -> "TemporalType":
@@ -304,11 +301,7 @@ def parse_behavior_policy(payload: object) -> BehaviorPolicy:
         return BehaviorPolicy.model_validate(payload)
     except ValidationError:
         pass
-    try:
-        raise BehaviorPolicyError("invalid behavior policy")
-    except BehaviorPolicyError as error:
-        error.__context__ = None
-        raise
+    raise_detached(BehaviorPolicyError("invalid behavior policy"))
 
 
 def validate_policy_field_coverage(policy: BehaviorPolicy, profile: DatasetProfile) -> None:
@@ -352,11 +345,7 @@ def validate_policy_field_coverage(policy: BehaviorPolicy, profile: DatasetProfi
     except ValueError:
         valid = False
     if not valid:
-        try:
-            raise BehaviorPolicyError("invalid policy field coverage")
-        except BehaviorPolicyError as error:
-            error.__context__ = None
-            raise
+        raise_detached(BehaviorPolicyError("invalid policy field coverage"))
 
 
 def transformation_schema_fingerprint(profile: DatasetProfile) -> str:
@@ -368,11 +357,7 @@ def transformation_schema_fingerprint(profile: DatasetProfile) -> str:
     except ValidationError:
         pass
     if not valid:
-        try:
-            raise BehaviorPolicyError("invalid source schema")
-        except BehaviorPolicyError as error:
-            error.__context__ = None
-            raise
+        raise_detached(BehaviorPolicyError("invalid source schema"))
     schema = [{"entity": entity.name, "fields": [
         {"name": field.name, "type": field.data_type.value, "nullable": field.nullable,
          **({"precision": field.decimal_precision, "scale": field.decimal_scale}
@@ -388,11 +373,7 @@ def validate_policy_profile(policy: BehaviorPolicy, profile: DatasetProfile) -> 
     policy = parse_behavior_policy(policy)
     validate_policy_field_coverage(policy, profile)
     if policy.schema_fingerprint != transformation_schema_fingerprint(profile):
-        try:
-            raise BehaviorPolicyError("source schema mismatch")
-        except BehaviorPolicyError as error:
-            error.__context__ = None
-            raise
+        raise_detached(BehaviorPolicyError("source schema mismatch"))
 
 
 def _system_field_comment(field: FieldProfile) -> str:

@@ -5,6 +5,7 @@ from collections.abc import Hashable
 
 import yaml
 
+from test_data_agent.core.detached_errors import raise_detached
 from test_data_agent.core.limits import GenerationBudget
 from test_data_agent.core.dataset import DatasetSpec, parse_dataset_spec_payload
 from test_data_agent.core.serialization import LimitedSafeLoader
@@ -46,11 +47,7 @@ def load_generation_policy_yaml(payload: bytes, *, max_bytes: int, budget: Gener
         return result
     except (ValueError, yaml.YAMLError, KeyError, AttributeError, TypeError):
         pass
-    try:
-        raise BehaviorPolicyError("invalid private generation policy")
-    except BehaviorPolicyError as error:
-        error.__context__ = None
-        raise
+    raise_detached(BehaviorPolicyError("invalid private generation policy"))
 
 
 def load_behavior_policy_yaml(payload: bytes, *, max_bytes: int, budget: GenerationBudget) -> BehaviorPolicy:
@@ -63,11 +60,7 @@ def load_behavior_policy_yaml(payload: bytes, *, max_bytes: int, budget: Generat
         return result
     except (ValueError, yaml.YAMLError, KeyError, AttributeError, TypeError):
         pass
-    try:
-        raise BehaviorPolicyError("invalid private policy YAML")
-    except BehaviorPolicyError as error:
-        error.__context__ = None
-        raise
+    raise_detached(BehaviorPolicyError("invalid private policy YAML"))
 
 
 def dump_behavior_policy_yaml(policy: BehaviorPolicy, *, max_bytes: int, budget: GenerationBudget) -> bytes:
@@ -84,8 +77,4 @@ def dump_behavior_policy_yaml(policy: BehaviorPolicy, *, max_bytes: int, budget:
         return payload
     except (ValueError, yaml.YAMLError):
         pass
-    try:
-        raise BehaviorPolicyError("invalid private policy YAML")
-    except BehaviorPolicyError as error:
-        error.__context__ = None
-        raise
+    raise_detached(BehaviorPolicyError("invalid private policy YAML"))

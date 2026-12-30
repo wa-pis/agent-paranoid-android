@@ -2,13 +2,17 @@
 from __future__ import annotations
 
 import math
-from typing import Literal
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from test_data_agent.core.dataset import DatasetSpec
 from test_data_agent.core.field import FieldSpec, FieldType
 from test_data_agent.core.fingerprints import model_fingerprint
+
+if TYPE_CHECKING:
+    from test_data_agent.core.entity import EntitySpec
 
 
 class EstimateRange(BaseModel):
@@ -119,6 +123,60 @@ def field_width(field: FieldSpec, rows: int, *, identifier_width: float | None =
     return text*non_null, logical*non_null
 
 
+def _estimate_entity_capacity(
+    entity: EntitySpec, *, multiplier: int, fmt: str, database: Literal["logical", "postgresql"],
+    seed: int, domains: Mapping[tuple[str, str], int], identifier_domains: int,
+    reference_rows: Mapping[tuple[str, str], int],
+) -> EntityCapacity:
+    """Forecast one entity's file, logical payload and optional physical layout."""
+    rows = entity.row_count*multiplier
+    widths = []
+    for field in entity.fields:
+        key = (entity.name, field.name)
+        if key in reference_rows:
+            width_field = field.model_copy(update={'is_identifier': True})
+            identifier_width = None
+        else:
+            width_field = field
+            identifier_width = (_identifier_width(field, rows, seed, domains[key], identifier_domains)
+                                if field.is_identifier and rows else None)
+        widths.append(field_width(width_field, rows, identifier_width=identifier_width))
+    logical = sum(item[1] for item in widths)
+    text = sum(item[0] for item in widths)
+    column_count = len(entity.fields)
+    field_name_bytes = sum(len(field.name.encode("utf-8")) for field in entity.fields)
+    headers = field_name_bytes+column_count+2
+    if fmt == "json":
+        property_bytes = field_name_bytes+10*column_count
+        per_row = text+property_bytes+8
+        size = rows*per_row+2
+    elif fmt == "csv":
+        size = headers+rows*(text+column_count+2)
+    else:
+        size = 2048+rows*logical*.65
+    # PostgreSQL estimate: approximate MAXALIGN'd tuple plus line pointer;
+    # page occupancy varies with types, nulls and wide-value externalization.
+    tuple_bytes = math.ceil((24+math.ceil(column_count/8)+logical
+                             +4*sum(field.data_type == FieldType.STRING for field in entity.fields))/8)*8+4
+    wide_values = any(field.data_type == FieldType.STRING and (
+        int(field.distribution.get("max_length", 128))*4 > 1800
+        or any(len(str(item.get("value", "")).encode("utf-8")) > 1800
+               for item in field.distribution.get("categories", []))) for field in entity.fields)
+    outside_int64 = any(field.data_type == FieldType.INTEGER and (
+        ((field.is_identifier or (entity.name, field.name) in reference_rows)
+            and (seed*1_000_000
+                 +reference_rows.get((entity.name, field.name), rows)+1)*identifier_domains > 2**63-1)
+        or (field.distribution.get('kind') == 'numeric_shape' and field.distribution['max_abs_magnitude'] >= 18)
+        or any(abs(field.distribution.get(key) or 0)*field.distribution.get('scale_factor', 1) > 2**63-1
+               for key in ('min_value', 'max_value', 'p05', 'p95'))
+    ) for field in entity.fields)
+    pg = (spread(math.ceil(rows*tuple_bytes/8168)*8192, .8, 1.5)
+          if database == "postgresql" and not wide_values and not outside_int64 else None)
+    return EntityCapacity(entity=entity.name, rows=rows, cells=rows*column_count,
+        file_bytes=spread(size, .35 if fmt == "parquet" else .5, 3. if fmt == "parquet" else 2.),
+        logical_database_bytes=spread(rows*logical, .7, 1.4), postgres_table_bytes=pg)
+
+
 def estimate_capacity(spec: DatasetSpec, *, database: Literal["logical", "postgresql"] = "logical") -> CapacityEstimate:
     if database not in {'logical', 'postgresql'}:
         raise ValueError('supported database models are logical and postgresql; other physical layouts are unknown')
@@ -141,54 +199,13 @@ def estimate_capacity(spec: DatasetSpec, *, database: Literal["logical", "postgr
         parents = {entity.name: entity.row_count*multiplier for entity in spec.entities}
         reference_rows = {(r.child_entity, r.child_field): parents[r.parent_entity]
             for r in spec.relationships if r.status != 'rejected' and r.parent_entity in parents}
-    entities = []
-    for entity in spec.entities:
-        rows = entity.row_count*multiplier
-        widths = []
-        for field in entity.fields:
-            key = (entity.name, field.name)
-            if key in reference_rows:
-                width_field = field.model_copy(update={'is_identifier': True})
-                identifier_width = None
-            else:
-                width_field = field
-                identifier_width = (_identifier_width(field, rows, seed, domains[key], identifier_domains)
-                                    if field.is_identifier and rows else None)
-            widths.append(field_width(width_field, rows, identifier_width=identifier_width))
-        logical = sum(item[1] for item in widths)
-        text = sum(item[0] for item in widths)
-        column_count = len(entity.fields)
-        field_name_bytes = sum(len(field.name.encode("utf-8")) for field in entity.fields)
-        headers = field_name_bytes+column_count+2
-        if fmt == "json":
-            property_bytes = field_name_bytes+10*column_count
-            per_row = text+property_bytes+8
-            size = rows*per_row+2
-        elif fmt == "csv":
-            size = headers+rows*(text+column_count+2)
-        else:
-            size = 2048+rows*logical*.65
-        # PostgreSQL estimate: approximate MAXALIGN'd tuple plus line pointer;
-        # page occupancy varies with types, nulls and wide-value externalization.
-        tuple_bytes = math.ceil((24+math.ceil(column_count/8)+logical
-                                 +4*sum(field.data_type == FieldType.STRING for field in entity.fields))/8)*8+4
-        wide_values = any(field.data_type == FieldType.STRING and (
-            int(field.distribution.get("max_length", 128))*4 > 1800
-            or any(len(str(item.get("value", "")).encode("utf-8")) > 1800
-                   for item in field.distribution.get("categories", []))) for field in entity.fields)
-        outside_int64 = any(field.data_type == FieldType.INTEGER and (
-            ((field.is_identifier or (entity.name, field.name) in reference_rows)
-                and (seed*1_000_000
-                     +reference_rows.get((entity.name, field.name), rows)+1)*identifier_domains > 2**63-1)
-            or (field.distribution.get('kind') == 'numeric_shape' and field.distribution['max_abs_magnitude'] >= 18)
-            or any(abs(field.distribution.get(key) or 0)*field.distribution.get('scale_factor', 1) > 2**63-1
-                   for key in ('min_value', 'max_value', 'p05', 'p95'))
-        ) for field in entity.fields)
-        pg = (spread(math.ceil(rows*tuple_bytes/8168)*8192, .8, 1.5)
-              if database == "postgresql" and not wide_values and not outside_int64 else None)
-        entities.append(EntityCapacity(entity=entity.name, rows=rows, cells=rows*column_count,
-            file_bytes=spread(size, .35 if fmt == "parquet" else .5, 3. if fmt == "parquet" else 2.),
-            logical_database_bytes=spread(rows*logical, .7, 1.4), postgres_table_bytes=pg))
+    entities = [
+        _estimate_entity_capacity(
+            entity, multiplier=multiplier, fmt=fmt, database=database, seed=seed,
+            domains=domains, identifier_domains=identifier_domains, reference_rows=reference_rows,
+        )
+        for entity in spec.entities
+    ]
     assumptions = [
         "Forecast ranges are uncertain, not hard safety bounds; values are bytes.",
         "UTF-8; existing CSV quoting/null encoding or indented JSON; Parquet defaults to Snappy.",

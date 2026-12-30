@@ -2,6 +2,7 @@
 
 from pathlib import Path
 
+from test_data_agent.core.detached_errors import raise_detached
 from test_data_agent.core.limits import GenerationBudget
 from test_data_agent.core.transformation_policy import BehaviorPolicy, BehaviorPolicyError
 from test_data_agent.core.transformation_yaml import dump_behavior_policy_yaml, load_behavior_policy_yaml
@@ -17,11 +18,7 @@ def load_behavior_policy_file(
         return load_behavior_policy_yaml(snapshot.payload, max_bytes=max_bytes, budget=budget)
     except (OSError, ValueError):
         pass
-    try:
-        raise BehaviorPolicyError("invalid private policy file")
-    except BehaviorPolicyError as error:
-        error.__context__ = None
-        raise
+    raise_detached(BehaviorPolicyError("invalid private policy file"))
 
 
 def save_behavior_policy_file(
@@ -41,8 +38,4 @@ def save_behavior_policy_file(
         return
     except (OSError, ValueError):
         pass
-    try:
-        raise BehaviorPolicyError("invalid private policy file")
-    except BehaviorPolicyError as error:
-        error.__context__ = None
-        raise
+    raise_detached(BehaviorPolicyError("invalid private policy file"))

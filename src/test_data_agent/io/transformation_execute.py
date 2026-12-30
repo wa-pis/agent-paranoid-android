@@ -6,6 +6,7 @@ capabilities remain separate from the registered execution contract.
 """
 
 import csv
+from test_data_agent.core.detached_errors import raise_detached
 from test_data_agent.io.writers import neutralize_csv_cell
 import os
 from decimal import Decimal
@@ -119,11 +120,7 @@ def trace_csv_replacements(
         raise
     except (OSError, ValueError, TypeError, AttributeError, KeyError, StopIteration, csv.Error):
         pass
-    try:
-        raise TransformationExecutionError("invalid CSV replacement trace")
-    except TransformationExecutionError as error:
-        error.__context__ = None
-        raise
+    raise_detached(TransformationExecutionError("invalid CSV replacement trace"))
 
 
 def replace_csv_snapshot(
@@ -621,8 +618,4 @@ def _replace_csv_snapshot(
         raise
     except (OSError, ValueError, TypeError, ArithmeticError, AttributeError, KeyError, IndexError, StopIteration, csv.Error):
         pass
-    try:
-        raise TransformationExecutionError("invalid CSV replacement")
-    except TransformationExecutionError as error:
-        error.__context__ = None
-        raise
+    raise_detached(TransformationExecutionError("invalid CSV replacement"))
