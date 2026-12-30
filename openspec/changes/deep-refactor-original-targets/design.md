@@ -16,6 +16,23 @@ shared aggregate normalization and coherent high-complexity policies; these are
 investigations, not promises of measured savings. CLI parser work overlaps draft
 #756 and must not be duplicated without resolving ownership.
 
+Relational capacity preflight is a metadata-only phase, separate from allocator
+actual-key validation. Keep precedence, empty declarations, RNG state, ordinal
+bounds and every checkpoint/work charge. Record any increased LOC/total CC
+alongside the F-bucket reduction.
+
+Shared SQL normalization owns counts and numeric shape only. PostgreSQL YES/NO
+metadata and strict query booleans remain explicit adapter callbacks, alongside
+diagnostic labels and distinct all-null temporal policy. Sign, prevalence and
+magnitude errors retain their ordering. Add no query or source-row read.
+
+Detached-exception consolidation replaces only identical miniature
+raise/catch/context-clear/reraise blocks. A typed helper accepts an already
+created value-free exception. It must clear ambient caller context; `from None`
+alone is insufficient. Preserve classes/args/cause/suppression, outer exception
+filters, cleanup and limit propagation. Fresh executable error-chain evidence
+and independent exact-composition safety review remain required.
+
 The audit uses `scripts/audit_package.py` with Radon 6.0.1 and
 `scripts/inventory_imports.py`. Keep the production package scope, physical-line
 definition, nested-function handling, class exclusion and import modes identical

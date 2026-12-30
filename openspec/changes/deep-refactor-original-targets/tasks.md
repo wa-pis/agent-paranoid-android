@@ -5,7 +5,11 @@
 - [x] Renew task claims and hourly automation under the direct owner instruction.
 - [x] Record original thresholds, compatibility boundaries and honest completion gates.
 - [x] Consolidate repeated SQL configuration policy with cross-adapter regression evidence.
-- [ ] Independently review the exact SQL configuration increment and obtain applicable CI.
+- [x] Independently review the exact SQL configuration increment and obtain applicable CI.
+- [x] Characterize and extract relational capacity policy without claiming total-CC reduction.
+- [x] Consolidate shared SQL aggregate normalization with cross-adapter differential evidence.
+- [x] Consolidate detached-exception policy while preserving private error chains.
+- [ ] Independently review the follow-up composition and obtain fresh applicable gates.
 - [ ] Reduce production physical LOC to at most 40349 without metric-only rewriting.
 - [ ] Reduce total Radon function complexity to at most 9148.
 - [ ] Reduce F functions to at most eight and E functions to at most 21.

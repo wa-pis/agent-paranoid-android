@@ -99,5 +99,111 @@ helpers remain; the existing public Trino boolean helper is preserved.
 The package census uses the same Radon 6.0.1 and import-inventory method. This
 checkpoint does not claim a fresh full-suite coverage measurement, benchmark,
 build, remote CI PASS or release readiness. Independent exact-composition review
-and applicable CI remain delivery gates. The remaining numerical gap is **2124
-LOC and 995 CC**, with F/E goals still unmet. The program remains in progress.
+and applicable CI were separate delivery gates. Exact composition
+`61f2d063ded582bda3abb9f165705af7d2944867` subsequently passed independent
+technical AI review and PR #838 CI: 50 successful checks and five skipped on
+2026-12-30. Python 3.11–3.15, package/optional-dependency, container,
+documentation and security workflows passed. Precise fresh coverage and release
+preflight are not inferred from status metadata. PR #838 remains unmerged.
+The remaining numerical gap at this checkpoint is **2124 LOC and 995 CC**, with
+F/E goals still unmet. The program remains in progress.
+
+## Increment 2: relational scenario capacity preflight
+
+Original implementation: `71cd2ad4b3b899c0c17f623639229f5210075571`, based on
+the first increment. A typed private phase owns static eligible-child, generated
+parent-key capacity and ordinal fan-out checks. Selection, mode/type policy,
+key-writer checks and the original budget retain their order. Empty declarations
+retain their original behavior. Independent exact-commit AI review passed.
+
+The focused preflight/execution/activation suite passed **94 tests**; Ruff and
+strict mypy passed. Immutable-baseline comparison matched **4912 fictional
+metadata cases**, including plan hashes, error chains, cumulative work, exact
+budget/deadline traces, ordinal limits, input immutability and RNG state. A
+structural AST comparison also confirmed the extracted phase and caller order.
+
+Measured independently from the same base: **+13 production LOC, +1 total CC,
+F16→15, E23 unchanged**. The original CC48 function becomes CC21 and its capacity
+phase CC28. This improves phase ownership and the F threshold; it increases
+total LOC and total CC. It establishes no new full-suite coverage or benchmark.
+
+## Increment 3: SQL aggregate normalization
+
+Original implementation: `6eb2fc7216a6638d52ca0fc8a2772408e068e0cd`, also based
+on the first increment. A pure typed owner shares strict integer/count and
+numeric-shape normalization between PostgreSQL and authorized SQL-query
+profiling. Adapter diagnostics and boolean encodings remain separate; temporal
+policy remains with each caller. Query construction/fetching is unchanged.
+
+The cross-adapter/profiler/temporal/architecture suite passed **231 tests**;
+changed-source mypy and Ruff passed. **9874 fictional frozen-baseline cases**
+matched output types and ordered fields, diagnostic type/message and exception
+chains. Cases include conflicting counts, boolean encodings, prevalence and
+magnitude ordering, suppressed shapes and different all-null temporal contracts.
+Independent technical AI review passed the exact original commit.
+
+Measured independently from the first increment: **−4 production LOC, −12 total
+CC, E23→22, F16 unchanged**. Source files increase by one; new helpers count in
+all totals. Import SCC0/7 and five exact-clone groups are unchanged.
+
+These increments need a fresh complete-composition census, independent
+exact-SHA review and applicable CI. Test counts overlap and are not summed.
+They do not complete the original numerical goals.
+
+## Increment 4: detached privacy-error policy
+
+`core.detached_errors.raise_detached` shares 32 miniature error boundaries in
+15 transformation modules. It receives an already-created value-free exception,
+clears ambient context and reraises it. Error classes, arguments, explicit
+causes, suppression flags, notes and identity are preserved. Outer handlers,
+cleanup and limit propagation are unchanged. The extra helper traceback frame
+is intentional; traceback frame identity is not claimed to be equal.
+
+Before the change, **822 focused characterization tests** passed; afterward,
+**849 focused tests**, Ruff and strict mypy of 16 production sources passed.
+Frozen-baseline comparison matched **1536 miniature cases and 65 real-boundary
+and cleanup cases**. An AST comparison confirmed that production changes are
+limited to the 32 miniatures and 15 imports. The counts overlap and are not
+added. Whole-package effect measured separately from the first increment:
+**−101 production LOC, −30 total CC**, F16/E23 and SCC0/7 unchanged.
+
+The integrated architecture gate registers the shared lower-layer owner and
+requires all 15 consumers to import it. Complete-composition measurements,
+independent review, coverage and release checks remain separate gates.
+
+## Four-increment composition checkpoint
+
+The same complete-package census, including every new helper, reports:
+
+| Production metric | Qualified main21e | Current composition | Net change |
+| --- | ---: | ---: | ---: |
+| Python files | 185 | 188 | +3 |
+| Physical LOC | 42494 | 42381 | −113 |
+| AST functions | 1561 | 1561 | 0 |
+| Total Radon function CC | 10158 | 10102 | −56 |
+| F / E functions | 16 / 23 | 15 / 22 | −1 / −1 |
+| Exact clone groups | 5 | 5 | 0 |
+| Eager / eager+deferred SCC | 0 / 7 | 0 / 7 | 0 / 0 |
+
+Production source digest:
+`6259cb6cb1714b5889c348985cd139381e82acbc8d84a277ee4fb53bc491b760`.
+The composition has **2032 LOC and 954 CC still to remove**, seven further F
+functions to reduce and at least one further E function. Against the original
+baseline, LOC reduction is 92 and CC reduction 63. Numerical goals remain open.
+The composition's documentation/inventory/architecture suite passed **174
+tests**; whole-tree Ruff and compileall passed. Independent exact-SHA review,
+remote CI, precise coverage and fresh no-publish release checks are separate
+gates. New evidence qualifies this checkpoint only, not the whole future program.
+
+## Exact-clone disposition under review
+
+The census still finds five small groups. These proposed dispositions need
+independent review and do not claim a zero-clone result.
+
+| Group | Proposed disposition |
+| --- | --- |
+| `DatasetProfile.entity` / `DatasetSpec.entity` | Retain five-line typed lookup adapters: distinct profile/spec returns, list order and `KeyError(name)` remain explicit. Model validation already shares policy below them. |
+| `EntityProfile.field` / `EntitySpec.field` | Retain typed lookup adapters for the same reason; a generic model hierarchy solely for these bodies adds no domain-policy owner. |
+| `FieldProfile.serialize_optional_fields` / `CSVColumnProfile.serialize_optional_fields` | Retain the six-line Pydantic hooks for now. Future shared optional-metadata serialization needs schema/JSON equivalence evidence. |
+| Generator/Trino `_new_transport_*work_budget` | Retain explicit transport admission adapters. Both delegate charging and policy to `QueryWorkBudget`; no budget implementation is duplicated. |
+| Generator/Trino `_current_transport_*work_budget` | Retain server-local request-context adapters. Each resolves its own MCP server instance; combining them must not share request state or initialize transports below their layer. |
