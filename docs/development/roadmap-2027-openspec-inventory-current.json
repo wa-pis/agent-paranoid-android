@@ -20,9 +20,8 @@
     },
     {
       "change": "deep-refactor-original-targets",
-      "completed": 4,
+      "completed": 5,
       "open_tasks": [
-        "Consolidate repeated SQL configuration policy with cross-adapter regression evidence.",
         "Independently review the exact SQL configuration increment and obtain applicable CI.",
         "Reduce production physical LOC to at most 40349 without metric-only rewriting.",
         "Reduce total Radon function complexity to at most 9148.",

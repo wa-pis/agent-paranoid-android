@@ -69,3 +69,35 @@ stops autonomous changes only after the original program passes its complete
 GO/NO-GO, then observes until the next owner decision. Daily delivery markers and
 known-issue notifications are preserved, including the already delivered summary
 for 2026-12-30.
+
+## Increment 1: shared SQL configuration
+
+Implementation source: `ebee69b22d48b1a3ac6a16628965398020e86a81`. The program
+branch integrates the same production bytes. `core.sql_config.SqlConfigParser`
+owns common text/JDBC and boolean parsing; PostgreSQL and Trino retain their
+diagnostics and configuration composition. Ports, allowlists, authentication and
+numeric budgets are unchanged. Architecture checks register the shared owner
+and require both adapter dependencies without allowing transport imports below it.
+
+| Whole production package | Before | After | Net change |
+| --- | ---: | ---: | ---: |
+| Python files | 185 | 186 | +1 |
+| Physical LOC | 42494 | 42473 | -21 |
+| AST functions | 1561 | 1559 | -2 |
+| Total Radon function CC | 10158 | 10143 | -15 |
+| F / E functions | 16 / 23 | 16 / 23 | unchanged |
+| Eager / eager+deferred SCC | 0 / 7 | 0 / 7 | unchanged |
+
+The focused configuration/authentication/architecture suite passed **193 tests**.
+After adding the shared owner's architecture registration, that suite's
+architecture portion was checked separately: **64 passed**. These overlapping
+counts are not added. Ruff and mypy for the changed production sources passed.
+A frozen-baseline executable comparison covered **1805 fictional cases**
+with matching results and error contracts. No references to the removed private
+helpers remain; the existing public Trino boolean helper is preserved.
+
+The package census uses the same Radon 6.0.1 and import-inventory method. This
+checkpoint does not claim a fresh full-suite coverage measurement, benchmark,
+build, remote CI PASS or release readiness. Independent exact-composition review
+and applicable CI remain delivery gates. The remaining numerical gap is **2124
+LOC and 995 CC**, with F/E goals still unmet. The program remains in progress.

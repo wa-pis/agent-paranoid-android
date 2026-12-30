@@ -4,7 +4,7 @@
 - [x] Reproduce the exact-main census with the historical methods and Radon version.
 - [x] Renew task claims and hourly automation under the direct owner instruction.
 - [x] Record original thresholds, compatibility boundaries and honest completion gates.
-- [ ] Consolidate repeated SQL configuration policy with cross-adapter regression evidence.
+- [x] Consolidate repeated SQL configuration policy with cross-adapter regression evidence.
 - [ ] Independently review the exact SQL configuration increment and obtain applicable CI.
 - [ ] Reduce production physical LOC to at most 40349 without metric-only rewriting.
 - [ ] Reduce total Radon function complexity to at most 9148.
