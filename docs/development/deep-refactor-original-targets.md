@@ -32,8 +32,11 @@ census is not substantive refactoring.
 
 ## Delivery and ownership
 
-Work starts from freshly fetched main21e in isolated feature worktrees. The
-original clean checkout `codex/prepare-1-9-resource-evidence` at `8579e0ab` is
+The program initially started from freshly fetched main21e in isolated feature
+worktrees. Subsequent increments preserve the last reviewed composition and
+unmerged commits, integrating the freshly fetched remote default into a clean
+feature branch while retaining stacked PR dependencies. The original clean
+checkout `codex/prepare-1-9-resource-evidence` at `8579e0ab` is
 preserved (0 ahead / 72 behind main). File-level task claims and automation
 memory are outside production code. Unknown ownership is not permission to
 modify overlapping work. Draft #756 overlaps CLI parser work; do not duplicate it.
