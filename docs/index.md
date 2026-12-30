@@ -10,6 +10,11 @@ explicit specification, then review the plan before generating fresh values.
 
 Stable `1.8.2` is the recommended release.
 
+Candidate `1.9.0rc2` is being prepared locally. Its
+[status](1.9.0rc2-release-status.md), [release notes](release-notes-1.9.0rc2.md)
+and [acceptance checklist](release-evidence-1.9.0rc2.md) record the bounded
+test-only scope and pending exact-source and artifact qualification.
+
 Candidate `1.9.0rc1` is published; public artifacts are verified. See its
 [status](1.9.0rc1-release-status.md) and [release notes](release-notes-1.9.0rc1.md).
 The [release evidence](release-evidence-1.9.0rc1.md) records exact-source

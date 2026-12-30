@@ -6,6 +6,30 @@ The [project-feedback handoff](development/project-feedback-review.md) preserves
 the preparation context. [1.8.2rc2 acceptance](release-evidence-1.8.2rc2.md)
 records the actual signed release, exact-source gates and public artifacts.
 
+## 1.9.0rc2 Unpublished Preparation
+
+Candidate [1.9.0rc2](1.9.0rc2-release-status.md) retains the accepted
+`v1.9.0rc1` runtime at `21e4b9c80f3ee7c5a439bc27222326569c457879`.
+The bounded delta is the three test-only changes merged in
+[PR #844](https://github.com/wa-pis/agent-paranoid-android/pull/844), plus
+release-version and documentation metadata. The publication-wording overlay,
+its activation-patch composition and the quiet TTY-startup regression do not
+change public execution or activation. The runtime changes proposed in PRs
+#838 and #840 are excluded.
+
+Test changes fall outside the version/documentation-only stable-promotion
+exception, so this composition needs a new candidate and fresh full acceptance.
+The [release notes](release-notes-1.9.0rc2.md) describe that scope;
+the [acceptance checklist](release-evidence-1.9.0rc2.md) keeps final source
+review, full gates, Ubuntu no-publish distributions and actual installed-artifact
+acceptance pending until bound to the frozen RC2 commit. RC1 checks retain their
+original identities and cannot qualify RC2.
+
+This preparation does not authorize a tag, release, package, image or
+documentation publication. Keep the stable catalog, pins and default on 1.8.2.
+Record completed exact-source evidence externally after the candidate freeze;
+collecting receipts must not change the qualified source bytes.
+
 ## 1.9.0rc1 Published Candidate
 
 The owner authorized signed acceptance and publication of candidate
