@@ -507,6 +507,7 @@ def test_completed_openspec_changes_are_archived_and_baselined() -> None:
         "trino-authenticated-profiling", "bounded-profile-statistics",
         "port-local-improvements-1-7-1",
         "project-evidence-and-onboarding",
+        "deep-refactor-original-targets",
     } == active
 
     # Merged development has a baseline; package acceptance remains separate.

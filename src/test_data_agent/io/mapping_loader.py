@@ -3,6 +3,7 @@
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from test_data_agent.core.detached_errors import raise_detached
 from test_data_agent.core.field import FieldType
 from test_data_agent.core.limits import GenerationBudget
 from test_data_agent.core.transformation_csv import normalize_csv_mapping, parse_csv_mapping_bytes
@@ -28,11 +29,7 @@ def load_csv_mapping(
     """Load private typed mappings; no inference or execution approval."""
     parsed = parse_mapping_declaration(declaration)
     if not isinstance(parsed, CsvMapping):
-        try:
-            raise MappingDeclarationError("invalid CSV mapping declaration")
-        except MappingDeclarationError as error:
-            error.__context__ = None
-            raise
+        raise_detached(MappingDeclarationError("invalid CSV mapping declaration"))
     snapshot = read_mapping_snapshot(root, parsed.path, max_bytes=max_bytes, budget=budget)
     mapping = parse_csv_mapping_bytes(
         snapshot.payload, parsed, budget=budget, max_bytes=max_bytes, max_rows=max_rows,
@@ -44,9 +41,5 @@ def load_csv_mapping(
     try:
         budget.check("CSV mapping")
     except ValueError:
-        try:
-            raise MappingDeclarationError("invalid CSV mapping")
-        except MappingDeclarationError as error:
-            error.__context__ = None
-            raise
+        raise_detached(MappingDeclarationError("invalid CSV mapping"))
     return LoadedCsvMapping(validated, snapshot.sha256)

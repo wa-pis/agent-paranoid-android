@@ -6,6 +6,7 @@ Only fictional test requests are authorized before activation review.
 
 import json
 import os
+from test_data_agent.core.detached_errors import raise_detached
 from test_data_agent.io.transformation_input import source_reader
 from test_data_agent.core.transformation_limits import (
     InputDimension, TransformationLimitError, resolve_input_limit,
@@ -87,11 +88,7 @@ def _publish_test_artifacts(destination: Path, artifacts: tuple[tuple[str, bytes
             if incomplete:
                 raise ValueError("cleanup identity or removal not confirmed")
         except (OSError, ValueError):
-            try:
-                raise TransformationCleanupError(CLEANUP_INCOMPLETE_MESSAGE)
-            except TransformationCleanupError as error:
-                error.__context__ = None
-                raise
+            raise_detached(TransformationCleanupError(CLEANUP_INCOMPLETE_MESSAGE))
         raise
 
 
@@ -136,11 +133,7 @@ def _execute_reviewed_test_from_paths(
         raise
     except (OSError, ValueError, TypeError, AttributeError, KeyError):
         pass
-    try:
-        raise TransformationPublicationError("invalid temporary transformation command")
-    except TransformationPublicationError as error:
-        error.__context__ = None
-        raise
+    raise_detached(TransformationPublicationError("invalid temporary transformation command"))
 
 
 def _run_temporary_transform(
@@ -205,11 +198,7 @@ def _publish_reviewed_test_snapshot(
         raise
     except (OSError, ValueError, TypeError, AttributeError, StopIteration):
         pass
-    try:
-        raise TransformationPublicationError("invalid temporary transformation publication")
-    except TransformationPublicationError as error:
-        error.__context__ = None
-        raise
+    raise_detached(TransformationPublicationError("invalid temporary transformation publication"))
 
 
 @contextmanager

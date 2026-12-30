@@ -4,11 +4,11 @@ from __future__ import annotations
 
 import os
 import re
-from collections.abc import Callable
 from dataclasses import dataclass, field, replace
 from urllib.parse import unquote, urlsplit
 
 from test_data_agent._jdbc import unique_jdbc_properties, validate_jdbc_url_text
+from test_data_agent.core.sql_config import SqlConfigParser
 
 
 DEFAULT_POSTGRES_PORT = 5432
@@ -21,6 +21,9 @@ _ENV_NAME_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
 
 class PostgresConfigurationError(ValueError):
     """Raised when PostgreSQL access is not explicitly bounded."""
+
+
+_CONFIG_PARSER = SqlConfigParser(PostgresConfigurationError, "POSTGRES_JDBC_URL")
 
 
 @dataclass(frozen=True)
@@ -113,8 +116,8 @@ class PostgresConfig:
         endpoint = _postgres_jdbc_endpoint_from_env()
         config = cls(
             source_id=os.environ.get("POSTGRES_SOURCE_ID", "postgres"),
-            host=_resolved_text_env(
-                "POSTGRES_HOST",
+            host=_CONFIG_PARSER.resolve_text(
+                os.environ.get("POSTGRES_HOST"),
                 endpoint.host if endpoint is not None else None,
                 "localhost",
                 case_insensitive=True,
@@ -122,20 +125,22 @@ class PostgresConfig:
             port=_postgres_port_from_env(
                 endpoint.port if endpoint is not None else None
             ),
-            database=_resolved_text_env(
-                "POSTGRES_DATABASE",
+            database=_CONFIG_PARSER.resolve_text(
+                os.environ.get("POSTGRES_DATABASE"),
                 endpoint.database if endpoint is not None else None,
                 "postgres",
             ),
             user=os.environ.get("POSTGRES_USER", "test_data_agent"),
             password_env=_optional_env_name("POSTGRES_PASSWORD_ENV"),
-            sslmode=_resolved_text_env(
-                "POSTGRES_SSLMODE",
+            sslmode=_CONFIG_PARSER.resolve_text(
+                os.environ.get("POSTGRES_SSLMODE"),
                 endpoint.sslmode if endpoint is not None else None,
                 "verify-full",
                 normalize=str.lower,
             ),
-            allow_insecure=_bool_env("POSTGRES_ALLOW_INSECURE"),
+            allow_insecure=_CONFIG_PARSER.boolean(
+                os.environ.get("POSTGRES_ALLOW_INSECURE"), "POSTGRES_ALLOW_INSECURE"
+            ),
             allowed_schemas=_required_allowlist("POSTGRES_ALLOWED_SCHEMAS", 1),
             allowed_tables=_required_allowlist("POSTGRES_ALLOWED_TABLES", 2),
             allowed_columns=_required_column_allowlist(),
@@ -383,31 +388,6 @@ def _postgres_port_from_env(jdbc_port: int | None = None) -> int:
     return value
 
 
-def _resolved_text_env(
-    name: str,
-    jdbc_value: str | None,
-    default: str,
-    *,
-    normalize: Callable[[str], str] | None = None,
-    case_insensitive: bool = False,
-) -> str:
-    raw_value = os.environ.get(name)
-    if raw_value is None:
-        return jdbc_value if jdbc_value is not None else default
-    value = raw_value.strip()
-    if normalize is not None:
-        value = normalize(value)
-    if jdbc_value is not None:
-        left = value.casefold() if case_insensitive else value
-        right = jdbc_value.casefold() if case_insensitive else jdbc_value
-        if left != right:
-            raise PostgresConfigurationError(
-                "POSTGRES_JDBC_URL conflicts with explicit component configuration"
-            )
-    return value
-
-
-
 def _single_jdbc_path_component(path: str) -> str:
     if not path.startswith("/") or path.count("/") != 1 or len(path) == 1:
         raise ValueError
@@ -420,18 +400,6 @@ def _optional_env_name(name: str) -> str | None:
     if value is None or not value.strip():
         return None
     return value.strip()
-
-
-def _bool_env(name: str) -> bool:
-    value = os.environ.get(name)
-    if value is None:
-        return False
-    normalized = value.strip().lower()
-    if normalized in {"1", "true", "yes", "on"}:
-        return True
-    if normalized in {"0", "false", "no", "off"}:
-        return False
-    raise PostgresConfigurationError(f"{name} must be a boolean")
 
 
 def _positive_int_env(name: str, default: int) -> int:

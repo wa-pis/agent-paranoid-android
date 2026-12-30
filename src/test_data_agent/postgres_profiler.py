@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from test_data_agent.profiling.numeric_shape import shape_prevalence
+from test_data_agent.profiling.sql_aggregates import SqlAggregateNormalizer
 
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass, replace
@@ -45,6 +45,7 @@ class PostgresProfileError(RuntimeError):
 
 
 QueryFetcher = Callable[[PostgresQuery], list[dict[str, object]]]
+_AGGREGATES = SqlAggregateNormalizer(PostgresProfileError, "PostgreSQL")
 
 
 @dataclass(frozen=True)
@@ -183,16 +184,16 @@ class PostgresProfiler:
         ):
             raise PostgresProfileError("PostgreSQL primary-key metadata is invalid")
         for row in primary_key_rows:
-            if _positive_int(row.get("key_column_count"), "primary-key column count") > 1:
+            if _AGGREGATES.positive_int(row.get("key_column_count"), "primary-key column count") > 1:
                 raise PostgresProfileError(
                     "PostgreSQL composite primary keys are unsupported; "
                     "provide a reviewed generation specification"
                 )
-            if _positive_int(row.get("ordinal_position"), "primary-key column order") != 1:
+            if _AGGREGATES.positive_int(row.get("ordinal_position"), "primary-key column order") != 1:
                 raise PostgresProfileError("PostgreSQL primary-key metadata is invalid")
         if len(primary_keys) > 1:
             raise PostgresProfileError("PostgreSQL primary-key metadata is invalid")
-        row_count = _non_negative_int(
+        row_count = _AGGREGATES.non_negative_int(
             _single_row(
                 self.fetch_query(
                     build_table_row_count_query(self.config, schema, table)
@@ -253,7 +254,7 @@ class PostgresProfiler:
                 "PostgreSQL column metadata does not match the configured allowlist"
             )
         return tuple(
-            sorted(rows, key=lambda row: _non_negative_int(row.get("ordinal_position"), "column order"))
+            sorted(rows, key=lambda row: _AGGREGATES.non_negative_int(row.get("ordinal_position"), "column order"))
         )
 
     def _profile_column(
@@ -286,27 +287,13 @@ class PostgresProfiler:
             ),
             "column summary",
         )
-        summary_row_count = _non_negative_int(summary.get("row_count"), "column row count")
-        non_null_count = _non_negative_int(
-            summary.get("non_null_count"), "column non-null count"
-        )
-        distinct_count = _non_negative_int(
-            summary.get("distinct_count"), "column distinct count"
-        )
-        if (
-            summary_row_count != row_count
-            or non_null_count > row_count
-            or distinct_count > non_null_count
-        ):
-            raise PostgresProfileError("PostgreSQL column aggregate counts are invalid")
+        column_counts = _AGGREGATES.column_counts(summary, row_count, label_prefix="column ")
+        non_null_count, distinct_count = column_counts.non_null_count, column_counts.distinct_count
         result: dict[str, object] = {
             "name": name,
             "data_type": data_type,
             "nullable": _as_bool(column.get("is_nullable")),
-            "non_null_count": non_null_count,
-            "null_count": row_count - non_null_count,
-            "null_ratio": (row_count - non_null_count) / row_count if row_count else 0.0,
-            "approx_distinct_count": distinct_count,
+            **column_counts.profile_fields(),
         }
         if temporal_bounds and non_null_count:
             lower, upper = summary.get("min_temporal"), summary.get("max_temporal")
@@ -323,17 +310,9 @@ class PostgresProfiler:
             result[f"min_{suffix}"] = lower.isoformat()
             result[f"max_{suffix}"] = upper.isoformat()
         if numeric_shape:
-            has_negative = _as_bool(summary.get("has_negative"))
-            has_positive = _as_bool(summary.get("has_positive"))
-            magnitude = summary.get("max_abs_magnitude")
-            prevalence = shape_prevalence(summary, non_null_count)
-            if magnitude is not None and (has_negative or has_positive) or prevalence.get("zero_ratio") == 1.0:
-                result["numeric_shape"] = {
-                    "max_abs_magnitude": _bounded_magnitude(magnitude) if magnitude is not None else 0,
-                    "has_negative": has_negative,
-                    "has_positive": has_positive,
-                    **prevalence,
-                }
+            shape = _AGGREGATES.numeric_shape(summary, non_null_count, parse_bool=_as_bool)
+            if shape is not None:
+                result["numeric_shape"] = shape
         if local_category_field is not None:
             category_rows = self.fetch_query(
                 build_local_category_candidates_query(
@@ -348,7 +327,7 @@ class PostgresProfiler:
                 values=values,
             )
             counts = [
-                _positive_int(row.get("count"), "category count")
+                _AGGREGATES.positive_int(row.get("count"), "category count")
                 for row in category_rows
             ]
             top_values = [
@@ -446,25 +425,6 @@ def _required_text(row: dict[str, object], key: str) -> str:
     value = row.get(key)
     if not isinstance(value, str) or not value:
         raise PostgresProfileError("PostgreSQL metadata contains an invalid text field")
-    return value
-
-
-def _non_negative_int(value: object, label: str) -> int:
-    if type(value) is not int or value < 0:
-        raise PostgresProfileError(f"PostgreSQL {label} is invalid")
-    return value
-
-
-def _positive_int(value: object, label: str) -> int:
-    result = _non_negative_int(value, label)
-    if result == 0:
-        raise PostgresProfileError(f"PostgreSQL {label} is invalid")
-    return result
-
-
-def _bounded_magnitude(value: object) -> int:
-    if type(value) is not int or not -308 <= value <= 307:
-        raise PostgresProfileError("PostgreSQL numeric magnitude is invalid")
     return value
 
 
