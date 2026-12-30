@@ -2,11 +2,13 @@
 
 ## Purpose
 
-Define the reviewed development contract for bounded local JSON Schema
+Define the reviewed contract for bounded local JSON Schema
 2020-12 metadata import into a reviewable DatasetSpec candidate. Generation
 remains separate, and ordinary DatasetSpec scalar coercion applies. This
-capability is not included in published stable 1.8.2; package and release
-acceptance remain separate from this source baseline.
+capability is included in published candidate 1.9.0rc1, not published stable
+1.8.2. Its exact-source package and public-artifact acceptance are recorded in
+`docs/release-evidence-1.9.0rc1.md`; baseline reconciliation and release
+acceptance remain separate decisions.
 
 ## Requirements
 

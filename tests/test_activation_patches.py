@@ -43,6 +43,8 @@ def _compose_activation_patches(root: Path, destination: Path) -> None:
     patches.append(root / "tests/fixtures/activation/postgres-ddl-import-overlay.patch")
     # Unwind current maturity wording before historical documentation context.
     patches.append(root / "tests/fixtures/activation/documentation-maturity-overlay.patch")
+    # Unwind published candidate wording first; restore current docs last.
+    patches.append(root / "tests/fixtures/activation/publication-docs-overlay.patch")
     # Handle both Git-style and unified patches, including newly created files.
     targets = {line[6:] for patch in patches for line in patch.read_text().splitlines()
         if line.startswith("+++ b/")}
