@@ -11,7 +11,7 @@ from typing import Any
 from test_data_agent.core.dataset import DatasetSpec, RESERVED_ENTITY_ARTIFACT_BASENAMES
 from test_data_agent.core.distribution import SyntheticIdentifierDistribution
 from test_data_agent.core.limits import GenerationBudget, GenerationLimitError
-from test_data_agent.generation.entity_generator import create_faker, generate_row
+from test_data_agent.generation.entity_generator import _identifier_domain_ordinals, create_faker, generate_row
 from test_data_agent.safety import assert_spec_safe
 from test_data_agent.validation.reconciliation import assert_generated_dataset_valid
 from test_data_agent.generation.relational import RELATIONAL_ENGINE, RelationalPlan, assign_references, plan_relational_spec
@@ -112,8 +112,7 @@ def generate_task(task: RowTask, *, budget: GenerationBudget | None = None, refe
     links = task.relational_plan.incoming[task.entity_index] if task.relational_plan is not None else ()
     if not reference_work_precharged:
         budget.consume_rule_work(task.count*len(links))
-    domains = {key: index for index, key in enumerate(sorted(
-        (e.name, f.name) for e in spec.entities for f in e.fields if f.is_identifier))}
+    domains = _identifier_domain_ordinals(spec)
     faker = create_faker(spec.generation_settings.locale)
     seeded_faker = any(field.sensitive for field in entity.fields)
     rows = []

@@ -9,7 +9,7 @@ from test_data_agent.core.dataset import DatasetSpec
 from test_data_agent.core.field import FieldSpec, FieldType
 from test_data_agent.core.limits import GenerationBudget, GenerationLimitError
 from test_data_agent.core.relationship import RelationshipType
-from test_data_agent.generation.entity_generator import synthetic_identifier
+from test_data_agent.generation.entity_generator import _identifier_domain_ordinals, synthetic_identifier
 from test_data_agent.validation.relationship_validator import RelationshipMetrics
 
 RELATIONAL_ENGINE = 'scalable-relational-v1'
@@ -48,8 +48,7 @@ def plan_relational_spec(spec: DatasetSpec, *, budget: GenerationBudget) -> Rela
         raise GenerationLimitError('relational graph exceeds 100 entities, 1000 relationships or 10000 fields')
     budget.consume_rule_work(len(spec.entities)+len(spec.relationships)+sum(len(e.fields) for e in spec.entities))
     entities = {entity.name: index for index, entity in enumerate(spec.entities)}
-    domains = {key: index for index, key in enumerate(sorted(
-        (entity.name, field.name) for entity in spec.entities for field in entity.fields if field.is_identifier))}
+    domains = _identifier_domain_ordinals(spec)
     incoming: list[list[SyntheticReference]] = [[] for _ in spec.entities]
     dependencies: list[set[int]] = [set() for _ in spec.entities]
     targets: set[tuple[str, str]] = set()
