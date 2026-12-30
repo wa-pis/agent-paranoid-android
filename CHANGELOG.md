@@ -4,14 +4,15 @@ All notable changes to this project are documented here.
 
 ## Unreleased
 
-## [1.9.0rc1] - Unpublished
+## [1.9.0rc1] - 2026-12-30
 
-Local candidate preparation; final source and artifact acceptance are pending.
+Published candidate; exact-source qualification and public artifact acceptance passed.
 Stable 1.8.2 remains recommended. See the
 [candidate status](docs/1.9.0rc1-release-status.md) and
 [release notes](docs/release-notes-1.9.0rc1.md) for scope and limits. The
 [qualification handoff](docs/development/1.9.0rc1-readiness.md) retains earlier
-source-bound checks; the final candidate receipt is pending.
+source-bound checks; final signed identity and public verification are recorded in
+the [release evidence](docs/release-evidence-1.9.0rc1.md).
 
 ### Added
 
@@ -20,7 +21,7 @@ source-bound checks; the final candidate receipt is pending.
   connecting to a database. Supports non-null scalars, integer PK/FK and simple
   numeric CHECK constraints; unsupported constraints fail explicitly. Generation
   remains a separate reviewed step. See the
-  [unreleased CLI contract](docs/reference/cli.md#import-postgres-ddl-local-unreleased).
+  [1.9.0rc1 CLI contract](docs/reference/cli.md#import-postgres-ddl-local-unreleased).
 
 - Add `import-json-schema` to save a reviewable DatasetSpec from a bounded,
   flat JSON Schema 2020-12 object with required, non-nullable boolean, integer
