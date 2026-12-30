@@ -223,7 +223,8 @@ def test_saved_policy_review_to_candidate_cli_subprocess(tmp_path, mode):
     assert {name: (tmp_path / name).read_bytes() for name in before} == before
 
 
-def test_local_candidate_tty_receipt_to_execution(tmp_path):
+@pytest.mark.parametrize("startup_delay", [0, 1.1])
+def test_local_candidate_tty_receipt_to_execution(tmp_path, startup_delay):
     from test_data_agent.io.transformation_receipt import _canonical_request
     source = SnapshotPart("source", "items", b"code,label\nfictional-a,alpha\n")
     policy = BehaviorPolicy.model_validate({"schema_version": "0.1", "seed": 7,
@@ -242,12 +243,13 @@ def test_local_candidate_tty_receipt_to_execution(tmp_path):
         "behavior.yaml", max_total_bytes=8192, max_review_bytes=8192, budget=GenerationBudget(5))
     assert _canonical_request(request, max_total_bytes=8192, max_review_bytes=8192,
         budget=GenerationBudget(5)) == request
-    program = ("import fcntl,termios,json,sys,os; fcntl.ioctl(0,termios.TIOCSCTTY,0); "
+    program = ("import fcntl,termios,json,sys,os,time; fcntl.ioctl(0,termios.TIOCSCTTY,0); "
         "os.tcsetpgrp(0,os.getpgrp()); "
+        "time.sleep(float(sys.argv.pop(1))); "
         "from test_data_agent.cli_transformation_candidate import _run_candidate_local_approval; "
         "print(json.dumps(_run_candidate_local_approval(sys.argv[1:])))")
     master, slave = pty.openpty()
-    process = subprocess.Popen([sys.executable, "-c", program, str(tmp_path / "items.csv"),
+    process = subprocess.Popen([sys.executable, "-c", program, str(startup_delay), str(tmp_path / "items.csv"),
         str(tmp_path / "behavior.yaml"), str(tmp_path / "receipt.json"), "--snapshot-sha256",
         request.snapshot_sha256], stdin=slave, stdout=slave, stderr=slave, start_new_session=True)
     os.close(slave)
@@ -256,7 +258,8 @@ def test_local_candidate_tty_receipt_to_execution(tmp_path):
         deadline = time.monotonic() + 15
         while b"Type APPROVE" not in transcript:
             assert time.monotonic() < deadline, bytes(transcript)
-            assert select.select([master], [], [], 1)[0]
+            # Startup may be quiet; wait within the shared deadline.
+            assert select.select([master], [], [], max(0.0, deadline - time.monotonic()))[0]
             transcript.extend(os.read(master, 16384))
             assert process.poll() is None, bytes(transcript)
         assert b"fictional-a" not in transcript and b"alpha" not in transcript
