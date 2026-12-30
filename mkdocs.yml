@@ -92,6 +92,8 @@ nav:
       - Downloads: downloads.md
       - Versions: versions.md
       - Roadmap: roadmap.md
+      - 1.9.0rc2 Status: 1.9.0rc2-release-status.md
+      - 1.9.0rc2 Release Notes: release-notes-1.9.0rc2.md
       - 1.9.0rc1 Status: 1.9.0rc1-release-status.md
       - 1.9.0rc1 Release Notes: release-notes-1.9.0rc1.md
   - History And Maintenance: history.md

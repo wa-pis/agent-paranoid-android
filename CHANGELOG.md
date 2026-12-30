@@ -4,6 +4,19 @@ All notable changes to this project are documented here.
 
 ## Unreleased
 
+## [1.9.0rc2] - 2026-12-30
+
+Unpublished candidate preparation; source and artifact acceptance are pending.
+Includes the bounded internal refactoring integrated in #845 and the #844
+qualification repairs, with release-version documentation. Runtime and test
+changes require a new candidate before stable promotion; public contracts and
+migration guidance are retained. The [refactoring ledger](docs/development/deep-refactor-original-targets.md)
+records implementation detail and the remaining program goals. Stable 1.8.2
+remains recommended. See the
+[candidate status](docs/1.9.0rc2-release-status.md),
+[release notes](docs/release-notes-1.9.0rc2.md) and
+[acceptance checklist](docs/release-evidence-1.9.0rc2.md).
+
 ## [1.9.0rc1] - 2026-12-30
 
 Published candidate; exact-source qualification and public artifact acceptance passed.
