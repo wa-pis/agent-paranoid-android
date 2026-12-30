@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc1/development/deep-refactor-original-targets/" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>Original deep-refactoring targets: resumed program - Agent Paranoid Android</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link href="../../css/print-site.css" rel="stylesheet" />
+        <link href="../../css/print-site-readthedocs.css" rel="stylesheet" />
+        <link href="../../stylesheets/handbook.css" rel="stylesheet" />
+        <link href="../../css/version-select.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Original deep-refactoring targets: resumed program";
+        var mkdocs_page_input_path = "development/deep-refactor-original-targets.md";
+        var mkdocs_page_url = "/agent-paranoid-android/versions/1.9.0rc1/development/deep-refactor-original-targets/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+ 
+
+
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+
+          <a href="../.." class="icon icon-home"> Agent Paranoid Android
+        </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<div lang="en">
+
+  
+    
+
+<p class="caption"><span class="caption-text">Start Here</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../..">Overview</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/installation/">Installation</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/first-csv/">First CSV Dataset</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/related-tables/">Related Tables</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/review-output/">Review The Output</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">How-To Guides</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/business-rules/">Add Business Rules</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/postgresql/">Profile PostgreSQL</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/trino/">Profile Through Trino</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/transformation/">Transform Local Data</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/dataset-capacity/">Forecast And Scale Datasets</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/parallel-generation/">Parallel And Streaming CSV</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Integrations</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/mcp/">Connect An MCP Client</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../ai_integration/">Connect An AI Client</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../operations/containers/">Containers</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Reference</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../reference/">Reference Index</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../concepts/choosing-an-approach/">Choose An Approach</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../concepts/profiles-and-specs/">Profiles And Specs</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../concepts/safety-model/">Safety Model</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Help</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../operations/troubleshooting/">Troubleshooting</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../known-issues/">Known Issues</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Documentation</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../downloads/">Downloads</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../versions/">Versions</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../roadmap/">Roadmap</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../1.9.0rc1-release-status/">1.9.0rc1 Status</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../release-notes-1.9.0rc1/">1.9.0rc1 Release Notes</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<ul>
+  <li class="toctree-l1">
+    <a class="reference internal" href="../../history/">History And Maintenance</a>
+  </li>
+</ul>
+
+  
+
+  
+    
+  
+
+</div>
+
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+<i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+<a href="../..">Agent Paranoid Android</a>
+
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Original deep-refactoring targets: resumed program</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/wa-pis/agent-paranoid-android/edit/main/docs/development/deep-refactor-original-targets.md">Edit on wa-pis/agent-paranoid-android</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+
+
+
+
+<nav class="language-switch" aria-label="Language / Язык">
+  
+    <strong lang="en" aria-current="true">English</strong> ·
+    <a href="../../ru/" hreflang="ru" lang="ru">Русский (главная)</a>
+  
+</nav>
+
+<div lang="en">
+
+<aside class="documentation-identity" aria-label="Documentation version">
+  <strong>Release candidate / not stable</strong> · Package 1.9.0rc1
+  <br>Package source 21e4b9c80f3ee7c5a439bc27222326569c457879
+  <br>Documentation f99231876089c4b24c5e58fefb0546b99d16731e
+  <br><a href="../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
+</aside>
+
+
+
+                <h1 id="original-deep-refactoring-targets-resumed-program">Original deep-refactoring targets: resumed program<a class="headerlink" href="#original-deep-refactoring-targets-resumed-program" title="Permanent link">&para;</a></h1>
+<p>The owner explicitly resumed this program on 2026-12-30, with hourly checks and
+one summary per Europe/Samara date. Release, tags and packages remain prohibited.
+The existing technical GO covers only qualified main
+<code>21e4b9c80f3ee7c5a439bc27222326569c457879</code>, not completion of these targets or
+acceptance of changed source. Historical reports remain unchanged.</p>
+<h2 id="baseline-and-completion-criteria">Baseline and completion criteria<a class="headerlink" href="#baseline-and-completion-criteria" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Production metric</th>
+<th style="text-align: right;">Original baseline</th>
+<th style="text-align: right;">Qualified main21e</th>
+<th style="text-align: right;">Completion threshold</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Physical Python LOC</td>
+<td style="text-align: right;">42473</td>
+<td style="text-align: right;">42494</td>
+<td style="text-align: right;">&lt;=40349 (at least 5% reduction; original goal 5–10%)</td>
+</tr>
+<tr>
+<td>Total Radon function CC</td>
+<td style="text-align: right;">10165</td>
+<td style="text-align: right;">10158</td>
+<td style="text-align: right;">&lt;=9148 (at least 10% reduction)</td>
+</tr>
+<tr>
+<td>F functions</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">&lt;=8</td>
+</tr>
+<tr>
+<td>E functions</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">&lt;=21</td>
+</tr>
+<tr>
+<td>Exact function-body clone groups</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">Remove confirmed business-logic duplication; justify intentional adapters</td>
+</tr>
+<tr>
+<td>Eager / eager+deferred SCC</td>
+<td style="text-align: right;">0 / 8</td>
+<td style="text-align: right;">0 / 7</td>
+<td style="text-align: right;">No new cycles</td>
+</tr>
+<tr>
+<td>Statement coverage</td>
+<td style="text-align: right;">92.99%</td>
+<td style="text-align: right;">93.00693278215562%</td>
+<td style="text-align: right;">Preserve coverage; investigate unexplained loss</td>
+</tr>
+</tbody>
+</table>
+<p>The remaining measured gap at restart is <strong>2145 production lines and 1010 CC</strong>,
+eight F functions and at least two E functions. This is an unmet goal, not a
+forecast that the first extraction will achieve it. Main21e has 185 Python files
+and 1561 AST functions. New helpers count in every whole-package total.</p>
+<p>Use <code>scripts/audit_package.py</code>, Radon <strong>6.0.1</strong>, and
+<code>scripts/inventory_imports.py</code>, as in the historical census. Keep source scope,
+physical lines, nested function treatment, class exclusion, and eager/deferred
+import definitions. Tests/docs reduction does not count toward production goals.
+Formatting compression, deleting useful comments or moving source outside the
+census is not substantive refactoring.</p>
+<h2 id="delivery-and-ownership">Delivery and ownership<a class="headerlink" href="#delivery-and-ownership" title="Permanent link">&para;</a></h2>
+<p>The program initially started from freshly fetched main21e in isolated feature
+worktrees. Subsequent increments preserve the last reviewed composition and
+unmerged commits, integrating the freshly fetched remote default into a clean
+feature branch while retaining stacked PR dependencies. The original clean
+checkout <code>codex/prepare-1-9-resource-evidence</code> at <code>8579e0ab</code> is
+preserved (0 ahead / 72 behind main). File-level task claims and automation
+memory are outside production code. Unknown ownership is not permission to
+modify overlapping work. Draft #756 overlaps CLI parser work; do not duplicate it.</p>
+<p>The first bounded increment consolidates genuinely repeated PostgreSQL/Trino
+configuration parsing, preserving diagnostic types/messages, explicit/JDBC
+precedence, secret laziness, allowlists and resource budgets. Follow it with
+focused cross-source tests, whole-package net measurements, independent review
+and exact-head CI. This does not change SQL capabilities or require a database.</p>
+<p>Further investigation candidates include aggregate normalization and coherent
+high-complexity policy ownership. Their savings are not established. Splitting F
+functions often adds to total CC; do not present that as progress on both goals.
+The five exact-clone groups are small; meaningful model/MCP adapters may require
+an explicit reviewed disposition instead of unnecessary abstraction.</p>
+<h2 id="acceptance-and-continuing-work">Acceptance and continuing work<a class="headerlink" href="#acceptance-and-continuing-work" title="Permanent link">&para;</a></h2>
+<p>The program remains <strong>in progress</strong> until the numerical thresholds and safety,
+compatibility, duplication, cycle, coverage and performance gates are satisfied
+for the complete reviewed source. Use the same deterministic workloads and
+resource limits; investigate reproducible performance regressions over 5% with
+measurement noise considered. Do not run large workloads just for the schedule.</p>
+<p>New source requires fresh applicable release checks, independent exact-SHA
+review and artifact hashes. Old main21e/e91 receipts are not renamed. Prepare
+reviewed PRs; merging new main changes requires a corresponding owner grant.
+Publication and owner-signed acceptance remain separate. Human audit, external
+pilot and other unavailable external evidence stay open.</p>
+<p>The resumed automation continues work after individual PASS checkpoints. It
+stops autonomous changes only after the original program passes its complete
+GO/NO-GO, then observes until the next owner decision. Daily delivery markers and
+known-issue notifications are preserved, including the already delivered summary
+for 2026-12-30.</p>
+<h2 id="increment-1-shared-sql-configuration">Increment 1: shared SQL configuration<a class="headerlink" href="#increment-1-shared-sql-configuration" title="Permanent link">&para;</a></h2>
+<p>Implementation source: <code>ebee69b22d48b1a3ac6a16628965398020e86a81</code>. The program
+branch integrates the same production bytes. <code>core.sql_config.SqlConfigParser</code>
+owns common text/JDBC and boolean parsing; PostgreSQL and Trino retain their
+diagnostics and configuration composition. Ports, allowlists, authentication and
+numeric budgets are unchanged. Architecture checks register the shared owner
+and require both adapter dependencies without allowing transport imports below it.</p>
+<table>
+<thead>
+<tr>
+<th>Whole production package</th>
+<th style="text-align: right;">Before</th>
+<th style="text-align: right;">After</th>
+<th style="text-align: right;">Net change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Python files</td>
+<td style="text-align: right;">185</td>
+<td style="text-align: right;">186</td>
+<td style="text-align: right;">+1</td>
+</tr>
+<tr>
+<td>Physical LOC</td>
+<td style="text-align: right;">42494</td>
+<td style="text-align: right;">42473</td>
+<td style="text-align: right;">-21</td>
+</tr>
+<tr>
+<td>AST functions</td>
+<td style="text-align: right;">1561</td>
+<td style="text-align: right;">1559</td>
+<td style="text-align: right;">-2</td>
+</tr>
+<tr>
+<td>Total Radon function CC</td>
+<td style="text-align: right;">10158</td>
+<td style="text-align: right;">10143</td>
+<td style="text-align: right;">-15</td>
+</tr>
+<tr>
+<td>F / E functions</td>
+<td style="text-align: right;">16 / 23</td>
+<td style="text-align: right;">16 / 23</td>
+<td style="text-align: right;">unchanged</td>
+</tr>
+<tr>
+<td>Eager / eager+deferred SCC</td>
+<td style="text-align: right;">0 / 7</td>
+<td style="text-align: right;">0 / 7</td>
+<td style="text-align: right;">unchanged</td>
+</tr>
+</tbody>
+</table>
+<p>The focused configuration/authentication/architecture suite passed <strong>193 tests</strong>.
+After adding the shared owner's architecture registration, that suite's
+architecture portion was checked separately: <strong>64 passed</strong>. These overlapping
+counts are not added. Ruff and mypy for the changed production sources passed.
+A frozen-baseline executable comparison covered <strong>1805 fictional cases</strong>
+with matching results and error contracts. No references to the removed private
+helpers remain; the existing public Trino boolean helper is preserved.</p>
+<p>The package census uses the same Radon 6.0.1 and import-inventory method. This
+checkpoint does not claim a fresh full-suite coverage measurement, benchmark,
+build, remote CI PASS or release readiness. Independent exact-composition review
+and applicable CI were separate delivery gates. Exact composition
+<code>61f2d063ded582bda3abb9f165705af7d2944867</code> subsequently passed independent
+technical AI review and PR #838 CI: 50 successful checks and five skipped on
+2026-12-30. Python 3.11–3.15, package/optional-dependency, container,
+documentation and security workflows passed. Precise fresh coverage and release
+preflight are not inferred from status metadata. PR #838 remains unmerged.
+The remaining numerical gap at this checkpoint is <strong>2124 LOC and 995 CC</strong>, with
+F/E goals still unmet. The program remains in progress.</p>
+<h2 id="increment-2-relational-scenario-capacity-preflight">Increment 2: relational scenario capacity preflight<a class="headerlink" href="#increment-2-relational-scenario-capacity-preflight" title="Permanent link">&para;</a></h2>
+<p>Original implementation: <code>71cd2ad4b3b899c0c17f623639229f5210075571</code>, based on
+the first increment. A typed private phase owns static eligible-child, generated
+parent-key capacity and ordinal fan-out checks. Selection, mode/type policy,
+key-writer checks and the original budget retain their order. Empty declarations
+retain their original behavior. Independent exact-commit AI review passed.</p>
+<p>The focused preflight/execution/activation suite passed <strong>94 tests</strong>; Ruff and
+strict mypy passed. Immutable-baseline comparison matched <strong>4912 fictional
+metadata cases</strong>, including plan hashes, error chains, cumulative work, exact
+budget/deadline traces, ordinal limits, input immutability and RNG state. A
+structural AST comparison also confirmed the extracted phase and caller order.</p>
+<p>Measured independently from the same base: <strong>+13 production LOC, +1 total CC,
+F16→15, E23 unchanged</strong>. The original CC48 function becomes CC21 and its capacity
+phase CC28. This improves phase ownership and the F threshold; it increases
+total LOC and total CC. It establishes no new full-suite coverage or benchmark.</p>
+<h2 id="increment-3-sql-aggregate-normalization">Increment 3: SQL aggregate normalization<a class="headerlink" href="#increment-3-sql-aggregate-normalization" title="Permanent link">&para;</a></h2>
+<p>Original implementation: <code>6eb2fc7216a6638d52ca0fc8a2772408e068e0cd</code>, also based
+on the first increment. A pure typed owner shares strict integer/count and
+numeric-shape normalization between PostgreSQL and authorized SQL-query
+profiling. Adapter diagnostics and boolean encodings remain separate; temporal
+policy remains with each caller. Query construction/fetching is unchanged.</p>
+<p>The cross-adapter/profiler/temporal/architecture suite passed <strong>231 tests</strong>;
+changed-source mypy and Ruff passed. <strong>9874 fictional frozen-baseline cases</strong>
+matched output types and ordered fields, diagnostic type/message and exception
+chains. Cases include conflicting counts, boolean encodings, prevalence and
+magnitude ordering, suppressed shapes and different all-null temporal contracts.
+Independent technical AI review passed the exact original commit.</p>
+<p>Measured independently from the first increment: <strong>−4 production LOC, −12 total
+CC, E23→22, F16 unchanged</strong>. Source files increase by one; new helpers count in
+all totals. Import SCC0/7 and five exact-clone groups are unchanged.</p>
+<p>These increments need a fresh complete-composition census, independent
+exact-SHA review and applicable CI. Test counts overlap and are not summed.
+They do not complete the original numerical goals.</p>
+<h2 id="increment-4-detached-privacy-error-policy">Increment 4: detached privacy-error policy<a class="headerlink" href="#increment-4-detached-privacy-error-policy" title="Permanent link">&para;</a></h2>
+<p><code>core.detached_errors.raise_detached</code> shares 32 miniature error boundaries in
+15 transformation modules. It receives an already-created value-free exception,
+clears ambient context and reraises it. Error classes, arguments, explicit
+causes, suppression flags, notes and identity are preserved. Outer handlers,
+cleanup and limit propagation are unchanged. The extra helper traceback frame
+is intentional; traceback frame identity is not claimed to be equal.</p>
+<p>Before the change, <strong>822 focused characterization tests</strong> passed; afterward,
+<strong>849 focused tests</strong>, Ruff and strict mypy of 16 production sources passed.
+Frozen-baseline comparison matched <strong>1536 miniature cases and 65 real-boundary
+and cleanup cases</strong>. An AST comparison confirmed that production changes are
+limited to the 32 miniatures and 15 imports. The counts overlap and are not
+added. Whole-package effect measured separately from the first increment:
+<strong>−101 production LOC, −30 total CC</strong>, F16/E23 and SCC0/7 unchanged.</p>
+<p>The integrated architecture gate registers the shared lower-layer owner and
+requires all 15 consumers to import it. Complete-composition measurements,
+independent review, coverage and release checks remain separate gates.</p>
+<h2 id="four-increment-composition-checkpoint">Four-increment composition checkpoint<a class="headerlink" href="#four-increment-composition-checkpoint" title="Permanent link">&para;</a></h2>
+<p>The same complete-package census, including every new helper, reports:</p>
+<table>
+<thead>
+<tr>
+<th>Production metric</th>
+<th style="text-align: right;">Qualified main21e</th>
+<th style="text-align: right;">Current composition</th>
+<th style="text-align: right;">Net change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Python files</td>
+<td style="text-align: right;">185</td>
+<td style="text-align: right;">188</td>
+<td style="text-align: right;">+3</td>
+</tr>
+<tr>
+<td>Physical LOC</td>
+<td style="text-align: right;">42494</td>
+<td style="text-align: right;">42381</td>
+<td style="text-align: right;">−113</td>
+</tr>
+<tr>
+<td>AST functions</td>
+<td style="text-align: right;">1561</td>
+<td style="text-align: right;">1561</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Total Radon function CC</td>
+<td style="text-align: right;">10158</td>
+<td style="text-align: right;">10102</td>
+<td style="text-align: right;">−56</td>
+</tr>
+<tr>
+<td>F / E functions</td>
+<td style="text-align: right;">16 / 23</td>
+<td style="text-align: right;">15 / 22</td>
+<td style="text-align: right;">−1 / −1</td>
+</tr>
+<tr>
+<td>Exact clone groups</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Eager / eager+deferred SCC</td>
+<td style="text-align: right;">0 / 7</td>
+<td style="text-align: right;">0 / 7</td>
+<td style="text-align: right;">0 / 0</td>
+</tr>
+</tbody>
+</table>
+<p>Production source digest:
+<code>6259cb6cb1714b5889c348985cd139381e82acbc8d84a277ee4fb53bc491b760</code>.
+The composition has <strong>2032 LOC and 954 CC still to remove</strong>, seven further F
+functions to reduce and at least one further E function. Against the original
+baseline, LOC reduction is 92 and CC reduction 63. Numerical goals remain open.
+The composition's documentation/inventory/architecture suite passed <strong>174
+tests</strong>; whole-tree Ruff and compileall passed. Independent exact-SHA review,
+remote CI, precise coverage and fresh no-publish release checks are separate
+gates. New evidence qualifies this checkpoint only, not the whole future program.</p>
+<h2 id="exact-clone-disposition-under-review">Exact-clone disposition under review<a class="headerlink" href="#exact-clone-disposition-under-review" title="Permanent link">&para;</a></h2>
+<p>The census still finds five small groups. These proposed dispositions need
+independent review and do not claim a zero-clone result.</p>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Proposed disposition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DatasetProfile.entity</code> / <code>DatasetSpec.entity</code></td>
+<td>Retain five-line typed lookup adapters: distinct profile/spec returns, list order and <code>KeyError(name)</code> remain explicit. Model validation already shares policy below them.</td>
+</tr>
+<tr>
+<td><code>EntityProfile.field</code> / <code>EntitySpec.field</code></td>
+<td>Retain typed lookup adapters for the same reason; a generic model hierarchy solely for these bodies adds no domain-policy owner.</td>
+</tr>
+<tr>
+<td><code>FieldProfile.serialize_optional_fields</code> / <code>CSVColumnProfile.serialize_optional_fields</code></td>
+<td>Retain the six-line Pydantic hooks for now. Future shared optional-metadata serialization needs schema/JSON equivalence evidence.</td>
+</tr>
+<tr>
+<td>Generator/Trino <code>_new_transport_*work_budget</code></td>
+<td>Retain explicit transport admission adapters. Both delegate charging and policy to <code>QueryWorkBudget</code>; no budget implementation is duplicated.</td>
+</tr>
+<tr>
+<td>Generator/Trino <code>_current_transport_*work_budget</code></td>
+<td>Retain server-local request-context adapters. Each resolves its own MCP server instance; combining them must not share request state or initialize transports below their layer.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="completed-gates-for-the-four-increment-checkpoint">Completed gates for the four-increment checkpoint<a class="headerlink" href="#completed-gates-for-the-four-increment-checkpoint" title="Permanent link">&para;</a></h2>
+<p>Exact composition <code>0e9c1775d41d25dba72765da2243d6d2781cae62</code> passed independent
+technical AI review and PR #839 CI: 51 successful contexts and five skipped.
+No-publish release preflight
+<a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/52712286902"><code>52712286902</code></a>
+checked out that candidate through its explicit input; the workflow definition
+came from main21e. <code>scripts/check_release.sh</code> passed with <strong>8198 tests and 35
+skipped</strong>. Python 3.12 statement coverage was <strong>23108 statements, 1587 missing:
+93.13224857192314%</strong>, above both the original minimum and qualified main.
+Retrieved wheel/sdist hashes matched their manifest; both contained the exact
+188 candidate Python sources. Installed-wheel checks passed. These receipts
+qualify the four-increment checkpoint only. They do not qualify subsequent
+changed source, complete the original program, authorize a merge or publish a
+release. PR #838 and PR #839 remain unmerged at this observation.</p>
+<h2 id="increment-5-per-entity-capacity-forecast">Increment 5: per-entity capacity forecast<a class="headerlink" href="#increment-5-per-entity-capacity-forecast" title="Permanent link">&para;</a></h2>
+<p>Implementation: <code>5291e08b1179209544ebe97f25dc022bf5163ca4</code>, based on the reviewed
+four-increment composition. A typed private helper owns one entity's file,
+logical-payload and optional PostgreSQL forecast. Global admission, identifier
+domains, relationship context, assumptions, fingerprinting and aggregation
+remain in <code>estimate_capacity</code>. Entity results are constructed eagerly in their
+original order. Field widths, arithmetic and physical-layout guards retain
+their evaluation and error order, including PostgreSQL guards in logical mode.
+The helper adds no generation, I/O, budget or RNG dependency.</p>
+<table>
+<thead>
+<tr>
+<th>Whole production package</th>
+<th style="text-align: right;">Before</th>
+<th style="text-align: right;">After</th>
+<th style="text-align: right;">Net change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Python files</td>
+<td style="text-align: right;">188</td>
+<td style="text-align: right;">188</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Physical LOC</td>
+<td style="text-align: right;">42381</td>
+<td style="text-align: right;">42398</td>
+<td style="text-align: right;">+17</td>
+</tr>
+<tr>
+<td>AST functions</td>
+<td style="text-align: right;">1561</td>
+<td style="text-align: right;">1562</td>
+<td style="text-align: right;">+1</td>
+</tr>
+<tr>
+<td>Total Radon function CC</td>
+<td style="text-align: right;">10102</td>
+<td style="text-align: right;">10103</td>
+<td style="text-align: right;">+1</td>
+</tr>
+<tr>
+<td>F / E functions</td>
+<td style="text-align: right;">15 / 22</td>
+<td style="text-align: right;">14 / 22</td>
+<td style="text-align: right;">−1 / 0</td>
+</tr>
+<tr>
+<td>Exact clone groups</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Eager / eager+deferred SCC</td>
+<td style="text-align: right;">0 / 7</td>
+<td style="text-align: right;">0 / 7</td>
+<td style="text-align: right;">0 / 0</td>
+</tr>
+</tbody>
+</table>
+<p>The former CC53 function becomes CC25 and its entity phase CC29. This improves
+phase ownership and the F threshold while increasing LOC and total complexity.
+The original goals still require <strong>2049 LOC and 955 CC removed</strong>, six further F
+functions reduced and at least one further E function. Exact clone groups and
+SCC components are unchanged. Production digest:
+<code>a9fb19514f13c9ce2d78ea4441f5d332caa6dd5e0d6bf546e33b0f73017ab697</code>.</p>
+<p>The focused forecast/identifier/CLI suite passed <strong>80 tests</strong> against both the
+unchanged baseline and implementation; Ruff and strict mypy passed. An immutable
+baseline comparison matched <strong>4014 fictional metadata cases</strong>, including 26
+error outcomes, ordered calls, exact typed results/fingerprints, input
+immutability and RNG state. A separate AST comparison confirmed the extracted
+body and remaining orchestration. These overlapping checks are not added.</p>
+<p>A comparable metadata-only timing check was deferred after a resource check
+found an unidentified Python process using a full CPU. No benchmark or
+performance PASS is claimed. Fresh exact-composition review and CI, precise
+coverage and eventual full-program performance/artifact qualification remain
+separate gates; the previous checkpoint's receipts are not rebound to this code.</p>
+              
+</div>
+
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/wa-pis/agent-paranoid-android" class="fa fa-code-fork" style="color: #fcfcfc"> wa-pis/agent-paranoid-android</a>
+        </span>
+    
+    
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../search/main.js"></script>
+      <script src="../../js/version-select.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
