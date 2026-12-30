@@ -33,6 +33,16 @@ alone is insufficient. Preserve classes/args/cause/suppression, outer exception
 filters, cleanup and limit propagation. Fresh executable error-chain evidence
 and independent exact-composition safety review remain required.
 
+Per-entity capacity forecasting has a typed metadata boundary returning one
+`EntityCapacity`. Keep global admission, sorted identifier-list cardinality,
+relationship context and final aggregation in the coordinator. Construct each
+result before inspecting the next entity. Preserve field-width and arithmetic
+order, wide-value and int64 scans even in logical mode, zero-row behavior and
+known/unknown physical-layout decisions. Add no generation, budget, RNG or I/O
+dependency. Report the extraction's increased LOC and total CC alongside its F
+reduction. Comparable timing waits for verified resource availability; an
+unidentified active process is not permission to benchmark concurrently.
+
 The audit uses `scripts/audit_package.py` with Radon 6.0.1 and
 `scripts/inventory_imports.py`. Keep the production package scope, physical-line
 definition, nested-function handling, class exclusion and import modes identical

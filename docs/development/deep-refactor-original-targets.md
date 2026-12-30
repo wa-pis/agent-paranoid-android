@@ -210,3 +210,60 @@ independent review and do not claim a zero-clone result.
 | `FieldProfile.serialize_optional_fields` / `CSVColumnProfile.serialize_optional_fields` | Retain the six-line Pydantic hooks for now. Future shared optional-metadata serialization needs schema/JSON equivalence evidence. |
 | Generator/Trino `_new_transport_*work_budget` | Retain explicit transport admission adapters. Both delegate charging and policy to `QueryWorkBudget`; no budget implementation is duplicated. |
 | Generator/Trino `_current_transport_*work_budget` | Retain server-local request-context adapters. Each resolves its own MCP server instance; combining them must not share request state or initialize transports below their layer. |
+
+## Completed gates for the four-increment checkpoint
+
+Exact composition `0e9c1775d41d25dba72765da2243d6d2781cae62` passed independent
+technical AI review and PR #839 CI: 51 successful contexts and five skipped.
+No-publish release preflight
+[`52712286902`](https://github.com/wa-pis/agent-paranoid-android/actions/runs/52712286902)
+checked out that candidate through its explicit input; the workflow definition
+came from main21e. `scripts/check_release.sh` passed with **8198 tests and 35
+skipped**. Python 3.12 statement coverage was **23108 statements, 1587 missing:
+93.13224857192314%**, above both the original minimum and qualified main.
+Retrieved wheel/sdist hashes matched their manifest; both contained the exact
+188 candidate Python sources. Installed-wheel checks passed. These receipts
+qualify the four-increment checkpoint only. They do not qualify subsequent
+changed source, complete the original program, authorize a merge or publish a
+release. PR #838 and PR #839 remain unmerged at this observation.
+
+## Increment 5: per-entity capacity forecast
+
+Implementation: `5291e08b1179209544ebe97f25dc022bf5163ca4`, based on the reviewed
+four-increment composition. A typed private helper owns one entity's file,
+logical-payload and optional PostgreSQL forecast. Global admission, identifier
+domains, relationship context, assumptions, fingerprinting and aggregation
+remain in `estimate_capacity`. Entity results are constructed eagerly in their
+original order. Field widths, arithmetic and physical-layout guards retain
+their evaluation and error order, including PostgreSQL guards in logical mode.
+The helper adds no generation, I/O, budget or RNG dependency.
+
+| Whole production package | Before | After | Net change |
+| --- | ---: | ---: | ---: |
+| Python files | 188 | 188 | 0 |
+| Physical LOC | 42381 | 42398 | +17 |
+| AST functions | 1561 | 1562 | +1 |
+| Total Radon function CC | 10102 | 10103 | +1 |
+| F / E functions | 15 / 22 | 14 / 22 | −1 / 0 |
+| Exact clone groups | 5 | 5 | 0 |
+| Eager / eager+deferred SCC | 0 / 7 | 0 / 7 | 0 / 0 |
+
+The former CC53 function becomes CC25 and its entity phase CC29. This improves
+phase ownership and the F threshold while increasing LOC and total complexity.
+The original goals still require **2049 LOC and 955 CC removed**, six further F
+functions reduced and at least one further E function. Exact clone groups and
+SCC components are unchanged. Production digest:
+`a9fb19514f13c9ce2d78ea4441f5d332caa6dd5e0d6bf546e33b0f73017ab697`.
+
+The focused forecast/identifier/CLI suite passed **80 tests** against both the
+unchanged baseline and implementation; Ruff and strict mypy passed. An immutable
+baseline comparison matched **4014 fictional metadata cases**, including 26
+error outcomes, ordered calls, exact typed results/fingerprints, input
+immutability and RNG state. A separate AST comparison confirmed the extracted
+body and remaining orchestration. These overlapping checks are not added.
+
+A comparable metadata-only timing check was deferred after a resource check
+found an unidentified Python process using a full CPU. No benchmark or
+performance PASS is claimed. Fresh exact-composition review and CI, precise
+coverage and eventual full-program performance/artifact qualification remain
+separate gates; the previous checkpoint's receipts are not rebound to this code.

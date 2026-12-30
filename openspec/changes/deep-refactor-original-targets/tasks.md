@@ -9,7 +9,9 @@
 - [x] Characterize and extract relational capacity policy without claiming total-CC reduction.
 - [x] Consolidate shared SQL aggregate normalization with cross-adapter differential evidence.
 - [x] Consolidate detached-exception policy while preserving private error chains.
-- [ ] Independently review the follow-up composition and obtain fresh applicable gates.
+- [x] Independently review the four-increment composition and obtain fresh applicable gates.
+- [x] Extract the typed per-entity capacity forecast with ordered-error and immutable-baseline evidence.
+- [ ] Independently review the capacity forecast increment and obtain its exact-SHA CI and timing evidence.
 - [ ] Reduce production physical LOC to at most 40349 without metric-only rewriting.
 - [ ] Reduce total Radon function complexity to at most 9148.
 - [ ] Reduce F functions to at most eight and E functions to at most 21.

@@ -20,9 +20,9 @@
     },
     {
       "change": "deep-refactor-original-targets",
-      "completed": 9,
+      "completed": 11,
       "open_tasks": [
-        "Independently review the follow-up composition and obtain fresh applicable gates.",
+        "Independently review the capacity forecast increment and obtain its exact-SHA CI and timing evidence.",
         "Reduce production physical LOC to at most 40349 without metric-only rewriting.",
         "Reduce total Radon function complexity to at most 9148.",
         "Reduce F functions to at most eight and E functions to at most 21.",
