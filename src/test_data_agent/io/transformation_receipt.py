@@ -8,6 +8,7 @@ import stat
 import time
 from pathlib import Path
 
+from test_data_agent.core.detached_errors import raise_detached
 from test_data_agent.core.limits import GenerationBudget
 from test_data_agent.core.transformation_limits import TransformationLimitError
 from test_data_agent.core.transformation_approval import ApprovalRequest, prepare_approval_request
@@ -103,11 +104,7 @@ def issue_local_receipt(
         raise
     except (OSError, ValueError, StopIteration, AttributeError, TypeError):
         pass
-    try:
-        raise LocalReceiptError("local transformation approval failed")
-    except LocalReceiptError as error:
-        error.__context__ = None
-        raise
+    raise_detached(LocalReceiptError("local transformation approval failed"))
 
 
 def verify_local_receipt(
@@ -137,8 +134,4 @@ def verify_local_receipt(
         raise
     except (OSError, ValueError, StopIteration, AttributeError, TypeError):
         pass
-    try:
-        raise LocalReceiptError("local transformation approval failed")
-    except LocalReceiptError as error:
-        error.__context__ = None
-        raise
+    raise_detached(LocalReceiptError("local transformation approval failed"))

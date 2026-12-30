@@ -2,7 +2,8 @@
 
 from __future__ import annotations
 
-from test_data_agent.profiling.numeric_shape import shape_prevalence, prevalence_sql
+from test_data_agent.profiling.numeric_shape import prevalence_sql
+from test_data_agent.profiling.sql_aggregates import SqlAggregateNormalizer
 
 
 import re
@@ -31,6 +32,8 @@ _SUMMARY_WRAPPER_BYTES = 65_536
 
 class SqlQueryProfileError(RuntimeError):
     """A source-free query profiling failure."""
+
+_AGGREGATES = SqlAggregateNormalizer(SqlQueryProfileError, "SQL query")
 
 
 @dataclass(frozen=True, slots=True)
@@ -64,7 +67,7 @@ def profile_validated_query(
             describe_query(build_no_row_schema_query(plan)),
         )
         categories = _local_categories(plan, columns, local_category_fields)
-        row_count = _non_negative_int(
+        row_count = _AGGREGATES.non_negative_int(
             _single_row(fetch_query(build_query_row_count_query(plan))).get(
                 "row_count"
             ),
@@ -297,27 +300,13 @@ def _profile_column(
     numeric_shape = profile_type in {
         ProfileDataType.INTEGER, ProfileDataType.FLOAT, ProfileDataType.DECIMAL,
     }
-    summary_row_count = _non_negative_int(summary.get("row_count"), "row count")
-    non_null_count = _non_negative_int(
-        summary.get("non_null_count"), "non-null count"
-    )
-    distinct_count = _non_negative_int(
-        summary.get("distinct_count"), "distinct count"
-    )
-    if (
-        summary_row_count != row_count
-        or non_null_count > row_count
-        or distinct_count > non_null_count
-    ):
-        raise SqlQueryProfileError("SQL query aggregate counts are invalid")
+    column_counts = _AGGREGATES.column_counts(summary, row_count)
+    non_null_count, distinct_count = column_counts.non_null_count, column_counts.distinct_count
     result: dict[str, object] = {
         "name": column.name,
         "data_type": column.data_type,
         "nullable": column.nullable,
-        "non_null_count": non_null_count,
-        "null_count": row_count - non_null_count,
-        "null_ratio": (row_count - non_null_count) / row_count if row_count else 0.0,
-        "approx_distinct_count": distinct_count,
+        **column_counts.profile_fields(),
         "sensitive": column.name in plan.sensitive_output_fields,
     }
     if temporal_bounds:
@@ -337,17 +326,9 @@ def _profile_column(
         elif lower is not None or upper is not None:
             raise SqlQueryProfileError("SQL query empty temporal bounds are invalid")
     if numeric_shape:
-        has_negative = _as_bool(summary.get("has_negative"))
-        has_positive = _as_bool(summary.get("has_positive"))
-        magnitude = summary.get("max_abs_magnitude")
-        prevalence = shape_prevalence(summary, non_null_count)
-        if magnitude is not None and (has_negative or has_positive) or prevalence.get("zero_ratio") == 1.0:
-            result["numeric_shape"] = {
-                "max_abs_magnitude": _bounded_magnitude(magnitude) if magnitude is not None else 0,
-                "has_negative": has_negative,
-                "has_positive": has_positive,
-                **prevalence,
-            }
+        shape = _AGGREGATES.numeric_shape(summary, non_null_count, parse_bool=_as_bool)
+        if shape is not None:
+            result["numeric_shape"] = shape
     if local_category_field is not None:
         category_rows = fetch_query(
             build_query_local_category_query(plan, column.name)
@@ -359,7 +340,7 @@ def _profile_column(
             sensitive=False,
             values=values,
         )
-        counts = [_positive_int(row.get("count"), "category count") for row in category_rows]
+        counts = [_AGGREGATES.positive_int(row.get("count"), "category count") for row in category_rows]
         if len(values) != distinct_count or sum(counts) != non_null_count:
             raise SqlQueryProfileError("SQL query local category aggregate is incomplete")
         result["top_values"] = [
@@ -399,31 +380,12 @@ def _single_row(rows: Sequence[dict[str, object]]) -> dict[str, object]:
     return rows[0]
 
 
-def _non_negative_int(value: object, label: str) -> int:
-    if type(value) is not int or value < 0:
-        raise SqlQueryProfileError(f"SQL query {label} is invalid")
-    return value
-
-
-def _positive_int(value: object, label: str) -> int:
-    result = _non_negative_int(value, label)
-    if result == 0:
-        raise SqlQueryProfileError(f"SQL query {label} is invalid")
-    return result
-
-
 def _as_bool(value: object) -> bool:
     if type(value) is bool:
         return value
     if value is None:
         return False
     raise SqlQueryProfileError("SQL query boolean aggregate is invalid")
-
-
-def _bounded_magnitude(value: object) -> int:
-    if type(value) is not int or not -308 <= value <= 307:
-        raise SqlQueryProfileError("SQL query numeric magnitude is invalid")
-    return value
 
 
 __all__ = [

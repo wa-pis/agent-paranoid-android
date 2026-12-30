@@ -7,6 +7,7 @@ import select
 import time
 from typing import TextIO
 
+from test_data_agent.core.detached_errors import raise_detached
 from test_data_agent.core.limits import GenerationBudget
 from test_data_agent.core.transformation_limits import InputDimension, TransformationLimitError, resolve_input_limit
 from test_data_agent.core.serialization import load_limited_json
@@ -148,8 +149,4 @@ def edit_csv_policy_decisions(
         raise
     except (OSError, ValueError, TypeError, AttributeError, ImportError):
         pass
-    try:
-        raise BehaviorPolicyError("policy decisions not saved; invalid input, conflict or changed snapshot")
-    except BehaviorPolicyError as error:
-        error.__context__ = None
-        raise
+    raise_detached(BehaviorPolicyError("policy decisions not saved; invalid input, conflict or changed snapshot"))

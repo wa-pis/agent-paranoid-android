@@ -21,6 +21,8 @@ from test_data_agent.rules.models import (
 
 if TYPE_CHECKING:
     from test_data_agent.core.dataset import DatasetSpec
+    from test_data_agent.core.entity import EntitySpec
+    from test_data_agent.core.field import FieldSpec
 
 MAX_RELATIONAL_SCENARIOS = 1_000
 
@@ -44,6 +46,39 @@ def _sizes_hash(spec: DatasetSpec, budget: GenerationBudget) -> str:
         enforce_row_count_limit(entity.row_count)
         sizes.append((entity.name, entity.row_count))
     return hashlib.sha256(json.dumps(sorted(sizes), separators=(",", ":")).encode()).hexdigest()
+
+
+def _validate_scenario_capacity(
+    scenario: RelationalScenario, parent: EntitySpec, child: EntitySpec,
+    parent_field: FieldSpec, child_field: FieldSpec, relationship_type: RelationshipType,
+    budget: GenerationBudget,
+) -> None:
+    """Reject impossible quotas and fan-out using only generated-key metadata."""
+    known_eligible = (0 if child_field.nullable and child_field.null_ratio == 1 else
+                      child.row_count if not child_field.nullable or child_field.null_ratio == 0 else None)
+    maximum_eligible = child.row_count if known_eligible is None else known_eligible
+    if scenario.orphan_count > maximum_eligible:
+        raise RelationalScenarioError("controlled orphan count exceeds eligible children")
+    unique_children = relationship_type == RelationshipType.ONE_TO_ONE or child.primary_key == child_field.name
+    pool = parent_field.typed_distribution
+    parent_capacity = min(parent.row_count, pool.pool_size) if isinstance(pool, SyntheticIdentifierDistribution) and pool.pool_size is not None else parent.row_count
+    if parent_field.nullable and parent_field.null_ratio == 1:
+        parent_capacity = 0
+    if scenario.fanout_counts is not None:
+        if len(scenario.fanout_counts) != parent.row_count or len(scenario.fanout_counts) > max_input_rows():
+            raise RelationalScenarioError("fan-out counts must match bounded generated parent ordinals")
+        if parent_capacity < parent.row_count and any(scenario.fanout_counts):
+            raise RelationalScenarioError("fan-out requires distinct non-null generated parent keys")
+        total = scenario.orphan_count
+        for count in budget.iter_rule_work(scenario.fanout_counts):
+            if unique_children and count > 1:
+                raise RelationalScenarioError("fan-out conflicts with unique child keys")
+            total += count
+        if total > maximum_eligible or known_eligible is not None and total != known_eligible:
+            raise RelationalScenarioError("fan-out and orphan totals must match eligible children")
+    if known_eligible is not None and (unique_children and known_eligible - scenario.orphan_count > parent_capacity
+                                      or parent_capacity == 0 and known_eligible > scenario.orphan_count):
+        raise RelationalScenarioError("generated parent capacity cannot satisfy the scenario")
 
 
 def prepare_relational_scenarios(
@@ -79,31 +114,9 @@ def prepare_relational_scenarios(
             raise RelationalScenarioError("relational scenarios cannot combine an unscoped invalid ratio")
         if spec.business_rules is not None and spec.generation_settings.mode == GenerationMode.NEGATIVE:
             raise RelationalScenarioError("relational scenarios cannot combine negative business-rule injection")
-        known_eligible = (0 if child_field.nullable and child_field.null_ratio == 1 else
-                          child.row_count if not child_field.nullable or child_field.null_ratio == 0 else None)
-        maximum_eligible = child.row_count if known_eligible is None else known_eligible
-        if scenario.orphan_count > maximum_eligible:
-            raise RelationalScenarioError("controlled orphan count exceeds eligible children")
-        unique_children = matches[0].relationship_type == RelationshipType.ONE_TO_ONE or child.primary_key == child_field.name
-        pool = parent_field.typed_distribution
-        parent_capacity = min(parent.row_count, pool.pool_size) if isinstance(pool, SyntheticIdentifierDistribution) and pool.pool_size is not None else parent.row_count
-        if parent_field.nullable and parent_field.null_ratio == 1:
-            parent_capacity = 0
-        if scenario.fanout_counts is not None:
-            if len(scenario.fanout_counts) != parent.row_count or len(scenario.fanout_counts) > max_input_rows():
-                raise RelationalScenarioError("fan-out counts must match bounded generated parent ordinals")
-            if parent_capacity < parent.row_count and any(scenario.fanout_counts):
-                raise RelationalScenarioError("fan-out requires distinct non-null generated parent keys")
-            total = scenario.orphan_count
-            for count in budget.iter_rule_work(scenario.fanout_counts):
-                if unique_children and count > 1:
-                    raise RelationalScenarioError("fan-out conflicts with unique child keys")
-                total += count
-            if total > maximum_eligible or known_eligible is not None and total != known_eligible:
-                raise RelationalScenarioError("fan-out and orphan totals must match eligible children")
-        if known_eligible is not None and (unique_children and known_eligible - scenario.orphan_count > parent_capacity
-                                          or parent_capacity == 0 and known_eligible > scenario.orphan_count):
-            raise RelationalScenarioError("generated parent capacity cannot satisfy the scenario")
+        _validate_scenario_capacity(
+            scenario, parent, child, parent_field, child_field, matches[0].relationship_type, budget,
+        )
         _reject_key_writers(spec, scenario, budget)
     fingerprint = model_fingerprint(spec)
     budget.check("relational scenario binding")

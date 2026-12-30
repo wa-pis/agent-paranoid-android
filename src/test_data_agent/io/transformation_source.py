@@ -4,6 +4,7 @@ import csv
 import os
 from decimal import Decimal
 from datetime import date, datetime
+from test_data_agent.core.detached_errors import raise_detached
 from test_data_agent.core.field import FieldProfile
 from collections.abc import Iterator, Sequence
 from pathlib import Path
@@ -368,8 +369,4 @@ def revalidate_csv_evidence(
         raise
     except (OSError, ValueError, TypeError, AttributeError, csv.Error):
         pass
-    try:
-        raise TransformationSourceError("invalid transformation source evidence")
-    except TransformationSourceError as error:
-        error.__context__ = None
-        raise
+    raise_detached(TransformationSourceError("invalid transformation source evidence"))

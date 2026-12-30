@@ -5,6 +5,7 @@ import os
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from test_data_agent.core.detached_errors import raise_detached
 from test_data_agent.core.limits import GenerationBudget
 from test_data_agent.core.transformation_mapping import MappingDeclarationError
 from test_data_agent.core.transformation_limits import EffectiveInputLimit, InputDimension, TransformationLimitError
@@ -74,8 +75,4 @@ def read_mapping_snapshot(
         raise
     except (OSError, ValueError):
         pass
-    try:
-        raise MappingDeclarationError("invalid mapping snapshot")
-    except MappingDeclarationError as error:
-        error.__context__ = None
-        raise
+    raise_detached(MappingDeclarationError("invalid mapping snapshot"))

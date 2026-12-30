@@ -1,6 +1,7 @@
 """Private CSV mapping parser."""
 
 import csv
+from test_data_agent.core.detached_errors import raise_detached
 from test_data_agent.core.csv_reader import ScopedCSVReader
 import io
 import math
@@ -188,11 +189,7 @@ def compile_text_replacement_table(
         return TextReplacementTable(MappingProxyType(by_source))
     except (ValueError, TypeError, AttributeError):
         pass
-    try:
-        raise MappingDeclarationError("invalid text replacement table")
-    except MappingDeclarationError as error:
-        error.__context__ = None
-        raise
+    raise_detached(MappingDeclarationError("invalid text replacement table"))
 
 
 def parse_csv_mapping_bytes(
@@ -246,11 +243,7 @@ def parse_csv_mapping_bytes(
         return result
     except (ValueError, csv.Error, UnicodeError):
         pass
-    try:
-        raise MappingDeclarationError("invalid CSV mapping")
-    except MappingDeclarationError as error:
-        error.__context__ = None
-        raise
+    raise_detached(MappingDeclarationError("invalid CSV mapping"))
 
 
 _CSV_FLOAT = re.compile(r"[+-]?(?:[0-9]+\.?[0-9]*|\.[0-9]+)(?:[eE][+-]?[0-9]+)?")
@@ -299,8 +292,4 @@ def normalize_csv_mapping(
         return result
     except ValueError:
         pass
-    try:
-        raise MappingDeclarationError("invalid typed CSV mapping")
-    except MappingDeclarationError as error:
-        error.__context__ = None
-        raise
+    raise_detached(MappingDeclarationError("invalid typed CSV mapping"))

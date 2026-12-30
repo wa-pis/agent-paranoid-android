@@ -11,6 +11,9 @@ PACKAGE_ROOT = Path(__file__).parents[1] / "src" / "test_data_agent"
 
 LOWER_LAYER_MODULES = {
     "test_data_agent._jdbc",
+    "test_data_agent.core.sql_config",
+    "test_data_agent.core.detached_errors",
+    "test_data_agent.profiling.sql_aggregates",
     "test_data_agent.io.generation_result",
     "test_data_agent.io.workspace_paths",
     "test_data_agent.io.scalable_writer",
@@ -54,6 +57,26 @@ BOUNDARY_MODULES = LOWER_LAYER_MODULES | {
 }
 
 REQUIRED_POLICY_IMPORTS = {
+    "test_data_agent.core.transformation_approval": {"test_data_agent.core.detached_errors"},
+    "test_data_agent.core.transformation_policy": {"test_data_agent.core.detached_errors"},
+    "test_data_agent.core.transformation_csv": {"test_data_agent.core.detached_errors"},
+    "test_data_agent.core.transformation_yaml": {"test_data_agent.core.detached_errors"},
+    "test_data_agent.core.transformation_limits": {"test_data_agent.core.detached_errors"},
+    "test_data_agent.core.transformation_mapping": {"test_data_agent.core.detached_errors"},
+    "test_data_agent.core.transformation_report": {"test_data_agent.core.detached_errors"},
+    "test_data_agent.io.transformation_receipt": {"test_data_agent.core.detached_errors"},
+    "test_data_agent.io.transformation_decisions": {"test_data_agent.core.detached_errors"},
+    "test_data_agent.io.transformation_publish": {"test_data_agent.core.detached_errors"},
+    "test_data_agent.io.behavior_policy_files": {"test_data_agent.core.detached_errors"},
+    "test_data_agent.io.mapping_snapshot": {"test_data_agent.core.detached_errors"},
+    "test_data_agent.io.transformation_source": {"test_data_agent.core.detached_errors"},
+    "test_data_agent.io.mapping_loader": {"test_data_agent.core.detached_errors"},
+    "test_data_agent.io.transformation_execute": {"test_data_agent.core.detached_errors"},
+
+    "test_data_agent.postgres_profiler": {"test_data_agent.profiling.sql_aggregates"},
+    "test_data_agent.sql_query_profiling": {"test_data_agent.profiling.sql_aggregates"},
+    "test_data_agent.postgres_config": {"test_data_agent.core.sql_config"},
+    "test_data_agent.trino_config": {"test_data_agent.core.sql_config"},
     "test_data_agent.agent_approval": {"test_data_agent.safety"},
     "test_data_agent.agent_planning": {"test_data_agent.safety"},
     "test_data_agent.agent_review": {"test_data_agent.safety"},
@@ -67,6 +90,10 @@ REQUIRED_POLICY_IMPORTS = {
 }
 
 POLICY_SYMBOL_OWNERS = {
+    "raise_detached": "test_data_agent.core.detached_errors",
+    "SqlAggregateNormalizer": "test_data_agent.profiling.sql_aggregates",
+    "ColumnAggregateCounts": "test_data_agent.profiling.sql_aggregates",
+    "SqlConfigParser": "test_data_agent.core.sql_config",
     "DatasetGenerationResult": "test_data_agent.io.generation_result",
     "calibrate_capacity": "test_data_agent.io.capacity_calibration",
     "_calibrate": "test_data_agent.io.capacity_calibration",

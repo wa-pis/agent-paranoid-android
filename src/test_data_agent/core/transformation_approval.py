@@ -5,6 +5,7 @@ import os
 from dataclasses import dataclass, field
 from datetime import datetime
 
+from test_data_agent.core.detached_errors import raise_detached
 from test_data_agent.core.dataset import DatasetProfile
 from test_data_agent.core.field import FieldProfile, FieldType
 from test_data_agent.core.distribution import DecimalRangeDistribution
@@ -228,8 +229,4 @@ def prepare_approval_request(
         raise
     except (ValueError, TypeError, AttributeError):
         pass
-    try:
-        raise ApprovalMaterialError("invalid transformation approval material")
-    except ApprovalMaterialError as error:
-        error.__context__ = None
-        raise
+    raise_detached(ApprovalMaterialError("invalid transformation approval material"))

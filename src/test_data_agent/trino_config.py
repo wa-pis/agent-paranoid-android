@@ -4,13 +4,13 @@ from __future__ import annotations
 
 import os
 import re
-from collections.abc import Callable
 from dataclasses import dataclass, field
 from enum import StrEnum
 from typing import TYPE_CHECKING
 from urllib.parse import unquote, urlsplit
 
 from test_data_agent._jdbc import unique_jdbc_properties, validate_jdbc_url_text
+from test_data_agent.core.sql_config import SqlConfigParser
 
 if TYPE_CHECKING:
     from test_data_agent.trino_auth import TrinoAuthConfig
@@ -40,6 +40,9 @@ class TrinoDeploymentProfile(StrEnum):
 
 class TrinoConfigurationError(ValueError):
     """Raised when Trino safety boundaries are not explicitly configured."""
+
+
+_CONFIG_PARSER = SqlConfigParser(TrinoConfigurationError, "TRINO_JDBC_URL")
 
 
 @dataclass(frozen=True)
@@ -99,16 +102,16 @@ class TrinoConfig:
 
         endpoint = _trino_jdbc_endpoint_from_env()
         config = cls(
-            host=_resolved_text_env(
-                "TRINO_HOST",
+            host=_CONFIG_PARSER.resolve_text(
+                os.environ.get("TRINO_HOST"),
                 endpoint.host if endpoint is not None else None,
                 "localhost",
                 case_insensitive=True,
             ),
             port=parse_trino_port(endpoint.port if endpoint is not None else None),
             user=os.environ.get("TRINO_USER", "test_data_agent"),
-            http_scheme=_resolved_text_env(
-                "TRINO_HTTP_SCHEME",
+            http_scheme=_CONFIG_PARSER.resolve_text(
+                os.environ.get("TRINO_HTTP_SCHEME"),
                 endpoint.http_scheme if endpoint is not None else None,
                 "https",
                 normalize=str.lower,
@@ -118,13 +121,15 @@ class TrinoConfig:
             allowed_table_columns=parse_allowlist(
                 os.environ.get("TRINO_ALLOWED_TABLE_COLUMNS")
             ),
-            default_catalog=_resolved_optional_text_env(
-                "TRINO_CATALOG",
+            default_catalog=_CONFIG_PARSER.resolve_text(
+                os.environ.get("TRINO_CATALOG"),
                 endpoint.catalog if endpoint is not None else None,
+                None,
             ),
-            default_schema=_resolved_optional_text_env(
-                "TRINO_SCHEMA",
+            default_schema=_CONFIG_PARSER.resolve_text(
+                os.environ.get("TRINO_SCHEMA"),
                 endpoint.schema if endpoint is not None else None,
+                None,
             ),
             request_timeout=parse_request_timeout(),
             max_result_rows=parse_max_result_rows(),
@@ -351,15 +356,7 @@ def parse_trino_column_selector(value: str) -> TrinoColumnSelector:
 
 
 def parse_env_bool(name: str) -> bool:
-    value = os.environ.get(name)
-    if value is None:
-        return False
-    normalized = value.strip().lower()
-    if normalized in {"1", "true", "yes", "on"}:
-        return True
-    if normalized in {"0", "false", "no", "off"}:
-        return False
-    raise TrinoConfigurationError(f"{name} must be a boolean")
+    return _CONFIG_PARSER.boolean(os.environ.get(name), name)
 
 
 def parse_trino_port(jdbc_port: int | None = None) -> int:
@@ -378,43 +375,6 @@ def parse_trino_port(jdbc_port: int | None = None) -> int:
     if not 1 <= value <= 65_535:
         raise TrinoConfigurationError("TRINO_PORT must be between 1 and 65535")
     return value
-
-
-def _resolved_text_env(
-    name: str,
-    jdbc_value: str | None,
-    default: str,
-    *,
-    normalize: Callable[[str], str] | None = None,
-    case_insensitive: bool = False,
-) -> str:
-    raw_value = os.environ.get(name)
-    if raw_value is None:
-        return jdbc_value if jdbc_value is not None else default
-    value = raw_value.strip()
-    if normalize is not None:
-        value = normalize(value)
-    if jdbc_value is not None:
-        left = value.casefold() if case_insensitive else value
-        right = jdbc_value.casefold() if case_insensitive else jdbc_value
-        if left != right:
-            raise TrinoConfigurationError(
-                "TRINO_JDBC_URL conflicts with explicit component configuration"
-            )
-    return value
-
-
-def _resolved_optional_text_env(name: str, jdbc_value: str | None) -> str | None:
-    raw_value = os.environ.get(name)
-    if raw_value is None:
-        return jdbc_value
-    value = raw_value.strip()
-    if jdbc_value is not None and value != jdbc_value:
-        raise TrinoConfigurationError(
-            "TRINO_JDBC_URL conflicts with explicit component configuration"
-        )
-    return value
-
 
 
 def _trino_jdbc_path(path: str) -> tuple[str | None, str | None]:
