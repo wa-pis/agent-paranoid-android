@@ -157,7 +157,7 @@
     </li>
     <li class="toctree-l3"><a class="reference internal" href="#next-30-days-2026-12-09-to-2027-01-08">Next 30 Days: 2026-12-09 To 2027-01-08</a>
     </li>
-    <li class="toctree-l3"><a class="reference internal" href="#190-development-integration">1.9.0 Development Integration</a>
+    <li class="toctree-l3"><a class="reference internal" href="#historical-190-development-integration">Historical 1.9.0 Development Integration</a>
     </li>
     <li class="toctree-l3"><a class="reference internal" href="#current-candidate-and-planning-disposition">Current Candidate And Planning Disposition</a>
     </li>
@@ -239,7 +239,7 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Release candidate / not stable</strong> · Package 1.9.0rc1
   <br>Package source 21e4b9c80f3ee7c5a439bc27222326569c457879
-  <br>Documentation 6e858d70434b6854cd2659d7a7fe356c0b72102a
+  <br>Documentation d3fafad7586a6ff9bcd4beee7ea80256dabbef1d
   <br><a href="../../../versions/stable/">Stable version selector</a> · <a href="../downloads/">Downloads</a>
 </aside>
 
@@ -261,6 +261,11 @@ privacy. See the <a href="../history/">release history</a> and supported scope b
 planning new features.</p>
 <h2 id="now">Now<a class="headerlink" href="#now" title="Permanent link">&para;</a></h2>
 <ul>
+<li>Prepare the <a href="../development/stable-release-1.9.0-plan/">stable 1.9.0 promotion</a>
+  from publicly verified <a href="../1.9.0rc1-release-status/">1.9.0rc1</a>. The
+  <a href="../development/1.9.0rc1-openspec-reconciliation/">RC1 OpenSpec reconciliation</a>
+  confirms four existing archives and retains five evidence-dependent proposals.
+  Stable 1.8.2 remains recommended until a separately accepted stable release.</li>
 <li>Retain stable 1.8.2's <a href="../release-evidence-1.8.2/#first-accepted-documentation-checkpoint-c1">accepted C1 documentation checkpoint</a>
   by revision under the <a href="../development/stable-release-1.8.2-plan/">promotion plan</a>,
   with fresh publication, retention and public-byte checks for later revisions.
@@ -402,7 +407,7 @@ overestimated whole-bundle bytes by 71.35% and 51.07%, respectively; both observ
 sizes were inside the summed ranges. These results cover one fictional workload
 on that source, not PR #815's merge or a release artifact. CSV-only forecast error,
 time/RSS/scratch forecast errors, larger workloads and external pilots remain open.</p>
-<h3 id="190-development-integration">1.9.0 Development Integration<a class="headerlink" href="#190-development-integration" title="Permanent link">&para;</a></h3>
+<h3 id="historical-190-development-integration">Historical 1.9.0 Development Integration<a class="headerlink" href="#historical-190-development-integration" title="Permanent link">&para;</a></h3>
 <p>The <a href="../development/1.9.0-preparation/">preparation report</a> preserves its original
 unmerged checkpoint. The <a href="../development/1.9.0-baseline-reconciliation/">current source-bound reconciliation</a>
 records all seven delivered PRs #819–#823, #825 and #826 on main
@@ -421,16 +426,17 @@ bytes and historical unchecked task lines. The regenerated inventory retains
 five changes with absent external/human/pilot evidence. Source-bound prior
 resource/Parquet measurements keep their original SHA and uncertainty; no new
 speedup, global complexity reduction or time/RSS/scratch forecast model is claimed.
-Stable 1.8.2 remains recommended. The next candidate requires separately
-qualified final source, version and installed artifacts; no publication is
-approved by this reconciliation.</p>
+This development reconciliation preceded candidate publication. Later
+<a href="../release-evidence-1.9.0rc1/">1.9.0rc1 acceptance</a> binds its own source and
+artifacts; the historical development measurements above remain unchanged.
+Stable 1.8.2 remains recommended.</p>
 <h3 id="current-candidate-and-planning-disposition">Current Candidate And Planning Disposition<a class="headerlink" href="#current-candidate-and-planning-disposition" title="Permanent link">&para;</a></h3>
-<p>The <a href="../development/1.9.0rc1-readiness/">unpublished 1.9.0rc1 handoff</a> adds the
+<p>The <a href="../development/1.9.0rc1-readiness/">historical 1.9.0rc1 preparation handoff</a> adds the
 corrected <code>5939563</code> development-1.8.2 gate and serialized <code>53bc9ec</code>/<code>f86e12b</code>
 measurements without replacing the historical checkpoints above. PR #824 later
 merged externally into main <code>36189ab4b3a432ac54a7676932ea782accdd7154</code>; the
-benchmark baseline stays pinned. Final candidate review, gates and installed
-artifacts require the exact-source receipt described in the
+benchmark baseline stays pinned. Completed candidate review, gates and installed
+artifact acceptance are recorded separately in the
 <a href="../1.9.0rc1-release-status/">candidate status</a>. PR #835 subsequently merged
 externally into main <code>99f7812fde7619ee7316e9a6eb6ecbf495fbc83d</code>; its test-only
 refactoring and planning document are included before final qualification.</p>
@@ -447,11 +453,11 @@ historical evidence, not current delivery commitments.</p>
 <tbody>
 <tr>
 <td>P0 DDL, first-run onboarding and relational checks</td>
-<td>Delivered only within reviewed, scoped development main and its recorded workloads; this does not establish final RC artifact acceptance or a participant pilot.</td>
+<td>Included in publicly verified 1.9.0rc1, with source/artifact evidence separate from historical workload measurements; participant-pilot acceptance remains open.</td>
 </tr>
 <tr>
 <td>Baseline/archive reconciliation and P1 inventory guard</td>
-<td>#827 and #828 are prepared for separate acceptance; the guard must retain five external-evidence tasks.</td>
+<td>#827 and #828 are delivered in the accepted RC1 composition; the guard retains five proposals with six open external/human evidence tasks.</td>
 </tr>
 <tr>
 <td>Bounded capacity progression</td>
@@ -467,10 +473,11 @@ historical evidence, not current delivery commitments.</p>
 </tr>
 </tbody>
 </table>
-<p>Do not close #756 at this checkpoint. Propose closure only after #827/#828 are
-accepted and these planning dispositions are retained in the current roadmap.</p>
+<p>The technical baseline/inventory items from #827/#828 are delivered. Any decision
+to close #756 remains separate from this reconciliation and retains the planning
+dispositions above.</p>
 <h3 id="capability-and-scale-backlog">Capability And Scale Backlog<a class="headerlink" href="#capability-and-scale-backlog" title="Permanent link">&para;</a></h3>
-<p>Development main includes the local, metadata-only JSON Schema 2020-12 importer
+<p>Published candidate 1.9.0rc1 includes the local, metadata-only JSON Schema 2020-12 importer
 for flat, required, non-nullable boolean, bounded integer and bounded plain-string
 fields. It saves a DatasetSpec candidate; generation remains a separate step.
 Ordinary DatasetSpec scalar conversions apply, rather than strict raw JSON
@@ -479,8 +486,9 @@ Schema instance validation; boolean/integer summaries expose
 and <a href="https://github.com/wa-pis/agent-paranoid-android/blob/main/openspec/specs/json-schema-import/spec.md">canonical OpenSpec capability</a>
 for refusals and limits. The <a href="../development/json-schema-import-baseline-review/">reconciliation</a>
 and <a href="https://github.com/wa-pis/agent-paranoid-android/blob/main/openspec/changes/archive/2026-12-27-import-json-schema-metadata/disposition.md">archive disposition</a>
-close baseline/archive work for merged development; product-release acceptance
-remains separate. Stable 1.8.2 does not include this command; broader JSON Schema
+close baseline/archive work for merged development; subsequent candidate
+acceptance is recorded in its <a href="../release-evidence-1.9.0rc1/">release evidence</a>.
+Stable 1.8.2 does not include this command; broader JSON Schema
 support is uncommitted.</p>
 <p>Broader SQL DDL import remains future usability work beyond the reviewed bounded
 local importer in development main; ORM models and dbt schema.yml follow confirmed
