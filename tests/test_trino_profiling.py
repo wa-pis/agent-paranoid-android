@@ -6,6 +6,7 @@ from pathlib import Path
 from typing import Any
 
 import pytest
+from tests.query_summary_fixtures import column_metadata
 
 from test_data_agent import mcp_trino_server
 from test_data_agent import trino_profiling
@@ -79,11 +80,7 @@ def test_profiler_coordinates_aggregate_only_safe_table_profile() -> None:
             return [{"row_count": 12}]
         if "information_schema.columns" in query.sql:
             return [
-                {
-                    "column_name": "status",
-                    "data_type": "varchar",
-                    "is_nullable": "YES",
-                }
+                column_metadata('status', 'varchar', nullable='YES')
             ]
         raise AssertionError(query.sql)
 
@@ -140,16 +137,8 @@ def test_qualified_wildcard_expands_metadata_in_stable_order() -> None:
         queries.append(query)
         if "information_schema.columns" in query.sql:
             return [
-                {
-                    "column_name": "status",
-                    "data_type": "varchar",
-                    "is_nullable": "YES",
-                },
-                {
-                    "column_name": "amount",
-                    "data_type": "double",
-                    "is_nullable": "NO",
-                },
+                column_metadata('status', 'varchar', nullable='YES'),
+                column_metadata('amount', 'double', nullable='NO'),
             ]
         if query.sql.startswith("SELECT count(*) AS row_count"):
             return [{"row_count": 12}]
@@ -186,16 +175,8 @@ def test_exact_trino_selectors_filter_profile_metadata() -> None:
     def fetch_query(query: TrinoQuery) -> list[dict[str, Any]]:
         if "information_schema.columns" in query.sql:
             return [
-                {
-                    "column_name": "private_note",
-                    "data_type": "varchar",
-                    "is_nullable": "YES",
-                },
-                {
-                    "column_name": "status",
-                    "data_type": "varchar",
-                    "is_nullable": "NO",
-                },
+                column_metadata('private_note', 'varchar', nullable='YES'),
+                column_metadata('status', 'varchar', nullable='NO'),
             ]
         return [{"row_count": 2}]
 
@@ -266,11 +247,7 @@ def test_trino_exact_selector_rejects_metadata_mismatch_before_aggregate() -> No
         queries.append(query)
         if "information_schema.columns" in query.sql:
             return [
-                {
-                    "column_name": "amount",
-                    "data_type": "double",
-                    "is_nullable": "NO",
-                }
+                column_metadata('amount', 'double', nullable='NO')
             ]
         raise AssertionError("aggregate query must not execute")
 
@@ -295,11 +272,7 @@ def test_trino_exact_selector_rejects_metadata_mismatch_before_aggregate() -> No
 
 def test_nested_table_profile_shares_monotonic_cumulative_budget() -> None:
     columns = [
-        {
-            "column_name": f"column_{index}",
-            "data_type": "bigint",
-            "is_nullable": "NO",
-        }
+        column_metadata(f'column_{index}', 'bigint', nullable='NO')
         for index in range(3)
     ]
     queries: list[str] = []
@@ -359,11 +332,7 @@ def test_nested_table_profile_shares_monotonic_cumulative_budget() -> None:
 
 def test_wide_table_profile_stops_before_default_101st_column() -> None:
     columns = [
-        {
-            "column_name": f"column_{index}",
-            "data_type": "bigint",
-            "is_nullable": "NO",
-        }
+        column_metadata(f'column_{index}', 'bigint', nullable='NO')
         for index in range(DEFAULT_QUERY_WORK_LIMITS.max_profiled_columns + 1)
     ]
     profiled_columns: list[str] = []
@@ -425,11 +394,7 @@ def test_nested_table_profile_stops_before_column_after_shared_deadline() -> Non
         if query.sql.startswith("SELECT count(*) AS row_count"):
             return [{"row_count": 12}]
         return [
-            {
-                "column_name": "status",
-                "data_type": "varchar",
-                "is_nullable": "YES",
-            }
+            column_metadata('status', 'varchar', nullable='YES')
         ]
 
     profiler = TrinoProfiler(config=profiler_config(), fetch_query=fetch_query)
