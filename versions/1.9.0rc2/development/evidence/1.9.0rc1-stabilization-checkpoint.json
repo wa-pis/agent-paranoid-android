@@ -1,0 +1,4225 @@
+{
+  "scope": "Preparation checkpoints; final exact-source qualification belongs to release PR receipt.",
+  "checkpoints": [
+    {
+      "sha": "53bc9ecb947e02f300dc5ed73b0a6a16903c5020",
+      "runtime": {
+        "source_tree_sha256": "42af8477dfe6781d9eba2f764664ca0d47fed28462441ecacfb6ba913828b353",
+        "python_files": 184,
+        "physical_lines": 42473,
+        "nonempty_lines": 37729,
+        "functions_including_nested": 1560,
+        "radon": {
+          "status": "completed",
+          "version": "6.0.1",
+          "raw_totals": {
+            "loc": 42473,
+            "lloc": 26129,
+            "sloc": 36772,
+            "comments": 228,
+            "multi": 142,
+            "blank": 4744
+          },
+          "functions": 1547,
+          "complexity_sum": 10165,
+          "complexity_ranks": {
+            "A": 1012,
+            "B": 241,
+            "C": 193,
+            "D": 62,
+            "E": 22,
+            "F": 17
+          },
+          "highest_complexity": [
+            {
+              "path": "io/transformation_execute.py",
+              "name": "_prepare_execution",
+              "line": 159,
+              "complexity": 95,
+              "rank": "F"
+            },
+            {
+              "path": "core/transformation_approval.py",
+              "name": "prepare_approval_request",
+              "line": 52,
+              "complexity": 84,
+              "rank": "F"
+            },
+            {
+              "path": "io/transformation_batch.py",
+              "name": "execute_batch",
+              "line": 93,
+              "complexity": 71,
+              "rank": "F"
+            },
+            {
+              "path": "generation/planner.py",
+              "name": "infer_dataset_spec",
+              "line": 21,
+              "complexity": 65,
+              "rank": "F"
+            },
+            {
+              "path": "io/transformation_execute.py",
+              "name": "_transform_row",
+              "line": 348,
+              "complexity": 61,
+              "rank": "F"
+            },
+            {
+              "path": "generation/capacity.py",
+              "name": "estimate_capacity",
+              "line": 122,
+              "complexity": 58,
+              "rank": "F"
+            },
+            {
+              "path": "io/transformation_batch_profile.py",
+              "name": "temporary_batch_profile",
+              "line": 49,
+              "complexity": 57,
+              "rank": "F"
+            },
+            {
+              "path": "io/transformation_query_workflow.py",
+              "name": "_temporary_query_batch_profile",
+              "line": 38,
+              "complexity": 51,
+              "rank": "F"
+            },
+            {
+              "path": "rules/relational_scenarios.py",
+              "name": "prepare_relational_scenarios",
+              "line": 49,
+              "complexity": 48,
+              "rank": "F"
+            },
+            {
+              "path": "io/capacity_calibration.py",
+              "name": "calibrate_capacity",
+              "line": 25,
+              "complexity": 47,
+              "rank": "F"
+            },
+            {
+              "path": "io/transformation_input.py",
+              "name": "source_reader",
+              "line": 34,
+              "complexity": 47,
+              "rank": "F"
+            },
+            {
+              "path": "core/transformation_mapping.py",
+              "name": "validate_inline_scalar_mapping",
+              "line": 107,
+              "complexity": 46,
+              "rank": "F"
+            },
+            {
+              "path": "io/path_policy.py",
+              "name": "atomic_binary_writer",
+              "line": 122,
+              "complexity": 46,
+              "rank": "F"
+            },
+            {
+              "path": "io/scalable_validation.py",
+              "name": "validate_scalable_bundle",
+              "line": 121,
+              "complexity": 42,
+              "rank": "F"
+            },
+            {
+              "path": "agent.py",
+              "name": "validate_agent_completion_checkpoint",
+              "line": 291,
+              "complexity": 41,
+              "rank": "F"
+            },
+            {
+              "path": "providers/category_privacy.py",
+              "name": "_semantic_projection",
+              "line": 36,
+              "complexity": 41,
+              "rank": "F"
+            },
+            {
+              "path": "sql_query_source.py",
+              "name": "authorize_query_source",
+              "line": 270,
+              "complexity": 41,
+              "rank": "F"
+            },
+            {
+              "path": "generation/entity_generator.py",
+              "name": "generate_field_value",
+              "line": 202,
+              "complexity": 38,
+              "rank": "E"
+            },
+            {
+              "path": "generation/relational.py",
+              "name": "plan_relational_spec",
+              "line": 45,
+              "complexity": 38,
+              "rank": "E"
+            },
+            {
+              "path": "generation/relational_scenarios.py",
+              "name": "apply_prepared_relational_scenarios",
+              "line": 79,
+              "complexity": 38,
+              "rank": "E"
+            },
+            {
+              "path": "io/transformation_query_capture.py",
+              "name": "_capture_authorized_result",
+              "line": 45,
+              "complexity": 38,
+              "rank": "E"
+            },
+            {
+              "path": "rules/engine.py",
+              "name": "apply_valid_defaults",
+              "line": 133,
+              "complexity": 38,
+              "rank": "E"
+            },
+            {
+              "path": "safety.py",
+              "name": "validate_generated_row_privacy",
+              "line": 377,
+              "complexity": 38,
+              "rank": "E"
+            },
+            {
+              "path": "generation/constraint_solver.py",
+              "name": "ordered_constraints",
+              "line": 57,
+              "complexity": 37,
+              "rank": "E"
+            },
+            {
+              "path": "generation/relational_scenarios.py",
+              "name": "_allocate_scenario",
+              "line": 26,
+              "complexity": 36,
+              "rank": "E"
+            }
+          ]
+        }
+      },
+      "tests": {
+        "python_files": 288,
+        "physical_lines": 78280,
+        "nonempty_lines": 66769
+      },
+      "full_clone_groups": 5,
+      "partial_clone_windows": 8,
+      "eager_scc": 0,
+      "deferred_scc": 8,
+      "raw_evidence": {
+        "name": "apa-190-rc1-architecture-final.json",
+        "sha256": "f0c49083b255e021fca242756b1b6c56a12814b3481e361801b7c85de4e3ffbf"
+      }
+    },
+    {
+      "sha": "162a5b454a11f4ee03143c3ac28fbe6b376bc841",
+      "runtime": {
+        "source_tree_sha256": "42af8477dfe6781d9eba2f764664ca0d47fed28462441ecacfb6ba913828b353",
+        "python_files": 184,
+        "physical_lines": 42473,
+        "nonempty_lines": 37729,
+        "functions_including_nested": 1560,
+        "radon": {
+          "status": "completed",
+          "version": "6.0.1",
+          "raw_totals": {
+            "loc": 42473,
+            "lloc": 26129,
+            "sloc": 36772,
+            "comments": 228,
+            "multi": 142,
+            "blank": 4744
+          },
+          "functions": 1547,
+          "complexity_sum": 10165,
+          "complexity_ranks": {
+            "A": 1012,
+            "B": 241,
+            "C": 193,
+            "D": 62,
+            "E": 22,
+            "F": 17
+          },
+          "highest_complexity": [
+            {
+              "path": "io/transformation_execute.py",
+              "name": "_prepare_execution",
+              "line": 159,
+              "complexity": 95,
+              "rank": "F"
+            },
+            {
+              "path": "core/transformation_approval.py",
+              "name": "prepare_approval_request",
+              "line": 52,
+              "complexity": 84,
+              "rank": "F"
+            },
+            {
+              "path": "io/transformation_batch.py",
+              "name": "execute_batch",
+              "line": 93,
+              "complexity": 71,
+              "rank": "F"
+            },
+            {
+              "path": "generation/planner.py",
+              "name": "infer_dataset_spec",
+              "line": 21,
+              "complexity": 65,
+              "rank": "F"
+            },
+            {
+              "path": "io/transformation_execute.py",
+              "name": "_transform_row",
+              "line": 348,
+              "complexity": 61,
+              "rank": "F"
+            },
+            {
+              "path": "generation/capacity.py",
+              "name": "estimate_capacity",
+              "line": 122,
+              "complexity": 58,
+              "rank": "F"
+            },
+            {
+              "path": "io/transformation_batch_profile.py",
+              "name": "temporary_batch_profile",
+              "line": 49,
+              "complexity": 57,
+              "rank": "F"
+            },
+            {
+              "path": "io/transformation_query_workflow.py",
+              "name": "_temporary_query_batch_profile",
+              "line": 38,
+              "complexity": 51,
+              "rank": "F"
+            },
+            {
+              "path": "rules/relational_scenarios.py",
+              "name": "prepare_relational_scenarios",
+              "line": 49,
+              "complexity": 48,
+              "rank": "F"
+            },
+            {
+              "path": "io/capacity_calibration.py",
+              "name": "calibrate_capacity",
+              "line": 25,
+              "complexity": 47,
+              "rank": "F"
+            },
+            {
+              "path": "io/transformation_input.py",
+              "name": "source_reader",
+              "line": 34,
+              "complexity": 47,
+              "rank": "F"
+            },
+            {
+              "path": "core/transformation_mapping.py",
+              "name": "validate_inline_scalar_mapping",
+              "line": 107,
+              "complexity": 46,
+              "rank": "F"
+            },
+            {
+              "path": "io/path_policy.py",
+              "name": "atomic_binary_writer",
+              "line": 122,
+              "complexity": 46,
+              "rank": "F"
+            },
+            {
+              "path": "io/scalable_validation.py",
+              "name": "validate_scalable_bundle",
+              "line": 121,
+              "complexity": 42,
+              "rank": "F"
+            },
+            {
+              "path": "agent.py",
+              "name": "validate_agent_completion_checkpoint",
+              "line": 291,
+              "complexity": 41,
+              "rank": "F"
+            },
+            {
+              "path": "providers/category_privacy.py",
+              "name": "_semantic_projection",
+              "line": 36,
+              "complexity": 41,
+              "rank": "F"
+            },
+            {
+              "path": "sql_query_source.py",
+              "name": "authorize_query_source",
+              "line": 270,
+              "complexity": 41,
+              "rank": "F"
+            },
+            {
+              "path": "generation/entity_generator.py",
+              "name": "generate_field_value",
+              "line": 202,
+              "complexity": 38,
+              "rank": "E"
+            },
+            {
+              "path": "generation/relational.py",
+              "name": "plan_relational_spec",
+              "line": 45,
+              "complexity": 38,
+              "rank": "E"
+            },
+            {
+              "path": "generation/relational_scenarios.py",
+              "name": "apply_prepared_relational_scenarios",
+              "line": 79,
+              "complexity": 38,
+              "rank": "E"
+            },
+            {
+              "path": "io/transformation_query_capture.py",
+              "name": "_capture_authorized_result",
+              "line": 45,
+              "complexity": 38,
+              "rank": "E"
+            },
+            {
+              "path": "rules/engine.py",
+              "name": "apply_valid_defaults",
+              "line": 133,
+              "complexity": 38,
+              "rank": "E"
+            },
+            {
+              "path": "safety.py",
+              "name": "validate_generated_row_privacy",
+              "line": 377,
+              "complexity": 38,
+              "rank": "E"
+            },
+            {
+              "path": "generation/constraint_solver.py",
+              "name": "ordered_constraints",
+              "line": 57,
+              "complexity": 37,
+              "rank": "E"
+            },
+            {
+              "path": "generation/relational_scenarios.py",
+              "name": "_allocate_scenario",
+              "line": 26,
+              "complexity": 36,
+              "rank": "E"
+            }
+          ]
+        }
+      },
+      "tests": {
+        "python_files": 289,
+        "physical_lines": 78310,
+        "nonempty_lines": 66775
+      },
+      "full_clone_groups": 5,
+      "partial_clone_windows": 8,
+      "eager_scc": 0,
+      "deferred_scc": 8,
+      "raw_evidence": {
+        "name": "apa-190-rc1-architecture-stabilized.json",
+        "sha256": "cd4dff53470b39c958864e18bb5ab100c801fbf212cae61ae550e082f16646fb"
+      }
+    },
+    {
+      "sha": "59395633695cbcc6448436c868354553ffc97c91",
+      "runtime": {
+        "source_tree_sha256": "88172fdcb214482de3e4b3af55e1de68590978c5c34e05ef67fe179b827af4f5",
+        "python_files": 185,
+        "physical_lines": 42494,
+        "nonempty_lines": 37747,
+        "functions_including_nested": 1561,
+        "radon": {
+          "status": "completed",
+          "version": "6.0.1",
+          "raw_totals": {
+            "loc": 42494,
+            "lloc": 26158,
+            "sloc": 36786,
+            "comments": 230,
+            "multi": 142,
+            "blank": 4747
+          },
+          "functions": 1548,
+          "complexity_sum": 10158,
+          "complexity_ranks": {
+            "A": 1013,
+            "B": 242,
+            "C": 192,
+            "D": 62,
+            "E": 23,
+            "F": 16
+          },
+          "highest_complexity": [
+            {
+              "path": "io/transformation_execute.py",
+              "name": "_prepare_execution",
+              "line": 159,
+              "complexity": 95,
+              "rank": "F"
+            },
+            {
+              "path": "core/transformation_approval.py",
+              "name": "prepare_approval_request",
+              "line": 52,
+              "complexity": 84,
+              "rank": "F"
+            },
+            {
+              "path": "io/transformation_batch.py",
+              "name": "execute_batch",
+              "line": 93,
+              "complexity": 71,
+              "rank": "F"
+            },
+            {
+              "path": "generation/planner.py",
+              "name": "infer_dataset_spec",
+              "line": 21,
+              "complexity": 65,
+              "rank": "F"
+            },
+            {
+              "path": "io/transformation_execute.py",
+              "name": "_transform_row",
+              "line": 348,
+              "complexity": 61,
+              "rank": "F"
+            },
+            {
+              "path": "io/transformation_batch_profile.py",
+              "name": "temporary_batch_profile",
+              "line": 49,
+              "complexity": 57,
+              "rank": "F"
+            },
+            {
+              "path": "generation/capacity.py",
+              "name": "estimate_capacity",
+              "line": 122,
+              "complexity": 53,
+              "rank": "F"
+            },
+            {
+              "path": "io/transformation_query_workflow.py",
+              "name": "_temporary_query_batch_profile",
+              "line": 38,
+              "complexity": 51,
+              "rank": "F"
+            },
+            {
+              "path": "rules/relational_scenarios.py",
+              "name": "prepare_relational_scenarios",
+              "line": 49,
+              "complexity": 48,
+              "rank": "F"
+            },
+            {
+              "path": "io/capacity_calibration.py",
+              "name": "calibrate_capacity",
+              "line": 25,
+              "complexity": 47,
+              "rank": "F"
+            },
+            {
+              "path": "io/transformation_input.py",
+              "name": "source_reader",
+              "line": 34,
+              "complexity": 47,
+              "rank": "F"
+            },
+            {
+              "path": "core/transformation_mapping.py",
+              "name": "validate_inline_scalar_mapping",
+              "line": 107,
+              "complexity": 46,
+              "rank": "F"
+            },
+            {
+              "path": "io/path_policy.py",
+              "name": "atomic_binary_writer",
+              "line": 122,
+              "complexity": 46,
+              "rank": "F"
+            },
+            {
+              "path": "io/scalable_validation.py",
+              "name": "validate_scalable_bundle",
+              "line": 122,
+              "complexity": 44,
+              "rank": "F"
+            },
+            {
+              "path": "agent.py",
+              "name": "validate_agent_completion_checkpoint",
+              "line": 291,
+              "complexity": 41,
+              "rank": "F"
+            },
+            {
+              "path": "sql_query_source.py",
+              "name": "authorize_query_source",
+              "line": 270,
+              "complexity": 41,
+              "rank": "F"
+            },
+            {
+              "path": "providers/category_privacy.py",
+              "name": "_semantic_projection",
+              "line": 36,
+              "complexity": 40,
+              "rank": "E"
+            },
+            {
+              "path": "generation/relational.py",
+              "name": "plan_relational_spec",
+              "line": 45,
+              "complexity": 38,
+              "rank": "E"
+            },
+            {
+              "path": "generation/relational_scenarios.py",
+              "name": "apply_prepared_relational_scenarios",
+              "line": 79,
+              "complexity": 38,
+              "rank": "E"
+            },
+            {
+              "path": "io/transformation_query_capture.py",
+              "name": "_capture_authorized_result",
+              "line": 45,
+              "complexity": 38,
+              "rank": "E"
+            },
+            {
+              "path": "rules/engine.py",
+              "name": "apply_valid_defaults",
+              "line": 133,
+              "complexity": 38,
+              "rank": "E"
+            },
+            {
+              "path": "safety.py",
+              "name": "validate_generated_row_privacy",
+              "line": 377,
+              "complexity": 38,
+              "rank": "E"
+            },
+            {
+              "path": "generation/constraint_solver.py",
+              "name": "ordered_constraints",
+              "line": 57,
+              "complexity": 37,
+              "rank": "E"
+            },
+            {
+              "path": "generation/entity_generator.py",
+              "name": "generate_field_value",
+              "line": 202,
+              "complexity": 36,
+              "rank": "E"
+            },
+            {
+              "path": "generation/relational_scenarios.py",
+              "name": "_allocate_scenario",
+              "line": 26,
+              "complexity": 36,
+              "rank": "E"
+            }
+          ]
+        }
+      },
+      "tests": {
+        "python_files": 293,
+        "physical_lines": 78768,
+        "nonempty_lines": 67177
+      },
+      "full_clone_groups": 5,
+      "partial_clone_windows": 7,
+      "eager_scc": 0,
+      "deferred_scc": 7,
+      "raw_evidence": {
+        "name": "apa-190-rc1-architecture-refactored-final.json",
+        "sha256": "7b5198ccb64450cb62073efb4a9287d4ba5b22173cccafaf5c419c7d8f1994a2"
+      }
+    },
+    {
+      "sha": "f86e12b5f5beafd7b3cd988e156e83ac4c8d1b14",
+      "runtime": {
+        "source_tree_sha256": "ebf15e26325091c7e05951f5d4f809d6669c7f1e667585bc273675d2749d2d78",
+        "python_files": 185,
+        "physical_lines": 42494,
+        "nonempty_lines": 37747,
+        "functions_including_nested": 1561,
+        "radon": {
+          "status": "completed",
+          "version": "6.0.1",
+          "raw_totals": {
+            "loc": 42494,
+            "lloc": 26158,
+            "sloc": 36786,
+            "comments": 230,
+            "multi": 142,
+            "blank": 4747
+          },
+          "functions": 1548,
+          "complexity_sum": 10158,
+          "complexity_ranks": {
+            "A": 1013,
+            "B": 242,
+            "C": 192,
+            "D": 62,
+            "E": 23,
+            "F": 16
+          },
+          "highest_complexity": [
+            {
+              "path": "io/transformation_execute.py",
+              "name": "_prepare_execution",
+              "line": 159,
+              "complexity": 95,
+              "rank": "F"
+            },
+            {
+              "path": "core/transformation_approval.py",
+              "name": "prepare_approval_request",
+              "line": 52,
+              "complexity": 84,
+              "rank": "F"
+            },
+            {
+              "path": "io/transformation_batch.py",
+              "name": "execute_batch",
+              "line": 93,
+              "complexity": 71,
+              "rank": "F"
+            },
+            {
+              "path": "generation/planner.py",
+              "name": "infer_dataset_spec",
+              "line": 21,
+              "complexity": 65,
+              "rank": "F"
+            },
+            {
+              "path": "io/transformation_execute.py",
+              "name": "_transform_row",
+              "line": 348,
+              "complexity": 61,
+              "rank": "F"
+            },
+            {
+              "path": "io/transformation_batch_profile.py",
+              "name": "temporary_batch_profile",
+              "line": 49,
+              "complexity": 57,
+              "rank": "F"
+            },
+            {
+              "path": "generation/capacity.py",
+              "name": "estimate_capacity",
+              "line": 122,
+              "complexity": 53,
+              "rank": "F"
+            },
+            {
+              "path": "io/transformation_query_workflow.py",
+              "name": "_temporary_query_batch_profile",
+              "line": 38,
+              "complexity": 51,
+              "rank": "F"
+            },
+            {
+              "path": "rules/relational_scenarios.py",
+              "name": "prepare_relational_scenarios",
+              "line": 49,
+              "complexity": 48,
+              "rank": "F"
+            },
+            {
+              "path": "io/capacity_calibration.py",
+              "name": "calibrate_capacity",
+              "line": 25,
+              "complexity": 47,
+              "rank": "F"
+            },
+            {
+              "path": "io/transformation_input.py",
+              "name": "source_reader",
+              "line": 34,
+              "complexity": 47,
+              "rank": "F"
+            },
+            {
+              "path": "core/transformation_mapping.py",
+              "name": "validate_inline_scalar_mapping",
+              "line": 107,
+              "complexity": 46,
+              "rank": "F"
+            },
+            {
+              "path": "io/path_policy.py",
+              "name": "atomic_binary_writer",
+              "line": 122,
+              "complexity": 46,
+              "rank": "F"
+            },
+            {
+              "path": "io/scalable_validation.py",
+              "name": "validate_scalable_bundle",
+              "line": 122,
+              "complexity": 44,
+              "rank": "F"
+            },
+            {
+              "path": "agent.py",
+              "name": "validate_agent_completion_checkpoint",
+              "line": 291,
+              "complexity": 41,
+              "rank": "F"
+            },
+            {
+              "path": "sql_query_source.py",
+              "name": "authorize_query_source",
+              "line": 270,
+              "complexity": 41,
+              "rank": "F"
+            },
+            {
+              "path": "providers/category_privacy.py",
+              "name": "_semantic_projection",
+              "line": 36,
+              "complexity": 40,
+              "rank": "E"
+            },
+            {
+              "path": "generation/relational.py",
+              "name": "plan_relational_spec",
+              "line": 45,
+              "complexity": 38,
+              "rank": "E"
+            },
+            {
+              "path": "generation/relational_scenarios.py",
+              "name": "apply_prepared_relational_scenarios",
+              "line": 79,
+              "complexity": 38,
+              "rank": "E"
+            },
+            {
+              "path": "io/transformation_query_capture.py",
+              "name": "_capture_authorized_result",
+              "line": 45,
+              "complexity": 38,
+              "rank": "E"
+            },
+            {
+              "path": "rules/engine.py",
+              "name": "apply_valid_defaults",
+              "line": 133,
+              "complexity": 38,
+              "rank": "E"
+            },
+            {
+              "path": "safety.py",
+              "name": "validate_generated_row_privacy",
+              "line": 377,
+              "complexity": 38,
+              "rank": "E"
+            },
+            {
+              "path": "generation/constraint_solver.py",
+              "name": "ordered_constraints",
+              "line": 57,
+              "complexity": 37,
+              "rank": "E"
+            },
+            {
+              "path": "generation/entity_generator.py",
+              "name": "generate_field_value",
+              "line": 202,
+              "complexity": 36,
+              "rank": "E"
+            },
+            {
+              "path": "generation/relational_scenarios.py",
+              "name": "_allocate_scenario",
+              "line": 26,
+              "complexity": 36,
+              "rank": "E"
+            }
+          ]
+        }
+      },
+      "tests": {
+        "python_files": 293,
+        "physical_lines": 78780,
+        "nonempty_lines": 67189
+      },
+      "full_clone_groups": 5,
+      "partial_clone_windows": 7,
+      "eager_scc": 0,
+      "deferred_scc": 7,
+      "raw_evidence": {
+        "name": "apa-190-rc1-architecture-candidate-checkpoint.json",
+        "sha256": "ed4245570cd6d6ae110a75ab3ed8f52948fc851df5e0eccfc178f788a2022498"
+      }
+    }
+  ],
+  "all_baseline_F_E_assessments": [
+    {
+      "path": "io/transformation_execute.py",
+      "name": "_prepare_execution",
+      "line": 159,
+      "complexity": 95,
+      "rank": "F",
+      "span_lines": 177,
+      "max_control_nesting": 4,
+      "control_nodes": {
+        "If": 28,
+        "BoolOp": 17,
+        "For": 2,
+        "DictComp": 9,
+        "GeneratorExp": 17
+      },
+      "budget_checks": 2,
+      "risk": "high",
+      "cause": "Interleaves fixed snapshot admission, typed field/mapping/synthesis binding, execution order and output checks.",
+      "opportunity": "Split only after explicit phase invariants; preserve validation order, sanitized errors and receipt gates.",
+      "decision": "high safety risk; defer broad executor changes during this RC",
+      "public_contract_change_intended": false,
+      "test_anchor_files": [
+        "tests/test_transformation_execution_private_values.py"
+      ],
+      "test_anchor_file_count": 1
+    },
+    {
+      "path": "core/transformation_approval.py",
+      "name": "prepare_approval_request",
+      "line": 52,
+      "complexity": 84,
+      "rank": "F",
+      "span_lines": 184,
+      "max_control_nesting": 6,
+      "control_nodes": {
+        "If": 28,
+        "BoolOp": 9,
+        "For": 7,
+        "Try": 2,
+        "ExceptHandler": 3,
+        "ListComp": 2,
+        "SetComp": 2,
+        "DictComp": 4,
+        "GeneratorExp": 6
+      },
+      "budget_checks": 8,
+      "risk": "high",
+      "cause": "Checks exact byte material, declared references, per-field synthesis types and multi-column domain shape.",
+      "opportunity": "Repeated domain shape reads may be indexed, but all identity/classification binding and error detachment must stay executable.",
+      "decision": "defer broad approval changes; no activation or consent changes",
+      "public_contract_change_intended": false,
+      "test_anchor_files": [
+        "tests/test_transformation_approval.py",
+        "tests/test_transformation_receipt.py",
+        "tests/test_transformation_source.py"
+      ],
+      "test_anchor_file_count": 3
+    },
+    {
+      "path": "io/transformation_batch.py",
+      "name": "execute_batch",
+      "line": 93,
+      "complexity": 71,
+      "rank": "F",
+      "span_lines": 158,
+      "max_control_nesting": 4,
+      "control_nodes": {
+        "If": 21,
+        "BoolOp": 11,
+        "For": 10,
+        "Try": 2,
+        "ExceptHandler": 3,
+        "ListComp": 1,
+        "DictComp": 4,
+        "GeneratorExp": 6
+      },
+      "budget_checks": 8,
+      "risk": "high",
+      "cause": "Binds cross-input domains, matching types, receipt, output limits and final linked validation.",
+      "opportunity": "Separate immutable batch binding from execution only with end-to-end safety evidence.",
+      "decision": "defer; multi-input lifecycle safety outweighs metric-only extraction",
+      "public_contract_change_intended": false,
+      "test_anchor_files": [
+        "tests/test_transformation_batch.py",
+        "tests/test_transformation_final_validation_budget.py",
+        "tests/test_transformation_input_limits.py",
+        "tests/test_transformation_review_regressions.py"
+      ],
+      "test_anchor_file_count": 4
+    },
+    {
+      "path": "generation/planner.py",
+      "name": "infer_dataset_spec",
+      "line": 21,
+      "complexity": 65,
+      "rank": "F",
+      "span_lines": 107,
+      "max_control_nesting": 5,
+      "control_nodes": {
+        "If": 14,
+        "BoolOp": 18,
+        "For": 2,
+        "ListComp": 3,
+        "SetComp": 5,
+        "DictComp": 1,
+        "GeneratorExp": 5
+      },
+      "budget_checks": 0,
+      "risk": "medium",
+      "cause": "Combines count resolution, reviewed decimal eligibility, inference-rule precedence, filtering and model construction.",
+      "opportunity": "Precompute shared metadata once; extract only coherent rule-resolution behavior with differential profiles across all adapters.",
+      "decision": "candidate after isolated projection/forecast work",
+      "public_contract_change_intended": false,
+      "test_anchor_files": [
+        "tests/test_acceptance_mcp_permissions.py",
+        "tests/test_advisor.py",
+        "tests/test_column_semantics.py",
+        "tests/test_contract_fixtures.py",
+        "tests/test_csv_encoding_equivalence.py",
+        "tests/test_dataset_spec_contract.py",
+        "tests/test_date_fallback_disclosure.py",
+        "tests/test_domain_agnostic_pipeline.py",
+        "tests/test_duckdb_profiling.py",
+        "tests/test_entity_sizing.py",
+        "tests/test_generation_dispatch_equivalence.py",
+        "tests/test_identifier_pool.py",
+        "tests/test_inference_matrix.py",
+        "tests/test_inference_options.py",
+        "tests/test_inference_planner_safety_deadlines.py"
+      ],
+      "test_anchor_file_count": 36
+    },
+    {
+      "path": "io/transformation_execute.py",
+      "name": "_transform_row",
+      "line": 348,
+      "complexity": 61,
+      "rank": "F",
+      "span_lines": 147,
+      "max_control_nesting": 5,
+      "control_nodes": {
+        "If": 23,
+        "BoolOp": 16,
+        "For": 3,
+        "DictComp": 1,
+        "GeneratorExp": 8
+      },
+      "budget_checks": 2,
+      "risk": "high",
+      "cause": "Dispatches ordered preserve/synthesize/substitute/text/derive behavior and provenance/null/whole-row guards.",
+      "opportunity": "Fallback dispatch duplication is real but safety differences and budget/check ordering require exact branch evidence.",
+      "decision": "defer; do not merge source-free generation with transformation",
+      "public_contract_change_intended": false,
+      "test_anchor_files": [
+        "tests/test_transformation_execution_private_values.py"
+      ],
+      "test_anchor_file_count": 1
+    },
+    {
+      "path": "generation/capacity.py",
+      "name": "estimate_capacity",
+      "line": 122,
+      "complexity": 58,
+      "rank": "F",
+      "span_lines": 78,
+      "max_control_nesting": 3,
+      "control_nodes": {
+        "If": 7,
+        "BoolOp": 15,
+        "For": 1,
+        "ListComp": 4,
+        "DictComp": 3,
+        "GeneratorExp": 12
+      },
+      "budget_checks": 0,
+      "risk": "medium",
+      "cause": "Nested per-field width calculation, relational key fallback and PostgreSQL exclusion predicates repeat metadata lookups.",
+      "opportunity": "Cache immutable per-entity facts and use one explicit ordered traversal; preserve the forecast model and all numeric outputs.",
+      "decision": "implement focused differential refactor",
+      "public_contract_change_intended": false,
+      "test_anchor_files": [
+        "tests/test_application_architecture.py",
+        "tests/test_capacity_calibration.py",
+        "tests/test_dataset_capacity.py",
+        "tests/test_identifier_capacity.py",
+        "tests/test_scalable_relational.py"
+      ],
+      "test_anchor_file_count": 5
+    },
+    {
+      "path": "io/transformation_batch_profile.py",
+      "name": "temporary_batch_profile",
+      "line": 49,
+      "complexity": 57,
+      "rank": "F",
+      "span_lines": 126,
+      "max_control_nesting": 5,
+      "control_nodes": {
+        "If": 18,
+        "BoolOp": 12,
+        "For": 6,
+        "Try": 1,
+        "ExceptHandler": 2,
+        "With": 1,
+        "ListComp": 1,
+        "SetComp": 2,
+        "DictComp": 1,
+        "GeneratorExp": 4
+      },
+      "budget_checks": 7,
+      "risk": "high",
+      "cause": "Owns bounded snapshots, rewritten references, temporary materialization and cleanup.",
+      "opportunity": "Ownership/cleanup branches are essential; isolate immutable preflight only if current boundary can be maintained.",
+      "decision": "defer broad lifecycle refactor",
+      "public_contract_change_intended": false,
+      "test_anchor_files": [
+        "tests/test_transformation_batch.py"
+      ],
+      "test_anchor_file_count": 1
+    },
+    {
+      "path": "io/transformation_query_workflow.py",
+      "name": "_temporary_query_batch_profile",
+      "line": 38,
+      "complexity": 51,
+      "rank": "F",
+      "span_lines": 100,
+      "max_control_nesting": 3,
+      "control_nodes": {
+        "If": 14,
+        "BoolOp": 9,
+        "For": 3,
+        "Try": 1,
+        "ExceptHandler": 2,
+        "With": 1,
+        "SetComp": 3,
+        "GeneratorExp": 7
+      },
+      "budget_checks": 3,
+      "risk": "high",
+      "cause": "Validates closed adapter/config bindings, per-input policy budgets, captures once and hands off exact frozen bytes.",
+      "opportunity": "A schema-only common validator may remove repetition but must never add connections, query reads or authority.",
+      "decision": "defer; no live database evidence in this task",
+      "public_contract_change_intended": false,
+      "test_anchor_files": [
+        "tests/test_transformation_query_workflow.py"
+      ],
+      "test_anchor_file_count": 1
+    },
+    {
+      "path": "rules/relational_scenarios.py",
+      "name": "prepare_relational_scenarios",
+      "line": 49,
+      "complexity": 48,
+      "rank": "F",
+      "span_lines": 63,
+      "max_control_nesting": 4,
+      "control_nodes": {
+        "If": 15,
+        "BoolOp": 19,
+        "For": 2,
+        "ListComp": 3,
+        "GeneratorExp": 1
+      },
+      "budget_checks": 7,
+      "risk": "medium",
+      "cause": "Checks scenario edge uniqueness, nullable capacity, uniqueness, fan-out and incompatible writers.",
+      "opportunity": "Index active edge identity/writer counts once if equivalent budget/error precedence is characterized.",
+      "decision": "candidate; bounded pure metadata algorithm",
+      "public_contract_change_intended": false,
+      "test_anchor_files": [
+        "tests/test_relational_scenario_preflight.py"
+      ],
+      "test_anchor_file_count": 1
+    },
+    {
+      "path": "io/capacity_calibration.py",
+      "name": "calibrate_capacity",
+      "line": 25,
+      "complexity": 47,
+      "rank": "F",
+      "span_lines": 137,
+      "max_control_nesting": 4,
+      "control_nodes": {
+        "If": 12,
+        "BoolOp": 8,
+        "For": 4,
+        "Try": 5,
+        "ExceptHandler": 5,
+        "With": 1,
+        "ListComp": 2,
+        "DictComp": 4,
+        "GeneratorExp": 1
+      },
+      "budget_checks": 0,
+      "risk": "high",
+      "cause": "Owns untrusted-cache reuse, child process resource lifecycle, extrapolation and optional cache publication.",
+      "opportunity": "Cache hit copying and extrapolation are cohesive potential services; preserve process-group cleanup and finite limits.",
+      "decision": "defer broad I/O split; feature freeze forbids new forecasting models",
+      "public_contract_change_intended": false,
+      "test_anchor_files": [
+        "tests/test_application_architecture.py",
+        "tests/test_capacity_calibration.py"
+      ],
+      "test_anchor_file_count": 2
+    },
+    {
+      "path": "io/transformation_input.py",
+      "name": "source_reader",
+      "line": 34,
+      "complexity": 47,
+      "rank": "F",
+      "span_lines": 120,
+      "max_control_nesting": 10,
+      "control_nodes": {
+        "If": 17,
+        "BoolOp": 9,
+        "For": 4,
+        "Try": 2,
+        "ExceptHandler": 2,
+        "DictComp": 2,
+        "GeneratorExp": 5
+      },
+      "budget_checks": 12,
+      "risk": "high",
+      "cause": "Separate CSV streaming and bounded native Parquet decode/type/policy admission branches share one dispatcher.",
+      "opportunity": "Index per-field policy decisions once; do not merge CSV text/null and native scalar semantics.",
+      "decision": "candidate only with exhaustive fictional scalar/budget matrix",
+      "public_contract_change_intended": false,
+      "test_anchor_files": [
+        "tests/test_transformation_execute.py",
+        "tests/test_transformation_execution_contract.py",
+        "tests/test_transformation_input_limits.py",
+        "tests/test_transformation_query_capture.py",
+        "tests/test_transformation_query_snapshot.py"
+      ],
+      "test_anchor_file_count": 5
+    },
+    {
+      "path": "core/transformation_mapping.py",
+      "name": "validate_inline_scalar_mapping",
+      "line": 107,
+      "complexity": 46,
+      "rank": "F",
+      "span_lines": 79,
+      "max_control_nesting": 8,
+      "control_nodes": {
+        "If": 15,
+        "BoolOp": 13,
+        "For": 7,
+        "Try": 5,
+        "ExceptHandler": 5,
+        "GeneratorExp": 4
+      },
+      "budget_checks": 0,
+      "risk": "high",
+      "cause": "Normalizes declared DECIMAL strings then enforces exact primitive/ISO date/null shapes and detached errors.",
+      "opportunity": "Date/time validation can share an existing typed canonicalizer only if accepted lexical forms remain exact.",
+      "decision": "defer broad mapping-contract changes",
+      "public_contract_change_intended": false,
+      "test_anchor_files": [
+        "tests/test_policy_mapping_roundtrip.py",
+        "tests/test_transformation_mapping.py"
+      ],
+      "test_anchor_file_count": 2
+    },
+    {
+      "path": "io/path_policy.py",
+      "name": "atomic_binary_writer",
+      "line": 122,
+      "complexity": 46,
+      "rank": "F",
+      "span_lines": 111,
+      "max_control_nesting": 6,
+      "control_nodes": {
+        "If": 21,
+        "BoolOp": 16,
+        "Try": 6,
+        "ExceptHandler": 3,
+        "With": 1
+      },
+      "budget_checks": 0,
+      "risk": "high",
+      "cause": "Owns descriptor no-follow checks, inode identity, flush/rename and identity-limited cleanup under failures.",
+      "opportunity": "Apparent repetition represents separate race/error phases; do not collapse checks by visual similarity.",
+      "decision": "retain security boundary; refactor only with dedicated race characterization",
+      "public_contract_change_intended": false,
+      "test_anchor_files": [
+        "tests/test_csv_invocation_deadline.py",
+        "tests/test_io_path_policy.py",
+        "tests/test_ordinary_validation_report_deadlines.py",
+        "tests/test_scalable_validation_report_deadlines.py",
+        "tests/test_streaming_csv_export.py"
+      ],
+      "test_anchor_file_count": 5
+    },
+    {
+      "path": "io/scalable_validation.py",
+      "name": "validate_scalable_bundle",
+      "line": 121,
+      "complexity": 42,
+      "rank": "F",
+      "span_lines": 75,
+      "max_control_nesting": 4,
+      "control_nodes": {
+        "If": 18,
+        "BoolOp": 7,
+        "For": 2,
+        "ListComp": 1,
+        "SetComp": 3,
+        "DictComp": 1,
+        "GeneratorExp": 2
+      },
+      "budget_checks": 2,
+      "risk": "medium",
+      "cause": "Binds manifest/inventory, validates ordered keys and batches, checks budgets and merges relationship metrics.",
+      "opportunity": "Cache entity field-name/PK metadata outside the per-row loop; assess shared full/final batch flush behavior.",
+      "decision": "high-value performance candidate; preserve check ordering",
+      "public_contract_change_intended": false,
+      "test_anchor_files": [
+        "tests/test_dataset_capacity.py",
+        "tests/test_scalable_parquet_validation_read_deadlines.py",
+        "tests/test_scalable_relational.py",
+        "tests/test_validation_report_input_protection.py"
+      ],
+      "test_anchor_file_count": 4
+    },
+    {
+      "path": "agent.py",
+      "name": "validate_agent_completion_checkpoint",
+      "line": 291,
+      "complexity": 41,
+      "rank": "F",
+      "span_lines": 108,
+      "max_control_nesting": 2,
+      "control_nodes": {
+        "If": 11,
+        "BoolOp": 4,
+        "Try": 1,
+        "ExceptHandler": 1,
+        "SetComp": 1,
+        "DictComp": 2,
+        "GeneratorExp": 1
+      },
+      "budget_checks": 0,
+      "risk": "high",
+      "cause": "Validates completion fingerprints, files, source lineage, business rules and checkpoint acceptance.",
+      "opportunity": "Use typed status/context once instead of repeated metadata access only with persisted-state compatibility fixtures.",
+      "decision": "defer broad lifecycle rewrite",
+      "public_contract_change_intended": false,
+      "test_anchor_files": [
+        "tests/test_agent_recovery.py"
+      ],
+      "test_anchor_file_count": 1
+    },
+    {
+      "path": "providers/category_privacy.py",
+      "name": "_semantic_projection",
+      "line": 36,
+      "complexity": 41,
+      "rank": "F",
+      "span_lines": 65,
+      "max_control_nesting": 7,
+      "control_nodes": {
+        "If": 14,
+        "BoolOp": 3,
+        "For": 10,
+        "Try": 1,
+        "ExceptHandler": 1,
+        "SetComp": 1,
+        "DictComp": 1,
+        "GeneratorExp": 1
+      },
+      "budget_checks": 0,
+      "risk": "medium",
+      "cause": "Scrubs provider metadata and repeatedly scans formula ASTs and entity fields for safe expression references.",
+      "opportunity": "Build allowed sum-field nodes and known-field sets once; preserve all rejection forms and local-only metadata.",
+      "decision": "root implementing isolated projection simplification",
+      "public_contract_change_intended": false,
+      "test_anchor_files": [],
+      "test_anchor_file_count": 0
+    },
+    {
+      "path": "sql_query_source.py",
+      "name": "authorize_query_source",
+      "line": 270,
+      "complexity": 41,
+      "rank": "F",
+      "span_lines": 101,
+      "max_control_nesting": 3,
+      "control_nodes": {
+        "If": 11,
+        "BoolOp": 10,
+        "For": 4,
+        "DictComp": 1,
+        "GeneratorExp": 7
+      },
+      "budget_checks": 0,
+      "risk": "high",
+      "cause": "Enforces adapter-specific metadata allowlists, wildcard expansion, source membership and query output identities.",
+      "opportunity": "Share existing pure selector evidence where identical; authorization must remain below transports.",
+      "decision": "defer policy refactor; no arbitrary SQL or wider source reads",
+      "public_contract_change_intended": false,
+      "test_anchor_files": [
+        "tests/test_application_architecture.py",
+        "tests/test_query_source_privacy_provenance.py",
+        "tests/test_rc3_feedback.py",
+        "tests/test_source_numeric_privacy.py",
+        "tests/test_source_output_matrix.py",
+        "tests/test_sql_query_profiling.py",
+        "tests/test_sql_query_source.py",
+        "tests/test_sql_query_temporal_bounds.py",
+        "tests/test_transformation_query_capture.py"
+      ],
+      "test_anchor_file_count": 9
+    },
+    {
+      "path": "generation/entity_generator.py",
+      "name": "generate_field_value",
+      "line": 202,
+      "complexity": 38,
+      "rank": "E",
+      "span_lines": 89,
+      "max_control_nesting": 3,
+      "control_nodes": {
+        "If": 17,
+        "BoolOp": 7
+      },
+      "budget_checks": 0,
+      "risk": "medium",
+      "cause": "Orders null/invalid/identifier/privacy/provider gates before typed distribution dispatch.",
+      "opportunity": "Share integer/float numeric distribution resolution and sampling without changing RNG calls or seeded outputs.",
+      "decision": "root candidate; characterize exact RNG and output parity",
+      "public_contract_change_intended": false,
+      "test_anchor_files": [
+        "tests/test_generation_dispatch_equivalence.py"
+      ],
+      "test_anchor_file_count": 1
+    },
+    {
+      "path": "generation/relational.py",
+      "name": "plan_relational_spec",
+      "line": 45,
+      "complexity": 38,
+      "rank": "E",
+      "span_lines": 55,
+      "max_control_nesting": 2,
+      "control_nodes": {
+        "If": 11,
+        "BoolOp": 5,
+        "For": 1,
+        "While": 1,
+        "ListComp": 2,
+        "DictComp": 3,
+        "GeneratorExp": 5
+      },
+      "budget_checks": 1,
+      "risk": "medium",
+      "cause": "Validates supported key graph, unique child bindings and deterministic topological parent plans.",
+      "opportunity": "Index repeated edge/entity lookups only with fixed ordering and graph rejection compatibility.",
+      "decision": "candidate after current RC scopes",
+      "public_contract_change_intended": false,
+      "test_anchor_files": [
+        "tests/test_scalable_relational.py"
+      ],
+      "test_anchor_file_count": 1
+    },
+    {
+      "path": "generation/relational_scenarios.py",
+      "name": "apply_prepared_relational_scenarios",
+      "line": 79,
+      "complexity": 38,
+      "rank": "E",
+      "span_lines": 94,
+      "max_control_nesting": 5,
+      "control_nodes": {
+        "If": 15,
+        "BoolOp": 5,
+        "For": 8,
+        "Try": 1,
+        "ExceptHandler": 1,
+        "SetComp": 3,
+        "DictComp": 2
+      },
+      "budget_checks": 8,
+      "risk": "high",
+      "cause": "Stages assignment patches, capacity allocation, remaining edge repair and final evidence before publication.",
+      "opportunity": "True atomicity limits extraction; isolate ordering/patch application only with negative and unchanged-input tests.",
+      "decision": "defer broad atomic scenario rewrite",
+      "public_contract_change_intended": false,
+      "test_anchor_files": [
+        "tests/test_relational_scenario_execution.py"
+      ],
+      "test_anchor_file_count": 1
+    },
+    {
+      "path": "io/transformation_query_capture.py",
+      "name": "_capture_authorized_result",
+      "line": 45,
+      "complexity": 38,
+      "rank": "E",
+      "span_lines": 106,
+      "max_control_nesting": 6,
+      "control_nodes": {
+        "If": 6,
+        "BoolOp": 6,
+        "For": 1,
+        "Try": 1,
+        "ExceptHandler": 2,
+        "With": 4,
+        "ListComp": 1,
+        "DictComp": 2,
+        "GeneratorExp": 6
+      },
+      "budget_checks": 11,
+      "risk": "high",
+      "cause": "Reads declared cursor schema, fixes policy types, streams finite rows and serializes owned capture.",
+      "opportunity": "Common scalar admission can reuse only strict established native policy; cursor cleanup/deadlines remain adapter-owned.",
+      "decision": "defer; fictional capture tests only",
+      "public_contract_change_intended": false,
+      "test_anchor_files": [
+        "tests/test_transformation_batch.py",
+        "tests/test_transformation_postgres_isolation.py",
+        "tests/test_transformation_query_capture.py"
+      ],
+      "test_anchor_file_count": 3
+    },
+    {
+      "path": "rules/engine.py",
+      "name": "apply_valid_defaults",
+      "line": 133,
+      "complexity": 38,
+      "rank": "E",
+      "span_lines": 75,
+      "max_control_nesting": 7,
+      "control_nodes": {
+        "If": 15,
+        "BoolOp": 8,
+        "For": 8,
+        "Try": 1,
+        "ExceptHandler": 2
+      },
+      "budget_checks": 9,
+      "risk": "medium",
+      "cause": "Performs field defaults and four row-rule behaviors with condition, exact formula and assignment evidence.",
+      "opportunity": "Consolidate repeated per-rule row selection and explicit type behavior only if order/assignment counts remain exact.",
+      "decision": "candidate; meaningful duplicate dispatch reduction",
+      "public_contract_change_intended": false,
+      "test_anchor_files": [
+        "tests/test_conditional_formulas.py"
+      ],
+      "test_anchor_file_count": 1
+    },
+    {
+      "path": "safety.py",
+      "name": "validate_generated_row_privacy",
+      "line": 377,
+      "complexity": 38,
+      "rank": "E",
+      "span_lines": 76,
+      "max_control_nesting": 4,
+      "control_nodes": {
+        "If": 9,
+        "BoolOp": 15,
+        "For": 4
+      },
+      "budget_checks": 10,
+      "risk": "high",
+      "cause": "Checks per-cell sensitivity, approved local categories, distribution patterns and synthetic namespaces.",
+      "opportunity": "Repeated metadata may be precomputed by a typed immutable context; no bypass of per-row final safety.",
+      "decision": "defer broad privacy policy rewrite",
+      "public_contract_change_intended": false,
+      "test_anchor_files": [
+        "tests/test_combined_generation_validation.py",
+        "tests/test_dataset_capacity.py",
+        "tests/test_exact_decimal_dataset.py",
+        "tests/test_identifier_pool.py",
+        "tests/test_privacy_semantic_accuracy.py",
+        "tests/test_privacy_validation_budget.py",
+        "tests/test_privacy_validation_equivalence.py",
+        "tests/test_rc4_external_feedback.py",
+        "tests/test_transformation_final_validation_budget.py"
+      ],
+      "test_anchor_file_count": 9
+    },
+    {
+      "path": "generation/constraint_solver.py",
+      "name": "ordered_constraints",
+      "line": 57,
+      "complexity": 37,
+      "rank": "E",
+      "span_lines": 67,
+      "max_control_nesting": 5,
+      "control_nodes": {
+        "If": 12,
+        "BoolOp": 4,
+        "For": 6,
+        "Try": 2,
+        "ExceptHandler": 2,
+        "ListComp": 2,
+        "SetComp": 1,
+        "DictComp": 1,
+        "GeneratorExp": 3
+      },
+      "budget_checks": 13,
+      "risk": "high",
+      "cause": "Builds typed read/write dependency graph and deterministic writer ordering across four constraint kinds.",
+      "opportunity": "Shared dependency extraction may simplify but preserve duplicate diagnostics and topological tie order.",
+      "decision": "candidate after exhaustive graph fixtures",
+      "public_contract_change_intended": false,
+      "test_anchor_files": [],
+      "test_anchor_file_count": 0
+    },
+    {
+      "path": "generation/relational_scenarios.py",
+      "name": "_allocate_scenario",
+      "line": 26,
+      "complexity": 36,
+      "rank": "E",
+      "span_lines": 51,
+      "max_control_nesting": 3,
+      "control_nodes": {
+        "If": 8,
+        "BoolOp": 9,
+        "For": 5,
+        "While": 1,
+        "ListComp": 2,
+        "SetComp": 1,
+        "GeneratorExp": 4
+      },
+      "budget_checks": 13,
+      "risk": "high",
+      "cause": "Allocates controlled orphan/fan-out assignments while respecting unique keys and stable RNG order.",
+      "opportunity": "Shared capacity/count checks must retain exact allocation and RNG sequence.",
+      "decision": "defer until differential allocation suite",
+      "public_contract_change_intended": false,
+      "test_anchor_files": [],
+      "test_anchor_file_count": 0
+    },
+    {
+      "path": "io/readers.py",
+      "name": "load_dataset_rows",
+      "line": 54,
+      "complexity": 36,
+      "rank": "E",
+      "span_lines": 152,
+      "max_control_nesting": 7,
+      "control_nodes": {
+        "If": 14,
+        "BoolOp": 5,
+        "For": 1,
+        "While": 2,
+        "Try": 1,
+        "ExceptHandler": 1,
+        "With": 1,
+        "ListComp": 2,
+        "DictComp": 2,
+        "GeneratorExp": 2
+      },
+      "budget_checks": 0,
+      "risk": "high",
+      "cause": "Dispatches bounded CSV/JSON/Parquet readers, typed decoding, columns and scalar/deadline validation.",
+      "opportunity": "Per-format readers have different lazy lifecycles; preserve distinct code where contracts differ.",
+      "decision": "candidate only for independently proven common scalar checks",
+      "public_contract_change_intended": false,
+      "test_anchor_files": [
+        "tests/test_acceptance_option_families.py",
+        "tests/test_acceptance_option_interactions.py",
+        "tests/test_acceptance_option_pairs.py",
+        "tests/test_csv_profiler.py",
+        "tests/test_csv_row_width.py",
+        "tests/test_csv_validation_read_deadlines.py",
+        "tests/test_dataset_parquet_limits.py",
+        "tests/test_exact_decimal_dataset.py",
+        "tests/test_io_commands.py",
+        "tests/test_io_workflows.py",
+        "tests/test_io_writers.py",
+        "tests/test_json_validation_read_deadlines.py",
+        "tests/test_live_examples.py",
+        "tests/test_normalization_budget.py",
+        "tests/test_numeric_validation.py"
+      ],
+      "test_anchor_file_count": 26
+    },
+    {
+      "path": "validation/reconciliation.py",
+      "name": "_validation_report",
+      "line": 86,
+      "complexity": 36,
+      "rank": "E",
+      "span_lines": 79,
+      "max_control_nesting": 2,
+      "control_nodes": {
+        "If": 4,
+        "BoolOp": 12,
+        "For": 1,
+        "ListComp": 1,
+        "SetComp": 1,
+        "GeneratorExp": 5
+      },
+      "budget_checks": 3,
+      "risk": "medium",
+      "cause": "Builds mandatory schema/relationship/formula/privacy results and user-controlled report evidence.",
+      "opportunity": "Cache selected entity/constraint metadata; never make safety conditional on report options.",
+      "decision": "candidate; preserve report schema and disabled-option behavior",
+      "public_contract_change_intended": false,
+      "test_anchor_files": [],
+      "test_anchor_file_count": 0
+    },
+    {
+      "path": "io/workflows.py",
+      "name": "_prepare_dataset_generation",
+      "line": 103,
+      "complexity": 35,
+      "rank": "E",
+      "span_lines": 87,
+      "max_control_nesting": 3,
+      "control_nodes": {
+        "If": 11,
+        "BoolOp": 9,
+        "For": 2
+      },
+      "budget_checks": 0,
+      "risk": "medium",
+      "cause": "Resolves output/seed/counts/mode, chooses streaming/scalable policy and performs safety preflight.",
+      "opportunity": "Move shared DatasetGenerationResult contract to a genuine shared owner to remove the engine/workflow dependency cycle.",
+      "decision": "implement shared contract ownership separately; preparation behavior unchanged",
+      "public_contract_change_intended": false,
+      "test_anchor_files": [],
+      "test_anchor_file_count": 0
+    },
+    {
+      "path": "sql_query_source.py",
+      "name": "inspect_query_source",
+      "line": 192,
+      "complexity": 35,
+      "rank": "E",
+      "span_lines": 76,
+      "max_control_nesting": 2,
+      "control_nodes": {
+        "If": 18,
+        "BoolOp": 5,
+        "For": 1,
+        "Try": 1,
+        "ExceptHandler": 1,
+        "GeneratorExp": 5
+      },
+      "budget_checks": 0,
+      "risk": "high",
+      "cause": "Validates local query request limits/identity then delegates strict SQL AST analysis and projection expansion.",
+      "opportunity": "Keep adapter-specific scope and hidden query diagnostics; share only proven parser primitives.",
+      "decision": "defer broad SQL refactor",
+      "public_contract_change_intended": false,
+      "test_anchor_files": [
+        "tests/test_query_source_privacy_provenance.py",
+        "tests/test_rc3_feedback.py",
+        "tests/test_source_numeric_privacy.py",
+        "tests/test_source_output_matrix.py",
+        "tests/test_sql_query_profiling.py",
+        "tests/test_sql_query_source.py",
+        "tests/test_sql_query_temporal_bounds.py",
+        "tests/test_transformation_query_capture.py"
+      ],
+      "test_anchor_file_count": 8
+    },
+    {
+      "path": "cli.py",
+      "name": "main",
+      "line": 297,
+      "complexity": 33,
+      "rank": "E",
+      "span_lines": 138,
+      "max_control_nesting": 2,
+      "control_nodes": {
+        "If": 10,
+        "BoolOp": 6,
+        "Try": 1,
+        "ExceptHandler": 11
+      },
+      "budget_checks": 0,
+      "risk": "medium",
+      "cause": "Owns parser/error translation, audit setup, optional imports and compatibility dispatch.",
+      "opportunity": "Data-driven exception/presenter mapping only when golden text/JSON/exit-code contracts stay identical.",
+      "decision": "candidate after policy internals; public diagnostic risk",
+      "public_contract_change_intended": false,
+      "test_anchor_files": [
+        "tests/test_accept_cross_interface_matrix.py",
+        "tests/test_acceptance_mcp_permissions.py",
+        "tests/test_acceptance_option_interactions.py",
+        "tests/test_acceptance_option_pairs.py",
+        "tests/test_agent_guidance.py",
+        "tests/test_audit.py",
+        "tests/test_business_formula_privacy.py",
+        "tests/test_business_rules.py",
+        "tests/test_business_rules_reference.py",
+        "tests/test_capacity_benchmark.py",
+        "tests/test_ci_change_scope.py",
+        "tests/test_cli.py",
+        "tests/test_cli_artifact_no_overwrite.py",
+        "tests/test_cli_business_rules_output_protection.py",
+        "tests/test_cli_dependencies.py"
+      ],
+      "test_anchor_file_count": 82
+    },
+    {
+      "path": "core/transformation_csv.py",
+      "name": "parse_csv_mapping_bytes",
+      "line": 198,
+      "complexity": 33,
+      "rank": "E",
+      "span_lines": 56,
+      "max_control_nesting": 3,
+      "control_nodes": {
+        "If": 11,
+        "BoolOp": 6,
+        "For": 1,
+        "Try": 2,
+        "ExceptHandler": 2,
+        "ListComp": 5,
+        "GeneratorExp": 4
+      },
+      "budget_checks": 4,
+      "risk": "high",
+      "cause": "Parses bounded mapping headers/columns/null tokens and scalar rows with exact duplicate-key rules.",
+      "opportunity": "Reuse only existing bounded CSV reader/cell admission; mapping and source null semantics differ.",
+      "decision": "retain boundary unless benchmark proves duplication cost",
+      "public_contract_change_intended": false,
+      "test_anchor_files": [
+        "tests/test_transformation_csv.py"
+      ],
+      "test_anchor_file_count": 1
+    },
+    {
+      "path": "io/transformation_sql_isolation.py",
+      "name": "_capture_sql_isolated",
+      "line": 18,
+      "complexity": 33,
+      "rank": "E",
+      "span_lines": 78,
+      "max_control_nesting": 5,
+      "control_nodes": {
+        "If": 12,
+        "BoolOp": 5,
+        "For": 1,
+        "Try": 2,
+        "ExceptHandler": 3
+      },
+      "budget_checks": 1,
+      "risk": "high",
+      "cause": "Owns bounded worker IPC, deadline/exit checks, process cleanup and detached error transport.",
+      "opportunity": "Lifecycle branches are not interchangeable with calibration because output and authority contracts differ.",
+      "decision": "retain separate isolation owner",
+      "public_contract_change_intended": false,
+      "test_anchor_files": [],
+      "test_anchor_file_count": 0
+    },
+    {
+      "path": "io/writers.py",
+      "name": "typed_parquet_table",
+      "line": 167,
+      "complexity": 33,
+      "rank": "E",
+      "span_lines": 82,
+      "max_control_nesting": 6,
+      "control_nodes": {
+        "If": 10,
+        "BoolOp": 4,
+        "For": 6,
+        "Try": 1,
+        "ExceptHandler": 1,
+        "ListComp": 2,
+        "SetComp": 3,
+        "GeneratorExp": 3
+      },
+      "budget_checks": 0,
+      "risk": "medium",
+      "cause": "Checks all row schemas before per-column coercion and strict Arrow schema materialization.",
+      "opportunity": "Previous scalar boundary already extracted; avoid another helper-only complexity transfer.",
+      "decision": "retain; benchmark existing behavior before further change",
+      "public_contract_change_intended": false,
+      "test_anchor_files": [
+        "tests/test_io_writers.py"
+      ],
+      "test_anchor_file_count": 1
+    },
+    {
+      "path": "postgres_sql_export.py",
+      "name": "postgres_literal",
+      "line": 100,
+      "complexity": 33,
+      "rank": "E",
+      "span_lines": 76,
+      "max_control_nesting": 2,
+      "control_nodes": {
+        "If": 15,
+        "BoolOp": 3,
+        "Try": 1,
+        "ExceptHandler": 1
+      },
+      "budget_checks": 0,
+      "risk": "high",
+      "cause": "Renders strict typed SQL scalar literals, exact DECIMAL and explicit-offset timestamps.",
+      "opportunity": "Type dispatch is contractual; synthetic export must not inherit broader transformation-native coercion.",
+      "decision": "retain separate renderer",
+      "public_contract_change_intended": false,
+      "test_anchor_files": [
+        "tests/test_decimal_encoding_limits.py",
+        "tests/test_exact_decimal_dataset.py"
+      ],
+      "test_anchor_file_count": 2
+    },
+    {
+      "path": "generation/entity_generator.py",
+      "name": "edge_field_value",
+      "line": 293,
+      "complexity": 32,
+      "rank": "E",
+      "span_lines": 54,
+      "max_control_nesting": 3,
+      "control_nodes": {
+        "If": 15,
+        "BoolOp": 4
+      },
+      "budget_checks": 0,
+      "risk": "medium",
+      "cause": "Dispatches boundary values for each supported type/distribution with explicit seeded fallback.",
+      "opportunity": "Share existing numeric distribution selection only when RNG/type/rounding outputs match exactly.",
+      "decision": "root candidate with generate_field_value",
+      "public_contract_change_intended": false,
+      "test_anchor_files": [
+        "tests/test_generation_dispatch_equivalence.py"
+      ],
+      "test_anchor_file_count": 1
+    },
+    {
+      "path": "io/transformation_output.py",
+      "name": "literals",
+      "line": 30,
+      "complexity": 32,
+      "rank": "E",
+      "span_lines": 36,
+      "max_control_nesting": 4,
+      "control_nodes": {
+        "If": 10,
+        "BoolOp": 11,
+        "For": 1,
+        "GeneratorExp": 1
+      },
+      "budget_checks": 1,
+      "risk": "high",
+      "cause": "Nested typed SQL rendering checks nulls/temporal/DECIMAL/BIGINT, mapped-cell sensitivity and logical comparison.",
+      "opportunity": "Do not merge with synthetic export; mapped-source evidence and whole-row comparison are separate guarantees.",
+      "decision": "retain high-assurance typed-output boundary",
+      "public_contract_change_intended": false,
+      "test_anchor_files": [
+        "tests/test_business_formula_privacy.py",
+        "tests/test_documentation.py"
+      ],
+      "test_anchor_file_count": 2
+    },
+    {
+      "path": "sql_query_profiling.py",
+      "name": "_profile_column",
+      "line": 282,
+      "complexity": 32,
+      "rank": "E",
+      "span_lines": 88,
+      "max_control_nesting": 4,
+      "control_nodes": {
+        "If": 12,
+        "BoolOp": 9,
+        "ListComp": 3
+      },
+      "budget_checks": 0,
+      "risk": "high",
+      "cause": "Normalizes aggregate-only type, null/cardinality/semantic/distribution metadata with adapter-specific evidence.",
+      "opportunity": "Shared normalization must preserve unknown evidence and never add query-row reads for parity.",
+      "decision": "defer broad source-parity refactor",
+      "public_contract_change_intended": false,
+      "test_anchor_files": [
+        "tests/test_postgres_temporal_bounds.py",
+        "tests/test_query_source_privacy_provenance.py"
+      ],
+      "test_anchor_file_count": 2
+    },
+    {
+      "path": "adapters/parallel_generation.py",
+      "name": "_visit_generated_tiles",
+      "line": 91,
+      "complexity": 31,
+      "rank": "E",
+      "span_lines": 81,
+      "max_control_nesting": 5,
+      "control_nodes": {
+        "If": 14,
+        "BoolOp": 5,
+        "For": 3,
+        "While": 2,
+        "Try": 4,
+        "ExceptHandler": 3,
+        "GeneratorExp": 1
+      },
+      "budget_checks": 3,
+      "risk": "high",
+      "cause": "Owns bounded child task lifecycle, memory/deadline checks, exact row batches and ordered validation callbacks.",
+      "opportunity": "Worker lifecycle differs from calibration and transformation isolation; no universal process abstraction.",
+      "decision": "retain unless a measured duplicate lifecycle defect appears",
+      "public_contract_change_intended": false,
+      "test_anchor_files": [
+        "tests/test_csv_encoding_equivalence.py",
+        "tests/test_normalization_budget.py",
+        "tests/test_parallel_generation.py",
+        "tests/test_port171_tiled_compatibility.py",
+        "tests/test_streaming_csv_bundle.py",
+        "tests/test_streaming_csv_export.py",
+        "tests/test_streaming_generation.py"
+      ],
+      "test_anchor_file_count": 7
+    },
+    {
+      "path": "trino_config.py",
+      "name": "validate_security",
+      "line": 154,
+      "complexity": 31,
+      "rank": "E",
+      "span_lines": 86,
+      "max_control_nesting": 3,
+      "control_nodes": {
+        "If": 16,
+        "BoolOp": 9,
+        "For": 1
+      },
+      "budget_checks": 0,
+      "risk": "high",
+      "cause": "Validates bounded deployment/auth/TLS/source allowlist and query budget configuration before I/O.",
+      "opportunity": "Configuration branches express distinct protections; keep complete failure matrix and fixed diagnostics.",
+      "decision": "retain security boundary",
+      "public_contract_change_intended": false,
+      "test_anchor_files": [
+        "tests/test_trino_client.py",
+        "tests/test_trino_config.py"
+      ],
+      "test_anchor_file_count": 2
+    }
+  ],
+  "top_D_candidates": [
+    {
+      "path": "core/transformation_report.py",
+      "name": "summarize_source_retention",
+      "line": 78,
+      "complexity": 30,
+      "rank": "D",
+      "span_lines": 65,
+      "max_control_nesting": 4,
+      "control_nodes": {
+        "If": 6,
+        "BoolOp": 4,
+        "For": 2,
+        "Try": 2,
+        "ExceptHandler": 2,
+        "GeneratorExp": 3
+      },
+      "budget_checks": 3,
+      "cause": "Legacy per-cell equality/type/drop reporting, separately retained from action-origin report.",
+      "decision": "Retain compatibility; not deletion authority for Vulture-unused function.",
+      "public_contract_change_intended": false
+    },
+    {
+      "path": "generation/scalable.py",
+      "name": "check_scalable_spec",
+      "line": 57,
+      "complexity": 30,
+      "rank": "D",
+      "span_lines": 43,
+      "max_control_nesting": 3,
+      "control_nodes": {
+        "If": 12,
+        "BoolOp": 7,
+        "For": 1,
+        "ListComp": 1,
+        "GeneratorExp": 3
+      },
+      "budget_checks": 0,
+      "cause": "Finite engine policy and unsupported-feature admission checks.",
+      "decision": "Retain checks; avoid reducing metrics by omitting unsupported-case validation.",
+      "public_contract_change_intended": false
+    },
+    {
+      "path": "io/_json_schema_import.py",
+      "name": "import_json_schema_file",
+      "line": 56,
+      "complexity": 30,
+      "rank": "D",
+      "span_lines": 84,
+      "max_control_nesting": 4,
+      "control_nodes": {
+        "If": 5,
+        "BoolOp": 4,
+        "Try": 1,
+        "ExceptHandler": 9
+      },
+      "budget_checks": 4,
+      "cause": "Bounded local snapshot/decode/validation, sanitized error mapping and atomic output.",
+      "decision": "Shared metadata importer I/O may be reviewed only with exact diagnostics and file-identity parity.",
+      "public_contract_change_intended": false
+    },
+    {
+      "path": "io/writers.py",
+      "name": "_coerce_parquet_cell",
+      "line": 251,
+      "complexity": 30,
+      "rank": "D",
+      "span_lines": 40,
+      "max_control_nesting": 7,
+      "control_nodes": {
+        "If": 14,
+        "BoolOp": 10
+      },
+      "budget_checks": 0,
+      "cause": "Strict native scalar type/null/DECIMAL/timezone coercion.",
+      "decision": "Previous extraction is cohesive; another split alone gives no package complexity benefit.",
+      "public_contract_change_intended": false
+    },
+    {
+      "path": "postgres_profiler.py",
+      "name": "_profile_column",
+      "line": 259,
+      "complexity": 30,
+      "rank": "D",
+      "span_lines": 111,
+      "max_control_nesting": 3,
+      "control_nodes": {
+        "If": 10,
+        "BoolOp": 10,
+        "ListComp": 3
+      },
+      "budget_checks": 0,
+      "cause": "Aggregate metadata normalization and source-specific unknown evidence handling.",
+      "decision": "Numeric-shape block duplicates SQL-query normalization; candidate only across complete source matrix.",
+      "public_contract_change_intended": false
+    },
+    {
+      "path": "safety.py",
+      "name": "assert_spec_safe",
+      "line": 112,
+      "complexity": 30,
+      "rank": "D",
+      "span_lines": 83,
+      "max_control_nesting": 4,
+      "control_nodes": {
+        "If": 15,
+        "BoolOp": 7,
+        "For": 3,
+        "GeneratorExp": 1
+      },
+      "budget_checks": 0,
+      "cause": "Synthetic distributions, privacy metadata and local-category constraints.",
+      "decision": "Retain invariant checks; explicit source-free safety enforcement is mandatory.",
+      "public_contract_change_intended": false
+    },
+    {
+      "path": "trino_masking.py",
+      "name": "profile_column_safe",
+      "line": 193,
+      "complexity": 30,
+      "rank": "D",
+      "span_lines": 95,
+      "max_control_nesting": 3,
+      "control_nodes": {
+        "If": 4,
+        "BoolOp": 14,
+        "DictComp": 1
+      },
+      "budget_checks": 0,
+      "cause": "Safe aggregate summary/type/cardinality and masked-category completion.",
+      "decision": "Related adapters use different evidence; no common row access or unknown-to-known inference.",
+      "public_contract_change_intended": false
+    },
+    {
+      "path": "io/_postgres_ddl_import.py",
+      "name": "import_postgres_ddl_file",
+      "line": 55,
+      "complexity": 29,
+      "rank": "D",
+      "span_lines": 69,
+      "max_control_nesting": 3,
+      "control_nodes": {
+        "If": 4,
+        "BoolOp": 2,
+        "Try": 1,
+        "ExceptHandler": 10
+      },
+      "budget_checks": 4,
+      "cause": "Bounded local decode/parser limits and atomic metadata/spec publication.",
+      "decision": "Pair with JSON importer only after exact error and encoding parity; no parser scope expansion.",
+      "public_contract_change_intended": false
+    },
+    {
+      "path": "io/mapping_snapshot.py",
+      "name": "read_mapping_snapshot",
+      "line": 20,
+      "complexity": 29,
+      "rank": "D",
+      "span_lines": 62,
+      "max_control_nesting": 4,
+      "control_nodes": {
+        "If": 13,
+        "BoolOp": 6,
+        "While": 1,
+        "Try": 2,
+        "ExceptHandler": 3,
+        "With": 1
+      },
+      "budget_checks": 7,
+      "cause": "Descriptor/no-follow/identity and cumulative snapshot byte admission.",
+      "decision": "Retain race/budget checks at each independent public entry.",
+      "public_contract_change_intended": false
+    },
+    {
+      "path": "io/scalable_writer.py",
+      "name": "write_scalable_entity",
+      "line": 58,
+      "complexity": 29,
+      "rank": "D",
+      "span_lines": 99,
+      "max_control_nesting": 7,
+      "control_nodes": {
+        "If": 19,
+        "BoolOp": 2,
+        "For": 1,
+        "While": 1,
+        "Try": 1,
+        "With": 1,
+        "ListComp": 3
+      },
+      "budget_checks": 2,
+      "cause": "Streaming format buffers, ordered batches, memory/output limits and final publication.",
+      "decision": "Separate serialization lifecycles matter; optimize only measured repeated work.",
+      "public_contract_change_intended": false
+    },
+    {
+      "path": "rules/validation.py",
+      "name": "validate_business_rules",
+      "line": 82,
+      "complexity": 29,
+      "rank": "D",
+      "span_lines": 65,
+      "max_control_nesting": 5,
+      "control_nodes": {
+        "If": 9,
+        "BoolOp": 5,
+        "For": 3,
+        "ListComp": 1,
+        "DictComp": 2,
+        "GeneratorExp": 6
+      },
+      "budget_checks": 11,
+      "cause": "Field/row/cross-table/scenario result aggregation under rule-work budget.",
+      "decision": "Potential metadata lookup indexing; retain check counts and report order.",
+      "public_contract_change_intended": false
+    },
+    {
+      "path": "adapters/legacy_profile.py",
+      "name": "_field_profile_from_column",
+      "line": 134,
+      "complexity": 28,
+      "rank": "D",
+      "span_lines": 89,
+      "max_control_nesting": 2,
+      "control_nodes": {
+        "If": 2,
+        "BoolOp": 10,
+        "For": 1,
+        "Try": 1,
+        "ExceptHandler": 1,
+        "ListComp": 1,
+        "GeneratorExp": 1
+      },
+      "budget_checks": 0,
+      "cause": "Source-adapter evidence conversion into typed field profiles.",
+      "decision": "Shared masking fragment is partial duplication; do not broaden metadata trust for parity.",
+      "public_contract_change_intended": false
+    },
+    {
+      "path": "io/workflows.py",
+      "name": "generate_dataset_bundle",
+      "line": 192,
+      "complexity": 28,
+      "rank": "D",
+      "span_lines": 133,
+      "max_control_nesting": 3,
+      "control_nodes": {
+        "If": 15,
+        "BoolOp": 2,
+        "Try": 1,
+        "ExceptHandler": 1,
+        "DictComp": 2
+      },
+      "budget_checks": 5,
+      "cause": "Legacy, streaming and scalable composition, validated artifacts and atomic publication.",
+      "decision": "Shared result-model ownership removes an actual reverse engine dependency.",
+      "public_contract_change_intended": false
+    },
+    {
+      "path": "sql_query_source.py",
+      "name": "_validate_aggregate_shape",
+      "line": 373,
+      "complexity": 28,
+      "rank": "D",
+      "span_lines": 30,
+      "max_control_nesting": 3,
+      "control_nodes": {
+        "If": 7,
+        "BoolOp": 9,
+        "For": 1,
+        "SetComp": 1,
+        "GeneratorExp": 3
+      },
+      "budget_checks": 0,
+      "cause": "Strict allowlisted SQL aggregate AST shape and projection validation.",
+      "decision": "Retain complete grammar refusal matrix; no unrestricted SQL abstraction.",
+      "public_contract_change_intended": false
+    },
+    {
+      "path": "adapters/legacy_profile.py",
+      "name": "_distribution_from_profile_column",
+      "line": 255,
+      "complexity": 27,
+      "rank": "D",
+      "span_lines": 73,
+      "max_control_nesting": 3,
+      "control_nodes": {
+        "If": 12,
+        "BoolOp": 8,
+        "For": 1,
+        "Try": 1,
+        "ExceptHandler": 1,
+        "ListComp": 1,
+        "GeneratorExp": 1
+      },
+      "budget_checks": 0,
+      "cause": "Distribution construction from available metadata with privacy/unknown restrictions.",
+      "decision": "Source evidence differs from schema-only adapters; retain absent-evidence uncertainty.",
+      "public_contract_change_intended": false
+    },
+    {
+      "path": "generation/entity_generator.py",
+      "name": "_generate_dataset_candidates",
+      "line": 75,
+      "complexity": 27,
+      "rank": "D",
+      "span_lines": 83,
+      "max_control_nesting": 2,
+      "control_nodes": {
+        "If": 9,
+        "BoolOp": 6,
+        "For": 3,
+        "ListComp": 1,
+        "DictComp": 3,
+        "GeneratorExp": 1
+      },
+      "budget_checks": 6,
+      "cause": "Seeded per-entity row traversal, typed distributions, constraints and mode gates.",
+      "decision": "Root numeric dispatch refactor may reduce repeated typed resolution; RNG parity required.",
+      "public_contract_change_intended": false
+    },
+    {
+      "path": "io/path_policy.py",
+      "name": "publish_directory",
+      "line": 265,
+      "complexity": 27,
+      "rank": "D",
+      "span_lines": 63,
+      "max_control_nesting": 4,
+      "control_nodes": {
+        "If": 17,
+        "BoolOp": 7,
+        "Try": 3,
+        "ExceptHandler": 2,
+        "With": 1
+      },
+      "budget_checks": 0,
+      "cause": "Atomic directory rename, fixed identity and guarded rollback/cleanup.",
+      "decision": "Retain descriptor and inode checks; no cosmetic common cleanup helper.",
+      "public_contract_change_intended": false
+    },
+    {
+      "path": "core/transformation_limits.py",
+      "name": "__init__",
+      "line": 40,
+      "complexity": 26,
+      "rank": "D",
+      "span_lines": 39,
+      "max_control_nesting": 1,
+      "control_nodes": {
+        "If": 1,
+        "BoolOp": 8
+      },
+      "budget_checks": 0,
+      "cause": "Finite dimension/scope diagnostic translation and detached exception context.",
+      "decision": "Safe fixed error semantics are contractual; no behavior change for line reduction.",
+      "public_contract_change_intended": false
+    },
+    {
+      "path": "core/transformation_policy.py",
+      "name": "validate_policy_field_coverage",
+      "line": 314,
+      "complexity": 26,
+      "rank": "D",
+      "span_lines": 46,
+      "max_control_nesting": 5,
+      "control_nodes": {
+        "If": 7,
+        "BoolOp": 6,
+        "For": 2,
+        "Try": 2,
+        "ExceptHandler": 2,
+        "SetComp": 2,
+        "DictComp": 2
+      },
+      "budget_checks": 0,
+      "cause": "Exact per-field coverage and domain membership with no implicit copying.",
+      "decision": "Retain policy refusal coverage; broader action semantics remain owner-gated.",
+      "public_contract_change_intended": false
+    },
+    {
+      "path": "io/transformation_parquet.py",
+      "name": "render_transformation_parquet",
+      "line": 14,
+      "complexity": 26,
+      "rank": "D",
+      "span_lines": 71,
+      "max_control_nesting": 5,
+      "control_nodes": {
+        "If": 9,
+        "BoolOp": 5,
+        "For": 4,
+        "Try": 2,
+        "ExceptHandler": 2,
+        "With": 2,
+        "DictComp": 1,
+        "GeneratorExp": 1
+      },
+      "budget_checks": 5,
+      "cause": "Typed mapped/native output schema and safety checks, Arrow serialization admission.",
+      "decision": "Different origin and execution evidence from synthetic writer; keep ownership separate.",
+      "public_contract_change_intended": false
+    }
+  ],
+  "exact_clone_groups": [
+    [
+      {
+        "path": "core/dataset.py",
+        "name": "entity",
+        "line": 69,
+        "span_lines": 5
+      },
+      {
+        "path": "core/dataset.py",
+        "name": "entity",
+        "line": 131,
+        "span_lines": 5
+      }
+    ],
+    [
+      {
+        "path": "core/entity.py",
+        "name": "field",
+        "line": 29,
+        "span_lines": 5
+      },
+      {
+        "path": "core/entity.py",
+        "name": "field",
+        "line": 66,
+        "span_lines": 5
+      }
+    ],
+    [
+      {
+        "path": "core/field.py",
+        "name": "serialize_optional_fields",
+        "line": 55,
+        "span_lines": 6
+      },
+      {
+        "path": "csv_profiler.py",
+        "name": "serialize_optional_fields",
+        "line": 134,
+        "span_lines": 6
+      }
+    ],
+    [
+      {
+        "path": "mcp_generator_server.py",
+        "name": "_new_transport_work_budget",
+        "line": 868,
+        "span_lines": 8
+      },
+      {
+        "path": "mcp_trino_server.py",
+        "name": "_new_transport_query_work_budget",
+        "line": 403,
+        "span_lines": 8
+      }
+    ],
+    [
+      {
+        "path": "mcp_generator_server.py",
+        "name": "_current_transport_work_budget",
+        "line": 878,
+        "span_lines": 8
+      },
+      {
+        "path": "mcp_trino_server.py",
+        "name": "_current_transport_query_work_budget",
+        "line": 413,
+        "span_lines": 8
+      }
+    ]
+  ],
+  "deferred_import_components_after_refactor": [
+    {
+      "modules": [
+        "test_data_agent.advisor",
+        "test_data_agent.providers.category_privacy"
+      ],
+      "edges": [
+        {
+          "kind": "deferred",
+          "from": "test_data_agent.advisor",
+          "to": "test_data_agent.providers.category_privacy"
+        },
+        {
+          "kind": "eager",
+          "from": "test_data_agent.providers.category_privacy",
+          "to": "test_data_agent.advisor"
+        }
+      ]
+    },
+    {
+      "modules": [
+        "test_data_agent.cli_parser",
+        "test_data_agent.cli_presenter",
+        "test_data_agent.cli_transformation_candidate"
+      ],
+      "edges": [
+        {
+          "kind": "deferred",
+          "from": "test_data_agent.cli_parser",
+          "to": "test_data_agent.cli_transformation_candidate"
+        },
+        {
+          "kind": "eager",
+          "from": "test_data_agent.cli_presenter",
+          "to": "test_data_agent.cli_parser"
+        },
+        {
+          "kind": "eager",
+          "from": "test_data_agent.cli_transformation_candidate",
+          "to": "test_data_agent.cli_parser"
+        },
+        {
+          "kind": "deferred",
+          "from": "test_data_agent.cli_transformation_candidate",
+          "to": "test_data_agent.cli_parser"
+        },
+        {
+          "kind": "deferred",
+          "from": "test_data_agent.cli_transformation_candidate",
+          "to": "test_data_agent.cli_presenter"
+        }
+      ]
+    },
+    {
+      "modules": [
+        "test_data_agent.core.dataset",
+        "test_data_agent.core.fingerprints",
+        "test_data_agent.core.inference"
+      ],
+      "edges": [
+        {
+          "kind": "eager",
+          "from": "test_data_agent.core.dataset",
+          "to": "test_data_agent.core.inference"
+        },
+        {
+          "kind": "eager",
+          "from": "test_data_agent.core.fingerprints",
+          "to": "test_data_agent.core.dataset"
+        },
+        {
+          "kind": "deferred",
+          "from": "test_data_agent.core.inference",
+          "to": "test_data_agent.core.fingerprints"
+        }
+      ]
+    },
+    {
+      "modules": [
+        "test_data_agent.generation.constraint_solver",
+        "test_data_agent.generation.relational_scenarios"
+      ],
+      "edges": [
+        {
+          "kind": "deferred",
+          "from": "test_data_agent.generation.constraint_solver",
+          "to": "test_data_agent.generation.relational_scenarios"
+        },
+        {
+          "kind": "deferred",
+          "from": "test_data_agent.generation.relational_scenarios",
+          "to": "test_data_agent.generation.constraint_solver"
+        }
+      ]
+    },
+    {
+      "modules": [
+        "test_data_agent.io.transformation_batch",
+        "test_data_agent.io.transformation_batch_profile",
+        "test_data_agent.io.transformation_batch_receipt",
+        "test_data_agent.io.transformation_execute",
+        "test_data_agent.io.transformation_output",
+        "test_data_agent.io.transformation_parquet",
+        "test_data_agent.io.transformation_publish",
+        "test_data_agent.io.transformation_sql"
+      ],
+      "edges": [
+        {
+          "kind": "eager",
+          "from": "test_data_agent.io.transformation_batch",
+          "to": "test_data_agent.io.transformation_execute"
+        },
+        {
+          "kind": "eager",
+          "from": "test_data_agent.io.transformation_batch",
+          "to": "test_data_agent.io.transformation_parquet"
+        },
+        {
+          "kind": "eager",
+          "from": "test_data_agent.io.transformation_batch",
+          "to": "test_data_agent.io.transformation_sql"
+        },
+        {
+          "kind": "deferred",
+          "from": "test_data_agent.io.transformation_batch",
+          "to": "test_data_agent.io.transformation_batch_profile"
+        },
+        {
+          "kind": "deferred",
+          "from": "test_data_agent.io.transformation_batch",
+          "to": "test_data_agent.io.transformation_batch_receipt"
+        },
+        {
+          "kind": "deferred",
+          "from": "test_data_agent.io.transformation_batch",
+          "to": "test_data_agent.io.transformation_publish"
+        },
+        {
+          "kind": "eager",
+          "from": "test_data_agent.io.transformation_batch_profile",
+          "to": "test_data_agent.io.transformation_batch"
+        },
+        {
+          "kind": "eager",
+          "from": "test_data_agent.io.transformation_batch_receipt",
+          "to": "test_data_agent.io.transformation_batch"
+        },
+        {
+          "kind": "deferred",
+          "from": "test_data_agent.io.transformation_execute",
+          "to": "test_data_agent.io.transformation_batch_receipt"
+        },
+        {
+          "kind": "typing",
+          "from": "test_data_agent.io.transformation_execute",
+          "to": "test_data_agent.io.transformation_batch"
+        },
+        {
+          "kind": "eager",
+          "from": "test_data_agent.io.transformation_output",
+          "to": "test_data_agent.io.transformation_execute"
+        },
+        {
+          "kind": "eager",
+          "from": "test_data_agent.io.transformation_parquet",
+          "to": "test_data_agent.io.transformation_execute"
+        },
+        {
+          "kind": "eager",
+          "from": "test_data_agent.io.transformation_parquet",
+          "to": "test_data_agent.io.transformation_output"
+        },
+        {
+          "kind": "eager",
+          "from": "test_data_agent.io.transformation_publish",
+          "to": "test_data_agent.io.transformation_execute"
+        },
+        {
+          "kind": "eager",
+          "from": "test_data_agent.io.transformation_publish",
+          "to": "test_data_agent.io.transformation_parquet"
+        },
+        {
+          "kind": "eager",
+          "from": "test_data_agent.io.transformation_publish",
+          "to": "test_data_agent.io.transformation_sql"
+        },
+        {
+          "kind": "eager",
+          "from": "test_data_agent.io.transformation_sql",
+          "to": "test_data_agent.io.transformation_execute"
+        },
+        {
+          "kind": "eager",
+          "from": "test_data_agent.io.transformation_sql",
+          "to": "test_data_agent.io.transformation_output"
+        }
+      ]
+    },
+    {
+      "modules": [
+        "test_data_agent.mcp_generator_server",
+        "test_data_agent.mcp_transformation_candidate"
+      ],
+      "edges": [
+        {
+          "kind": "eager",
+          "from": "test_data_agent.mcp_generator_server",
+          "to": "test_data_agent.mcp_transformation_candidate"
+        },
+        {
+          "kind": "deferred",
+          "from": "test_data_agent.mcp_generator_server",
+          "to": "test_data_agent.mcp_transformation_candidate"
+        },
+        {
+          "kind": "deferred",
+          "from": "test_data_agent.mcp_transformation_candidate",
+          "to": "test_data_agent.mcp_generator_server"
+        }
+      ]
+    },
+    {
+      "modules": [
+        "test_data_agent.trino_auth",
+        "test_data_agent.trino_config",
+        "test_data_agent.trino_work_budget"
+      ],
+      "edges": [
+        {
+          "kind": "eager",
+          "from": "test_data_agent.trino_auth",
+          "to": "test_data_agent.trino_config"
+        },
+        {
+          "kind": "eager",
+          "from": "test_data_agent.trino_auth",
+          "to": "test_data_agent.trino_work_budget"
+        },
+        {
+          "kind": "deferred",
+          "from": "test_data_agent.trino_config",
+          "to": "test_data_agent.trino_auth"
+        },
+        {
+          "kind": "typing",
+          "from": "test_data_agent.trino_config",
+          "to": "test_data_agent.trino_auth"
+        },
+        {
+          "kind": "eager",
+          "from": "test_data_agent.trino_work_budget",
+          "to": "test_data_agent.trino_config"
+        }
+      ]
+    }
+  ],
+  "vulture_high_confidence": {
+    "status": "completed",
+    "version": "2.14",
+    "findings_by_confidence": {
+      "100": 6,
+      "60": 270
+    },
+    "high_confidence_findings": [
+      {
+        "path": "postgres_client.py",
+        "line": 126,
+        "name": "exc_type",
+        "type": "variable",
+        "confidence": 100
+      },
+      {
+        "path": "postgres_client.py",
+        "line": 127,
+        "name": "exc_value",
+        "type": "variable",
+        "confidence": 100
+      },
+      {
+        "path": "workspace_store.py",
+        "line": 62,
+        "name": "exc_type",
+        "type": "variable",
+        "confidence": 100
+      },
+      {
+        "path": "workspace_store.py",
+        "line": 63,
+        "name": "exc_value",
+        "type": "variable",
+        "confidence": 100
+      },
+      {
+        "path": "workspace_store.py",
+        "line": 120,
+        "name": "exc_type",
+        "type": "variable",
+        "confidence": 100
+      },
+      {
+        "path": "workspace_store.py",
+        "line": 121,
+        "name": "exc_value",
+        "type": "variable",
+        "confidence": 100
+      }
+    ]
+  },
+  "tests_and_queue": {
+    "created_at_utc": "2026-12-29T07:51:45.592732+00:00",
+    "source_sha": "53bc9ecb947e02f300dc5ed73b0a6a16903c5020",
+    "initial_queue": {
+      "open_prs": 8,
+      "open_issues": 0,
+      "prs": [
+        756,
+        760,
+        761,
+        763,
+        764,
+        802,
+        803,
+        824
+      ],
+      "raw_evidence": "/private/tmp/apa-190-rc1-tests-pr-queue.json"
+    },
+    "whole_test_audit": {
+      "python_files": 288,
+      "physical_lines": 78280,
+      "nonempty_lines": 66769,
+      "functions": 4465,
+      "test_functions": 2896,
+      "assertions": 9666,
+      "fixtures": 30
+    },
+    "test_audit_findings": {
+      "structural_clone_groups": 27,
+      "shared_three_statement_prefix_groups": 19,
+      "clone_semantic_triage": [
+        {
+          "group": 0,
+          "locations": [
+            {
+              "file": "tests/test_agent.py",
+              "line": 1131,
+              "name": "load_csv_folder",
+              "statements": 3,
+              "lines": 6
+            },
+            {
+              "file": "tests/test_cli.py",
+              "line": 1979,
+              "name": "load_csv_folder",
+              "statements": 3,
+              "lines": 6
+            }
+          ],
+          "decision": "Keep local fault injector: separate CLI and agent entry points."
+        },
+        {
+          "group": 1,
+          "locations": [
+            {
+              "file": "tests/test_agent_advising.py",
+              "line": 126,
+              "name": "_top_level_imports",
+              "statements": 4,
+              "lines": 9
+            },
+            {
+              "file": "tests/test_agent_approval.py",
+              "line": 178,
+              "name": "_top_level_imports",
+              "statements": 4,
+              "lines": 9
+            },
+            {
+              "file": "tests/test_agent_planning.py",
+              "line": 156,
+              "name": "_top_level_imports",
+              "statements": 4,
+              "lines": 9
+            },
+            {
+              "file": "tests/test_agent_recovery.py",
+              "line": 129,
+              "name": "_top_level_imports",
+              "statements": 4,
+              "lines": 9
+            },
+            {
+              "file": "tests/test_agent_review.py",
+              "line": 112,
+              "name": "_top_level_imports",
+              "statements": 4,
+              "lines": 9
+            },
+            {
+              "file": "tests/test_agent_status.py",
+              "line": 101,
+              "name": "_top_level_imports",
+              "statements": 4,
+              "lines": 9
+            },
+            {
+              "file": "tests/test_cli_agent.py",
+              "line": 123,
+              "name": "_top_level_imports",
+              "statements": 4,
+              "lines": 9
+            },
+            {
+              "file": "tests/test_cli_dependencies.py",
+              "line": 121,
+              "name": "_top_level_imports",
+              "statements": 4,
+              "lines": 9
+            },
+            {
+              "file": "tests/test_cli_doctor.py",
+              "line": 177,
+              "name": "_top_level_imports",
+              "statements": 4,
+              "lines": 9
+            }
+          ],
+          "decision": "Possible future shared architecture-test utility; nine identical import scanners, no observed runtime defect. Preserve independently declared forbidden-module sets."
+        },
+        {
+          "group": 2,
+          "locations": [
+            {
+              "file": "tests/test_column_semantics.py",
+              "line": 34,
+              "name": "_views",
+              "statements": 7,
+              "lines": 10
+            },
+            {
+              "file": "tests/test_numeric_phone_inference.py",
+              "line": 30,
+              "name": "_profile_views",
+              "statements": 7,
+              "lines": 10
+            },
+            {
+              "file": "tests/test_privacy_semantic_accuracy.py",
+              "line": 54,
+              "name": "_views",
+              "statements": 7,
+              "lines": 10
+            }
+          ],
+          "decision": "Possible future shared cross-adapter profiling views; do not reduce adapter coverage or sensitive-field assertions."
+        },
+        {
+          "group": 3,
+          "locations": [
+            {
+              "file": "tests/test_column_semantics.py",
+              "line": 46,
+              "name": "_orders",
+              "statements": 5,
+              "lines": 6
+            },
+            {
+              "file": "tests/test_privacy_semantic_accuracy.py",
+              "line": 66,
+              "name": "_orders",
+              "statements": 5,
+              "lines": 6
+            }
+          ],
+          "decision": "Possible future shared deterministic ordering fixture; existing seeded reversal/shuffle behavior is intentional."
+        },
+        {
+          "group": 4,
+          "locations": [
+            {
+              "file": "tests/test_csv_invocation_deadline.py",
+              "line": 33,
+              "name": "expire",
+              "statements": 3,
+              "lines": 4
+            },
+            {
+              "file": "tests/test_csv_invocation_deadline.py",
+              "line": 40,
+              "name": "expire",
+              "statements": 3,
+              "lines": 4
+            },
+            {
+              "file": "tests/test_csv_invocation_deadline.py",
+              "line": 47,
+              "name": "expire",
+              "statements": 3,
+              "lines": 4
+            }
+          ],
+          "decision": "Keep local fault-injection/observation closure: identical syntax binds distinct original function, captured budget, driver or publication phase. Extracting can hide lifecycle/deadline identity assertions."
+        },
+        {
+          "group": 5,
+          "locations": [
+            {
+              "file": "tests/test_domain_agnostic_pipeline.py",
+              "line": 72,
+              "name": "counting_open",
+              "statements": 3,
+              "lines": 5
+            },
+            {
+              "file": "tests/test_duckdb_profiling.py",
+              "line": 190,
+              "name": "counting_open",
+              "statements": 3,
+              "lines": 5
+            }
+          ],
+          "decision": "Keep local fault-injection/observation closure: identical syntax binds distinct original function, captured budget, driver or publication phase. Extracting can hide lifecycle/deadline identity assertions."
+        },
+        {
+          "group": 6,
+          "locations": [
+            {
+              "file": "tests/test_inference_publication_budget.py",
+              "line": 197,
+              "name": "expire",
+              "statements": 3,
+              "lines": 4
+            },
+            {
+              "file": "tests/test_inference_publication_budget.py",
+              "line": 275,
+              "name": "expire",
+              "statements": 3,
+              "lines": 4
+            },
+            {
+              "file": "tests/test_inference_publication_budget.py",
+              "line": 497,
+              "name": "expire",
+              "statements": 3,
+              "lines": 4
+            },
+            {
+              "file": "tests/test_inference_publication_budget.py",
+              "line": 506,
+              "name": "expire",
+              "statements": 3,
+              "lines": 4
+            }
+          ],
+          "decision": "Keep local fault-injection/observation closure: identical syntax binds distinct original function, captured budget, driver or publication phase. Extracting can hide lifecycle/deadline identity assertions."
+        },
+        {
+          "group": 7,
+          "locations": [
+            {
+              "file": "tests/test_mcp_generator_transport.py",
+              "line": 132,
+              "name": "create_budget",
+              "statements": 3,
+              "lines": 4
+            },
+            {
+              "file": "tests/test_mcp_trino_transport.py",
+              "line": 255,
+              "name": "create_budget",
+              "statements": 3,
+              "lines": 4
+            },
+            {
+              "file": "tests/test_mcp_trino_transport.py",
+              "line": 297,
+              "name": "create_budget",
+              "statements": 3,
+              "lines": 4
+            },
+            {
+              "file": "tests/test_mcp_trino_transport.py",
+              "line": 727,
+              "name": "create_budget",
+              "statements": 3,
+              "lines": 4
+            },
+            {
+              "file": "tests/test_mcp_trino_transport.py",
+              "line": 807,
+              "name": "create_budget",
+              "statements": 3,
+              "lines": 4
+            }
+          ],
+          "decision": "Keep local fault-injection/observation closure: identical syntax binds distinct original function, captured budget, driver or publication phase. Extracting can hide lifecycle/deadline identity assertions."
+        },
+        {
+          "group": 8,
+          "locations": [
+            {
+              "file": "tests/test_mcp_generator_transport.py",
+              "line": 197,
+              "name": "budget_factory",
+              "statements": 3,
+              "lines": 4
+            },
+            {
+              "file": "tests/test_mcp_generator_transport.py",
+              "line": 215,
+              "name": "budget_factory",
+              "statements": 3,
+              "lines": 4
+            }
+          ],
+          "decision": "Keep local fault-injection/observation closure: identical syntax binds distinct original function, captured budget, driver or publication phase. Extracting can hide lifecycle/deadline identity assertions."
+        },
+        {
+          "group": 9,
+          "locations": [
+            {
+              "file": "tests/test_mcp_trino_server.py",
+              "line": 215,
+              "name": "__init__",
+              "statements": 5,
+              "lines": 12
+            },
+            {
+              "file": "tests/test_mcp_trino_transport.py",
+              "line": 80,
+              "name": "__init__",
+              "statements": 5,
+              "lines": 12
+            }
+          ],
+          "decision": "Keep local fault-injection/observation closure: identical syntax binds distinct original function, captured budget, driver or publication phase. Extracting can hide lifecycle/deadline identity assertions."
+        },
+        {
+          "group": 10,
+          "locations": [
+            {
+              "file": "tests/test_mcp_trino_server.py",
+              "line": 229,
+              "name": "invoke",
+              "statements": 8,
+              "lines": 40
+            },
+            {
+              "file": "tests/test_mcp_trino_transport.py",
+              "line": 94,
+              "name": "invoke",
+              "statements": 8,
+              "lines": 40
+            }
+          ],
+          "decision": "Keep local fault-injection/observation closure: identical syntax binds distinct original function, captured budget, driver or publication phase. Extracting can hide lifecycle/deadline identity assertions."
+        },
+        {
+          "group": 11,
+          "locations": [
+            {
+              "file": "tests/test_mcp_trino_server.py",
+              "line": 976,
+              "name": "fetchmany",
+              "statements": 3,
+              "lines": 4
+            },
+            {
+              "file": "tests/test_mcp_trino_server.py",
+              "line": 1183,
+              "name": "fetchmany",
+              "statements": 3,
+              "lines": 4
+            }
+          ],
+          "decision": "Keep local fault-injection/observation closure: identical syntax binds distinct original function, captured budget, driver or publication phase. Extracting can hide lifecycle/deadline identity assertions."
+        },
+        {
+          "group": 12,
+          "locations": [
+            {
+              "file": "tests/test_mcp_trino_transport.py",
+              "line": 202,
+              "name": "create_budget",
+              "statements": 3,
+              "lines": 4
+            },
+            {
+              "file": "tests/test_mcp_trino_transport.py",
+              "line": 221,
+              "name": "create_budget",
+              "statements": 3,
+              "lines": 4
+            },
+            {
+              "file": "tests/test_mcp_trino_transport.py",
+              "line": 1110,
+              "name": "create_budget",
+              "statements": 3,
+              "lines": 4
+            },
+            {
+              "file": "tests/test_property_safety.py",
+              "line": 155,
+              "name": "budget_factory",
+              "statements": 3,
+              "lines": 4
+            }
+          ],
+          "decision": "Keep local fault-injection/observation closure: identical syntax binds distinct original function, captured budget, driver or publication phase. Extracting can hide lifecycle/deadline identity assertions."
+        },
+        {
+          "group": 13,
+          "locations": [
+            {
+              "file": "tests/test_normalization_budget.py",
+              "line": 108,
+              "name": "default_budget",
+              "statements": 3,
+              "lines": 4
+            },
+            {
+              "file": "tests/test_privacy_validation_budget.py",
+              "line": 95,
+              "name": "default_budget",
+              "statements": 3,
+              "lines": 4
+            },
+            {
+              "file": "tests/test_schema_validation_budget.py",
+              "line": 242,
+              "name": "default_budget",
+              "statements": 3,
+              "lines": 4
+            }
+          ],
+          "decision": "Keep local fault-injection/observation closure: identical syntax binds distinct original function, captured budget, driver or publication phase. Extracting can hide lifecycle/deadline identity assertions."
+        },
+        {
+          "group": 14,
+          "locations": [
+            {
+              "file": "tests/test_ordinary_validation_report_deadlines.py",
+              "line": 72,
+              "name": "validation_returned",
+              "statements": 5,
+              "lines": 6
+            },
+            {
+              "file": "tests/test_scalable_validation_report_deadlines.py",
+              "line": 76,
+              "name": "validation_returned",
+              "statements": 5,
+              "lines": 6
+            }
+          ],
+          "decision": "Keep local fault-injection/observation closure: identical syntax binds distinct original function, captured budget, driver or publication phase. Extracting can hide lifecycle/deadline identity assertions."
+        },
+        {
+          "group": 15,
+          "locations": [
+            {
+              "file": "tests/test_ordinary_validation_report_deadlines.py",
+              "line": 83,
+              "name": "serialize",
+              "statements": 5,
+              "lines": 8
+            },
+            {
+              "file": "tests/test_scalable_validation_report_deadlines.py",
+              "line": 87,
+              "name": "serialize",
+              "statements": 5,
+              "lines": 8
+            }
+          ],
+          "decision": "Keep local fault-injection/observation closure: identical syntax binds distinct original function, captured budget, driver or publication phase. Extracting can hide lifecycle/deadline identity assertions."
+        },
+        {
+          "group": 16,
+          "locations": [
+            {
+              "file": "tests/test_ordinary_validation_report_deadlines.py",
+              "line": 96,
+              "name": "sync",
+              "statements": 6,
+              "lines": 10
+            },
+            {
+              "file": "tests/test_scalable_validation_report_deadlines.py",
+              "line": 100,
+              "name": "sync",
+              "statements": 6,
+              "lines": 10
+            }
+          ],
+          "decision": "Keep local fault-injection/observation closure: identical syntax binds distinct original function, captured budget, driver or publication phase. Extracting can hide lifecycle/deadline identity assertions."
+        },
+        {
+          "group": 17,
+          "locations": [
+            {
+              "file": "tests/test_parallel_generation.py",
+              "line": 357,
+              "name": "submit",
+              "statements": 6,
+              "lines": 11
+            },
+            {
+              "file": "tests/test_parallel_generation.py",
+              "line": 386,
+              "name": "submit",
+              "statements": 6,
+              "lines": 11
+            }
+          ],
+          "decision": "Keep local fault-injection/observation closure: identical syntax binds distinct original function, captured budget, driver or publication phase. Extracting can hide lifecycle/deadline identity assertions."
+        },
+        {
+          "group": 18,
+          "locations": [
+            {
+              "file": "tests/test_privacy_validation_budget.py",
+              "line": 100,
+              "name": "expire",
+              "statements": 3,
+              "lines": 4
+            },
+            {
+              "file": "tests/test_privacy_validation_budget.py",
+              "line": 124,
+              "name": "expire",
+              "statements": 3,
+              "lines": 4
+            },
+            {
+              "file": "tests/test_privacy_validation_budget.py",
+              "line": 347,
+              "name": "expire",
+              "statements": 3,
+              "lines": 4
+            }
+          ],
+          "decision": "Keep local fault-injection/observation closure: identical syntax binds distinct original function, captured budget, driver or publication phase. Extracting can hide lifecycle/deadline identity assertions."
+        },
+        {
+          "group": 19,
+          "locations": [
+            {
+              "file": "tests/test_profile_inference_limits.py",
+              "line": 22,
+              "name": "op",
+              "statements": 3,
+              "lines": 4
+            },
+            {
+              "file": "tests/test_profile_inference_limits.py",
+              "line": 67,
+              "name": "op",
+              "statements": 3,
+              "lines": 4
+            }
+          ],
+          "decision": "Keep local fault-injection/observation closure: identical syntax binds distinct original function, captured budget, driver or publication phase. Extracting can hide lifecycle/deadline identity assertions."
+        },
+        {
+          "group": 20,
+          "locations": [
+            {
+              "file": "tests/test_profile_workflow_safety_deadlines.py",
+              "line": 50,
+              "name": "detect",
+              "statements": 4,
+              "lines": 5
+            },
+            {
+              "file": "tests/test_spec_safety_deadlines.py",
+              "line": 238,
+              "name": "detector",
+              "statements": 4,
+              "lines": 5
+            }
+          ],
+          "decision": "Keep local fault-injection/observation closure: identical syntax binds distinct original function, captured budget, driver or publication phase. Extracting can hide lifecycle/deadline identity assertions."
+        },
+        {
+          "group": 21,
+          "locations": [
+            {
+              "file": "tests/test_schema_validation_budget.py",
+              "line": 52,
+              "name": "expire",
+              "statements": 3,
+              "lines": 4
+            },
+            {
+              "file": "tests/test_schema_validation_budget.py",
+              "line": 77,
+              "name": "expire",
+              "statements": 3,
+              "lines": 4
+            }
+          ],
+          "decision": "Keep local fault-injection/observation closure: identical syntax binds distinct original function, captured budget, driver or publication phase. Extracting can hide lifecycle/deadline identity assertions."
+        },
+        {
+          "group": 22,
+          "locations": [
+            {
+              "file": "tests/test_schema_validation_budget.py",
+              "line": 210,
+              "name": "expire",
+              "statements": 3,
+              "lines": 4
+            },
+            {
+              "file": "tests/test_schema_validation_budget.py",
+              "line": 247,
+              "name": "expire",
+              "statements": 3,
+              "lines": 4
+            }
+          ],
+          "decision": "Keep local fault-injection/observation closure: identical syntax binds distinct original function, captured budget, driver or publication phase. Extracting can hide lifecycle/deadline identity assertions."
+        },
+        {
+          "group": 23,
+          "locations": [
+            {
+              "file": "tests/test_transformation_execution_private_values.py",
+              "line": 26,
+              "name": "observe_prepare",
+              "statements": 3,
+              "lines": 4
+            },
+            {
+              "file": "tests/test_transformation_execution_private_values.py",
+              "line": 70,
+              "name": "observe_prepare",
+              "statements": 3,
+              "lines": 4
+            }
+          ],
+          "decision": "Keep local fault-injection/observation closure: identical syntax binds distinct original function, captured budget, driver or publication phase. Extracting can hide lifecycle/deadline identity assertions."
+        },
+        {
+          "group": 24,
+          "locations": [
+            {
+              "file": "tests/test_transformation_final_validation_budget.py",
+              "line": 419,
+              "name": "observe_final",
+              "statements": 3,
+              "lines": 7
+            },
+            {
+              "file": "tests/test_transformation_final_validation_budget.py",
+              "line": 478,
+              "name": "observe_final",
+              "statements": 3,
+              "lines": 7
+            }
+          ],
+          "decision": "Keep local fault-injection/observation closure: identical syntax binds distinct original function, captured budget, driver or publication phase. Extracting can hide lifecycle/deadline identity assertions."
+        },
+        {
+          "group": 25,
+          "locations": [
+            {
+              "file": "tests/test_trino_config.py",
+              "line": 63,
+              "name": "test_trino_config_rejects_invalid_table_column_allowlist",
+              "statements": 4,
+              "lines": 10
+            },
+            {
+              "file": "tests/test_trino_config.py",
+              "line": 102,
+              "name": "test_trino_config_rejects_unqualified_or_pattern_wildcards",
+              "statements": 4,
+              "lines": 10
+            }
+          ],
+          "decision": "Keep separate tests: malformed qualification versus prohibited wildcard semantics; disjoint parameter sets."
+        },
+        {
+          "group": 26,
+          "locations": [
+            {
+              "file": "tests/test_writer_generation_budget.py",
+              "line": 187,
+              "name": "serialize",
+              "statements": 3,
+              "lines": 4
+            },
+            {
+              "file": "tests/test_writer_generation_budget.py",
+              "line": 213,
+              "name": "render",
+              "statements": 3,
+              "lines": 4
+            }
+          ],
+          "decision": "Keep local fault-injection/observation closure: identical syntax binds distinct original function, captured budget, driver or publication phase. Extracting can hide lifecycle/deadline identity assertions."
+        }
+      ],
+      "setup_refactor": "#824 centralizes twenty identical seeded fictional CSV-folder plan setups; full AST expansion proves every original test body/decorator/argument unchanged, 32 tests/211 assertions preserved.",
+      "confirmed_lifecycle_improvement": "#828 makes automatic Git maintenance foreground-only in owned documentation build repositories and checks observed child start/exit and cleanup using real Git Trace2. Regression fails on original detached-child behavior.",
+      "lifecycle_limit": "Historical ENOTEMPTY writer was not identified; no claim that all cleanup races or all flakiness are solved.",
+      "order_random_clock_audit": {
+        "candidate_log": "/private/tmp/apa-190-rc1-tests-clock-random-candidates.txt",
+        "matches": 7,
+        "result": "All matches are intentional blocked-worker/partial-frame fixtures or bounded readiness polling. No top-level unseeded random/global wall-clock generation dependency found by this lexical search. This is bounded static evidence, not proof against all scheduling flakiness.",
+        "remaining_risk": "Container partial-frame regression uses real 0.1s timeout with less-than-1s elapsed assertion; heavily loaded scheduling may affect it, but no confirmed failure justified changing its safety deadline."
+      },
+      "future_priority": "If test maintenance warrants another focused change, share the nine AST import scanners or typed profiling/order fixture setup, retaining all caller-specific policy assertions. Do not merge independent transport/deadline fault injectors simply to reduce lines."
+    },
+    "conditional_skips": {
+      "count": 34,
+      "groups": [
+        {
+          "count": 4,
+          "reason": "Disposable PostgreSQL integration opt-in disabled locally",
+          "coverage_or_limit": "Dedicated remote PostgreSQL integration job; no real/external DB authorization."
+        },
+        {
+          "count": 6,
+          "reason": "Disposable Trino integration opt-in disabled locally",
+          "coverage_or_limit": "Dedicated remote Trino integration job."
+        },
+        {
+          "count": 1,
+          "reason": "PyArrow installed, so MCP-only missing-Parquet branch is inapplicable",
+          "coverage_or_limit": "Existing minimum-dependency MCP job explicitly selects this test without PyArrow."
+        },
+        {
+          "count": 1,
+          "reason": "Linux exec resource-accounting regression on macOS",
+          "coverage_or_limit": "Applicable in Linux CI; do not remove platform condition."
+        },
+        {
+          "count": 4,
+          "reason": "Isolated actual common CLI/MCP composition flags absent",
+          "coverage_or_limit": "Private/prospective registration acceptance; do not activate surfaces merely to remove skips."
+        },
+        {
+          "count": 6,
+          "reason": "Preservation-negative cases target prospective bounded stdio",
+          "coverage_or_limit": "Transport/operation applicability matrix; do not broaden authority to execute an inapplicable case."
+        },
+        {
+          "count": 2,
+          "reason": "Destination argument applies only to execute",
+          "coverage_or_limit": "Review/validate operation has no destination; skip preserves meaningful matrix scope."
+        },
+        {
+          "count": 1,
+          "reason": "Isolated registration-candidate package root absent",
+          "coverage_or_limit": "Candidate installed-package acceptance; ordinary suite is not registration authorization."
+        },
+        {
+          "count": 9,
+          "reason": "Ordinary generation does not emit statistics artifact",
+          "coverage_or_limit": "Artifact/alias matrix combinations inapplicable; keep protection tests for actual emitted artifacts."
+        }
+      ],
+      "canonical_full_gate": {
+        "owner": "root",
+        "passed": 8037,
+        "skipped": 34,
+        "coverage_percent": 92.99,
+        "pytest_seconds": 366.32,
+        "whole_gate_seconds": 377.635322583
+      },
+      "reason_collection_attempt": {
+        "log": "/private/tmp/apa-190-rc1-tests-skip-reasons.log",
+        "passed": 464,
+        "skipped": 34,
+        "failed": 7,
+        "seconds": 44.35,
+        "result": "Restricted device access prevented seven fictional controlling-TTY approval cases. This attempt is not a passing gate. The same source SHA passed the independent canonical full suite with device access."
+      },
+      "device_access_confirmation": {
+        "passed": 7,
+        "seconds": 10.28,
+        "same_source_sha": "53bc9ecb947e02f300dc5ed73b0a6a16903c5020",
+        "scope": "Exactly the seven previously failing fictional controlling-TTY cases, rerun with local device access; source clean.",
+        "log": "/private/tmp/apa-190-rc1-tests-tty-device-recheck.log"
+      }
+    },
+    "pr756_decision": {
+      "current": "KEEP OPEN; do not merge obsolete 29-file branch or close automatically.",
+      "old_head": "7e16db09584b6e920d777a6e1c64cc4c8f623231",
+      "comparison_evidence": "/private/tmp/apa-190-rc1-tests-756-comparison.json",
+      "exact_old_main_blob_matches": 9,
+      "substantive_source_outcomes_already_ported": "#820/current main retain corrected help report path and executable EN/RU 3-table onboarding; exact DECIMAL/per-order aggregate configuration; saved money/SQLite integer-cent reconciliation and all four refusal controls; rule-preserving revalidation; separate unchanged historical five-rule benchmark and tests. Current source also adds manifest/spec/bytes repeat-identity checks.",
+      "salvage": "#828 exact9518239bb805353e7c7e456758580de54c6a2ffe restores maintenance lifecycle, inventory CLI golden and docs CI gate with stronger owned-child regression.",
+      "canonical_requirements": "#827 preserves the full two public-documentation relational requirement bodies verbatim and archives matched source bytes; documentation agent confirms exact-body tests. Current head0eee5fdcc055f4d99d392c6086199f95b611c17b, separate exact review/CI qualification required.",
+      "unmerged_planning_deltas": "Old EN/RU roadmap has narrower version windows including dedicated1.11.x integration window, P0 first-run/DDL/relational priorities, P1 postqueue generated inventory, 100K\u21921M/5\u201310table benchmark target, and proposed3min/15min/80%ETL/50%30day-repeat pilot metrics. Many scope items are now shipped/superseded;12/14dates and oldrelease references are stale. Owner/root must explicitly retain, defer or reject useful goals in the current roadmap rather than claim all old planning changes already merged.",
+      "closure_conditions": [
+        "Independent exact-SHA review and fresh green CI on #828 and canonical baseline reconciliation.",
+        "Current roadmap explicitly reconciles or defers remaining planning proposals with truthful shipped/proposed distinctions.",
+        "Owner/root makes closure decision; reference #820/#827/#828 and preserve provenance."
+      ],
+      "original_contribution_patch": "/private/tmp/apa-190-rc1-tests-756-original-contribution.patch"
+    },
+    "dependabot": {
+      "policy": "Separate changes; objective security or actual compatibility need only; no freshness upgrades or Trino guard relaxation.",
+      "official_sources": "/private/tmp/apa-190-rc1-tests-dependabot-official-releases.json",
+      "decisions": {
+        "761": {
+          "decision": "Prepare security update on existing PR; exact review approved, normalFFpushed, awaitfreshCI.",
+          "head": "dd8b2e4756e88beab0ef4cd6069da0b3f547120b",
+          "reason": "Official CodeQL GHSA-r4rr-x8p7-qv2x recommends pinned custom-workflow update. Only3pins changed; no configured registry/external token inputs or tools override; no demonstrated local credential exposure.",
+          "sources": [
+            "https://github.com/github/codeql-action/security/advisories/GHSA-r4rr-x8p7-qv2x",
+            "https://github.com/github/codeql-action/releases/tag/v4.39.7",
+            "https://github.com/github/codeql-cli-binaries/security/advisories/GHSA-xxjw-29hm-5vc9"
+          ]
+        },
+        "760": {
+          "decision": "Defer unchanged; do not weaken compatibility/security guards.",
+          "reason": "Proposed<0.342 bound admits0.336\u20130.340 orjson clients expressly excluded by current policy. Locked0.335 has no orjson.0.341removes orjson and includes MAP-key CVE fix, but its broad range and auth/retry/time changes need separate bounded compatibility qualification. Six historical failures are deliberate range-policy enforcement, not flaky tests.",
+          "source": "https://github.com/trinodb/trino-python-client/blob/2cd4bd26bdf4c2554f0fbaa56699f84392343b55/CHANGES.md",
+          "failed_logs": "/private/tmp/apa-190-rc1-tests-trino_failed_log.txt"
+        },
+        "763": {
+          "decision": "Defer setup-uv10.4.2; no configured mirror=false input triggering upstream fixed bug.",
+          "source": "https://github.com/astral-sh/setup-uv/releases/tag/v10.4.2"
+        },
+        "764": {
+          "decision": "Superseded: separatelyreviewedsecuritymaintenancecandidate1b984normalFFpushed;awaitfreshCI.",
+          "complete_assessment": "/private/tmp/apa-190-rc1-tests-dependency-decisions-final.json"
+        },
+        "802": {
+          "decision": "Defer upload-pages-artifact5.0.1; macOS comparison-test/dependency changes do not establish need on current Ubuntu workflow.",
+          "source": "https://github.com/actions/upload-pages-artifact/releases/tag/v5.0.1"
+        },
+        "803": {
+          "decision": "Defer release-action3.1.0 until separately qualified before publication.",
+          "reason": "Meaningful asset-verification/bounded-replacement hardening also changes duplicate-name/replacement lifecycle. Current publication is forbidden; no demonstrated immediate release-blocking need.",
+          "source": "https://github.com/softprops/action-gh-release/releases/tag/v3.1.0"
+        }
+      },
+      "superseding_final_assessment": "/private/tmp/apa-190-rc1-tests-dependency-decisions-final.json",
+      "limits": "Initialrelease-note-onlydeferralswereprovisional; exactlock/bundle/advisory assessment in supersedingfinalreport is authoritative."
+    },
+    "boundaries": "No PR merged or closed, release/tag/package published, real DB accessed, budget widened or dependencies mixed into refactors by this agent."
+  },
+  "dependency_decisions": {
+    "observed_at_utc": "2026-12-29T08:09:22.964046+00:00",
+    "source_sha": "53bc9ecb947e02f300dc5ed73b0a6a16903c5020",
+    "method": {
+      "official_lockfile_runtime_package_version_queries": 208,
+      "failed_queries": 0,
+      "scope": "GitHub public advisories for exact non-dev upstream npm lockfile versions, plus exact executable bundle inspection and current repository workflow inputs. Lockfile matches are candidates, not proof of bundling or exploitability. Development-only and platform-specific findings are kept separate.",
+      "execution": "No upstream Action, exploit, package installation, external database, deployment or publication executed.",
+      "limits": "A public-advisory query is not exhaustive vulnerability discovery. Static configured-use assessment is not a full callgraph/SBOM proof or hosted Node24 cache-miss test. GitHub API signature metadata is reported, not independent local signature verification.",
+      "evidence": [
+        "/private/tmp/apa-190-rc1-tests-action-runtime-advisories.json",
+        "/private/tmp/apa-190-rc1-tests-action-runtime-advisory-summary.json",
+        "/private/tmp/apa-190-rc1-tests-setup-node-exact-tree.json",
+        "/private/tmp/apa-190-rc1-tests-setup-node-exact-bundles.json",
+        "/private/tmp/apa-190-rc1-tests-deferred-action-exact-bundles.json",
+        "/private/tmp/apa-190-rc1-tests-pages-trino-exact-pins.json"
+      ]
+    },
+    "decisions": {
+      "764": {
+        "decision": "Reviewed separate security-maintenance candidate normalFFpushed; await fresh exact-headCI. No merge.",
+        "head": "1b984468f57664b4d6b53f192aa618ac7a63eb13",
+        "old_action": "949feb2413d6458794dcd2491c4babbbce0c15c1 v7.1.0",
+        "new_action": "8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce v7.2.0",
+        "old_lock_candidates": {
+          "nondev_lock_package_paths_with_matches": 6,
+          "unique_advisory_matches": 12,
+          "severity_counts": {
+            "critical": 0,
+            "high": 3,
+            "medium": 8,
+            "low": 1
+          }
+        },
+        "new_lock_candidates": {
+          "nondev_lock_package_paths_with_matches": 5,
+          "unique_advisory_matches": 7,
+          "severity_counts": {
+            "critical": 0,
+            "high": 0,
+            "medium": 6,
+            "low": 1
+          }
+        },
+        "resolved": "Only non-dev lock version change is Undici6.29.0\u21926.29.1; fixes5matchingadvisories(3high,2medium). Both actual setup/cache-save bundles contain old/new Agent TLS handling code, confirming shipped correction. Full explicit advisory links and exact bundle digests are in review candidate receipt.",
+        "development_only": "Handlebars4.7.9\u21924.7.10 fixes2critical+1mediumadvisories, but is ts-jest dev-only. No Handlebars module marker/compile callsite found in executable bundles; do not claim these as current runtime vulnerabilities.",
+        "configured_reachability": "Two Ubuntu Cloudflare workflows select constantNode24 only. No customTLScallback, mirrorURL/token, alpha/latest selector, WebSocket/EventSource or attacker-selected URL/template/pattern. Direct HTTP client uses native HTTP; bundledUndiciProxyAgent supports proxy handling. No demonstrated configured exploitability.",
+        "unrelated_upstream_behavior_disclosed": "Manifest retry/fallback to raw.githubusercontent.com and alpha/latest/mirror changes also ship. Alpha/latest/mirror inputs inactive, but cache-miss manifest fetching changes. Parent accepted separate security-maintenance candidate with this risk explicitly disclosed, rather than describing upstreamrelease as security-only.",
+        "project_diff": "Exactly2workflowpin/commentreplacements; allpermissions/inputs/conditions/Node24/versionlocks/Trinoguardsunchanged.",
+        "review": "Independent exact1b984 review approved;110localfocusedtestsPASS0.76s and110independentrerunPASS2.78s.",
+        "hosted_execution_limit": "Fresh standard CI does not automatically prove a real CloudflareNode24cachemiss. Assess applicable workflow jobs separately; no manual deployment authorized."
+      },
+      "763": {
+        "decision": "Defer unchanged; proposed update does not remediate matching dependency advisories.",
+        "old_action": "1db35dd8eee11c5894872e0b383ae6c406cf738d v10.4.0",
+        "new_action": "36300bab3f61b84e19f32b6bd26b7897f3c7e951 v10.4.2",
+        "old_lock_candidates": {
+          "nondev_lock_package_paths_with_matches": 13,
+          "unique_advisory_matches": 39,
+          "severity_counts": {
+            "critical": 0,
+            "high": 17,
+            "medium": 18,
+            "low": 4
+          }
+        },
+        "new_lock_candidates": {
+          "nondev_lock_package_paths_with_matches": 13,
+          "unique_advisory_matches": 39,
+          "severity_counts": {
+            "critical": 0,
+            "high": 17,
+            "medium": 18,
+            "low": 4
+          }
+        },
+        "lock_proof": "Whole package-lock bytes identical; all49non-dev package paths/versions identical. Both exact executable main bundles inspected, contain Undici module paths; newer mirrorfix bundle does not upgrade these dependency versions.",
+        "configured_reachability": "Repository pins uv0.11.23 and does not set download-from-astral-mirror:false, so the upstream manifest mirror selection bug is not triggered. Cache/input patterns and project config are repository-controlled; no customTLSpin, WebSocket/EventSource or arbitrary remoteXML/TOML input configured. Do not equate this with blanket nonreachability of every bundled library; ordinary trusted-endpoint HTTP/cache paths remain and need upstream maintenance.",
+        "residual_risk": "39distinct non-dev lockfile matches include17high/18medium/4low. These are candidate library findings, not39confirmed exploitable routes. Proposed10.4.2 fixesnone; upgrading thisPR would not make a clean security bill. Keep as upstream-maintenance followup, without unilateral version substitution or guard changes.",
+        "sources": [
+          "https://github.com/astral-sh/setup-uv/releases/tag/v10.4.2",
+          "https://github.com/astral-sh/setup-uv/blob/1db35dd8eee11c5894872e0b383ae6c406cf738d/package-lock.json"
+        ]
+      },
+      "802": {
+        "decision": "Defer unchanged; no demonstrated project-specific fix, and proposed nested update leaves same advisory candidate set.",
+        "old_action": "fc324d3547104276b827a68afc52ff2a11cc49c9 v5.0.0",
+        "new_action": "184611a949513b20f61dfa428290541c8711cfdf v5.0.1",
+        "runtime_change": "Composite action.yml differs only nested upload-artifact7.0.0bbbca2dd\u21927.0.1043fb46d. Its sole non-dev dependency version change is @typespec/ts-http-runtime0.3.3\u21920.3.5, neither matched publicadvisories.",
+        "old_lock_candidates": {
+          "nondev_lock_package_paths_with_matches": 12,
+          "unique_advisory_matches": 42,
+          "severity_counts": {
+            "critical": 1,
+            "high": 18,
+            "medium": 19,
+            "low": 4
+          }
+        },
+        "new_lock_candidates": {
+          "nondev_lock_package_paths_with_matches": 12,
+          "unique_advisory_matches": 42,
+          "severity_counts": {
+            "critical": 1,
+            "high": 18,
+            "medium": 19,
+            "low": 4
+          }
+        },
+        "critical_qualification": "cross-spawn7.0.6 criticalGHSA-ghv9-86vm-4v8m requires Windowscmd.exe/batch with untrustedarguments; configuredPagesjobs areUbuntu. Additionally actualuploadbundles have no cross-spawn/foreground-child module markers or isCmdShimRegExp signature; do not promote a lock-only candidate to confirmed bundled exposure.",
+        "configured_reachability": "The wrapper uploads the fixed runner.temp/artifact.tar produced from owned static docs; GNUtar/Linux path is used. It does not expose attacker-selected globpatterns, Windowsbatch or arbitraryXML/template entrypoints. Network/upload dependencies still require upstream maintenance; same42non-devlockmatches persist in7.0.1.",
+        "sources": [
+          "https://github.com/actions/upload-pages-artifact/releases/tag/v5.0.1",
+          "https://github.com/actions/upload-pages-artifact/blob/184611a949513b20f61dfa428290541c8711cfdf/action.yml",
+          "https://github.com/advisories/GHSA-ghv9-86vm-4v8m"
+        ]
+      },
+      "803": {
+        "decision": "Defer separately; revisit before authorized publication. Do not mix this release behavior change with refactors.",
+        "old_action": "8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 v3.0.4",
+        "new_action": "b8fc24e13ab96efed5a0dd7ec0e96411a26065e3 v3.1.0",
+        "old_lock_candidates": {
+          "nondev_lock_package_paths_with_matches": 2,
+          "unique_advisory_matches": 5,
+          "severity_counts": {
+            "critical": 0,
+            "high": 1,
+            "medium": 4,
+            "low": 0
+          }
+        },
+        "new_lock_candidates": {
+          "nondev_lock_package_paths_with_matches": 0,
+          "unique_advisory_matches": 0,
+          "severity_counts": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          }
+        },
+        "resolved": "Glob14.0.3\u219215.0.0 and minimatch11.0.4\u219211.0.10 remove5non-devlockadvisories(1high+4medium); new32non-devpaths matchednone in observedpublicAPI. This is bounded evidence, not proof of zero vulnerabilities. Exactold/new executable bundles retained.",
+        "configured_reachability": "Current releasefiles patterns are constantshort dist/*.whl, dist/*.tar.gz, dist/sbom.cdx.json, dist/*.sigstore.json and dist/SHA256SUMS. No untrusted longwildcard/ignorepattern/cwdbrace input configured. Publication is inactive and expresslyforbidden for currenttask; no objective immediate exploitability demonstrated.",
+        "material_behavior": "Upstream also changes verifieduploads, ambiguousreplacement/deletion, duplicateassetnames, boundedreplacement, immutable-release handling and removal of automaticretry/throttling packages. Needs separate release-lifecycle qualification before publication, not just pin freshening.",
+        "source": "https://github.com/softprops/action-gh-release/releases/tag/v3.1.0"
+      },
+      "760": {
+        "decision": "Defer unchanged; preserve all Trino/orjson compatibility/security guards.",
+        "current_lock": "trino0.335.0 (officialsource606a0336aa527dcf4b9df4cb6c0caa17d54b9061); no orjson runtime dependency.",
+        "proposal": "Bound<0.342admits0.336\u20130.340orjsonclients as well as0.341.0; violates currentexplicitexclusion.",
+        "advisory_assessment": "Exact pipadvisoryqueries current0.335 andproposed0.341 yieldnone. Official0.341changelogattributes wrongMAPkeys toorjsonCVE-2026-111182 andremovesorjson. Current0.335 doesnotuseorjson, so thisspecificdecoder defect is not introduced by keeping the lock. Absence of Trinoadvisories is not blanketsecurityproof.",
+        "configured_use": "Bounded allowlistedread-onlyTrino metadata/aggregate/queryconsumers; mapcontents are recursivelymasked/suppressed under existingsecurityguide. No externalDBaccessornewqueries conducted here. The candidate range mustnotadmitknownexcludeddecoder clients eveniflatestversionfixesthem.",
+        "other_behavior": "0.341alsochanges429/retry/TIME/generator/authHTTPbehavior and needs bounded separatequalification. Existing6failedchecks enforce dependencyrangepolicy; not flakiness.",
+        "source": "https://github.com/trinodb/trino-python-client/blob/2cd4bd26bdf4c2554f0fbaa56699f84392343b55/CHANGES.md",
+        "guard_evidence": "tests/test_dependency_compatibility.py and tests/test_trino_dependency_security.py plus priorfailedCIlog preserved."
+      }
+    },
+    "state": "Only#761and#764securitymaintenanceheadsupdatedafterindependentreview;otherfourbotsunchanged. No merges or publication."
+  },
+  "paired_measurements": {
+    "path": "/private/tmp/apa-190-rc1-paired-results/report.json",
+    "sha256": "ec2655be93b732d2df1d3242ad7ee0614f0e3c2c87afa654fa895dea1ebfe269",
+    "completed": true,
+    "source_unchanged": {
+      "baseline": true,
+      "candidate": true
+    },
+    "identities": {
+      "banking": {
+        "three_repeats_identical_per_side": true,
+        "baseline_candidate_data_spec_bytes_rows_identical": true
+      },
+      "ecommerce": {
+        "three_repeats_identical_per_side": true,
+        "baseline_candidate_data_spec_bytes_rows_identical": true
+      },
+      "independent-100000": {
+        "three_repeats_identical_per_side": true,
+        "baseline_candidate_data_spec_bytes_rows_identical": true
+      },
+      "independent-1000000": {
+        "three_repeats_identical_per_side": true,
+        "baseline_candidate_data_spec_bytes_rows_identical": true
+      },
+      "json_schema": {
+        "three_repeats_identical_per_side": true,
+        "baseline_candidate_data_spec_bytes_rows_identical": true
+      },
+      "parquet": {
+        "three_repeats_identical_per_side": true,
+        "baseline_candidate_data_spec_bytes_rows_identical": true
+      },
+      "parquet_scalar": {
+        "three_repeats_identical_per_side": true,
+        "baseline_candidate_data_spec_bytes_rows_identical": true
+      },
+      "postgres_ddl": {
+        "three_repeats_identical_per_side": true,
+        "baseline_candidate_data_spec_bytes_rows_identical": true
+      },
+      "relational-1000": {
+        "three_repeats_identical_per_side": true,
+        "baseline_candidate_data_spec_bytes_rows_identical": true
+      },
+      "relational-10000": {
+        "three_repeats_identical_per_side": true,
+        "baseline_candidate_data_spec_bytes_rows_identical": true
+      }
+    }
+  },
+  "paired_summary": {
+    "completed": true,
+    "source_unchanged": {
+      "baseline": true,
+      "candidate": true
+    },
+    "harness_unchanged": true,
+    "raw_sha256": "ec2655be93b732d2df1d3242ad7ee0614f0e3c2c87afa654fa895dea1ebfe269",
+    "cases": [
+      {
+        "case": "banking",
+        "baseline_seconds": 0.04334766599640716,
+        "candidate_seconds": 0.04318675000104122,
+        "delta_pct": -0.3712218216761154,
+        "ranges_seconds": {
+          "baseline": [
+            0.04065983399777906,
+            0.04361550000612624
+          ],
+          "candidate": [
+            0.042231333995005116,
+            0.044993374998739455
+          ]
+        },
+        "rss_median_bytes": {
+          "baseline": 131416064,
+          "candidate": 131432448
+        },
+        "scratch_max_bytes": {
+          "baseline": 12861,
+          "candidate": 12867
+        },
+        "data_bytes": {
+          "baseline": 909,
+          "candidate": 909
+        },
+        "identity": {
+          "three_repeats_identical_per_side": true,
+          "baseline_candidate_data_spec_bytes_rows_identical": true
+        }
+      },
+      {
+        "case": "ecommerce",
+        "baseline_seconds": 0.9325238750025164,
+        "candidate_seconds": 0.9414431670011254,
+        "delta_pct": 0.956467950869877,
+        "ranges_seconds": {
+          "baseline": [
+            0.9284820829998353,
+            0.9430175829984364
+          ],
+          "candidate": [
+            0.9233454580025864,
+            0.9694244580023224
+          ]
+        },
+        "rss_median_bytes": {
+          "baseline": 133414912,
+          "candidate": 135479296
+        },
+        "scratch_max_bytes": {
+          "baseline": 249499,
+          "candidate": 249505
+        },
+        "data_bytes": {
+          "baseline": 232914,
+          "candidate": 232914
+        },
+        "identity": {
+          "three_repeats_identical_per_side": true,
+          "baseline_candidate_data_spec_bytes_rows_identical": true
+        }
+      },
+      {
+        "case": "independent-100000",
+        "baseline_seconds": 5.398561209003674,
+        "candidate_seconds": 5.567963375004183,
+        "delta_pct": 3.137913222470856,
+        "ranges_seconds": {
+          "baseline": [
+            5.398185250000097,
+            5.4510632080055075
+          ],
+          "candidate": [
+            5.542696916003479,
+            5.574677416996565
+          ]
+        },
+        "rss_median_bytes": {
+          "baseline": 754089984,
+          "candidate": 747274240
+        },
+        "scratch_max_bytes": {
+          "baseline": 28186458,
+          "candidate": 28186461
+        },
+        "data_bytes": {
+          "baseline": 28175783,
+          "candidate": 28175783
+        },
+        "identity": {
+          "three_repeats_identical_per_side": true,
+          "baseline_candidate_data_spec_bytes_rows_identical": true
+        }
+      },
+      {
+        "case": "independent-1000000",
+        "baseline_seconds": 47.455954167002346,
+        "candidate_seconds": 48.38137145800283,
+        "delta_pct": 1.9500551769412233,
+        "ranges_seconds": {
+          "baseline": [
+            47.30673395800113,
+            49.66971870899579
+          ],
+          "candidate": [
+            48.17934704099753,
+            49.45324766699923
+          ]
+        },
+        "rss_median_bytes": {
+          "baseline": 838991872,
+          "candidate": 837812224
+        },
+        "scratch_max_bytes": {
+          "baseline": 281773731,
+          "candidate": 281773734
+        },
+        "data_bytes": {
+          "baseline": 281763054,
+          "candidate": 281763054
+        },
+        "identity": {
+          "three_repeats_identical_per_side": true,
+          "baseline_candidate_data_spec_bytes_rows_identical": true
+        }
+      },
+      {
+        "case": "json_schema",
+        "baseline_seconds": 0.0775646250040154,
+        "candidate_seconds": 0.07952383300289512,
+        "delta_pct": 2.525904042955518,
+        "ranges_seconds": {
+          "baseline": [
+            0.07709008299570996,
+            0.08103604100324446
+          ],
+          "candidate": [
+            0.0783010830054991,
+            0.07956504199682968
+          ]
+        },
+        "rss_median_bytes": {
+          "baseline": 135266304,
+          "candidate": 135036928
+        },
+        "scratch_max_bytes": {
+          "baseline": 20847,
+          "candidate": 20853
+        },
+        "data_bytes": {
+          "baseline": 13450,
+          "candidate": 13450
+        },
+        "identity": {
+          "three_repeats_identical_per_side": true,
+          "baseline_candidate_data_spec_bytes_rows_identical": true
+        }
+      },
+      {
+        "case": "parquet",
+        "baseline_seconds": 0.17762062499969034,
+        "candidate_seconds": 0.17766154099808773,
+        "delta_pct": 0.023035612219834967,
+        "ranges_seconds": {
+          "baseline": [
+            0.17427804200269748,
+            2.5543489580013556
+          ],
+          "candidate": [
+            0.1758205000005546,
+            2.525119291996816
+          ]
+        },
+        "rss_median_bytes": {
+          "baseline": 167673856,
+          "candidate": 167378944
+        },
+        "scratch_max_bytes": {
+          "baseline": 151354,
+          "candidate": 151360
+        },
+        "data_bytes": {
+          "baseline": 140689,
+          "candidate": 140689
+        },
+        "identity": {
+          "three_repeats_identical_per_side": true,
+          "baseline_candidate_data_spec_bytes_rows_identical": true
+        }
+      },
+      {
+        "case": "parquet_scalar",
+        "baseline_seconds": 0.07058912500360748,
+        "candidate_seconds": 0.06939579200115986,
+        "delta_pct": -1.6905337789448915,
+        "ranges_seconds": {
+          "baseline": [
+            0.06944912499602651,
+            0.07079725000221515
+          ],
+          "candidate": [
+            0.0691211250014021,
+            0.06969674999709241
+          ]
+        },
+        "rss_median_bytes": {
+          "baseline": 163315712,
+          "candidate": 162152448
+        },
+        "scratch_max_bytes": {
+          "baseline": 0,
+          "candidate": 0
+        },
+        "data_bytes": {
+          "baseline": 682512,
+          "candidate": 682512
+        },
+        "identity": {
+          "three_repeats_identical_per_side": true,
+          "baseline_candidate_data_spec_bytes_rows_identical": true
+        }
+      },
+      {
+        "case": "postgres_ddl",
+        "baseline_seconds": 0.26933608299441403,
+        "candidate_seconds": 0.27108112499990966,
+        "delta_pct": 0.6479050211522619,
+        "ranges_seconds": {
+          "baseline": [
+            0.2659609999973327,
+            0.27038241700211074
+          ],
+          "candidate": [
+            0.2666860409954097,
+            0.2725593330033007
+          ]
+        },
+        "rss_median_bytes": {
+          "baseline": 130547712,
+          "candidate": 130940928
+        },
+        "scratch_max_bytes": {
+          "baseline": 123089,
+          "candidate": 123095
+        },
+        "data_bytes": {
+          "baseline": 110013,
+          "candidate": 110013
+        },
+        "identity": {
+          "three_repeats_identical_per_side": true,
+          "baseline_candidate_data_spec_bytes_rows_identical": true
+        }
+      },
+      {
+        "case": "relational-1000",
+        "baseline_seconds": 0.5633316669991473,
+        "candidate_seconds": 0.5670234999997774,
+        "delta_pct": 0.6553569090650413,
+        "ranges_seconds": {
+          "baseline": [
+            0.5619284580025123,
+            0.5772624169985647
+          ],
+          "candidate": [
+            0.5524153330043191,
+            0.5726008749988978
+          ]
+        },
+        "rss_median_bytes": {
+          "baseline": 133775360,
+          "candidate": 135233536
+        },
+        "scratch_max_bytes": {
+          "baseline": 234853,
+          "candidate": 234859
+        },
+        "data_bytes": {
+          "baseline": 217346,
+          "candidate": 217346
+        },
+        "identity": {
+          "three_repeats_identical_per_side": true,
+          "baseline_candidate_data_spec_bytes_rows_identical": true
+        }
+      },
+      {
+        "case": "relational-10000",
+        "baseline_seconds": 5.219102416995156,
+        "candidate_seconds": 5.24343087500165,
+        "delta_pct": 0.4661425674896247,
+        "ranges_seconds": {
+          "baseline": [
+            5.1918246670029475,
+            5.220068666996667
+          ],
+          "candidate": [
+            5.203243042000395,
+            5.58232754200435
+          ]
+        },
+        "rss_median_bytes": {
+          "baseline": 152846336,
+          "candidate": 153780224
+        },
+        "scratch_max_bytes": {
+          "baseline": 2190630,
+          "candidate": 2190636
+        },
+        "data_bytes": {
+          "baseline": 2173086,
+          "candidate": 2173086
+        },
+        "identity": {
+          "three_repeats_identical_per_side": true,
+          "baseline_candidate_data_spec_bytes_rows_identical": true
+        }
+      }
+    ]
+  },
+  "qualified_refactored_distributions": {
+    "source_sha": "59395633695cbcc6448436c868354553ffc97c91",
+    "receipt_path": "/private/tmp/apa-190-rc1-refactored-qualified-build-retry.json",
+    "receipt_sha256": "7a94e58430d1beeb8fc180bc0e7362dddf20cb12f06829ee1972918a18b5f987",
+    "source_date_epoch": "1798531745",
+    "artifacts": [
+      {
+        "path": "/private/tmp/apa-190-rc1-distributions-refactored-qualified/agent_paranoid_android-1.8.2-py3-none-any.whl",
+        "bytes": 497920,
+        "sha256": "411ea493229501bf775c0996cd7bb4b4f280c6180e6bf4f7e4f53b992828346c"
+      },
+      {
+        "path": "/private/tmp/apa-190-rc1-distributions-refactored-qualified/agent_paranoid_android-1.8.2.tar.gz",
+        "bytes": 3940674,
+        "sha256": "310facff2d3fd484089142de581445c40f9816cfe45129351a0a5d3675bc4140"
+      }
+    ],
+    "scope": "Local checkpoint comparison only; not the published stable1.8.2 upgrade input. Earlier c768 build and first cache-permission failure remain separate historical attempts."
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "source_commit": "bcdafacf47f0047363889b9623c24db0e1e55e9f",
+  "archive_date": "2026-12-11",
+  "timezone": "Europe/Samara",
+  "files": [
+    {
+      "previous_path": "openspec/changes/fictional-banking-scenario/proposal.md",
+      "archive_path": "openspec/changes/archive/2026-12-11-fictional-banking-scenario/proposal.md",
+      "sha256": "308fac52630c4cfd8c67ed6860526e93c13fffc24e789224b48ec6ef06ec93b3"
+    },
+    {
+      "previous_path": "openspec/changes/fictional-banking-scenario/specs/public-documentation/spec.md",
+      "archive_path": "openspec/changes/archive/2026-12-11-fictional-banking-scenario/specs/public-documentation/spec.md",
+      "sha256": "8506b2482117a8cb867cadb02f258957a86c605967ccaf08ef2cdb3e635076f4"
+    },
+    {
+      "previous_path": "openspec/changes/fictional-banking-scenario/tasks.md",
+      "archive_path": "openspec/changes/archive/2026-12-11-fictional-banking-scenario/tasks.md",
+      "sha256": "bebba6e1fea960d4446b88fa056683380f8830e95964cd12b522aa50fc78b4eb"
+    }
+  ]
+}

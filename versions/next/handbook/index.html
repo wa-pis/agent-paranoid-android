@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc1/handbook/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc2/handbook/" />
       <link rel="shortcut icon" href="../img/favicon.ico" />
     <title>User Handbook / Руководство пользователя - Agent Paranoid Android</title>
     <link rel="stylesheet" href="../css/theme.css" />
@@ -17,7 +17,7 @@
         // Current page data
         var mkdocs_page_name = "User Handbook / \u0420\u0443\u043a\u043e\u0432\u043e\u0434\u0441\u0442\u0432\u043e \u043f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u0442\u0435\u043b\u044f";
         var mkdocs_page_input_path = "handbook.md";
-        var mkdocs_page_url = "/agent-paranoid-android/versions/1.9.0rc1/handbook/";
+        var mkdocs_page_url = "/agent-paranoid-android/versions/1.9.0rc2/handbook/";
       </script>
     
     <!--[if lt IE 9]>
@@ -149,6 +149,10 @@
   
   <li class="toctree-l1"><a class="reference internal" href="../roadmap/">Roadmap</a></li>
   
+  <li class="toctree-l1"><a class="reference internal" href="../1.9.0rc2-release-status/">1.9.0rc2 Status</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../release-notes-1.9.0rc2/">1.9.0rc2 Release Notes</a></li>
+  
   <li class="toctree-l1"><a class="reference internal" href="../1.9.0rc1-release-status/">1.9.0rc1 Status</a></li>
   
   <li class="toctree-l1"><a class="reference internal" href="../release-notes-1.9.0rc1/">1.9.0rc1 Release Notes</a></li>
@@ -211,9 +215,9 @@
 <div lang="en">
 
 <aside class="documentation-identity" aria-label="Documentation version">
-  <strong>Release candidate / not stable</strong> · Package 1.9.0rc1
-  <br>Package source 21e4b9c80f3ee7c5a439bc27222326569c457879
-  <br>Documentation f99231876089c4b24c5e58fefb0546b99d16731e
+  <strong>Release candidate / not stable</strong> · Package 1.9.0rc2
+  <br>Package source 7cc406b3481a0d0dc915b5b1aecd23410db7321d
+  <br>Documentation 7cc406b3481a0d0dc915b5b1aecd23410db7321d
   <br><a href="../../../versions/stable/">Stable version selector</a> · <a href="../downloads/">Downloads</a>
 </aside>
 
@@ -238,7 +242,7 @@
 <ul><li><a href="#operations-troubleshooting">Troubleshooting</a></li><li><a href="#known-issues">Known Issues</a></li></ul>
 
 <h2><a href="#section-6">Documentation</a></h2>
-<ul><li><a href="#1.9.0rc1-release-status">1.9.0rc1 Status</a></li><li><a href="#release-notes-1.9.0rc1">1.9.0rc1 Release Notes</a></li></ul>
+<ul><li><a href="#1.9.0rc2-release-status">1.9.0rc2 Status</a></li><li><a href="#release-notes-1.9.0rc2">1.9.0rc2 Release Notes</a></li><li><a href="#1.9.0rc1-release-status">1.9.0rc1 Status</a></li><li><a href="#release-notes-1.9.0rc1">1.9.0rc1 Release Notes</a></li></ul>
 
 <h2><a href="#section-7">Русский</a></h2>
 <ul><li><a href="#section-7-1">Начало</a></li><li><a href="#section-7-2">Инструкции</a></li><li><a href="#section-7-3">Интеграции</a></li><li><a href="#section-7-4">Справочник</a></li><li><a href="#section-7-5">Помощь</a></li><li><a href="#section-7-6">Документация</a></li></ul>
@@ -253,6 +257,11 @@ without copying source rows. Start with a file, safe database metadata, or an
 explicit specification, then review the plan before generating fresh values.</p>
 <p><a id="index-project-status"></a></p>
 <p>Stable <code>1.8.2</code> is the recommended release.</p>
+<p>Candidate <code>1.9.0rc2</code> is being prepared locally. Its
+<a href="#1.9.0rc2-release-status">status</a>, <a href="#release-notes-1.9.0rc2">release notes</a>
+and <a href="../release-evidence-1.9.0rc2/">acceptance checklist</a> record the bounded
+refactoring/test scope, including #845, and pending final-main source and artifact
+qualification.</p>
 <p>Candidate <code>1.9.0rc1</code> is published; public artifacts are verified. See its
 <a href="#1.9.0rc1-release-status">status</a> and <a href="#release-notes-1.9.0rc1">release notes</a>.
 The <a href="../release-evidence-1.9.0rc1/">release evidence</a> records exact-source
@@ -344,9 +353,12 @@ metadata, never raw PII, secrets or source rows. See the
 <a href="../history/">History And Maintenance</a>.</p></section><section class="print-page" id="getting-started-installation" heading-number="1.2"><h1 aria-level="2" id="getting-started-installation-installation">Installation<a class="headerlink" href="#getting-started-installation-installation" title="Permanent link">&para;</a></h1>
 <p>English · <a href="#ru-getting-started-installation">Русский</a></p>
 <p>Stable <code>1.8.2</code> is the recommended default.</p>
-<p>Candidate <code>1.9.0rc1</code> is unpublished local preparation. Its
-<a href="#1.9.0rc1-release-status">status</a> tracks pending source and artifact
-acceptance. The installation commands below continue to use stable <code>1.8.2</code>.</p>
+<p>Candidate <code>1.9.0rc2</code> is unpublished local preparation. Its
+<a href="#1.9.0rc2-release-status">status</a> tracks pending exact-source, Ubuntu and
+installed-artifact acceptance. RC2 installation commands await publication.
+Candidate <code>1.9.0rc1</code> is published with verified public artifacts; see its
+<a href="#1.9.0rc1-release-status">status</a>. The default installation commands below
+continue to use stable <code>1.8.2</code>.</p>
 <p>The stable package is published and its public artifacts are verified.
 See <a href="../1.8.2-release-status/">1.8.2 release status</a> for exact identities. The
 <a href="../release-evidence-1.8.2/#first-accepted-documentation-checkpoint-c1">first accepted documentation checkpoint, C1 (<code>e6269d2</code>)</a>
@@ -3394,7 +3406,107 @@ required. Existing automated and historical RC results do not establish its
 completion or private-data suitability. Provider adapters remain experimental;
 resource and artifact durability limits remain in their respective guides.</p>
 <p>Resolved findings and their original risk dispositions are retained in
-<a href="../security-history/">Historical Security Findings</a>.</p></section></section><section class='print-page md-section' id='section-6' heading-number='6'><h1>Documentation<a class='headerlink' href='#section-6' title='Permanent link'></a></h1><section class="print-page" id="1.9.0rc1-release-status" heading-number="6.1"><h1 aria-level="2" id="1.9.0rc1-release-status-190rc1-release-status">1.9.0rc1 release status<a class="headerlink" href="#1.9.0rc1-release-status-190rc1-release-status" title="Permanent link">&para;</a></h1>
+<a href="../security-history/">Historical Security Findings</a>.</p></section></section><section class='print-page md-section' id='section-6' heading-number='6'><h1>Documentation<a class='headerlink' href='#section-6' title='Permanent link'></a></h1><section class="print-page" id="1.9.0rc2-release-status" heading-number="6.1"><h1 aria-level="2" id="1.9.0rc2-release-status-190rc2-release-status">1.9.0rc2 release status<a class="headerlink" href="#1.9.0rc2-release-status-190rc2-release-status" title="Permanent link">&para;</a></h1>
+<p><strong>Unpublished candidate preparation.</strong>
+Stable <a href="../1.8.2-release-status/">1.8.2 remains recommended</a>. RC2 has no accepted
+final source identity or published artifacts. The
+<a href="../release-evidence-1.9.0rc2/">acceptance checklist</a> records the pending work;
+the <a href="#release-notes-1.9.0rc2">release notes</a> describe the fixed scope.</p>
+<h2 aria-level="3" id="1.9.0rc2-release-status-preparation-scope">Preparation scope<a class="headerlink" href="#1.9.0rc2-release-status-preparation-scope" title="Permanent link">&para;</a></h2>
+<p>The published comparison baseline is <code>v1.9.0rc1</code>, source
+<code>21e4b9c80f3ee7c5a439bc27222326569c457879</code>. The integrated preparation includes
+main <code>f99231876089c4b24c5e58fefb0546b99d16731e</code> through
+<a href="https://github.com/wa-pis/agent-paranoid-android/pull/845">PR #845</a>, including
+the internal refactoring developed in PRs #838, #839 and #840. Its scope is
+shared SQL configuration and aggregate normalization, detached value-free error
+boundaries, per-entity capacity forecasts and relational capacity preflight.
+It also includes the documentation-workflow classification regression guard.
+See the <a href="../development/deep-refactor-original-targets/">refactoring ledger</a> for
+the bounded increments and remaining program goals.</p>
+<p><a href="https://github.com/wa-pis/agent-paranoid-android/pull/844">PR #844</a> contributes
+these three test changes:</p>
+<ul>
+<li>A fictional publication-documentation overlay restores current wording after
+  historical activation patches without editing those archived patches.</li>
+<li>Activation-patch composition includes that overlay and checks restoration of
+  the current contract.</li>
+<li>The controlling-TTY approval regression allows quiet process startup within
+  the existing shared 15-second deadline and covers a 1.1-second startup delay.
+  The existing approval, privacy and receipt assertions remain intact.</li>
+</ul>
+<p>Runtime and test changes require a fresh RC under the stable-promotion rules.
+They are not a version/documentation-only promotion of RC1. The final candidate
+merge commit and tree will be recorded by the exact-source acceptance receipts
+after preparation.</p>
+<h2 aria-level="3" id="1.9.0rc2-release-status-acceptance-still-required">Acceptance still required<a class="headerlink" href="#1.9.0rc2-release-status-acceptance-still-required" title="Permanent link">&para;</a></h2>
+<p>Independent review of the complete frozen RC2 source, full release and strict
+documentation gates, exact-source workflow checks, Ubuntu no-publish builds and
+hashes, and actual isolated wheel/sdist acceptance remain pending. Include
+optional installation profiles, real MCP client profiles and upgrades from
+stable 1.8.2 in installed-artifact acceptance; retain failed attempts with their
+actual source and environment identities.</p>
+<p>The <a href="../release-evidence-1.9.0rc1/">published RC1 evidence</a> retains its own source,
+artifacts and successful results. Earlier RC2 qualification at feature head
+<code>b80c9a6c764e519943bdd6809d1364b4b505c12e</code> excluded #845 and remains historical.
+Neither qualifies the integrated candidate or its final main merge. Record new
+receipts externally after freezing the final source so evidence collection does
+not change the source being tested.</p>
+<p>No RC2 publication is authorized by this preparation. Tag/signing, GitHub
+Release, PyPI, GHCR and documentation publication require a separate release
+decision after acceptance. Stable pins, catalog and default remain 1.8.2.</p>
+<h2 aria-level="3" id="1.9.0rc2-release-status-compatibility-and-retained-limits">Compatibility and retained limits<a class="headerlink" href="#1.9.0rc2-release-status-compatibility-and-retained-limits" title="Permanent link">&para;</a></h2>
+<p>RC2 adds no runtime migration beyond the
+<a href="#release-notes-1.9.0rc1-migration-from-182">RC1 migration guidance</a>.
+Python 3.11 remains the minimum; dependency ranges, extras and locked versions
+are retained. Human security audit, participant ETL pilot, authenticated Trino
+provenance, competitor comparison and larger relational capacity remain open.
+Technical AI review is not human audit or dataset consent. Candidate acceptance
+does not authorize real data access, preservation approval or new transformation
+activation.</p></section><section class="print-page" id="release-notes-1.9.0rc2" heading-number="6.2"><h1 aria-level="2" id="release-notes-1.9.0rc2-190rc2-release-notes">1.9.0rc2 release notes<a class="headerlink" href="#release-notes-1.9.0rc2-190rc2-release-notes" title="Permanent link">&para;</a></h1>
+<p><strong>Unpublished candidate preparation.</strong> Stable 1.8.2 remains recommended.
+See <a href="#1.9.0rc2-release-status">candidate status</a> and the
+<a href="../release-evidence-1.9.0rc2/">acceptance checklist</a> for pending qualification.</p>
+<h2 aria-level="3" id="release-notes-1.9.0rc2-why-rc2-is-required">Why RC2 is required<a class="headerlink" href="#release-notes-1.9.0rc2-why-rc2-is-required" title="Permanent link">&para;</a></h2>
+<p>RC2 builds on published <code>v1.9.0rc1</code> at
+<code>21e4b9c80f3ee7c5a439bc27222326569c457879</code> and includes the internal refactoring
+integrated in <a href="https://github.com/wa-pis/agent-paranoid-android/pull/845">PR #845</a>,
+main <code>f99231876089c4b24c5e58fefb0546b99d16731e</code>. This includes the work developed
+in PRs #838, #839 and #840. Three test-only repairs in
+<a href="https://github.com/wa-pis/agent-paranoid-android/pull/844">PR #844</a> restore
+historical activation-patch composition after publication wording changed and
+cover quiet controlling-TTY process startup within the existing deadline.
+Runtime and test changes are outside the version/documentation-only stable-promotion
+exception, so this composition requires a new candidate and full acceptance.</p>
+<p>The bounded refactoring shares SQL configuration parsing and aggregate
+normalization, consolidates detached value-free error boundaries and gives
+per-entity capacity forecasts and relational capacity preflight explicit owners.
+Its implementation and measurements are recorded in the
+<a href="../development/deep-refactor-original-targets/">refactoring ledger</a>, rather than
+treated as new user features or completion of the broader program.</p>
+<p>The #844 publication-documentation overlay, its test composition and the
+TTY-startup regression retain the 15-second shared deadline and existing safety
+assertions. The preparation also includes #845's documentation-workflow
+classification guard and release-version/docs metadata. Public APIs, artifact
+contracts, dependency ranges and transformation activation are retained.</p>
+<h2 aria-level="3" id="release-notes-1.9.0rc2-compatibility-and-migration">Compatibility and migration<a class="headerlink" href="#release-notes-1.9.0rc2-compatibility-and-migration" title="Permanent link">&para;</a></h2>
+<p>The <a href="#release-notes-1.9.0rc1">RC1 release notes</a> retain the user-facing changes
+since stable 1.8.2, including bounded DDL/JSON Schema import, identifier forecasts
+and exact-money example corrections. Follow the same
+<a href="#release-notes-1.9.0rc1-migration-from-182">migration guidance</a>; RC2 adds no
+runtime migration step. Python 3.11 remains the minimum, and dependency ranges,
+extras and locked versions are unchanged.</p>
+<p>Exact-source review, full gates, Ubuntu no-publish artifacts and actual
+installed-artifact acceptance remain pending for the integrated RC2 main merge.
+RC1 results and earlier RC2 feature-head qualification at
+<code>b80c9a6c764e519943bdd6809d1364b4b505c12e</code> keep their original identities and
+do not qualify this changed composition. No RC2 installation command or
+publication is authorized by this preparation; normal installation remains
+pinned to stable 1.8.2.</p>
+<p>Human security audit, participant ETL pilot, authenticated Trino provenance,
+competitor comparison and larger relational capacity remain open. Source-free
+generation, bounded read-only database access and existing local transformation
+approval rules remain in force. Release acceptance does not approve a dataset
+or activate a new transformation extension.</p></section><section class="print-page" id="1.9.0rc1-release-status" heading-number="6.3"><h1 aria-level="2" id="1.9.0rc1-release-status-190rc1-release-status">1.9.0rc1 release status<a class="headerlink" href="#1.9.0rc1-release-status-190rc1-release-status" title="Permanent link">&para;</a></h1>
 <p>English · <a href="#ru-1.9.0rc1-release-status">Русский</a></p>
 <p><strong>Published candidate; public artifacts verified.</strong>
 Stable <a href="../1.8.2-release-status/">1.8.2 remains recommended</a>. The owner authorized
@@ -3444,7 +3556,7 @@ calibration caches; regenerate the exact-money example output. See
 competitor comparison and larger relational capacity remain open. The reviews
 are technical AI reviews, not human audit or dataset consent. No enterprise
 readiness, statistical anonymity, real-source acceptance, new transformation
-activation or local preservation approval is granted by this publication.</p></section><section class="print-page" id="release-notes-1.9.0rc1" heading-number="6.2"><h1 aria-level="2" id="release-notes-1.9.0rc1-190rc1-release-notes">1.9.0rc1 release notes<a class="headerlink" href="#release-notes-1.9.0rc1-190rc1-release-notes" title="Permanent link">&para;</a></h1>
+activation or local preservation approval is granted by this publication.</p></section><section class="print-page" id="release-notes-1.9.0rc1" heading-number="6.4"><h1 aria-level="2" id="release-notes-1.9.0rc1-190rc1-release-notes">1.9.0rc1 release notes<a class="headerlink" href="#release-notes-1.9.0rc1-190rc1-release-notes" title="Permanent link">&para;</a></h1>
 <p>English · <a href="#ru-release-notes-1.9.0rc1">Русский</a></p>
 <p><strong>Published candidate; public artifacts verified.</strong> Stable 1.8.2 remains
 recommended. These notes classify the candidate changes since stable <code>v1.8.2</code>.
@@ -3565,6 +3677,12 @@ transformation extension.</p></section></section><section class='print-page md-s
 <p><a href="#index">English</a> · Русский</p>
 <p>Agent Paranoid Android создаёт воспроизводимые синтетические тестовые данные по структуре CSV, безопасному профилю или проверенному <code>DatasetSpec</code>. Он нужен, когда важны схема, связи и бизнес-правила, а исходные строки нельзя передавать разработчикам.</p>
 <p>Рекомендуемая стабильная версия — <strong>1.8.2</strong>. См. <a href="../1.8.2-release-status/">статус выпуска</a>.</p>
+<p>Кандидат <code>1.9.0rc2</code> готовится локально и не опубликован. Его
+<a href="#1.9.0rc2-release-status">статус — English</a>,
+<a href="#release-notes-1.9.0rc2">изменения — English</a> и
+<a href="../release-evidence-1.9.0rc2/">чеклист приёмки — English</a> описывают
+ограниченный рефакторинг и исправления тестов, включая #845, и ожидающую
+приёмку точного итогового SHA main и его артефактов.</p>
 <p>Кандидат <code>1.9.0rc1</code> опубликован; публичные артефакты проверены. См.
 <a href="#ru-1.9.0rc1-release-status">статус</a> и <a href="#ru-release-notes-1.9.0rc1">изменения</a>.
 <a href="../ru/release-evidence-1.9.0rc1/">Свидетельства выпуска</a> отделяют квалификацию
@@ -3629,9 +3747,12 @@ transformation extension.</p></section></section><section class='print-page md-s
 собственных проверок.</p>
 <p><a href="#getting-started-installation">English</a> · Русский</p>
 <p>Рекомендуемая стабильная версия — <strong>1.8.2</strong>. Нужны Python 3.11+, место для результата и отдельная рабочая папка. CI поддерживает CPython 3.11–3.15.</p>
-<p>Кандидат <code>1.9.0rc1</code> готовится локально и не опубликован.
-<a href="#ru-1.9.0rc1-release-status">Его статус</a> отмечает незавершённую приёмку
-исходников и артефактов. Команды ниже продолжают использовать стабильную <code>1.8.2</code>.</p>
+<p>Кандидат <code>1.9.0rc2</code> готовится локально и не опубликован.
+<a href="#1.9.0rc2-release-status">Его статус — English</a> отмечает ожидающую
+приёмку точных исходников, Ubuntu-сборки и установленных артефактов. Команды
+установки RC2 появятся после публикации. Кандидат <code>1.9.0rc1</code> опубликован;
+публичные артефакты проверены. См. <a href="#ru-1.9.0rc1-release-status">его статус</a>.
+Основные команды ниже продолжают использовать стабильную <code>1.8.2</code>.</p>
 <p>Перед установкой проверьте <a href="../1.8.2-release-status/">статус выпуска</a>.
 Команды ниже используют опубликованную 1.8.2; для примеров с <code>examples/</code> нужен checkout той же версии.</p>
 <p>Для <code>generate --stream-csv [--workers 1..4]</code> достаточно base. Дополнение
@@ -5676,22 +5797,38 @@ read-only, allowlisted и ограниченным; сводки provider/transp
 .print-site-enumerate-headings [id="known-issues"] h4 { counter-reset: counter-5-2-h5; counter-increment: counter-5-2-h4 }
 .print-site-enumerate-headings [id="known-issues"] h5:before { content: '5.2.' counter(counter-5-2-h2) '.' counter(counter-5-2-h3) '.' counter(counter-5-2-h4) '.' counter(counter-5-2-h5) ' ' }
 .print-site-enumerate-headings [id="known-issues"] h5 { counter-increment: counter-5-2-h5 }
-.print-site-enumerate-headings [id="1.9.0rc1-release-status"] h2:before { content: '6.1.' counter(counter-6-1-h2) ' ' }
-.print-site-enumerate-headings [id="1.9.0rc1-release-status"] h2 { counter-reset: counter-6-1-h3 counter-6-1-h4 counter-6-1-h5; counter-increment: counter-6-1-h2 }
-.print-site-enumerate-headings [id="1.9.0rc1-release-status"] h3:before { content: '6.1.' counter(counter-6-1-h2) '.' counter(counter-6-1-h3) ' ' }
-.print-site-enumerate-headings [id="1.9.0rc1-release-status"] h3 { counter-reset: counter-6-1-h4 counter-6-1-h5; counter-increment: counter-6-1-h3 }
-.print-site-enumerate-headings [id="1.9.0rc1-release-status"] h4:before { content: '6.1.' counter(counter-6-1-h2) '.' counter(counter-6-1-h3) '.' counter(counter-6-1-h4) ' ' }
-.print-site-enumerate-headings [id="1.9.0rc1-release-status"] h4 { counter-reset: counter-6-1-h5; counter-increment: counter-6-1-h4 }
-.print-site-enumerate-headings [id="1.9.0rc1-release-status"] h5:before { content: '6.1.' counter(counter-6-1-h2) '.' counter(counter-6-1-h3) '.' counter(counter-6-1-h4) '.' counter(counter-6-1-h5) ' ' }
-.print-site-enumerate-headings [id="1.9.0rc1-release-status"] h5 { counter-increment: counter-6-1-h5 }
-.print-site-enumerate-headings [id="release-notes-1.9.0rc1"] h2:before { content: '6.2.' counter(counter-6-2-h2) ' ' }
-.print-site-enumerate-headings [id="release-notes-1.9.0rc1"] h2 { counter-reset: counter-6-2-h3 counter-6-2-h4 counter-6-2-h5; counter-increment: counter-6-2-h2 }
-.print-site-enumerate-headings [id="release-notes-1.9.0rc1"] h3:before { content: '6.2.' counter(counter-6-2-h2) '.' counter(counter-6-2-h3) ' ' }
-.print-site-enumerate-headings [id="release-notes-1.9.0rc1"] h3 { counter-reset: counter-6-2-h4 counter-6-2-h5; counter-increment: counter-6-2-h3 }
-.print-site-enumerate-headings [id="release-notes-1.9.0rc1"] h4:before { content: '6.2.' counter(counter-6-2-h2) '.' counter(counter-6-2-h3) '.' counter(counter-6-2-h4) ' ' }
-.print-site-enumerate-headings [id="release-notes-1.9.0rc1"] h4 { counter-reset: counter-6-2-h5; counter-increment: counter-6-2-h4 }
-.print-site-enumerate-headings [id="release-notes-1.9.0rc1"] h5:before { content: '6.2.' counter(counter-6-2-h2) '.' counter(counter-6-2-h3) '.' counter(counter-6-2-h4) '.' counter(counter-6-2-h5) ' ' }
-.print-site-enumerate-headings [id="release-notes-1.9.0rc1"] h5 { counter-increment: counter-6-2-h5 }
+.print-site-enumerate-headings [id="1.9.0rc2-release-status"] h2:before { content: '6.1.' counter(counter-6-1-h2) ' ' }
+.print-site-enumerate-headings [id="1.9.0rc2-release-status"] h2 { counter-reset: counter-6-1-h3 counter-6-1-h4 counter-6-1-h5; counter-increment: counter-6-1-h2 }
+.print-site-enumerate-headings [id="1.9.0rc2-release-status"] h3:before { content: '6.1.' counter(counter-6-1-h2) '.' counter(counter-6-1-h3) ' ' }
+.print-site-enumerate-headings [id="1.9.0rc2-release-status"] h3 { counter-reset: counter-6-1-h4 counter-6-1-h5; counter-increment: counter-6-1-h3 }
+.print-site-enumerate-headings [id="1.9.0rc2-release-status"] h4:before { content: '6.1.' counter(counter-6-1-h2) '.' counter(counter-6-1-h3) '.' counter(counter-6-1-h4) ' ' }
+.print-site-enumerate-headings [id="1.9.0rc2-release-status"] h4 { counter-reset: counter-6-1-h5; counter-increment: counter-6-1-h4 }
+.print-site-enumerate-headings [id="1.9.0rc2-release-status"] h5:before { content: '6.1.' counter(counter-6-1-h2) '.' counter(counter-6-1-h3) '.' counter(counter-6-1-h4) '.' counter(counter-6-1-h5) ' ' }
+.print-site-enumerate-headings [id="1.9.0rc2-release-status"] h5 { counter-increment: counter-6-1-h5 }
+.print-site-enumerate-headings [id="release-notes-1.9.0rc2"] h2:before { content: '6.2.' counter(counter-6-2-h2) ' ' }
+.print-site-enumerate-headings [id="release-notes-1.9.0rc2"] h2 { counter-reset: counter-6-2-h3 counter-6-2-h4 counter-6-2-h5; counter-increment: counter-6-2-h2 }
+.print-site-enumerate-headings [id="release-notes-1.9.0rc2"] h3:before { content: '6.2.' counter(counter-6-2-h2) '.' counter(counter-6-2-h3) ' ' }
+.print-site-enumerate-headings [id="release-notes-1.9.0rc2"] h3 { counter-reset: counter-6-2-h4 counter-6-2-h5; counter-increment: counter-6-2-h3 }
+.print-site-enumerate-headings [id="release-notes-1.9.0rc2"] h4:before { content: '6.2.' counter(counter-6-2-h2) '.' counter(counter-6-2-h3) '.' counter(counter-6-2-h4) ' ' }
+.print-site-enumerate-headings [id="release-notes-1.9.0rc2"] h4 { counter-reset: counter-6-2-h5; counter-increment: counter-6-2-h4 }
+.print-site-enumerate-headings [id="release-notes-1.9.0rc2"] h5:before { content: '6.2.' counter(counter-6-2-h2) '.' counter(counter-6-2-h3) '.' counter(counter-6-2-h4) '.' counter(counter-6-2-h5) ' ' }
+.print-site-enumerate-headings [id="release-notes-1.9.0rc2"] h5 { counter-increment: counter-6-2-h5 }
+.print-site-enumerate-headings [id="1.9.0rc1-release-status"] h2:before { content: '6.3.' counter(counter-6-3-h2) ' ' }
+.print-site-enumerate-headings [id="1.9.0rc1-release-status"] h2 { counter-reset: counter-6-3-h3 counter-6-3-h4 counter-6-3-h5; counter-increment: counter-6-3-h2 }
+.print-site-enumerate-headings [id="1.9.0rc1-release-status"] h3:before { content: '6.3.' counter(counter-6-3-h2) '.' counter(counter-6-3-h3) ' ' }
+.print-site-enumerate-headings [id="1.9.0rc1-release-status"] h3 { counter-reset: counter-6-3-h4 counter-6-3-h5; counter-increment: counter-6-3-h3 }
+.print-site-enumerate-headings [id="1.9.0rc1-release-status"] h4:before { content: '6.3.' counter(counter-6-3-h2) '.' counter(counter-6-3-h3) '.' counter(counter-6-3-h4) ' ' }
+.print-site-enumerate-headings [id="1.9.0rc1-release-status"] h4 { counter-reset: counter-6-3-h5; counter-increment: counter-6-3-h4 }
+.print-site-enumerate-headings [id="1.9.0rc1-release-status"] h5:before { content: '6.3.' counter(counter-6-3-h2) '.' counter(counter-6-3-h3) '.' counter(counter-6-3-h4) '.' counter(counter-6-3-h5) ' ' }
+.print-site-enumerate-headings [id="1.9.0rc1-release-status"] h5 { counter-increment: counter-6-3-h5 }
+.print-site-enumerate-headings [id="release-notes-1.9.0rc1"] h2:before { content: '6.4.' counter(counter-6-4-h2) ' ' }
+.print-site-enumerate-headings [id="release-notes-1.9.0rc1"] h2 { counter-reset: counter-6-4-h3 counter-6-4-h4 counter-6-4-h5; counter-increment: counter-6-4-h2 }
+.print-site-enumerate-headings [id="release-notes-1.9.0rc1"] h3:before { content: '6.4.' counter(counter-6-4-h2) '.' counter(counter-6-4-h3) ' ' }
+.print-site-enumerate-headings [id="release-notes-1.9.0rc1"] h3 { counter-reset: counter-6-4-h4 counter-6-4-h5; counter-increment: counter-6-4-h3 }
+.print-site-enumerate-headings [id="release-notes-1.9.0rc1"] h4:before { content: '6.4.' counter(counter-6-4-h2) '.' counter(counter-6-4-h3) '.' counter(counter-6-4-h4) ' ' }
+.print-site-enumerate-headings [id="release-notes-1.9.0rc1"] h4 { counter-reset: counter-6-4-h5; counter-increment: counter-6-4-h4 }
+.print-site-enumerate-headings [id="release-notes-1.9.0rc1"] h5:before { content: '6.4.' counter(counter-6-4-h2) '.' counter(counter-6-4-h3) '.' counter(counter-6-4-h4) '.' counter(counter-6-4-h5) ' ' }
+.print-site-enumerate-headings [id="release-notes-1.9.0rc1"] h5 { counter-increment: counter-6-4-h5 }
 .print-site-enumerate-headings [id="ru"] h2:before { content: '7.1.1.' counter(counter-7-1-1-h2) ' ' }
 .print-site-enumerate-headings [id="ru"] h2 { counter-reset: counter-7-1-1-h3 counter-7-1-1-h4; counter-increment: counter-7-1-1-h2 }
 .print-site-enumerate-headings [id="ru"] h3:before { content: '7.1.1.' counter(counter-7-1-1-h2) '.' counter(counter-7-1-1-h3) ' ' }

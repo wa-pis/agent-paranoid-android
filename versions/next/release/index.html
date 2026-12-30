@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc1/release/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc2/release/" />
       <link rel="shortcut icon" href="../img/favicon.ico" />
     <title>Release Process - Agent Paranoid Android</title>
     <link rel="stylesheet" href="../css/theme.css" />
@@ -17,7 +17,7 @@
         // Current page data
         var mkdocs_page_name = "Release Process";
         var mkdocs_page_input_path = "release.md";
-        var mkdocs_page_url = "/agent-paranoid-android/versions/1.9.0rc1/release/";
+        var mkdocs_page_url = "/agent-paranoid-android/versions/1.9.0rc2/release/";
       </script>
     
     <!--[if lt IE 9]>
@@ -149,6 +149,10 @@
   
   <li class="toctree-l1"><a class="reference internal" href="../roadmap/">Roadmap</a></li>
   
+  <li class="toctree-l1"><a class="reference internal" href="../1.9.0rc2-release-status/">1.9.0rc2 Status</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../release-notes-1.9.0rc2/">1.9.0rc2 Release Notes</a></li>
+  
   <li class="toctree-l1"><a class="reference internal" href="../1.9.0rc1-release-status/">1.9.0rc1 Status</a></li>
   
   <li class="toctree-l1"><a class="reference internal" href="../release-notes-1.9.0rc1/">1.9.0rc1 Release Notes</a></li>
@@ -212,9 +216,9 @@
 <div lang="en">
 
 <aside class="documentation-identity" aria-label="Documentation version">
-  <strong>Historical / maintainer material</strong> · Package 1.9.0rc1
-  <br>Package source 21e4b9c80f3ee7c5a439bc27222326569c457879
-  <br>Documentation f99231876089c4b24c5e58fefb0546b99d16731e
+  <strong>Historical / maintainer material</strong> · Package 1.9.0rc2
+  <br>Package source 7cc406b3481a0d0dc915b5b1aecd23410db7321d
+  <br>Documentation 7cc406b3481a0d0dc915b5b1aecd23410db7321d
   <br><a href="../../../versions/stable/">Stable version selector</a> · <a href="../downloads/">Downloads</a>
 </aside>
 
@@ -225,6 +229,31 @@
 <p>The <a href="../development/project-feedback-review/">project-feedback handoff</a> preserves
 the preparation context. <a href="../release-evidence-1.8.2rc2/">1.8.2rc2 acceptance</a>
 records the actual signed release, exact-source gates and public artifacts.</p>
+<h2 id="190rc2-unpublished-preparation">1.9.0rc2 Unpublished Preparation<a class="headerlink" href="#190rc2-unpublished-preparation" title="Permanent link">&para;</a></h2>
+<p>Candidate <a href="../1.9.0rc2-release-status/">1.9.0rc2</a> builds on published
+<code>v1.9.0rc1</code> at <code>21e4b9c80f3ee7c5a439bc27222326569c457879</code> and includes
+<a href="https://github.com/wa-pis/agent-paranoid-android/pull/845">PR #845</a>, main
+<code>f99231876089c4b24c5e58fefb0546b99d16731e</code>. Its bounded internal refactoring
+stack from PRs #838, #839 and #840 covers shared SQL configuration/aggregate
+normalization, detached value-free errors and capacity phase ownership; see the
+<a href="../development/deep-refactor-original-targets/">program ledger</a>.
+The three test-only changes from
+<a href="https://github.com/wa-pis/agent-paranoid-android/pull/844">PR #844</a>, the #845
+documentation-workflow classification guard and release-version/docs metadata
+are also included. Public execution and transformation activation are retained.</p>
+<p>Runtime and test changes fall outside the version/documentation-only stable-promotion
+exception, so this composition needs a new candidate and fresh full acceptance.
+The <a href="../release-notes-1.9.0rc2/">release notes</a> describe that scope;
+the <a href="../release-evidence-1.9.0rc2/">acceptance checklist</a> keeps final source
+review, full gates, Ubuntu no-publish distributions and actual installed-artifact
+acceptance pending until bound to the final RC2 main merge. RC1 checks and
+earlier RC2 feature-head qualification at
+<code>b80c9a6c764e519943bdd6809d1364b4b505c12e</code> retain their original identities and
+cannot qualify the integrated source.</p>
+<p>This preparation does not authorize a tag, release, package, image or
+documentation publication. Keep the stable catalog, pins and default on 1.8.2.
+Record completed exact-source evidence externally after the candidate freeze;
+collecting receipts must not change the qualified source bytes.</p>
 <h2 id="190rc1-published-candidate">1.9.0rc1 Published Candidate<a class="headerlink" href="#190rc1-published-candidate" title="Permanent link">&para;</a></h2>
 <p>The owner authorized signed acceptance and publication of candidate
 <a href="../1.9.0rc1-release-status/">1.9.0rc1</a> from exact source

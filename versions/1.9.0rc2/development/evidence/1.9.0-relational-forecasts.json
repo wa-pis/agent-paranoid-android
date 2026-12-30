@@ -1,0 +1,1410 @@
+{
+  "completed": true,
+  "started_at_utc": "2026-12-28T20:02:50.891149+00:00",
+  "environment": {
+    "python": "3.13.14 (main, Jun 11 2026, 03:58:32) [Clang 22.1.3 ]",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "dependencies": {
+      "agent-paranoid-android": "1.8.2rc1",
+      "Faker": "40.35.0",
+      "pydantic": "2.14.3",
+      "PyYAML": "6.0.3"
+    }
+  },
+  "settings": {
+    "scenario": "relational",
+    "rows": [
+      1000,
+      10000
+    ],
+    "repeats": 3,
+    "caps": {
+      "TEST_DATA_AGENT_MAX_GENERATION_COUNT": "10000",
+      "TEST_DATA_AGENT_MAX_OUTPUT_BYTES": "134217728",
+      "TEST_DATA_AGENT_MAX_GENERATION_SECONDS": "60"
+    },
+    "outer_seconds": 90,
+    "sample_seconds": 0.1,
+    "sampled_rss_stop_bytes": 4294967296,
+    "limitations": "sampled RSS/scratch can miss peaks; allocated bytes count file blocks, not directory or filesystem overhead; no duration/RSS/scratch forecast; independent workload has no profiling, FK or business rules"
+  },
+  "source_sha256": {
+    "src/test_data_agent/__init__.py": "deb98662ce66fd7468256b717cc2c4100ea551b3fdebc527c03bc237e07b4ad0",
+    "src/test_data_agent/_jdbc.py": "e4945e58df0c75bd0c637ff1edb1374ceaee0729ef08f46fa8c3170b1ca25afe",
+    "src/test_data_agent/adapters/__init__.py": "6ac59f866f3847b2f510dd4e56c84523ca8f5d192f5aa6dc73af2863a6059872",
+    "src/test_data_agent/adapters/_json_schema.py": "f85935d6b2cde8d67764e73c420d4f8bfebb8943728d2899f24a98c84b9e4917",
+    "src/test_data_agent/adapters/_json_schema_decode.py": "c2238840a60a74c3e183da8cd5f2145d60b705a5487f499fb199b67d46d0e025",
+    "src/test_data_agent/adapters/csv_file.py": "e967374a2061d4792708e4171b5808d7028c8a2eac2467ba55fcfecc15fca879",
+    "src/test_data_agent/adapters/csv_folder.py": "a5c8d6fa6c9e01468fe3931a782bafc03af5f4ae12ad8affb9e0024dde90d9f7",
+    "src/test_data_agent/adapters/json_profile.py": "c77da3360c734b262e13a7d4b93b49647ab1ff4a5bf2d2edc2cb24bcc905121f",
+    "src/test_data_agent/adapters/legacy_profile.py": "2fcde50e050ea9846304fa6059d46a360d1e3b11fcd2d54be60e81e2763be4d8",
+    "src/test_data_agent/adapters/parallel_generation.py": "6d3a039fb0c18bc6a876de1f9bd3a80ca721b41d22926384b494546f2651b003",
+    "src/test_data_agent/adapters/parquet_dataset.py": "284b9dcb30f6876a64ddc83acddb93444af902f4b3fc2f43581da83d65b9a006",
+    "src/test_data_agent/adapters/trino_profile.py": "b5e5f0b503c4107ade5574e273d03e1f5189487fb712033d08456d7215775f65",
+    "src/test_data_agent/advisor.py": "4756d9d8e528cb64270f7f2e44ee197456054c286d84256953cc49417526b990",
+    "src/test_data_agent/agent.py": "c339a4fff1bb1c25693b3c669605f7acf27ad9bebb7b94bb27236f7cc190a75b",
+    "src/test_data_agent/agent_advising.py": "3009b0e0b9f2f405540d4afd459da319ec3d403671be92db917b92d0be40cae9",
+    "src/test_data_agent/agent_approval.py": "f063eab0794db3ff12d4bbb074d1fa015c124987d16f5562347462fcd6e2ad51",
+    "src/test_data_agent/agent_contracts.py": "76a4e8b8d4558b9b87e90df80ce3a3cf21b7b1b6f737518d6804fbd9830320c7",
+    "src/test_data_agent/agent_planning.py": "d39f872b941aa1459ed36df13eb7ea846b570966394fa995cd2d29e91e0d2385",
+    "src/test_data_agent/agent_recovery.py": "75d476bbe70fec945bb644560869f361cf08bcd04d55b20ffe43ee351ed42d3b",
+    "src/test_data_agent/agent_review.py": "7b86f6feab2d45f2d23f4621f40ff682be4be8a7619d1d75ef44c6e53720189e",
+    "src/test_data_agent/agent_status.py": "a3f38c5a99e83a146ae275d546d83adecbdd6aaf60b726b25db5c90e87464c48",
+    "src/test_data_agent/audit.py": "b975c4b917bc3eb257bbfeb534e4045d24c8848229d64bbf4a3b0f63fbae05b1",
+    "src/test_data_agent/business_rules.py": "f10bfc489f9e475d632d80b6cbe70be0db0da4b4a2396367a7b8fbbf0654b488",
+    "src/test_data_agent/business_validator.py": "41ec47356ff968340b7fa5fcadef60e04b94d19a6b7566d56f31e13ff1497d2c",
+    "src/test_data_agent/cli.py": "e63407fcd8226e3d8ebd57629d90e00b9da48a9acf0fcf269b6ce279427a6355",
+    "src/test_data_agent/cli_agent.py": "5e8cda7881c8f1c1905ad963833b85ff7b3ac74125a9fd7f323ab055be5588a4",
+    "src/test_data_agent/cli_application.py": "d4c4eee95bdb1b3cbe490229fd93ad6bafb102f49aead9e609ad7cb2b0afb57a",
+    "src/test_data_agent/cli_commands.py": "a04a9aa5025f7e6dbba0b7e13bb7d9e0576be8352928d973e0a6b375157ca386",
+    "src/test_data_agent/cli_contract.py": "e73f2f5d8b2fe7c6ffe71b2a017927220d730f726f5a70b86dfe6a34580167f3",
+    "src/test_data_agent/cli_dependencies.py": "0998a605dfd451eda4680c1c2149304dbe498af37a6b1633f5f45269d3d3cb82",
+    "src/test_data_agent/cli_doctor.py": "3ada69da04c259499f72b17bc319346a5ff0c46462a269630825080470f85a70",
+    "src/test_data_agent/cli_parser.py": "d8e368453d8bf2997a4193d0245b5abc6d4f37af7577b2f9c33da60354a8ce41",
+    "src/test_data_agent/cli_presenter.py": "5179bc86c15e5b3d8e11558768e656fb08a710fc6c7d9799b0b319898caf34b0",
+    "src/test_data_agent/cli_text.py": "eee9dddd4d6f085c229a9f34478aede71c5dfad1df8e7b67c888424216d0004b",
+    "src/test_data_agent/cli_transformation_candidate.py": "c3cf44d0d8d1a1956c1b456a61568d212a32002e64c5f6605137845f887bec93",
+    "src/test_data_agent/container_health.py": "bef72260a67a516931e6dd187eede50f6c96711c0282142f01050bb02f235003",
+    "src/test_data_agent/core/__init__.py": "2330b8290a0f556367e7f089d7b9c389ccf05b530b16ca1ca971b9b2a07ab5e3",
+    "src/test_data_agent/core/constraint.py": "b2d5911eceff6b054cc23c86bde35cc6492fea3ab303f2618d127f691cf9b33d",
+    "src/test_data_agent/core/csv_reader.py": "9e20979510c13629309ce709626e962e560349e3865ef3b8793c9f93004a9f49",
+    "src/test_data_agent/core/dataset.py": "4803998b126c47c4ea98d871f7f1cdbee026ca15ff07fd42380900130f414e4a",
+    "src/test_data_agent/core/decimal_units.py": "66150e9f63e0ba4f650a10981765cdb2b53f3374e99bcb88a74d59ee500dfd2a",
+    "src/test_data_agent/core/distribution.py": "c180f7b1ae7154af717e808a0e0fc7a7dc7188d469b9533c39a39d2250eabba7",
+    "src/test_data_agent/core/entity.py": "12f193e6767bec1999585a0bfe70b55dcf4f068fe3b0c69e85993321a030e503",
+    "src/test_data_agent/core/execution_policy.py": "92d6bcd2a1fda1e8a742a3dfe91706c0f0f1e08ac77c4c1eed49685f3e1704ee",
+    "src/test_data_agent/core/field.py": "8fd8a35ecf1e110dd9ab240f78da86aab82dbd330493e506380fc405c149a72c",
+    "src/test_data_agent/core/fingerprints.py": "0be521df052c78c5fba2a350bdf8f16eb90bd97ce28b3892e1bc4a1f2e01c223",
+    "src/test_data_agent/core/generation_progress.py": "0062aba7d33a068837cb6b30cbaf00597ccef8223e6f0f7554d27073613359b9",
+    "src/test_data_agent/core/inference.py": "b52dba3e694b1cb8fda08dd4929b3b973c27fb744f48aec8eed9e8851f012bc8",
+    "src/test_data_agent/core/limits.py": "c5a7714c9dfd9e9875c0b410abad1cd7a7b4717e007af2f8698aa092d23ad779",
+    "src/test_data_agent/core/parquet_limits.py": "cb453d959bd074399007a085b13d2ed988100add1d37743c93556dd74039a51a",
+    "src/test_data_agent/core/privacy.py": "705315f913e81c89b3d043ec4575871692af26ab0712260183d93242b459c207",
+    "src/test_data_agent/core/relational_scenario.py": "26dedef29739068ed23bbe748fb5598b995b21257dbe55f4c57599e84ca71214",
+    "src/test_data_agent/core/relationship.py": "41dec19cac0e08c6d076a118c1a89756a3a63ed54f66e5639ab9c11d81fc0483",
+    "src/test_data_agent/core/semantics.py": "190ab94452243decb26f95e4015f5fa1bcd64fd762c858d625c573c1bf8c655f",
+    "src/test_data_agent/core/serialization.py": "d1b74cec94603205ca0b9c3e083132e3bc6430984ee8d0465d6358decbcb73a4",
+    "src/test_data_agent/core/settings.py": "98cf73ec0932a42e903b0417439884cee4cdb1f441531f09a58dd8b8165ba6ae",
+    "src/test_data_agent/core/transformation_approval.py": "09536cbf402b10e0c7a12087b271dc2c9b5cd55b59fc8ebb34953f8eb56b7a71",
+    "src/test_data_agent/core/transformation_csv.py": "c2f50ca5378134902e15bc172a2db172ced767e0fb65c49acb981df816058368",
+    "src/test_data_agent/core/transformation_errors.py": "7badd7ca4b00b53ffabeb7f8b40b0a8d868caedf948f93f85ee48031e0f9d795",
+    "src/test_data_agent/core/transformation_limits.py": "898b8ca95a7e7f9d01bf8603354f61690caaa9c8da5ab3706071f85047f7faac",
+    "src/test_data_agent/core/transformation_mapping.py": "6c551fcd2dcd0f294cfd7d192ef5512501d7cd2d47d56e8770899be08c50023e",
+    "src/test_data_agent/core/transformation_policy.py": "bf1baa90828b87f24346c4d8bb5486ea9fad957a99450fc980e3551ef5717938",
+    "src/test_data_agent/core/transformation_report.py": "e2e74f882179a8ab817c1c5763da7fe84eff831608eb4a8839d70a181e9ab570",
+    "src/test_data_agent/core/transformation_snapshot.py": "4da14fa9665bb5358f90ba63f97e89f295ef5434ea4f6b3b80be4c5e16652c7b",
+    "src/test_data_agent/core/transformation_yaml.py": "e71cc0dc6ebde7bf8f8944f6a389f22c06ea0bad5e81634c3a3a089728b0ca37",
+    "src/test_data_agent/csv_profiler.py": "3ecdcc37905d720bb9832fc9e5402d85bc3a1120098f3f9e636097c99a4cb9e4",
+    "src/test_data_agent/demo.py": "ebb32d922a88a9d6dfcd9e8bd23fe079ecc9c6735053d105de5ac986ec8bf41c",
+    "src/test_data_agent/generation/__init__.py": "eed8708f36692779a08cad4e6149b344dbfbe5c9f467883ea5a52111fcef9557",
+    "src/test_data_agent/generation/capacity.py": "5eee62ca514ab6d0d4b6c558f40e33eb9cbf308d11703c34e7f062df48517dbb",
+    "src/test_data_agent/generation/constraint_solver.py": "688aae18bb4cfcc215858a0fe135e20af7f94e382949a9e21ef3b2dd5683f71f",
+    "src/test_data_agent/generation/entity_generator.py": "fdf12723f2a4e64c86705beae12afea7335dba9b5ea1f7c8cc4000138fee587c",
+    "src/test_data_agent/generation/limits.py": "6de3eebc52f9fe68e5dc7a4cc1a807144df6659eff98aff22b20178070d82011",
+    "src/test_data_agent/generation/planner.py": "aeffba7c0bb5c4e92d648d227ec48505263787f351649ee73f479838022e5e84",
+    "src/test_data_agent/generation/relational.py": "67518de5f8f83ddb38f6cda6bb31952e509c8758a693192c4027febccbfa8c80",
+    "src/test_data_agent/generation/relational_scenarios.py": "58c14d2481b467e881820e0c37e21bc0242b36a2daef47f4b924c306a4a77a3f",
+    "src/test_data_agent/generation/scalable.py": "c8f9940f307ea1c1657181bcec36c82a401be13d4b8ec5b4ac432bbdb27c50f2",
+    "src/test_data_agent/generation/semantic_provider.py": "a6fcd22e11b92f05b957e74258f08e0b42f7183c415bc195b0f96005bb4310c3",
+    "src/test_data_agent/generation/tiled_generator.py": "3744bb67b7e531d5c37513f8b47eb9a34cc63da984b240b409db778f9970234f",
+    "src/test_data_agent/io/__init__.py": "349faf300a1129b4927d768dcfebf8ebc5d519a836976367e80f79723d7c1856",
+    "src/test_data_agent/io/_json_schema_import.py": "c9c6515c06cbf2844a02920748e2efede2c55326817f587629dd7a26b0ea3cf0",
+    "src/test_data_agent/io/artifacts.py": "2409b7e7a10a6ddc99405a601bfd7e1c4392d72ca8391cd4681e8df03a655cd7",
+    "src/test_data_agent/io/behavior_policy_files.py": "3cbaf8e5997cc9b62e199089f334b71c4263c27f16528e7f92a6ad3d66f26d0b",
+    "src/test_data_agent/io/capacity.py": "83a5d690b1e699d2fe64580d57ed42121e218abdfccfee7e6cd819ae2d4599f1",
+    "src/test_data_agent/io/capacity_calibration.py": "c85a61d60f2e7c09dfff59a317aa6cfa3688fcf4c89e3c37d00c7f44f47d9996",
+    "src/test_data_agent/io/commands.py": "6fe76d7f1fed1d8955a5244b1ef0cf8f36a721cf365e512a367187e3a74592f3",
+    "src/test_data_agent/io/csv_encoding.py": "6c5cf19899931041df8a37596fe308dd2388a219ad2720154e3bfdbe5456c764",
+    "src/test_data_agent/io/csv_source.py": "f972be34b08ef06a76672dedb5e38e1a7b61b3a92860817ea086b07111a2873d",
+    "src/test_data_agent/io/mapping_loader.py": "a4b0d231c3a175b875dbae7f653c86fa6cff295c0f176fbcf770660fe68e7079",
+    "src/test_data_agent/io/mapping_snapshot.py": "c33998d1be84782676abdb19ce92fa874e67cac79d7f4ca3058e8870c0189e65",
+    "src/test_data_agent/io/parquet_encoding.py": "46df8604c0d6493fad3ef4a4eabd660acfcf7d979573a8a8ef3011365d832686",
+    "src/test_data_agent/io/path_policy.py": "67eb4bdee11927673de8d08fac88a51c6eafcbeaa50d3ca4a5be25e5184e0f96",
+    "src/test_data_agent/io/readers.py": "702246cd09cbfe2d9e4c4f6926d6c75bf00f9b793e46feb009a93b005c9e6432",
+    "src/test_data_agent/io/scalable.py": "5dd6f0455bf526f482083aa0c483e591cf38598f3fad53c7304680dc9a895aac",
+    "src/test_data_agent/io/scalable_validation.py": "692de3535ad79a2ce880ea483510f91b62a9a81c00d417a1f4157bd7cc45c275",
+    "src/test_data_agent/io/scalable_writer.py": "920f8922ace657764f75d12fced392cedb2fba83b4e26236cf160e24d78b34d6",
+    "src/test_data_agent/io/sql_rows.py": "10db408d2c888496db7904a40865bb1d14d397578080a8b4ffa3df130b6559e6",
+    "src/test_data_agent/io/streaming_csv.py": "d95f89f89b730aea4cb229be3b82c32e2a7d4a5132221cd5cb8757a1fcff5114",
+    "src/test_data_agent/io/transformation_batch.py": "cbc5f37e573556d9ac8f0b07013a3777f423a2a87d1d8bfee221e15e6a31fac6",
+    "src/test_data_agent/io/transformation_batch_profile.py": "259941f008443d2b8f3f803aeac556fec7990774300e263b508e6f982c53f301",
+    "src/test_data_agent/io/transformation_batch_receipt.py": "bf9d8341c38459834a1400f3071a31136b60860a45a7faab89bbfd639dc3ddd5",
+    "src/test_data_agent/io/transformation_batch_workflow.py": "77208738c7fec0fb9109f908ec00c5c5ce37726a9bd2855bd948d9f54b93dc2b",
+    "src/test_data_agent/io/transformation_decisions.py": "cc57a8d3405dffc727ed4da00521fbee12790688f4afa3cbf1d1e0a53ec3c8d8",
+    "src/test_data_agent/io/transformation_execute.py": "86ef06b2837adcbb3ab536e3679f659ac433fad3aef71ba7b230e3e10cbfe0ba",
+    "src/test_data_agent/io/transformation_input.py": "c00500dd79220dbdccda4ce1475ce0058ddb72ffcc7e95d75905b18268ed7e0a",
+    "src/test_data_agent/io/transformation_output.py": "7433b3f1a69923d0c9458ad5aa1426a893448b247ad5ae4c440d505282583562",
+    "src/test_data_agent/io/transformation_parquet.py": "c14c07c768931b232fa6d412d14f15636547c955b86614a6051e36b9b21b200c",
+    "src/test_data_agent/io/transformation_postgres_capture.py": "a5152cd977d82aa6632028089c0631a864c5ea58dfc41688c4faae56833e570d",
+    "src/test_data_agent/io/transformation_postgres_stream.py": "ec44f4fcfca25fe15216629bd568e1475b600409787d2a919c9c8edebf7f15d4",
+    "src/test_data_agent/io/transformation_publish.py": "9ac9ee9d3434d76a603e8eb9b36c73f6d33bd4ccf5fae36a11000c59edb12181",
+    "src/test_data_agent/io/transformation_query_capture.py": "d25e520625fa9b6eaacb2ff7fd7e58f7ee342dd8082e9f354afc1080759fe25f",
+    "src/test_data_agent/io/transformation_query_sessions.py": "fe28bb1ebd68b32df17566ef4ba7aa11107c4b001cda1b5ea60052f5a14352bc",
+    "src/test_data_agent/io/transformation_query_snapshot.py": "086e302827ed90d697923955bfaf6fb0dfba31c28893c03f61c8d9c0334a9e60",
+    "src/test_data_agent/io/transformation_query_workflow.py": "91c1b661ea1943a195be2c3d30a763e365c58a939c526ca1e39b4aa61f0ab124",
+    "src/test_data_agent/io/transformation_receipt.py": "40801cecbffcac77a3e3181c4a4a9345a44ec26aa29f76d981e3ea5e43088955",
+    "src/test_data_agent/io/transformation_source.py": "05f4903cad8b43f282c1881dc9fd0f7afffac71217e62c984aa0d614cb000c14",
+    "src/test_data_agent/io/transformation_sql.py": "2fcf1e1e67380e79ed638adddd6d3140ef75eb411d6a6abf6d2f513252340b45",
+    "src/test_data_agent/io/transformation_sql_isolation.py": "f0ad72edf3149001fe33caab2f8cd6398e7539c23afc1c51a3b4306878d8185b",
+    "src/test_data_agent/io/transformation_trino_stream.py": "993d47ff0d32d397555c18a5259b3bb4e013717c46078fdfd94ae8b5e1a3fff4",
+    "src/test_data_agent/io/workflows.py": "74121454e9646d24365ee5279c47854cb20177cfc7a0217d8592fbdb807f1f58",
+    "src/test_data_agent/io/workspace_paths.py": "6b1a4b27a593cca740fd32206fa23edfecb6bfc0839549d78ed982893883bc76",
+    "src/test_data_agent/io/writers.py": "f6039f7e38f2332535ed7879f83be331e69443cda3941508c615f9bd9bc8bae0",
+    "src/test_data_agent/mcp_generator_server.py": "06d938fe451552b11e1f09d01396f801babd15ea77d3ca71343953e87ddfbf6c",
+    "src/test_data_agent/mcp_generator_transport.py": "d8edbf898c582def926f3c7ea7fb97b1c052ba4bb3b5f7085b172def92b8cfcb",
+    "src/test_data_agent/mcp_transformation_candidate.py": "fbe910fb22096d516648b1d7e0fcd67e5a1d877684fe09c67cef90d3473b8c4b",
+    "src/test_data_agent/mcp_trino_server.py": "1ebc764a66c8e5709ebd5315f83ee1cf8f40d7f9fedfb6d3bb541d528768a64f",
+    "src/test_data_agent/mcp_trino_transport.py": "f0ce18d979a7f09db098b1fe2b2829edd9927cc2ab3030bf420c4ab25eb39619",
+    "src/test_data_agent/migration.py": "2a0b5e7106e7a337889c60ecc8fdca2c8b2dd22b7cd63b77adabb6ea24c6732d",
+    "src/test_data_agent/postgres_client.py": "8dfe4146003b1eb424376144d7d1a8e06aa049bc2be5999f6a3df7d390288319",
+    "src/test_data_agent/postgres_config.py": "30a1189a76cf887ab5415a9804eaa6d23a2248032b43918127b1098d0dc2fcc3",
+    "src/test_data_agent/postgres_profiler.py": "76beed3e37daed5a6e0705696f1f2ab7208bf935ac9f7321ba820b9bb7185155",
+    "src/test_data_agent/postgres_query_builders.py": "a7dceae7c6bf76aab36b737a5265d96f74ab445c5b20ce1e82c5209fa4e8dca3",
+    "src/test_data_agent/postgres_sql_export.py": "a8b62d69bba07f25e5813ffc527d12dca6261c9b915b749fc18ffbf1914eb4a8",
+    "src/test_data_agent/profile_types.py": "e406d6b34d35525b268afffa62db921fa62567a4c12d3eb0ceaa09ae4f0ee9db",
+    "src/test_data_agent/profiling/__init__.py": "ac3689e53075d0f12e9c80514b0531fb1254921e54e23b67adea345e792ac25e",
+    "src/test_data_agent/profiling/budget.py": "f9e3023ef86e3692cd334d977614abd5200f2ae55cf45c1840be1c9873c929ff",
+    "src/test_data_agent/profiling/cache.py": "87bdbc1d25df221f66d18adbd0b1cc6cb3182f5c244d26e20aeac69fed70e5e0",
+    "src/test_data_agent/profiling/constraint_miner.py": "e6e1f58a488c559420fd26c75a8fffc273f079cbc0df27fbe9522328c6f6abe5",
+    "src/test_data_agent/profiling/duckdb_distinct.py": "67d98adf169d969e73f000b095850c87bd0815fc4c254a9950dee0a732637f67",
+    "src/test_data_agent/profiling/numeric_shape.py": "7ee96592674bcf41961bf3dec655f7882f7c984ca7d39d6abbbdbd27f2af627f",
+    "src/test_data_agent/profiling/relationship_profiler.py": "6f5cd26c2d1e3518697d03b100d7820130ad1bb84e570696294a379b40b44423",
+    "src/test_data_agent/profiling/schema_profiler.py": "3f98bd946f58fd842e40576e85942fd6003aecdf3354377e388de9cc0483692c",
+    "src/test_data_agent/providers/__init__.py": "fd96aaf47b9574c0113f35a585047e392e68a875895b8906d51dd412fb107da8",
+    "src/test_data_agent/providers/category_privacy.py": "10f62d4fa19b1f7bcc69637197f0ac4c4a01578f196fa4c4e1e5cd60f22c0762",
+    "src/test_data_agent/providers/gigachat.py": "0d9c6903cb788f69a79a02a486f703c30b89ac347fbea3befb300f521e58c697",
+    "src/test_data_agent/providers/openai.py": "b8279f8fd3e3e7625891c7a78f9464ce542c7baf224d958fd0ba7acadcbf39d7",
+    "src/test_data_agent/relationship_discovery.py": "2d6cdc7e7eb1ea816d205de542000aff90cfe81039c81efb9e657458fe926a89",
+    "src/test_data_agent/resources/__init__.py": "4e9802cf4831281f7d5c08b8c1c205c0b79bbccfbe070ce677cf64343a3bfbd5",
+    "src/test_data_agent/rules/__init__.py": "3a965e46aa9e1c30c610cb1742d2c58bad15c0a89e5f60e5899c8004eb790090",
+    "src/test_data_agent/rules/business_config.py": "2f2db69079a195bb9558cdcc9ee0c363f98fe2279bc94aee57e2f18cfcceb41b",
+    "src/test_data_agent/rules/conditions.py": "b8a2983ecf09b68fbac116746f46a6570257467371ef2f9d51aaa577f9cfa11e",
+    "src/test_data_agent/rules/contract.py": "570bd7f666f665a50736f38d0dc311f9681dae59b32edb1fe5212467bcf3cc6e",
+    "src/test_data_agent/rules/engine.py": "9af46fbf24a14633bfc3d3fbc2493d57bf6e73e4b97569319755c736fe489ff7",
+    "src/test_data_agent/rules/expressions.py": "040fa8dc93839a327030904acdf8a3d6728ad837e93493997930fc7f3e2caebc",
+    "src/test_data_agent/rules/models.py": "99e9e4b05569a611ab3fd95d586e510841784f94e6a4e355e668185be536cb2f",
+    "src/test_data_agent/rules/relational_scenarios.py": "332581a66524cbe22b8c42903fbce700cdb4d7db997dc5ec7ee70cf4f6662677",
+    "src/test_data_agent/rules/scenarios.py": "ed9cb189daf3f36c6c3456f6ae63adc74b88cf4817628c70cbe43a74d4fa5b80",
+    "src/test_data_agent/rules/typed_values.py": "59457803b43dc1076e6e90625ed8cfdcc84b584d148fe7a7c434376101f3fee5",
+    "src/test_data_agent/rules/validation.py": "595a250ddaf5d5123bc36123c5261b5f3118fd4dacdb7fa2952902d060436ef2",
+    "src/test_data_agent/rules_engine.py": "66548d0a6fd3367a984c879aa67ea8b2968ab5322ba5e2571c5a2bc835d2cee6",
+    "src/test_data_agent/safety.py": "abfd97432e776f619ba31b49279b66489c449407440d7f5defeb73c929fe3163",
+    "src/test_data_agent/scenario.py": "a119a68a5b7bf1e10fd83f4bddae39e3c613b23a016155c1f080df4ecb58d9c0",
+    "src/test_data_agent/sql_query_adapters.py": "a00c4c714eef5e68390920188a2d7505179f4d126557fd521d332a40655332fb",
+    "src/test_data_agent/sql_query_profiling.py": "3171cd0be82c119f07f55dfc331342d844bdd777d6dff0db1dee09ff51ab4a27",
+    "src/test_data_agent/sql_query_source.py": "72dd258b9bafc50dd37358c3ba2aca30fe1f036fd87436091ed9953f3a98aa6a",
+    "src/test_data_agent/trino_auth.py": "597bc63d4435dd1d92e03f8049658588f983ae13808b2764eff214a46da26f8a",
+    "src/test_data_agent/trino_client.py": "d215898c10cf39b659185b77d2c2b9c1f4508825c1bbf8c9f322e16417850e2b",
+    "src/test_data_agent/trino_config.py": "59a6e0cb109dcbe84089175894bd37aa186738c0aee7f5ff51bd1406c72ec0f8",
+    "src/test_data_agent/trino_masking.py": "cfc9f93a5c20dd19c64aa14d60e6dac2a82c11365ec9a8db086b63aeebff6959",
+    "src/test_data_agent/trino_profiling.py": "969133cdf756030209fa5d0d50575d68143f0270df5fa345c52a1164d43fbcb0",
+    "src/test_data_agent/trino_query_builders.py": "671a1c8ff665977f8d4fa9e1a4390119aec46db1a60a2677193701937c9a0191",
+    "src/test_data_agent/trino_sql_policy.py": "f4b84b615e076d485aedf87c8e5b8271bd508117ef5444d420074229e566d1ea",
+    "src/test_data_agent/trino_work_budget.py": "c0569c8058f07ad5cb0e3fd0440dc2628b6044a95bfda3cbb70b54fc125e0599",
+    "src/test_data_agent/validation/__init__.py": "b59d169c7a67f0631dfa7e18abf8a3c303cb031e68ad6fc560731f94e611fb43",
+    "src/test_data_agent/validation/constraint_validator.py": "1cd06b6150ddc2c8c04376c1bd74d948e3727d1c78ebeb35d454060e98089919",
+    "src/test_data_agent/validation/reconciliation.py": "8d3f66fd2e64d458a48014d982cf45ef3c6d15d572ab753eb45eb2f66b063e86",
+    "src/test_data_agent/validation/relational_scenarios.py": "4c03c0aeb3cd09e4eb649c9bf331ffc5c72ad5799257eb4f50622c9ff7133095",
+    "src/test_data_agent/validation/relationship_validator.py": "2ff7e1b6cd792c17ccbe88f305ff945a7a33456d0b95396fd5768edf4764ee94",
+    "src/test_data_agent/validation/schema_validator.py": "5e69972986dcce6ed46a17494d0a1a7b1de4aeb904e64be677b97dd49574dba3",
+    "src/test_data_agent/validation/values.py": "1a1cbbb2f634c921018874bcc2becf3b50298da837516ee8389e9376e4584973",
+    "src/test_data_agent/version.py": "b426a55cc7228736749e5822e70629d95ff041005fd52b2038fe91619050f1fe",
+    "src/test_data_agent/workspace_store.py": "8d74082d06dacfa55f6ab7b220daa075aab32b1aa0f6897ecaf1a9bef96960ac",
+    "scripts/benchmark_capacity.py": "f54faeb5f65a0f290ce4b9f122260c264f1d57b7aecd993744272443da1aa16f",
+    "scripts/benchmark_distinct_tracking.py": "45a90faf39a0a62a5bb1faa53b3f8336a80b995151164afd4a60d12c811be2b4",
+    "scripts/benchmark_generation_dispatch.py": "42c10e653b2f2995ae190a5672e3c022c03d2ace91d7319ebe84986b69244aa9",
+    "scripts/benchmark_openai_advisor_presets.py": "9943d5fc17eb0a17f8ad1b6edc836aab73724832d5ce553c70cd207a6244d524",
+    "scripts/benchmark_paired_csv.py": "d122d61e079a868eb4dd91cbb83bf3a28186f93b67d54790441e103772cca60e",
+    "scripts/benchmark_parallel_generation.py": "07b5fd3ac63d84b98f21076328866a97115b0241da99678520170bea011a0204",
+    "scripts/benchmark_public_csv.py": "0f5b5ff3301f9bfdd78203a04531180aa2cd3fcf36116792d98c90599a657d2e",
+    "scripts/benchmark_relational_csv.py": "81b5565cc7c566f31fdb0d161c6caab0393c127fba01004b732368fa15cf8ef2",
+    "scripts/benchmark_resource_forecasts.py": "98b0197472cd756e13ab8d14b33ff3d3c4a62874ca59d081ab6eb9c23662a8b5",
+    "scripts/benchmark_streaming_generation.py": "219e4a990a3648ca599d1a6380195613e25dd34c41f8454607998de59e367a54",
+    "scripts/benchmark_trino_invocation_defaults.py": "7d0243483ec7bdf8ff592bbb84f151ef7c09ed555f3d4c2facb9352bf395e432",
+    "uv.lock": "97f73ea138221893e01460d4898f7d7e42a14049fc23a02b8e43dc7aeba1d7f9",
+    "examples/relational_csv/input/customers.csv": "a725939567fcf79b5c791925998c142dcc8c6132ea6cd6c37fd098bd1ac5fe79",
+    "examples/relational_csv/input/order_items.csv": "07cd9ff9aa3c5639a9fbbe4651da24682f44f314000643525609e11e4bd50119",
+    "examples/relational_csv/input/orders.csv": "fd91d2ac586ac53393452736606963806c2c52efaa2d74bc1c6e50665be0bb7c",
+    "examples/relational_csv/rules.yaml": "f85f76fe8c95977e6e9607c5b2f8af2de55eac81e6d84e5b77c5b2551e76086c"
+  },
+  "runs": [
+    {
+      "rows": 1000,
+      "repeat": 1,
+      "status": "succeeded",
+      "returncode": 0,
+      "stderr_present": false,
+      "preparation_seconds": 0.005033540999647812,
+      "api_seconds": 0.5377900840003349,
+      "independent_audit_seconds": 0.12187020900000789,
+      "peak_process_rss_bytes": 76840960,
+      "csv_sha256": {
+        "customers": "08d4c8a457f9dca3d91201416c34a4699088a90ef8a4ffe0da89b766d8e8de8d",
+        "order_items": "b9e6385d1eb1e3ce421116547bb37cff8f1964190a671a178274b91110a7e7d0",
+        "orders": "65e53f19918a4d6662a3b173f25c5e3abc0f6eecd4aa6e25d048378b81ac7d00"
+      },
+      "effective_spec_sha256": "dfa90db2046fe151383b41a6f9a0b42626a8a59550936bf734e03a3908635e32",
+      "csv_file_bytes": {
+        "customers.csv": 61918,
+        "orders.csv": 100221,
+        "order_items.csv": 55207
+      },
+      "csv_bytes": 217346,
+      "output_bytes": 234853,
+      "row_counts": {
+        "customers": 1000,
+        "order_items": 1000,
+        "orders": 1000
+      },
+      "rule_count": 5,
+      "saved_rules_valid": true,
+      "broken_formula_rejected": true,
+      "manifest_and_permissions_valid": true,
+      "profiling_seconds": 0.00373862500055111,
+      "inference_seconds": 0.0004067919999215519,
+      "forecast_seconds_outside_generation": 0.0009001660000649281,
+      "forecast": {
+        "schema_version": "1",
+        "estimator_version": "1",
+        "spec_sha256": "dfa90db2046fe151383b41a6f9a0b42626a8a59550936bf734e03a3908635e32",
+        "output_format": "csv",
+        "method": "metadata",
+        "confidence": "low",
+        "entities": [
+          {
+            "entity": "customers",
+            "rows": 1000,
+            "cells": 4000,
+            "file_bytes": {
+              "low": 50024.0,
+              "expected": 100048.0,
+              "high": 200096.0
+            },
+            "logical_database_bytes": {
+              "low": 70000.0,
+              "expected": 100000.0,
+              "high": 140000.0
+            },
+            "postgres_table_bytes": null
+          },
+          {
+            "entity": "order_items",
+            "rows": 1000,
+            "cells": 5000,
+            "file_bytes": {
+              "low": 40025.0,
+              "expected": 80050.0,
+              "high": 160100.0
+            },
+            "logical_database_bytes": {
+              "low": 64399.99999999999,
+              "expected": 92000.0,
+              "high": 128799.99999999999
+            },
+            "postgres_table_bytes": null
+          },
+          {
+            "entity": "orders",
+            "rows": 1000,
+            "cells": 8000,
+            "file_bytes": {
+              "low": 71540.5,
+              "expected": 143081.0,
+              "high": 286162.0
+            },
+            "logical_database_bytes": {
+              "low": 82600.0,
+              "expected": 118000.0,
+              "high": 165200.0
+            },
+            "postgres_table_bytes": null
+          }
+        ],
+        "file_bytes": {
+          "low": 161589.5,
+          "expected": 323179.0,
+          "high": 646358.0
+        },
+        "control_artifact_bytes": {
+          "low": 39621.0,
+          "expected": 79242.0,
+          "high": 158484.0
+        },
+        "logical_database_bytes": {
+          "low": 217000.0,
+          "expected": 310000.0,
+          "high": 434000.0
+        },
+        "postgres_table_bytes": null,
+        "duration_seconds": null,
+        "calibration_seconds": null,
+        "duration_stages_seconds": {},
+        "assumptions": [
+          "Forecast ranges are uncertain, not hard safety bounds; values are bytes.",
+          "UTF-8; existing CSV quoting/null encoding or indented JSON; Parquet defaults to Snappy.",
+          "Database logical payload uses int64/float64, boolean, date/timestamp, decimal and UTF-8 values.",
+          "Database excludes indexes, WAL, replicas, backups and auxiliary storage.",
+          "Metadata forecasts have low confidence; use representative synthetic calibration for files/time.",
+          "Temporary disk and process memory are governed by execution policy, not predicted by file size.",
+          "Duration covers standalone source-free bundle generation; attached-source profiling/reuse scans and human review add uncalibrated time."
+        ],
+        "budget_findings": [],
+        "duration_unknown_reason": "No matching local calibration; request bounded calibration.",
+        "calibration": null
+      },
+      "stage_seconds": {
+        "setup_and_bookkeeping": 0.0012579579997691326,
+        "generation_ipc": 0.17373854099969321,
+        "mandatory_validation": 0.06254908599930786,
+        "privacy_validation": 0.06446095800038165,
+        "schema_validation": 0.020629456999813556,
+        "relationship_validation": 0.0045365410014710505,
+        "constraint_validation": 0.12700508200032345,
+        "csv_write": 0.032299919000251975,
+        "csv_encoding": 0.005023040000196488,
+        "report_validation": 0.0314616269988619,
+        "normalization": 0.0024231659999713884,
+        "artifacts_and_hashing": 0.01218191600037244,
+        "publication": 0.0001494999996793922
+      },
+      "control_file_bytes": {
+        "dataset_spec.yaml": 7459,
+        "business_validation_report.json": 2051,
+        "generation_manifest.json": 3207,
+        "validation_report.json": 4790
+      },
+      "forecast_comparison": {
+        "data": {
+          "predicted_bytes": 323179.0,
+          "actual_bytes": 217346,
+          "error_pct": 48.69332768949049
+        },
+        "controls": {
+          "predicted_bytes": 79242.0,
+          "actual_bytes": 17507,
+          "error_pct": 352.6303764208602
+        },
+        "bundle": {
+          "predicted_bytes": 402421.0,
+          "actual_bytes": 234853,
+          "error_pct": 71.350163719433
+        },
+        "per_csv": {
+          "customers.csv": {
+            "predicted_bytes": 100048.0,
+            "actual_bytes": 61918,
+            "error_pct": 61.58144642914822
+          },
+          "order_items.csv": {
+            "predicted_bytes": 80050.0,
+            "actual_bytes": 55207,
+            "error_pct": 44.99972829532487
+          },
+          "orders.csv": {
+            "predicted_bytes": 143081.0,
+            "actual_bytes": 100221,
+            "error_pct": 42.76548827092127
+          }
+        },
+        "duration": {
+          "model": null,
+          "reason": "No matching local calibration; request bounded calibration."
+        },
+        "rss": {
+          "model": null
+        },
+        "scratch": {
+          "model": null
+        }
+      },
+      "rows_per_second": 5578.384743884812,
+      "sampled_peak_tree_rss_bytes": 76464128,
+      "sampled_peak_scratch_bytes": 234853,
+      "sampled_peak_allocated_scratch_bytes": 249856,
+      "samples": 8,
+      "scratch_removed": true
+    },
+    {
+      "rows": 1000,
+      "repeat": 2,
+      "status": "succeeded",
+      "returncode": 0,
+      "stderr_present": false,
+      "preparation_seconds": 0.004010833000393177,
+      "api_seconds": 0.5273537080001915,
+      "independent_audit_seconds": 0.12022041700038244,
+      "peak_process_rss_bytes": 76660736,
+      "csv_sha256": {
+        "customers": "08d4c8a457f9dca3d91201416c34a4699088a90ef8a4ffe0da89b766d8e8de8d",
+        "order_items": "b9e6385d1eb1e3ce421116547bb37cff8f1964190a671a178274b91110a7e7d0",
+        "orders": "65e53f19918a4d6662a3b173f25c5e3abc0f6eecd4aa6e25d048378b81ac7d00"
+      },
+      "effective_spec_sha256": "dfa90db2046fe151383b41a6f9a0b42626a8a59550936bf734e03a3908635e32",
+      "csv_file_bytes": {
+        "customers.csv": 61918,
+        "orders.csv": 100221,
+        "order_items.csv": 55207
+      },
+      "csv_bytes": 217346,
+      "output_bytes": 234853,
+      "row_counts": {
+        "customers": 1000,
+        "order_items": 1000,
+        "orders": 1000
+      },
+      "rule_count": 5,
+      "saved_rules_valid": true,
+      "broken_formula_rejected": true,
+      "manifest_and_permissions_valid": true,
+      "profiling_seconds": 0.002800250000291271,
+      "inference_seconds": 0.00038816699998278636,
+      "forecast_seconds_outside_generation": 0.0006793329994252417,
+      "forecast": {
+        "schema_version": "1",
+        "estimator_version": "1",
+        "spec_sha256": "dfa90db2046fe151383b41a6f9a0b42626a8a59550936bf734e03a3908635e32",
+        "output_format": "csv",
+        "method": "metadata",
+        "confidence": "low",
+        "entities": [
+          {
+            "entity": "customers",
+            "rows": 1000,
+            "cells": 4000,
+            "file_bytes": {
+              "low": 50024.0,
+              "expected": 100048.0,
+              "high": 200096.0
+            },
+            "logical_database_bytes": {
+              "low": 70000.0,
+              "expected": 100000.0,
+              "high": 140000.0
+            },
+            "postgres_table_bytes": null
+          },
+          {
+            "entity": "order_items",
+            "rows": 1000,
+            "cells": 5000,
+            "file_bytes": {
+              "low": 40025.0,
+              "expected": 80050.0,
+              "high": 160100.0
+            },
+            "logical_database_bytes": {
+              "low": 64399.99999999999,
+              "expected": 92000.0,
+              "high": 128799.99999999999
+            },
+            "postgres_table_bytes": null
+          },
+          {
+            "entity": "orders",
+            "rows": 1000,
+            "cells": 8000,
+            "file_bytes": {
+              "low": 71540.5,
+              "expected": 143081.0,
+              "high": 286162.0
+            },
+            "logical_database_bytes": {
+              "low": 82600.0,
+              "expected": 118000.0,
+              "high": 165200.0
+            },
+            "postgres_table_bytes": null
+          }
+        ],
+        "file_bytes": {
+          "low": 161589.5,
+          "expected": 323179.0,
+          "high": 646358.0
+        },
+        "control_artifact_bytes": {
+          "low": 39621.0,
+          "expected": 79242.0,
+          "high": 158484.0
+        },
+        "logical_database_bytes": {
+          "low": 217000.0,
+          "expected": 310000.0,
+          "high": 434000.0
+        },
+        "postgres_table_bytes": null,
+        "duration_seconds": null,
+        "calibration_seconds": null,
+        "duration_stages_seconds": {},
+        "assumptions": [
+          "Forecast ranges are uncertain, not hard safety bounds; values are bytes.",
+          "UTF-8; existing CSV quoting/null encoding or indented JSON; Parquet defaults to Snappy.",
+          "Database logical payload uses int64/float64, boolean, date/timestamp, decimal and UTF-8 values.",
+          "Database excludes indexes, WAL, replicas, backups and auxiliary storage.",
+          "Metadata forecasts have low confidence; use representative synthetic calibration for files/time.",
+          "Temporary disk and process memory are governed by execution policy, not predicted by file size.",
+          "Duration covers standalone source-free bundle generation; attached-source profiling/reuse scans and human review add uncalibrated time."
+        ],
+        "budget_findings": [],
+        "duration_unknown_reason": "No matching local calibration; request bounded calibration.",
+        "calibration": null
+      },
+      "stage_seconds": {
+        "setup_and_bookkeeping": 0.0011872890008817194,
+        "generation_ipc": 0.16932645799988677,
+        "mandatory_validation": 0.06209845799821778,
+        "privacy_validation": 0.06425320800008194,
+        "schema_validation": 0.01991325000017241,
+        "relationship_validation": 0.004470417000447924,
+        "constraint_validation": 0.12544229200102563,
+        "csv_write": 0.03191716700075631,
+        "csv_encoding": 0.004901208998489892,
+        "report_validation": 0.03132475000074919,
+        "normalization": 0.002388916999734647,
+        "artifacts_and_hashing": 0.009888001000035729,
+        "publication": 0.0001625419999982114
+      },
+      "control_file_bytes": {
+        "dataset_spec.yaml": 7459,
+        "business_validation_report.json": 2051,
+        "generation_manifest.json": 3207,
+        "validation_report.json": 4790
+      },
+      "forecast_comparison": {
+        "data": {
+          "predicted_bytes": 323179.0,
+          "actual_bytes": 217346,
+          "error_pct": 48.69332768949049
+        },
+        "controls": {
+          "predicted_bytes": 79242.0,
+          "actual_bytes": 17507,
+          "error_pct": 352.6303764208602
+        },
+        "bundle": {
+          "predicted_bytes": 402421.0,
+          "actual_bytes": 234853,
+          "error_pct": 71.350163719433
+        },
+        "per_csv": {
+          "customers.csv": {
+            "predicted_bytes": 100048.0,
+            "actual_bytes": 61918,
+            "error_pct": 61.58144642914822
+          },
+          "order_items.csv": {
+            "predicted_bytes": 80050.0,
+            "actual_bytes": 55207,
+            "error_pct": 44.99972829532487
+          },
+          "orders.csv": {
+            "predicted_bytes": 143081.0,
+            "actual_bytes": 100221,
+            "error_pct": 42.76548827092127
+          }
+        },
+        "duration": {
+          "model": null,
+          "reason": "No matching local calibration; request bounded calibration."
+        },
+        "rss": {
+          "model": null
+        },
+        "scratch": {
+          "model": null
+        }
+      },
+      "rows_per_second": 5688.781465814422,
+      "sampled_peak_tree_rss_bytes": 76365824,
+      "sampled_peak_scratch_bytes": 234853,
+      "sampled_peak_allocated_scratch_bytes": 249856,
+      "samples": 8,
+      "scratch_removed": true
+    },
+    {
+      "rows": 1000,
+      "repeat": 3,
+      "status": "succeeded",
+      "returncode": 0,
+      "stderr_present": false,
+      "preparation_seconds": 0.004004166999948211,
+      "api_seconds": 0.5276008749997345,
+      "independent_audit_seconds": 0.11930158299946925,
+      "peak_process_rss_bytes": 76726272,
+      "csv_sha256": {
+        "customers": "08d4c8a457f9dca3d91201416c34a4699088a90ef8a4ffe0da89b766d8e8de8d",
+        "order_items": "b9e6385d1eb1e3ce421116547bb37cff8f1964190a671a178274b91110a7e7d0",
+        "orders": "65e53f19918a4d6662a3b173f25c5e3abc0f6eecd4aa6e25d048378b81ac7d00"
+      },
+      "effective_spec_sha256": "dfa90db2046fe151383b41a6f9a0b42626a8a59550936bf734e03a3908635e32",
+      "csv_file_bytes": {
+        "customers.csv": 61918,
+        "orders.csv": 100221,
+        "order_items.csv": 55207
+      },
+      "csv_bytes": 217346,
+      "output_bytes": 234853,
+      "row_counts": {
+        "customers": 1000,
+        "order_items": 1000,
+        "orders": 1000
+      },
+      "rule_count": 5,
+      "saved_rules_valid": true,
+      "broken_formula_rejected": true,
+      "manifest_and_permissions_valid": true,
+      "profiling_seconds": 0.0028045830003975425,
+      "inference_seconds": 0.0003859169992210809,
+      "forecast_seconds_outside_generation": 0.0006506250001621083,
+      "forecast": {
+        "schema_version": "1",
+        "estimator_version": "1",
+        "spec_sha256": "dfa90db2046fe151383b41a6f9a0b42626a8a59550936bf734e03a3908635e32",
+        "output_format": "csv",
+        "method": "metadata",
+        "confidence": "low",
+        "entities": [
+          {
+            "entity": "customers",
+            "rows": 1000,
+            "cells": 4000,
+            "file_bytes": {
+              "low": 50024.0,
+              "expected": 100048.0,
+              "high": 200096.0
+            },
+            "logical_database_bytes": {
+              "low": 70000.0,
+              "expected": 100000.0,
+              "high": 140000.0
+            },
+            "postgres_table_bytes": null
+          },
+          {
+            "entity": "order_items",
+            "rows": 1000,
+            "cells": 5000,
+            "file_bytes": {
+              "low": 40025.0,
+              "expected": 80050.0,
+              "high": 160100.0
+            },
+            "logical_database_bytes": {
+              "low": 64399.99999999999,
+              "expected": 92000.0,
+              "high": 128799.99999999999
+            },
+            "postgres_table_bytes": null
+          },
+          {
+            "entity": "orders",
+            "rows": 1000,
+            "cells": 8000,
+            "file_bytes": {
+              "low": 71540.5,
+              "expected": 143081.0,
+              "high": 286162.0
+            },
+            "logical_database_bytes": {
+              "low": 82600.0,
+              "expected": 118000.0,
+              "high": 165200.0
+            },
+            "postgres_table_bytes": null
+          }
+        ],
+        "file_bytes": {
+          "low": 161589.5,
+          "expected": 323179.0,
+          "high": 646358.0
+        },
+        "control_artifact_bytes": {
+          "low": 39621.0,
+          "expected": 79242.0,
+          "high": 158484.0
+        },
+        "logical_database_bytes": {
+          "low": 217000.0,
+          "expected": 310000.0,
+          "high": 434000.0
+        },
+        "postgres_table_bytes": null,
+        "duration_seconds": null,
+        "calibration_seconds": null,
+        "duration_stages_seconds": {},
+        "assumptions": [
+          "Forecast ranges are uncertain, not hard safety bounds; values are bytes.",
+          "UTF-8; existing CSV quoting/null encoding or indented JSON; Parquet defaults to Snappy.",
+          "Database logical payload uses int64/float64, boolean, date/timestamp, decimal and UTF-8 values.",
+          "Database excludes indexes, WAL, replicas, backups and auxiliary storage.",
+          "Metadata forecasts have low confidence; use representative synthetic calibration for files/time.",
+          "Temporary disk and process memory are governed by execution policy, not predicted by file size.",
+          "Duration covers standalone source-free bundle generation; attached-source profiling/reuse scans and human review add uncalibrated time."
+        ],
+        "budget_findings": [],
+        "duration_unknown_reason": "No matching local calibration; request bounded calibration.",
+        "calibration": null
+      },
+      "stage_seconds": {
+        "setup_and_bookkeeping": 0.0011843760003102943,
+        "generation_ipc": 0.17047804199955863,
+        "mandatory_validation": 0.06273241600229085,
+        "privacy_validation": 0.06317345800016483,
+        "schema_validation": 0.02001874999859865,
+        "relationship_validation": 0.004438500000105705,
+        "constraint_validation": 0.1252371669988861,
+        "csv_write": 0.031213955999191967,
+        "csv_encoding": 0.004853085999457107,
+        "report_validation": 0.031429916000888625,
+        "normalization": 0.0024288750000778236,
+        "artifacts_and_hashing": 0.010180459000366682,
+        "publication": 0.000157333000061044
+      },
+      "control_file_bytes": {
+        "dataset_spec.yaml": 7459,
+        "business_validation_report.json": 2051,
+        "generation_manifest.json": 3207,
+        "validation_report.json": 4790
+      },
+      "forecast_comparison": {
+        "data": {
+          "predicted_bytes": 323179.0,
+          "actual_bytes": 217346,
+          "error_pct": 48.69332768949049
+        },
+        "controls": {
+          "predicted_bytes": 79242.0,
+          "actual_bytes": 17507,
+          "error_pct": 352.6303764208602
+        },
+        "bundle": {
+          "predicted_bytes": 402421.0,
+          "actual_bytes": 234853,
+          "error_pct": 71.350163719433
+        },
+        "per_csv": {
+          "customers.csv": {
+            "predicted_bytes": 100048.0,
+            "actual_bytes": 61918,
+            "error_pct": 61.58144642914822
+          },
+          "order_items.csv": {
+            "predicted_bytes": 80050.0,
+            "actual_bytes": 55207,
+            "error_pct": 44.99972829532487
+          },
+          "orders.csv": {
+            "predicted_bytes": 143081.0,
+            "actual_bytes": 100221,
+            "error_pct": 42.76548827092127
+          }
+        },
+        "duration": {
+          "model": null,
+          "reason": "No matching local calibration; request bounded calibration."
+        },
+        "rss": {
+          "model": null
+        },
+        "scratch": {
+          "model": null
+        }
+      },
+      "rows_per_second": 5686.116422762774,
+      "sampled_peak_tree_rss_bytes": 76496896,
+      "sampled_peak_scratch_bytes": 234853,
+      "sampled_peak_allocated_scratch_bytes": 249856,
+      "samples": 8,
+      "scratch_removed": true
+    },
+    {
+      "rows": 10000,
+      "repeat": 1,
+      "status": "succeeded",
+      "returncode": 0,
+      "stderr_present": false,
+      "preparation_seconds": 0.004052665999552119,
+      "api_seconds": 5.020078125000509,
+      "independent_audit_seconds": 1.1206792080001833,
+      "peak_process_rss_bytes": 100270080,
+      "csv_sha256": {
+        "customers": "4f2331a01aec9de978315be23cad2499a031699bffd3b5e4bafc6fd4eb06df87",
+        "order_items": "baddc453f12cf024620f3a64bdf7268916b8a1f67ffd593a0c1dd56ecb8d9159",
+        "orders": "8b7ec38904c281c89806c3a201a6cd454fdb815c153ab1ae7a5b46d8a1a5c9ae"
+      },
+      "effective_spec_sha256": "b26b74d858e5ab254698722c3b2e4948343c2898c2ffc3f8566f80ed4bd05f4e",
+      "csv_file_bytes": {
+        "customers.csv": 619798,
+        "orders.csv": 1001614,
+        "order_items.csv": 551674
+      },
+      "csv_bytes": 2173086,
+      "output_bytes": 2190630,
+      "row_counts": {
+        "customers": 10000,
+        "order_items": 10000,
+        "orders": 10000
+      },
+      "rule_count": 5,
+      "saved_rules_valid": true,
+      "broken_formula_rejected": true,
+      "manifest_and_permissions_valid": true,
+      "profiling_seconds": 0.0028424160000213305,
+      "inference_seconds": 0.00038558300002478063,
+      "forecast_seconds_outside_generation": 0.0006485410003733705,
+      "forecast": {
+        "schema_version": "1",
+        "estimator_version": "1",
+        "spec_sha256": "b26b74d858e5ab254698722c3b2e4948343c2898c2ffc3f8566f80ed4bd05f4e",
+        "output_format": "csv",
+        "method": "metadata",
+        "confidence": "low",
+        "entities": [
+          {
+            "entity": "customers",
+            "rows": 10000,
+            "cells": 40000,
+            "file_bytes": {
+              "low": 500024.0,
+              "expected": 1000048.0,
+              "high": 2000096.0
+            },
+            "logical_database_bytes": {
+              "low": 700000.0,
+              "expected": 1000000.0,
+              "high": 1400000.0
+            },
+            "postgres_table_bytes": null
+          },
+          {
+            "entity": "order_items",
+            "rows": 10000,
+            "cells": 50000,
+            "file_bytes": {
+              "low": 400025.0,
+              "expected": 800050.0,
+              "high": 1600100.0
+            },
+            "logical_database_bytes": {
+              "low": 644000.0,
+              "expected": 920000.0,
+              "high": 1288000.0
+            },
+            "postgres_table_bytes": null
+          },
+          {
+            "entity": "orders",
+            "rows": 10000,
+            "cells": 80000,
+            "file_bytes": {
+              "low": 715040.5,
+              "expected": 1430081.0,
+              "high": 2860162.0
+            },
+            "logical_database_bytes": {
+              "low": 826000.0,
+              "expected": 1180000.0,
+              "high": 1652000.0
+            },
+            "postgres_table_bytes": null
+          }
+        ],
+        "file_bytes": {
+          "low": 1615089.5,
+          "expected": 3230179.0,
+          "high": 6460358.0
+        },
+        "control_artifact_bytes": {
+          "low": 39624.0,
+          "expected": 79248.0,
+          "high": 158496.0
+        },
+        "logical_database_bytes": {
+          "low": 2170000.0,
+          "expected": 3100000.0,
+          "high": 4340000.0
+        },
+        "postgres_table_bytes": null,
+        "duration_seconds": null,
+        "calibration_seconds": null,
+        "duration_stages_seconds": {},
+        "assumptions": [
+          "Forecast ranges are uncertain, not hard safety bounds; values are bytes.",
+          "UTF-8; existing CSV quoting/null encoding or indented JSON; Parquet defaults to Snappy.",
+          "Database logical payload uses int64/float64, boolean, date/timestamp, decimal and UTF-8 values.",
+          "Database excludes indexes, WAL, replicas, backups and auxiliary storage.",
+          "Metadata forecasts have low confidence; use representative synthetic calibration for files/time.",
+          "Temporary disk and process memory are governed by execution policy, not predicted by file size.",
+          "Duration covers standalone source-free bundle generation; attached-source profiling/reuse scans and human review add uncalibrated time."
+        ],
+        "budget_findings": [],
+        "duration_unknown_reason": "No matching local calibration; request bounded calibration.",
+        "calibration": null
+      },
+      "stage_seconds": {
+        "setup_and_bookkeeping": 0.002352460000111023,
+        "generation_ipc": 1.515047832998789,
+        "mandatory_validation": 0.6216395840001496,
+        "privacy_validation": 0.6387337910000497,
+        "schema_validation": 0.20285270899967145,
+        "relationship_validation": 0.04698791699956928,
+        "constraint_validation": 1.2872732069999984,
+        "csv_write": 0.3154043749991615,
+        "csv_encoding": 0.04068908400040527,
+        "report_validation": 0.3132978740004546,
+        "normalization": 0.024681457999577106,
+        "artifacts_and_hashing": 0.010888875001910492,
+        "publication": 0.00015104100020835176
+      },
+      "control_file_bytes": {
+        "dataset_spec.yaml": 7462,
+        "business_validation_report.json": 2061,
+        "generation_manifest.json": 3214,
+        "validation_report.json": 4807
+      },
+      "forecast_comparison": {
+        "data": {
+          "predicted_bytes": 3230179.0,
+          "actual_bytes": 2173086,
+          "error_pct": 48.644784421785424
+        },
+        "controls": {
+          "predicted_bytes": 79248.0,
+          "actual_bytes": 17544,
+          "error_pct": 351.70998632010946
+        },
+        "bundle": {
+          "predicted_bytes": 3309427.0,
+          "actual_bytes": 2190630,
+          "error_pct": 51.07192907976245
+        },
+        "per_csv": {
+          "customers.csv": {
+            "predicted_bytes": 1000048.0,
+            "actual_bytes": 619798,
+            "error_pct": 61.35063359352563
+          },
+          "order_items.csv": {
+            "predicted_bytes": 800050.0,
+            "actual_bytes": 551674,
+            "error_pct": 45.02224139618688
+          },
+          "orders.csv": {
+            "predicted_bytes": 1430081.0,
+            "actual_bytes": 1001614,
+            "error_pct": 42.777656861825015
+          }
+        },
+        "duration": {
+          "model": null,
+          "reason": "No matching local calibration; request bounded calibration."
+        },
+        "rss": {
+          "model": null
+        },
+        "scratch": {
+          "model": null
+        }
+      },
+      "rows_per_second": 5976.002614500538,
+      "sampled_peak_tree_rss_bytes": 100270080,
+      "sampled_peak_scratch_bytes": 2190630,
+      "sampled_peak_allocated_scratch_bytes": 2203648,
+      "samples": 54,
+      "scratch_removed": true
+    },
+    {
+      "rows": 10000,
+      "repeat": 2,
+      "status": "succeeded",
+      "returncode": 0,
+      "stderr_present": false,
+      "preparation_seconds": 0.004223375000037777,
+      "api_seconds": 5.09832945800008,
+      "independent_audit_seconds": 1.1320997500006342,
+      "peak_process_rss_bytes": 98828288,
+      "csv_sha256": {
+        "customers": "4f2331a01aec9de978315be23cad2499a031699bffd3b5e4bafc6fd4eb06df87",
+        "order_items": "baddc453f12cf024620f3a64bdf7268916b8a1f67ffd593a0c1dd56ecb8d9159",
+        "orders": "8b7ec38904c281c89806c3a201a6cd454fdb815c153ab1ae7a5b46d8a1a5c9ae"
+      },
+      "effective_spec_sha256": "b26b74d858e5ab254698722c3b2e4948343c2898c2ffc3f8566f80ed4bd05f4e",
+      "csv_file_bytes": {
+        "customers.csv": 619798,
+        "orders.csv": 1001614,
+        "order_items.csv": 551674
+      },
+      "csv_bytes": 2173086,
+      "output_bytes": 2190630,
+      "row_counts": {
+        "customers": 10000,
+        "order_items": 10000,
+        "orders": 10000
+      },
+      "rule_count": 5,
+      "saved_rules_valid": true,
+      "broken_formula_rejected": true,
+      "manifest_and_permissions_valid": true,
+      "profiling_seconds": 0.0029639579997819965,
+      "inference_seconds": 0.00039449999985663453,
+      "forecast_seconds_outside_generation": 0.0006838330000391579,
+      "forecast": {
+        "schema_version": "1",
+        "estimator_version": "1",
+        "spec_sha256": "b26b74d858e5ab254698722c3b2e4948343c2898c2ffc3f8566f80ed4bd05f4e",
+        "output_format": "csv",
+        "method": "metadata",
+        "confidence": "low",
+        "entities": [
+          {
+            "entity": "customers",
+            "rows": 10000,
+            "cells": 40000,
+            "file_bytes": {
+              "low": 500024.0,
+              "expected": 1000048.0,
+              "high": 2000096.0
+            },
+            "logical_database_bytes": {
+              "low": 700000.0,
+              "expected": 1000000.0,
+              "high": 1400000.0
+            },
+            "postgres_table_bytes": null
+          },
+          {
+            "entity": "order_items",
+            "rows": 10000,
+            "cells": 50000,
+            "file_bytes": {
+              "low": 400025.0,
+              "expected": 800050.0,
+              "high": 1600100.0
+            },
+            "logical_database_bytes": {
+              "low": 644000.0,
+              "expected": 920000.0,
+              "high": 1288000.0
+            },
+            "postgres_table_bytes": null
+          },
+          {
+            "entity": "orders",
+            "rows": 10000,
+            "cells": 80000,
+            "file_bytes": {
+              "low": 715040.5,
+              "expected": 1430081.0,
+              "high": 2860162.0
+            },
+            "logical_database_bytes": {
+              "low": 826000.0,
+              "expected": 1180000.0,
+              "high": 1652000.0
+            },
+            "postgres_table_bytes": null
+          }
+        ],
+        "file_bytes": {
+          "low": 1615089.5,
+          "expected": 3230179.0,
+          "high": 6460358.0
+        },
+        "control_artifact_bytes": {
+          "low": 39624.0,
+          "expected": 79248.0,
+          "high": 158496.0
+        },
+        "logical_database_bytes": {
+          "low": 2170000.0,
+          "expected": 3100000.0,
+          "high": 4340000.0
+        },
+        "postgres_table_bytes": null,
+        "duration_seconds": null,
+        "calibration_seconds": null,
+        "duration_stages_seconds": {},
+        "assumptions": [
+          "Forecast ranges are uncertain, not hard safety bounds; values are bytes.",
+          "UTF-8; existing CSV quoting/null encoding or indented JSON; Parquet defaults to Snappy.",
+          "Database logical payload uses int64/float64, boolean, date/timestamp, decimal and UTF-8 values.",
+          "Database excludes indexes, WAL, replicas, backups and auxiliary storage.",
+          "Metadata forecasts have low confidence; use representative synthetic calibration for files/time.",
+          "Temporary disk and process memory are governed by execution policy, not predicted by file size.",
+          "Duration covers standalone source-free bundle generation; attached-source profiling/reuse scans and human review add uncalibrated time."
+        ],
+        "budget_findings": [],
+        "duration_unknown_reason": "No matching local calibration; request bounded calibration.",
+        "calibration": null
+      },
+      "stage_seconds": {
+        "setup_and_bookkeeping": 0.002700871999877563,
+        "generation_ipc": 1.5355476670001735,
+        "mandatory_validation": 0.6223078749999331,
+        "privacy_validation": 0.6554487089997565,
+        "schema_validation": 0.20635500000025786,
+        "relationship_validation": 0.04731612499926996,
+        "constraint_validation": 1.3071479580003142,
+        "csv_write": 0.31539479400271375,
+        "csv_encoding": 0.03998603999843908,
+        "report_validation": 0.3296014580000701,
+        "normalization": 0.024721165999835648,
+        "artifacts_and_hashing": 0.011519043999214773,
+        "publication": 0.00019133299974782858
+      },
+      "control_file_bytes": {
+        "dataset_spec.yaml": 7462,
+        "business_validation_report.json": 2061,
+        "generation_manifest.json": 3214,
+        "validation_report.json": 4807
+      },
+      "forecast_comparison": {
+        "data": {
+          "predicted_bytes": 3230179.0,
+          "actual_bytes": 2173086,
+          "error_pct": 48.644784421785424
+        },
+        "controls": {
+          "predicted_bytes": 79248.0,
+          "actual_bytes": 17544,
+          "error_pct": 351.70998632010946
+        },
+        "bundle": {
+          "predicted_bytes": 3309427.0,
+          "actual_bytes": 2190630,
+          "error_pct": 51.07192907976245
+        },
+        "per_csv": {
+          "customers.csv": {
+            "predicted_bytes": 1000048.0,
+            "actual_bytes": 619798,
+            "error_pct": 61.35063359352563
+          },
+          "order_items.csv": {
+            "predicted_bytes": 800050.0,
+            "actual_bytes": 551674,
+            "error_pct": 45.02224139618688
+          },
+          "orders.csv": {
+            "predicted_bytes": 1430081.0,
+            "actual_bytes": 1001614,
+            "error_pct": 42.777656861825015
+          }
+        },
+        "duration": {
+          "model": null,
+          "reason": "No matching local calibration; request bounded calibration."
+        },
+        "rss": {
+          "model": null
+        },
+        "scratch": {
+          "model": null
+        }
+      },
+      "rows_per_second": 5884.280379904693,
+      "sampled_peak_tree_rss_bytes": 98795520,
+      "sampled_peak_scratch_bytes": 2190630,
+      "sampled_peak_allocated_scratch_bytes": 2203648,
+      "samples": 55,
+      "scratch_removed": true
+    },
+    {
+      "rows": 10000,
+      "repeat": 3,
+      "status": "succeeded",
+      "returncode": 0,
+      "stderr_present": false,
+      "preparation_seconds": 0.004310625000471191,
+      "api_seconds": 5.090113750000455,
+      "independent_audit_seconds": 1.1314779590002217,
+      "peak_process_rss_bytes": 100122624,
+      "csv_sha256": {
+        "customers": "4f2331a01aec9de978315be23cad2499a031699bffd3b5e4bafc6fd4eb06df87",
+        "order_items": "baddc453f12cf024620f3a64bdf7268916b8a1f67ffd593a0c1dd56ecb8d9159",
+        "orders": "8b7ec38904c281c89806c3a201a6cd454fdb815c153ab1ae7a5b46d8a1a5c9ae"
+      },
+      "effective_spec_sha256": "b26b74d858e5ab254698722c3b2e4948343c2898c2ffc3f8566f80ed4bd05f4e",
+      "csv_file_bytes": {
+        "customers.csv": 619798,
+        "orders.csv": 1001614,
+        "order_items.csv": 551674
+      },
+      "csv_bytes": 2173086,
+      "output_bytes": 2190630,
+      "row_counts": {
+        "customers": 10000,
+        "order_items": 10000,
+        "orders": 10000
+      },
+      "rule_count": 5,
+      "saved_rules_valid": true,
+      "broken_formula_rejected": true,
+      "manifest_and_permissions_valid": true,
+      "profiling_seconds": 0.003034250000382599,
+      "inference_seconds": 0.00040675000036571873,
+      "forecast_seconds_outside_generation": 0.0006951249997655395,
+      "forecast": {
+        "schema_version": "1",
+        "estimator_version": "1",
+        "spec_sha256": "b26b74d858e5ab254698722c3b2e4948343c2898c2ffc3f8566f80ed4bd05f4e",
+        "output_format": "csv",
+        "method": "metadata",
+        "confidence": "low",
+        "entities": [
+          {
+            "entity": "customers",
+            "rows": 10000,
+            "cells": 40000,
+            "file_bytes": {
+              "low": 500024.0,
+              "expected": 1000048.0,
+              "high": 2000096.0
+            },
+            "logical_database_bytes": {
+              "low": 700000.0,
+              "expected": 1000000.0,
+              "high": 1400000.0
+            },
+            "postgres_table_bytes": null
+          },
+          {
+            "entity": "order_items",
+            "rows": 10000,
+            "cells": 50000,
+            "file_bytes": {
+              "low": 400025.0,
+              "expected": 800050.0,
+              "high": 1600100.0
+            },
+            "logical_database_bytes": {
+              "low": 644000.0,
+              "expected": 920000.0,
+              "high": 1288000.0
+            },
+            "postgres_table_bytes": null
+          },
+          {
+            "entity": "orders",
+            "rows": 10000,
+            "cells": 80000,
+            "file_bytes": {
+              "low": 715040.5,
+              "expected": 1430081.0,
+              "high": 2860162.0
+            },
+            "logical_database_bytes": {
+              "low": 826000.0,
+              "expected": 1180000.0,
+              "high": 1652000.0
+            },
+            "postgres_table_bytes": null
+          }
+        ],
+        "file_bytes": {
+          "low": 1615089.5,
+          "expected": 3230179.0,
+          "high": 6460358.0
+        },
+        "control_artifact_bytes": {
+          "low": 39624.0,
+          "expected": 79248.0,
+          "high": 158496.0
+        },
+        "logical_database_bytes": {
+          "low": 2170000.0,
+          "expected": 3100000.0,
+          "high": 4340000.0
+        },
+        "postgres_table_bytes": null,
+        "duration_seconds": null,
+        "calibration_seconds": null,
+        "duration_stages_seconds": {},
+        "assumptions": [
+          "Forecast ranges are uncertain, not hard safety bounds; values are bytes.",
+          "UTF-8; existing CSV quoting/null encoding or indented JSON; Parquet defaults to Snappy.",
+          "Database logical payload uses int64/float64, boolean, date/timestamp, decimal and UTF-8 values.",
+          "Database excludes indexes, WAL, replicas, backups and auxiliary storage.",
+          "Metadata forecasts have low confidence; use representative synthetic calibration for files/time.",
+          "Temporary disk and process memory are governed by execution policy, not predicted by file size.",
+          "Duration covers standalone source-free bundle generation; attached-source profiling/reuse scans and human review add uncalibrated time."
+        ],
+        "budget_findings": [],
+        "duration_unknown_reason": "No matching local calibration; request bounded calibration.",
+        "calibration": null
+      },
+      "stage_seconds": {
+        "setup_and_bookkeeping": 0.002467834001436131,
+        "generation_ipc": 1.5617505829995935,
+        "mandatory_validation": 0.6307354159998795,
+        "privacy_validation": 0.6364085410004918,
+        "schema_validation": 0.20532845899924723,
+        "relationship_validation": 0.04706833399995958,
+        "constraint_validation": 1.2996079580007063,
+        "csv_write": 0.31377479300044797,
+        "csv_encoding": 0.04138983200027724,
+        "report_validation": 0.3153052909992766,
+        "normalization": 0.024934042000495538,
+        "artifacts_and_hashing": 0.011093332998825645,
+        "publication": 0.00016229199991357746
+      },
+      "control_file_bytes": {
+        "dataset_spec.yaml": 7462,
+        "business_validation_report.json": 2061,
+        "generation_manifest.json": 3214,
+        "validation_report.json": 4807
+      },
+      "forecast_comparison": {
+        "data": {
+          "predicted_bytes": 3230179.0,
+          "actual_bytes": 2173086,
+          "error_pct": 48.644784421785424
+        },
+        "controls": {
+          "predicted_bytes": 79248.0,
+          "actual_bytes": 17544,
+          "error_pct": 351.70998632010946
+        },
+        "bundle": {
+          "predicted_bytes": 3309427.0,
+          "actual_bytes": 2190630,
+          "error_pct": 51.07192907976245
+        },
+        "per_csv": {
+          "customers.csv": {
+            "predicted_bytes": 1000048.0,
+            "actual_bytes": 619798,
+            "error_pct": 61.35063359352563
+          },
+          "order_items.csv": {
+            "predicted_bytes": 800050.0,
+            "actual_bytes": 551674,
+            "error_pct": 45.02224139618688
+          },
+          "orders.csv": {
+            "predicted_bytes": 1430081.0,
+            "actual_bytes": 1001614,
+            "error_pct": 42.777656861825015
+          }
+        },
+        "duration": {
+          "model": null,
+          "reason": "No matching local calibration; request bounded calibration."
+        },
+        "rss": {
+          "model": null
+        },
+        "scratch": {
+          "model": null
+        }
+      },
+      "rows_per_second": 5893.777914098151,
+      "sampled_peak_tree_rss_bytes": 100122624,
+      "sampled_peak_scratch_bytes": 2190630,
+      "sampled_peak_allocated_scratch_bytes": 2203648,
+      "samples": 54,
+      "scratch_removed": true
+    }
+  ],
+  "source_unchanged": true,
+  "repeat_identity": true
+}

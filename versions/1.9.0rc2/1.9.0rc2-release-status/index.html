@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc2/1.9.0rc2-release-status/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>1.9.0rc2 Status - Agent Paranoid Android</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link href="../css/print-site.css" rel="stylesheet" />
+        <link href="../css/print-site-readthedocs.css" rel="stylesheet" />
+        <link href="../stylesheets/handbook.css" rel="stylesheet" />
+        <link href="../css/version-select.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "1.9.0rc2 Status";
+        var mkdocs_page_input_path = "1.9.0rc2-release-status.md";
+        var mkdocs_page_url = "/agent-paranoid-android/versions/1.9.0rc2/1.9.0rc2-release-status/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+ 
+
+
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+
+          <a href=".." class="icon icon-home"> Agent Paranoid Android
+        </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<div lang="en">
+
+  
+    
+
+<p class="caption"><span class="caption-text">Start Here</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="..">Overview</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../getting-started/installation/">Installation</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../getting-started/first-csv/">First CSV Dataset</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../getting-started/related-tables/">Related Tables</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../getting-started/review-output/">Review The Output</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">How-To Guides</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../how-to/business-rules/">Add Business Rules</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../how-to/postgresql/">Profile PostgreSQL</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../how-to/trino/">Profile Through Trino</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../how-to/transformation/">Transform Local Data</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../how-to/dataset-capacity/">Forecast And Scale Datasets</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../how-to/parallel-generation/">Parallel And Streaming CSV</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Integrations</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../how-to/mcp/">Connect An MCP Client</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../ai_integration/">Connect An AI Client</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../operations/containers/">Containers</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Reference</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../reference/">Reference Index</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../concepts/choosing-an-approach/">Choose An Approach</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../concepts/profiles-and-specs/">Profiles And Specs</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../concepts/safety-model/">Safety Model</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Help</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../operations/troubleshooting/">Troubleshooting</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../known-issues/">Known Issues</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Documentation</span></p>
+<ul class="current">
+  
+  <li class="toctree-l1"><a class="reference internal" href="../downloads/">Downloads</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../versions/">Versions</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../roadmap/">Roadmap</a></li>
+  
+  <li class="toctree-l1 current"><a class="reference internal current" href="#">1.9.0rc2 Status</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#preparation-scope">Preparation scope</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#acceptance-still-required">Acceptance still required</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#compatibility-and-retained-limits">Compatibility and retained limits</a>
+    </li>
+    </ul></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../release-notes-1.9.0rc2/">1.9.0rc2 Release Notes</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../1.9.0rc1-release-status/">1.9.0rc1 Status</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../release-notes-1.9.0rc1/">1.9.0rc1 Release Notes</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<ul>
+  <li class="toctree-l1">
+    <a class="reference internal" href="../history/">History And Maintenance</a>
+  </li>
+</ul>
+
+  
+
+  
+    
+  
+
+</div>
+
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+<i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+<a href="..">Agent Paranoid Android</a>
+
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Documentation</li>
+      <li class="breadcrumb-item active">1.9.0rc2 Status</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/wa-pis/agent-paranoid-android/edit/main/docs/1.9.0rc2-release-status.md">Edit on wa-pis/agent-paranoid-android</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+
+
+
+
+<nav class="language-switch" aria-label="Language / Язык">
+  
+    <strong lang="en" aria-current="true">English</strong> ·
+    <a href="../ru/" hreflang="ru" lang="ru">Русский (главная)</a>
+  
+</nav>
+
+<div lang="en">
+
+<aside class="documentation-identity" aria-label="Documentation version">
+  <strong>Release candidate / not stable</strong> · Package 1.9.0rc2
+  <br>Package source 7cc406b3481a0d0dc915b5b1aecd23410db7321d
+  <br>Documentation 7cc406b3481a0d0dc915b5b1aecd23410db7321d
+  <br><a href="../../../versions/stable/">Stable version selector</a> · <a href="../downloads/">Downloads</a>
+</aside>
+
+
+
+                <h1 id="190rc2-release-status">1.9.0rc2 release status<a class="headerlink" href="#190rc2-release-status" title="Permanent link">&para;</a></h1>
+<p><strong>Unpublished candidate preparation.</strong>
+Stable <a href="../1.8.2-release-status/">1.8.2 remains recommended</a>. RC2 has no accepted
+final source identity or published artifacts. The
+<a href="../release-evidence-1.9.0rc2/">acceptance checklist</a> records the pending work;
+the <a href="../release-notes-1.9.0rc2/">release notes</a> describe the fixed scope.</p>
+<h2 id="preparation-scope">Preparation scope<a class="headerlink" href="#preparation-scope" title="Permanent link">&para;</a></h2>
+<p>The published comparison baseline is <code>v1.9.0rc1</code>, source
+<code>21e4b9c80f3ee7c5a439bc27222326569c457879</code>. The integrated preparation includes
+main <code>f99231876089c4b24c5e58fefb0546b99d16731e</code> through
+<a href="https://github.com/wa-pis/agent-paranoid-android/pull/845">PR #845</a>, including
+the internal refactoring developed in PRs #838, #839 and #840. Its scope is
+shared SQL configuration and aggregate normalization, detached value-free error
+boundaries, per-entity capacity forecasts and relational capacity preflight.
+It also includes the documentation-workflow classification regression guard.
+See the <a href="../development/deep-refactor-original-targets/">refactoring ledger</a> for
+the bounded increments and remaining program goals.</p>
+<p><a href="https://github.com/wa-pis/agent-paranoid-android/pull/844">PR #844</a> contributes
+these three test changes:</p>
+<ul>
+<li>A fictional publication-documentation overlay restores current wording after
+  historical activation patches without editing those archived patches.</li>
+<li>Activation-patch composition includes that overlay and checks restoration of
+  the current contract.</li>
+<li>The controlling-TTY approval regression allows quiet process startup within
+  the existing shared 15-second deadline and covers a 1.1-second startup delay.
+  The existing approval, privacy and receipt assertions remain intact.</li>
+</ul>
+<p>Runtime and test changes require a fresh RC under the stable-promotion rules.
+They are not a version/documentation-only promotion of RC1. The final candidate
+merge commit and tree will be recorded by the exact-source acceptance receipts
+after preparation.</p>
+<h2 id="acceptance-still-required">Acceptance still required<a class="headerlink" href="#acceptance-still-required" title="Permanent link">&para;</a></h2>
+<p>Independent review of the complete frozen RC2 source, full release and strict
+documentation gates, exact-source workflow checks, Ubuntu no-publish builds and
+hashes, and actual isolated wheel/sdist acceptance remain pending. Include
+optional installation profiles, real MCP client profiles and upgrades from
+stable 1.8.2 in installed-artifact acceptance; retain failed attempts with their
+actual source and environment identities.</p>
+<p>The <a href="../release-evidence-1.9.0rc1/">published RC1 evidence</a> retains its own source,
+artifacts and successful results. Earlier RC2 qualification at feature head
+<code>b80c9a6c764e519943bdd6809d1364b4b505c12e</code> excluded #845 and remains historical.
+Neither qualifies the integrated candidate or its final main merge. Record new
+receipts externally after freezing the final source so evidence collection does
+not change the source being tested.</p>
+<p>No RC2 publication is authorized by this preparation. Tag/signing, GitHub
+Release, PyPI, GHCR and documentation publication require a separate release
+decision after acceptance. Stable pins, catalog and default remain 1.8.2.</p>
+<h2 id="compatibility-and-retained-limits">Compatibility and retained limits<a class="headerlink" href="#compatibility-and-retained-limits" title="Permanent link">&para;</a></h2>
+<p>RC2 adds no runtime migration beyond the
+<a href="../release-notes-1.9.0rc1/#migration-from-182">RC1 migration guidance</a>.
+Python 3.11 remains the minimum; dependency ranges, extras and locked versions
+are retained. Human security audit, participant ETL pilot, authenticated Trino
+provenance, competitor comparison and larger relational capacity remain open.
+Technical AI review is not human audit or dataset consent. Candidate acceptance
+does not authorize real data access, preservation approval or new transformation
+activation.</p>
+              
+</div>
+
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../roadmap/" class="btn btn-neutral float-left" title="Roadmap"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../release-notes-1.9.0rc2/" class="btn btn-neutral float-right" title="1.9.0rc2 Release Notes">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/wa-pis/agent-paranoid-android" class="fa fa-code-fork" style="color: #fcfcfc"> wa-pis/agent-paranoid-android</a>
+        </span>
+    
+    
+      <span><a href="../roadmap/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../release-notes-1.9.0rc2/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../search/main.js"></script>
+      <script src="../js/version-select.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

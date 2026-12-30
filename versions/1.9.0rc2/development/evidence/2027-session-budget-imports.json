@@ -1,0 +1,64 @@
+{
+  "source_commit": "13bfeee613c8ace6af8f4758c42910ba6139f465",
+  "scope": "direct static imports and calls; not execution tracing or a defect claim",
+  "files": {
+    "src/test_data_agent/mcp_transformation_candidate.py": "e98874ae2a76124e42d488b2a98985172caa602eabac351bd1fdfa65d33edaa9",
+    "src/test_data_agent/mcp_generator_server.py": "d94ca8a9d2c5232afe4142ab1d8dea16391591cd2fedb27d001845587846b05b",
+    "src/test_data_agent/io/transformation_query_sessions.py": "9942b10620cd63042cf3e0665cd1f4a91a3a531408ddaeeaee3cf984016e6490"
+  },
+  "imports": [
+    {
+      "path": "src/test_data_agent/mcp_generator_server.py",
+      "line": 94,
+      "owner": "review_transformation",
+      "module": "test_data_agent.mcp_transformation_candidate",
+      "symbol": "_mcp_transformation_budget"
+    },
+    {
+      "path": "src/test_data_agent/io/transformation_query_sessions.py",
+      "line": 110,
+      "owner": "open",
+      "module": "test_data_agent.mcp_transformation_candidate",
+      "symbol": "_mcp_transformation_budget"
+    },
+    {
+      "path": "src/test_data_agent/io/transformation_query_sessions.py",
+      "line": 184,
+      "owner": "consume",
+      "module": "test_data_agent.mcp_transformation_candidate",
+      "symbol": "_mcp_transformation_budget"
+    }
+  ],
+  "calls": [
+    {
+      "path": "src/test_data_agent/mcp_transformation_candidate.py",
+      "line": 91,
+      "owner": "_execute_candidate_transformation"
+    },
+    {
+      "path": "src/test_data_agent/mcp_transformation_candidate.py",
+      "line": 122,
+      "owner": "_common_batch_tool.common_transformation"
+    },
+    {
+      "path": "src/test_data_agent/mcp_transformation_candidate.py",
+      "line": 136,
+      "owner": "_configured_query_tools"
+    },
+    {
+      "path": "src/test_data_agent/mcp_generator_server.py",
+      "line": 99,
+      "owner": "review_transformation"
+    },
+    {
+      "path": "src/test_data_agent/io/transformation_query_sessions.py",
+      "line": 127,
+      "owner": "open"
+    },
+    {
+      "path": "src/test_data_agent/io/transformation_query_sessions.py",
+      "line": 191,
+      "owner": "consume"
+    }
+  ]
+}
