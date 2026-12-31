@@ -3,11 +3,11 @@
 from __future__ import annotations
 
 import math
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from datetime import date, datetime
 from decimal import Decimal
 from pathlib import Path
-from typing import Any
+from typing import Any, TypeVar
 
 from test_data_agent.core.dataset import DatasetSpec
 from test_data_agent.core.decimal_units import ExactDecimalError, decimal_to_text, decimal_to_units
@@ -27,8 +27,15 @@ from test_data_agent.safety import SpecSafetyError, assert_spec_safe, validate_g
 from test_data_agent.validation.reconciliation import validate_dataset
 
 
+_T = TypeVar("_T")
+
+
 class PostgresSqlExportError(ValueError):
     """Raised when generated data cannot be represented as PostgreSQL SQL."""
+
+
+def _parse_text_scalar(value: Any, parse_text: Callable[[str], _T]) -> _T | None:
+    return parse_text(value) if isinstance(value, str) else None
 
 
 def render_postgres_sql(
@@ -107,9 +114,7 @@ def postgres_literal(
         parsed = (
             value
             if type(value) is int
-            else parse_int(value)
-            if isinstance(value, str)
-            else None
+            else _parse_text_scalar(value, parse_int)
         )
         if parsed is None:
             raise PostgresSqlExportError("PostgreSQL integer value is invalid")
@@ -118,9 +123,7 @@ def postgres_literal(
         parsed_float = (
             float(value)
             if type(value) in {int, float}
-            else parse_float(value)
-            if isinstance(value, str)
-            else None
+            else _parse_text_scalar(value, parse_float)
         )
         if parsed_float is None or not math.isfinite(parsed_float):
             raise PostgresSqlExportError("PostgreSQL float value is invalid")
@@ -138,9 +141,7 @@ def postgres_literal(
         parsed_bool = (
             value
             if type(value) is bool
-            else parse_bool(value)
-            if isinstance(value, str)
-            else None
+            else _parse_text_scalar(value, parse_bool)
         )
         if parsed_bool is None:
             raise PostgresSqlExportError("PostgreSQL boolean value is invalid")
@@ -149,9 +150,7 @@ def postgres_literal(
         parsed_date = (
             value
             if type(value) is date
-            else parse_date_value(value)
-            if isinstance(value, str)
-            else None
+            else _parse_text_scalar(value, parse_date_value)
         )
         if parsed_date is None:
             raise PostgresSqlExportError("PostgreSQL date value is invalid")
@@ -160,9 +159,7 @@ def postgres_literal(
         parsed_datetime = (
             value
             if isinstance(value, datetime)
-            else parse_datetime_value(value)
-            if isinstance(value, str)
-            else None
+            else _parse_text_scalar(value, parse_datetime_value)
         )
         if parsed_datetime is None:
             raise PostgresSqlExportError("PostgreSQL datetime value is invalid")
