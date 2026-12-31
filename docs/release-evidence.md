@@ -5,10 +5,10 @@ post-publication verification. Pending candidates are labelled separately from
 accepted releases; historical releases remain available without occupying the
 main navigation.
 
-Candidate `1.9.0rc2` is unpublished preparation. Its
-[acceptance checklist](release-evidence-1.9.0rc2.md) records pending exact-source,
-Ubuntu and installed-artifact checks; prior RC1 evidence is not reused as RC2
-qualification.
+Candidate `1.9.0rc2` is published with verified public packages and images.
+Its [evidence](release-evidence-1.9.0rc2.md) records exact-source, Ubuntu and
+installed-artifact acceptance separately from public checks and later
+documentation revisions. Earlier RC1/RC2 receipts keep their own identities.
 
 Stable `1.8.2` is published; see its
 [release status](1.8.2-release-status.md) for public artifact verification and
@@ -18,7 +18,7 @@ runtime baseline with its original [campaign evidence](acceptance-evidence-1.6.0
 
 | Version | Evidence |
 | --- | --- |
-| `1.9.0rc2` | [Unpublished acceptance checklist; all final candidate checks pending](release-evidence-1.9.0rc2.md) |
+| `1.9.0rc2` | [Published candidate, exact-source qualification and public packages/images verified](release-evidence-1.9.0rc2.md) |
 | `1.9.0rc1` | [Published candidate, exact-source qualification and public artifacts verified](release-evidence-1.9.0rc1.md) |
 | `1.8.2` | [Stable promotion, public artifacts and first C1 documentation checkpoint verified](release-evidence-1.8.2.md) |
 | `1.8.2rc2` | [Candidate, public artifacts and versioned documentation verified](release-evidence-1.8.2rc2.md) |

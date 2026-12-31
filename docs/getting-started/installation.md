@@ -4,9 +4,10 @@ English · [Русский](../ru/getting-started/installation.md)
 
 Stable `1.8.2` is the recommended default.
 
-Candidate `1.9.0rc2` is unpublished local preparation. Its
-[status](../1.9.0rc2-release-status.md) tracks pending exact-source, Ubuntu and
-installed-artifact acceptance. RC2 installation commands await publication.
+Candidate `1.9.0rc2` is published with verified public packages and images;
+see its [status](../1.9.0rc2-release-status.md) and the separate-environment
+[exact candidate pins](#candidate-evaluation) below. Later documentation
+revisions have separate acceptance.
 Candidate `1.9.0rc1` is published with verified public artifacts; see its
 [status](../1.9.0rc1-release-status.md). The default installation commands below
 continue to use stable `1.8.2`.
@@ -139,16 +140,16 @@ or [Profile PostgreSQL](../how-to/postgresql.md) for an allowlisted database.
 ## Candidate Evaluation
 
 Stable 1.8.2 is the publicly verified recommended release. To evaluate the
-[published candidate](../1.8.2rc2-release-status.md), choose one exact
+[published candidate](../1.9.0rc2-release-status.md), choose one exact
 installation in a separate environment:
 
 ```bash
-python3 -m pip install "agent-paranoid-android==1.8.2rc2"
-python3 -m pip install "agent-paranoid-android[parquet]==1.8.2rc2"
-python3 -m pip install "agent-paranoid-android[mcp]==1.8.2rc2"
-python3 -m pip install "agent-paranoid-android[mcp,trino]==1.8.2rc2"
-python3 -m pip install "agent-paranoid-android[openai]==1.8.2rc2"
-python3 -m pip install "agent-paranoid-android[gigachat]==1.8.2rc2"
+python3 -m pip install "agent-paranoid-android==1.9.0rc2"
+python3 -m pip install "agent-paranoid-android[parquet]==1.9.0rc2"
+python3 -m pip install "agent-paranoid-android[mcp]==1.9.0rc2"
+python3 -m pip install "agent-paranoid-android[mcp,trino]==1.9.0rc2"
+python3 -m pip install "agent-paranoid-android[openai]==1.9.0rc2"
+python3 -m pip install "agent-paranoid-android[gigachat]==1.9.0rc2"
 ```
 
 These are alternative profiles, not sequential setup steps. The candidate does
