@@ -1,6 +1,7 @@
 from __future__ import annotations
 
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
+from contextlib import ExitStack
 from dataclasses import dataclass, replace
 import socket
 import ssl
@@ -192,8 +193,14 @@ def test_no_row_schema_inspection_rejects_unexpected_rows() -> None:
             session.describe_no_rows(query("SELECT unexpected"))
 
 
-def test_statement_budget_is_cumulative_across_session() -> None:
+@pytest.mark.parametrize("first_method", ["fetch_aggregate_dicts", "describe_no_rows"])
+@pytest.mark.parametrize("second_method", ["fetch_aggregate_dicts", "describe_no_rows"])
+def test_statement_budget_is_cumulative_across_session(
+    first_method: str, second_method: str,
+) -> None:
     cursors = [FakeCursor([]), FakeCursor([])]
+    if first_method == "describe_no_rows":
+        cursors[0].description = []
     connection = FakeConnection(cursors)
     limits = PostgresProfileLimits(max_statements=1)
     client = PostgresClient(
@@ -202,10 +209,14 @@ def test_statement_budget_is_cumulative_across_session() -> None:
     )
 
     with client.session() as session:
-        assert session.fetch_aggregate_dicts(query("SELECT 1")) == []
+        result = getattr(session, first_method)(query("SELECT 1"))
+        assert result == ([] if first_method == "fetch_aggregate_dicts" else ())
+        assert session._statements == 1
         with pytest.raises(PostgresBudgetExceeded, match="statement budget"):
-            session.fetch_aggregate_dicts(query("SELECT 2"))
+            getattr(session, second_method)(query("SELECT 2"))
+        assert session._statements == 1
 
+    assert connection._cursors == [cursors[1]]
     assert cursors[1].executions == []
 
 
@@ -414,3 +425,104 @@ def test_no_row_numeric_metadata_retains_only_valid_declared_shape(precision, sc
             assert result[0].data_type == expected
     assert cursor.closed
     assert cursor.fetch_sizes in ([1], [])
+
+
+class RecordingAdmissionConnection(FakeConnection):
+    def __init__(self, cursors: Sequence[FakeCursor], on_cursor: Callable[[], None]) -> None:
+        super().__init__(cursors)
+        self._on_cursor = on_cursor
+
+    def cursor(self) -> FakeCursor:
+        self._on_cursor()
+        return super().cursor()
+
+
+@pytest.mark.parametrize("method", ["fetch_aggregate_dicts", "describe_no_rows"])
+@pytest.mark.parametrize(("state", "error", "message"), [
+    ("malformed", TypeError, "PostgreSQL execution requires a trusted PostgresQuery"),
+    ("unopened", PostgresConnectionError, "PostgreSQL session is not open"),
+    ("deadline", PostgresBudgetExceeded, "PostgreSQL session deadline exceeded"),
+    ("statements", PostgresBudgetExceeded, "PostgreSQL statement budget exceeded"),
+])
+def test_public_query_admission_failure_order(
+    method: str, state: str, error: type[Exception], message: str,
+) -> None:
+    events: list[str] = []
+    now = 0.0
+
+    def clock() -> float:
+        events.append("clock")
+        return now
+
+    cursor = FakeCursor([])
+    connection = FakeConnection([cursor])
+    driver = FakeDriver(connection)
+    client = PostgresClient(
+        postgres_config(limits=PostgresProfileLimits(max_statements=1, max_seconds=1.0),
+                        password_env=None),
+        driver, clock=clock,
+    )
+    session = client.session()
+    opened = state in {"deadline", "statements"}
+    with ExitStack() as stack:
+        if opened:
+            stack.enter_context(session)
+            session._statements = 1
+        if state == "deadline":
+            now = 1.0  # Deadline precedes the already exhausted statement limit.
+        events.clear()
+        supplied = object() if state == "malformed" else query("SELECT fictional_aggregate")
+        with pytest.raises(error) as caught:
+            getattr(session, method)(supplied)
+        assert str(caught.value) == message
+        assert caught.value.__cause__ is None
+        assert caught.value.__context__ is None
+        assert events == (["clock"] if opened else [])
+        assert session._statements == (1 if opened else 0)
+        assert session._result_rows == session._result_cells == 0
+        assert connection._cursors == [cursor]
+        assert cursor.executions == []
+        assert bool(driver.connect_kwargs) is opened
+
+
+@pytest.mark.parametrize("method", ["fetch_aggregate_dicts", "describe_no_rows"])
+def test_public_query_admission_keeps_late_deadline_and_failed_execute(
+    method: str, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    events: list[tuple[str, int]] = []
+
+    def clock() -> float:
+        events.append(("clock", session._statements))
+        return 0.0
+
+    cursor = FakeCursor([], error=RuntimeError("fictional backend failure"))
+    connection = RecordingAdmissionConnection(
+        [cursor], lambda: events.append(("cursor", session._statements)))
+    client = PostgresClient(postgres_config(password_env=None),
+                            FakeDriver(connection), clock=clock)
+    session = client.session()
+    with session:
+        events.clear()
+        original_deadline = session._check_deadline
+
+        def deadline() -> None:
+            events.append(("deadline", session._statements))
+            original_deadline()
+
+        def existing_attribute(_query: PostgresQuery) -> None:
+            raise AssertionError("existing session attribute must not be used")
+
+        monkeypatch.setattr(session, "_check_deadline", deadline)
+        monkeypatch.setattr(session, "_admit_profile_query", existing_attribute, raising=False)
+        with pytest.raises(PostgresQueryError) as caught:
+            getattr(session, method)(query("SELECT fictional_aggregate"))
+        assert str(caught.value) == "PostgreSQL profiling query failed"
+        assert caught.value.__cause__ is None
+        assert caught.value.__suppress_context__ is True
+        assert events == [("deadline", 0), ("clock", 0), ("cursor", 1)]
+        assert session._statements == 1
+        assert session._result_rows == session._result_cells == 0
+        assert len(cursor.executions) == 1
+        assert cursor.closed is True
+    assert connection.closed is True
+
