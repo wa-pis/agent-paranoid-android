@@ -425,6 +425,17 @@ dispatches to the first handler that owns a command. `cli.py` retains the public
 entry point and a thin `run_command` compatibility wrapper with its existing
 test override points.
 
+### MCP Transport Budget Factory
+
+Both MCP servers retain their private transport-factory import names as aliases
+of one factory in `trino_work_budget`. Each call creates a fresh invocation
+budget, charges the complete raw transport payload once, then returns that
+budget. The keyword-only limits and their default object remain unchanged.
+The aliases retain their server call sites for replacement by application tests;
+private callable origin metadata now identifies the shared budget owner.
+Request-context lookup remains local to each server and no MCP or SDK dependency
+is added to the lower budget owner.
+
 ### Trino Configuration Migration
 
 `trino_config.py` now owns validated connection settings, allowlist inputs, and
