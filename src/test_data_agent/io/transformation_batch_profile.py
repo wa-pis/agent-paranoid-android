@@ -130,15 +130,13 @@ def temporary_batch_profile(root: Path, profile: BatchProfile, *, max_total_byte
             if path in query_sources:
                 data = query_sources[path].payload
                 source_limits[path].check(len(data))
-                consumed += len(data)
-                limit.check(consumed)
-                captured[path] = data
-                continue
-            snapshot = read_mapping_snapshot(root, path, max_bytes=max_total_bytes,
-                budget=budget, total_limit=limit, consumed_bytes=consumed,
-                input_limit=source_limits.get(path))
-            captured[path] = snapshot.payload
-            consumed += len(snapshot.payload)
+                limit.check(consumed + len(data))
+            else:
+                data = read_mapping_snapshot(root, path, max_bytes=max_total_bytes,
+                    budget=budget, total_limit=limit, consumed_bytes=consumed,
+                    input_limit=source_limits.get(path)).payload
+            captured[path] = data
+            consumed += len(data)
         if create_csv_policies:
             for item in profile.inputs:
                 source = SnapshotPart("source", item.entity, captured[item.source])
