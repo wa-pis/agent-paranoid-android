@@ -525,4 +525,3 @@ def test_public_query_admission_keeps_late_deadline_and_failed_execute(
         assert len(cursor.executions) == 1
         assert cursor.closed is True
     assert connection.closed is True
-
