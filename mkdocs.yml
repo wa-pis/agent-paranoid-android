@@ -125,6 +125,8 @@ nav:
         - Скачать: ru/downloads.md
         - Версии: ru/versions.md
         - Дорожная карта: ru/roadmap.md
+        - Статус 1.9.0rc2: ru/1.9.0rc2-release-status.md
+        - Изменения 1.9.0rc2: ru/release-notes-1.9.0rc2.md
         - Статус 1.9.0rc1: ru/1.9.0rc1-release-status.md
         - Изменения 1.9.0rc1: ru/release-notes-1.9.0rc1.md
       - История и сопровождение: ru/history.md

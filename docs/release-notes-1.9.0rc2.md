@@ -1,8 +1,12 @@
 # 1.9.0rc2 release notes
 
-**Unpublished candidate preparation.** Stable 1.8.2 remains recommended.
-See [candidate status](1.9.0rc2-release-status.md) and the
-[acceptance checklist](release-evidence-1.9.0rc2.md) for pending qualification.
+English · [Русский](ru/release-notes-1.9.0rc2.md)
+
+**Published candidate; public artifacts verified.** Stable 1.8.2 remains
+recommended. Published on 2026-12-31 from signed `v1.9.0rc2`, source
+`7cc406b3481a0d0dc915b5b1aecd23410db7321d`. See
+[candidate status](1.9.0rc2-release-status.md) and
+[release evidence](release-evidence-1.9.0rc2.md).
 
 ## Why RC2 is required
 
@@ -39,13 +43,24 @@ and exact-money example corrections. Follow the same
 runtime migration step. Python 3.11 remains the minimum, and dependency ranges,
 extras and locked versions are unchanged.
 
-Exact-source review, full gates, Ubuntu no-publish artifacts and actual
-installed-artifact acceptance remain pending for the integrated RC2 main merge.
-RC1 results and earlier RC2 feature-head qualification at
-`b80c9a6c764e519943bdd6809d1364b4b505c12e` keep their original identities and
-do not qualify this changed composition. No RC2 installation command or
-publication is authorized by this preparation; normal installation remains
-pinned to stable 1.8.2.
+Exact-source source/policy review, five main workflows, full local release and
+strict documentation gates, Ubuntu no-publish builds and the 22-profile actual
+installed-artifact matrix passed. GitHub/PyPI distributions match signed
+acceptance; the three GHCR indexes passed
+[public artifact verification](https://github.com/wa-pis/agent-paranoid-android/actions/runs/52915732559).
+These public checks are separate from pre-publication qualification and from
+verification of later documentation revisions.
+
+To evaluate RC2, use a separate environment and the exact pin:
+
+```bash
+python3 -m pip install "agent-paranoid-android==1.9.0rc2"
+test-data-agent doctor
+```
+
+Normal installation remains pinned to stable 1.8.2. Earlier RC2 qualification at
+`b80c9a6c764e519943bdd6809d1364b4b505c12e` excluded #845 and remains historical;
+neither it nor RC1 results is relabelled as acceptance of this changed source.
 
 Human security audit, participant ETL pilot, authenticated Trino provenance,
 competitor comparison and larger relational capacity remain open. Source-free

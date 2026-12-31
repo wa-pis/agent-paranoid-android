@@ -6,34 +6,31 @@ The [project-feedback handoff](development/project-feedback-review.md) preserves
 the preparation context. [1.8.2rc2 acceptance](release-evidence-1.8.2rc2.md)
 records the actual signed release, exact-source gates and public artifacts.
 
-## 1.9.0rc2 Unpublished Preparation
+## 1.9.0rc2 Published Candidate
 
-Candidate [1.9.0rc2](1.9.0rc2-release-status.md) builds on published
-`v1.9.0rc1` at `21e4b9c80f3ee7c5a439bc27222326569c457879` and includes
-[PR #845](https://github.com/wa-pis/agent-paranoid-android/pull/845), main
-`f99231876089c4b24c5e58fefb0546b99d16731e`. Its bounded internal refactoring
-stack from PRs #838, #839 and #840 covers shared SQL configuration/aggregate
-normalization, detached value-free errors and capacity phase ownership; see the
-[program ledger](development/deep-refactor-original-targets.md).
-The three test-only changes from
-[PR #844](https://github.com/wa-pis/agent-paranoid-android/pull/844), the #845
-documentation-workflow classification guard and release-version/docs metadata
-are also included. Public execution and transformation activation are retained.
+The owner authorized signed acceptance and publication of
+[1.9.0rc2](1.9.0rc2-release-status.md) on 2026-12-31 from exact package source
+`7cc406b3481a0d0dc915b5b1aecd23410db7321d`, tree
+`8b5edeeffaa7d5738f45f42cf4ba6798c46f06de`. Its signed annotated tag,
+GitHub Release, PyPI distributions and three signed GHCR images are published.
+[Public artifact verification](release-evidence-1.9.0rc2.md#public-artifact-verification)
+passed; later factual documentation has a separate revision and verification.
+Stable catalog, pins and default remain on 1.8.2.
 
-Runtime and test changes fall outside the version/documentation-only stable-promotion
-exception, so this composition needs a new candidate and fresh full acceptance.
-The [release notes](release-notes-1.9.0rc2.md) describe that scope;
-the [acceptance checklist](release-evidence-1.9.0rc2.md) keeps final source
-review, full gates, Ubuntu no-publish distributions and actual installed-artifact
-acceptance pending until bound to the final RC2 main merge. RC1 checks and
-earlier RC2 feature-head qualification at
-`b80c9a6c764e519943bdd6809d1364b4b505c12e` retain their original identities and
-cannot qualify the integrated source.
+The accepted composition includes #845 and its #838–#840 refactoring stack,
+the three #844 test repairs, the documentation workflow classification guard
+and release metadata. Runtime/test changes required a new candidate and fresh
+complete-source review, five main workflows, local full release gates, Ubuntu
+preflight and actual installed-artifact acceptance. The
+[release notes](release-notes-1.9.0rc2.md) describe scope and retained migration;
+the [evidence](release-evidence-1.9.0rc2.md) binds actual results, distributions
+and public verification to the exact source.
 
-This preparation does not authorize a tag, release, package, image or
-documentation publication. Keep the stable catalog, pins and default on 1.8.2.
-Record completed exact-source evidence externally after the candidate freeze;
-collecting receipts must not change the qualified source bytes.
+The immutable tagged preparation and earlier no-publication qualification remain
+historical. RC1 receipts and earlier RC2 `b80c9a6` receipts, which excluded #845,
+were not reused as final-main qualification. This publication does not promote
+stable 1.9.0, close external/program debt, approve a dataset or activate a new
+transformation extension.
 
 ## 1.9.0rc1 Published Candidate
 
