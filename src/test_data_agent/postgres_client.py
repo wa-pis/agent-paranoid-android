@@ -142,14 +142,7 @@ class PostgresProfileSession:
     ) -> list[dict[str, object]]:
         """Fetch trusted metadata or aggregate rows without exposing backend errors."""
 
-        if not isinstance(query, PostgresQuery):
-            raise TypeError("PostgreSQL execution requires a trusted PostgresQuery")
-        if self._connection is None:
-            raise PostgresConnectionError("PostgreSQL session is not open")
-        self._check_deadline()
-        if self._statements >= self._config.limits.max_statements:
-            raise PostgresBudgetExceeded("PostgreSQL statement budget exceeded")
-        self._statements += 1
+        _admit_profile_query(self, query)
         cursor: Any = None
         try:
             cursor = self._connection.cursor()
@@ -195,14 +188,7 @@ class PostgresProfileSession:
     ) -> tuple[PostgresResultColumn, ...]:
         """Inspect a trusted zero-row query without retaining source values."""
 
-        if not isinstance(query, PostgresQuery):
-            raise TypeError("PostgreSQL execution requires a trusted PostgresQuery")
-        if self._connection is None:
-            raise PostgresConnectionError("PostgreSQL session is not open")
-        self._check_deadline()
-        if self._statements >= self._config.limits.max_statements:
-            raise PostgresBudgetExceeded("PostgreSQL statement budget exceeded")
-        self._statements += 1
+        _admit_profile_query(self, query)
         cursor: Any = None
         try:
             cursor = self._connection.cursor()
@@ -251,6 +237,17 @@ class PostgresProfileSession:
     def _check_deadline(self) -> None:
         if self._clock() >= self._deadline:
             raise PostgresBudgetExceeded("PostgreSQL session deadline exceeded")
+
+
+def _admit_profile_query(session: PostgresProfileSession, query: PostgresQuery) -> None:
+    if not isinstance(query, PostgresQuery):
+        raise TypeError("PostgreSQL execution requires a trusted PostgresQuery")
+    if session._connection is None:
+        raise PostgresConnectionError("PostgreSQL session is not open")
+    session._check_deadline()
+    if session._statements >= session._config.limits.max_statements:
+        raise PostgresBudgetExceeded("PostgreSQL statement budget exceeded")
+    session._statements += 1
 
 
 def _connection_failure_message(exc: Exception) -> str:
