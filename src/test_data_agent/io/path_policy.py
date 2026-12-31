@@ -23,8 +23,10 @@ def _identity(value: os.stat_result) -> PathIdentity:
     return PathIdentity(value.st_dev, value.st_ino, value.st_mode)
 
 
-def _file_version(value: os.stat_result) -> tuple[PathIdentity, int, int]:
-    return _identity(value), value.st_ctime_ns, value.st_size
+def _file_version(
+    value: os.stat_result | None,
+) -> tuple[PathIdentity, int, int] | None:
+    return None if value is None else (_identity(value), value.st_ctime_ns, value.st_size)
 
 
 def _file_content_version(value: os.stat_result) -> tuple[PathIdentity, int, int]:
@@ -147,11 +149,7 @@ def atomic_binary_writer(
             staged = _file_content_version(os.fstat(handle.fileno()))
             handle.close()
             current = _stat_at(parent, name)
-            if original is None:
-                changed = current is not None
-            else:
-                changed = current is None or _file_version(current) != _file_version(original)
-            if changed:
+            if _file_version(current) != _file_version(original):
                 raise ValueError("output path changed during publication")
             backup_name = None
             backup_created = False
@@ -172,8 +170,7 @@ def atomic_binary_writer(
                 if check_publication is not None:
                     current = _stat_at(parent, name)
                     expected = _stat_at(parent, backup_name) if backup_created and backup_name is not None else original
-                    if ((expected is None and current is not None)
-                            or (expected is not None and (current is None or _file_version(current) != _file_version(expected)))):
+                    if _file_version(current) != _file_version(expected):
                         raise ValueError("output path changed during publication")
                 temporary = _stat_at(parent, temporary_name)
                 if temporary is None or _file_content_version(temporary) != staged:
@@ -191,14 +188,14 @@ def atomic_binary_writer(
                 if check_publication is not None:
                     check_publication()
                 current = _stat_at(parent, name)
-                if current is None or _file_version(current) != _file_version(replacement):
+                if _file_version(current) != _file_version(replacement):
                     raise ValueError("output path changed during publication")
             except BaseException:
                 if published and check_publication is not None:
                     retain_backup = backup_created
                     current = _stat_at(parent, name)
                     if (replacement is None or _file_content_version(replacement) != staged
-                            or current is None or _file_version(current) != _file_version(replacement)):
+                            or _file_version(current) != _file_version(replacement)):
                         raise ValueError("output path changed during rollback") from None
                     if backup_name is None:
                         os.unlink(name, dir_fd=parent)
