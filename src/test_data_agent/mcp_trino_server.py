@@ -124,6 +124,7 @@ from test_data_agent.trino_sql_policy import (
     validate_table_references_allowed as validate_table_references_allowed,
 )
 from test_data_agent.trino_work_budget import (
+    _new_transport_work_budget as _new_transport_query_work_budget,
     DEFAULT_QUERY_WORK_LIMITS,
     QueryWorkBudget,
     QueryWorkBudgetExceeded,
@@ -398,16 +399,6 @@ def trino_mcp_services(
         )
         for tool in trino_mcp_tools()
     ]
-
-
-def _new_transport_query_work_budget(
-    raw_payload_bytes: int,
-    *,
-    work_limits: QueryWorkLimits = DEFAULT_QUERY_WORK_LIMITS,
-) -> QueryWorkBudget:
-    budget = QueryWorkBudget(work_limits)
-    budget.consume_raw_transport_payload_bytes(raw_payload_bytes)
-    return budget
 
 
 def _current_transport_query_work_budget() -> QueryWorkBudget | None:

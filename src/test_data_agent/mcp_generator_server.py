@@ -79,6 +79,7 @@ from test_data_agent.rules.models import (
 from test_data_agent.rules.validation import BusinessValidationReport
 from test_data_agent.safety import assert_profile_safe
 from test_data_agent.trino_work_budget import (
+    _new_transport_work_budget as _new_transport_work_budget,
     DEFAULT_QUERY_WORK_LIMITS,
     InvocationGenerationBudget,
     QueryWorkBudget,
@@ -863,16 +864,6 @@ def generator_mcp_services(
         with_query_work_budget(tool, work_limits, budget_provider=budget_provider)
         for tool in tools
     ]
-
-
-def _new_transport_work_budget(
-    raw_payload_bytes: int,
-    *,
-    work_limits: QueryWorkLimits = DEFAULT_QUERY_WORK_LIMITS,
-) -> QueryWorkBudget:
-    budget = QueryWorkBudget(work_limits)
-    budget.consume_raw_transport_payload_bytes(raw_payload_bytes)
-    return budget
 
 
 def _current_transport_work_budget() -> QueryWorkBudget | None:
