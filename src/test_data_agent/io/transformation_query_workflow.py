@@ -97,7 +97,7 @@ def _temporary_query_batch_profile(root: Path, profile: BatchProfile, *,
                 resolve_input_limit(dimension, policy.resource_limits, os.environ).check(amount, requested=True)
             admitted.append((item.source, binding, policy, policy_bytes))
             policy_bytes_total += len(policy_bytes)
-        for source_path, binding, policy, _ in admitted:
+        for source_name, binding, policy, _ in admitted:
             if binding.max_bytes > max_total_bytes - captured_bytes - policy_bytes_total:
                 raise ValueError
             seconds = min(binding.max_seconds, budget.remaining_seconds())
@@ -119,7 +119,7 @@ def _temporary_query_batch_profile(root: Path, profile: BatchProfile, *,
             budget.check("common SQL capture")
             if captured_bytes + len(source.payload) > max_total_bytes:
                 raise ValueError
-            captured[source_path] = source
+            captured[source_name] = source
             captured_bytes += len(source.payload)
     except (GenerationLimitError, TransformationLimitError, QueryWorkBudgetExceeded):
         raise
