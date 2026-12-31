@@ -237,7 +237,7 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Release candidate / not stable</strong> · Package 1.9.0rc2
   <br>Package source 7cc406b3481a0d0dc915b5b1aecd23410db7321d
-  <br>Documentation 7cc406b3481a0d0dc915b5b1aecd23410db7321d
+  <br>Documentation 301a07f67d7a430d08580efe661ddcae46b34ed9
   <br><a href="../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
 </aside>
 
@@ -246,9 +246,10 @@
                 <h1 id="installation">Installation<a class="headerlink" href="#installation" title="Permanent link">&para;</a></h1>
 <p>English · <a href="../../ru/getting-started/installation/">Русский</a></p>
 <p>Stable <code>1.8.2</code> is the recommended default.</p>
-<p>Candidate <code>1.9.0rc2</code> is unpublished local preparation. Its
-<a href="../../1.9.0rc2-release-status/">status</a> tracks pending exact-source, Ubuntu and
-installed-artifact acceptance. RC2 installation commands await publication.
+<p>Candidate <code>1.9.0rc2</code> is published with verified public packages and images;
+see its <a href="../../1.9.0rc2-release-status/">status</a> and the separate-environment
+<a href="#candidate-evaluation">exact candidate pins</a> below. Later documentation
+revisions have separate acceptance.
 Candidate <code>1.9.0rc1</code> is published with verified public artifacts; see its
 <a href="../../1.9.0rc1-release-status/">status</a>. The default installation commands below
 continue to use stable <code>1.8.2</code>.</p>
@@ -342,14 +343,14 @@ Shell completion has its own <a href="../../reference/shell-completion/">referen
 or <a href="../../how-to/postgresql/">Profile PostgreSQL</a> for an allowlisted database.</p>
 <h2 id="candidate-evaluation">Candidate Evaluation<a class="headerlink" href="#candidate-evaluation" title="Permanent link">&para;</a></h2>
 <p>Stable 1.8.2 is the publicly verified recommended release. To evaluate the
-<a href="../../1.8.2rc2-release-status/">published candidate</a>, choose one exact
+<a href="../../1.9.0rc2-release-status/">published candidate</a>, choose one exact
 installation in a separate environment:</p>
-<pre><code class="language-bash">python3 -m pip install &quot;agent-paranoid-android==1.8.2rc2&quot;
-python3 -m pip install &quot;agent-paranoid-android[parquet]==1.8.2rc2&quot;
-python3 -m pip install &quot;agent-paranoid-android[mcp]==1.8.2rc2&quot;
-python3 -m pip install &quot;agent-paranoid-android[mcp,trino]==1.8.2rc2&quot;
-python3 -m pip install &quot;agent-paranoid-android[openai]==1.8.2rc2&quot;
-python3 -m pip install &quot;agent-paranoid-android[gigachat]==1.8.2rc2&quot;
+<pre><code class="language-bash">python3 -m pip install &quot;agent-paranoid-android==1.9.0rc2&quot;
+python3 -m pip install &quot;agent-paranoid-android[parquet]==1.9.0rc2&quot;
+python3 -m pip install &quot;agent-paranoid-android[mcp]==1.9.0rc2&quot;
+python3 -m pip install &quot;agent-paranoid-android[mcp,trino]==1.9.0rc2&quot;
+python3 -m pip install &quot;agent-paranoid-android[openai]==1.9.0rc2&quot;
+python3 -m pip install &quot;agent-paranoid-android[gigachat]==1.9.0rc2&quot;
 </code></pre>
 <p>These are alternative profiles, not sequential setup steps. The candidate does
 not authorize source-row access or replace specification and dataset approval.</p>

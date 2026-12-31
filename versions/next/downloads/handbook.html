@@ -40,7 +40,7 @@
 <aside aria-label="Documentation version" class="documentation-identity">
 <strong>Release candidate / not stable</strong> · Package 1.9.0rc2
   <br/>Package source 7cc406b3481a0d0dc915b5b1aecd23410db7321d
-  <br/>Documentation 7cc406b3481a0d0dc915b5b1aecd23410db7321d
+  <br/>Documentation 301a07f67d7a430d08580efe661ddcae46b34ed9
   <br/><a href="https://wa-pis.github.io/agent-paranoid-android/versions/stable/">Stable version selector</a> · <a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc2/downloads/">Downloads</a>
 </aside>
 <section class="handbook-cover"><h1>Agent Paranoid Android</h1><p>User Handbook / Руководство пользователя</p><p>Reproducible synthetic test data for CSV and database workflows</p></section>
@@ -68,11 +68,11 @@ without copying source rows. Start with a file, safe database metadata, or an
 explicit specification, then review the plan before generating fresh values.</p>
 <p><a id="index-project-status"></a></p>
 <p>Stable <code>1.8.2</code> is the recommended release.</p>
-<p>Candidate <code>1.9.0rc2</code> is being prepared locally. Its
-<a href="#1.9.0rc2-release-status">status</a>, <a href="#release-notes-1.9.0rc2">release notes</a>
-and <a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc2/release-evidence-1.9.0rc2/">acceptance checklist</a> record the bounded
-refactoring/test scope, including #845, and pending final-main source and artifact
-qualification.</p>
+<p>Candidate <code>1.9.0rc2</code> is published; public packages and images are verified.
+Its <a href="#1.9.0rc2-release-status">status</a>, <a href="#release-notes-1.9.0rc2">release notes</a>
+and <a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc2/release-evidence-1.9.0rc2/">evidence</a> record the accepted #845/refactoring
+and #844/test composition, exact source and public checks. Each later
+documentation revision has separate acceptance.</p>
 <p>Candidate <code>1.9.0rc1</code> is published; public artifacts are verified. See its
 <a href="#1.9.0rc1-release-status">status</a> and <a href="#release-notes-1.9.0rc1">release notes</a>.
 The <a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc2/release-evidence-1.9.0rc1/">release evidence</a> records exact-source
@@ -164,9 +164,10 @@ metadata, never raw PII, secrets or source rows. See the
 <a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc2/history/">History And Maintenance</a>.</p></section><section class="print-page" heading-number="1.2" id="getting-started-installation"><h1 aria-level="2" id="getting-started-installation-installation">Installation<a class="headerlink" href="#getting-started-installation-installation" title="Permanent link">¶</a></h1>
 <p>English · <a href="#ru-getting-started-installation">Русский</a></p>
 <p>Stable <code>1.8.2</code> is the recommended default.</p>
-<p>Candidate <code>1.9.0rc2</code> is unpublished local preparation. Its
-<a href="#1.9.0rc2-release-status">status</a> tracks pending exact-source, Ubuntu and
-installed-artifact acceptance. RC2 installation commands await publication.
+<p>Candidate <code>1.9.0rc2</code> is published with verified public packages and images;
+see its <a href="#1.9.0rc2-release-status">status</a> and the separate-environment
+<a href="#getting-started-installation-candidate-evaluation">exact candidate pins</a> below. Later documentation
+revisions have separate acceptance.
 Candidate <code>1.9.0rc1</code> is published with verified public artifacts; see its
 <a href="#1.9.0rc1-release-status">status</a>. The default installation commands below
 continue to use stable <code>1.8.2</code>.</p>
@@ -260,14 +261,14 @@ Shell completion has its own <a href="https://wa-pis.github.io/agent-paranoid-an
 or <a href="#how-to-postgresql">Profile PostgreSQL</a> for an allowlisted database.</p>
 <h2 aria-level="3" id="getting-started-installation-candidate-evaluation">Candidate Evaluation<a class="headerlink" href="#getting-started-installation-candidate-evaluation" title="Permanent link">¶</a></h2>
 <p>Stable 1.8.2 is the publicly verified recommended release. To evaluate the
-<a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc2/1.8.2rc2-release-status/">published candidate</a>, choose one exact
+<a href="#1.9.0rc2-release-status">published candidate</a>, choose one exact
 installation in a separate environment:</p>
-<pre><code class="language-bash">python3 -m pip install "agent-paranoid-android==1.8.2rc2"
-python3 -m pip install "agent-paranoid-android[parquet]==1.8.2rc2"
-python3 -m pip install "agent-paranoid-android[mcp]==1.8.2rc2"
-python3 -m pip install "agent-paranoid-android[mcp,trino]==1.8.2rc2"
-python3 -m pip install "agent-paranoid-android[openai]==1.8.2rc2"
-python3 -m pip install "agent-paranoid-android[gigachat]==1.8.2rc2"
+<pre><code class="language-bash">python3 -m pip install "agent-paranoid-android==1.9.0rc2"
+python3 -m pip install "agent-paranoid-android[parquet]==1.9.0rc2"
+python3 -m pip install "agent-paranoid-android[mcp]==1.9.0rc2"
+python3 -m pip install "agent-paranoid-android[mcp,trino]==1.9.0rc2"
+python3 -m pip install "agent-paranoid-android[openai]==1.9.0rc2"
+python3 -m pip install "agent-paranoid-android[gigachat]==1.9.0rc2"
 </code></pre>
 <p>These are alternative profiles, not sequential setup steps. The candidate does
 not authorize source-row access or replace specification and dataset approval.</p></section><section class="print-page" heading-number="1.3" id="getting-started-first-csv"><h1 aria-level="2" id="getting-started-first-csv-first-csv-dataset">First CSV Dataset<a class="headerlink" href="#getting-started-first-csv-first-csv-dataset" title="Permanent link">¶</a></h1>
@@ -3218,65 +3219,81 @@ completion or private-data suitability. Provider adapters remain experimental;
 resource and artifact durability limits remain in their respective guides.</p>
 <p>Resolved findings and their original risk dispositions are retained in
 <a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc2/security-history/">Historical Security Findings</a>.</p></section></section><section class="print-page md-section" heading-number="6" id="section-6"><h1>Documentation<a class="headerlink" href="#section-6" title="Permanent link"></a></h1><section class="print-page" heading-number="6.1" id="1.9.0rc2-release-status"><h1 aria-level="2" id="1.9.0rc2-release-status-190rc2-release-status">1.9.0rc2 release status<a class="headerlink" href="#1.9.0rc2-release-status-190rc2-release-status" title="Permanent link">¶</a></h1>
-<p><strong>Unpublished candidate preparation.</strong>
-Stable <a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc2/1.8.2-release-status/">1.8.2 remains recommended</a>. RC2 has no accepted
-final source identity or published artifacts. The
-<a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc2/release-evidence-1.9.0rc2/">acceptance checklist</a> records the pending work;
-the <a href="#release-notes-1.9.0rc2">release notes</a> describe the fixed scope.</p>
-<h2 aria-level="3" id="1.9.0rc2-release-status-preparation-scope">Preparation scope<a class="headerlink" href="#1.9.0rc2-release-status-preparation-scope" title="Permanent link">¶</a></h2>
-<p>The published comparison baseline is <code>v1.9.0rc1</code>, source
-<code>21e4b9c80f3ee7c5a439bc27222326569c457879</code>. The integrated preparation includes
-main <code>f99231876089c4b24c5e58fefb0546b99d16731e</code> through
-<a href="https://github.com/wa-pis/agent-paranoid-android/pull/845">PR #845</a>, including
-the internal refactoring developed in PRs #838, #839 and #840. Its scope is
-shared SQL configuration and aggregate normalization, detached value-free error
-boundaries, per-entity capacity forecasts and relational capacity preflight.
-It also includes the documentation-workflow classification regression guard.
-See the <a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc2/development/deep-refactor-original-targets/">refactoring ledger</a> for
-the bounded increments and remaining program goals.</p>
-<p><a href="https://github.com/wa-pis/agent-paranoid-android/pull/844">PR #844</a> contributes
-these three test changes:</p>
+<p>English · <a href="#ru-1.9.0rc2-release-status">Русский</a></p>
+<p><strong>Published candidate; public artifacts verified.</strong> Stable
+<a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc2/1.8.2-release-status/">1.8.2 remains recommended</a>. The owner authorized signed
+acceptance and publication on 2026-12-31. Signed annotated <code>v1.9.0rc2</code> identifies
+package source <code>7cc406b3481a0d0dc915b5b1aecd23410db7321d</code>, tree
+<code>8b5edeeffaa7d5738f45f42cf4ba6798c46f06de</code>. The
+<a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc2/release-evidence-1.9.0rc2/">release evidence</a> records completed source,
+publication and public-artifact checks; the
+<a href="#release-notes-1.9.0rc2">release notes</a> describe the fixed scope.</p>
+<h2 aria-level="3" id="1.9.0rc2-release-status-accepted-composition">Accepted composition<a class="headerlink" href="#1.9.0rc2-release-status-accepted-composition" title="Permanent link">¶</a></h2>
+<p><a href="https://github.com/wa-pis/agent-paranoid-android/pull/846">PR #846</a> merged the
+independently reviewed complete candidate at the package SHA above. It includes
+<a href="https://github.com/wa-pis/agent-paranoid-android/pull/845">#845</a> and its #838–#840
+refactoring: shared SQL configuration and aggregate normalization, detached
+value-free error boundaries, per-entity capacity forecasts and relational
+capacity preflight. The documentation-workflow classification guard, three #844
+test repairs and release metadata are also included. The
+<a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc2/development/deep-refactor-original-targets/">refactoring ledger</a> retains the
+bounded measurements and unfinished numerical program goals.</p>
+<p>The #844 fictional documentation overlay and activation-patch composition retain
+the archived patches. The controlling-TTY regression covers a 1.1-second quiet
+startup within the existing shared 15-second deadline, retaining approval,
+privacy and receipt assertions. Runtime and test changes required a new
+candidate rather than a version/documentation-only promotion of RC1.</p>
+<h2 aria-level="3" id="1.9.0rc2-release-status-completed-acceptance-and-publication">Completed acceptance and publication<a class="headerlink" href="#1.9.0rc2-release-status-completed-acceptance-and-publication" title="Permanent link">¶</a></h2>
 <ul>
-<li>A fictional publication-documentation overlay restores current wording after
-  historical activation patches without editing those archived patches.</li>
-<li>Activation-patch composition includes that overlay and checks restoration of
-  the current contract.</li>
-<li>The controlling-TTY approval regression allows quiet process startup within
-  the existing shared 15-second deadline and covers a 1.1-second startup delay.
-  The existing approval, privacy and receipt assertions remain intact.</li>
+<li>Independent technical AI source/policy and artifact/evidence reviews found no
+  unresolved P1/P2 findings on the complete source and its exact-main binding.</li>
+<li>CI, Containers, Documentation, Security and Scorecard passed on the exact
+  package SHA; CI covered Python 3.11–3.15.</li>
+<li>Ubuntu no-publish preflight passed 8,246 tests with 35 conditional skips and
+  93.15% line coverage. Dedicated Documentation jobs covered the docs-group cases.</li>
+<li>Twenty-two isolated installed-artifact profiles passed in one attempt with
+  220 successful commands: Python 3.11–3.14, wheel/extras, two sdist profiles,
+  seven actual MCP profiles and two upgrades from official stable 1.8.2.</li>
+<li>The signed schema-1 tag binds exact source, eighteen finding dispositions,
+  independent technical AI approval, four main gates and both actual Ubuntu
+  distribution hashes. Scorecard and Ubuntu are recorded separately.</li>
 </ul>
-<p>Runtime and test changes require a fresh RC under the stable-promotion rules.
-They are not a version/documentation-only promotion of RC1. The final candidate
-merge commit and tree will be recorded by the exact-source acceptance receipts
-after preparation.</p>
-<h2 aria-level="3" id="1.9.0rc2-release-status-acceptance-still-required">Acceptance still required<a class="headerlink" href="#1.9.0rc2-release-status-acceptance-still-required" title="Permanent link">¶</a></h2>
-<p>Independent review of the complete frozen RC2 source, full release and strict
-documentation gates, exact-source workflow checks, Ubuntu no-publish builds and
-hashes, and actual isolated wheel/sdist acceptance remain pending. Include
-optional installation profiles, real MCP client profiles and upgrades from
-stable 1.8.2 in installed-artifact acceptance; retain failed attempts with their
-actual source and environment identities.</p>
-<p>The <a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc2/release-evidence-1.9.0rc1/">published RC1 evidence</a> retains its own source,
-artifacts and successful results. Earlier RC2 qualification at feature head
-<code>b80c9a6c764e519943bdd6809d1364b4b505c12e</code> excluded #845 and remains historical.
-Neither qualifies the integrated candidate or its final main merge. Record new
-receipts externally after freezing the final source so evidence collection does
-not change the source being tested.</p>
-<p>No RC2 publication is authorized by this preparation. Tag/signing, GitHub
-Release, PyPI, GHCR and documentation publication require a separate release
-decision after acceptance. Stable pins, catalog and default remain 1.8.2.</p>
-<h2 aria-level="3" id="1.9.0rc2-release-status-compatibility-and-retained-limits">Compatibility and retained limits<a class="headerlink" href="#1.9.0rc2-release-status-compatibility-and-retained-limits" title="Permanent link">¶</a></h2>
-<p>RC2 adds no runtime migration beyond the
-<a href="#release-notes-1.9.0rc1-migration-from-182">RC1 migration guidance</a>.
-Python 3.11 remains the minimum; dependency ranges, extras and locked versions
-are retained. Human security audit, participant ETL pilot, authenticated Trino
-provenance, competitor comparison and larger relational capacity remain open.
-Technical AI review is not human audit or dataset consent. Candidate acceptance
-does not authorize real data access, preservation approval or new transformation
-activation.</p></section><section class="print-page" heading-number="6.2" id="release-notes-1.9.0rc2"><h1 aria-level="2" id="release-notes-1.9.0rc2-190rc2-release-notes">1.9.0rc2 release notes<a class="headerlink" href="#release-notes-1.9.0rc2-190rc2-release-notes" title="Permanent link">¶</a></h1>
-<p><strong>Unpublished candidate preparation.</strong> Stable 1.8.2 remains recommended.
-See <a href="#1.9.0rc2-release-status">candidate status</a> and the
-<a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc2/release-evidence-1.9.0rc2/">acceptance checklist</a> for pending qualification.</p>
+<p><a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/52911702508">Release 52911702508</a>,
+automatically dispatched <a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/52913027745">PyPI 52913027745</a>
+and <a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/52911702298">Containers 52911702298</a>
+succeeded. The candidate is public on
+<a href="https://github.com/wa-pis/agent-paranoid-android/releases/tag/v1.9.0rc2">GitHub</a> and
+<a href="https://pypi.org/project/agent-paranoid-android/1.9.0rc2/">PyPI</a>.
+<a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/52915732559">Artifacts verifier 52915732559</a>
+passed all 13 jobs: release resolution, eight public installation profiles, one
+Python workflow and three signed multi-platform images. Its documentation step
+was skipped for artifacts scope. Public image workloads ran on AMD64; the
+separate pre-publication six target/platform checks covered AMD64 and ARM64.</p>
+<h2 aria-level="3" id="1.9.0rc2-release-status-documentation-identity-and-retained-limits">Documentation identity and retained limits<a class="headerlink" href="#1.9.0rc2-release-status-documentation-identity-and-retained-limits" title="Permanent link">¶</a></h2>
+<p>Package source remains <code>7cc406b3481a0d0dc915b5b1aecd23410db7321d</code>. This factual
+documentation uses a later, separate revision: <code>documentation.json</code>
+exposes <code>documentation_revision</code> separately from <code>package_commit</code>. The
+<a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc2/">numbered guide</a>
+and <code>next</code> alias are labelled release candidate / not stable. The root, stable
+alias, catalog and normal installation pins stay on 1.8.2. The immutable tagged
+README and PyPI description retain their historical preparation checkpoint.
+Documentation publication verification is a separate exact-revision check
+against retained build bytes, not a result of artifacts scope.</p>
+<p>Python 3.11 remains the minimum; dependencies, extras and locks are retained.
+Follow the <a href="#release-notes-1.9.0rc1-migration-from-182">RC1 migration guidance</a>;
+RC2 adds no runtime migration step. RC1 results and earlier RC2 feature-head
+<code>b80c9a6c764e519943bdd6809d1364b4b505c12e</code> remain historical and do not qualify
+this composition.</p>
+<p>Human security audit, participant ETL pilot, authenticated Trino provenance,
+competitor comparison and larger relational capacity remain open. Technical AI
+review is not human audit or dataset consent. Publication grants no real-data
+access, preservation approval or new transformation activation.</p></section><section class="print-page" heading-number="6.2" id="release-notes-1.9.0rc2"><h1 aria-level="2" id="release-notes-1.9.0rc2-190rc2-release-notes">1.9.0rc2 release notes<a class="headerlink" href="#release-notes-1.9.0rc2-190rc2-release-notes" title="Permanent link">¶</a></h1>
+<p>English · <a href="#ru-release-notes-1.9.0rc2">Русский</a></p>
+<p><strong>Published candidate; public artifacts verified.</strong> Stable 1.8.2 remains
+recommended. Published on 2026-12-31 from signed <code>v1.9.0rc2</code>, source
+<code>7cc406b3481a0d0dc915b5b1aecd23410db7321d</code>. See
+<a href="#1.9.0rc2-release-status">candidate status</a> and
+<a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc2/release-evidence-1.9.0rc2/">release evidence</a>.</p>
 <h2 aria-level="3" id="release-notes-1.9.0rc2-why-rc2-is-required">Why RC2 is required<a class="headerlink" href="#release-notes-1.9.0rc2-why-rc2-is-required" title="Permanent link">¶</a></h2>
 <p>RC2 builds on published <code>v1.9.0rc1</code> at
 <code>21e4b9c80f3ee7c5a439bc27222326569c457879</code> and includes the internal refactoring
@@ -3306,13 +3323,20 @@ and exact-money example corrections. Follow the same
 <a href="#release-notes-1.9.0rc1-migration-from-182">migration guidance</a>; RC2 adds no
 runtime migration step. Python 3.11 remains the minimum, and dependency ranges,
 extras and locked versions are unchanged.</p>
-<p>Exact-source review, full gates, Ubuntu no-publish artifacts and actual
-installed-artifact acceptance remain pending for the integrated RC2 main merge.
-RC1 results and earlier RC2 feature-head qualification at
-<code>b80c9a6c764e519943bdd6809d1364b4b505c12e</code> keep their original identities and
-do not qualify this changed composition. No RC2 installation command or
-publication is authorized by this preparation; normal installation remains
-pinned to stable 1.8.2.</p>
+<p>Exact-source source/policy review, five main workflows, full local release and
+strict documentation gates, Ubuntu no-publish builds and the 22-profile actual
+installed-artifact matrix passed. GitHub/PyPI distributions match signed
+acceptance; the three GHCR indexes passed
+<a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/52915732559">public artifact verification</a>.
+These public checks are separate from pre-publication qualification and from
+verification of later documentation revisions.</p>
+<p>To evaluate RC2, use a separate environment and the exact pin:</p>
+<pre><code class="language-bash">python3 -m pip install "agent-paranoid-android==1.9.0rc2"
+test-data-agent doctor
+</code></pre>
+<p>Normal installation remains pinned to stable 1.8.2. Earlier RC2 qualification at
+<code>b80c9a6c764e519943bdd6809d1364b4b505c12e</code> excluded #845 and remains historical;
+neither it nor RC1 results is relabelled as acceptance of this changed source.</p>
 <p>Human security audit, participant ETL pilot, authenticated Trino provenance,
 competitor comparison and larger relational capacity remain open. Source-free
 generation, bounded read-only database access and existing local transformation
@@ -3488,12 +3512,11 @@ transformation extension.</p></section></section><section class="print-page md-s
 <p><a href="#index">English</a> · Русский</p>
 <p>Agent Paranoid Android создаёт воспроизводимые синтетические тестовые данные по структуре CSV, безопасному профилю или проверенному <code>DatasetSpec</code>. Он нужен, когда важны схема, связи и бизнес-правила, а исходные строки нельзя передавать разработчикам.</p>
 <p>Рекомендуемая стабильная версия — <strong>1.8.2</strong>. См. <a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc2/1.8.2-release-status/">статус выпуска</a>.</p>
-<p>Кандидат <code>1.9.0rc2</code> готовится локально и не опубликован. Его
-<a href="#1.9.0rc2-release-status">статус — English</a>,
-<a href="#release-notes-1.9.0rc2">изменения — English</a> и
-<a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc2/release-evidence-1.9.0rc2/">чеклист приёмки — English</a> описывают
-ограниченный рефакторинг и исправления тестов, включая #845, и ожидающую
-приёмку точного итогового SHA main и его артефактов.</p>
+<p>Кандидат <code>1.9.0rc2</code> опубликован; публичные пакеты и образы проверены.
+<a href="#ru-1.9.0rc2-release-status">Статус</a>, <a href="#ru-release-notes-1.9.0rc2">изменения</a> и
+<a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc2/ru/release-evidence-1.9.0rc2/">свидетельства</a> фиксируют принятый состав #845/
+рефакторинга и #844/тестов, точные исходники и публичные проверки. Каждая
+последующая редакция документации проходит отдельную приёмку.</p>
 <p>Кандидат <code>1.9.0rc1</code> опубликован; публичные артефакты проверены. См.
 <a href="#ru-1.9.0rc1-release-status">статус</a> и <a href="#ru-release-notes-1.9.0rc1">изменения</a>.
 <a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc2/ru/release-evidence-1.9.0rc1/">Свидетельства выпуска</a> отделяют квалификацию
@@ -3558,10 +3581,10 @@ transformation extension.</p></section></section><section class="print-page md-s
 собственных проверок.</p>
 <p><a href="#getting-started-installation">English</a> · Русский</p>
 <p>Рекомендуемая стабильная версия — <strong>1.8.2</strong>. Нужны Python 3.11+, место для результата и отдельная рабочая папка. CI поддерживает CPython 3.11–3.15.</p>
-<p>Кандидат <code>1.9.0rc2</code> готовится локально и не опубликован.
-<a href="#1.9.0rc2-release-status">Его статус — English</a> отмечает ожидающую
-приёмку точных исходников, Ubuntu-сборки и установленных артефактов. Команды
-установки RC2 появятся после публикации. Кандидат <code>1.9.0rc1</code> опубликован;
+<p>Кандидат <code>1.9.0rc2</code> опубликован; публичные пакеты и образы проверены.
+См. <a href="#ru-1.9.0rc2-release-status">его статус</a> и
+<a href="#ru-getting-started-installation-candidate-evaluation">точные pins для отдельного окружения</a> ниже. Последующие
+редакции документации проходят отдельную приёмку. Кандидат <code>1.9.0rc1</code> опубликован;
 публичные артефакты проверены. См. <a href="#ru-1.9.0rc1-release-status">его статус</a>.
 Основные команды ниже продолжают использовать стабильную <code>1.8.2</code>.</p>
 <p>Перед установкой проверьте <a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc2/1.8.2-release-status/">статус выпуска</a>.
@@ -3591,30 +3614,30 @@ test-data-agent doctor
 <h2 aria-level="4" id="ru-getting-started-installation-extras">Необязательные extras<a class="headerlink" href="#ru-getting-started-installation-extras" title="Permanent link">¶</a></h2>
 <p>Base поддерживает CSV, JSON и SQL export. Устанавливайте нужный extra с тем же точным pin: например, python -m pip install "agent-paranoid-android[parquet]==1.8.2". Доступны parquet, profiling, mcp, trino, postgres, openai и gigachat; all предназначен для разработки/демо/контейнеров.</p>
 <p>Проверьте extra локально через test-data-agent doctor --require-extra parquet, заменив имя. Это не проверка сети, credentials или подключения БД/provider. GigaChat и OpenAI adapters остаются experimental. См. <a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc2/ru/reference/support-policy/">поддержку</a> и <a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc2/reference/dependency-compatibility/#installation-footprint">footprint — English</a>.</p>
-<h2 aria-level="4" id="ru-getting-started-installation-_2">Проверка кандидата<a class="headerlink" href="#ru-getting-started-installation-_2" title="Permanent link">¶</a></h2>
+<h2 aria-level="4" id="ru-getting-started-installation-candidate-evaluation">Проверка кандидата<a class="headerlink" href="#ru-getting-started-installation-candidate-evaluation" title="Permanent link">¶</a></h2>
 <p>Стабильная 1.8.2 — рекомендуемый публично проверенный выпуск. Для проверки
-<a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc2/1.8.2rc2-release-status/">опубликованного кандидата — English</a> выберите
+<a href="#ru-1.9.0rc2-release-status">опубликованного кандидата</a> выберите
 один точный вариант установки в отдельном окружении:</p>
-<pre><code class="language-bash">python3 -m pip install "agent-paranoid-android==1.8.2rc2"
-python3 -m pip install "agent-paranoid-android[parquet]==1.8.2rc2"
-python3 -m pip install "agent-paranoid-android[mcp]==1.8.2rc2"
-python3 -m pip install "agent-paranoid-android[mcp,trino]==1.8.2rc2"
-python3 -m pip install "agent-paranoid-android[openai]==1.8.2rc2"
-python3 -m pip install "agent-paranoid-android[gigachat]==1.8.2rc2"
+<pre><code class="language-bash">python3 -m pip install "agent-paranoid-android==1.9.0rc2"
+python3 -m pip install "agent-paranoid-android[parquet]==1.9.0rc2"
+python3 -m pip install "agent-paranoid-android[mcp]==1.9.0rc2"
+python3 -m pip install "agent-paranoid-android[mcp,trino]==1.9.0rc2"
+python3 -m pip install "agent-paranoid-android[openai]==1.9.0rc2"
+python3 -m pip install "agent-paranoid-android[gigachat]==1.9.0rc2"
 </code></pre>
 <p>Это альтернативные варианты, а не последовательные шаги. Кандидат не разрешает
 доступ к исходным строкам и не заменяет проверку спецификации и одобрение набора.</p>
-<h2 aria-level="4" id="ru-getting-started-installation-_3">Когда нужна копия репозитория<a class="headerlink" href="#ru-getting-started-installation-_3" title="Permanent link">¶</a></h2>
+<h2 aria-level="4" id="ru-getting-started-installation-_2">Когда нужна копия репозитория<a class="headerlink" href="#ru-getting-started-installation-_2" title="Permanent link">¶</a></h2>
 <p>Демо ниже работает без Git. Примеры с examples/ требуют checkout 1.8.2, например отдельный clone тега v1.8.2. Не переключайте изменённую или старую рабочую копию автоматически. Разработка описана в <a href="https://github.com/wa-pis/agent-paranoid-android/blob/main/CONTRIBUTING.md">Contributing</a>, сборка сайта — в <a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc2/development/documentation/">Publishing Documentation — English</a>.</p>
 <p>Перед обновлением существующих фикстур прочитайте <a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc2/ru/reference/generation-contract-migration/">миграцию</a>. Package version и DatasetSpec schema_version различаются.</p>
-<h2 aria-level="4" id="ru-getting-started-installation-_4">Первый запуск без собственных данных<a class="headerlink" href="#ru-getting-started-installation-_4" title="Permanent link">¶</a></h2>
-<h3 aria-level="5" id="ru-getting-started-installation-_5">Для чего это нужно<a class="headerlink" href="#ru-getting-started-installation-_5" title="Permanent link">¶</a></h3>
+<h2 aria-level="4" id="ru-getting-started-installation-_3">Первый запуск без собственных данных<a class="headerlink" href="#ru-getting-started-installation-_3" title="Permanent link">¶</a></h2>
+<h3 aria-level="5" id="ru-getting-started-installation-_4">Для чего это нужно<a class="headerlink" href="#ru-getting-started-installation-_4" title="Permanent link">¶</a></h3>
 <p>Демонстрация проверяет весь базовый путь на встроенной вымышленной таблице. Она не требует клонирования репозитория, базы данных или AI.</p>
-<h3 aria-level="5" id="ru-getting-started-installation-_6">Что получится в результате<a class="headerlink" href="#ru-getting-started-installation-_6" title="Permanent link">¶</a></h3>
+<h3 aria-level="5" id="ru-getting-started-installation-_5">Что получится в результате<a class="headerlink" href="#ru-getting-started-installation-_5" title="Permanent link">¶</a></h3>
 <p>Новая папка <code>out/ru-demo</code> с 12 синтетическими покупателями и проверочными артефактами.</p>
-<h3 aria-level="5" id="ru-getting-started-installation-_7">Предварительные требования<a class="headerlink" href="#ru-getting-started-installation-_7" title="Permanent link">¶</a></h3>
+<h3 aria-level="5" id="ru-getting-started-installation-_6">Предварительные требования<a class="headerlink" href="#ru-getting-started-installation-_6" title="Permanent link">¶</a></h3>
 <p>Установка завершена. Откройте терминал в выбранной рабочей папке, активируйте окружение; убедитесь, что out/ru-demo ещё не существует.</p>
-<h3 aria-level="5" id="ru-getting-started-installation-_8">Пошаговое выполнение<a class="headerlink" href="#ru-getting-started-installation-_8" title="Permanent link">¶</a></h3>
+<h3 aria-level="5" id="ru-getting-started-installation-_7">Пошаговое выполнение<a class="headerlink" href="#ru-getting-started-installation-_7" title="Permanent link">¶</a></h3>
 <h4 aria-level="6" id="ru-getting-started-installation-1">Шаг 1. Запустите демонстрацию<a class="headerlink" href="#ru-getting-started-installation-1" title="Permanent link">¶</a></h4>
 <p><strong>Что сделать:</strong> Создайте набор из встроенной фикстуры.</p>
 <p><strong>Где выполнить:</strong> Терминал, рабочая папка.</p>
@@ -3633,9 +3656,9 @@ python3 -m pip install "agent-paranoid-android[gigachat]==1.8.2rc2"
 <p><strong>Что должно произойти:</strong> Печатается demo: ok.</p>
 <p><strong>Как проверить:</strong> Все assert выполнены.</p>
 <p><strong>Если не получилось:</strong> При отсутствующем файле проверьте путь и предыдущую ошибку. При неверном флаге остановитесь и не используйте набор.</p>
-<h3 aria-level="5" id="ru-getting-started-installation-_9">Проверка результата<a class="headerlink" href="#ru-getting-started-installation-_9" title="Permanent link">¶</a></h3>
+<h3 aria-level="5" id="ru-getting-started-installation-_8">Проверка результата<a class="headerlink" href="#ru-getting-started-installation-_8" title="Permanent link">¶</a></h3>
 <p>Откройте <code>validation_report.json</code>: <code>valid</code> должен быть <code>true</code>. В <code>customers.csv</code> должно быть 12 строк данных плюс заголовок. Демо не подтверждает сохранение связей и бизнес-правил: в его входе нет таких свидетельств.</p>
-<h3 aria-level="5" id="ru-getting-started-installation-_10">Типичные ошибки<a class="headerlink" href="#ru-getting-started-installation-_10" title="Permanent link">¶</a></h3>
+<h3 aria-level="5" id="ru-getting-started-installation-_9">Типичные ошибки<a class="headerlink" href="#ru-getting-started-installation-_9" title="Permanent link">¶</a></h3>
 <table>
 <thead>
 <tr>
@@ -3657,7 +3680,7 @@ python3 -m pip install "agent-paranoid-android[gigachat]==1.8.2rc2"
 </tr>
 </tbody>
 </table>
-<h3 aria-level="5" id="ru-getting-started-installation-_11">Следующий шаг<a class="headerlink" href="#ru-getting-started-installation-_11" title="Permanent link">¶</a></h3>
+<h3 aria-level="5" id="ru-getting-started-installation-_10">Следующий шаг<a class="headerlink" href="#ru-getting-started-installation-_10" title="Permanent link">¶</a></h3>
 <p><a href="#ru-getting-started-first-csv">Быстрый старт с CSV</a>.</p></section><section class="print-page" heading-number="7.1.3" id="ru-getting-started-first-csv"><h1 aria-level="3" id="ru-getting-started-first-csv-csv">Первый набор CSV<a class="headerlink" href="#ru-getting-started-first-csv-csv" title="Permanent link">¶</a></h1>
 <p><a href="#getting-started-first-csv">English</a> · Русский</p>
 <h2 aria-level="4" id="ru-getting-started-first-csv-_1">Для чего это нужно<a class="headerlink" href="#ru-getting-started-first-csv-_1" title="Permanent link">¶</a></h2>
@@ -5288,7 +5311,123 @@ test-data-agent doctor --json
 </ul>
 <p>Это направления дальнейшей разработки, а не изменения уже опубликованного wheel 1.6.0. Текущие исправления main и версия выпущенного пакета должны различаться.</p>
 <p>Более широкая transformation/session acceptance campaign, включая требуемое настоящее local-terminal preservation acceptance, остаётся открытой. При этом конечный набор вымышленных stable-проверок завершён с <a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc2/release-evidence-1.6.0/">записанными пределами</a>; эти два scope нельзя смешивать. Автотесты не доказывают пригодность приватного набора. Provider adapters остаются experimental, resource/artifact durability имеют отдельные ограничения.</p>
-<p><a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc2/ru/quality-report/">Отчёт перевода</a> перечисляет непроверенные здесь сценарии. Исторические исправления и risk dispositions сохранены в <a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc2/security-history/">Security History — English</a>.</p></section></section><section class="print-page md-section" heading-number="7.6" id="section-7-6"><h1 aria-level="2">Документация<a class="headerlink" href="#section-7-6" title="Permanent link"></a></h1><section class="print-page" heading-number="7.6.1" id="ru-1.9.0rc1-release-status"><h1 aria-level="3" id="ru-1.9.0rc1-release-status-190rc1">Статус выпуска 1.9.0rc1<a class="headerlink" href="#ru-1.9.0rc1-release-status-190rc1" title="Permanent link">¶</a></h1>
+<p><a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc2/ru/quality-report/">Отчёт перевода</a> перечисляет непроверенные здесь сценарии. Исторические исправления и risk dispositions сохранены в <a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc2/security-history/">Security History — English</a>.</p></section></section><section class="print-page md-section" heading-number="7.6" id="section-7-6"><h1 aria-level="2">Документация<a class="headerlink" href="#section-7-6" title="Permanent link"></a></h1><section class="print-page" heading-number="7.6.1" id="ru-1.9.0rc2-release-status"><h1 aria-level="3" id="ru-1.9.0rc2-release-status-190rc2">Статус выпуска 1.9.0rc2<a class="headerlink" href="#ru-1.9.0rc2-release-status-190rc2" title="Permanent link">¶</a></h1>
+<p><a href="#1.9.0rc2-release-status">English</a> · Русский</p>
+<p><strong>Кандидат опубликован; публичные артефакты проверены.</strong> Рекомендуемая
+стабильная версия — <a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc2/1.8.2-release-status/">1.8.2</a>. Владелец разрешил
+подписанную приёмку и публикацию 2026-12-31. Подписанный тег <code>v1.9.0rc2</code>
+указывает на исходники пакета <code>7cc406b3481a0d0dc915b5b1aecd23410db7321d</code>,
+дерево <code>8b5edeeffaa7d5738f45f42cf4ba6798c46f06de</code>. См.
+<a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc2/ru/release-evidence-1.9.0rc2/">свидетельства</a> и
+<a href="#ru-release-notes-1.9.0rc2">изменения</a>.</p>
+<h2 aria-level="4" id="ru-1.9.0rc2-release-status-_1">Принятый состав<a class="headerlink" href="#ru-1.9.0rc2-release-status-_1" title="Permanent link">¶</a></h2>
+<p><a href="https://github.com/wa-pis/agent-paranoid-android/pull/846">#846</a> включил
+проверенный состав в main. В нём есть #845 с рефакторингом #838–#840: общая
+конфигурация SQL, нормализация агрегатов, отделённые ошибки без исходных
+значений и явные владельцы фаз оценки ёмкости и реляционной предварительной
+проверки. Также включены guard классификации documentation workflow, три
+исправления тестов #844 и метаданные выпуска.
+<a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc2/development/deep-refactor-original-targets/">Журнал программы — English</a>
+сохраняет измерения отдельных шагов и незавершённые общие численные цели.</p>
+<p>Вымышленный documentation overlay и композиция activation patches сохраняют
+архивные патчи. TTY-регрессия проверяет тихий старт за 1,1 секунды в прежнем
+общем дедлайне 15 секунд; проверки одобрения, приватности и квитанций сохранены.
+Изменения runtime и тестов потребовали нового кандидата, а не переноса RC1 в
+стабильный выпуск только через версию и документацию.</p>
+<h2 aria-level="4" id="ru-1.9.0rc2-release-status-_2">Выполненные проверки<a class="headerlink" href="#ru-1.9.0rc2-release-status-_2" title="Permanent link">¶</a></h2>
+<ul>
+<li>Независимое техническое AI-ревью полных исходников, политики и фактических
+  артефактов завершено без открытых P1/P2; привязка к точному main проверена.</li>
+<li>Пять main workflow прошли на точном SHA пакета; Python CI — 3.11–3.15.</li>
+<li>Ubuntu preflight: 8 246 тестов, 35 условных пропусков, покрытие строк 93,15%.
+  Группа документации проверена отдельным Documentation workflow.</li>
+<li>22 профиля установленного пакета прошли за одну попытку: 220 успешных команд,
+  Python 3.11–3.14, wheel/extras, два sdist-профиля, семь реальных MCP-профилей
+  и два обновления официальной стабильной 1.8.2.</li>
+<li>Подписанный manifest связывает точные исходники, 18 решений по замечаниям,
+  техническое AI-одобрение, четыре main gate и хеши двух Ubuntu-дистрибутивов.</li>
+</ul>
+<p><a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/52911702508">Release 52911702508</a>,
+автоматически вызванный <a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/52913027745">PyPI 52913027745</a>
+и <a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/52911702298">Containers 52911702298</a>
+завершились успешно. <a href="https://github.com/wa-pis/agent-paranoid-android/releases/tag/v1.9.0rc2">GitHub Release</a>
+и <a href="https://pypi.org/project/agent-paranoid-android/1.9.0rc2/">PyPI</a> доступны публично.
+<a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/52915732559">Artifacts verifier 52915732559</a>
+прошёл все 13 jobs: разрешение версии, восемь установок, Python workflow и три
+подписанных multi-platform образа. Шаг документации был пропущен из-за
+scope=artifacts. Публичные контейнеры выполнялись на AMD64; ARM64 покрывают
+отдельные допубликационные проверки шести сочетаний target/platform.</p>
+<h2 aria-level="4" id="ru-1.9.0rc2-release-status-_3">Документация и ограничения<a class="headerlink" href="#ru-1.9.0rc2-release-status-_3" title="Permanent link">¶</a></h2>
+<p>Исходники пакета остаются <code>7cc406b3481a0d0dc915b5b1aecd23410db7321d</code>.
+Этот фактический текст имеет отдельную редакцию: <code>documentation.json</code>
+различает <code>documentation_revision</code> и <code>package_commit</code>.
+<a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc2/">Версионное руководство</a>
+и alias <code>next</code> отмечены release candidate / not stable. Корень сайта,
+stable alias, каталог и обычные installation pins остаются на 1.8.2.
+README из тега и описание PyPI сохраняют исторический этап подготовки.
+Приёмка этой редакции документации отдельно связывает опубликованные байты с
+сохранённой сборкой; artifacts scope такой проверки не выполняет.</p>
+<p>Минимум — Python 3.11; зависимости, extras и lock-файлы сохранены. Применяется
+<a href="#release-notes-1.9.0rc1-migration-from-182">миграция RC1 — English</a>, новых
+runtime-шагов миграции нет. Свидетельства RC1 и старого RC2 <code>b80c9a6</code> остаются
+историческими и не выданы за проверки этого состава.</p>
+<p>Человеческий аудит безопасности, ETL-пилот с участником, аутентифицированное
+происхождение Trino, сравнение с конкурентами и большая реляционная ёмкость
+остаются открытыми. AI-ревью не заменяет человеческий аудит или согласие на
+данные. Публикация не разрешает доступ к реальным данным, preserve-одобрение
+или активацию нового transformation-расширения.</p></section><section class="print-page" heading-number="7.6.2" id="ru-release-notes-1.9.0rc2"><h1 aria-level="3" id="ru-release-notes-1.9.0rc2-190rc2">Изменения 1.9.0rc2<a class="headerlink" href="#ru-release-notes-1.9.0rc2-190rc2" title="Permanent link">¶</a></h1>
+<p><a href="#release-notes-1.9.0rc2">English</a> · Русский</p>
+<p><strong>Кандидат опубликован; публичные артефакты проверены.</strong> Дата публикации —
+2026-12-31, подписанный тег <code>v1.9.0rc2</code>, исходники
+<code>7cc406b3481a0d0dc915b5b1aecd23410db7321d</code>. Рекомендуемая стабильная версия —
+1.8.2. См. <a href="#ru-1.9.0rc2-release-status">статус</a> и
+<a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc2/ru/release-evidence-1.9.0rc2/">свидетельства</a>.</p>
+<h2 aria-level="4" id="ru-release-notes-1.9.0rc2-rc2">Зачем понадобился RC2<a class="headerlink" href="#ru-release-notes-1.9.0rc2-rc2" title="Permanent link">¶</a></h2>
+<p>База сравнения — опубликованный <code>v1.9.0rc1</code>, исходники
+<code>21e4b9c80f3ee7c5a439bc27222326569c457879</code>. RC2 включает
+<a href="https://github.com/wa-pis/agent-paranoid-android/pull/845">#845</a>, main
+<code>f99231876089c4b24c5e58fefb0546b99d16731e</code>, с рефакторингом #838–#840,
+и три исправления тестов <a href="https://github.com/wa-pis/agent-paranoid-android/pull/844">#844</a>.
+Изменения runtime и тестов требуют нового кандидата и полной приёмки;
+исключение для стабильного переноса только версии и документации здесь не
+применяется.</p>
+<p>Рефакторинг объединяет конфигурацию SQL и нормализацию агрегатов, выделяет
+границы ошибок без исходных значений и владельцев фаз прогнозирования ёмкости
+по сущностям и реляционной предварительной проверки. Реализация и измерения
+записаны в <a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc2/development/deep-refactor-original-targets/">журнале программы — English</a>.
+Это внутренние изменения, а не новые пользовательские функции или завершение
+всей программы сокращения кода.</p>
+<p>Вымышленный publication-documentation overlay восстанавливает текущую формулировку
+после исторических activation patches, не меняя их. Композиционный тест
+проверяет восстановление. TTY-регрессия покрывает тихий старт за 1,1 секунды в
+прежнем общем дедлайне 15 секунд, сохраняя проверки одобрения, приватности и
+квитанций. Также включены guard классификации documentation workflow и
+метаданные версии. Публичные API, контракты артефактов, зависимости и границы
+transformation-активации сохранены.</p>
+<h2 aria-level="4" id="ru-release-notes-1.9.0rc2-_1">Совместимость и установка<a class="headerlink" href="#ru-release-notes-1.9.0rc2-_1" title="Permanent link">¶</a></h2>
+<p>Изменения относительно стабильной 1.8.2, включая ограниченный импорт DDL/JSON
+Schema, прогнозы идентификаторов и исправления примера exact-money, описаны в
+<a href="#ru-release-notes-1.9.0rc1">заметках RC1</a>. Применяется та же
+<a href="#release-notes-1.9.0rc1-migration-from-182">миграция — English</a>; RC2 не
+добавляет runtime-шаг миграции. Минимум — Python 3.11; диапазоны зависимостей,
+extras и зафиксированные версии сохранены.</p>
+<p>Для оценки кандидата выберите отдельное окружение:</p>
+<pre><code class="language-bash">python3 -m pip install "agent-paranoid-android==1.9.0rc2"
+test-data-agent doctor
+</code></pre>
+<p>Ревью точных исходников, пять main workflow, полный локальный gate, строгая
+документация, Ubuntu-сборки и 22 установочных профиля прошли. Публичные пакеты
+GitHub/PyPI совпали с подписанной приёмкой; три GHCR-образа прошли
+<a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/52915732559">artifacts verifier 52915732559</a>.
+Это отдельные результаты от допубликационной квалификации и проверки
+последующих редакций документации.</p>
+<p>Обычная установка остаётся на стабильной 1.8.2. Старые свидетельства RC1 и
+RC2 <code>b80c9a6</code>, не включавшего #845, сохраняют свои исходники и не выданы за
+проверки текущего кандидата. Человеческий аудит, ETL-пилот, аутентифицированное
+происхождение Trino, сравнение с конкурентами и большая реляционная ёмкость
+остаются открытыми. Публикация не одобряет набор данных или новое
+transformation-расширение; source-free generation и прежние правила локального
+одобрения сохранены.</p></section><section class="print-page" heading-number="7.6.3" id="ru-1.9.0rc1-release-status"><h1 aria-level="3" id="ru-1.9.0rc1-release-status-190rc1">Статус выпуска 1.9.0rc1<a class="headerlink" href="#ru-1.9.0rc1-release-status-190rc1" title="Permanent link">¶</a></h1>
 <p><a href="#1.9.0rc1-release-status">English</a> · Русский</p>
 <p><strong>Кандидат опубликован; публичные артефакты проверены.</strong>
 Рекомендуемой остаётся стабильная <a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc2/1.8.2-release-status/">1.8.2</a>.
@@ -5338,7 +5477,7 @@ revision 2 читает старые отчёты, но инвалидирует
 сравнение конкурентов и большая реляционная ёмкость остаются открытыми.
 AI-ревью не является человеческим аудитом или согласием на датасет. Выпуск
 не подтверждает enterprise readiness, статистическую анонимность, приёмку
-реальных источников, новую transformation activation или preserve approval.</p></section><section class="print-page" heading-number="7.6.2" id="ru-release-notes-1.9.0rc1"><h1 aria-level="3" id="ru-release-notes-1.9.0rc1-190rc1">Изменения 1.9.0rc1<a class="headerlink" href="#ru-release-notes-1.9.0rc1-190rc1" title="Permanent link">¶</a></h1>
+реальных источников, новую transformation activation или preserve approval.</p></section><section class="print-page" heading-number="7.6.4" id="ru-release-notes-1.9.0rc1"><h1 aria-level="3" id="ru-release-notes-1.9.0rc1-190rc1">Изменения 1.9.0rc1<a class="headerlink" href="#ru-release-notes-1.9.0rc1-190rc1" title="Permanent link">¶</a></h1>
 <p><a href="#release-notes-1.9.0rc1">English</a> · Русский</p>
 <p><strong>Кандидат опубликован; публичные артефакты проверены.</strong>
 Рекомендуемой остаётся стабильная 1.8.2. Здесь классифицированы изменения
@@ -5748,18 +5887,30 @@ read-only, allowlisted и ограниченным; сводки provider/transp
 .print-site-enumerate-headings [id="ru-known-issues"] h3 { counter-reset: counter-7-5-2-h4; counter-increment: counter-7-5-2-h3 }
 .print-site-enumerate-headings [id="ru-known-issues"] h4:before { content: '7.5.2.' counter(counter-7-5-2-h2) '.' counter(counter-7-5-2-h3) '.' counter(counter-7-5-2-h4) ' ' }
 .print-site-enumerate-headings [id="ru-known-issues"] h4 { counter-increment: counter-7-5-2-h4 }
-.print-site-enumerate-headings [id="ru-1.9.0rc1-release-status"] h2:before { content: '7.6.1.' counter(counter-7-6-1-h2) ' ' }
-.print-site-enumerate-headings [id="ru-1.9.0rc1-release-status"] h2 { counter-reset: counter-7-6-1-h3 counter-7-6-1-h4; counter-increment: counter-7-6-1-h2 }
-.print-site-enumerate-headings [id="ru-1.9.0rc1-release-status"] h3:before { content: '7.6.1.' counter(counter-7-6-1-h2) '.' counter(counter-7-6-1-h3) ' ' }
-.print-site-enumerate-headings [id="ru-1.9.0rc1-release-status"] h3 { counter-reset: counter-7-6-1-h4; counter-increment: counter-7-6-1-h3 }
-.print-site-enumerate-headings [id="ru-1.9.0rc1-release-status"] h4:before { content: '7.6.1.' counter(counter-7-6-1-h2) '.' counter(counter-7-6-1-h3) '.' counter(counter-7-6-1-h4) ' ' }
-.print-site-enumerate-headings [id="ru-1.9.0rc1-release-status"] h4 { counter-increment: counter-7-6-1-h4 }
-.print-site-enumerate-headings [id="ru-release-notes-1.9.0rc1"] h2:before { content: '7.6.2.' counter(counter-7-6-2-h2) ' ' }
-.print-site-enumerate-headings [id="ru-release-notes-1.9.0rc1"] h2 { counter-reset: counter-7-6-2-h3 counter-7-6-2-h4; counter-increment: counter-7-6-2-h2 }
-.print-site-enumerate-headings [id="ru-release-notes-1.9.0rc1"] h3:before { content: '7.6.2.' counter(counter-7-6-2-h2) '.' counter(counter-7-6-2-h3) ' ' }
-.print-site-enumerate-headings [id="ru-release-notes-1.9.0rc1"] h3 { counter-reset: counter-7-6-2-h4; counter-increment: counter-7-6-2-h3 }
-.print-site-enumerate-headings [id="ru-release-notes-1.9.0rc1"] h4:before { content: '7.6.2.' counter(counter-7-6-2-h2) '.' counter(counter-7-6-2-h3) '.' counter(counter-7-6-2-h4) ' ' }
-.print-site-enumerate-headings [id="ru-release-notes-1.9.0rc1"] h4 { counter-increment: counter-7-6-2-h4 }</style><style>.md-sidebar--primary, .md-tabs, .md-search, .navbar { display: none !important; }</style>
+.print-site-enumerate-headings [id="ru-1.9.0rc2-release-status"] h2:before { content: '7.6.1.' counter(counter-7-6-1-h2) ' ' }
+.print-site-enumerate-headings [id="ru-1.9.0rc2-release-status"] h2 { counter-reset: counter-7-6-1-h3 counter-7-6-1-h4; counter-increment: counter-7-6-1-h2 }
+.print-site-enumerate-headings [id="ru-1.9.0rc2-release-status"] h3:before { content: '7.6.1.' counter(counter-7-6-1-h2) '.' counter(counter-7-6-1-h3) ' ' }
+.print-site-enumerate-headings [id="ru-1.9.0rc2-release-status"] h3 { counter-reset: counter-7-6-1-h4; counter-increment: counter-7-6-1-h3 }
+.print-site-enumerate-headings [id="ru-1.9.0rc2-release-status"] h4:before { content: '7.6.1.' counter(counter-7-6-1-h2) '.' counter(counter-7-6-1-h3) '.' counter(counter-7-6-1-h4) ' ' }
+.print-site-enumerate-headings [id="ru-1.9.0rc2-release-status"] h4 { counter-increment: counter-7-6-1-h4 }
+.print-site-enumerate-headings [id="ru-release-notes-1.9.0rc2"] h2:before { content: '7.6.2.' counter(counter-7-6-2-h2) ' ' }
+.print-site-enumerate-headings [id="ru-release-notes-1.9.0rc2"] h2 { counter-reset: counter-7-6-2-h3 counter-7-6-2-h4; counter-increment: counter-7-6-2-h2 }
+.print-site-enumerate-headings [id="ru-release-notes-1.9.0rc2"] h3:before { content: '7.6.2.' counter(counter-7-6-2-h2) '.' counter(counter-7-6-2-h3) ' ' }
+.print-site-enumerate-headings [id="ru-release-notes-1.9.0rc2"] h3 { counter-reset: counter-7-6-2-h4; counter-increment: counter-7-6-2-h3 }
+.print-site-enumerate-headings [id="ru-release-notes-1.9.0rc2"] h4:before { content: '7.6.2.' counter(counter-7-6-2-h2) '.' counter(counter-7-6-2-h3) '.' counter(counter-7-6-2-h4) ' ' }
+.print-site-enumerate-headings [id="ru-release-notes-1.9.0rc2"] h4 { counter-increment: counter-7-6-2-h4 }
+.print-site-enumerate-headings [id="ru-1.9.0rc1-release-status"] h2:before { content: '7.6.3.' counter(counter-7-6-3-h2) ' ' }
+.print-site-enumerate-headings [id="ru-1.9.0rc1-release-status"] h2 { counter-reset: counter-7-6-3-h3 counter-7-6-3-h4; counter-increment: counter-7-6-3-h2 }
+.print-site-enumerate-headings [id="ru-1.9.0rc1-release-status"] h3:before { content: '7.6.3.' counter(counter-7-6-3-h2) '.' counter(counter-7-6-3-h3) ' ' }
+.print-site-enumerate-headings [id="ru-1.9.0rc1-release-status"] h3 { counter-reset: counter-7-6-3-h4; counter-increment: counter-7-6-3-h3 }
+.print-site-enumerate-headings [id="ru-1.9.0rc1-release-status"] h4:before { content: '7.6.3.' counter(counter-7-6-3-h2) '.' counter(counter-7-6-3-h3) '.' counter(counter-7-6-3-h4) ' ' }
+.print-site-enumerate-headings [id="ru-1.9.0rc1-release-status"] h4 { counter-increment: counter-7-6-3-h4 }
+.print-site-enumerate-headings [id="ru-release-notes-1.9.0rc1"] h2:before { content: '7.6.4.' counter(counter-7-6-4-h2) ' ' }
+.print-site-enumerate-headings [id="ru-release-notes-1.9.0rc1"] h2 { counter-reset: counter-7-6-4-h3 counter-7-6-4-h4; counter-increment: counter-7-6-4-h2 }
+.print-site-enumerate-headings [id="ru-release-notes-1.9.0rc1"] h3:before { content: '7.6.4.' counter(counter-7-6-4-h2) '.' counter(counter-7-6-4-h3) ' ' }
+.print-site-enumerate-headings [id="ru-release-notes-1.9.0rc1"] h3 { counter-reset: counter-7-6-4-h4; counter-increment: counter-7-6-4-h3 }
+.print-site-enumerate-headings [id="ru-release-notes-1.9.0rc1"] h4:before { content: '7.6.4.' counter(counter-7-6-4-h2) '.' counter(counter-7-6-4-h3) '.' counter(counter-7-6-4-h4) ' ' }
+.print-site-enumerate-headings [id="ru-release-notes-1.9.0rc1"] h4 { counter-increment: counter-7-6-4-h4 }</style><style>.md-sidebar--primary, .md-tabs, .md-search, .navbar { display: none !important; }</style>
 </div>
 </div>
 </div>
@@ -5786,4 +5937,4 @@ read-only, allowlisted и ограниченным; сводки provider/transp
         });
     </script>
 </body>
-</html><!--Generated by HTMLArk 2026-12-30 21:02:02.307253. Original URL /home/runner/work/agent-paranoid-android/agent-paranoid-android/.apa-docs-s5ok76yw/source/site/handbook/attachment.html-->
+</html><!--Generated by HTMLArk 2026-12-31 06:48:49.699233. Original URL /home/runner/work/agent-paranoid-android/agent-paranoid-android/.apa-docs-th42a4o7/source/site/handbook/attachment.html-->

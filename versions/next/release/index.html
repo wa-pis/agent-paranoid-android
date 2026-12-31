@@ -218,7 +218,7 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Historical / maintainer material</strong> · Package 1.9.0rc2
   <br>Package source 7cc406b3481a0d0dc915b5b1aecd23410db7321d
-  <br>Documentation 7cc406b3481a0d0dc915b5b1aecd23410db7321d
+  <br>Documentation 301a07f67d7a430d08580efe661ddcae46b34ed9
   <br><a href="../../../versions/stable/">Stable version selector</a> · <a href="../downloads/">Downloads</a>
 </aside>
 
@@ -229,31 +229,28 @@
 <p>The <a href="../development/project-feedback-review/">project-feedback handoff</a> preserves
 the preparation context. <a href="../release-evidence-1.8.2rc2/">1.8.2rc2 acceptance</a>
 records the actual signed release, exact-source gates and public artifacts.</p>
-<h2 id="190rc2-unpublished-preparation">1.9.0rc2 Unpublished Preparation<a class="headerlink" href="#190rc2-unpublished-preparation" title="Permanent link">&para;</a></h2>
-<p>Candidate <a href="../1.9.0rc2-release-status/">1.9.0rc2</a> builds on published
-<code>v1.9.0rc1</code> at <code>21e4b9c80f3ee7c5a439bc27222326569c457879</code> and includes
-<a href="https://github.com/wa-pis/agent-paranoid-android/pull/845">PR #845</a>, main
-<code>f99231876089c4b24c5e58fefb0546b99d16731e</code>. Its bounded internal refactoring
-stack from PRs #838, #839 and #840 covers shared SQL configuration/aggregate
-normalization, detached value-free errors and capacity phase ownership; see the
-<a href="../development/deep-refactor-original-targets/">program ledger</a>.
-The three test-only changes from
-<a href="https://github.com/wa-pis/agent-paranoid-android/pull/844">PR #844</a>, the #845
-documentation-workflow classification guard and release-version/docs metadata
-are also included. Public execution and transformation activation are retained.</p>
-<p>Runtime and test changes fall outside the version/documentation-only stable-promotion
-exception, so this composition needs a new candidate and fresh full acceptance.
-The <a href="../release-notes-1.9.0rc2/">release notes</a> describe that scope;
-the <a href="../release-evidence-1.9.0rc2/">acceptance checklist</a> keeps final source
-review, full gates, Ubuntu no-publish distributions and actual installed-artifact
-acceptance pending until bound to the final RC2 main merge. RC1 checks and
-earlier RC2 feature-head qualification at
-<code>b80c9a6c764e519943bdd6809d1364b4b505c12e</code> retain their original identities and
-cannot qualify the integrated source.</p>
-<p>This preparation does not authorize a tag, release, package, image or
-documentation publication. Keep the stable catalog, pins and default on 1.8.2.
-Record completed exact-source evidence externally after the candidate freeze;
-collecting receipts must not change the qualified source bytes.</p>
+<h2 id="190rc2-published-candidate">1.9.0rc2 Published Candidate<a class="headerlink" href="#190rc2-published-candidate" title="Permanent link">&para;</a></h2>
+<p>The owner authorized signed acceptance and publication of
+<a href="../1.9.0rc2-release-status/">1.9.0rc2</a> on 2026-12-31 from exact package source
+<code>7cc406b3481a0d0dc915b5b1aecd23410db7321d</code>, tree
+<code>8b5edeeffaa7d5738f45f42cf4ba6798c46f06de</code>. Its signed annotated tag,
+GitHub Release, PyPI distributions and three signed GHCR images are published.
+<a href="../release-evidence-1.9.0rc2/#public-artifact-verification">Public artifact verification</a>
+passed; later factual documentation has a separate revision and verification.
+Stable catalog, pins and default remain on 1.8.2.</p>
+<p>The accepted composition includes #845 and its #838–#840 refactoring stack,
+the three #844 test repairs, the documentation workflow classification guard
+and release metadata. Runtime/test changes required a new candidate and fresh
+complete-source review, five main workflows, local full release gates, Ubuntu
+preflight and actual installed-artifact acceptance. The
+<a href="../release-notes-1.9.0rc2/">release notes</a> describe scope and retained migration;
+the <a href="../release-evidence-1.9.0rc2/">evidence</a> binds actual results, distributions
+and public verification to the exact source.</p>
+<p>The immutable tagged preparation and earlier no-publication qualification remain
+historical. RC1 receipts and earlier RC2 <code>b80c9a6</code> receipts, which excluded #845,
+were not reused as final-main qualification. This publication does not promote
+stable 1.9.0, close external/program debt, approve a dataset or activate a new
+transformation extension.</p>
 <h2 id="190rc1-published-candidate">1.9.0rc1 Published Candidate<a class="headerlink" href="#190rc1-published-candidate" title="Permanent link">&para;</a></h2>
 <p>The owner authorized signed acceptance and publication of candidate
 <a href="../1.9.0rc1-release-status/">1.9.0rc1</a> from exact source

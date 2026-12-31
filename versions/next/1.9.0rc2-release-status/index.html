@@ -151,11 +151,11 @@
   
   <li class="toctree-l1 current"><a class="reference internal current" href="#">1.9.0rc2 Status</a>
     <ul class="current">
-    <li class="toctree-l2"><a class="reference internal" href="#preparation-scope">Preparation scope</a>
+    <li class="toctree-l2"><a class="reference internal" href="#accepted-composition">Accepted composition</a>
     </li>
-    <li class="toctree-l2"><a class="reference internal" href="#acceptance-still-required">Acceptance still required</a>
+    <li class="toctree-l2"><a class="reference internal" href="#completed-acceptance-and-publication">Completed acceptance and publication</a>
     </li>
-    <li class="toctree-l2"><a class="reference internal" href="#compatibility-and-retained-limits">Compatibility and retained limits</a>
+    <li class="toctree-l2"><a class="reference internal" href="#documentation-identity-and-retained-limits">Documentation identity and retained limits</a>
     </li>
     </ul></li>
   
@@ -218,7 +218,7 @@
 <nav class="language-switch" aria-label="Language / Язык">
   
     <strong lang="en" aria-current="true">English</strong> ·
-    <a href="../ru/" hreflang="ru" lang="ru">Русский (главная)</a>
+    <a href="../ru/1.9.0rc2-release-status/" hreflang="ru" lang="ru">Русский</a>
   
 </nav>
 
@@ -227,69 +227,82 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Release candidate / not stable</strong> · Package 1.9.0rc2
   <br>Package source 7cc406b3481a0d0dc915b5b1aecd23410db7321d
-  <br>Documentation 7cc406b3481a0d0dc915b5b1aecd23410db7321d
+  <br>Documentation 301a07f67d7a430d08580efe661ddcae46b34ed9
   <br><a href="../../../versions/stable/">Stable version selector</a> · <a href="../downloads/">Downloads</a>
 </aside>
 
 
 
                 <h1 id="190rc2-release-status">1.9.0rc2 release status<a class="headerlink" href="#190rc2-release-status" title="Permanent link">&para;</a></h1>
-<p><strong>Unpublished candidate preparation.</strong>
-Stable <a href="../1.8.2-release-status/">1.8.2 remains recommended</a>. RC2 has no accepted
-final source identity or published artifacts. The
-<a href="../release-evidence-1.9.0rc2/">acceptance checklist</a> records the pending work;
-the <a href="../release-notes-1.9.0rc2/">release notes</a> describe the fixed scope.</p>
-<h2 id="preparation-scope">Preparation scope<a class="headerlink" href="#preparation-scope" title="Permanent link">&para;</a></h2>
-<p>The published comparison baseline is <code>v1.9.0rc1</code>, source
-<code>21e4b9c80f3ee7c5a439bc27222326569c457879</code>. The integrated preparation includes
-main <code>f99231876089c4b24c5e58fefb0546b99d16731e</code> through
-<a href="https://github.com/wa-pis/agent-paranoid-android/pull/845">PR #845</a>, including
-the internal refactoring developed in PRs #838, #839 and #840. Its scope is
-shared SQL configuration and aggregate normalization, detached value-free error
-boundaries, per-entity capacity forecasts and relational capacity preflight.
-It also includes the documentation-workflow classification regression guard.
-See the <a href="../development/deep-refactor-original-targets/">refactoring ledger</a> for
-the bounded increments and remaining program goals.</p>
-<p><a href="https://github.com/wa-pis/agent-paranoid-android/pull/844">PR #844</a> contributes
-these three test changes:</p>
+<p>English · <a href="../ru/1.9.0rc2-release-status/">Русский</a></p>
+<p><strong>Published candidate; public artifacts verified.</strong> Stable
+<a href="../1.8.2-release-status/">1.8.2 remains recommended</a>. The owner authorized signed
+acceptance and publication on 2026-12-31. Signed annotated <code>v1.9.0rc2</code> identifies
+package source <code>7cc406b3481a0d0dc915b5b1aecd23410db7321d</code>, tree
+<code>8b5edeeffaa7d5738f45f42cf4ba6798c46f06de</code>. The
+<a href="../release-evidence-1.9.0rc2/">release evidence</a> records completed source,
+publication and public-artifact checks; the
+<a href="../release-notes-1.9.0rc2/">release notes</a> describe the fixed scope.</p>
+<h2 id="accepted-composition">Accepted composition<a class="headerlink" href="#accepted-composition" title="Permanent link">&para;</a></h2>
+<p><a href="https://github.com/wa-pis/agent-paranoid-android/pull/846">PR #846</a> merged the
+independently reviewed complete candidate at the package SHA above. It includes
+<a href="https://github.com/wa-pis/agent-paranoid-android/pull/845">#845</a> and its #838–#840
+refactoring: shared SQL configuration and aggregate normalization, detached
+value-free error boundaries, per-entity capacity forecasts and relational
+capacity preflight. The documentation-workflow classification guard, three #844
+test repairs and release metadata are also included. The
+<a href="../development/deep-refactor-original-targets/">refactoring ledger</a> retains the
+bounded measurements and unfinished numerical program goals.</p>
+<p>The #844 fictional documentation overlay and activation-patch composition retain
+the archived patches. The controlling-TTY regression covers a 1.1-second quiet
+startup within the existing shared 15-second deadline, retaining approval,
+privacy and receipt assertions. Runtime and test changes required a new
+candidate rather than a version/documentation-only promotion of RC1.</p>
+<h2 id="completed-acceptance-and-publication">Completed acceptance and publication<a class="headerlink" href="#completed-acceptance-and-publication" title="Permanent link">&para;</a></h2>
 <ul>
-<li>A fictional publication-documentation overlay restores current wording after
-  historical activation patches without editing those archived patches.</li>
-<li>Activation-patch composition includes that overlay and checks restoration of
-  the current contract.</li>
-<li>The controlling-TTY approval regression allows quiet process startup within
-  the existing shared 15-second deadline and covers a 1.1-second startup delay.
-  The existing approval, privacy and receipt assertions remain intact.</li>
+<li>Independent technical AI source/policy and artifact/evidence reviews found no
+  unresolved P1/P2 findings on the complete source and its exact-main binding.</li>
+<li>CI, Containers, Documentation, Security and Scorecard passed on the exact
+  package SHA; CI covered Python 3.11–3.15.</li>
+<li>Ubuntu no-publish preflight passed 8,246 tests with 35 conditional skips and
+  93.15% line coverage. Dedicated Documentation jobs covered the docs-group cases.</li>
+<li>Twenty-two isolated installed-artifact profiles passed in one attempt with
+  220 successful commands: Python 3.11–3.14, wheel/extras, two sdist profiles,
+  seven actual MCP profiles and two upgrades from official stable 1.8.2.</li>
+<li>The signed schema-1 tag binds exact source, eighteen finding dispositions,
+  independent technical AI approval, four main gates and both actual Ubuntu
+  distribution hashes. Scorecard and Ubuntu are recorded separately.</li>
 </ul>
-<p>Runtime and test changes require a fresh RC under the stable-promotion rules.
-They are not a version/documentation-only promotion of RC1. The final candidate
-merge commit and tree will be recorded by the exact-source acceptance receipts
-after preparation.</p>
-<h2 id="acceptance-still-required">Acceptance still required<a class="headerlink" href="#acceptance-still-required" title="Permanent link">&para;</a></h2>
-<p>Independent review of the complete frozen RC2 source, full release and strict
-documentation gates, exact-source workflow checks, Ubuntu no-publish builds and
-hashes, and actual isolated wheel/sdist acceptance remain pending. Include
-optional installation profiles, real MCP client profiles and upgrades from
-stable 1.8.2 in installed-artifact acceptance; retain failed attempts with their
-actual source and environment identities.</p>
-<p>The <a href="../release-evidence-1.9.0rc1/">published RC1 evidence</a> retains its own source,
-artifacts and successful results. Earlier RC2 qualification at feature head
-<code>b80c9a6c764e519943bdd6809d1364b4b505c12e</code> excluded #845 and remains historical.
-Neither qualifies the integrated candidate or its final main merge. Record new
-receipts externally after freezing the final source so evidence collection does
-not change the source being tested.</p>
-<p>No RC2 publication is authorized by this preparation. Tag/signing, GitHub
-Release, PyPI, GHCR and documentation publication require a separate release
-decision after acceptance. Stable pins, catalog and default remain 1.8.2.</p>
-<h2 id="compatibility-and-retained-limits">Compatibility and retained limits<a class="headerlink" href="#compatibility-and-retained-limits" title="Permanent link">&para;</a></h2>
-<p>RC2 adds no runtime migration beyond the
-<a href="../release-notes-1.9.0rc1/#migration-from-182">RC1 migration guidance</a>.
-Python 3.11 remains the minimum; dependency ranges, extras and locked versions
-are retained. Human security audit, participant ETL pilot, authenticated Trino
-provenance, competitor comparison and larger relational capacity remain open.
-Technical AI review is not human audit or dataset consent. Candidate acceptance
-does not authorize real data access, preservation approval or new transformation
-activation.</p>
+<p><a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/52911702508">Release 52911702508</a>,
+automatically dispatched <a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/52913027745">PyPI 52913027745</a>
+and <a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/52911702298">Containers 52911702298</a>
+succeeded. The candidate is public on
+<a href="https://github.com/wa-pis/agent-paranoid-android/releases/tag/v1.9.0rc2">GitHub</a> and
+<a href="https://pypi.org/project/agent-paranoid-android/1.9.0rc2/">PyPI</a>.
+<a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/52915732559">Artifacts verifier 52915732559</a>
+passed all 13 jobs: release resolution, eight public installation profiles, one
+Python workflow and three signed multi-platform images. Its documentation step
+was skipped for artifacts scope. Public image workloads ran on AMD64; the
+separate pre-publication six target/platform checks covered AMD64 and ARM64.</p>
+<h2 id="documentation-identity-and-retained-limits">Documentation identity and retained limits<a class="headerlink" href="#documentation-identity-and-retained-limits" title="Permanent link">&para;</a></h2>
+<p>Package source remains <code>7cc406b3481a0d0dc915b5b1aecd23410db7321d</code>. This factual
+documentation uses a later, separate revision: <code>documentation.json</code>
+exposes <code>documentation_revision</code> separately from <code>package_commit</code>. The
+<a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc2/">numbered guide</a>
+and <code>next</code> alias are labelled release candidate / not stable. The root, stable
+alias, catalog and normal installation pins stay on 1.8.2. The immutable tagged
+README and PyPI description retain their historical preparation checkpoint.
+Documentation publication verification is a separate exact-revision check
+against retained build bytes, not a result of artifacts scope.</p>
+<p>Python 3.11 remains the minimum; dependencies, extras and locks are retained.
+Follow the <a href="../release-notes-1.9.0rc1/#migration-from-182">RC1 migration guidance</a>;
+RC2 adds no runtime migration step. RC1 results and earlier RC2 feature-head
+<code>b80c9a6c764e519943bdd6809d1364b4b505c12e</code> remain historical and do not qualify
+this composition.</p>
+<p>Human security audit, participant ETL pilot, authenticated Trino provenance,
+competitor comparison and larger relational capacity remain open. Technical AI
+review is not human audit or dataset consent. Publication grants no real-data
+access, preservation approval or new transformation activation.</p>
               
 </div>
 

@@ -216,7 +216,7 @@
 <nav class="language-switch" aria-label="Language / Язык">
   
     <strong lang="en" aria-current="true">English</strong> ·
-    <a href="../ru/" hreflang="ru" lang="ru">Русский (главная)</a>
+    <a href="../ru/release-notes-1.9.0rc2/" hreflang="ru" lang="ru">Русский</a>
   
 </nav>
 
@@ -225,16 +225,19 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Historical / maintainer material</strong> · Package 1.9.0rc2
   <br>Package source 7cc406b3481a0d0dc915b5b1aecd23410db7321d
-  <br>Documentation 7cc406b3481a0d0dc915b5b1aecd23410db7321d
+  <br>Documentation 301a07f67d7a430d08580efe661ddcae46b34ed9
   <br><a href="../../../versions/stable/">Stable version selector</a> · <a href="../downloads/">Downloads</a>
 </aside>
 
 
 
                 <h1 id="190rc2-release-notes">1.9.0rc2 release notes<a class="headerlink" href="#190rc2-release-notes" title="Permanent link">&para;</a></h1>
-<p><strong>Unpublished candidate preparation.</strong> Stable 1.8.2 remains recommended.
-See <a href="../1.9.0rc2-release-status/">candidate status</a> and the
-<a href="../release-evidence-1.9.0rc2/">acceptance checklist</a> for pending qualification.</p>
+<p>English · <a href="../ru/release-notes-1.9.0rc2/">Русский</a></p>
+<p><strong>Published candidate; public artifacts verified.</strong> Stable 1.8.2 remains
+recommended. Published on 2026-12-31 from signed <code>v1.9.0rc2</code>, source
+<code>7cc406b3481a0d0dc915b5b1aecd23410db7321d</code>. See
+<a href="../1.9.0rc2-release-status/">candidate status</a> and
+<a href="../release-evidence-1.9.0rc2/">release evidence</a>.</p>
 <h2 id="why-rc2-is-required">Why RC2 is required<a class="headerlink" href="#why-rc2-is-required" title="Permanent link">&para;</a></h2>
 <p>RC2 builds on published <code>v1.9.0rc1</code> at
 <code>21e4b9c80f3ee7c5a439bc27222326569c457879</code> and includes the internal refactoring
@@ -264,13 +267,20 @@ and exact-money example corrections. Follow the same
 <a href="../release-notes-1.9.0rc1/#migration-from-182">migration guidance</a>; RC2 adds no
 runtime migration step. Python 3.11 remains the minimum, and dependency ranges,
 extras and locked versions are unchanged.</p>
-<p>Exact-source review, full gates, Ubuntu no-publish artifacts and actual
-installed-artifact acceptance remain pending for the integrated RC2 main merge.
-RC1 results and earlier RC2 feature-head qualification at
-<code>b80c9a6c764e519943bdd6809d1364b4b505c12e</code> keep their original identities and
-do not qualify this changed composition. No RC2 installation command or
-publication is authorized by this preparation; normal installation remains
-pinned to stable 1.8.2.</p>
+<p>Exact-source source/policy review, five main workflows, full local release and
+strict documentation gates, Ubuntu no-publish builds and the 22-profile actual
+installed-artifact matrix passed. GitHub/PyPI distributions match signed
+acceptance; the three GHCR indexes passed
+<a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/52915732559">public artifact verification</a>.
+These public checks are separate from pre-publication qualification and from
+verification of later documentation revisions.</p>
+<p>To evaluate RC2, use a separate environment and the exact pin:</p>
+<pre><code class="language-bash">python3 -m pip install &quot;agent-paranoid-android==1.9.0rc2&quot;
+test-data-agent doctor
+</code></pre>
+<p>Normal installation remains pinned to stable 1.8.2. Earlier RC2 qualification at
+<code>b80c9a6c764e519943bdd6809d1364b4b505c12e</code> excluded #845 and remains historical;
+neither it nor RC1 results is relabelled as acceptance of this changed source.</p>
 <p>Human security audit, participant ETL pilot, authenticated Trino provenance,
 competitor comparison and larger relational capacity remain open. Source-free
 generation, bounded read-only database access and existing local transformation
