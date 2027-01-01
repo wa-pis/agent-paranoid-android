@@ -315,34 +315,12 @@ def authorize_query_source(
     output_fields = tuple(_projection_name(item) for item in statement.expressions)
     if len(output_fields) != len(set(output_fields)):
         raise SqlQuerySourceError("SQL query output field names must be unique")
-    sensitive_output_fields = frozenset(
-        output
-        for projection, output in zip(statement.expressions, output_fields, strict=True)
-        if infer_sensitive_from_name(output)
-        or any(
-            infer_sensitive_from_name(column.name)
-            for column in projection.find_all(exp.Column)
-        )
-    )
-    source_fields_are_non_sensitive = all(
-        not infer_sensitive_from_name(column.name)
-        for column in statement.find_all(exp.Column)
-    )
-    safe_temporal_output_fields = frozenset(
-        output
-        for projection, output in zip(statement.expressions, output_fields, strict=True)
-        if source_fields_are_non_sensitive
-        and (source := _direct_source_field(projection)) is not None
-        and not infer_sensitive_from_name(source)
-        and not infer_sensitive_from_name(output)
-    )
-    safe_local_category_output_fields = frozenset(
-        output
-        for projection, output in zip(statement.expressions, output_fields, strict=True)
-        if (source := _direct_source_field(projection)) is not None
-        and _local_category_field_is_safe(source)
-        and _local_category_field_is_safe(output)
-    )
+    (
+        safe_temporal_output_fields,
+        safe_local_category_output_fields,
+        sensitive_output_fields,
+        projection_facts,
+    ) = _projection_authorization(statement, output_fields)
     dialect = "postgres" if draft.request.adapter is SqlQueryAdapter.POSTGRES else "trino"
     canonical_sql = statement.sql(dialect=dialect, pretty=False)
     fingerprint = hashlib.sha256(
@@ -363,8 +341,8 @@ def authorize_query_source(
         safe_local_category_output_fields=safe_local_category_output_fields,
         has_unmodeled_expressions=any(
             bool(projection.find(exp.AggFunc))
-            or _direct_source_field(projection) is None and any(projection.find_all(exp.Column))
-            for projection in statement.expressions
+            or not direct and any(projection.find_all(exp.Column))
+            for projection, direct in projection_facts
         ),
         sensitive_output_fields=sensitive_output_fields,
     )
@@ -398,6 +376,7 @@ def _validate_aggregate_shape(statement: Any) -> None:
     if len(aggregates) != len(projected_aggregates):
         raise SqlQuerySourceError("SQL query aggregate placement is unsupported")
     # Grouping and MIN/MAX can reveal source values; aliases cannot declassify them.
+    # Predicate sensitivity suppresses bounds without reclassifying outputs.
     if any(infer_sensitive_from_name(column.name) for column in statement.find_all(exp.Column)):
         raise SqlQuerySourceError("SQL query aggregate source is sensitive")
 
@@ -410,9 +389,32 @@ def _local_category_field_is_safe(name: str) -> bool:
     return True
 
 
-def _direct_source_field(projection: Any) -> str | None:
-    source = projection.this if isinstance(projection, exp.Alias) else projection
-    return source.name if isinstance(source, exp.Column) else None
+def _projection_authorization(
+    statement: Any, output_fields: tuple[str, ...],
+) -> tuple[
+    frozenset[str], frozenset[str], frozenset[str], tuple[tuple[Any, bool], ...]
+]:
+    temporal: set[str] = set()
+    local: set[str] = set()
+    sensitive: set[str] = set()
+    facts: list[tuple[Any, bool]] = []
+    for projection, output in zip(statement.expressions, output_fields, strict=True):
+        if infer_sensitive_from_name(output) or any(
+            infer_sensitive_from_name(column.name)
+            for column in projection.find_all(exp.Column)
+        ):
+            sensitive.add(output)
+        value = projection.this if isinstance(projection, exp.Alias) else projection
+        direct = isinstance(value, exp.Column)
+        if direct:
+            if output not in sensitive:
+                temporal.add(output)
+            if _local_category_field_is_safe(value.name) and _local_category_field_is_safe(output):
+                local.add(output)
+        facts.append((projection, direct))
+    if any(infer_sensitive_from_name(column.name) for column in statement.find_all(exp.Column)):
+        temporal.clear()
+    return frozenset(temporal), frozenset(local), frozenset(sensitive), tuple(facts)
 
 
 def _read_stable_query_file(path: Path, *, max_bytes: int) -> str:
