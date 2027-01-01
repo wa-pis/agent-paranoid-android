@@ -1,0 +1,210 @@
+# Private env-only prerequisite for literal source7c5. Workflow checkout H is
+# distinct; source7c5 ordinary CI does not qualify H or performance.
+name: APA text fallback environment metadata
+
+on:
+  push:
+    branches: [codex/apa-text-fallback-env-binding-7c5]
+    paths: [.github/workflows/apa-text-fallback-environment.yml]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: apa-text-fallback-env-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  environment:
+    if: >-
+      github.event_name == 'push' &&
+      github.ref == 'refs/heads/codex/apa-text-fallback-env-binding-7c5' &&
+      github.event.created == true && github.event.deleted == false &&
+      github.event.before == '0000000000000000000000000000000000000000' &&
+      github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out workflow candidate
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7, same as CI
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+
+      - name: Set up exact Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7, same as CI
+        with:
+          python-version: "3.13.14"
+
+      - name: Set up locked uv version
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0, same as CI
+        with:
+          version: "0.11.23"
+          enable-cache: false
+
+      - name: Install frozen dependencies without installing the project
+        timeout-minutes: 10
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! uv sync --frozen --all-extras --python python --no-install-project >/dev/null 2>&1; then
+            printf '%s\n' 'Locked dependency environment setup failed.'
+            exit 1
+          fi
+
+      - name: Capture bounded environment metadata
+        env:
+          APA_PUSH_CREATED: ${{ github.event.created && 'true' || 'false' }}
+          APA_PUSH_DELETED: ${{ github.event.deleted && 'true' || 'false' }}
+          APA_PUSH_BEFORE: ${{ github.event.before }}
+        timeout-minutes: 1
+        shell: bash
+        run: |
+          set -euo pipefail
+          timeout --signal=TERM --kill-after=2s 25s .venv/bin/python -I -B - <<'PY_CAPTURE'
+          import hashlib
+          import importlib.metadata
+          import json
+          import os
+          from pathlib import Path
+          import platform
+          import re
+          import stat
+          import subprocess
+          import sys
+
+          SOURCE = "7c5bc9c32fa6ca0beef0fae501246f9fdacecb53"
+          SOURCE_TREE = "e22dfdfc3ab6f1a8aaae34550a879f754581427e"
+          SOURCE_DIGEST = "fab77c082b475eabf5b869cc4e3da6ffbcda256966b73f556918506217869945"
+          SOURCE_FILES = 191
+          LOCK_DIGEST = "65dc86e88aabf925c10a274f7acfe4ec5d55a0061c91f6b9fd770a88b65b0133"
+          PROJECT_DIGEST = "34fa36c834bde7f10a6752ddb141e9a1e4bdf3465b35a758ae889a3d6ab1c241"
+          WORKFLOW = ".github/workflows/apa-text-fallback-environment.yml"
+          BRANCH_REF = "refs/heads/codex/apa-text-fallback-env-binding-7c5"
+          MAX_JSON = 65536
+
+
+          def require(condition):
+              if not condition:
+                  raise ValueError("capture contract refused")
+
+
+          def git(*args):
+              return subprocess.check_output(["git", *args], stderr=subprocess.DEVNULL, timeout=3).decode("utf-8").strip()
+
+
+          def file_digest(path, cap):
+              info = path.lstat()
+              require(stat.S_ISREG(info.st_mode) and info.st_size <= cap)
+              digest = hashlib.sha256()
+              with path.open("rb") as stream:
+                  while part := stream.read(1024 * 1024):
+                      digest.update(part)
+              return digest.hexdigest()
+
+
+          def capture():
+              require(os.environ["GITHUB_EVENT_NAME"] == "push" and os.environ["GITHUB_REF"] == BRANCH_REF)
+              require(os.environ["APA_PUSH_CREATED"] == "true" and os.environ["APA_PUSH_DELETED"] == "false")
+              require(os.environ["APA_PUSH_BEFORE"] == "0" * 40 and os.environ["GITHUB_RUN_ATTEMPT"] == "1")
+              checkout = os.environ["GITHUB_SHA"]
+              require(re.fullmatch(r"[0-9a-f]{40}", checkout) is not None)
+              require(git("rev-parse", "HEAD") == checkout and git("rev-parse", "HEAD^") == SOURCE)
+              require(git("diff", "--name-only", SOURCE, checkout) == WORKFLOW)
+              require(git("rev-parse", checkout + ":src") == git("rev-parse", SOURCE + ":src") == SOURCE_TREE)
+              require(not git("status", "--porcelain=v1", "--untracked-files=all"))
+              root = Path.cwd()
+              require(file_digest(root / "uv.lock", 4 * 1024 * 1024) == LOCK_DIGEST)
+              require(file_digest(root / "pyproject.toml", 1024 * 1024) == PROJECT_DIGEST)
+              tracked = git("ls-tree", "-r", "--name-only", SOURCE, "--", "src").splitlines()
+              paths = sorted(p for p in (root / "src").rglob("*") if p.is_file() or p.is_symlink())
+              names = [p.relative_to(root).as_posix() for p in paths]
+              require(len(paths) == SOURCE_FILES <= 2000 and names == sorted(tracked))
+              require(sum(p.lstat().st_size for p in paths) <= 32 * 1024 * 1024)
+              digest = hashlib.sha256()
+              for path in paths:
+                  name = path.relative_to(root).as_posix().encode("utf-8")
+                  digest.update(len(name).to_bytes(8, "big") + name + bytes.fromhex(file_digest(path, 16 * 1024 * 1024)))
+              require(digest.hexdigest() == SOURCE_DIGEST)
+              require(tuple(sys.version_info[:3]) == (3, 13, 14) and sys.version_info.releaselevel == "final")
+              require(sys.implementation.name == "cpython" and sys.platform == "linux")
+              machine = platform.machine()
+              require(machine in {"x86_64", "aarch64"})
+              raw = {}
+              canonical = {}
+              aliases = {}
+              for distribution in importlib.metadata.distributions():
+                  name = distribution.metadata["Name"]
+                  version = distribution.version
+                  require(isinstance(name, str) and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,127}", name) is not None)
+                  require(isinstance(version, str) and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9.!+_-]{0,127}", version) is not None)
+                  normalized = re.sub(r"[-_.]+", "-", name).lower()
+                  require(name not in raw and normalized not in canonical)
+                  raw[name] = version
+                  canonical[normalized] = version
+                  aliases[name] = normalized
+                  require(len(raw) <= 500)
+              require(0 < len(raw) == len(canonical) == len(aliases) and "agent-paranoid-android" not in canonical)
+              run_id = os.environ["GITHUB_RUN_ID"]
+              attempt = os.environ["GITHUB_RUN_ATTEMPT"]
+              require(re.fullmatch(r"[1-9][0-9]{0,19}", run_id) is not None and re.fullmatch(r"[1-9][0-9]{0,3}", attempt) is not None)
+              manifest = {
+                  "schema_version": 1,
+                  "scope": "Fresh Linux dependency environment metadata only; no product import, QA, benchmark, artifact acceptance or publication",
+                  "source_commit": SOURCE,
+                  "source_tree_git_oid": SOURCE_TREE,
+                  "source_tree_sha256": SOURCE_DIGEST,
+                  "source_files": SOURCE_FILES,
+                  "source_digest_method": "sorted all tracked src/ paths: uint64be UTF8-name length + UTF8-name + SHA256 file bytes",
+                  "workflow_checkout_commit": checkout,
+                  "github_sha": checkout,
+                  "workflow_path": WORKFLOW,
+                  "workflow_sha256": file_digest(root / WORKFLOW, 128 * 1024),
+                  "workflow_parent": SOURCE,
+                  "workflow_only_difference": True,
+                  "run_id": int(run_id),
+                  "run_attempt": int(attempt),
+                  "uv_lock_sha256": LOCK_DIGEST,
+                  "pyproject_sha256": PROJECT_DIGEST,
+                  "python": {"version": list(sys.version_info[:3]), "releaselevel": "final", "serial": sys.version_info.serial,
+                             "implementation": sys.implementation.name, "platform": sys.platform, "machine": machine,
+                             "binary_sha256": file_digest(Path(sys.executable).resolve(strict=True), 128 * 1024 * 1024)},
+                  "distribution_count": len(raw),
+                  "raw_name_versions": dict(sorted(raw.items())),
+                  "canonical_name_versions": dict(sorted(canonical.items())),
+                  "raw_to_canonical": dict(sorted(aliases.items())),
+                  "normalization": "re.sub(r'[-_.]+', '-', Name).lower(); reject all duplicate raw/canonical keys",
+                  "product_installed": False,
+                  "product_imported": False,
+                  "product_tests_builds_benchmarks_started": False,
+              }
+              encoded = (json.dumps(manifest, sort_keys=True, separators=(",", ":"), ensure_ascii=True) + "\n").encode("ascii")
+              require(len(encoded) <= MAX_JSON)
+              output = Path(os.environ["RUNNER_TEMP"]) / "apa-text-fallback-environment"
+              output.mkdir(mode=0o700)
+              directory = os.open(output, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+              try:
+                  descriptor = os.open("environment.json", os.O_CREAT | os.O_EXCL | os.O_WRONLY | os.O_NOFOLLOW, 0o600, dir_fd=directory)
+                  with os.fdopen(descriptor, "wb") as stream:
+                      stream.write(encoded)
+                      stream.flush()
+                      os.fsync(stream.fileno())
+                  os.fsync(directory)
+              finally:
+                  os.close(directory)
+
+
+          try:
+              capture()
+          except BaseException:
+              raise SystemExit("Environment metadata capture refused") from None
+          PY_CAPTURE
+
+      - name: Save only the bounded environment manifest
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2, same as CI
+        with:
+          name: apa-text-fallback-environment-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/apa-text-fallback-environment/environment.json
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
