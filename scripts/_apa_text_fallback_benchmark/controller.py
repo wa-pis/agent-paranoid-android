@@ -20,6 +20,7 @@ import time
 HERE = Path(__file__).resolve().parent
 CHECKOUT = HERE.parents[1]
 BASE = "11d892b7eac7e4b38c219a2366a6bf39ede7fd6e"
+PARENT = "f07cccad210eec6a1e9967e8833147b54ec4059f"
 BRANCH = "refs/heads/codex/apa-text-fallback-benchmark-7c5"
 FILES = {".github/workflows/apa-text-fallback-benchmark.yml", *(
     "scripts/_apa_text_fallback_benchmark/" + name for name in
@@ -315,8 +316,9 @@ def stop_owned():
     global OWN
     if OWN is None:
         return
-    started = time.monotonic()
-    until = started + 5
+    started = OWN.setdefault("cleanup_started", time.monotonic())
+    until = OWN.setdefault("cleanup_deadline", started + 5)
+    require(time.monotonic() < until, "OWN_GROUP_CLEANUP_DEADLINE")
     members = group_members(until)
     if members:
         os.killpg(OWN["pid"], signal.SIGTERM)
@@ -481,13 +483,14 @@ def execute():
     require(re.fullmatch(r"[0-9a-f]{64}", sys.argv[1]) is not None, "PLAN_ARGUMENT")
     require(digest(HERE / "plan.json", 65536) == sys.argv[1], "PLAN_CHANGED")
     plan = json_read(HERE / "plan.json")
+    require(plan["harness_parent"] == PARENT and plan["cumulative_scope_base"] == BASE, "HARNESS_HISTORY_BINDING")
     require(plan["controller_sha256"] == digest(HERE / "controller.py", 131072), "CONTROLLER_CHANGED")
     require(digest(HERE / "worker.py", 65536) == plan["worker_sha256"] and digest(HERE / "fixture.json", 65536) == plan["fixture_sha256"], "WORKER_FIXTURE_CHANGED")
     require(digest(HERE / "environment-identity.json", 65536) == plan["environment_identity_sha256"], "ENVIRONMENT_BINDING_CHANGED")
     require(os.environ.get("GITHUB_EVENT_NAME") == "push" and os.environ.get("GITHUB_REF") == BRANCH and os.environ.get("GITHUB_RUN_ATTEMPT") == "1", "FIXED_INITIAL_PUSH_ONLY")
     require(os.environ.get("APA_PUSH_CREATED") == "true" and os.environ.get("APA_PUSH_DELETED") == "false" and os.environ.get("APA_PUSH_BEFORE") == "0" * 40, "FIXED_INITIAL_PUSH_ONLY")
     checkout = os.environ.get("GITHUB_SHA", "")
-    require(re.fullmatch(r"[0-9a-f]{40}", checkout) and git("rev-parse", "HEAD") == checkout and git("rev-parse", "HEAD^") == BASE, "CHECKOUT_BINDING")
+    require(re.fullmatch(r"[0-9a-f]{40}", checkout) and git("rev-parse", "HEAD") == checkout and git("rev-parse", "HEAD^") == PARENT, "CHECKOUT_BINDING")
     require(set(git("diff", "--name-only", BASE, checkout).splitlines()) == FILES and not git("status", "--porcelain", "--untracked-files=all"), "SIX_FILE_SCOPE")
     require(git("rev-parse", "HEAD:src") == plan["sources"]["after"]["full_src_tree_git_oid"], "HARNESS_SOURCE_TREE")
     require(git("rev-parse", plan["sources"]["after"]["head"] + "^") == plan["sources"]["before"]["head"], "SOURCE_PARENT_BINDING")
@@ -559,6 +562,75 @@ def execute():
                   total_product_calls=49248, performance_verdict="INVESTIGATE_REPRODUCIBLE_OVER_5_PERCENT_NO_PASS_ASSERTION")
 
 
+def encoded_result():
+    encoded = (json.dumps(RESULT, sort_keys=True, separators=(",", ":")) + "\n").encode()
+    require(len(encoded) <= 65536, "RESULT_BOUND")
+    return encoded
+
+
+def same_inode(info, identity):
+    return stat.S_ISREG(info.st_mode) and (info.st_dev, info.st_ino) == identity
+
+
+def write_descriptor(descriptor, encoded):
+    offset = 0
+    while offset < len(encoded):
+        written = os.write(descriptor, encoded[offset:])
+        require(written > 0, "RESULT_WRITE_FAILED")
+        offset += written
+    os.fsync(descriptor)
+
+
+def publish_result(code):
+    path = OWNED_ROOT / "result.json"
+    identity = None
+    descriptor = None
+    try:
+        RESULT["scratch"] = scratch_check()
+        require(RESULT["scratch"]["logical_bytes"] + 65536 <= CAP and RESULT["scratch"]["allocated_bytes"] + 65536 + 4096 <= CAP, "RESULT_SCRATCH_RESERVE")
+        encoded = encoded_result()
+        descriptor = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+        info = os.fstat(descriptor)
+        identity = (info.st_dev, info.st_ino)
+        write_descriptor(descriptor, encoded)
+        os.close(descriptor)
+        descriptor = None
+        scratch_check()
+        # This is after serialization, write, fsync, close and final scratch I/O.
+        require(time.monotonic() < DEADLINE, "PARENT_DEADLINE_DURING_FINAL_RECEIPT")
+        return code
+    except BaseException as error:
+        code = 2
+        reason = str(error) if isinstance(error, Refusal) else "RESULT_PUBLICATION_FAILED"
+        RESULT.update(state="CONSUMED_INCOMPLETE", reason=reason,
+                      final_receipt_failed=True, elapsed_seconds=time.monotonic() - START)
+        # Revoke a late positive receipt through only its captured owned inode.
+        # Never truncate or overwrite a pre-existing or replacement foreign file.
+        try:
+            if descriptor is not None:
+                os.close(descriptor)
+                descriptor = None
+            require(identity is not None and same_inode(path.lstat(), identity), "OWN_RESULT_IDENTITY")
+            descriptor = os.open(path, os.O_WRONLY | os.O_NOFOLLOW)
+            require(same_inode(os.fstat(descriptor), identity) and same_inode(path.lstat(), identity), "OWN_RESULT_IDENTITY")
+            encoded = encoded_result()
+            os.ftruncate(descriptor, 0)
+            write_descriptor(descriptor, encoded)
+            os.close(descriptor)
+            descriptor = None
+        except BaseException:
+            if descriptor is not None:
+                os.close(descriptor)
+                descriptor = None
+            try:
+                if identity is not None and same_inode(path.lstat(), identity):
+                    path.unlink()  # Remove only our unusable receipt link.
+            except BaseException:
+                pass
+            print('{"state":"CONSUMED_INCOMPLETE","reason":"RESULT_PUBLICATION_FAILED"}', flush=True)
+        return code
+
+
 def main():
     signal.signal(signal.SIGINT, cancel)
     signal.signal(signal.SIGTERM, cancel)
@@ -585,19 +657,7 @@ def main():
                       resource_observation=OBSERVATIONS, sigkill_uncatchable=True,
                       continuous_native_peak_or_physical_host_idle_proof=False)
         if OWNED_ROOT is not None:
-            try:
-                RESULT["scratch"] = scratch_check()
-                require(RESULT["scratch"]["logical_bytes"] + 65536 <= CAP and RESULT["scratch"]["allocated_bytes"] + 65536 + 4096 <= CAP, "RESULT_SCRATCH_RESERVE")
-                encoded = (json.dumps(RESULT, sort_keys=True, separators=(",", ":")) + "\n").encode()
-                require(len(encoded) <= 65536, "RESULT_BOUND")
-                descriptor = os.open(OWNED_ROOT / "result.json", os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
-                with os.fdopen(descriptor, "wb") as stream:
-                    stream.write(encoded)
-                    stream.flush()
-                    os.fsync(stream.fileno())
-                scratch_check()
-            except BaseException:
-                code = 2
+            code = publish_result(code)
     return code
 
 

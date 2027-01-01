@@ -8,7 +8,8 @@
     "none": 1,
     "text": 5
   },
-  "controller_sha256": "2eee50f26c1ec3727f5da87a2a01b38c0994695dab3d16498e1583abe085ea83",
+  "controller_sha256": "dc7fbed6be7b225d49817aeac75e3042303ab9865687fb2e6cbfbe77dffb8079",
+  "cumulative_scope_base": "11d892b7eac7e4b38c219a2366a6bf39ede7fd6e",
   "environment_identity_sha256": "ca5e002a50eb27d743e86e3fc6632534ba9a9edc543320c2dd7b10813feff8b9",
   "evidence_limits": [
     "Lifetime ps CPU plus interval/proc tick/starttime accounting are conservative sampling, not continuous physical-host idle proof or native RSS peak proof.",
@@ -17,7 +18,8 @@
     "SIGKILL and host loss cannot be cleaned up or produce a final receipt; a failed/partial job consumes this plan and must not be automatically repeated."
   ],
   "fixture_sha256": "78a78ff7f49c9f5a0e494e3798001c46ba1ea23450de795b57316c66c158e37b",
-  "harness_parent": "11d892b7eac7e4b38c219a2366a6bf39ede7fd6e",
+  "harness_parent": "f07cccad210eec6a1e9967e8833147b54ec4059f",
+  "history_fetch_depth": 5,
   "limits": {
     "cleanup_seconds": 5,
     "memory_bytes": 268435456,
@@ -59,6 +61,18 @@
     "product_imports_or_calls": 0,
     "pure_stdlib_helper_checks": 18,
     "target_runtime_attempts": 0
+  },
+  "preparation_repair_checks": {
+    "cases": [
+      "cleanup_retries_share_immutable_deadline_and_expired_retry_does_no_IO",
+      "final_receipt_ontime_success",
+      "late_fsync_revokes_to_incomplete_exit2",
+      "late_final_scratch_revokes_to_incomplete_exit2"
+    ],
+    "checks_passed": 4,
+    "normal_successor_required": true,
+    "old_signed_f07_review": "CHANGES_REQUIRED_PRESERVED_UNEXECUTED",
+    "scope": "Pure selected AST helpers with synthetic clocks/group scans/owned inode IO only; no controller import, real OS signal, target import/call or benchmark"
   },
   "preparation_sparse_git_metadata_proof": {
     "controller_uses_only_new_owned_worktree_index": true,

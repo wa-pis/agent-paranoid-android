@@ -29,7 +29,7 @@ jobs:
       - name: Check out private harness candidate
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7, same as CI
         with:
-          fetch-depth: 4
+          fetch-depth: 5
           persist-credentials: false
 
       - name: Set up exact Python
@@ -62,7 +62,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          timeout --signal=TERM --kill-after=5s 180s .venv/bin/python -I -B scripts/_apa_text_fallback_benchmark/controller.py c2080f68245b3f8663020a17bdbe311a279e28db4836cbd232a1a96d3d2e8e7f
+          timeout --signal=TERM --kill-after=5s 180s .venv/bin/python -I -B scripts/_apa_text_fallback_benchmark/controller.py 149e9910099fd9c98b38f29b127ad96e571b233e3b59a47d26b515e1d1adb3ff
 
       - name: Upload bounded technical result only
         if: always()
