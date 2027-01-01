@@ -20,9 +20,14 @@ from test_data_agent.core.transformation_csv import (
     summarize_text_trace, text_trace_event,
 )
 from test_data_agent.core.transformation_approval import ApprovalRequest, prepare_approval_request
-from test_data_agent.core.transformation_mapping import CsvMapping
+from test_data_agent.core.transformation_mapping import CsvMapping as CsvMapping
 from test_data_agent.core.transformation_policy import (
-    BehaviorPolicy, ReplaceTextAction, SubstituteAction, SynthesizeAction, parse_behavior_policy,
+    BehaviorPolicy,
+    ReplaceTextAction,
+    SubstituteAction as SubstituteAction,
+    SynthesizeAction as SynthesizeAction,
+    parse_behavior_policy,
+    _external_policy_references,
 )
 from test_data_agent.core.transformation_snapshot import SnapshotPart
 from test_data_agent.core.transformation_yaml import load_behavior_policy_yaml
@@ -148,25 +153,7 @@ def load_policy_references(
             raise ValueError
         policy = parse_behavior_policy(policy)
         remaining = max_bytes
-        mapping_paths = {domain.mapping.path for domain in policy.domains
-                         if isinstance(domain.mapping, CsvMapping)}
-        if policy.file_text_mapping is not None:
-            mapping_paths.add(policy.file_text_mapping.path)
-        generation_paths: set[str] = set()
-        for decision in policy.fields:
-            action = decision.behavior
-            if isinstance(action, SynthesizeAction):
-                generation_paths.add(action.generation_policy_ref)
-            elif isinstance(action, SubstituteAction):
-                if isinstance(action.mapping, CsvMapping):
-                    mapping_paths.add(action.mapping.path)
-                if isinstance(action.unmatched, SynthesizeAction):
-                    generation_paths.add(action.unmatched.generation_policy_ref)
-            elif isinstance(action, ReplaceTextAction):
-                if action.mapping is not None:
-                    mapping_paths.add(action.mapping.path)
-                if isinstance(action.unmatched, SynthesizeAction):
-                    generation_paths.add(action.unmatched.generation_policy_ref)
+        mapping_paths, generation_paths = _external_policy_references(policy)
         if len(mapping_paths) + len(generation_paths) > 3 * DEFAULT_MAX_INPUT_COLUMNS:
             raise ValueError
         referenced_parts: list[SnapshotPart] = []
