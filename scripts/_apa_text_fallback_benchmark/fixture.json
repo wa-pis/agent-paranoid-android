@@ -1,0 +1,210 @@
+{
+  "allocation_calls_per_case": 256,
+  "cases": [
+    {
+      "category": "native",
+      "expected": {
+        "kind": "return",
+        "value": "7"
+      },
+      "field_type": "integer",
+      "id": "native_integer",
+      "value": 7,
+      "value_kind": "int"
+    },
+    {
+      "category": "native",
+      "expected": {
+        "kind": "return",
+        "value": "1.5"
+      },
+      "field_type": "float",
+      "id": "native_float",
+      "value": 1.5,
+      "value_kind": "float"
+    },
+    {
+      "category": "native",
+      "expected": {
+        "kind": "return",
+        "value": "FALSE"
+      },
+      "field_type": "boolean",
+      "id": "native_boolean",
+      "value": false,
+      "value_kind": "bool"
+    },
+    {
+      "category": "native",
+      "expected": {
+        "kind": "return",
+        "value": "DATE '2024-02-29'"
+      },
+      "field_type": "date",
+      "id": "native_date",
+      "value": "2024-02-29",
+      "value_kind": "date"
+    },
+    {
+      "category": "native",
+      "expected": {
+        "kind": "return",
+        "value": "TIMESTAMPTZ '2024-02-29 12:34:56+00:00'"
+      },
+      "field_type": "datetime",
+      "id": "native_datetime",
+      "value": "2024-02-29T12:34:56+00:00",
+      "value_kind": "datetime"
+    },
+    {
+      "category": "text",
+      "expected": {
+        "kind": "return",
+        "value": "7"
+      },
+      "field_type": "integer",
+      "id": "text_integer",
+      "value": "7",
+      "value_kind": "str"
+    },
+    {
+      "category": "text",
+      "expected": {
+        "kind": "return",
+        "value": "1.5"
+      },
+      "field_type": "float",
+      "id": "text_float",
+      "value": "1.5",
+      "value_kind": "str"
+    },
+    {
+      "category": "text",
+      "expected": {
+        "kind": "return",
+        "value": "FALSE"
+      },
+      "field_type": "boolean",
+      "id": "text_boolean",
+      "value": "false",
+      "value_kind": "str"
+    },
+    {
+      "category": "text",
+      "expected": {
+        "kind": "return",
+        "value": "DATE '2024-02-29'"
+      },
+      "field_type": "date",
+      "id": "text_date",
+      "value": "2024-02-29",
+      "value_kind": "str"
+    },
+    {
+      "category": "text",
+      "expected": {
+        "kind": "return",
+        "value": "TIMESTAMPTZ '2024-02-29 12:34:56+00:00'"
+      },
+      "field_type": "datetime",
+      "id": "text_datetime",
+      "value": "2024-02-29T12:34:56+00:00",
+      "value_kind": "str"
+    },
+    {
+      "category": "invalid",
+      "expected": {
+        "class": "PostgresSqlExportError",
+        "kind": "error",
+        "message": "PostgreSQL integer value is invalid"
+      },
+      "field_type": "integer",
+      "id": "invalid_integer",
+      "value": "fictional_invalid",
+      "value_kind": "str"
+    },
+    {
+      "category": "invalid",
+      "expected": {
+        "class": "PostgresSqlExportError",
+        "kind": "error",
+        "message": "PostgreSQL float value is invalid"
+      },
+      "field_type": "float",
+      "id": "invalid_float",
+      "value": "fictional_invalid",
+      "value_kind": "str"
+    },
+    {
+      "category": "invalid",
+      "expected": {
+        "class": "PostgresSqlExportError",
+        "kind": "error",
+        "message": "PostgreSQL boolean value is invalid"
+      },
+      "field_type": "boolean",
+      "id": "invalid_boolean",
+      "value": "fictional_invalid",
+      "value_kind": "str"
+    },
+    {
+      "category": "invalid",
+      "expected": {
+        "class": "PostgresSqlExportError",
+        "kind": "error",
+        "message": "PostgreSQL date value is invalid"
+      },
+      "field_type": "date",
+      "id": "invalid_date",
+      "value": "fictional_invalid",
+      "value_kind": "str"
+    },
+    {
+      "category": "invalid",
+      "expected": {
+        "class": "PostgresSqlExportError",
+        "kind": "error",
+        "message": "PostgreSQL datetime value is invalid"
+      },
+      "field_type": "datetime",
+      "id": "invalid_datetime",
+      "value": "fictional_invalid",
+      "value_kind": "str"
+    },
+    {
+      "category": "none",
+      "expected": {
+        "kind": "return",
+        "value": "NULL"
+      },
+      "field_type": "integer",
+      "id": "none_integer",
+      "value": null,
+      "value_kind": "null"
+    }
+  ],
+  "no_warmup_or_calibration": true,
+  "performance_verdict": "NOT_EVALUATED_BY_WORKER",
+  "purpose": "NEW_FINITE_FICTIONAL_POSTGRES_LITERAL_TEXT_FALLBACK_CONTEXT",
+  "repeat_variant_order": [
+    [
+      "before",
+      "after"
+    ],
+    [
+      "after",
+      "before"
+    ],
+    [
+      "before",
+      "after"
+    ]
+  ],
+  "schema_version": 1,
+  "seed": 7,
+  "semantic_calls_per_case": 1,
+  "timing_calls_per_case": 256,
+  "total_product_call_cap": 49248,
+  "worker_product_call_cap": 8208,
+  "workers_total": 6
+}

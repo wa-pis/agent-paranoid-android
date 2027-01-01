@@ -1,0 +1,75 @@
+# Private fixed fictional context benchmark; source CI receipts remain separate.
+name: APA text fallback finite context
+
+on:
+  push:
+    branches: [codex/apa-text-fallback-benchmark-7c5]
+    paths:
+      - .github/workflows/apa-text-fallback-benchmark.yml
+      - scripts/_apa_text_fallback_benchmark/**
+
+permissions:
+  contents: read
+
+concurrency:
+  group: apa-text-fallback-benchmark-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  finite-context:
+    if: >-
+      github.event_name == 'push' &&
+      github.ref == 'refs/heads/codex/apa-text-fallback-benchmark-7c5' &&
+      github.event.created == true && github.event.deleted == false &&
+      github.event.before == '0000000000000000000000000000000000000000' &&
+      github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out private harness candidate
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7, same as CI
+        with:
+          fetch-depth: 4
+          persist-credentials: false
+
+      - name: Set up exact Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7, same as CI
+        with:
+          python-version: "3.13.14"
+
+      - name: Set up locked uv version
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0, same as CI
+        with:
+          version: "0.11.23"
+          enable-cache: false
+
+      - name: Install frozen dependencies without installing the product
+        timeout-minutes: 10
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! uv sync --frozen --all-extras --python python --no-install-project >/dev/null 2>&1; then
+            printf '%s\n' 'Locked dependency environment setup failed.'
+            exit 1
+          fi
+
+      - name: Run the one finite fictional context plan
+        env:
+          APA_PUSH_CREATED: ${{ github.event.created && 'true' || 'false' }}
+          APA_PUSH_DELETED: ${{ github.event.deleted && 'true' || 'false' }}
+          APA_PUSH_BEFORE: ${{ github.event.before }}
+        timeout-minutes: 4
+        shell: bash
+        run: |
+          set -euo pipefail
+          timeout --signal=TERM --kill-after=5s 180s .venv/bin/python -I -B scripts/_apa_text_fallback_benchmark/controller.py c2080f68245b3f8663020a17bdbe311a279e28db4836cbd232a1a96d3d2e8e7f
+
+      - name: Upload bounded technical result only
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # same as existing workflow
+        with:
+          name: apa-text-fallback-context-result
+          path: ${{ runner.temp }}/apa-text-fallback-benchmark-once/result.json
+          if-no-files-found: warn
+          retention-days: 1
+          overwrite: false

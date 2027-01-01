@@ -1,0 +1,113 @@
+{
+  "activation": "Root must independently review exact signed harnesscommit and fresh canonical claims/globalActions before the one ordinary initialbranch push. Initial push+attempt1 guards plus exclusive consumedmarker prohibit automatic retries; no runtime authority from this file.",
+  "allocation_calls_per_case": 256,
+  "branch": "codex/apa-text-fallback-benchmark-7c5",
+  "case_counts": {
+    "invalid": 5,
+    "native": 5,
+    "none": 1,
+    "text": 5
+  },
+  "controller_sha256": "2eee50f26c1ec3727f5da87a2a01b38c0994695dab3d16498e1583abe085ea83",
+  "environment_identity_sha256": "ca5e002a50eb27d743e86e3fc6632534ba9a9edc543320c2dd7b10813feff8b9",
+  "evidence_limits": [
+    "Lifetime ps CPU plus interval/proc tick/starttime accounting are conservative sampling, not continuous physical-host idle proof or native RSS peak proof.",
+    "Timing loops include fixed loop/error handling overhead, three repeats of256calls/case; report contextual per-case ratios and investigate reproducible>5%, never automatic NoRegression.",
+    "Worker percase tracing is distinct from sampled processgroup RSS and full source/CI/packaging acceptance.",
+    "SIGKILL and host loss cannot be cleaned up or produce a final receipt; a failed/partial job consumes this plan and must not be automatically repeated."
+  ],
+  "fixture_sha256": "78a78ff7f49c9f5a0e494e3798001c46ba1ea23450de795b57316c66c158e37b",
+  "harness_parent": "11d892b7eac7e4b38c219a2366a6bf39ede7fd6e",
+  "limits": {
+    "cleanup_seconds": 5,
+    "memory_bytes": 268435456,
+    "minimum_remaining_seconds_after_checks": 30,
+    "other_cpu_percent": 25,
+    "parent_seconds": 180,
+    "pre_worker_samples": 3,
+    "resource_sampling_max_interval_seconds": 0.25,
+    "scratch_logical_and_allocated_bytes": 16777216,
+    "unexpected_stderr_bytes_allowed": 0,
+    "worker_seconds_including_startup": 15,
+    "worker_stdout_bytes": 65536,
+    "worklike_cpu_percent": 5,
+    "worklike_rss_bytes": 268435456
+  },
+  "module_sha256": {
+    "after": "377b8855a8555f36ffabc3c092e40c2152dbb83659cad13702c67b5567bec80b",
+    "before": "a8b62d69bba07f25e5813ffc527d12dca6261c9b915b749fc18ffbf1914eb4a8"
+  },
+  "no_warmup_calibration_retries": true,
+  "order": [
+    [
+      "before",
+      "after"
+    ],
+    [
+      "after",
+      "before"
+    ],
+    [
+      "before",
+      "after"
+    ]
+  ],
+  "plan_id": "NEW_FIXED_TEXT_FALLBACK_16_CASE_6_WORKER_20270101",
+  "preparation_checks": {
+    "authoring_only": true,
+    "controller_and_worker_AST_syntax": "PASS_SYNTAX_ONLY",
+    "product_imports_or_calls": 0,
+    "pure_stdlib_helper_checks": 18,
+    "target_runtime_attempts": 0
+  },
+  "preparation_sparse_git_metadata_proof": {
+    "controller_uses_only_new_owned_worktree_index": true,
+    "corrected_observations": {
+      "HEAD_preserved": true,
+      "clean_git_status": true,
+      "exact_files": [
+        ".git",
+        "src/fixture.py"
+      ],
+      "excluded_docs_and_root_files_absent": true
+    },
+    "corrected_sequence": [
+      "worktree add --detach --no-checkout",
+      "sparse-checkout set --no-cone /src/",
+      "read-tree -mu HEAD"
+    ],
+    "initial_assumption_rejected": {
+      "no_checkout_then_sparse_set_alone_populates_src": false,
+      "observed_git_status_staged_deletions": true,
+      "observed_src_missing": true
+    },
+    "scope": "Pure fictional temporary Git metadata only; zero production imports or calls. Owned fixture removed."
+  },
+  "schema_version": 1,
+  "scope": "Fixed fictional per-case contextual AE versus7c5 measurement only; no performance PASS, NoRegression, full gate, main qualification or publication. Not a replay of any consumed24/208plan.",
+  "scratch_scope": "New exclusive RUNNER_TEMP ownedroot, bothsrc-only sparse worktrees and their new Git metadata; excludes existing checkout object database and preinstalled dependency environment. No full repository copy.",
+  "seed": 7,
+  "semantic_calls_per_worker": 16,
+  "sources": {
+    "after": {
+      "full_src_bytes": 1761246,
+      "full_src_files": 191,
+      "full_src_sha256": "fab77c082b475eabf5b869cc4e3da6ffbcda256966b73f556918506217869945",
+      "full_src_tree_git_oid": "e22dfdfc3ab6f1a8aaae34550a879f754581427e",
+      "head": "7c5bc9c32fa6ca0beef0fae501246f9fdacecb53",
+      "method": "sorted all tracked src/ paths: uint64be UTF8-name length + UTF8-name + SHA256 file bytes"
+    },
+    "before": {
+      "full_src_bytes": 1761257,
+      "full_src_files": 191,
+      "full_src_sha256": "80afacfb86e416e821d8fade14baa1eb4b60a2af196380c8b7995f538b3eba06",
+      "full_src_tree_git_oid": "e3e70158379f508da23a03b8fd077c702dcfe7f5",
+      "head": "ae7222a14d8bec8c1c47c5e45d508f7658834de4",
+      "method": "sorted all tracked src/ paths: uint64be UTF8-name length + UTF8-name + SHA256 file bytes"
+    }
+  },
+  "timing_calls_per_case": 256,
+  "total_call_cap": 49248,
+  "worker_call_cap": 8208,
+  "worker_sha256": "7e8a63fcc12df1aae82f7fe9a9746117cbdb99f60b515a9df0c7861478b86341"
+}
