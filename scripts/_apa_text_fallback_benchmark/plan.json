@@ -8,7 +8,7 @@
     "none": 1,
     "text": 5
   },
-  "controller_sha256": "dc7fbed6be7b225d49817aeac75e3042303ab9865687fb2e6cbfbe77dffb8079",
+  "controller_sha256": "f2bb4e7adaf2a52f705620b705b15de1f8788b08d933e77aa83649933ccb513e",
   "cumulative_scope_base": "11d892b7eac7e4b38c219a2366a6bf39ede7fd6e",
   "environment_identity_sha256": "ca5e002a50eb27d743e86e3fc6632534ba9a9edc543320c2dd7b10813feff8b9",
   "evidence_limits": [
@@ -18,8 +18,8 @@
     "SIGKILL and host loss cannot be cleaned up or produce a final receipt; a failed/partial job consumes this plan and must not be automatically repeated."
   ],
   "fixture_sha256": "78a78ff7f49c9f5a0e494e3798001c46ba1ea23450de795b57316c66c158e37b",
-  "harness_parent": "f07cccad210eec6a1e9967e8833147b54ec4059f",
-  "history_fetch_depth": 5,
+  "harness_parent": "f86fa64af3b41b0a028b78452dc634c2244e8bf4",
+  "history_fetch_depth": 6,
   "limits": {
     "cleanup_seconds": 5,
     "memory_bytes": 268435456,
@@ -60,7 +60,13 @@
     "controller_and_worker_AST_syntax": "PASS_SYNTAX_ONLY",
     "product_imports_or_calls": 0,
     "pure_stdlib_helper_checks": 18,
+    "source_commit": "f07cccad210eec6a1e9967e8833147b54ec4059f",
     "target_runtime_attempts": 0
+  },
+  "preparation_descriptor_repair": {
+    "change": "Release descriptor ownership before close; recovery close errors cannot escape receipt revocation",
+    "checks": "Independent synthetic cancellation counterexample must pass before activation",
+    "previous_review": "H3 CHANGES_REQUIRED preserved; no runtime"
   },
   "preparation_repair_checks": {
     "cases": [
@@ -72,7 +78,8 @@
     "checks_passed": 4,
     "normal_successor_required": true,
     "old_signed_f07_review": "CHANGES_REQUIRED_PRESERVED_UNEXECUTED",
-    "scope": "Pure selected AST helpers with synthetic clocks/group scans/owned inode IO only; no controller import, real OS signal, target import/call or benchmark"
+    "scope": "Pure selected AST helpers with synthetic clocks/group scans/owned inode IO only; no controller import, real OS signal, target import/call or benchmark",
+    "source_commit": "f86fa64af3b41b0a028b78452dc634c2244e8bf4"
   },
   "preparation_sparse_git_metadata_proof": {
     "controller_uses_only_new_owned_worktree_index": true,

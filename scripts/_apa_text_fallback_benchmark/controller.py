@@ -20,7 +20,7 @@ import time
 HERE = Path(__file__).resolve().parent
 CHECKOUT = HERE.parents[1]
 BASE = "11d892b7eac7e4b38c219a2366a6bf39ede7fd6e"
-PARENT = "f07cccad210eec6a1e9967e8833147b54ec4059f"
+PARENT = "f86fa64af3b41b0a028b78452dc634c2244e8bf4"
 BRANCH = "refs/heads/codex/apa-text-fallback-benchmark-7c5"
 FILES = {".github/workflows/apa-text-fallback-benchmark.yml", *(
     "scripts/_apa_text_fallback_benchmark/" + name for name in
@@ -593,8 +593,8 @@ def publish_result(code):
         info = os.fstat(descriptor)
         identity = (info.st_dev, info.st_ino)
         write_descriptor(descriptor, encoded)
-        os.close(descriptor)
-        descriptor = None
+        closing, descriptor = descriptor, None
+        os.close(closing)
         scratch_check()
         # This is after serialization, write, fsync, close and final scratch I/O.
         require(time.monotonic() < DEADLINE, "PARENT_DEADLINE_DURING_FINAL_RECEIPT")
@@ -608,20 +608,26 @@ def publish_result(code):
         # Never truncate or overwrite a pre-existing or replacement foreign file.
         try:
             if descriptor is not None:
-                os.close(descriptor)
-                descriptor = None
+                closing, descriptor = descriptor, None
+                try:
+                    os.close(closing)
+                except BaseException:
+                    pass
             require(identity is not None and same_inode(path.lstat(), identity), "OWN_RESULT_IDENTITY")
             descriptor = os.open(path, os.O_WRONLY | os.O_NOFOLLOW)
             require(same_inode(os.fstat(descriptor), identity) and same_inode(path.lstat(), identity), "OWN_RESULT_IDENTITY")
             encoded = encoded_result()
             os.ftruncate(descriptor, 0)
             write_descriptor(descriptor, encoded)
-            os.close(descriptor)
-            descriptor = None
+            closing, descriptor = descriptor, None
+            os.close(closing)
         except BaseException:
             if descriptor is not None:
-                os.close(descriptor)
-                descriptor = None
+                closing, descriptor = descriptor, None
+                try:
+                    os.close(closing)
+                except BaseException:
+                    pass
             try:
                 if identity is not None and same_inode(path.lstat(), identity):
                     path.unlink()  # Remove only our unusable receipt link.
