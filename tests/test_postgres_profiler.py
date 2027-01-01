@@ -4,6 +4,7 @@ from dataclasses import dataclass, field, replace
 from types import SimpleNamespace
 
 import pytest
+from tests.query_summary_fixtures import column_metadata
 
 from test_data_agent.core.field import FieldType
 from test_data_agent.core.privacy import LocalCategoryField
@@ -60,32 +61,12 @@ class SyntheticPostgresResults:
             schema, table = query.parameters[:2]
             if (schema, table) == ("crm", "customers"):
                 return [
-                    {
-                        "column_name": "id",
-                        "data_type": "bigint",
-                        "is_nullable": False,
-                        "ordinal_position": 1,
-                    },
-                    {
-                        "column_name": "tier",
-                        "data_type": "text",
-                        "is_nullable": False,
-                        "ordinal_position": 2,
-                    },
+                    column_metadata('id', 'bigint', nullable=False, ordinal_position=1),
+                    column_metadata('tier', 'text', nullable=False, ordinal_position=2),
                 ]
             return [
-                {
-                    "column_name": "customer_id",
-                    "data_type": "bigint",
-                    "is_nullable": False,
-                    "ordinal_position": 1,
-                },
-                {
-                    "column_name": "amount",
-                    "data_type": "numeric(12,2)",
-                    "is_nullable": True,
-                    "ordinal_position": 2,
-                },
+                column_metadata('customer_id', 'bigint', nullable=False, ordinal_position=1),
+                column_metadata('amount', 'numeric(12,2)', nullable=True, ordinal_position=2),
             ]
         if sql.startswith("SELECT count(*) AS row_count FROM"):
             return [{"row_count": 2 if '"customers"' in sql else 3}]
@@ -374,12 +355,7 @@ def test_wildcard_snapshot_rejects_schema_drift_before_aggregate() -> None:
             return [{"column_name": "amount"}, {"column_name": "customer_id"}]
         if "pg_catalog.format_type" in query.sql:
             return [
-                {
-                    "column_name": "customer_id",
-                    "data_type": "bigint",
-                    "is_nullable": False,
-                    "ordinal_position": 1,
-                }
+                column_metadata('customer_id', 'bigint', nullable=False, ordinal_position=1)
             ]
         raise AssertionError("aggregate query must not execute")
 
