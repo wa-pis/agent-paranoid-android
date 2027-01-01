@@ -4,6 +4,16 @@ All notable changes to this project are documented here.
 
 ## Unreleased
 
+## [1.9.0rc3] - 2027-01-01
+
+Unpublished candidate preparation; publication is not authorized. Corrects the
+release-documentation guard for an explicitly unpublished stable preparation
+while retaining verified 1.8.2 guidance. Application runtime is unchanged from
+accepted RC2 except version metadata; dependencies and activation are retained.
+Fresh exact-source and artifact acceptance remain pending; RC2 results keep
+their original identity. See [status](docs/1.9.0rc3-release-status.md) and
+[acceptance checklist](docs/release-evidence-1.9.0rc3.md).
+
 ## [1.9.0rc2] - 2026-12-31
 
 Published candidate; exact-source qualification and public package/image acceptance passed.

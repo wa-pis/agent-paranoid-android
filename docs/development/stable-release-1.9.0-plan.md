@@ -1,13 +1,53 @@
 # Stable 1.9.0 release plan
 
-Updated 2027-01-01 after public acceptance of RC2. Status: **plan only; stable
-publication is NO-GO and is not authorized**. Promote only the runtime accepted
-in signed `v1.9.0rc2`, through the version/documentation changes permitted by the
-[release contract](../release.md) and [ADR-0019](../adr/0019-release-integrity.md).
-Stable 1.8.2 remains recommended. This checkpoint changes no package version,
-catalog or installation pin and performs no publication. The owner's RC2 grant
-applies only to that candidate/source; stable publication needs a separate
-explicit decision after the fresh gates below.
+Updated 2027-01-01. Status: **plan only; stable publication is NO-GO and is not
+authorized**. Signed `v1.9.0rc2` remains the last accepted candidate. The owner
+selected minimal `1.9.0rc3` guard correction, preparation and checks, without
+publication; unpublished RC3 is not adopted as the stable baseline. Stable
+1.8.2 remains recommended, with its catalog, public pins and default unchanged.
+No stable `1.9.0` version metadata or release is created at this checkpoint.
+The [release contract](../release.md) and
+[ADR-0019](../adr/0019-release-integrity.md) still govern future promotion.
+
+## RC3 guard prerequisite — unpublished
+
+`BLOCKED_STABLE-DOC-GUARD-1` reproduced a release-validation defect: when the
+active project version is numeric stable `1.9.0` but the verified stable
+recommendation remains `1.8.2`, the entrypoint test requires an RC suffix.
+Advancing the public recommendation to satisfy the test would misrepresent an
+unpublished release. The correction changes guard behavior and therefore needs
+a new candidate; it is not eligible as a silent version-only stable hunk.
+
+The [RC3 status](../1.9.0rc3-release-status.md) and
+[acceptance checklist](../release-evidence-1.9.0rc3.md) cover the correction,
+focused positive/negative preparation regressions and candidate metadata.
+Application runtime remains RC2 except `__version__`; dependencies, workflows,
+schemas, tracked fixtures, source authority and activation remain unchanged.
+Frozen-head proof belongs in external receipts or the PR body. Final-main
+binding, five fresh workflows, full gates, Ubuntu distributions, installed
+acceptance and eventual public RC3 verification retain their own required
+identities; no RC2 result substitutes for them.
+
+The strict future numeric-stable preparation contract uses paired metadata:
+
+- README: ``Stable `{version}` is being prepared locally``.
+- Status: `**Unpublished stable promotion preparation.**`.
+- Evidence: both `**Unpublished acceptance checklist.**` and
+  `**Release scope: stable promotion preparation.**`.
+
+Those markers distinguish future unpublished stable preparation from candidate
+preparation; they do not label current RC3 as stable or publish either version.
+RC3 keeps its existing candidate markers. The new proposal is
+`openspec/changes/fix-unpublished-stable-documentation-guard/`; the six proposals
+retained by RC2 reconciliation remain untouched.
+
+Steps 1–4 below remain future promotion requirements. Do not restart stable
+promotion or replace the accepted candidate table until RC3 earns complete
+acceptance and public verification under a separate publication decision and
+is explicitly selected. Then update the baseline and compare every promotion
+hunk against that accepted tag. The present authorization performs no tagging,
+accepted-commit setting, package/image or formal release-documentation
+publication.
 
 ## Accepted starting point and fixed scope
 
@@ -17,7 +57,7 @@ explicit decision after the fresh gates below.
 | RC2 tag object | `5e800b21174db5a434bb7892ce1fcbf48bf42734` |
 | Accepted package source | `7cc406b3481a0d0dc915b5b1aecd23410db7321d` |
 | Accepted package tree | `8b5edeeffaa7d5738f45f42cf4ba6798c46f06de` |
-| Planning base, freshly fetched main | `301a07f67d7a430d08580efe661ddcae46b34ed9` |
+| Current preparation base, freshly fetched main | `94c95f4f7ddcd8525e6ad6dacc87d02c76898b0f`, PR #867 merge |
 | Published RC2 documentation revision | `301a07f67d7a430d08580efe661ddcae46b34ed9`, separate from package source |
 
 The [candidate status](../1.9.0rc2-release-status.md) and
@@ -40,7 +80,7 @@ of the same documentation gate. Public image workloads ran on AMD64; the
 separate pre-publication target/platform gates supply ARM64 runtime evidence.
 
 [Documentation PR #857](https://github.com/wa-pis/agent-paranoid-android/pull/857)
-merged at the planning base with its independently reviewed documentation tree.
+merged at the documentation revision above with its independently reviewed tree.
 Applicable PR/main CI and the separate deployment, verification and native
 retention jobs passed. The
 [Documentation run 52918396531](https://github.com/wa-pis/agent-paranoid-android/actions/runs/52918396531)
@@ -53,11 +93,13 @@ and the `next` mapping were checked separately. The durable publication bundle
 actual receipts; the earlier qualification archive remains unchanged.
 
 The package remains bound to `7cc406b3481a0d0dc915b5b1aecd23410db7321d`, not the
-later documentation commit. At the planning base, the difference from RC2 is
-PR #857's fifteen documentation/metadata paths. This
-[OpenSpec reconciliation](1.9.0rc2-openspec-reconciliation.md) adds its own
-reviewable baseline/status metadata; every hunk in the eventual stable
-composition must still be classified. It does not complete the six active
+later documentation commit. At the RC2 publication checkpoint, the difference
+from RC2 was PR #857's fifteen documentation/metadata paths. The current base
+also includes PR #867's [OpenSpec reconciliation](1.9.0rc2-openspec-reconciliation.md)
+and its reviewable baseline/status metadata: the complete RC2-to-`94c95f4f7`
+base comparison has 21 documentation/metadata paths. New RC3 guard/version
+changes follow that base and require their own candidate review. Every hunk in an eventual stable
+composition must still be classified. That recheck did not complete the six
 proposals or their missing numerical/external evidence. Published RC1 and its
 [original evidence](../release-evidence-1.9.0rc1.md) remain historical; neither
 RC1 nor earlier RC2 feature-head receipts are relabelled as final RC2 or stable
@@ -233,9 +275,11 @@ documentation identities.
 
 ## Retained OpenSpec work and final decision
 
-The six [active proposals](roadmap-2027-openspec-inventory-current.json) remain
-open. This reconciliation does not manufacture their missing evidence or
-archive them through release promotion:
+The six proposals retained by the RC2 reconciliation remain open. The
+[current inventory](roadmap-2027-openspec-inventory-current.json) additionally
+tracks the new RC3 guard proposal as a seventh item. Its own candidate checks
+remain separate; no existing task is closed or archived through this preparation:
+
 
 | Change | Remaining evidence |
 | --- | --- |
