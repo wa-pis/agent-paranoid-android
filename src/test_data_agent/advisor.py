@@ -927,3 +927,14 @@ def _candidate_profile(
         relationships=candidate.relationships,
         constraints=candidate.constraints,
     )
+
+
+def _json_size(value: Any) -> int:
+    return len(
+        json.dumps(
+            value,
+            ensure_ascii=False,
+            separators=(",", ":"),
+            sort_keys=True,
+        ).encode("utf-8")
+    )
