@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc2/release/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc3/release/" />
       <link rel="shortcut icon" href="../img/favicon.ico" />
     <title>Release Process - Agent Paranoid Android</title>
     <link rel="stylesheet" href="../css/theme.css" />
@@ -17,7 +17,7 @@
         // Current page data
         var mkdocs_page_name = "Release Process";
         var mkdocs_page_input_path = "release.md";
-        var mkdocs_page_url = "/agent-paranoid-android/versions/1.9.0rc2/release/";
+        var mkdocs_page_url = "/agent-paranoid-android/versions/1.9.0rc3/release/";
       </script>
     
     <!--[if lt IE 9]>
@@ -216,9 +216,9 @@
 <div lang="en">
 
 <aside class="documentation-identity" aria-label="Documentation version">
-  <strong>Historical / maintainer material</strong> · Package 1.9.0rc2
-  <br>Package source 7cc406b3481a0d0dc915b5b1aecd23410db7321d
-  <br>Documentation 94c95f4f7ddcd8525e6ad6dacc87d02c76898b0f
+  <strong>Historical / maintainer material</strong> · Package 1.9.0rc3
+  <br>Package source e7905b6d34c78abd876d851789cf3b4b284a6c13
+  <br>Documentation e7905b6d34c78abd876d851789cf3b4b284a6c13
   <br><a href="../../../versions/stable/">Stable version selector</a> · <a href="../downloads/">Downloads</a>
 </aside>
 
@@ -229,6 +229,20 @@
 <p>The <a href="../development/project-feedback-review/">project-feedback handoff</a> preserves
 the preparation context. <a href="../release-evidence-1.8.2rc2/">1.8.2rc2 acceptance</a>
 records the actual signed release, exact-source gates and public artifacts.</p>
+<h2 id="190rc3-unpublished-preparation">1.9.0rc3 Unpublished Preparation<a class="headerlink" href="#190rc3-unpublished-preparation" title="Permanent link">&para;</a></h2>
+<p>Candidate <a href="../1.9.0rc3-release-status/">1.9.0rc3</a> corrects the release-only
+documentation guard that rejected numeric stable preparation while public
+recommendations remained on 1.8.2 (<code>BLOCKED_STABLE-DOC-GUARD-1</code>). The owner
+selected minimal RC3 preparation and checks, without publication. Version
+metadata and the guard/regressions change; application runtime, dependencies,
+workflows, schemas, fixtures and transformation activation are retained.</p>
+<p>The <a href="../release-evidence-1.9.0rc3/">acceptance checklist</a> requires fresh exact-source
+and actual artifact evidence. The <a href="../development/stable-release-1.9.0-plan/">stable plan</a>
+remains blocked until the new candidate earns acceptance and public verification
+under a separate publication decision. RC2 remains the last accepted candidate;
+its receipts are historical comparison evidence, not RC3 results. Stable catalog,
+default and installation pins stay on 1.8.2. Labelled routine CI previews do not
+constitute release publication or acceptance.</p>
 <h2 id="190rc2-published-candidate">1.9.0rc2 Published Candidate<a class="headerlink" href="#190rc2-published-candidate" title="Permanent link">&para;</a></h2>
 <p>The owner authorized signed acceptance and publication of
 <a href="../1.9.0rc2-release-status/">1.9.0rc2</a> on 2026-12-31 from exact package source

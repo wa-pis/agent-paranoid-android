@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc3/release-evidence-1.9.0rc3/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>1.9.0rc3 release evidence - Agent Paranoid Android</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link href="../css/print-site.css" rel="stylesheet" />
+        <link href="../css/print-site-readthedocs.css" rel="stylesheet" />
+        <link href="../stylesheets/handbook.css" rel="stylesheet" />
+        <link href="../css/version-select.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "1.9.0rc3 release evidence";
+        var mkdocs_page_input_path = "release-evidence-1.9.0rc3.md";
+        var mkdocs_page_url = "/agent-paranoid-android/versions/1.9.0rc3/release-evidence-1.9.0rc3/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+ 
+<meta name="robots" content="noindex">
+
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+
+          <a href=".." class="icon icon-home"> Agent Paranoid Android
+        </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<div lang="en">
+
+  
+    
+
+<p class="caption"><span class="caption-text">Start Here</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="..">Overview</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../getting-started/installation/">Installation</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../getting-started/first-csv/">First CSV Dataset</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../getting-started/related-tables/">Related Tables</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../getting-started/review-output/">Review The Output</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">How-To Guides</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../how-to/business-rules/">Add Business Rules</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../how-to/postgresql/">Profile PostgreSQL</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../how-to/trino/">Profile Through Trino</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../how-to/transformation/">Transform Local Data</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../how-to/dataset-capacity/">Forecast And Scale Datasets</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../how-to/parallel-generation/">Parallel And Streaming CSV</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Integrations</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../how-to/mcp/">Connect An MCP Client</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../ai_integration/">Connect An AI Client</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../operations/containers/">Containers</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Reference</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../reference/">Reference Index</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../concepts/choosing-an-approach/">Choose An Approach</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../concepts/profiles-and-specs/">Profiles And Specs</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../concepts/safety-model/">Safety Model</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Help</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../operations/troubleshooting/">Troubleshooting</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../known-issues/">Known Issues</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Documentation</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../downloads/">Downloads</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../versions/">Versions</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../roadmap/">Roadmap</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../1.9.0rc2-release-status/">1.9.0rc2 Status</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../release-notes-1.9.0rc2/">1.9.0rc2 Release Notes</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../1.9.0rc1-release-status/">1.9.0rc1 Status</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../release-notes-1.9.0rc1/">1.9.0rc1 Release Notes</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<ul>
+  <li class="toctree-l1">
+    <a class="reference internal" href="../history/">History And Maintenance</a>
+  </li>
+</ul>
+
+  
+
+  
+    
+  
+
+</div>
+
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+<i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+<a href="..">Agent Paranoid Android</a>
+
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">1.9.0rc3 release evidence</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/wa-pis/agent-paranoid-android/edit/main/docs/release-evidence-1.9.0rc3.md">Edit on wa-pis/agent-paranoid-android</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+
+
+
+
+<nav class="language-switch" aria-label="Language / Язык">
+  
+    <strong lang="en" aria-current="true">English</strong> ·
+    <a href="../ru/" hreflang="ru" lang="ru">Русский (главная)</a>
+  
+</nav>
+
+<div lang="en">
+
+<aside class="documentation-identity" aria-label="Documentation version">
+  <strong>Historical / maintainer material</strong> · Package 1.9.0rc3
+  <br>Package source e7905b6d34c78abd876d851789cf3b4b284a6c13
+  <br>Documentation e7905b6d34c78abd876d851789cf3b4b284a6c13
+  <br><a href="../../../versions/stable/">Stable version selector</a> · <a href="../downloads/">Downloads</a>
+</aside>
+
+
+
+                <h1 id="190rc3-release-evidence">1.9.0rc3 release evidence<a class="headerlink" href="#190rc3-release-evidence" title="Permanent link">&para;</a></h1>
+<p><strong>Unpublished acceptance checklist.</strong> Prepared 2027-01-01 UTC for the minimal
+release-documentation guard correction and RC3 checks, without publication.
+This is a preparation record, not a signed acceptance manifest. No final RC3
+source, approvals, gate results, distribution hashes or public verification are
+asserted here. Stable 1.8.2 remains recommended. See
+<a href="../1.9.0rc3-release-status/">status</a>, <a href="../release/#190rc3-unpublished-preparation">release process</a>
+and the <a href="../development/stable-release-1.9.0-plan/">stable plan</a>.</p>
+<h2 id="comparison-and-preparation-scope">Comparison and preparation scope<a class="headerlink" href="#comparison-and-preparation-scope" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Identity</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Accepted comparison</td>
+<td>Signed <code>v1.9.0rc2</code></td>
+</tr>
+<tr>
+<td>RC2 tag object</td>
+<td><code>5e800b21174db5a434bb7892ce1fcbf48bf42734</code></td>
+</tr>
+<tr>
+<td>RC2 package source</td>
+<td><code>7cc406b3481a0d0dc915b5b1aecd23410db7321d</code></td>
+</tr>
+<tr>
+<td>RC2 package tree</td>
+<td><code>8b5edeeffaa7d5738f45f42cf4ba6798c46f06de</code></td>
+</tr>
+<tr>
+<td>Preparation base</td>
+<td>Main <code>94c95f4f7ddcd8525e6ad6dacc87d02c76898b0f</code>, <a href="https://github.com/wa-pis/agent-paranoid-android/pull/867">PR #867</a> merge</td>
+</tr>
+<tr>
+<td>Final frozen RC3 SHA/tree and commit epoch</td>
+<td>Pending; the preparation base does not qualify the candidate</td>
+</tr>
+</tbody>
+</table>
+<p>Review every included hunk against RC2, including post-RC2 documentation and
+OpenSpec metadata already merged. The new executable delta is confined to the
+release-documentation guard/regressions. Application source changes only its
+version; package and root lock metadata become <code>1.9.0rc3</code>. Dependency resolution,
+workflows, schemas, tracked fixtures, public runtime and activation are retained.
+The proposal at <code>openspec/changes/fix-unpublished-stable-documentation-guard/</code>
+adds an explicit unpublished-stable preparation scenario while preserving the
+complete existing requirement and its earlier scenarios. No original proposal
+or task is closed by creating this additional change.</p>
+<h2 id="required-fresh-qualification">Required fresh qualification<a class="headerlink" href="#required-fresh-qualification" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>RC3 checkpoint</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Guard regression and focused release/documentation/activation checks</td>
+<td>Bind actual frozen-head execution externally; no result asserted by this checklist</td>
+</tr>
+<tr>
+<td>Strict OpenSpec/MkDocs and full release gate on frozen head</td>
+<td>Actual command, environment, counts/skips and outcome required</td>
+</tr>
+<tr>
+<td>Independent complete-source and safety/policy review at frozen head</td>
+<td>Exact SHA/tree and scope required</td>
+</tr>
+<tr>
+<td>Authorized final-main merge and independent head/main source binding</td>
+<td>Pending; head review alone does not accept a later merge</td>
+</tr>
+<tr>
+<td>Exact final-main full gate and CI, Containers, Documentation, Security, Scorecard</td>
+<td>Pending for the final RC3 source</td>
+</tr>
+<tr>
+<td>Exact final-source Ubuntu no-publish preflight and wheel/sdist hashes</td>
+<td>Pending; retain actual run, epoch, sizes and digests</td>
+</tr>
+<tr>
+<td>Independent artifact contents/source binding and isolated installed acceptance</td>
+<td>Pending for the actual RC3 distributions and executed profiles</td>
+</tr>
+<tr>
+<td>Final source/artifact/evidence decision</td>
+<td>Pending; keep failed attempts and conditional skips with their identities</td>
+</tr>
+<tr>
+<td>Signed publication and public artifact verification</td>
+<td>Deferred; requires a separate explicit publication decision</td>
+</tr>
+<tr>
+<td>Separate release-documentation publication and full verification</td>
+<td>Deferred; independent revision and retained-build/public-byte evidence required</td>
+</tr>
+</tbody>
+</table>
+<p>Keep logs, machine-readable results, Ubuntu distributions and independent
+receipts outside the frozen source. Record actual head results in those receipts
+or the PR body after freeze. Do not copy RC2 counts, cells, hashes or successful
+workflows into RC3 result fields. Head and final-main artifacts retain their own
+commit-derived epochs; tree equality alone does not qualify a different build.</p>
+<p>The eventual schema-1 signed manifest needs the exact accepted source,
+eighteen required finding dispositions, scoped approvals, four named gate
+entries and actual Ubuntu wheel/sdist hashes. Scorecard remains separate
+release evidence. This checklist does not create that manifest, set
+<code>RELEASE_ACCEPTED_COMMIT</code>, sign a tag or dispatch publication.</p>
+<h2 id="retained-limits">Retained limits<a class="headerlink" href="#retained-limits" title="Permanent link">&para;</a></h2>
+<p>The owner authorized minimal RC3 preparation and checks only. Labelled routine
+CI previews do not prove package publication, and no active installation command
+is advanced to unpublished RC3. Catalog, root/stable/default and public stable
+pins remain on 1.8.2; published RC2 history and evaluation pins remain intact.</p>
+<p>The guard correction and its fresh candidate acceptance are prerequisites to
+revisiting stable promotion. RC2 is still the accepted comparison; unpublished
+RC3 is not adopted as the stable baseline. Human security audit, participant
+ETL pilot, authenticated Trino provenance, broader numerical refactoring goals,
+competitor comparison and larger relational capacity remain open. Technical AI
+review is not human audit or dataset consent. No real-data access, preservation
+approval or new transformation activation is authorized.</p>
+              
+</div>
+
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/wa-pis/agent-paranoid-android" class="fa fa-code-fork" style="color: #fcfcfc"> wa-pis/agent-paranoid-android</a>
+        </span>
+    
+    
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../search/main.js"></script>
+      <script src="../js/version-select.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc2/development/stable-release-1.9.0-plan/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc3/development/stable-release-1.9.0-plan/" />
       <link rel="shortcut icon" href="../../img/favicon.ico" />
     <title>Stable 1.9.0 release plan - Agent Paranoid Android</title>
     <link rel="stylesheet" href="../../css/theme.css" />
@@ -17,7 +17,7 @@
         // Current page data
         var mkdocs_page_name = "Stable 1.9.0 release plan";
         var mkdocs_page_input_path = "development/stable-release-1.9.0-plan.md";
-        var mkdocs_page_url = "/agent-paranoid-android/versions/1.9.0rc2/development/stable-release-1.9.0-plan/";
+        var mkdocs_page_url = "/agent-paranoid-android/versions/1.9.0rc3/development/stable-release-1.9.0-plan/";
       </script>
     
     <!--[if lt IE 9]>
@@ -216,23 +216,58 @@
 <div lang="en">
 
 <aside class="documentation-identity" aria-label="Documentation version">
-  <strong>Release candidate / not stable</strong> · Package 1.9.0rc2
-  <br>Package source 7cc406b3481a0d0dc915b5b1aecd23410db7321d
-  <br>Documentation 94c95f4f7ddcd8525e6ad6dacc87d02c76898b0f
+  <strong>Release candidate / not stable</strong> · Package 1.9.0rc3
+  <br>Package source e7905b6d34c78abd876d851789cf3b4b284a6c13
+  <br>Documentation e7905b6d34c78abd876d851789cf3b4b284a6c13
   <br><a href="../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
 </aside>
 
 
 
                 <h1 id="stable-190-release-plan">Stable 1.9.0 release plan<a class="headerlink" href="#stable-190-release-plan" title="Permanent link">&para;</a></h1>
-<p>Updated 2027-01-01 after public acceptance of RC2. Status: <strong>plan only; stable
-publication is NO-GO and is not authorized</strong>. Promote only the runtime accepted
-in signed <code>v1.9.0rc2</code>, through the version/documentation changes permitted by the
-<a href="../../release/">release contract</a> and <a href="../../adr/0019-release-integrity/">ADR-0019</a>.
-Stable 1.8.2 remains recommended. This checkpoint changes no package version,
-catalog or installation pin and performs no publication. The owner's RC2 grant
-applies only to that candidate/source; stable publication needs a separate
-explicit decision after the fresh gates below.</p>
+<p>Updated 2027-01-01. Status: <strong>plan only; stable publication is NO-GO and is not
+authorized</strong>. Signed <code>v1.9.0rc2</code> remains the last accepted candidate. The owner
+selected minimal <code>1.9.0rc3</code> guard correction, preparation and checks, without
+publication; unpublished RC3 is not adopted as the stable baseline. Stable
+1.8.2 remains recommended, with its catalog, public pins and default unchanged.
+No stable <code>1.9.0</code> version metadata or release is created at this checkpoint.
+The <a href="../../release/">release contract</a> and
+<a href="../../adr/0019-release-integrity/">ADR-0019</a> still govern future promotion.</p>
+<h2 id="rc3-guard-prerequisite-unpublished">RC3 guard prerequisite — unpublished<a class="headerlink" href="#rc3-guard-prerequisite-unpublished" title="Permanent link">&para;</a></h2>
+<p><code>BLOCKED_STABLE-DOC-GUARD-1</code> reproduced a release-validation defect: when the
+active project version is numeric stable <code>1.9.0</code> but the verified stable
+recommendation remains <code>1.8.2</code>, the entrypoint test requires an RC suffix.
+Advancing the public recommendation to satisfy the test would misrepresent an
+unpublished release. The correction changes guard behavior and therefore needs
+a new candidate; it is not eligible as a silent version-only stable hunk.</p>
+<p>The <a href="../../1.9.0rc3-release-status/">RC3 status</a> and
+<a href="../../release-evidence-1.9.0rc3/">acceptance checklist</a> cover the correction,
+focused positive/negative preparation regressions and candidate metadata.
+Application runtime remains RC2 except <code>__version__</code>; dependencies, workflows,
+schemas, tracked fixtures, source authority and activation remain unchanged.
+Frozen-head proof belongs in external receipts or the PR body. Final-main
+binding, five fresh workflows, full gates, Ubuntu distributions, installed
+acceptance and eventual public RC3 verification retain their own required
+identities; no RC2 result substitutes for them.</p>
+<p>The strict future numeric-stable preparation contract uses paired metadata:</p>
+<ul>
+<li>README: <code>Stable `{version}` is being prepared locally</code>.</li>
+<li>Status: <code>**Unpublished stable promotion preparation.**</code>.</li>
+<li>Evidence: both <code>**Unpublished acceptance checklist.**</code> and
+  <code>**Release scope: stable promotion preparation.**</code>.</li>
+</ul>
+<p>Those markers distinguish future unpublished stable preparation from candidate
+preparation; they do not label current RC3 as stable or publish either version.
+RC3 keeps its existing candidate markers. The new proposal is
+<code>openspec/changes/fix-unpublished-stable-documentation-guard/</code>; the six proposals
+retained by RC2 reconciliation remain untouched.</p>
+<p>Steps 1–4 below remain future promotion requirements. Do not restart stable
+promotion or replace the accepted candidate table until RC3 earns complete
+acceptance and public verification under a separate publication decision and
+is explicitly selected. Then update the baseline and compare every promotion
+hunk against that accepted tag. The present authorization performs no tagging,
+accepted-commit setting, package/image or formal release-documentation
+publication.</p>
 <h2 id="accepted-starting-point-and-fixed-scope">Accepted starting point and fixed scope<a class="headerlink" href="#accepted-starting-point-and-fixed-scope" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -259,8 +294,8 @@ explicit decision after the fresh gates below.</p>
 <td><code>8b5edeeffaa7d5738f45f42cf4ba6798c46f06de</code></td>
 </tr>
 <tr>
-<td>Planning base, freshly fetched main</td>
-<td><code>301a07f67d7a430d08580efe661ddcae46b34ed9</code></td>
+<td>Current preparation base, freshly fetched main</td>
+<td><code>94c95f4f7ddcd8525e6ad6dacc87d02c76898b0f</code>, PR #867 merge</td>
 </tr>
 <tr>
 <td>Published RC2 documentation revision</td>
@@ -286,7 +321,7 @@ passed 13/13 including that step. These are distinct scopes, not two executions
 of the same documentation gate. Public image workloads ran on AMD64; the
 separate pre-publication target/platform gates supply ARM64 runtime evidence.</p>
 <p><a href="https://github.com/wa-pis/agent-paranoid-android/pull/857">Documentation PR #857</a>
-merged at the planning base with its independently reviewed documentation tree.
+merged at the documentation revision above with its independently reviewed tree.
 Applicable PR/main CI and the separate deployment, verification and native
 retention jobs passed. The
 <a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/52918396531">Documentation run 52918396531</a>
@@ -298,11 +333,13 @@ and the <code>next</code> mapping were checked separately. The durable publicati
 <code>publication-rc2-main-7cc406b3</code> and its independently verified archive retain the
 actual receipts; the earlier qualification archive remains unchanged.</p>
 <p>The package remains bound to <code>7cc406b3481a0d0dc915b5b1aecd23410db7321d</code>, not the
-later documentation commit. At the planning base, the difference from RC2 is
-PR #857's fifteen documentation/metadata paths. This
-<a href="../1.9.0rc2-openspec-reconciliation/">OpenSpec reconciliation</a> adds its own
-reviewable baseline/status metadata; every hunk in the eventual stable
-composition must still be classified. It does not complete the six active
+later documentation commit. At the RC2 publication checkpoint, the difference
+from RC2 was PR #857's fifteen documentation/metadata paths. The current base
+also includes PR #867's <a href="../1.9.0rc2-openspec-reconciliation/">OpenSpec reconciliation</a>
+and its reviewable baseline/status metadata: the complete RC2-to-<code>94c95f4f7</code>
+base comparison has 21 documentation/metadata paths. New RC3 guard/version
+changes follow that base and require their own candidate review. Every hunk in an eventual stable
+composition must still be classified. That recheck did not complete the six
 proposals or their missing numerical/external evidence. Published RC1 and its
 <a href="../../release-evidence-1.9.0rc1/">original evidence</a> remain historical; neither
 RC1 nor earlier RC2 feature-head receipts are relabelled as final RC2 or stable
@@ -449,9 +486,10 @@ retained history and <code>next</code>, four matching exports, successful native
 and full-scope public verification, all bound to the separate package and
 documentation identities.</p>
 <h2 id="retained-openspec-work-and-final-decision">Retained OpenSpec work and final decision<a class="headerlink" href="#retained-openspec-work-and-final-decision" title="Permanent link">&para;</a></h2>
-<p>The six <a href="../roadmap-2027-openspec-inventory-current.json">active proposals</a> remain
-open. This reconciliation does not manufacture their missing evidence or
-archive them through release promotion:</p>
+<p>The six proposals retained by the RC2 reconciliation remain open. The
+<a href="../roadmap-2027-openspec-inventory-current.json">current inventory</a> additionally
+tracks the new RC3 guard proposal as a seventh item. Its own candidate checks
+remain separate; no existing task is closed or archived through this preparation:</p>
 <table>
 <thead>
 <tr>

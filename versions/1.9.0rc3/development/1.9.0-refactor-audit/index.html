@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc3/development/1.9.0-refactor-audit/" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>Package audit and bounded relationship-memory improvement for 1.9.0 - Agent Paranoid Android</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link href="../../css/print-site.css" rel="stylesheet" />
+        <link href="../../css/print-site-readthedocs.css" rel="stylesheet" />
+        <link href="../../stylesheets/handbook.css" rel="stylesheet" />
+        <link href="../../css/version-select.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Package audit and bounded relationship-memory improvement for 1.9.0";
+        var mkdocs_page_input_path = "development/1.9.0-refactor-audit.md";
+        var mkdocs_page_url = "/agent-paranoid-android/versions/1.9.0rc3/development/1.9.0-refactor-audit/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+ 
+
+
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+
+          <a href="../.." class="icon icon-home"> Agent Paranoid Android
+        </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<div lang="en">
+
+  
+    
+
+<p class="caption"><span class="caption-text">Start Here</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../..">Overview</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/installation/">Installation</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/first-csv/">First CSV Dataset</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/related-tables/">Related Tables</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/review-output/">Review The Output</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">How-To Guides</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/business-rules/">Add Business Rules</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/postgresql/">Profile PostgreSQL</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/trino/">Profile Through Trino</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/transformation/">Transform Local Data</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/dataset-capacity/">Forecast And Scale Datasets</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/parallel-generation/">Parallel And Streaming CSV</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Integrations</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/mcp/">Connect An MCP Client</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../ai_integration/">Connect An AI Client</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../operations/containers/">Containers</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Reference</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../reference/">Reference Index</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../concepts/choosing-an-approach/">Choose An Approach</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../concepts/profiles-and-specs/">Profiles And Specs</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../concepts/safety-model/">Safety Model</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Help</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../operations/troubleshooting/">Troubleshooting</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../known-issues/">Known Issues</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Documentation</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../downloads/">Downloads</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../versions/">Versions</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../roadmap/">Roadmap</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../1.9.0rc2-release-status/">1.9.0rc2 Status</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../release-notes-1.9.0rc2/">1.9.0rc2 Release Notes</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../1.9.0rc1-release-status/">1.9.0rc1 Status</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../release-notes-1.9.0rc1/">1.9.0rc1 Release Notes</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<ul>
+  <li class="toctree-l1">
+    <a class="reference internal" href="../../history/">History And Maintenance</a>
+  </li>
+</ul>
+
+  
+
+  
+    
+  
+
+</div>
+
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+<i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+<a href="../..">Agent Paranoid Android</a>
+
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Package audit and bounded relationship-memory improvement for 1.9.0</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/wa-pis/agent-paranoid-android/edit/main/docs/development/1.9.0-refactor-audit.md">Edit on wa-pis/agent-paranoid-android</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+
+
+
+
+<nav class="language-switch" aria-label="Language / Язык">
+  
+    <strong lang="en" aria-current="true">English</strong> ·
+    <a href="../../ru/" hreflang="ru" lang="ru">Русский (главная)</a>
+  
+</nav>
+
+<div lang="en">
+
+<aside class="documentation-identity" aria-label="Documentation version">
+  <strong>Release candidate / not stable</strong> · Package 1.9.0rc3
+  <br>Package source e7905b6d34c78abd876d851789cf3b4b284a6c13
+  <br>Documentation e7905b6d34c78abd876d851789cf3b4b284a6c13
+  <br><a href="../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
+</aside>
+
+
+
+                <h1 id="package-audit-and-bounded-relationship-memory-improvement-for-190">Package audit and bounded relationship-memory improvement for 1.9.0<a class="headerlink" href="#package-audit-and-bounded-relationship-memory-improvement-for-190" title="Permanent link">&para;</a></h1>
+<p>This is a fresh whole-package <strong>static census</strong>, followed by one measured,
+internal validation improvement. It is not a declaration that all source has
+received a new manual security audit. The starting snapshot is fetched default
+branch <code>main</code>, <code>73f3d88e5a3f405f4ddbb89838a76d8569c70434</code> (merged #818).
+The isolated branch <code>codex/prepare-1-9-audit</code> started clean at that commit,
+ahead/behind 0/0. Existing user work was retained in its original checkout.</p>
+<p>The previous code-reduction plans, application-boundary extractions and #814
+legacy-profile simplification are already in this base. They were not repeated.
+No dedicated deep-refactoring skill is installed in this checkout; this pass
+uses the project's characterization, bounded change, focused tests and
+independent exact-commit review workflow. It changes no accepted ADR.</p>
+<h2 id="reproducible-inventory">Reproducible inventory<a class="headerlink" href="#reproducible-inventory" title="Permanent link">&para;</a></h2>
+<p>The <a href="../evidence/1.9.0-package-audit.json">source-bound machine report</a> contains
+before/after source digests, counts, largest modules/functions, exact-body clone
+groups, complexity ranks, optional-tool versions and explicit import graphs.
+Run the same tools against each fixed source tree:</p>
+<pre><code class="language-bash">python scripts/audit_package.py --package /path/to/snapshot/src/test_data_agent --tools
+python scripts/inventory_imports.py --root /path/to/snapshot
+python -m ruff check src tests scripts
+python -m mypy
+</code></pre>
+<p>Radon <strong>6.0.1</strong> and Vulture <strong>2.14</strong> were installed only in a disposable analysis
+directory. They are not new project or runtime dependencies. The census works
+without them and explicitly reports <code>unavailable</code> for a requested missing tool.
+It parses source without executing the scanned package. The existing import
+inventory remains the owner of explicit dependency analysis.</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th style="text-align: right;">Baseline</th>
+<th style="text-align: right;">Candidate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Runtime Python files</td>
+<td style="text-align: right;">181</td>
+<td style="text-align: right;">181</td>
+</tr>
+<tr>
+<td>Physical / nonempty runtime lines</td>
+<td style="text-align: right;">41,625 / 36,964</td>
+<td style="text-align: right;">41,627 / 36,966</td>
+</tr>
+<tr>
+<td>Radon source lines (<code>sloc</code>)</td>
+<td style="text-align: right;">36,023</td>
+<td style="text-align: right;">36,025</td>
+</tr>
+<tr>
+<td>AST functions, including nested/async</td>
+<td style="text-align: right;">1,529</td>
+<td style="text-align: right;">1,529</td>
+</tr>
+<tr>
+<td>Distinct Radon function/method records</td>
+<td style="text-align: right;">1,516</td>
+<td style="text-align: right;">1,516</td>
+</tr>
+<tr>
+<td>Sum of Radon function complexity</td>
+<td style="text-align: right;">9,908</td>
+<td style="text-align: right;">9,908</td>
+</tr>
+<tr>
+<td>Radon ranks A / B / C / D / E / F</td>
+<td style="text-align: right;">995 / 237 / 188 / 57 / 21 / 18</td>
+<td style="text-align: right;">same</td>
+</tr>
+<tr>
+<td>Exact whole-function-body clone groups</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>Explicit eager / deferred / typing import edges</td>
+<td style="text-align: right;">1,000 / 135 / 14</td>
+<td style="text-align: right;">same</td>
+</tr>
+<tr>
+<td>Cyclic components, eager / with deferred imports</td>
+<td style="text-align: right;">0 / 8</td>
+<td style="text-align: right;">same</td>
+</tr>
+<tr>
+<td>Changed validator statement coverage, focused suite</td>
+<td style="text-align: right;">45/45, 100%</td>
+<td style="text-align: right;">51/51, 100%</td>
+</tr>
+<tr>
+<td>Focused suite</td>
+<td style="text-align: right;">209 passed, 2 skipped</td>
+<td style="text-align: right;">209 passed, 2 skipped</td>
+</tr>
+</tbody>
+</table>
+<p>Physical lines include whitespace, comments and docstrings. Body clones ignore
+signatures/names and keep docstrings; they detect exact bodies only, not renamed
+or partial semantic duplication. Radon has its own function census and should
+not be confused with the AST count. Full-suite coverage was not rerun on this
+baseline; candidate-wide coverage belongs to the later integrated release gate.
+The baseline focused run used <code>-c /dev/null</code> to prevent editable-install source
+substitution and emitted a refused pytest-cache warning; its tests still ran.</p>
+<p>Whole-source/tests/scripts Ruff and configured mypy pass on both snapshots.
+Vulture reports six 100%-confidence unused <strong>arguments</strong> in <code>__exit__</code> protocol
+implementations, which remain required parameters, and 272 60%-confidence
+candidates. Sampling its function candidates found supported exports, Pydantic
+hooks, compatibility helpers and test entry points; no dead runtime function
+was established for removal. A low-confidence report is not deletion authority.</p>
+<p>The five body-clone pairs are typed entity/field lookups, optional-field
+serialization and MCP budget/context wrappers. Their typed return contracts,
+different omission policies or dynamically selected composition globals justify
+retaining them in this bounded pass. Merging them solely to lower a clone count
+would add coupling or abstractions without a measured maintenance benefit.</p>
+<h2 id="implemented-memory-improvement">Implemented memory improvement<a class="headerlink" href="#implemented-memory-improvement" title="Permanent link">&para;</a></h2>
+<p><code>validation.relationship_validator.validate_relationships</code> previously collected
+all non-null one-to-one child keys in a list and immediately built a set only
+to compute <code>len(list) - len(set)</code>. It now accumulates a set and a present-key
+counter. This removes the extra O(child rows) reference list, while retaining
+the distinct-key set required for exact validation.</p>
+<p>The second child scan and its original shared <code>GenerationBudget</code> charges remain.
+Duplicate diagnostics retain their count, text and ordering after orphan
+diagnostics. The existing empty-string/null switch, nullable semantics,
+relationship metrics and nonmutation of caller rows remain covered. This shared
+validator still serves generated and mixed-origin paths without changing their
+separate safety/approval contracts. No public API, schema, registration, default
+limit, dependency or transformation activation changes.</p>
+<p>The <a href="../evidence/1.9.0-relationship-validation.json">raw comparison</a> retains twelve
+fresh-process runs: three repeats per source and each of two fictional
+100,000-child scenarios. Inputs are deterministic integer ordinals; no random
+seed is needed. Models and rows are prepared before timing/tracing, then one
+untraced call measures duration and a separate call measures traced allocations.
+The script, source modules and complete diagnostic results are fingerprinted.</p>
+<table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th style="text-align: right;">Auxiliary traced peak before → after</th>
+<th style="text-align: right;">Median untraced time before → after</th>
+<th style="text-align: right;">Median process RSS before → after</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>100,000 distinct children</td>
+<td style="text-align: right;">11,287,936 → 10,487,220 B (−7.09%)</td>
+<td style="text-align: right;">43.947 → 45.461 ms</td>
+<td style="text-align: right;">128,368,640 → 125,566,976 B</td>
+</tr>
+<tr>
+<td>100,000 children, 1,000 keys, 99,000 duplicates</td>
+<td style="text-align: right;">10,645,356 → 9,877,444 B (−7.21%)</td>
+<td style="text-align: right;">44.813 → 45.918 ms</td>
+<td style="text-align: right;">120,160,256 → 120,111,104 B</td>
+</tr>
+</tbody>
+</table>
+<p>This supports an auxiliary-allocation reduction, not a speedup or a general
+RSS-cap claim. RSS includes setup and both validation calls; host activity and
+allocator variation limit comparisons. This validation-only probe does not
+establish full pipeline capacity. Reproduce with the same script and interpreter
+against each source snapshot, using at least three fresh processes per scenario:</p>
+<pre><code class="language-bash">PYTHONPATH=/path/to/snapshot/src python scripts/benchmark_relationship_validation.py \
+  --rows 100000 --scenario distinct
+PYTHONPATH=/path/to/snapshot/src python scripts/benchmark_relationship_validation.py \
+  --rows 100000 --scenario duplicates
+</code></pre>
+<h2 id="remaining-architecture-work">Remaining architecture work<a class="headerlink" href="#remaining-architecture-work" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Priority / evidence</th>
+<th>Next bounded action and completion evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>High complexity: <code>_prepare_execution</code> 95, <code>prepare_approval_request</code> 84, <code>execute_batch</code> 71</td>
+<td>Characterize action/receipt/privacy/error precedence before extracting a single cohesive preparation step; preserve complete activation-patch composition and require independent exact-source safety review. Existing high complexity is not itself a reproduced security defect</td>
+</tr>
+<tr>
+<td>Planner complexity 65; <code>typed_parquet_table</code> 62</td>
+<td>Compare source-adapter inference and exact-decimal/null serialization paths with current parity fixtures; extract only an established shared policy or independently measurable bottleneck</td>
+</tr>
+<tr>
+<td>Largest modules: CLI parser 951 lines, generator MCP 945, advisor 929, workflows 908</td>
+<td>Retain transport/application ownership and supported fixtures; split a cohesive owner only when its boundary and tests simplify maintenance. Raw size alone does not justify another coordinator</td>
+</tr>
+<tr>
+<td>Eight deferred-cycle components</td>
+<td>Keep lazy/typing edges distinct from eager cycles. Reproduce an import-order failure before changing initialization; no new runtime import failure was found</td>
+</tr>
+<tr>
+<td>Partial/semantic duplication and provider differences</td>
+<td>Exact-body census is incomplete by design. A dedicated adapter/provider semantic-equivalence investigation remains open; do not infer duplication or change safety from similar names</td>
+</tr>
+<tr>
+<td>Full integrated regression, packaging, strict docs and remote CI</td>
+<td>Run on the combined reviewed delivery SHA; focused evidence here does not replace release acceptance</td>
+</tr>
+</tbody>
+</table>
+<p>Independent review of the final commit, remote CI and delivery status belong to
+the PR. This audit grants no human-review acceptance, dataset authorization,
+external pilot evidence or release permission.</p>
+              
+</div>
+
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/wa-pis/agent-paranoid-android" class="fa fa-code-fork" style="color: #fcfcfc"> wa-pis/agent-paranoid-android</a>
+        </span>
+    
+    
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../search/main.js"></script>
+      <script src="../../js/version-select.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

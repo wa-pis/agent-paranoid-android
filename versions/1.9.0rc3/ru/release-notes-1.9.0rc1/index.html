@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc3/ru/release-notes-1.9.0rc1/" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>Изменения 1.9.0rc1 - Agent Paranoid Android</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link href="../../css/print-site.css" rel="stylesheet" />
+        <link href="../../css/print-site-readthedocs.css" rel="stylesheet" />
+        <link href="../../stylesheets/handbook.css" rel="stylesheet" />
+        <link href="../../css/version-select.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "\u0418\u0437\u043c\u0435\u043d\u0435\u043d\u0438\u044f 1.9.0rc1";
+        var mkdocs_page_input_path = "ru/release-notes-1.9.0rc1.md";
+        var mkdocs_page_url = "/agent-paranoid-android/versions/1.9.0rc3/ru/release-notes-1.9.0rc1/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+ 
+<meta name="robots" content="noindex">
+
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+
+<a href="../" class="icon icon-home">Agent Paranoid Android</a>
+
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Поиск по документации" aria-label="Поиск по документации" title="Введите поисковый запрос" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Навигационное меню">
+<div lang="ru">
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+    
+      
+
+<p class="caption"><span class="caption-text">Начало</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../">Обзор</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../getting-started/installation/">Установка</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../getting-started/first-csv/">Первый набор CSV</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../getting-started/related-tables/">Связанные таблицы</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../getting-started/review-output/">Проверить результат</a></li>
+  
+</ul>
+
+
+<p class="caption"><span class="caption-text">Инструкции</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../how-to/business-rules/">Бизнес-правила</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../how-to/postgresql/">Профилирование PostgreSQL</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../how-to/trino/">Профилирование Trino</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../how-to/transformation/">Трансформация локальных данных</a></li>
+  
+</ul>
+
+
+<p class="caption"><span class="caption-text">Интеграции</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../how-to/mcp/">MCP-клиент</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../ai_integration/">AI-клиент</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../operations/containers/">Контейнеры</a></li>
+  
+</ul>
+
+
+<p class="caption"><span class="caption-text">Справочник</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../reference/">Индекс справочника</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../concepts/choosing-an-approach/">Выбрать подход</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../concepts/profiles-and-specs/">Профили и спецификации</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../concepts/safety-model/">Модель безопасности</a></li>
+  
+</ul>
+
+
+<p class="caption"><span class="caption-text">Помощь</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../operations/troubleshooting/">Диагностика</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../known-issues/">Известные проблемы</a></li>
+  
+</ul>
+
+
+<p class="caption"><span class="caption-text">Документация</span></p>
+<ul class="current">
+  
+  <li class="toctree-l1"><a class="reference internal" href="../downloads/">Скачать</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../versions/">Версии</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../roadmap/">Дорожная карта</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../1.9.0rc2-release-status/">Статус 1.9.0rc2</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../release-notes-1.9.0rc2/">Изменения 1.9.0rc2</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../1.9.0rc1-release-status/">Статус 1.9.0rc1</a></li>
+  
+  <li class="toctree-l1 current"><a class="reference internal current" href="#">Изменения 1.9.0rc1</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#182">Пользовательские изменения после 1.8.2</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#_1">Совместимость и внутренняя стабилизация</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#182_1">Переход с 1.8.2</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#_2">Открытые задачи и границы приёмки</a>
+    </li>
+    </ul></li>
+  
+</ul>
+
+
+<ul>
+  <li class="toctree-l1">
+    <a class="reference internal" href="../history/">История и сопровождение</a>
+  </li>
+</ul>
+
+    
+  
+
+</div>
+
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Мобильная версия навигации">
+<i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+<a href="../">Agent Paranoid Android</a>
+
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../" class="icon icon-home" aria-label="Документация"></a></li>
+          <li class="breadcrumb-item">Русский</li>
+          <li class="breadcrumb-item">Документация</li>
+      <li class="breadcrumb-item active">Изменения 1.9.0rc1</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/wa-pis/agent-paranoid-android/edit/main/docs/ru/release-notes-1.9.0rc1.md">Редактировать в wa-pis/agent-paranoid-android</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+
+
+
+
+<nav class="language-switch" aria-label="Language / Язык">
+  
+    <a href="../../release-notes-1.9.0rc1/" hreflang="en" lang="en">English</a>
+    · <strong lang="ru" aria-current="true">Русский</strong>
+  
+</nav>
+
+<div lang="ru">
+
+<aside class="documentation-identity" aria-label="Documentation version">
+  <strong>Historical / maintainer material</strong> · Package 1.9.0rc3
+  <br>Package source e7905b6d34c78abd876d851789cf3b4b284a6c13
+  <br>Documentation e7905b6d34c78abd876d851789cf3b4b284a6c13
+  <br><a href="../../../../versions/stable/">Stable version selector</a> · <a href="../downloads/">Скачать</a>
+</aside>
+
+
+
+                <h1 id="190rc1">Изменения 1.9.0rc1<a class="headerlink" href="#190rc1" title="Permanent link">&para;</a></h1>
+<p><a href="../../release-notes-1.9.0rc1/">English</a> · Русский</p>
+<p><strong>Кандидат опубликован; публичные артефакты проверены.</strong>
+Рекомендуемой остаётся стабильная 1.8.2. Здесь классифицированы изменения
+кандидата после <code>v1.8.2</code>. Перед его установкой см.
+<a href="../1.9.0rc1-release-status/">статус кандидата</a> и
+<a href="../release-evidence-1.9.0rc1/">свидетельства выпуска</a>.</p>
+<h2 id="182">Пользовательские изменения после 1.8.2<a class="headerlink" href="#182" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Класс</th>
+<th>Изменение</th>
+<th>Границы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Добавлено</td>
+<td>Локальный <code>import-postgres-ddl</code> сохраняет DatasetSpec нескольких таблиц для ревью без выполнения SQL и подключения к БД.</td>
+<td>Ограниченный PostgreSQL <code>CREATE TABLE</code>: non-null скаляры, целочисленные PK/FK и простые числовые CHECK. Неподдерживаемые ограничения явно отклоняются; генерация выполняется отдельно.</td>
+</tr>
+<tr>
+<td>Добавлено</td>
+<td>Локальный <code>import-json-schema</code> сохраняет DatasetSpec для ревью.</td>
+<td>Плоский объект JSON Schema 2020-12 с обязательными non-null boolean/integer/string; явные entity/count/seed и новый JSON-путь. Действуют преобразования скаляров DatasetSpec, а не строгая проверка исходного JSON по JSON Schema.</td>
+</tr>
+<tr>
+<td>Изменено</td>
+<td>Прогноз размера идентификаторов учитывает effective seed, domain и pool.</td>
+<td>Estimator revision 2 читает старые отчёты, отклоняет старые кэши калибровки и сохраняет интервалы низкой уверенности и лимиты. Время, RSS и scratch не моделируются.</td>
+</tr>
+<tr>
+<td>Исправлено</td>
+<td>В вымышленном e-commerce примере точные DECIMAL-суммы согласованы между заказами и позициями.</td>
+<td>Проверки сохранённого результата и независимого SQLite, одинаковые инструкции EN/RU и повторная валидация с теми же business rules. Старые результаты примера нужно создать заново.</td>
+</tr>
+<tr>
+<td>Безопасность</td>
+<td>Публикация staged-файла проверяет его идентичность; очистка сохраняет подменившие путь объекты другого writer.</td>
+<td>Обнаруженная подмена отклоняется. Это ограниченная защита владения, а не общая файловая транзакция. При сбое подготовки descriptor закрывается, непроверенное временное имя остаётся нетронутым.</td>
+</tr>
+</tbody>
+</table>
+<p><a href="../../reference/cli/#import-postgres-ddl-local-unreleased">Контракт DDL — English</a>
+и <a href="../../reference/cli/#import-json-schema-local-unreleased">контракт JSON Schema — English</a>
+определяют допустимые входы и отказы. DDL трактуется как метаданные;
+совместимость с произвольным PostgreSQL round trip не обещана. Nullable
+и составные ключи, циклы связей и неподдерживаемые ограничения нельзя молча
+приближать. Проверки приватности могут отклонить импортированный spec
+или сгенерированные значения; импорт схемы не одобряет набор.</p>
+<h2 id="_1">Совместимость и внутренняя стабилизация<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p>Цель совместимости — существующие контракты генерации, валидации, CLI/MCP
+и артефактов. Настроенная матрица поддержки остаётся Python 3.11–3.15;
+CI точных исходников и квалификация установленных артефактов записаны в
+<a href="../release-evidence-1.9.0rc1/">свидетельствах выпуска</a> отдельно от завершённой
+приёмки публичных артефактов и последующих редакций документации. Диапазоны зависимостей и их версии в lock сохранены.
+Ограничения клиента Trino и optional extras
+следуют <a href="../../reference/dependency-compatibility/">политике зависимостей — English</a>.</p>
+<p>В основе уже уменьшено удержание ключей при one-to-one валидации, объединено
+преобразование legacy profile и выделено преобразование Parquet-ячеек.
+Локальная композиция стабилизации объединяет владельца моделей результатов,
+сохраняя compatibility re-exports и исторические pickle imports, ограничивает
+проекцию формул провайдера, повторно использует обход capacity-метаданных и
+числовую диспетчеризацию, объединяет CLI-представление связей и метаданные
+пакетной валидации. Прежние callbacks, бюджеты и поведение с seed охвачены
+записанными проверками. Очистка процессов сборки документации и подготовленный
+inventory guard относятся к сопровождению и не расширяют полномочия выполнения.</p>
+<p><a href="../../development/1.9.0rc1-readiness/">Отчёт о готовности — English</a> сохраняет
+исправленный gate <code>5939563</code> с development-версией <code>1.8.2</code> и последующее
+сравнение <code>53bc9ec</code>/<code>f86e12b</code>: все 60 запусков десяти сценариев успешны;
+три повтора каждой стороны сохранили хеши spec/данных, размеры файлов данных
+и количества строк. Ни одна медиана времени API не выросла более чем на 5%;
+ускорение полного workflow не заявляется. Цель общего сокращения кода/сложности
+на 10% не достигнута. Разброс холодных запусков Parquet и банковский пример
+из 28 строк остаются явными ограничениями. Прежние ресурсные отчёты сохраняют
+исходники, среду и лимиты. Проверки полного итогового кандидата, артефактов
+и qualification receipt с точным SHA записаны отдельно в
+<a href="../release-evidence-1.9.0rc1/">свидетельствах выпуска</a>.</p>
+<p><a id="182"></a></p>
+<h2 id="182_1">Переход с 1.8.2<a class="headerlink" href="#182_1" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Для обычной работы сохраняйте стабильную среду 1.8.2. Перед установкой
+   кандидата в отдельную среду оценки проверьте состояние его публикации
+   и приёмки публичных артефактов.</li>
+<li>Создайте e-commerce output заново из соответствующего checkout, сохраните
+   generation report и передайте те же business rules при повторной валидации.
+   Не смешивайте прежний результат с округлёнными деньгами и исправленный пример.</li>
+<li>Для сравнения сохраняйте spec, правила, seed и записанную среду пакета
+   и зависимостей. Совпадение значений и байтов между версиями пакета, Python,
+   зависимостей, locale и serializer не обещано.</li>
+<li>Выполните калибровку estimator revision 2 заново. Читаемость старого отчёта
+   не делает прежний кэш или исторические измерения актуальными.</li>
+<li>Проверьте импортированный spec до генерации. Неизвестная семантика остаётся
+   неизвестной; отклонённым DDL/JSON Schema нужен явно поддерживаемый spec,
+   а не обход проверок приватности, ограничений или бюджетов.</li>
+</ol>
+<h2 id="_2">Открытые задачи и границы приёмки<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<p>Человеческий аудит безопасности, полезность onboarding/ETL для участников,
+подтверждение конфигурации аутентификации Trino, независимое сравнение
+с альтернативами и крупные реляционные нагрузки остаются отдельными задачами.
+Вымышленный пример и fake-driver тест их не закрывают. Текущие измерения
+не повышают generation defaults и не доказывают неограниченный масштаб. См.
+<a href="../known-issues/">известные проблемы</a> и
+<a href="../../development/1.9.0-preparation/">исторический отчёт подготовки — English</a>.</p>
+<p>Синтетическая генерация не включает исходные строки. Доступ к БД остаётся
+read-only, allowlisted и ограниченным; сводки provider/transport сохраняют
+безопасный контракт. Selective transformation остаётся отдельной операцией
+со смешанным происхождением, прежними правилами полей и local receipt.
+Подготовка выпуска и автоматическая приёмка не одобряют набор данных
+и не активируют новые расширения трансформации.</p>
+              
+</div>
+
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Навигация по странице">
+        <a href="../1.9.0rc1-release-status/" class="btn btn-neutral float-left" title="Статус 1.9.0rc1"><span class="icon icon-circle-arrow-left"></span> Назад</a>
+        <a href="../history/" class="btn btn-neutral float-right" title="История и сопровождение">Вперед <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Собрано в <a href="https://www.mkdocs.org/">MkDocs</a> с использованием <a href="https://github.com/readthedocs/sphinx_rtd_theme">темы</a> от <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Версии">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/wa-pis/agent-paranoid-android" class="fa fa-code-fork" style="color: #fcfcfc"> wa-pis/agent-paranoid-android</a>
+        </span>
+    
+    
+      <span><a href="../1.9.0rc1-release-status/" style="color: #fcfcfc">&laquo; Назад</a></span>
+    
+    
+      <span><a href="../history/" style="color: #fcfcfc">Вперед &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../search/main.js"></script>
+      <script src="../../js/version-select.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
