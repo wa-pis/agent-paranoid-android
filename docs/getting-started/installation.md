@@ -4,6 +4,12 @@ English · [Русский](../ru/getting-started/installation.md)
 
 Stable `1.8.2` is the recommended default.
 
+Candidate `1.9.0rc3` is being prepared locally and is unpublished. See
+[its status](../1.9.0rc3-release-status.md) and
+[acceptance checklist](../release-evidence-1.9.0rc3.md); no RC3 installation
+command is offered before publication. The default commands remain on 1.8.2,
+and candidate evaluation below retains the separately published RC2.
+
 Candidate `1.9.0rc2` is published with verified public packages and images;
 see its [status](../1.9.0rc2-release-status.md) and the separate-environment
 [exact candidate pins](#candidate-evaluation) below. Later documentation

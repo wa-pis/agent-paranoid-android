@@ -57,6 +57,24 @@
       "disposition": "open-work-or-evidence"
     },
     {
+      "change": "fix-unpublished-stable-documentation-guard",
+      "completed": 4,
+      "open_tasks": [
+        "Run the full release gate on the exact frozen preparation head and retain its receipts externally without changing that source to embed results.",
+        "Independently review the complete frozen RC3 head/policy composition and obtain its applicable PR checks.",
+        "Accept the exact final-main RC3 SHA/tree with independent binding, fresh full release gates and all five main workflows after an authorized merge.",
+        "Qualify actual final-source Ubuntu wheel/sdist, source binding and applicable isolated installed-artifact profiles; retain actual hashes, environments and attempts.",
+        "Complete signed/public RC3 artifact and separate documentation acceptance only after a new explicit publication decision; publication is outside the present authorization.",
+        "Reconcile the complete accepted baseline and archive only after the applicable implementation and evidence requirements are confirmed closed."
+      ],
+      "missing_documents": [],
+      "spec_files": [
+        "specs/public-documentation/spec.md"
+      ],
+      "evidence_files": [],
+      "disposition": "open-work-or-evidence"
+    },
+    {
       "change": "port-local-improvements-1-7-1",
       "completed": 14,
       "open_tasks": [

@@ -15,13 +15,14 @@ from test_data_agent.cli import main
 from test_data_agent.mcp_generator_server import (
     generate_dataset as generate_dataset_mcp,
 )
+from tests.test_documentation_release_contract import _assert_readme_release_contract
 
 
 ROOT = Path(__file__).parent.parent
 PROJECT_VERSION = tomllib.loads((ROOT / "pyproject.toml").read_text())["project"][
     "version"
 ]
-STABLE_VERSION = "1.8.2"
+STABLE_VERSION = json.loads((ROOT / "docs" / "releases.json").read_text())["stable"]
 LOCAL_LINK = re.compile(r"(?<!!)\[[^\]]+\]\(([^)]+)\)")
 REQUIRED_NAV_DOCS = {
     "adr/index.md",
@@ -121,36 +122,18 @@ def test_architecture_decisions_are_traceable_and_cover_baseline_specs() -> None
 
 def test_readme_is_a_focused_entrypoint() -> None:
     readme = (ROOT / "README.md").read_text()
+    status = ROOT / "docs" / f"{PROJECT_VERSION}-release-status.md"
+    evidence = ROOT / "docs" / f"release-evidence-{PROJECT_VERSION}.md"
 
     assert len(readme.splitlines()) <= 140
-    assert (
-        f'python3 -m pip install "agent-paranoid-android=={STABLE_VERSION}"'
-        in readme
+    _assert_readme_release_contract(
+        readme,
+        PROJECT_VERSION,
+        STABLE_VERSION,
+        status.read_text() if status.is_file() else None,
+        evidence.read_text() if evidence.is_file() else None,
     )
     assert "agent-paranoid-android[mcp,trino]" not in readme
-    assert f"Stable `{STABLE_VERSION}` is the recommended release." in readme
-    if PROJECT_VERSION != STABLE_VERSION:
-        assert re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+rc[0-9]+", PROJECT_VERSION)
-        evidence = ROOT / "docs" / f"release-evidence-{PROJECT_VERSION}.md"
-        unpublished_checklist = evidence.is_file() and (
-            "**Unpublished acceptance checklist.**" in evidence.read_text()
-        )
-        if unpublished_checklist:
-            assert f"Candidate `{PROJECT_VERSION}` is being prepared locally" in readme
-            assert f"docs/{PROJECT_VERSION}-release-status.md" in readme
-            status = (ROOT / "docs" / f"{PROJECT_VERSION}-release-status.md").read_text()
-            assert "**Unpublished candidate preparation.**" in status
-            assert f"Candidate `{PROJECT_VERSION}` is published" not in readme
-            assert f'pip install "agent-paranoid-android=={PROJECT_VERSION}"' not in readme
-        elif evidence.is_file():
-            assert f"Candidate `{PROJECT_VERSION}` is published" in readme
-        else:
-            assert f"docs/{PROJECT_VERSION}-release-status.md" in readme
-            # Wheel metadata keeps this README after publication.
-            assert "not yet published" not in readme
-    else:
-        assert "Preview `" not in readme
-        assert "--pre" not in readme
     assert "test-data-agent demo --output out/demo" in readme
     assert "source rows copied: no" in readme
     assert "statistical anonymity" in readme
@@ -508,6 +491,7 @@ def test_completed_openspec_changes_are_archived_and_baselined() -> None:
         "port-local-improvements-1-7-1",
         "project-evidence-and-onboarding",
         "deep-refactor-original-targets",
+        "fix-unpublished-stable-documentation-guard",
     } == active
 
     # Merged development has a baseline; package acceptance remains separate.

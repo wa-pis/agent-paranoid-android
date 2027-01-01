@@ -6,6 +6,23 @@ The [project-feedback handoff](development/project-feedback-review.md) preserves
 the preparation context. [1.8.2rc2 acceptance](release-evidence-1.8.2rc2.md)
 records the actual signed release, exact-source gates and public artifacts.
 
+## 1.9.0rc3 Unpublished Preparation
+
+Candidate [1.9.0rc3](1.9.0rc3-release-status.md) corrects the release-only
+documentation guard that rejected numeric stable preparation while public
+recommendations remained on 1.8.2 (`BLOCKED_STABLE-DOC-GUARD-1`). The owner
+selected minimal RC3 preparation and checks, without publication. Version
+metadata and the guard/regressions change; application runtime, dependencies,
+workflows, schemas, fixtures and transformation activation are retained.
+
+The [acceptance checklist](release-evidence-1.9.0rc3.md) requires fresh exact-source
+and actual artifact evidence. The [stable plan](development/stable-release-1.9.0-plan.md)
+remains blocked until the new candidate earns acceptance and public verification
+under a separate publication decision. RC2 remains the last accepted candidate;
+its receipts are historical comparison evidence, not RC3 results. Stable catalog,
+default and installation pins stay on 1.8.2. Labelled routine CI previews do not
+constitute release publication or acceptance.
+
 ## 1.9.0rc2 Published Candidate
 
 The owner authorized signed acceptance and publication of
