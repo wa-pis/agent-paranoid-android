@@ -4,16 +4,16 @@ English · [Русский](../ru/getting-started/installation.md)
 
 Stable `1.8.2` is the recommended default.
 
-Candidate `1.9.0rc3` is being prepared locally and is unpublished. See
-[its status](../1.9.0rc3-release-status.md) and
-[acceptance checklist](../release-evidence-1.9.0rc3.md); no RC3 installation
-command is offered before publication. The default commands remain on 1.8.2,
-and candidate evaluation below retains the separately published RC2.
+Candidate `1.9.0rc3` is published with verified public packages and images. See
+[its status](../1.9.0rc3-release-status.md), [release notes](../release-notes-1.9.0rc3.md)
+and [evidence](../release-evidence-1.9.0rc3.md). Evaluate it in a separate
+environment with the [exact candidate pins](#candidate-evaluation) below.
+Default installation remains on 1.8.2; documentation has separate acceptance.
 
 Candidate `1.9.0rc2` is published with verified public packages and images;
-see its [status](../1.9.0rc2-release-status.md) and the separate-environment
-[exact candidate pins](#candidate-evaluation) below. Later documentation
-revisions have separate acceptance.
+its [status](../1.9.0rc2-release-status.md) and
+[release evidence](../release-evidence-1.9.0rc2.md) retain that earlier
+candidate’s own identities. Later documentation revisions have separate acceptance.
 Candidate `1.9.0rc1` is published with verified public artifacts; see its
 [status](../1.9.0rc1-release-status.md). The default installation commands below
 continue to use stable `1.8.2`.
@@ -146,16 +146,16 @@ or [Profile PostgreSQL](../how-to/postgresql.md) for an allowlisted database.
 ## Candidate Evaluation
 
 Stable 1.8.2 is the publicly verified recommended release. To evaluate the
-[published candidate](../1.9.0rc2-release-status.md), choose one exact
+[published candidate](../1.9.0rc3-release-status.md), choose one exact
 installation in a separate environment:
 
 ```bash
-python3 -m pip install "agent-paranoid-android==1.9.0rc2"
-python3 -m pip install "agent-paranoid-android[parquet]==1.9.0rc2"
-python3 -m pip install "agent-paranoid-android[mcp]==1.9.0rc2"
-python3 -m pip install "agent-paranoid-android[mcp,trino]==1.9.0rc2"
-python3 -m pip install "agent-paranoid-android[openai]==1.9.0rc2"
-python3 -m pip install "agent-paranoid-android[gigachat]==1.9.0rc2"
+python3 -m pip install "agent-paranoid-android==1.9.0rc3"
+python3 -m pip install "agent-paranoid-android[parquet]==1.9.0rc3"
+python3 -m pip install "agent-paranoid-android[mcp]==1.9.0rc3"
+python3 -m pip install "agent-paranoid-android[mcp,trino]==1.9.0rc3"
+python3 -m pip install "agent-paranoid-android[openai]==1.9.0rc3"
+python3 -m pip install "agent-paranoid-android[gigachat]==1.9.0rc3"
 ```
 
 These are alternative profiles, not sequential setup steps. The candidate does
