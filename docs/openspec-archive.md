@@ -10,6 +10,24 @@ behavior is described by the canonical
 [OpenSpec capabilities](https://github.com/wa-pis/agent-paranoid-android/tree/main/openspec/specs)
 and the task-oriented documentation site.
 
+## 2027-01-01 RC2 publication recheck
+
+The [1.9.0rc2 reconciliation](development/1.9.0rc2-openspec-reconciliation.md)
+confirms the same four existing archives against all ten complete requirements
+and 27 scenarios. Their archive tree, original files/modes and the earlier
+manifest's 23 listed overlay hashes are unchanged. The full patch census retains
+24 historical blobs/modes and RC2's one additional fictional docs overlay.
+No additional active proposal is
+confirmed closed; no new archive move is made.
+
+Two baseline Purpose sections now identify published RC1 and RC2 with separate
+evidence; requirements and scenarios remain unchanged. Six active proposals
+retain seventeen unchecked tasks, including the unfinished original refactoring
+program and external/human evidence. The updated
+[stable 1.9.0 plan](development/stable-release-1.9.0-plan.md) uses accepted RC2,
+requires new exact-stable source/artifact acceptance and a separate stable
+publication decision. Stable 1.8.2 remains recommended.
+
 ## 2026-12-30 RC1 publication recheck
 
 The [1.9.0rc1 reconciliation](development/1.9.0rc1-openspec-reconciliation.md)

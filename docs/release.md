@@ -32,6 +32,13 @@ were not reused as final-main qualification. This publication does not promote
 stable 1.9.0, close external/program debt, approve a dataset or activate a new
 transformation extension.
 
+The [post-publication RC2 OpenSpec recheck](development/1.9.0rc2-openspec-reconciliation.md)
+confirms four existing archives and retains six active proposals. The current
+[stable 1.9.0 plan](development/stable-release-1.9.0-plan.md) promotes the accepted
+RC2 composition only through the permitted version/documentation categories,
+with fresh exact-stable review, gates and artifacts. Preparing that plan does
+not authorize stable publication or close the refactoring program.
+
 ## 1.9.0rc1 Published Candidate
 
 The owner authorized signed acceptance and publication of candidate
@@ -47,12 +54,10 @@ source, signed acceptance, gates, Ubuntu preflight and publication results.
 Historical preparation and release evidence retain their own source identities;
 their results cannot be reused as final 1.9.0rc1 qualification.
 
-The [post-publication OpenSpec recheck](development/1.9.0rc1-openspec-reconciliation.md)
-confirms four existing archives without closing the five evidence-dependent
-proposals. The [stable 1.9.0 plan](development/stable-release-1.9.0-plan.md)
-prepares a metadata-only promotion of the accepted RC1 runtime, fresh exact-stable
-source/artifact gates and separate stable documentation acceptance. Preparing
-this plan does not authorize stable publication or include later refactoring.
+The historical [RC1 OpenSpec recheck](development/1.9.0rc1-openspec-reconciliation.md)
+confirmed four existing archives and five evidence-dependent proposals at that
+checkpoint. The current stable plan uses the later accepted RC2 composition
+described above; RC1 receipts retain their own source identities.
 
 ## 1.8.2 Stable Publication
 
