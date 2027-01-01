@@ -15,6 +15,7 @@ from typing import cast
 from test_data_agent.core.limits import GenerationBudget, GenerationLimitError
 from test_data_agent.core.transformation_limits import EffectiveInputLimit, InputDimension, TransformationLimitError, resolve_input_limit
 from test_data_agent.core.transformation_snapshot import SnapshotPart
+from test_data_agent.core.transformation_policy import BehaviorPolicy
 from test_data_agent.core.transformation_yaml import load_behavior_policy_yaml
 from test_data_agent.io.mapping_snapshot import read_mapping_snapshot
 from test_data_agent.io.transformation_batch import TransformationBatch, TransformationBatchError
@@ -52,8 +53,8 @@ def _temporary_query_batch_profile(root: Path, profile: BatchProfile, *,
             raise ValueError
         # Freeze every policy before any driver connection. The temporary common
         # loader checks these same bytes again after capture before publication.
-        policies = {}
-        policy_snapshots: dict[str, bytes] = {}
+        admitted: list[tuple[str, _QueryBatchInput, BehaviorPolicy, bytes]] = []
+        policy_bytes_total = captured_bytes = 0
         forbidden = {profile.validation, *(item.policy for item in profile.inputs),
                      *(path for item in profile.inputs for path in (*item.mappings, *item.generation_policies))}
         if set(queries) & forbidden:
@@ -77,9 +78,7 @@ def _temporary_query_batch_profile(root: Path, profile: BatchProfile, *,
             policy_bytes = read_mapping_snapshot(root, item.policy,
                 max_bytes=max_total_bytes, budget=budget,
                 total_limit=EffectiveInputLimit(InputDimension.TOTAL_BYTES, max_total_bytes, "batch_input_run"),
-                consumed_bytes=sum(len(data) for data in policy_snapshots.values())).payload
-            if sum(len(data) for data in policy_snapshots.values()) + len(policy_bytes) > max_total_bytes:
-                raise ValueError
+                consumed_bytes=policy_bytes_total).payload
             policy = load_behavior_policy_yaml(policy_bytes, max_bytes=max_total_bytes, budget=budget)
             if (policy.input_format != f"{binding.request.adapter.value}_query"
                     or {field.entity for field in policy.fields} != {item.entity}):
@@ -96,15 +95,10 @@ def _temporary_query_batch_profile(root: Path, profile: BatchProfile, *,
             for dimension, amount in ((InputDimension.BYTES, binding.max_bytes),
                                       (InputDimension.ROWS, binding.max_rows)):
                 resolve_input_limit(dimension, policy.resource_limits, os.environ).check(amount, requested=True)
-            policies[item.source] = policy
-            policy_snapshots[item.source] = policy_bytes
-        for item in profile.inputs:
-            if item.source not in queries:
-                continue
-            binding = queries[item.source]
-            if (type(binding.max_bytes) is not int or binding.max_bytes <= 0
-                    or binding.max_bytes > max_total_bytes - sum(len(part.payload) for part in captured.values())
-                    - sum(len(data) for data in policy_snapshots.values())):
+            admitted.append((item.source, binding, policy, policy_bytes))
+            policy_bytes_total += len(policy_bytes)
+        for source_name, binding, policy, _ in admitted:
+            if binding.max_bytes > max_total_bytes - captured_bytes - policy_bytes_total:
                 raise ValueError
             seconds = min(binding.max_seconds, budget.remaining_seconds())
             if binding.request.adapter is SqlQueryAdapter.POSTGRES:
@@ -112,7 +106,7 @@ def _temporary_query_batch_profile(root: Path, profile: BatchProfile, *,
                     _PostgresCapture, _capture_configured_postgres,
                 )
                 source = _capture_configured_postgres(_PostgresCapture(
-                    binding.request, cast(PostgresConfig, binding.config), (), None, policies[item.source],
+                    binding.request, cast(PostgresConfig, binding.config), (), None, policy,
                     binding.max_rows, binding.max_bytes), max_seconds=seconds)
             else:
                 from test_data_agent.io.transformation_trino_stream import (
@@ -120,12 +114,13 @@ def _temporary_query_batch_profile(root: Path, profile: BatchProfile, *,
                 )
                 source = _capture_configured_trino(_TrinoCapture(
                     binding.request, cast(TrinoConfig, binding.config), binding.request.source_id,
-                    policies[item.source], binding.max_rows, binding.max_bytes),
+                    policy, binding.max_rows, binding.max_bytes),
                     max_seconds=seconds)
             budget.check("common SQL capture")
-            if sum(len(part.payload) for part in captured.values()) + len(source.payload) > max_total_bytes:
+            if captured_bytes + len(source.payload) > max_total_bytes:
                 raise ValueError
-            captured[item.source] = source
+            captured[source_name] = source
+            captured_bytes += len(source.payload)
     except (GenerationLimitError, TransformationLimitError, QueryWorkBudgetExceeded):
         raise
     except Exception:
@@ -133,7 +128,7 @@ def _temporary_query_batch_profile(root: Path, profile: BatchProfile, *,
     with temporary_batch_profile(root, profile, max_total_bytes=max_total_bytes,
             max_review_bytes=max_review_bytes, budget=budget,
             _captured_query_sources=captured,
-            _captured_query_policies=policy_snapshots) as materialized:
+            _captured_query_policies={path: data for path, _, _, data in admitted}) as materialized:
         yield materialized
 
 
