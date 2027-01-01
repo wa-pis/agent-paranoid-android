@@ -250,21 +250,22 @@ def typed_parquet_table(rows: list[dict[str, Any]], fields: list[FieldSpec], pa:
 
 def _coerce_parquet_cell(value: Any, field: FieldSpec) -> Any:
     """Normalize one strict scalar before column-level Arrow encoding decisions."""
-    if value is None and not field.nullable:
-        raise ValueError("non-nullable Parquet field is null")
-    if value is not None and field.data_type == FieldType.DATE:
+    if value is None:
+        if not field.nullable:
+            raise ValueError("non-nullable Parquet field is null")
+    elif field.data_type == FieldType.DATE:
         if isinstance(value, str):
             value = date.fromisoformat(value)
         elif not isinstance(value, date) or isinstance(value, datetime):
             raise TypeError("date field has incompatible value")
-    elif value is not None and field.data_type == FieldType.DATETIME:
+    elif field.data_type == FieldType.DATETIME:
         if isinstance(value, str):
             value = datetime.fromisoformat(value.replace("Z", "+00:00"))
         elif not isinstance(value, datetime):
             raise TypeError("timestamp field has incompatible value")
-    elif value is not None and field.data_type == FieldType.INTEGER and type(value) is not int:
+    elif field.data_type == FieldType.INTEGER and type(value) is not int:
         raise TypeError("integer field has incompatible value")
-    elif value is not None and field.data_type == FieldType.DECIMAL:
+    elif field.data_type == FieldType.DECIMAL:
         distribution = field.typed_distribution
         if not isinstance(distribution, DecimalRangeDistribution) or type(value) not in {Decimal, str}:
             raise TypeError("decimal field has incompatible value")
@@ -281,11 +282,11 @@ def _coerce_parquet_cell(value: Any, field: FieldSpec) -> Any:
         value = decimal_from_units(
             units, precision=distribution.precision, scale=distribution.scale,
         )
-    elif value is not None and field.data_type == FieldType.FLOAT and type(value) not in {int, float}:
+    elif field.data_type == FieldType.FLOAT and type(value) not in {int, float}:
         raise TypeError("float field has incompatible value")
-    elif value is not None and field.data_type == FieldType.BOOLEAN and type(value) is not bool:
+    elif field.data_type == FieldType.BOOLEAN and type(value) is not bool:
         raise TypeError("boolean field has incompatible value")
-    elif value is not None and field.data_type == FieldType.STRING and not isinstance(value, str):
+    elif field.data_type == FieldType.STRING and not isinstance(value, str):
         raise TypeError("string field has incompatible value")
     return value
 
