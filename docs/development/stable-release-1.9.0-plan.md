@@ -1,74 +1,94 @@
 # Stable 1.9.0 release plan
 
-Prepared 2026-12-30. Status: **plan only; stable publication is not authorized**.
-Promote only the
-runtime already accepted in signed `v1.9.0rc1`, through the version and
-documentation changes permitted by the [release contract](../release.md) and
-[ADR-0019](../adr/0019-release-integrity.md). Stable 1.8.2 remains recommended.
-This checkpoint changes no package version and performs no publication.
-The owner's RC1 publication grant applies to that exact candidate; stable
-publication needs its own explicit decision after the fresh gates below.
+Updated 2027-01-01 after public acceptance of RC2. Status: **plan only; stable
+publication is NO-GO and is not authorized**. Promote only the runtime accepted
+in signed `v1.9.0rc2`, through the version/documentation changes permitted by the
+[release contract](../release.md) and [ADR-0019](../adr/0019-release-integrity.md).
+Stable 1.8.2 remains recommended. This checkpoint changes no package version,
+catalog or installation pin and performs no publication. The owner's RC2 grant
+applies only to that candidate/source; stable publication needs a separate
+explicit decision after the fresh gates below.
 
 ## Accepted starting point and fixed scope
 
 | Identity | Value |
 | --- | --- |
-| Accepted signed tag | `v1.9.0rc1` |
-| RC1 tag object | `77555666f2f7ea3a96a14fa8be5594fca89573ad` |
-| Accepted package source | `21e4b9c80f3ee7c5a439bc27222326569c457879` |
-| Accepted package tree | `b088eb42a291cd2a18a09421efedda3181f59697` |
-| Planning base, freshly fetched main | `6e858d70434b6854cd2659d7a7fe356c0b72102a` |
-| Published RC1 documentation revision | `6e858d70434b6854cd2659d7a7fe356c0b72102a` |
+| Accepted signed tag | `v1.9.0rc2` |
+| RC2 tag object | `5e800b21174db5a434bb7892ce1fcbf48bf42734` |
+| Accepted package source | `7cc406b3481a0d0dc915b5b1aecd23410db7321d` |
+| Accepted package tree | `8b5edeeffaa7d5738f45f42cf4ba6798c46f06de` |
+| Planning base, freshly fetched main | `301a07f67d7a430d08580efe661ddcae46b34ed9` |
+| Published RC2 documentation revision | `301a07f67d7a430d08580efe661ddcae46b34ed9`, separate from package source |
 
-The [candidate status](../1.9.0rc1-release-status.md) and
-[release evidence](../release-evidence-1.9.0rc1.md) record the accepted runtime,
-exact-source gates, Ubuntu artifacts, installed acceptance and signed manifest.
-[Release](https://github.com/wa-pis/agent-paranoid-android/actions/runs/52732282158),
-[Containers](https://github.com/wa-pis/agent-paranoid-android/actions/runs/52732282208)
-and [PyPI](https://github.com/wa-pis/agent-paranoid-android/actions/runs/52734561081)
-publication succeeded. The
-[artifacts verifier](https://github.com/wa-pis/agent-paranoid-android/actions/runs/52735539635)
+The [candidate status](../1.9.0rc2-release-status.md) and
+[release evidence](../release-evidence-1.9.0rc2.md) record completed exact-source
+review, five main workflows, Ubuntu preflight and 22 installed-artifact profiles
+with 220 successful commands. The schema-1 signed tag binds the accepted
+source, scoped finding dispositions, technical AI approval, four main gates
+and actual Ubuntu distribution hashes. These are RC2 results, not stable gates.
+
+[Release 52911702508](https://github.com/wa-pis/agent-paranoid-android/actions/runs/52911702508),
+[Containers 52911702298](https://github.com/wa-pis/agent-paranoid-android/actions/runs/52911702298)
+and automatically dispatched [PyPI 52913027745](https://github.com/wa-pis/agent-paranoid-android/actions/runs/52913027745)
+succeeded. Actual public distributions match the signed Ubuntu hashes; their
+portable source/tag-bound attestations passed. The
+[artifacts verifier 52915732559](https://github.com/wa-pis/agent-paranoid-android/actions/runs/52915732559)
 passed 13/13 jobs with its documentation step intentionally skipped. The later
-[full verifier](https://github.com/wa-pis/agent-paranoid-android/actions/runs/52739453630)
-passed 13/13 jobs including the published-documentation step. These are distinct
-scopes, not two executions of the same documentation gate.
+[full verifier 52919205257](https://github.com/wa-pis/agent-paranoid-android/actions/runs/52919205257)
+passed 13/13 including that step. These are distinct scopes, not two executions
+of the same documentation gate. Public image workloads ran on AMD64; the
+separate pre-publication target/platform gates supply ARM64 runtime evidence.
 
-[Documentation PR #841](https://github.com/wa-pis/agent-paranoid-android/pull/841)
-merged at the planning base with the reviewed documentation tree. All five main
-workflows passed there; Deploy, Verify and Retain steps were read back. Public
-EN/RU pages, four exports and all 265 Markdown sources were verified for that
-documentation revision. The whole retained workflow ZIP and build-manifest
-digest were not independently compared. Package acceptance remains bound to
-`21e4b9c80f3ee7c5a439bc27222326569c457879`, not the later documentation commit.
-Root/stable/numbered 1.8.2 guidance retained its previous identity.
+[Documentation PR #857](https://github.com/wa-pis/agent-paranoid-android/pull/857)
+merged at the planning base with its independently reviewed documentation tree.
+Applicable PR/main CI and the separate deployment, verification and native
+retention jobs passed. The
+[Documentation run 52918396531](https://github.com/wa-pis/agent-paranoid-android/actions/runs/52918396531)
+produced the retained build. Independent verification compared EN/RU candidate
+pages and all four exports with that build, checked all 274 Markdown source
+files against exact documentation revision, and verified the whole retained
+workflow ZIP against its API digest. Embedded identities, root/stable retention
+and the `next` mapping were checked separately. The durable publication bundle
+`publication-rc2-main-7cc406b3` and its independently verified archive retain the
+actual receipts; the earlier qualification archive remains unchanged.
 
-At this planning base, the complete difference from RC1 comprises fifteen
-documentation/metadata paths. Runtime, tests, dependencies, packaging and
-workflows are unchanged. The [OpenSpec reconciliation](1.9.0rc1-openspec-reconciliation.md)
-finds the four delivered feature changes already archived and no additional
-archive eligible; all five active changes remain evidence-dependent. Its
-baseline Purpose corrections describe the published candidate without changing
-requirements or scenarios. Later changes must be classified again.
+The package remains bound to `7cc406b3481a0d0dc915b5b1aecd23410db7321d`, not the
+later documentation commit. At the planning base, the difference from RC2 is
+PR #857's fifteen documentation/metadata paths. This
+[OpenSpec reconciliation](1.9.0rc2-openspec-reconciliation.md) adds its own
+reviewable baseline/status metadata; every hunk in the eventual stable
+composition must still be classified. It does not complete the six active
+proposals or their missing numerical/external evidence. Published RC1 and its
+[original evidence](../release-evidence-1.9.0rc1.md) remain historical; neither
+RC1 nor earlier RC2 feature-head receipts are relabelled as final RC2 or stable
+acceptance.
 
 Retain the accepted DDL/JSON Schema import, generation, profiling, validation,
-resource, privacy and transformation boundaries. No new feature, refactor,
-dependency upgrade or changed activation belongs in stable promotion. RC1
-approvals, Ubuntu hashes, installed results, benchmarks and public checks retain
-their exact source/artifact identities. Never relabel them as stable acceptance.
-The broader code-reduction targets remain unfinished, as do larger relational
-measurements and other next-cycle work; those are separate from promoting an
-unchanged accepted runtime. A reproduced release-blocking defect still stops
-promotion.
+resource, privacy and transformation boundaries. The refactoring developed in
+#838–#840 and integrated through #845 is already accepted in RC2, together with
+#844's three test repairs. No further feature, refactor, dependency upgrade or
+changed activation belongs in stable promotion. RC2 approvals, Ubuntu hashes,
+installed results and public checks retain their own source/artifact identities;
+never reuse them as stable acceptance. Broader production-code reduction goals,
+larger relational measurements and other next-cycle work remain open; they are
+separate from promoting an unchanged accepted runtime. A reproduced
+release-blocking defect still stops promotion.
+
+The future stable checkpoint remains entirely pending: no stable SHA/tree,
+five exact-stable main gate results, fresh Ubuntu hashes or installed-artifact
+matrix, independent stable approvals, explicit stable publication grant,
+stable artifacts/full verification or stable documentation checkpoint has
+been recorded by this plan.
 
 ## 1. Review the complete promotion diff
 
 When stable preparation is authorized, start a focused branch from freshly
 fetched main and preserve unrelated work. Compare every hunk directly with
-signed `v1.9.0rc1`, including post-candidate changes already on main:
+signed `v1.9.0rc2`, including post-candidate changes already on main:
 
 ```bash
-git diff --name-status v1.9.0rc1 HEAD
-git diff v1.9.0rc1 HEAD
+git diff --name-status v1.9.0rc2 HEAD
+git diff v1.9.0rc2 HEAD
 ```
 
 The permitted promotion changes are limited to:
@@ -80,24 +100,23 @@ The permitted promotion changes are limited to:
 - `CHANGELOG.md`: dated stable promotion and links, retaining candidate history.
 - Release-facing version references, release notes/evidence, roadmap and
   OpenSpec baseline/completion/archive metadata describing only behavior
-  already accepted in RC1.
+  already accepted in RC2.
 - Any necessary release-validation assertion change must meet the existing
   version-only metadata exception exactly; no scenario, fixture, runtime/safety
   assertion or product coverage may change.
 
-File names do not establish eligibility. In particular, current unmerged
-[PR #838](https://github.com/wa-pis/agent-paranoid-android/pull/838),
-[PR #839](https://github.com/wa-pis/agent-paranoid-android/pull/839) and
-[PR #840](https://github.com/wa-pis/agent-paranoid-android/pull/840) are outside
-the accepted RC1 source. Any runtime/API, dependency, packaging/build,
-workflow/container, security-boundary, schema, fixture or runtime/safety-test
-change requires a **fresh numbered RC**, its own acceptance and public
-verification before stable promotion. An ordinary merge to main does not make
-such a change eligible for this plan. Keep unrelated improvements in their own
-development cycle; stop this promotion if main no longer meets the permitted
-diff or a blocking defect needs correction.
+File names do not establish eligibility. The #838/#839/#840 refactoring
+integrated through #845 and the #844 test repairs are already part of accepted
+RC2; they are not unmerged work or extra stable-promotion hunks. Any further
+runtime/API, dependency, packaging/build, workflow/container, security-boundary,
+schema, fixture or runtime/safety-test change beyond RC2 requires a **fresh
+numbered RC**, its own acceptance and public verification before stable
+promotion. An ordinary merge to main does not make a new executable change
+eligible. Keep unrelated improvements in their own development cycle; stop this
+promotion if main no longer meets the permitted diff or a blocking defect needs
+correction.
 
-Exit: complete hunk classification against RC1, no blocking findings and an
+Exit: complete hunk classification against RC2, no blocking findings and an
 independent review bound to the complete final stable SHA/tree. Any later
 source change requires fresh applicable review; a reviewed branch head alone
 does not accept a different merge commit.
@@ -123,12 +142,12 @@ gh workflow run release-preflight.yml \
 
 Retain its actual environment, full-gate results, pass/skip reasons, commit
 epoch, wheel, sdist and `ARTIFACT_SHA256`, with run URL and actual sizes/hashes.
-The stable version and commit epoch produce new distributions; RC1 hashes
+The stable version and commit epoch produce new distributions; RC2 hashes
 cannot qualify them. Independently inspect the actual wheel/sdist contents and
 their source binding, then rerun the applicable isolated installed-artifact
 acceptance, including wheel and sdist, supported optional/CLI/MCP profiles and
 upgrade from official stable 1.8.2. Record executed cells and failures without
-normalizing them into historical RC1 counts. Use fictional fixtures only; no
+normalizing them into historical RC2 counts. Use fictional fixtures only; no
 real database/source or local preservation approval is created by this gate.
 
 Obtain fresh independent technical source/policy and artifact/evidence review
@@ -167,7 +186,7 @@ Run the public-release verifier with **artifacts** scope for stable `v1.9.0`
 and its exact commit before advancing stable documentation. Inspect the actual
 public GitHub/PyPI bytes against accepted hashes and the signatures,
 attestations, installed-package workflows and images covered by the verifier.
-Retain its actual run URL, job results and platform limits. No RC1 publication
+Retain its actual run URL, job results and platform limits. No RC2 publication
 receipt substitutes for these observations.
 
 Exit: explicitly authorized signed stable publication, matching public
@@ -181,7 +200,7 @@ documentation revision with stable status/evidence, EN/RU entry points and
 active installation references. Add stable `1.9.0`, its exact package commit
 and successful stable artifacts-verification run to the stable-only
 `docs/releases.json`; advance its stable pointer only then. Preserve 1.8.2 and
-all historical catalog entries. Keep RC1's numbered edition, evidence and
+all historical catalog entries. Keep RC2 and RC1 numbered editions, evidence and
 identities intact.
 
 Use the existing [Pages/mike process](documentation.md). Record the
@@ -214,12 +233,13 @@ documentation identities.
 
 ## Retained OpenSpec work and final decision
 
-The five [active proposals](roadmap-2027-openspec-inventory-current.json) remain
+The six [active proposals](roadmap-2027-openspec-inventory-current.json) remain
 open. This reconciliation does not manufacture their missing evidence or
 archive them through release promotion:
 
 | Change | Remaining evidence |
 | --- | --- |
+| `deep-refactor-original-targets` | Unfinished production LOC/complexity targets, duplication disposition and full-program compatibility, deterministic/performance and independent acceptance evidence; bounded accepted increments do not complete the program. |
 | `bounded-profile-statistics` | External profile provenance/version; any adapter gap must be independently reproduced. |
 | `external-feedback-1-6` | Historical Trino application authentication configuration and the external 401 cause. |
 | `port-local-improvements-1-7-1` | A human review decision against an explicit SHA. |
@@ -238,7 +258,7 @@ installed acceptance, signed manifest and explicit stable publication decision
 are recorded. Public package acceptance and stable documentation completion
 then require their own observed gates in steps 3–4. A disallowed hunk, blocking
 defect, failed gate, missing approval or identity/hash mismatch is **NO-GO**;
-correct the cause through the release contract rather than reusing RC1 proof.
+correct the cause through the release contract rather than reusing RC2 proof.
 The final stable record must retain each actual SHA/tree/tag, review, workflow,
 artifact digest, publication and documentation checkpoint separately. None of
 those future stable steps has been executed by this plan.
