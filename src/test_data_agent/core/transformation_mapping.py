@@ -143,28 +143,25 @@ def validate_inline_scalar_mapping(
         for entry in declaration.entries:
             for values in (entry.original, entry.replacement):
                 for value, kind, allows_null in zip(values, data_types, nullable, strict=True):
-                    if (value is None and not allows_null) or (
-                        value is not None and type(value) is not scalar_types[kind]
-                    ):
+                    if value is None:
+                        if not allows_null:
+                            valid = False
+                        continue
+                    if type(value) is not scalar_types[kind]:
                         valid = False
-                    if value is not None and kind == FieldType.DATE:
-                        try:
-                            if not isinstance(value, str) or date.fromisoformat(value).isoformat() != value:
-                                valid = False
-                        except ValueError:
+                    if kind not in (FieldType.DATE, FieldType.DATETIME):
+                        continue
+                    if not isinstance(value, str):
+                        valid = False
+                        continue
+                    try:
+                        canonical = (date if kind == FieldType.DATE else datetime).fromisoformat(value).isoformat()
+                        if kind == FieldType.DATETIME and value.endswith("Z") and canonical.endswith("+00:00"):
+                            canonical = canonical[:-6] + "Z"
+                        if canonical != value:
                             valid = False
-                    if value is not None and kind == FieldType.DATETIME:
-                        if not isinstance(value, str):
-                            valid = False
-                        else:
-                            try:
-                                canonical = datetime.fromisoformat(value).isoformat()
-                                if value.endswith("Z") and canonical.endswith("+00:00"):
-                                    canonical = canonical[:-6] + "Z"
-                                if canonical != value:
-                                    valid = False
-                            except ValueError:
-                                valid = False
+                    except ValueError:
+                        valid = False
     if valid:
         return declaration
     raise_detached(MappingDeclarationError("invalid typed inline mapping"))

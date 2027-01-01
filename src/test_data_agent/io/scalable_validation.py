@@ -14,7 +14,7 @@ from test_data_agent.core.execution_policy import MAX_SCALABLE_JSON_ROW_CHARS
 from test_data_agent.core.csv_reader import ScopedDictReader
 from test_data_agent.core.limits import GenerationBudget, GenerationLimitError, output_folder_size, read_limited_text
 from test_data_agent.core.settings import OutputFormat
-from test_data_agent.generation.entity_generator import synthetic_identifier
+from test_data_agent.generation.entity_generator import _identifier_domain_ordinals, synthetic_identifier
 from test_data_agent.generation.scalable import check_scalable_spec, resident_high_water_bytes
 from test_data_agent.io.artifacts import validate_generation_bundle
 from test_data_agent.io.csv_encoding import decode_csv_cell
@@ -151,8 +151,7 @@ def validate_scalable_bundle(spec: DatasetSpec, folder: Path, *,
         allowed.add(checkpoint_path.name)
     if any(path.is_symlink() or not path.is_file() or path.name not in allowed for path in folder.iterdir()):
         raise ValueError('scalable bundle contains untracked artifacts')
-    domains = {key: index for index, key in enumerate(sorted(
-        (entity.name, field.name) for entity in spec.entities for field in entity.fields if field.is_identifier))}
+    domains = _identifier_domain_ordinals(spec)
     domain_count = max(1, len(domains))
     for entity_index in (plan.entity_order if plan is not None else range(len(spec.entities))):
         entity = spec.entities[entity_index]

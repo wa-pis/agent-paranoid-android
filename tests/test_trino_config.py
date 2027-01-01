@@ -58,6 +58,11 @@ def test_trino_config_loads_explicit_allowlists_and_budgets(
         "analytics.safe.customers",
         "analytics.safe.customers.",
         ".analytics.safe.customers.country_code",
+        "*",
+        "analytics.safe.*",
+        "analytics.safe.*.*",
+        "analytics.*.customers.*",
+        "analytics.safe.customers.na*",
     ],
 )
 def test_trino_config_rejects_invalid_table_column_allowlist(
@@ -87,28 +92,6 @@ def test_trino_config_accepts_restricted_table_qualified_wildcard(
 
     assert selector.is_wildcard is True
     assert selector.table_name == "analytics.safe.customers"
-
-
-@pytest.mark.parametrize(
-    "value",
-    [
-        "*",
-        "analytics.safe.*",
-        "analytics.safe.*.*",
-        "analytics.*.customers.*",
-        "analytics.safe.customers.na*",
-    ],
-)
-def test_trino_config_rejects_unqualified_or_pattern_wildcards(
-    monkeypatch: pytest.MonkeyPatch,
-    value: str,
-) -> None:
-    monkeypatch.setenv("TRINO_ALLOWED_CATALOGS", "analytics")
-    monkeypatch.setenv("TRINO_ALLOWED_SCHEMAS", "safe")
-    monkeypatch.setenv("TRINO_ALLOWED_TABLE_COLUMNS", value)
-
-    with pytest.raises(TrinoConfigurationError, match="catalog.schema.table.column"):
-        TrinoConfig.from_env()
 
 
 def test_trino_wildcard_requires_restricted_allowlisted_scope() -> None:

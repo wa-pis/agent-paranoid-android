@@ -24,6 +24,7 @@ from test_data_agent.core.transformation_policy import (
     SubstituteAction,
     SynthesizeAction,
     render_policy_review,
+    _external_policy_references,
 )
 from test_data_agent.core.transformation_snapshot import SnapshotPart, snapshot_identity
 from test_data_agent.core.transformation_yaml import load_behavior_policy_yaml, load_generation_policy_yaml
@@ -80,27 +81,7 @@ def prepare_approval_request(
         run_limit.check(material_bytes)
         profile = DatasetProfile.model_validate_json(evidence_json)
         review = render_policy_review(policy, profile, max_bytes=max_review_bytes)
-        mapping_refs: set[str] = set()
-        generation_refs: set[str] = set()
-        for domain in policy.domains:
-            if isinstance(domain.mapping, CsvMapping):
-                mapping_refs.add(domain.mapping.path)
-        if policy.file_text_mapping is not None:
-            mapping_refs.add(policy.file_text_mapping.path)
-        for decision in policy.fields:
-            action = decision.behavior
-            if isinstance(action, SynthesizeAction):
-                generation_refs.add(action.generation_policy_ref)
-            elif isinstance(action, SubstituteAction):
-                if isinstance(action.mapping, CsvMapping):
-                    mapping_refs.add(action.mapping.path)
-                if isinstance(action.unmatched, SynthesizeAction):
-                    generation_refs.add(action.unmatched.generation_policy_ref)
-            elif isinstance(action, ReplaceTextAction):
-                if action.mapping is not None:
-                    mapping_refs.add(action.mapping.path)
-                if isinstance(action.unmatched, SynthesizeAction):
-                    generation_refs.add(action.unmatched.generation_policy_ref)
+        mapping_refs, generation_refs = _external_policy_references(policy)
         actual_mappings = {part.name for part in external_parts if part.kind == "mapping"}
         actual_generation = {part.name for part in external_parts if part.kind == "generation_policy"}
         if mapping_refs != actual_mappings or generation_refs != actual_generation:

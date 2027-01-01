@@ -321,6 +321,12 @@ allowlisted catalog/schema defaults. The private `_jdbc.py` shares only bounded
 text and unique-query-property checks; URL byte limits and adapter-specific
 policy remain in each configuration module.
 
+The private `_trino_errors.py` owns the shared configuration-error class below
+configuration/authentication composition. Existing aliases and its historical
+qualified pickle path remain intact. Authentication's `QueryWorkBudget` import
+is typing-only; callers still pass the original runtime budget explicitly.
+This removes the deferred configuration/authentication/budget import cycle.
+
 Configured authentication composes six authenticated driver methods through
 `trino_auth.py` and `trino_client.py`, resolving runtime secret references without
 saving credential values in profiles. The client reuses its auth object; the

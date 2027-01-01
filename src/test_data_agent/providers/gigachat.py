@@ -28,6 +28,7 @@ from httpx import TimeoutException
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
 
 from test_data_agent.advisor import (
+    _json_size as _json_size,
     AdvisorContractError,
     AdvisorExchange,
     AdvisorProposal,
@@ -744,17 +745,6 @@ def _is_beta_baseline_default_failure(
 
 def _nonempty(value: str | None) -> str | None:
     return value if value is not None and value.strip() else None
-
-
-def _json_size(value: Any) -> int:
-    return len(
-        json.dumps(
-            value,
-            ensure_ascii=False,
-            separators=(",", ":"),
-            sort_keys=True,
-        ).encode("utf-8")
-    )
 
 
 def _canonical_json(value: Any) -> str:

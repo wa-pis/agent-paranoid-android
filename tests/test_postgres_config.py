@@ -13,7 +13,8 @@ from test_data_agent.postgres_config import (
 )
 
 
-def _set_required_env(monkeypatch: pytest.MonkeyPatch) -> None:
+@pytest.fixture
+def postgres_env(monkeypatch: pytest.MonkeyPatch) -> pytest.MonkeyPatch:
     monkeypatch.setenv("POSTGRES_SOURCE_ID", "hr")
     monkeypatch.setenv("POSTGRES_HOST", "postgres.internal")
     monkeypatch.setenv("POSTGRES_PORT", "5433")
@@ -26,20 +27,20 @@ def _set_required_env(monkeypatch: pytest.MonkeyPatch) -> None:
         "POSTGRES_ALLOWED_COLUMNS",
         "public.employees.employee_id,public.employees.status",
     )
+    return monkeypatch
 
 
 def test_postgres_config_loads_explicit_scope_and_budgets(
-    monkeypatch: pytest.MonkeyPatch,
+    postgres_env: pytest.MonkeyPatch,
 ) -> None:
-    _set_required_env(monkeypatch)
-    monkeypatch.setenv("POSTGRES_STATEMENT_TIMEOUT_MS", "20000")
-    monkeypatch.setenv("POSTGRES_LOCK_TIMEOUT_MS", "2000")
-    monkeypatch.setenv("POSTGRES_MAX_TABLES", "5")
-    monkeypatch.setenv("POSTGRES_MAX_COLUMNS", "20")
-    monkeypatch.setenv("POSTGRES_MAX_STATEMENTS", "30")
-    monkeypatch.setenv("POSTGRES_MAX_RESULT_ROWS", "40")
-    monkeypatch.setenv("POSTGRES_MAX_RESULT_CELLS", "200")
-    monkeypatch.setenv("POSTGRES_MAX_SECONDS", "15")
+    postgres_env.setenv("POSTGRES_STATEMENT_TIMEOUT_MS", "20000")
+    postgres_env.setenv("POSTGRES_LOCK_TIMEOUT_MS", "2000")
+    postgres_env.setenv("POSTGRES_MAX_TABLES", "5")
+    postgres_env.setenv("POSTGRES_MAX_COLUMNS", "20")
+    postgres_env.setenv("POSTGRES_MAX_STATEMENTS", "30")
+    postgres_env.setenv("POSTGRES_MAX_RESULT_ROWS", "40")
+    postgres_env.setenv("POSTGRES_MAX_RESULT_CELLS", "200")
+    postgres_env.setenv("POSTGRES_MAX_SECONDS", "15")
 
     config = PostgresConfig.from_env()
 
@@ -65,11 +66,10 @@ def test_postgres_config_loads_explicit_scope_and_budgets(
     ],
 )
 def test_postgres_config_requires_every_allowlist(
-    monkeypatch: pytest.MonkeyPatch,
+    postgres_env: pytest.MonkeyPatch,
     name: str,
 ) -> None:
-    _set_required_env(monkeypatch)
-    monkeypatch.delenv(name)
+    postgres_env.delenv(name)
 
     with pytest.raises(PostgresConfigurationError, match=f"{name} is required"):
         PostgresConfig.from_env()
@@ -85,36 +85,38 @@ def test_postgres_config_requires_every_allowlist(
             "public.employees",
             "schema.table.column identifiers",
         ),
+        ("POSTGRES_ALLOWED_COLUMNS", "*", "schema.table.column"),
+        ("POSTGRES_ALLOWED_COLUMNS", "public.*", "schema.table.column"),
+        ("POSTGRES_ALLOWED_COLUMNS", "*.employees.*", "schema.table.column"),
+        ("POSTGRES_ALLOWED_COLUMNS", "public.*.*", "schema.table.column"),
+        ("POSTGRES_ALLOWED_COLUMNS", "public.employees.sta*", "schema.table.column"),
     ],
 )
 def test_postgres_config_rejects_malformed_scope(
-    monkeypatch: pytest.MonkeyPatch,
+    postgres_env: pytest.MonkeyPatch,
     name: str,
     value: str,
     expected: str,
 ) -> None:
-    _set_required_env(monkeypatch)
-    monkeypatch.setenv(name, value)
+    postgres_env.setenv(name, value)
 
     with pytest.raises(PostgresConfigurationError, match=expected):
         PostgresConfig.from_env()
 
 
 def test_postgres_config_rejects_scope_escalation(
-    monkeypatch: pytest.MonkeyPatch,
+    postgres_env: pytest.MonkeyPatch,
 ) -> None:
-    _set_required_env(monkeypatch)
-    monkeypatch.setenv("POSTGRES_ALLOWED_COLUMNS", "private.payroll.salary")
+    postgres_env.setenv("POSTGRES_ALLOWED_COLUMNS", "private.payroll.salary")
 
     with pytest.raises(PostgresConfigurationError, match="within allowed tables"):
         PostgresConfig.from_env()
 
 
 def test_postgres_config_accepts_only_table_qualified_column_wildcard(
-    monkeypatch: pytest.MonkeyPatch,
+    postgres_env: pytest.MonkeyPatch,
 ) -> None:
-    _set_required_env(monkeypatch)
-    monkeypatch.setenv("POSTGRES_ALLOWED_COLUMNS", "public.employees.*")
+    postgres_env.setenv("POSTGRES_ALLOWED_COLUMNS", "public.employees.*")
 
     config = PostgresConfig.from_env()
     selector = parse_postgres_column_selector(next(iter(config.allowed_columns)))
@@ -123,25 +125,9 @@ def test_postgres_config_accepts_only_table_qualified_column_wildcard(
     assert selector.table_name == "public.employees"
 
 
-@pytest.mark.parametrize(
-    "value",
-    ["*", "public.*", "*.employees.*", "public.*.*", "public.employees.sta*"],
-)
-def test_postgres_config_rejects_unqualified_or_pattern_wildcards(
-    monkeypatch: pytest.MonkeyPatch,
-    value: str,
-) -> None:
-    _set_required_env(monkeypatch)
-    monkeypatch.setenv("POSTGRES_ALLOWED_COLUMNS", value)
-
-    with pytest.raises(PostgresConfigurationError, match="schema.table.column"):
-        PostgresConfig.from_env()
-
-
 def test_internal_resolved_snapshot_cannot_broaden_exact_selectors(
-    monkeypatch: pytest.MonkeyPatch,
+    postgres_env: pytest.MonkeyPatch,
 ) -> None:
-    _set_required_env(monkeypatch)
     config = PostgresConfig.from_env()
 
     with pytest.raises(PostgresConfigurationError, match="exact allowed columns"):
@@ -157,9 +143,8 @@ def test_internal_resolved_snapshot_cannot_broaden_exact_selectors(
 
 
 def test_postgres_config_validates_direct_scope_input(
-    monkeypatch: pytest.MonkeyPatch,
+    postgres_env: pytest.MonkeyPatch,
 ) -> None:
-    _set_required_env(monkeypatch)
     config = PostgresConfig.from_env()
 
     with pytest.raises(PostgresConfigurationError, match="schema.table identifiers"):
@@ -167,10 +152,9 @@ def test_postgres_config_validates_direct_scope_input(
 
 
 def test_postgres_config_keeps_secret_value_outside_config(
-    monkeypatch: pytest.MonkeyPatch,
+    postgres_env: pytest.MonkeyPatch,
 ) -> None:
-    _set_required_env(monkeypatch)
-    monkeypatch.setenv("POSTGRES_TEST_PASSWORD", "do-not-store-this")
+    postgres_env.setenv("POSTGRES_TEST_PASSWORD", "do-not-store-this")
 
     config = PostgresConfig.from_env()
 
@@ -179,9 +163,8 @@ def test_postgres_config_keeps_secret_value_outside_config(
 
 
 def test_postgres_config_rejects_unbounded_or_insecure_settings(
-    monkeypatch: pytest.MonkeyPatch,
+    postgres_env: pytest.MonkeyPatch,
 ) -> None:
-    _set_required_env(monkeypatch)
     config = PostgresConfig.from_env()
 
     with pytest.raises(PostgresConfigurationError, match="POSTGRES_MAX_TABLES"):
@@ -192,20 +175,19 @@ def test_postgres_config_rejects_unbounded_or_insecure_settings(
 
 
 def test_postgres_jdbc_url_normalizes_into_existing_config(
-    monkeypatch: pytest.MonkeyPatch,
+    postgres_env: pytest.MonkeyPatch,
 ) -> None:
-    _set_required_env(monkeypatch)
     for name in (
         "POSTGRES_HOST",
         "POSTGRES_PORT",
         "POSTGRES_DATABASE",
         "POSTGRES_SSLMODE",
     ):
-        monkeypatch.delenv(name, raising=False)
+        postgres_env.delenv(name, raising=False)
     jdbc_url = (
         "jdbc:postgresql://postgres.example.test:5444/analytics?sslmode=verify-full"
     )
-    monkeypatch.setenv("POSTGRES_JDBC_URL", jdbc_url)
+    postgres_env.setenv("POSTGRES_JDBC_URL", jdbc_url)
 
     config = PostgresConfig.from_env()
 
@@ -217,10 +199,9 @@ def test_postgres_jdbc_url_normalizes_into_existing_config(
 
 
 def test_postgres_jdbc_url_accepts_equal_explicit_components(
-    monkeypatch: pytest.MonkeyPatch,
+    postgres_env: pytest.MonkeyPatch,
 ) -> None:
-    _set_required_env(monkeypatch)
-    monkeypatch.setenv(
+    postgres_env.setenv(
         "POSTGRES_JDBC_URL",
         "jdbc:postgresql://postgres.internal:5433/analytics?sslmode=verify-full",
     )
@@ -241,11 +222,10 @@ def test_postgres_jdbc_url_uses_existing_default_port() -> None:
 
 
 def test_postgres_jdbc_url_rejects_component_conflicts_without_values(
-    monkeypatch: pytest.MonkeyPatch,
+    postgres_env: pytest.MonkeyPatch,
 ) -> None:
-    _set_required_env(monkeypatch)
     jdbc_url = "jdbc:postgresql://private.example.test:5433/analytics"
-    monkeypatch.setenv("POSTGRES_JDBC_URL", jdbc_url)
+    postgres_env.setenv("POSTGRES_JDBC_URL", jdbc_url)
 
     with pytest.raises(PostgresConfigurationError) as captured:
         PostgresConfig.from_env()
@@ -257,14 +237,13 @@ def test_postgres_jdbc_url_rejects_component_conflicts_without_values(
 
 
 def test_postgres_jdbc_url_detaches_invalid_explicit_port(
-    monkeypatch: pytest.MonkeyPatch,
+    postgres_env: pytest.MonkeyPatch,
 ) -> None:
-    _set_required_env(monkeypatch)
-    monkeypatch.setenv(
+    postgres_env.setenv(
         "POSTGRES_JDBC_URL",
         "jdbc:postgresql://postgres.internal/analytics",
     )
-    monkeypatch.setenv("POSTGRES_PORT", "secret-port")
+    postgres_env.setenv("POSTGRES_PORT", "secret-port")
 
     with pytest.raises(PostgresConfigurationError) as captured:
         PostgresConfig.from_env()
@@ -321,10 +300,9 @@ def test_postgres_jdbc_url_rejects_oversized_input(jdbc_url: str) -> None:
     assert captured.value.__cause__ is None
 
 
-def test_postgres_secure_defaults(monkeypatch: pytest.MonkeyPatch) -> None:
-    _set_required_env(monkeypatch)
-    monkeypatch.delenv("POSTGRES_SSLMODE", raising=False)
-    monkeypatch.delenv("POSTGRES_JDBC_URL", raising=False)
+def test_postgres_secure_defaults(postgres_env: pytest.MonkeyPatch) -> None:
+    postgres_env.delenv("POSTGRES_SSLMODE", raising=False)
+    postgres_env.delenv("POSTGRES_JDBC_URL", raising=False)
     config = PostgresConfig.from_env()
     assert config.sslmode == "verify-full"
     assert PostgresConfig.__dataclass_fields__["sslmode"].default == "verify-full"
@@ -333,26 +311,25 @@ def test_postgres_secure_defaults(monkeypatch: pytest.MonkeyPatch) -> None:
 @pytest.mark.parametrize("mode", ["require", "verify-ca", "disable"])
 @pytest.mark.parametrize("jdbc", [False, True])
 def test_weaker_postgres_tls_requires_explicit_opt_in(
-    monkeypatch: pytest.MonkeyPatch,
+    postgres_env: pytest.MonkeyPatch,
     mode: str,
     jdbc: bool,
 ) -> None:
-    _set_required_env(monkeypatch)
-    monkeypatch.delenv("POSTGRES_SSLMODE", raising=False)
-    monkeypatch.delenv("POSTGRES_JDBC_URL", raising=False)
-    monkeypatch.delenv("POSTGRES_ALLOW_INSECURE", raising=False)
+    postgres_env.delenv("POSTGRES_SSLMODE", raising=False)
+    postgres_env.delenv("POSTGRES_JDBC_URL", raising=False)
+    postgres_env.delenv("POSTGRES_ALLOW_INSECURE", raising=False)
     config = PostgresConfig.from_env()
     with pytest.raises(PostgresConfigurationError, match="ALLOW_INSECURE"):
         replace(config, sslmode=mode).validate()
     replace(config, sslmode=mode, allow_insecure=True).validate()
     if jdbc:
-        monkeypatch.setenv(
+        postgres_env.setenv(
             "POSTGRES_JDBC_URL",
             f"jdbc:postgresql://postgres.internal:5433/analytics?sslmode={mode}",
         )
     else:
-        monkeypatch.setenv("POSTGRES_SSLMODE", mode)
+        postgres_env.setenv("POSTGRES_SSLMODE", mode)
     with pytest.raises(PostgresConfigurationError, match="ALLOW_INSECURE"):
         PostgresConfig.from_env()
-    monkeypatch.setenv("POSTGRES_ALLOW_INSECURE", "true")
+    postgres_env.setenv("POSTGRES_ALLOW_INSECURE", "true")
     assert PostgresConfig.from_env().sslmode == mode

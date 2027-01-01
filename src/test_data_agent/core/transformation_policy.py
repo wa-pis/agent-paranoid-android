@@ -442,3 +442,29 @@ def render_policy_review(policy: BehaviorPolicy, profile: DatasetProfile, *, max
     if len(payload) > max_bytes:
         raise BehaviorPolicyError("invalid policy review") from None
     return payload
+
+
+def _external_policy_references(policy: BehaviorPolicy) -> tuple[set[str], set[str]]:
+    """Collect declared references only; no reads, approval or execution."""
+    mapping_refs: set[str] = set()
+    generation_refs: set[str] = set()
+    for domain in policy.domains:
+        if isinstance(domain.mapping, CsvMapping):
+            mapping_refs.add(domain.mapping.path)
+    if policy.file_text_mapping is not None:
+        mapping_refs.add(policy.file_text_mapping.path)
+    for decision in policy.fields:
+        action = decision.behavior
+        if isinstance(action, SynthesizeAction):
+            generation_refs.add(action.generation_policy_ref)
+        elif isinstance(action, SubstituteAction):
+            if isinstance(action.mapping, CsvMapping):
+                mapping_refs.add(action.mapping.path)
+            if isinstance(action.unmatched, SynthesizeAction):
+                generation_refs.add(action.unmatched.generation_policy_ref)
+        elif isinstance(action, ReplaceTextAction):
+            if action.mapping is not None:
+                mapping_refs.add(action.mapping.path)
+            if isinstance(action.unmatched, SynthesizeAction):
+                generation_refs.add(action.unmatched.generation_policy_ref)
+    return mapping_refs, generation_refs
