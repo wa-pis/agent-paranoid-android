@@ -149,6 +149,10 @@
   
   <li class="toctree-l1"><a class="reference internal" href="../roadmap/">Roadmap</a></li>
   
+  <li class="toctree-l1"><a class="reference internal" href="../1.9.0rc3-release-status/">1.9.0rc3 Status</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../release-notes-1.9.0rc3/">1.9.0rc3 Release Notes</a></li>
+  
   <li class="toctree-l1"><a class="reference internal" href="../1.9.0rc2-release-status/">1.9.0rc2 Status</a></li>
   
   <li class="toctree-l1"><a class="reference internal" href="../release-notes-1.9.0rc2/">1.9.0rc2 Release Notes</a></li>
@@ -218,7 +222,7 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Historical / maintainer material</strong> · Package 1.9.0rc3
   <br>Package source 2059d8a58045b148a0f4d2fc82295ffc83e44974
-  <br>Documentation 2059d8a58045b148a0f4d2fc82295ffc83e44974
+  <br>Documentation 03f1929a36f67fbd02fb3e4f041724054d8040e6
   <br><a href="../../../versions/stable/">Stable version selector</a> · <a href="../downloads/">Downloads</a>
 </aside>
 
@@ -229,20 +233,32 @@
 <p>The <a href="../development/project-feedback-review/">project-feedback handoff</a> preserves
 the preparation context. <a href="../release-evidence-1.8.2rc2/">1.8.2rc2 acceptance</a>
 records the actual signed release, exact-source gates and public artifacts.</p>
-<h2 id="190rc3-unpublished-preparation">1.9.0rc3 Unpublished Preparation<a class="headerlink" href="#190rc3-unpublished-preparation" title="Permanent link">&para;</a></h2>
-<p>Candidate <a href="../1.9.0rc3-release-status/">1.9.0rc3</a> corrects the release-only
-documentation guard that rejected numeric stable preparation while public
-recommendations remained on 1.8.2 (<code>BLOCKED_STABLE-DOC-GUARD-1</code>). The owner
-selected minimal RC3 preparation and checks, without publication. Version
-metadata and the guard/regressions change; application runtime, dependencies,
-workflows, schemas, fixtures and transformation activation are retained.</p>
-<p>The <a href="../release-evidence-1.9.0rc3/">acceptance checklist</a> requires fresh exact-source
-and actual artifact evidence. The <a href="../development/stable-release-1.9.0-plan/">stable plan</a>
-remains blocked until the new candidate earns acceptance and public verification
-under a separate publication decision. RC2 remains the last accepted candidate;
-its receipts are historical comparison evidence, not RC3 results. Stable catalog,
-default and installation pins stay on 1.8.2. Labelled routine CI previews do not
-constitute release publication or acceptance.</p>
+<h2 id="190rc3-published-candidate">1.9.0rc3 Published Candidate<a class="headerlink" href="#190rc3-published-candidate" title="Permanent link">&para;</a></h2>
+<p>The owner separately authorized signed acceptance and candidate publication of
+<a href="../1.9.0rc3-release-status/">1.9.0rc3</a> from exact package source
+<code>2059d8a58045b148a0f4d2fc82295ffc83e44974</code>, tree
+<code>77f441cb85dc45f6951f58443f0cb7c580b1d63a</code>. The signed annotated tag,
+GitHub Release, PyPI distributions and three signed GHCR images are published.
+<a href="../release-evidence-1.9.0rc3/#public-artifact-verification">Public artifact verification</a>
+passed. Factual documentation has a separate revision and verification;
+stable catalog, root/default and normal installation pins stay on 1.8.2.</p>
+<p>The candidate corrects <code>BLOCKED_STABLE-DOC-GUARD-1</code>: release validation now
+accepts consistently labelled unpublished numeric-stable preparation while
+retaining verified stable guidance. #868 adds the branch and regressions;</p>
+<h1 id="869-closes-equivalent-exact-pins-runtime-changes-only-the-version">869 closes equivalent exact pins. Runtime changes only the version;<a class="headerlink" href="#869-closes-equivalent-exact-pins-runtime-changes-only-the-version" title="Permanent link">&para;</a></h1>
+<p>dependencies, workflows, schemas, fixtures and transformation activation are
+retained. <a href="../release-notes-1.9.0rc3/">Release notes</a> describe scope and migration.</p>
+<p>The <a href="../release-evidence-1.9.0rc3/">evidence</a> binds complete exact-source review,
+five main workflows, strict documentation/OpenSpec, full gates, actual Ubuntu
+distributions and 22 installed-artifact profiles to their own identities. It
+retains the original local worker-cleanup failure with undetermined cause and
+the single independently admitted unchanged successful retry. RC2/head receipts
+remain historical and are not relabelled as final-main qualification.</p>
+<p>The immutable tagged preparation and its no-publication authority remain
+historical; the later decision authorizes RC3 only. The
+<a href="../development/stable-release-1.9.0-plan/">stable plan</a> remains future work:
+this candidate publication does not select or publish stable 1.9.0, complete
+open numerical/external programs, approve a dataset or activate a new extension.</p>
 <h2 id="190rc2-published-candidate">1.9.0rc2 Published Candidate<a class="headerlink" href="#190rc2-published-candidate" title="Permanent link">&para;</a></h2>
 <p>The owner authorized signed acceptance and publication of
 <a href="../1.9.0rc2-release-status/">1.9.0rc2</a> on 2026-12-31 from exact package source

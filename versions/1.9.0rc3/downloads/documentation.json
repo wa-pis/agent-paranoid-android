@@ -1,7 +1,7 @@
 {
   "package_version": "1.9.0rc3",
   "package_commit": "2059d8a58045b148a0f4d2fc82295ffc83e44974",
-  "documentation_revision": "2059d8a58045b148a0f4d2fc82295ffc83e44974",
+  "documentation_revision": "03f1929a36f67fbd02fb3e4f041724054d8040e6",
   "status": "Release candidate / not stable",
   "chapters": [
     "index.md",
@@ -24,6 +24,8 @@
     "concepts/safety-model.md",
     "operations/troubleshooting.md",
     "known-issues.md",
+    "1.9.0rc3-release-status.md",
+    "release-notes-1.9.0rc3.md",
     "1.9.0rc2-release-status.md",
     "release-notes-1.9.0rc2.md",
     "1.9.0rc1-release-status.md",
@@ -46,16 +48,18 @@
     "ru/concepts/safety-model.md",
     "ru/operations/troubleshooting.md",
     "ru/known-issues.md",
+    "ru/1.9.0rc3-release-status.md",
+    "ru/release-notes-1.9.0rc3.md",
     "ru/1.9.0rc2-release-status.md",
     "ru/release-notes-1.9.0rc2.md",
     "ru/1.9.0rc1-release-status.md",
     "ru/release-notes-1.9.0rc1.md"
   ],
-  "index_sha256": "286fbe5863803ec309a71dced72ab5f7a99b795c78f78dc54ab105a2b9a3e6ec",
+  "index_sha256": "63eac485067569fa0d54058294fff15a0ca10d72ff66c22ae406301718ea46eb",
   "sha256": {
-    "handbook.pdf": "268880d10a3ca344b90ecb3f5d804461c442e58b8bcdd741b056ce3dfb2be3c3",
-    "handbook.html": "2c99295b7a4f60e554e60798697a52dcd1a1f8d743184242fea613c7f1358513",
-    "handbook.md.zip": "152617aab44aedb3cc75e9c5c967df23b9d9bd0e01891f17fe0f0546fcc9ca8b",
-    "site.zip": "c44b1be540470f678966a0bdff6c39ea6a689bce2ea7ca1e83c59f7dd692a473"
+    "handbook.pdf": "00d2d98fe744eccf70f5a3696815830dcca4d5973370316bd7b2a026f7245b08",
+    "handbook.html": "14bf08692c336f0461b72a555a03a98ebb7f24f3efdf5ecfc5e776c2a048b3bf",
+    "handbook.md.zip": "2035b81cdb4d40076e2ba54f363d7147ce8ca2617d7af5070c1ca4a8c735980b",
+    "site.zip": "aaaf79d866e6c3606a744b04ccd0feb4e2c41e4cc1fb5eeefc79527234a5fb41"
   }
 }

@@ -40,7 +40,7 @@
 <aside aria-label="Documentation version" class="documentation-identity">
 <strong>Release candidate / not stable</strong> · Package 1.9.0rc3
   <br/>Package source 2059d8a58045b148a0f4d2fc82295ffc83e44974
-  <br/>Documentation 2059d8a58045b148a0f4d2fc82295ffc83e44974
+  <br/>Documentation 03f1929a36f67fbd02fb3e4f041724054d8040e6
   <br/><a href="https://wa-pis.github.io/agent-paranoid-android/versions/stable/">Stable version selector</a> · <a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc3/downloads/">Downloads</a>
 </aside>
 <section class="handbook-cover"><h1>Agent Paranoid Android</h1><p>User Handbook / Руководство пользователя</p><p>Reproducible synthetic test data for CSV and database workflows</p></section>
@@ -57,7 +57,7 @@
 <h2><a href="#section-5">Help</a></h2>
 <ul><li><a href="#operations-troubleshooting">Troubleshooting</a></li><li><a href="#known-issues">Known Issues</a></li></ul>
 <h2><a href="#section-6">Documentation</a></h2>
-<ul><li><a href="#1.9.0rc2-release-status">1.9.0rc2 Status</a></li><li><a href="#release-notes-1.9.0rc2">1.9.0rc2 Release Notes</a></li><li><a href="#1.9.0rc1-release-status">1.9.0rc1 Status</a></li><li><a href="#release-notes-1.9.0rc1">1.9.0rc1 Release Notes</a></li></ul>
+<ul><li><a href="#1.9.0rc3-release-status">1.9.0rc3 Status</a></li><li><a href="#release-notes-1.9.0rc3">1.9.0rc3 Release Notes</a></li><li><a href="#1.9.0rc2-release-status">1.9.0rc2 Status</a></li><li><a href="#release-notes-1.9.0rc2">1.9.0rc2 Release Notes</a></li><li><a href="#1.9.0rc1-release-status">1.9.0rc1 Status</a></li><li><a href="#release-notes-1.9.0rc1">1.9.0rc1 Release Notes</a></li></ul>
 <h2><a href="#section-7">Русский</a></h2>
 <ul><li><a href="#section-7-1">Начало</a></li><li><a href="#section-7-2">Инструкции</a></li><li><a href="#section-7-3">Интеграции</a></li><li><a href="#section-7-4">Справочник</a></li><li><a href="#section-7-5">Помощь</a></li><li><a href="#section-7-6">Документация</a></li></ul>
 </nav>
@@ -68,11 +68,11 @@ without copying source rows. Start with a file, safe database metadata, or an
 explicit specification, then review the plan before generating fresh values.</p>
 <p><a id="index-project-status"></a></p>
 <p>Stable <code>1.8.2</code> is the recommended release.</p>
-<p>Candidate <code>1.9.0rc3</code> is being prepared locally for a release-documentation guard
-correction. Its <a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc3/1.9.0rc3-release-status/">status</a> and
-<a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc3/release-evidence-1.9.0rc3/">acceptance checklist</a> keep final-source review,
-gates and actual artifact acceptance pending. Publication is not authorized;
-stable 1.8.2 guidance and the published RC2 evaluation remain available.</p>
+<p>Candidate <code>1.9.0rc3</code> is published; public packages and images are verified.
+Its <a href="#1.9.0rc3-release-status">status</a>, <a href="#release-notes-1.9.0rc3">release notes</a>
+and <a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc3/release-evidence-1.9.0rc3/">evidence</a> bind the release-documentation guard
+correction and exact-pin regressions to accepted source and actual checks.
+Stable 1.8.2 remains recommended; later documentation has separate acceptance.</p>
 <p>Candidate <code>1.9.0rc2</code> is published; public packages and images are verified.
 Its <a href="#1.9.0rc2-release-status">status</a>, <a href="#release-notes-1.9.0rc2">release notes</a>
 and <a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc3/release-evidence-1.9.0rc2/">evidence</a> record the accepted #845/refactoring
@@ -169,15 +169,15 @@ metadata, never raw PII, secrets or source rows. See the
 <a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc3/history/">History And Maintenance</a>.</p></section><section class="print-page" heading-number="1.2" id="getting-started-installation"><h1 aria-level="2" id="getting-started-installation-installation">Installation<a class="headerlink" href="#getting-started-installation-installation" title="Permanent link">¶</a></h1>
 <p>English · <a href="#ru-getting-started-installation">Русский</a></p>
 <p>Stable <code>1.8.2</code> is the recommended default.</p>
-<p>Candidate <code>1.9.0rc3</code> is being prepared locally and is unpublished. See
-<a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc3/1.9.0rc3-release-status/">its status</a> and
-<a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc3/release-evidence-1.9.0rc3/">acceptance checklist</a>; no RC3 installation
-command is offered before publication. The default commands remain on 1.8.2,
-and candidate evaluation below retains the separately published RC2.</p>
+<p>Candidate <code>1.9.0rc3</code> is published with verified public packages and images. See
+<a href="#1.9.0rc3-release-status">its status</a>, <a href="#release-notes-1.9.0rc3">release notes</a>
+and <a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc3/release-evidence-1.9.0rc3/">evidence</a>. Evaluate it in a separate
+environment with the <a href="#getting-started-installation-candidate-evaluation">exact candidate pins</a> below.
+Default installation remains on 1.8.2; documentation has separate acceptance.</p>
 <p>Candidate <code>1.9.0rc2</code> is published with verified public packages and images;
-see its <a href="#1.9.0rc2-release-status">status</a> and the separate-environment
-<a href="#getting-started-installation-candidate-evaluation">exact candidate pins</a> below. Later documentation
-revisions have separate acceptance.
+its <a href="#1.9.0rc2-release-status">status</a> and
+<a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc3/release-evidence-1.9.0rc2/">release evidence</a> retain that earlier
+candidate’s own identities. Later documentation revisions have separate acceptance.
 Candidate <code>1.9.0rc1</code> is published with verified public artifacts; see its
 <a href="#1.9.0rc1-release-status">status</a>. The default installation commands below
 continue to use stable <code>1.8.2</code>.</p>
@@ -271,14 +271,14 @@ Shell completion has its own <a href="https://wa-pis.github.io/agent-paranoid-an
 or <a href="#how-to-postgresql">Profile PostgreSQL</a> for an allowlisted database.</p>
 <h2 aria-level="3" id="getting-started-installation-candidate-evaluation">Candidate Evaluation<a class="headerlink" href="#getting-started-installation-candidate-evaluation" title="Permanent link">¶</a></h2>
 <p>Stable 1.8.2 is the publicly verified recommended release. To evaluate the
-<a href="#1.9.0rc2-release-status">published candidate</a>, choose one exact
+<a href="#1.9.0rc3-release-status">published candidate</a>, choose one exact
 installation in a separate environment:</p>
-<pre><code class="language-bash">python3 -m pip install "agent-paranoid-android==1.9.0rc2"
-python3 -m pip install "agent-paranoid-android[parquet]==1.9.0rc2"
-python3 -m pip install "agent-paranoid-android[mcp]==1.9.0rc2"
-python3 -m pip install "agent-paranoid-android[mcp,trino]==1.9.0rc2"
-python3 -m pip install "agent-paranoid-android[openai]==1.9.0rc2"
-python3 -m pip install "agent-paranoid-android[gigachat]==1.9.0rc2"
+<pre><code class="language-bash">python3 -m pip install "agent-paranoid-android==1.9.0rc3"
+python3 -m pip install "agent-paranoid-android[parquet]==1.9.0rc3"
+python3 -m pip install "agent-paranoid-android[mcp]==1.9.0rc3"
+python3 -m pip install "agent-paranoid-android[mcp,trino]==1.9.0rc3"
+python3 -m pip install "agent-paranoid-android[openai]==1.9.0rc3"
+python3 -m pip install "agent-paranoid-android[gigachat]==1.9.0rc3"
 </code></pre>
 <p>These are alternative profiles, not sequential setup steps. The candidate does
 not authorize source-row access or replace specification and dataset approval.</p></section><section class="print-page" heading-number="1.3" id="getting-started-first-csv"><h1 aria-level="2" id="getting-started-first-csv-first-csv-dataset">First CSV Dataset<a class="headerlink" href="#getting-started-first-csv-first-csv-dataset" title="Permanent link">¶</a></h1>
@@ -3228,7 +3228,128 @@ required. Existing automated and historical RC results do not establish its
 completion or private-data suitability. Provider adapters remain experimental;
 resource and artifact durability limits remain in their respective guides.</p>
 <p>Resolved findings and their original risk dispositions are retained in
-<a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc3/security-history/">Historical Security Findings</a>.</p></section></section><section class="print-page md-section" heading-number="6" id="section-6"><h1>Documentation<a class="headerlink" href="#section-6" title="Permanent link"></a></h1><section class="print-page" heading-number="6.1" id="1.9.0rc2-release-status"><h1 aria-level="2" id="1.9.0rc2-release-status-190rc2-release-status">1.9.0rc2 release status<a class="headerlink" href="#1.9.0rc2-release-status-190rc2-release-status" title="Permanent link">¶</a></h1>
+<a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc3/security-history/">Historical Security Findings</a>.</p></section></section><section class="print-page md-section" heading-number="6" id="section-6"><h1>Documentation<a class="headerlink" href="#section-6" title="Permanent link"></a></h1><section class="print-page" heading-number="6.1" id="1.9.0rc3-release-status"><h1 aria-level="2" id="1.9.0rc3-release-status-190rc3-release-status">1.9.0rc3 release status<a class="headerlink" href="#1.9.0rc3-release-status-190rc3-release-status" title="Permanent link">¶</a></h1>
+<p>English · <a href="#ru-1.9.0rc3-release-status">Русский</a></p>
+<p><strong>Published candidate; public artifacts verified.</strong> Stable
+<a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc3/1.8.2-release-status/">1.8.2 remains recommended</a>. The owner separately
+authorized signed acceptance and candidate publication on 2027-01-01.
+Signed annotated <code>v1.9.0rc3</code> identifies package source
+<code>2059d8a58045b148a0f4d2fc82295ffc83e44974</code>, tree
+<code>77f441cb85dc45f6951f58443f0cb7c580b1d63a</code>. The
+<a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc3/release-evidence-1.9.0rc3/">release evidence</a> records exact-source, artifact
+and public checks; the <a href="#release-notes-1.9.0rc3">release notes</a> explain scope.</p>
+<h2 aria-level="3" id="1.9.0rc3-release-status-fixed-scope">Fixed scope<a class="headerlink" href="#1.9.0rc3-release-status-fixed-scope" title="Permanent link">¶</a></h2>
+<p><code>BLOCKED_STABLE-DOC-GUARD-1</code> reproduced during stable planning: the entrypoint
+check required an RC suffix whenever the active package version differed from
+the verified stable recommendation. Numeric stable preparation therefore
+failed while the public pins correctly remained on 1.8.2.</p>
+<p><a href="https://github.com/wa-pis/agent-paranoid-android/pull/868">PR #868</a> corrects the
+release-documentation guard and adds focused preparation regressions.
+<a href="https://github.com/wa-pis/agent-paranoid-android/pull/869">PR #869</a> closes the
+independently identified exact-pin gap, including equivalent normalized package
+names, extras and compound specifiers. All sixty new guard regressions ran in
+the successful local and Ubuntu scopes. Numeric stable preparation requires
+consistent, explicitly unpublished README/status/evidence, while the verified
+stable guidance stays unchanged. This validation change requires a new
+candidate; it is not silently included in a version-only stable promotion.</p>
+<p>Application runtime remains the accepted RC2 runtime except <code>__version__</code>.
+Dependency ranges, extras, lockfile resolution, workflows, schemas, tracked
+fixtures and transformation activation are retained. The candidate has Beta
+maturity; Python 3.11 remains the minimum. The
+<a href="#release-notes-1.9.0rc1-migration-from-182">RC1 migration guidance</a> and
+<a href="#release-notes-1.9.0rc2">RC2 composition</a> remain applicable; RC3 adds no
+runtime migration step.</p>
+<h2 aria-level="3" id="1.9.0rc3-release-status-completed-acceptance-and-publication">Completed acceptance and publication<a class="headerlink" href="#1.9.0rc3-release-status-completed-acceptance-and-publication" title="Permanent link">¶</a></h2>
+<ul>
+<li>Independent technical AI review covered the complete final-main source,
+  safety/policy composition, actual Ubuntu distributions, installed acceptance
+  and retained qualification archive, with no unresolved P1/P2 findings.</li>
+<li>CI, Containers, Documentation, Security and Scorecard passed on the exact
+  package SHA; CI executed Python 3.11–3.15 suites and wheel checks.</li>
+<li>The accepted local full gate passed 8,353 tests with 34 skips and 93.14% line
+  coverage. Its first attempt failed one fictional worker-cleanup case; the
+  retained evidence records the undetermined cause and single admitted retry.</li>
+<li>Ubuntu no-publish preflight passed 8,306 tests with 35 conditional skips and
+  93.15% line coverage. Dedicated Documentation jobs covered the docs-group cases.</li>
+<li>Twenty-two installed-artifact profiles passed in one attempt with 220
+  successful commands on macOS/ARM64: Python 3.11–3.14, wheel/extras, two sdist
+  profiles, seven actual MCP profiles and two upgrades from official stable 1.8.2.</li>
+<li>The signed schema-1 tag binds exact source, eighteen finding dispositions,
+  scoped independent approval, four main gates and both actual Ubuntu hashes.
+  Scorecard, Ubuntu and public checks remain separately identified evidence.</li>
+</ul>
+<p><a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/53179763981">Release 53179763981</a>,
+<a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/53181071151">PyPI 53181071151</a>
+and <a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/53179764052">Containers 53179764052</a>
+succeeded. The candidate is public on
+<a href="https://github.com/wa-pis/agent-paranoid-android/releases/tag/v1.9.0rc3">GitHub</a> and
+<a href="https://pypi.org/project/agent-paranoid-android/1.9.0rc3/">PyPI</a>.
+<a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/53182286691">Artifacts verifier 53182286691</a>
+passed all thirteen jobs: release resolution, eight public installation
+profiles, one Python workflow and three signed multi-platform images. Its
+documentation step was skipped for artifacts scope. Public container workloads
+ran on AMD64; the separate pre-publication target/platform gates cover ARM64.</p>
+<h2 aria-level="3" id="1.9.0rc3-release-status-separate-documentation-identity-and-retained-limits">Separate documentation identity and retained limits<a class="headerlink" href="#1.9.0rc3-release-status-separate-documentation-identity-and-retained-limits" title="Permanent link">¶</a></h2>
+<p>The immutable <a href="https://github.com/wa-pis/agent-paranoid-android/tree/2059d8a58045b148a0f4d2fc82295ffc83e44974">tagged preparation</a>
+and PyPI description retain their historical no-publication checkpoint.
+The later owner decision applies to RC3 only. This factual documentation has
+its own revision: <code>documentation.json</code> exposes <code>documentation_revision</code>
+separately from <code>package_commit</code>. The
+<a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc3/">numbered guide</a>
+and <code>next</code> alias are labelled release candidate / not stable. The root, stable
+alias, stable-only catalog and normal installation pins stay on 1.8.2. Older
+RC directories keep their own identities. Documentation publication requires
+separate exact-revision build, deployment, verification, native mike retention
+and retained-build/public-byte checks; artifacts scope supplies none of them.</p>
+<p>Stable 1.9.0 publication remains unauthorized. Human security audit, participant
+ETL pilot, authenticated Trino provenance, competitor comparison, broader
+refactoring goals and larger relational capacity remain open. Technical AI
+review is not human audit or dataset consent. Candidate publication grants no
+real-data access, preservation approval or new transformation activation.</p></section><section class="print-page" heading-number="6.2" id="release-notes-1.9.0rc3"><h1 aria-level="2" id="release-notes-1.9.0rc3-190rc3-release-notes">1.9.0rc3 release notes<a class="headerlink" href="#release-notes-1.9.0rc3-190rc3-release-notes" title="Permanent link">¶</a></h1>
+<p>English · <a href="#ru-release-notes-1.9.0rc3">Русский</a></p>
+<p><strong>Published candidate; public artifacts verified.</strong> Stable 1.8.2 remains
+recommended. Signed <code>v1.9.0rc3</code> identifies source
+<code>2059d8a58045b148a0f4d2fc82295ffc83e44974</code>. See
+<a href="#1.9.0rc3-release-status">candidate status</a> and
+<a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc3/release-evidence-1.9.0rc3/">release evidence</a>.</p>
+<h2 aria-level="3" id="release-notes-1.9.0rc3-why-rc3-is-required">Why RC3 is required<a class="headerlink" href="#release-notes-1.9.0rc3-why-rc3-is-required" title="Permanent link">¶</a></h2>
+<p>RC3 fixes <code>BLOCKED_STABLE-DOC-GUARD-1</code>, a release-validation defect: numeric
+stable preparation failed when the verified stable recommendation correctly
+stayed on 1.8.2. <a href="https://github.com/wa-pis/agent-paranoid-android/pull/868">PR #868</a>
+adds a strict unpublished-stable preparation branch without advancing public
+pins. <a href="https://github.com/wa-pis/agent-paranoid-android/pull/869">PR #869</a> closes
+the independently identified equivalent-pin gap, covering normalized package
+names, extras and compound exact requirements. Sixty new guard regressions
+retain the earlier candidate, current-stable and wheel-metadata checks.</p>
+<p>This changes release validation and therefore requires a new candidate and
+fresh exact-source/artifact acceptance. Application runtime is RC2 except the
+version. Dependencies, extras, lockfile resolution, workflows, schemas,
+tracked fixtures and transformation activation are unchanged.</p>
+<h2 aria-level="3" id="release-notes-1.9.0rc3-compatibility-and-evaluation">Compatibility and evaluation<a class="headerlink" href="#release-notes-1.9.0rc3-compatibility-and-evaluation" title="Permanent link">¶</a></h2>
+<p>The <a href="#release-notes-1.9.0rc1">RC1 notes</a> retain the user-facing changes since
+stable 1.8.2; <a href="#release-notes-1.9.0rc2">RC2 notes</a> describe the retained
+refactoring/test composition. Follow the same
+<a href="#release-notes-1.9.0rc1-migration-from-182">migration guidance</a>; RC3 adds no
+runtime migration step. Python 3.11 remains the minimum.</p>
+<p>Exact-source technical AI review, five main workflows, strict documentation
+and OpenSpec, local full release gates, actual Ubuntu distributions and 22
+installed-artifact profiles passed. The release evidence retains the original
+local worker-cleanup failure with its undetermined cause and the single
+admitted successful unchanged retry. GitHub/PyPI bytes match signed acceptance;
+three GHCR images passed
+<a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/53182286691">public artifact verification</a>.
+Later documentation revisions require their own checks.</p>
+<p>To evaluate the published candidate, use a separate environment and exact pin:</p>
+<pre><code class="language-bash">python3 -m pip install "agent-paranoid-android==1.9.0rc3"
+test-data-agent doctor
+</code></pre>
+<p>Normal installation remains on stable 1.8.2. Candidate publication does not
+authorize stable 1.9.0. Human security audit, participant ETL pilot,
+authenticated Trino provenance, competitor comparison, broader refactoring and
+larger relational capacity remain open. Source-free generation, bounded
+read-only database access and existing local transformation approval rules
+remain in force. Release acceptance does not approve a dataset or activate a
+new transformation extension.</p></section><section class="print-page" heading-number="6.3" id="1.9.0rc2-release-status"><h1 aria-level="2" id="1.9.0rc2-release-status-190rc2-release-status">1.9.0rc2 release status<a class="headerlink" href="#1.9.0rc2-release-status-190rc2-release-status" title="Permanent link">¶</a></h1>
 <p>English · <a href="#ru-1.9.0rc2-release-status">Русский</a></p>
 <p><strong>Published candidate; public artifacts verified.</strong> Stable
 <a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc3/1.8.2-release-status/">1.8.2 remains recommended</a>. The owner authorized signed
@@ -3297,7 +3418,7 @@ this composition.</p>
 <p>Human security audit, participant ETL pilot, authenticated Trino provenance,
 competitor comparison and larger relational capacity remain open. Technical AI
 review is not human audit or dataset consent. Publication grants no real-data
-access, preservation approval or new transformation activation.</p></section><section class="print-page" heading-number="6.2" id="release-notes-1.9.0rc2"><h1 aria-level="2" id="release-notes-1.9.0rc2-190rc2-release-notes">1.9.0rc2 release notes<a class="headerlink" href="#release-notes-1.9.0rc2-190rc2-release-notes" title="Permanent link">¶</a></h1>
+access, preservation approval or new transformation activation.</p></section><section class="print-page" heading-number="6.4" id="release-notes-1.9.0rc2"><h1 aria-level="2" id="release-notes-1.9.0rc2-190rc2-release-notes">1.9.0rc2 release notes<a class="headerlink" href="#release-notes-1.9.0rc2-190rc2-release-notes" title="Permanent link">¶</a></h1>
 <p>English · <a href="#ru-release-notes-1.9.0rc2">Русский</a></p>
 <p><strong>Published candidate; public artifacts verified.</strong> Stable 1.8.2 remains
 recommended. Published on 2026-12-31 from signed <code>v1.9.0rc2</code>, source
@@ -3351,7 +3472,7 @@ neither it nor RC1 results is relabelled as acceptance of this changed source.</
 competitor comparison and larger relational capacity remain open. Source-free
 generation, bounded read-only database access and existing local transformation
 approval rules remain in force. Release acceptance does not approve a dataset
-or activate a new transformation extension.</p></section><section class="print-page" heading-number="6.3" id="1.9.0rc1-release-status"><h1 aria-level="2" id="1.9.0rc1-release-status-190rc1-release-status">1.9.0rc1 release status<a class="headerlink" href="#1.9.0rc1-release-status-190rc1-release-status" title="Permanent link">¶</a></h1>
+or activate a new transformation extension.</p></section><section class="print-page" heading-number="6.5" id="1.9.0rc1-release-status"><h1 aria-level="2" id="1.9.0rc1-release-status-190rc1-release-status">1.9.0rc1 release status<a class="headerlink" href="#1.9.0rc1-release-status-190rc1-release-status" title="Permanent link">¶</a></h1>
 <p>English · <a href="#ru-1.9.0rc1-release-status">Русский</a></p>
 <p><strong>Published candidate; public artifacts verified.</strong>
 Stable <a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc3/1.8.2-release-status/">1.8.2 remains recommended</a>. The owner authorized
@@ -3401,7 +3522,7 @@ calibration caches; regenerate the exact-money example output. See
 competitor comparison and larger relational capacity remain open. The reviews
 are technical AI reviews, not human audit or dataset consent. No enterprise
 readiness, statistical anonymity, real-source acceptance, new transformation
-activation or local preservation approval is granted by this publication.</p></section><section class="print-page" heading-number="6.4" id="release-notes-1.9.0rc1"><h1 aria-level="2" id="release-notes-1.9.0rc1-190rc1-release-notes">1.9.0rc1 release notes<a class="headerlink" href="#release-notes-1.9.0rc1-190rc1-release-notes" title="Permanent link">¶</a></h1>
+activation or local preservation approval is granted by this publication.</p></section><section class="print-page" heading-number="6.6" id="release-notes-1.9.0rc1"><h1 aria-level="2" id="release-notes-1.9.0rc1-190rc1-release-notes">1.9.0rc1 release notes<a class="headerlink" href="#release-notes-1.9.0rc1-190rc1-release-notes" title="Permanent link">¶</a></h1>
 <p>English · <a href="#ru-release-notes-1.9.0rc1">Русский</a></p>
 <p><strong>Published candidate; public artifacts verified.</strong> Stable 1.8.2 remains
 recommended. These notes classify the candidate changes since stable <code>v1.8.2</code>.
@@ -3522,12 +3643,11 @@ transformation extension.</p></section></section><section class="print-page md-s
 <p><a href="#index">English</a> · Русский</p>
 <p>Agent Paranoid Android создаёт воспроизводимые синтетические тестовые данные по структуре CSV, безопасному профилю или проверенному <code>DatasetSpec</code>. Он нужен, когда важны схема, связи и бизнес-правила, а исходные строки нельзя передавать разработчикам.</p>
 <p>Рекомендуемая стабильная версия — <strong>1.8.2</strong>. См. <a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc3/1.8.2-release-status/">статус выпуска</a>.</p>
-<p>Кандидат <code>1.9.0rc3</code> готовится локально и не опубликован. Он исправляет проверку
-документации при подготовке неопубликованной стабильной версии. См.
-<a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc3/1.9.0rc3-release-status/">статус — English</a> и
-<a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc3/release-evidence-1.9.0rc3/">чеклист — English</a>. Приёмка точных исходников
-и артефактов ожидается; разрешения на публикацию нет. Рекомендация 1.8.2
-и отдельная оценка опубликованного RC2 сохранены.</p>
+<p>Кандидат <code>1.9.0rc3</code> опубликован; публичные пакеты и образы проверены.
+<a href="#ru-1.9.0rc3-release-status">Статус</a>, <a href="#ru-release-notes-1.9.0rc3">изменения</a>
+и <a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc3/ru/release-evidence-1.9.0rc3/">свидетельства</a> связывают исправление guard
+документации и точных pins с принятыми исходниками и фактическими проверками.
+Рекомендация 1.8.2 сохранена; поздняя документация проходит отдельную приёмку.</p>
 <p>Кандидат <code>1.9.0rc2</code> опубликован; публичные пакеты и образы проверены.
 <a href="#ru-1.9.0rc2-release-status">Статус</a>, <a href="#ru-release-notes-1.9.0rc2">изменения</a> и
 <a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc3/ru/release-evidence-1.9.0rc2/">свидетельства</a> фиксируют принятый состав #845/
@@ -3597,15 +3717,16 @@ transformation extension.</p></section></section><section class="print-page md-s
 собственных проверок.</p>
 <p><a href="#getting-started-installation">English</a> · Русский</p>
 <p>Рекомендуемая стабильная версия — <strong>1.8.2</strong>. Нужны Python 3.11+, место для результата и отдельная рабочая папка. CI поддерживает CPython 3.11–3.15.</p>
-<p>Кандидат <code>1.9.0rc3</code> готовится локально и не опубликован. См.
-<a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc3/1.9.0rc3-release-status/">статус — English</a> и
-<a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc3/release-evidence-1.9.0rc3/">чеклист — English</a>. Команд установки RC3
-до публикации нет. Основные pins остаются на 1.8.2, оценка кандидата ниже —
-на отдельно опубликованном RC2.</p>
+<p>Кандидат <code>1.9.0rc3</code> опубликован; публичные пакеты и образы проверены. См.
+<a href="#ru-1.9.0rc3-release-status">статус</a>, <a href="#ru-release-notes-1.9.0rc3">изменения</a>
+и <a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc3/ru/release-evidence-1.9.0rc3/">свидетельства</a>. Для отдельного окружения
+используйте <a href="#ru-getting-started-installation-candidate-evaluation">точные pins</a> ниже. Основные pins остаются
+на 1.8.2; документация проходит отдельную приёмку.</p>
 <p>Кандидат <code>1.9.0rc2</code> опубликован; публичные пакеты и образы проверены.
-См. <a href="#ru-1.9.0rc2-release-status">его статус</a> и
-<a href="#ru-getting-started-installation-candidate-evaluation">точные pins для отдельного окружения</a> ниже. Последующие
-редакции документации проходят отдельную приёмку. Кандидат <code>1.9.0rc1</code> опубликован;
+Его <a href="#ru-1.9.0rc2-release-status">статус</a> и
+<a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc3/ru/release-evidence-1.9.0rc2/">свидетельства</a> сохраняют собственные
+идентификаторы прежнего кандидата. Последующие редакции документации проходят
+отдельную приёмку. Кандидат <code>1.9.0rc1</code> опубликован;
 публичные артефакты проверены. См. <a href="#ru-1.9.0rc1-release-status">его статус</a>.
 Основные команды ниже продолжают использовать стабильную <code>1.8.2</code>.</p>
 <p>Перед установкой проверьте <a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc3/1.8.2-release-status/">статус выпуска</a>.
@@ -3637,14 +3758,14 @@ test-data-agent doctor
 <p>Проверьте extra локально через test-data-agent doctor --require-extra parquet, заменив имя. Это не проверка сети, credentials или подключения БД/provider. GigaChat и OpenAI adapters остаются experimental. См. <a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc3/ru/reference/support-policy/">поддержку</a> и <a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc3/reference/dependency-compatibility/#installation-footprint">footprint — English</a>.</p>
 <h2 aria-level="4" id="ru-getting-started-installation-candidate-evaluation">Проверка кандидата<a class="headerlink" href="#ru-getting-started-installation-candidate-evaluation" title="Permanent link">¶</a></h2>
 <p>Стабильная 1.8.2 — рекомендуемый публично проверенный выпуск. Для проверки
-<a href="#ru-1.9.0rc2-release-status">опубликованного кандидата</a> выберите
+<a href="#ru-1.9.0rc3-release-status">опубликованного кандидата</a> выберите
 один точный вариант установки в отдельном окружении:</p>
-<pre><code class="language-bash">python3 -m pip install "agent-paranoid-android==1.9.0rc2"
-python3 -m pip install "agent-paranoid-android[parquet]==1.9.0rc2"
-python3 -m pip install "agent-paranoid-android[mcp]==1.9.0rc2"
-python3 -m pip install "agent-paranoid-android[mcp,trino]==1.9.0rc2"
-python3 -m pip install "agent-paranoid-android[openai]==1.9.0rc2"
-python3 -m pip install "agent-paranoid-android[gigachat]==1.9.0rc2"
+<pre><code class="language-bash">python3 -m pip install "agent-paranoid-android==1.9.0rc3"
+python3 -m pip install "agent-paranoid-android[parquet]==1.9.0rc3"
+python3 -m pip install "agent-paranoid-android[mcp]==1.9.0rc3"
+python3 -m pip install "agent-paranoid-android[mcp,trino]==1.9.0rc3"
+python3 -m pip install "agent-paranoid-android[openai]==1.9.0rc3"
+python3 -m pip install "agent-paranoid-android[gigachat]==1.9.0rc3"
 </code></pre>
 <p>Это альтернативные варианты, а не последовательные шаги. Кандидат не разрешает
 доступ к исходным строкам и не заменяет проверку спецификации и одобрение набора.</p>
@@ -5332,7 +5453,114 @@ test-data-agent doctor --json
 </ul>
 <p>Это направления дальнейшей разработки, а не изменения уже опубликованного wheel 1.6.0. Текущие исправления main и версия выпущенного пакета должны различаться.</p>
 <p>Более широкая transformation/session acceptance campaign, включая требуемое настоящее local-terminal preservation acceptance, остаётся открытой. При этом конечный набор вымышленных stable-проверок завершён с <a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc3/release-evidence-1.6.0/">записанными пределами</a>; эти два scope нельзя смешивать. Автотесты не доказывают пригодность приватного набора. Provider adapters остаются experimental, resource/artifact durability имеют отдельные ограничения.</p>
-<p><a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc3/ru/quality-report/">Отчёт перевода</a> перечисляет непроверенные здесь сценарии. Исторические исправления и risk dispositions сохранены в <a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc3/security-history/">Security History — English</a>.</p></section></section><section class="print-page md-section" heading-number="7.6" id="section-7-6"><h1 aria-level="2">Документация<a class="headerlink" href="#section-7-6" title="Permanent link"></a></h1><section class="print-page" heading-number="7.6.1" id="ru-1.9.0rc2-release-status"><h1 aria-level="3" id="ru-1.9.0rc2-release-status-190rc2">Статус выпуска 1.9.0rc2<a class="headerlink" href="#ru-1.9.0rc2-release-status-190rc2" title="Permanent link">¶</a></h1>
+<p><a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc3/ru/quality-report/">Отчёт перевода</a> перечисляет непроверенные здесь сценарии. Исторические исправления и risk dispositions сохранены в <a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc3/security-history/">Security History — English</a>.</p></section></section><section class="print-page md-section" heading-number="7.6" id="section-7-6"><h1 aria-level="2">Документация<a class="headerlink" href="#section-7-6" title="Permanent link"></a></h1><section class="print-page" heading-number="7.6.1" id="ru-1.9.0rc3-release-status"><h1 aria-level="3" id="ru-1.9.0rc3-release-status-190rc3">Статус выпуска 1.9.0rc3<a class="headerlink" href="#ru-1.9.0rc3-release-status-190rc3" title="Permanent link">¶</a></h1>
+<p><a href="#1.9.0rc3-release-status">English</a> · Русский</p>
+<p><strong>Кандидат опубликован; публичные артефакты проверены.</strong> Рекомендуемая
+стабильная версия — <a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc3/1.8.2-release-status/">1.8.2</a>. Владелец отдельно
+разрешил подписанную приёмку и публикацию кандидата 2027-01-01.
+Тег <code>v1.9.0rc3</code> указывает на исходники пакета
+<code>2059d8a58045b148a0f4d2fc82295ffc83e44974</code>, дерево
+<code>77f441cb85dc45f6951f58443f0cb7c580b1d63a</code>. См.
+<a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc3/ru/release-evidence-1.9.0rc3/">свидетельства</a> и
+<a href="#ru-release-notes-1.9.0rc3">изменения</a>.</p>
+<h2 aria-level="4" id="ru-1.9.0rc3-release-status-_1">Фиксированный состав<a class="headerlink" href="#ru-1.9.0rc3-release-status-_1" title="Permanent link">¶</a></h2>
+<p><a href="https://github.com/wa-pis/agent-paranoid-android/pull/868">#868</a> исправил
+<code>BLOCKED_STABLE-DOC-GUARD-1</code>: проверка подготовки числовой стабильной версии
+ошибочно требовала RC-суффикс, хотя публичная рекомендация верно оставалась
+на 1.8.2. <a href="https://github.com/wa-pis/agent-paranoid-android/pull/869">#869</a>
+закрыл независимо найденный пробел проверки эквивалентных точных pins:
+нормализованные имена пакета, extras и составные specifiers. Все 60 новых
+регрессий выполнены в успешных локальной и Ubuntu-проверках.</p>
+<p>Неопубликованная стабильная подготовка требует согласованных явных маркеров
+README, статуса и свидетельств. Изменение release validation потребовало
+нового кандидата; оно не перенесено незаметно в version-only stable promotion.
+Runtime остаётся RC2 кроме версии. Зависимости, extras, lockfile resolution,
+workflow, схемы, tracked fixtures и активация transformation не меняются.
+Минимум — Python 3.11; maturity остаётся Beta. Применяется
+<a href="#release-notes-1.9.0rc1-migration-from-182">миграция RC1 — English</a>,
+нового runtime-шага миграции нет.</p>
+<h2 aria-level="4" id="ru-1.9.0rc3-release-status-_2">Выполненные проверки<a class="headerlink" href="#ru-1.9.0rc3-release-status-_2" title="Permanent link">¶</a></h2>
+<ul>
+<li>Независимое техническое AI-ревью полных точных исходников, политики,
+  артефактов и сохранённой квалификации завершено без открытых P1/P2.</li>
+<li>Пять main workflow прошли на точном SHA; CI выполнил suites и wheel checks
+  для Python 3.11–3.15.</li>
+<li>Принятый локальный full gate: 8 353 теста, 34 пропуска, покрытие 93,14%.
+  Первая попытка сохранила один сбой cleanup вымышленного worker; причина
+  не установлена. После диагностики разрешена ровно одна неизменённая
+  полная повторная попытка, которая прошла.</li>
+<li>Ubuntu preflight: 8 306 тестов, 35 условных пропусков, 93,15% покрытия.
+  Docs-group проверен отдельным Documentation workflow.</li>
+<li>22 профиля установленного пакета прошли за одну попытку: 220 успешных
+  команд, Python 3.11–3.14 на macOS/ARM64, wheel/extras, два sdist-профиля,
+  семь реальных MCP-профилей и два обновления официальной 1.8.2.</li>
+<li>Подписанный schema-1 manifest связывает точные исходники, 18 решений по
+  замечаниям, scoped approval, четыре main gate и два Ubuntu-хеша.</li>
+</ul>
+<p><a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/53179763981">Release 53179763981</a>,
+<a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/53181071151">PyPI 53181071151</a>
+и <a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/53179764052">Containers 53179764052</a>
+завершились успешно. <a href="https://github.com/wa-pis/agent-paranoid-android/releases/tag/v1.9.0rc3">GitHub Release</a>
+и <a href="https://pypi.org/project/agent-paranoid-android/1.9.0rc3/">PyPI</a> доступны публично.
+<a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/53182286691">Artifacts verifier 53182286691</a>
+прошёл все 13 jobs. Шаг документации пропущен из-за scope=artifacts.
+Публичные контейнеры выполнялись на AMD64; отдельные допубликационные
+проверки target/platform дают свидетельства выполнения на ARM64.</p>
+<h2 aria-level="4" id="ru-1.9.0rc3-release-status-_3">Документация и ограничения<a class="headerlink" href="#ru-1.9.0rc3-release-status-_3" title="Permanent link">¶</a></h2>
+<p>Исходники пакета остаются <code>2059d8a58045b148a0f4d2fc82295ffc83e44974</code>.
+Текст имеет отдельную редакцию; <code>documentation.json</code> различает
+<code>documentation_revision</code> и <code>package_commit</code>.
+<a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc3/">Версионное руководство</a>
+и alias <code>next</code> отмечены release candidate / not stable. Корень сайта, stable
+alias, stable-only каталог и обычные installation pins остаются на 1.8.2;
+старые RC-каталоги сохранены. README из тега и описание PyPI сохраняют
+исторический этап подготовки. Публикация этой редакции требует отдельных
+build/deploy/verify/retain, сверки с сохранённой сборкой и full verifier;
+artifacts scope не подтверждает документацию.</p>
+<p>Stable 1.9.0 не разрешён. Человеческий аудит, ETL-пилот с участником,
+аутентифицированное происхождение Trino, сравнение с конкурентами,
+общие цели рефакторинга и большая реляционная ёмкость остаются открытыми.
+AI-ревью не заменяет человеческий аудит или согласие на данные. Публикация
+не разрешает реальные данные, preserve-одобрение или новую активацию.</p></section><section class="print-page" heading-number="7.6.2" id="ru-release-notes-1.9.0rc3"><h1 aria-level="3" id="ru-release-notes-1.9.0rc3-190rc3">Изменения 1.9.0rc3<a class="headerlink" href="#ru-release-notes-1.9.0rc3-190rc3" title="Permanent link">¶</a></h1>
+<p><a href="#release-notes-1.9.0rc3">English</a> · Русский</p>
+<p><strong>Кандидат опубликован; публичные артефакты проверены.</strong> Стабильная 1.8.2
+остаётся рекомендуемой. Тег <code>v1.9.0rc3</code> связывает исходники
+<code>2059d8a58045b148a0f4d2fc82295ffc83e44974</code>. См.
+<a href="#ru-1.9.0rc3-release-status">статус</a> и
+<a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc3/ru/release-evidence-1.9.0rc3/">свидетельства</a>.</p>
+<h2 aria-level="4" id="ru-release-notes-1.9.0rc3-rc3">Зачем нужен RC3<a class="headerlink" href="#ru-release-notes-1.9.0rc3-rc3" title="Permanent link">¶</a></h2>
+<p><a href="https://github.com/wa-pis/agent-paranoid-android/pull/868">#868</a> исправил
+release guard <code>BLOCKED_STABLE-DOC-GUARD-1</code>: числовая stable preparation
+проваливалась, когда публичная рекомендация корректно оставалась на 1.8.2.
+Явные согласованные маркеры неопубликованной подготовки теперь проверяются
+без продвижения публичных pins. <a href="https://github.com/wa-pis/agent-paranoid-android/pull/869">#869</a>
+закрыл независимо найденный пробел эквивалентных точных pins, включая
+нормализованные имена пакета, extras и составные specifiers. 60 новых
+регрессий сохраняют прежние candidate/current-stable/wheel проверки.</p>
+<p>Изменение release validation потребовало нового кандидата и свежей приёмки.
+Runtime остаётся RC2 кроме версии. Зависимости, extras, locks, workflow,
+схемы, tracked fixtures и активация transformation сохранены.</p>
+<h2 aria-level="4" id="ru-release-notes-1.9.0rc3-_1">Совместимость и проверка<a class="headerlink" href="#ru-release-notes-1.9.0rc3-_1" title="Permanent link">¶</a></h2>
+<p><a href="#ru-release-notes-1.9.0rc1">Изменения RC1</a> сохраняют пользовательский состав
+после 1.8.2; <a href="#ru-release-notes-1.9.0rc2">RC2</a> описывает рефакторинг и тесты.
+Применяется <a href="#release-notes-1.9.0rc1-migration-from-182">миграция RC1 — English</a>.
+Нового runtime-шага нет. Минимум — Python 3.11.</p>
+<p>Точные исходники, пять main workflow, документация/OpenSpec, full gates,
+Ubuntu-дистрибутивы и 22 установленных профиля прошли техническую приёмку.
+Свидетельства сохраняют первоначальный сбой cleanup вымышленного worker
+с неустановленной причиной и одну разрешённую неизменённую полную повторную
+попытку. GitHub/PyPI bytes совпали с подписанной приёмкой, три образа прошли
+<a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/53182286691">публичную проверку</a>.
+Последующие редакции документации проверяются отдельно.</p>
+<p>Для оценки опубликованного кандидата используйте отдельное окружение:</p>
+<pre><code class="language-bash">python3 -m pip install "agent-paranoid-android==1.9.0rc3"
+test-data-agent doctor
+</code></pre>
+<p>Обычная установка остаётся на 1.8.2. Stable 1.9.0 не разрешён. Человеческий
+аудит, ETL-пилот с участником, Trino provenance, сравнение, общие цели
+рефакторинга и большая ёмкость остаются открытыми. Синтетическая генерация
+остаётся source-free; доступ к БД — ограниченным и read-only. Публикация
+не одобряет набор данных, preserve или новую активацию transformation.</p></section><section class="print-page" heading-number="7.6.3" id="ru-1.9.0rc2-release-status"><h1 aria-level="3" id="ru-1.9.0rc2-release-status-190rc2">Статус выпуска 1.9.0rc2<a class="headerlink" href="#ru-1.9.0rc2-release-status-190rc2" title="Permanent link">¶</a></h1>
 <p><a href="#1.9.0rc2-release-status">English</a> · Русский</p>
 <p><strong>Кандидат опубликован; публичные артефакты проверены.</strong> Рекомендуемая
 стабильная версия — <a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc3/1.8.2-release-status/">1.8.2</a>. Владелец разрешил
@@ -5396,7 +5624,7 @@ runtime-шагов миграции нет. Свидетельства RC1 и с
 происхождение Trino, сравнение с конкурентами и большая реляционная ёмкость
 остаются открытыми. AI-ревью не заменяет человеческий аудит или согласие на
 данные. Публикация не разрешает доступ к реальным данным, preserve-одобрение
-или активацию нового transformation-расширения.</p></section><section class="print-page" heading-number="7.6.2" id="ru-release-notes-1.9.0rc2"><h1 aria-level="3" id="ru-release-notes-1.9.0rc2-190rc2">Изменения 1.9.0rc2<a class="headerlink" href="#ru-release-notes-1.9.0rc2-190rc2" title="Permanent link">¶</a></h1>
+или активацию нового transformation-расширения.</p></section><section class="print-page" heading-number="7.6.4" id="ru-release-notes-1.9.0rc2"><h1 aria-level="3" id="ru-release-notes-1.9.0rc2-190rc2">Изменения 1.9.0rc2<a class="headerlink" href="#ru-release-notes-1.9.0rc2-190rc2" title="Permanent link">¶</a></h1>
 <p><a href="#release-notes-1.9.0rc2">English</a> · Русский</p>
 <p><strong>Кандидат опубликован; публичные артефакты проверены.</strong> Дата публикации —
 2026-12-31, подписанный тег <code>v1.9.0rc2</code>, исходники
@@ -5448,7 +5676,7 @@ RC2 <code>b80c9a6</code>, не включавшего #845, сохраняют �
 происхождение Trino, сравнение с конкурентами и большая реляционная ёмкость
 остаются открытыми. Публикация не одобряет набор данных или новое
 transformation-расширение; source-free generation и прежние правила локального
-одобрения сохранены.</p></section><section class="print-page" heading-number="7.6.3" id="ru-1.9.0rc1-release-status"><h1 aria-level="3" id="ru-1.9.0rc1-release-status-190rc1">Статус выпуска 1.9.0rc1<a class="headerlink" href="#ru-1.9.0rc1-release-status-190rc1" title="Permanent link">¶</a></h1>
+одобрения сохранены.</p></section><section class="print-page" heading-number="7.6.5" id="ru-1.9.0rc1-release-status"><h1 aria-level="3" id="ru-1.9.0rc1-release-status-190rc1">Статус выпуска 1.9.0rc1<a class="headerlink" href="#ru-1.9.0rc1-release-status-190rc1" title="Permanent link">¶</a></h1>
 <p><a href="#1.9.0rc1-release-status">English</a> · Русский</p>
 <p><strong>Кандидат опубликован; публичные артефакты проверены.</strong>
 Рекомендуемой остаётся стабильная <a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc3/1.8.2-release-status/">1.8.2</a>.
@@ -5498,7 +5726,7 @@ revision 2 читает старые отчёты, но инвалидирует
 сравнение конкурентов и большая реляционная ёмкость остаются открытыми.
 AI-ревью не является человеческим аудитом или согласием на датасет. Выпуск
 не подтверждает enterprise readiness, статистическую анонимность, приёмку
-реальных источников, новую transformation activation или preserve approval.</p></section><section class="print-page" heading-number="7.6.4" id="ru-release-notes-1.9.0rc1"><h1 aria-level="3" id="ru-release-notes-1.9.0rc1-190rc1">Изменения 1.9.0rc1<a class="headerlink" href="#ru-release-notes-1.9.0rc1-190rc1" title="Permanent link">¶</a></h1>
+реальных источников, новую transformation activation или preserve approval.</p></section><section class="print-page" heading-number="7.6.6" id="ru-release-notes-1.9.0rc1"><h1 aria-level="3" id="ru-release-notes-1.9.0rc1-190rc1">Изменения 1.9.0rc1<a class="headerlink" href="#ru-release-notes-1.9.0rc1-190rc1" title="Permanent link">¶</a></h1>
 <p><a href="#release-notes-1.9.0rc1">English</a> · Русский</p>
 <p><strong>Кандидат опубликован; публичные артефакты проверены.</strong>
 Рекомендуемой остаётся стабильная 1.8.2. Здесь классифицированы изменения
@@ -5768,38 +5996,54 @@ read-only, allowlisted и ограниченным; сводки provider/transp
 .print-site-enumerate-headings [id="known-issues"] h4 { counter-reset: counter-5-2-h5; counter-increment: counter-5-2-h4 }
 .print-site-enumerate-headings [id="known-issues"] h5:before { content: '5.2.' counter(counter-5-2-h2) '.' counter(counter-5-2-h3) '.' counter(counter-5-2-h4) '.' counter(counter-5-2-h5) ' ' }
 .print-site-enumerate-headings [id="known-issues"] h5 { counter-increment: counter-5-2-h5 }
-.print-site-enumerate-headings [id="1.9.0rc2-release-status"] h2:before { content: '6.1.' counter(counter-6-1-h2) ' ' }
-.print-site-enumerate-headings [id="1.9.0rc2-release-status"] h2 { counter-reset: counter-6-1-h3 counter-6-1-h4 counter-6-1-h5; counter-increment: counter-6-1-h2 }
-.print-site-enumerate-headings [id="1.9.0rc2-release-status"] h3:before { content: '6.1.' counter(counter-6-1-h2) '.' counter(counter-6-1-h3) ' ' }
-.print-site-enumerate-headings [id="1.9.0rc2-release-status"] h3 { counter-reset: counter-6-1-h4 counter-6-1-h5; counter-increment: counter-6-1-h3 }
-.print-site-enumerate-headings [id="1.9.0rc2-release-status"] h4:before { content: '6.1.' counter(counter-6-1-h2) '.' counter(counter-6-1-h3) '.' counter(counter-6-1-h4) ' ' }
-.print-site-enumerate-headings [id="1.9.0rc2-release-status"] h4 { counter-reset: counter-6-1-h5; counter-increment: counter-6-1-h4 }
-.print-site-enumerate-headings [id="1.9.0rc2-release-status"] h5:before { content: '6.1.' counter(counter-6-1-h2) '.' counter(counter-6-1-h3) '.' counter(counter-6-1-h4) '.' counter(counter-6-1-h5) ' ' }
-.print-site-enumerate-headings [id="1.9.0rc2-release-status"] h5 { counter-increment: counter-6-1-h5 }
-.print-site-enumerate-headings [id="release-notes-1.9.0rc2"] h2:before { content: '6.2.' counter(counter-6-2-h2) ' ' }
-.print-site-enumerate-headings [id="release-notes-1.9.0rc2"] h2 { counter-reset: counter-6-2-h3 counter-6-2-h4 counter-6-2-h5; counter-increment: counter-6-2-h2 }
-.print-site-enumerate-headings [id="release-notes-1.9.0rc2"] h3:before { content: '6.2.' counter(counter-6-2-h2) '.' counter(counter-6-2-h3) ' ' }
-.print-site-enumerate-headings [id="release-notes-1.9.0rc2"] h3 { counter-reset: counter-6-2-h4 counter-6-2-h5; counter-increment: counter-6-2-h3 }
-.print-site-enumerate-headings [id="release-notes-1.9.0rc2"] h4:before { content: '6.2.' counter(counter-6-2-h2) '.' counter(counter-6-2-h3) '.' counter(counter-6-2-h4) ' ' }
-.print-site-enumerate-headings [id="release-notes-1.9.0rc2"] h4 { counter-reset: counter-6-2-h5; counter-increment: counter-6-2-h4 }
-.print-site-enumerate-headings [id="release-notes-1.9.0rc2"] h5:before { content: '6.2.' counter(counter-6-2-h2) '.' counter(counter-6-2-h3) '.' counter(counter-6-2-h4) '.' counter(counter-6-2-h5) ' ' }
-.print-site-enumerate-headings [id="release-notes-1.9.0rc2"] h5 { counter-increment: counter-6-2-h5 }
-.print-site-enumerate-headings [id="1.9.0rc1-release-status"] h2:before { content: '6.3.' counter(counter-6-3-h2) ' ' }
-.print-site-enumerate-headings [id="1.9.0rc1-release-status"] h2 { counter-reset: counter-6-3-h3 counter-6-3-h4 counter-6-3-h5; counter-increment: counter-6-3-h2 }
-.print-site-enumerate-headings [id="1.9.0rc1-release-status"] h3:before { content: '6.3.' counter(counter-6-3-h2) '.' counter(counter-6-3-h3) ' ' }
-.print-site-enumerate-headings [id="1.9.0rc1-release-status"] h3 { counter-reset: counter-6-3-h4 counter-6-3-h5; counter-increment: counter-6-3-h3 }
-.print-site-enumerate-headings [id="1.9.0rc1-release-status"] h4:before { content: '6.3.' counter(counter-6-3-h2) '.' counter(counter-6-3-h3) '.' counter(counter-6-3-h4) ' ' }
-.print-site-enumerate-headings [id="1.9.0rc1-release-status"] h4 { counter-reset: counter-6-3-h5; counter-increment: counter-6-3-h4 }
-.print-site-enumerate-headings [id="1.9.0rc1-release-status"] h5:before { content: '6.3.' counter(counter-6-3-h2) '.' counter(counter-6-3-h3) '.' counter(counter-6-3-h4) '.' counter(counter-6-3-h5) ' ' }
-.print-site-enumerate-headings [id="1.9.0rc1-release-status"] h5 { counter-increment: counter-6-3-h5 }
-.print-site-enumerate-headings [id="release-notes-1.9.0rc1"] h2:before { content: '6.4.' counter(counter-6-4-h2) ' ' }
-.print-site-enumerate-headings [id="release-notes-1.9.0rc1"] h2 { counter-reset: counter-6-4-h3 counter-6-4-h4 counter-6-4-h5; counter-increment: counter-6-4-h2 }
-.print-site-enumerate-headings [id="release-notes-1.9.0rc1"] h3:before { content: '6.4.' counter(counter-6-4-h2) '.' counter(counter-6-4-h3) ' ' }
-.print-site-enumerate-headings [id="release-notes-1.9.0rc1"] h3 { counter-reset: counter-6-4-h4 counter-6-4-h5; counter-increment: counter-6-4-h3 }
-.print-site-enumerate-headings [id="release-notes-1.9.0rc1"] h4:before { content: '6.4.' counter(counter-6-4-h2) '.' counter(counter-6-4-h3) '.' counter(counter-6-4-h4) ' ' }
-.print-site-enumerate-headings [id="release-notes-1.9.0rc1"] h4 { counter-reset: counter-6-4-h5; counter-increment: counter-6-4-h4 }
-.print-site-enumerate-headings [id="release-notes-1.9.0rc1"] h5:before { content: '6.4.' counter(counter-6-4-h2) '.' counter(counter-6-4-h3) '.' counter(counter-6-4-h4) '.' counter(counter-6-4-h5) ' ' }
-.print-site-enumerate-headings [id="release-notes-1.9.0rc1"] h5 { counter-increment: counter-6-4-h5 }
+.print-site-enumerate-headings [id="1.9.0rc3-release-status"] h2:before { content: '6.1.' counter(counter-6-1-h2) ' ' }
+.print-site-enumerate-headings [id="1.9.0rc3-release-status"] h2 { counter-reset: counter-6-1-h3 counter-6-1-h4 counter-6-1-h5; counter-increment: counter-6-1-h2 }
+.print-site-enumerate-headings [id="1.9.0rc3-release-status"] h3:before { content: '6.1.' counter(counter-6-1-h2) '.' counter(counter-6-1-h3) ' ' }
+.print-site-enumerate-headings [id="1.9.0rc3-release-status"] h3 { counter-reset: counter-6-1-h4 counter-6-1-h5; counter-increment: counter-6-1-h3 }
+.print-site-enumerate-headings [id="1.9.0rc3-release-status"] h4:before { content: '6.1.' counter(counter-6-1-h2) '.' counter(counter-6-1-h3) '.' counter(counter-6-1-h4) ' ' }
+.print-site-enumerate-headings [id="1.9.0rc3-release-status"] h4 { counter-reset: counter-6-1-h5; counter-increment: counter-6-1-h4 }
+.print-site-enumerate-headings [id="1.9.0rc3-release-status"] h5:before { content: '6.1.' counter(counter-6-1-h2) '.' counter(counter-6-1-h3) '.' counter(counter-6-1-h4) '.' counter(counter-6-1-h5) ' ' }
+.print-site-enumerate-headings [id="1.9.0rc3-release-status"] h5 { counter-increment: counter-6-1-h5 }
+.print-site-enumerate-headings [id="release-notes-1.9.0rc3"] h2:before { content: '6.2.' counter(counter-6-2-h2) ' ' }
+.print-site-enumerate-headings [id="release-notes-1.9.0rc3"] h2 { counter-reset: counter-6-2-h3 counter-6-2-h4 counter-6-2-h5; counter-increment: counter-6-2-h2 }
+.print-site-enumerate-headings [id="release-notes-1.9.0rc3"] h3:before { content: '6.2.' counter(counter-6-2-h2) '.' counter(counter-6-2-h3) ' ' }
+.print-site-enumerate-headings [id="release-notes-1.9.0rc3"] h3 { counter-reset: counter-6-2-h4 counter-6-2-h5; counter-increment: counter-6-2-h3 }
+.print-site-enumerate-headings [id="release-notes-1.9.0rc3"] h4:before { content: '6.2.' counter(counter-6-2-h2) '.' counter(counter-6-2-h3) '.' counter(counter-6-2-h4) ' ' }
+.print-site-enumerate-headings [id="release-notes-1.9.0rc3"] h4 { counter-reset: counter-6-2-h5; counter-increment: counter-6-2-h4 }
+.print-site-enumerate-headings [id="release-notes-1.9.0rc3"] h5:before { content: '6.2.' counter(counter-6-2-h2) '.' counter(counter-6-2-h3) '.' counter(counter-6-2-h4) '.' counter(counter-6-2-h5) ' ' }
+.print-site-enumerate-headings [id="release-notes-1.9.0rc3"] h5 { counter-increment: counter-6-2-h5 }
+.print-site-enumerate-headings [id="1.9.0rc2-release-status"] h2:before { content: '6.3.' counter(counter-6-3-h2) ' ' }
+.print-site-enumerate-headings [id="1.9.0rc2-release-status"] h2 { counter-reset: counter-6-3-h3 counter-6-3-h4 counter-6-3-h5; counter-increment: counter-6-3-h2 }
+.print-site-enumerate-headings [id="1.9.0rc2-release-status"] h3:before { content: '6.3.' counter(counter-6-3-h2) '.' counter(counter-6-3-h3) ' ' }
+.print-site-enumerate-headings [id="1.9.0rc2-release-status"] h3 { counter-reset: counter-6-3-h4 counter-6-3-h5; counter-increment: counter-6-3-h3 }
+.print-site-enumerate-headings [id="1.9.0rc2-release-status"] h4:before { content: '6.3.' counter(counter-6-3-h2) '.' counter(counter-6-3-h3) '.' counter(counter-6-3-h4) ' ' }
+.print-site-enumerate-headings [id="1.9.0rc2-release-status"] h4 { counter-reset: counter-6-3-h5; counter-increment: counter-6-3-h4 }
+.print-site-enumerate-headings [id="1.9.0rc2-release-status"] h5:before { content: '6.3.' counter(counter-6-3-h2) '.' counter(counter-6-3-h3) '.' counter(counter-6-3-h4) '.' counter(counter-6-3-h5) ' ' }
+.print-site-enumerate-headings [id="1.9.0rc2-release-status"] h5 { counter-increment: counter-6-3-h5 }
+.print-site-enumerate-headings [id="release-notes-1.9.0rc2"] h2:before { content: '6.4.' counter(counter-6-4-h2) ' ' }
+.print-site-enumerate-headings [id="release-notes-1.9.0rc2"] h2 { counter-reset: counter-6-4-h3 counter-6-4-h4 counter-6-4-h5; counter-increment: counter-6-4-h2 }
+.print-site-enumerate-headings [id="release-notes-1.9.0rc2"] h3:before { content: '6.4.' counter(counter-6-4-h2) '.' counter(counter-6-4-h3) ' ' }
+.print-site-enumerate-headings [id="release-notes-1.9.0rc2"] h3 { counter-reset: counter-6-4-h4 counter-6-4-h5; counter-increment: counter-6-4-h3 }
+.print-site-enumerate-headings [id="release-notes-1.9.0rc2"] h4:before { content: '6.4.' counter(counter-6-4-h2) '.' counter(counter-6-4-h3) '.' counter(counter-6-4-h4) ' ' }
+.print-site-enumerate-headings [id="release-notes-1.9.0rc2"] h4 { counter-reset: counter-6-4-h5; counter-increment: counter-6-4-h4 }
+.print-site-enumerate-headings [id="release-notes-1.9.0rc2"] h5:before { content: '6.4.' counter(counter-6-4-h2) '.' counter(counter-6-4-h3) '.' counter(counter-6-4-h4) '.' counter(counter-6-4-h5) ' ' }
+.print-site-enumerate-headings [id="release-notes-1.9.0rc2"] h5 { counter-increment: counter-6-4-h5 }
+.print-site-enumerate-headings [id="1.9.0rc1-release-status"] h2:before { content: '6.5.' counter(counter-6-5-h2) ' ' }
+.print-site-enumerate-headings [id="1.9.0rc1-release-status"] h2 { counter-reset: counter-6-5-h3 counter-6-5-h4 counter-6-5-h5; counter-increment: counter-6-5-h2 }
+.print-site-enumerate-headings [id="1.9.0rc1-release-status"] h3:before { content: '6.5.' counter(counter-6-5-h2) '.' counter(counter-6-5-h3) ' ' }
+.print-site-enumerate-headings [id="1.9.0rc1-release-status"] h3 { counter-reset: counter-6-5-h4 counter-6-5-h5; counter-increment: counter-6-5-h3 }
+.print-site-enumerate-headings [id="1.9.0rc1-release-status"] h4:before { content: '6.5.' counter(counter-6-5-h2) '.' counter(counter-6-5-h3) '.' counter(counter-6-5-h4) ' ' }
+.print-site-enumerate-headings [id="1.9.0rc1-release-status"] h4 { counter-reset: counter-6-5-h5; counter-increment: counter-6-5-h4 }
+.print-site-enumerate-headings [id="1.9.0rc1-release-status"] h5:before { content: '6.5.' counter(counter-6-5-h2) '.' counter(counter-6-5-h3) '.' counter(counter-6-5-h4) '.' counter(counter-6-5-h5) ' ' }
+.print-site-enumerate-headings [id="1.9.0rc1-release-status"] h5 { counter-increment: counter-6-5-h5 }
+.print-site-enumerate-headings [id="release-notes-1.9.0rc1"] h2:before { content: '6.6.' counter(counter-6-6-h2) ' ' }
+.print-site-enumerate-headings [id="release-notes-1.9.0rc1"] h2 { counter-reset: counter-6-6-h3 counter-6-6-h4 counter-6-6-h5; counter-increment: counter-6-6-h2 }
+.print-site-enumerate-headings [id="release-notes-1.9.0rc1"] h3:before { content: '6.6.' counter(counter-6-6-h2) '.' counter(counter-6-6-h3) ' ' }
+.print-site-enumerate-headings [id="release-notes-1.9.0rc1"] h3 { counter-reset: counter-6-6-h4 counter-6-6-h5; counter-increment: counter-6-6-h3 }
+.print-site-enumerate-headings [id="release-notes-1.9.0rc1"] h4:before { content: '6.6.' counter(counter-6-6-h2) '.' counter(counter-6-6-h3) '.' counter(counter-6-6-h4) ' ' }
+.print-site-enumerate-headings [id="release-notes-1.9.0rc1"] h4 { counter-reset: counter-6-6-h5; counter-increment: counter-6-6-h4 }
+.print-site-enumerate-headings [id="release-notes-1.9.0rc1"] h5:before { content: '6.6.' counter(counter-6-6-h2) '.' counter(counter-6-6-h3) '.' counter(counter-6-6-h4) '.' counter(counter-6-6-h5) ' ' }
+.print-site-enumerate-headings [id="release-notes-1.9.0rc1"] h5 { counter-increment: counter-6-6-h5 }
 .print-site-enumerate-headings [id="ru"] h2:before { content: '7.1.1.' counter(counter-7-1-1-h2) ' ' }
 .print-site-enumerate-headings [id="ru"] h2 { counter-reset: counter-7-1-1-h3 counter-7-1-1-h4; counter-increment: counter-7-1-1-h2 }
 .print-site-enumerate-headings [id="ru"] h3:before { content: '7.1.1.' counter(counter-7-1-1-h2) '.' counter(counter-7-1-1-h3) ' ' }
@@ -5908,30 +6152,42 @@ read-only, allowlisted и ограниченным; сводки provider/transp
 .print-site-enumerate-headings [id="ru-known-issues"] h3 { counter-reset: counter-7-5-2-h4; counter-increment: counter-7-5-2-h3 }
 .print-site-enumerate-headings [id="ru-known-issues"] h4:before { content: '7.5.2.' counter(counter-7-5-2-h2) '.' counter(counter-7-5-2-h3) '.' counter(counter-7-5-2-h4) ' ' }
 .print-site-enumerate-headings [id="ru-known-issues"] h4 { counter-increment: counter-7-5-2-h4 }
-.print-site-enumerate-headings [id="ru-1.9.0rc2-release-status"] h2:before { content: '7.6.1.' counter(counter-7-6-1-h2) ' ' }
-.print-site-enumerate-headings [id="ru-1.9.0rc2-release-status"] h2 { counter-reset: counter-7-6-1-h3 counter-7-6-1-h4; counter-increment: counter-7-6-1-h2 }
-.print-site-enumerate-headings [id="ru-1.9.0rc2-release-status"] h3:before { content: '7.6.1.' counter(counter-7-6-1-h2) '.' counter(counter-7-6-1-h3) ' ' }
-.print-site-enumerate-headings [id="ru-1.9.0rc2-release-status"] h3 { counter-reset: counter-7-6-1-h4; counter-increment: counter-7-6-1-h3 }
-.print-site-enumerate-headings [id="ru-1.9.0rc2-release-status"] h4:before { content: '7.6.1.' counter(counter-7-6-1-h2) '.' counter(counter-7-6-1-h3) '.' counter(counter-7-6-1-h4) ' ' }
-.print-site-enumerate-headings [id="ru-1.9.0rc2-release-status"] h4 { counter-increment: counter-7-6-1-h4 }
-.print-site-enumerate-headings [id="ru-release-notes-1.9.0rc2"] h2:before { content: '7.6.2.' counter(counter-7-6-2-h2) ' ' }
-.print-site-enumerate-headings [id="ru-release-notes-1.9.0rc2"] h2 { counter-reset: counter-7-6-2-h3 counter-7-6-2-h4; counter-increment: counter-7-6-2-h2 }
-.print-site-enumerate-headings [id="ru-release-notes-1.9.0rc2"] h3:before { content: '7.6.2.' counter(counter-7-6-2-h2) '.' counter(counter-7-6-2-h3) ' ' }
-.print-site-enumerate-headings [id="ru-release-notes-1.9.0rc2"] h3 { counter-reset: counter-7-6-2-h4; counter-increment: counter-7-6-2-h3 }
-.print-site-enumerate-headings [id="ru-release-notes-1.9.0rc2"] h4:before { content: '7.6.2.' counter(counter-7-6-2-h2) '.' counter(counter-7-6-2-h3) '.' counter(counter-7-6-2-h4) ' ' }
-.print-site-enumerate-headings [id="ru-release-notes-1.9.0rc2"] h4 { counter-increment: counter-7-6-2-h4 }
-.print-site-enumerate-headings [id="ru-1.9.0rc1-release-status"] h2:before { content: '7.6.3.' counter(counter-7-6-3-h2) ' ' }
-.print-site-enumerate-headings [id="ru-1.9.0rc1-release-status"] h2 { counter-reset: counter-7-6-3-h3 counter-7-6-3-h4; counter-increment: counter-7-6-3-h2 }
-.print-site-enumerate-headings [id="ru-1.9.0rc1-release-status"] h3:before { content: '7.6.3.' counter(counter-7-6-3-h2) '.' counter(counter-7-6-3-h3) ' ' }
-.print-site-enumerate-headings [id="ru-1.9.0rc1-release-status"] h3 { counter-reset: counter-7-6-3-h4; counter-increment: counter-7-6-3-h3 }
-.print-site-enumerate-headings [id="ru-1.9.0rc1-release-status"] h4:before { content: '7.6.3.' counter(counter-7-6-3-h2) '.' counter(counter-7-6-3-h3) '.' counter(counter-7-6-3-h4) ' ' }
-.print-site-enumerate-headings [id="ru-1.9.0rc1-release-status"] h4 { counter-increment: counter-7-6-3-h4 }
-.print-site-enumerate-headings [id="ru-release-notes-1.9.0rc1"] h2:before { content: '7.6.4.' counter(counter-7-6-4-h2) ' ' }
-.print-site-enumerate-headings [id="ru-release-notes-1.9.0rc1"] h2 { counter-reset: counter-7-6-4-h3 counter-7-6-4-h4; counter-increment: counter-7-6-4-h2 }
-.print-site-enumerate-headings [id="ru-release-notes-1.9.0rc1"] h3:before { content: '7.6.4.' counter(counter-7-6-4-h2) '.' counter(counter-7-6-4-h3) ' ' }
-.print-site-enumerate-headings [id="ru-release-notes-1.9.0rc1"] h3 { counter-reset: counter-7-6-4-h4; counter-increment: counter-7-6-4-h3 }
-.print-site-enumerate-headings [id="ru-release-notes-1.9.0rc1"] h4:before { content: '7.6.4.' counter(counter-7-6-4-h2) '.' counter(counter-7-6-4-h3) '.' counter(counter-7-6-4-h4) ' ' }
-.print-site-enumerate-headings [id="ru-release-notes-1.9.0rc1"] h4 { counter-increment: counter-7-6-4-h4 }</style><style>.md-sidebar--primary, .md-tabs, .md-search, .navbar { display: none !important; }</style>
+.print-site-enumerate-headings [id="ru-1.9.0rc3-release-status"] h2:before { content: '7.6.1.' counter(counter-7-6-1-h2) ' ' }
+.print-site-enumerate-headings [id="ru-1.9.0rc3-release-status"] h2 { counter-reset: counter-7-6-1-h3 counter-7-6-1-h4; counter-increment: counter-7-6-1-h2 }
+.print-site-enumerate-headings [id="ru-1.9.0rc3-release-status"] h3:before { content: '7.6.1.' counter(counter-7-6-1-h2) '.' counter(counter-7-6-1-h3) ' ' }
+.print-site-enumerate-headings [id="ru-1.9.0rc3-release-status"] h3 { counter-reset: counter-7-6-1-h4; counter-increment: counter-7-6-1-h3 }
+.print-site-enumerate-headings [id="ru-1.9.0rc3-release-status"] h4:before { content: '7.6.1.' counter(counter-7-6-1-h2) '.' counter(counter-7-6-1-h3) '.' counter(counter-7-6-1-h4) ' ' }
+.print-site-enumerate-headings [id="ru-1.9.0rc3-release-status"] h4 { counter-increment: counter-7-6-1-h4 }
+.print-site-enumerate-headings [id="ru-release-notes-1.9.0rc3"] h2:before { content: '7.6.2.' counter(counter-7-6-2-h2) ' ' }
+.print-site-enumerate-headings [id="ru-release-notes-1.9.0rc3"] h2 { counter-reset: counter-7-6-2-h3 counter-7-6-2-h4; counter-increment: counter-7-6-2-h2 }
+.print-site-enumerate-headings [id="ru-release-notes-1.9.0rc3"] h3:before { content: '7.6.2.' counter(counter-7-6-2-h2) '.' counter(counter-7-6-2-h3) ' ' }
+.print-site-enumerate-headings [id="ru-release-notes-1.9.0rc3"] h3 { counter-reset: counter-7-6-2-h4; counter-increment: counter-7-6-2-h3 }
+.print-site-enumerate-headings [id="ru-release-notes-1.9.0rc3"] h4:before { content: '7.6.2.' counter(counter-7-6-2-h2) '.' counter(counter-7-6-2-h3) '.' counter(counter-7-6-2-h4) ' ' }
+.print-site-enumerate-headings [id="ru-release-notes-1.9.0rc3"] h4 { counter-increment: counter-7-6-2-h4 }
+.print-site-enumerate-headings [id="ru-1.9.0rc2-release-status"] h2:before { content: '7.6.3.' counter(counter-7-6-3-h2) ' ' }
+.print-site-enumerate-headings [id="ru-1.9.0rc2-release-status"] h2 { counter-reset: counter-7-6-3-h3 counter-7-6-3-h4; counter-increment: counter-7-6-3-h2 }
+.print-site-enumerate-headings [id="ru-1.9.0rc2-release-status"] h3:before { content: '7.6.3.' counter(counter-7-6-3-h2) '.' counter(counter-7-6-3-h3) ' ' }
+.print-site-enumerate-headings [id="ru-1.9.0rc2-release-status"] h3 { counter-reset: counter-7-6-3-h4; counter-increment: counter-7-6-3-h3 }
+.print-site-enumerate-headings [id="ru-1.9.0rc2-release-status"] h4:before { content: '7.6.3.' counter(counter-7-6-3-h2) '.' counter(counter-7-6-3-h3) '.' counter(counter-7-6-3-h4) ' ' }
+.print-site-enumerate-headings [id="ru-1.9.0rc2-release-status"] h4 { counter-increment: counter-7-6-3-h4 }
+.print-site-enumerate-headings [id="ru-release-notes-1.9.0rc2"] h2:before { content: '7.6.4.' counter(counter-7-6-4-h2) ' ' }
+.print-site-enumerate-headings [id="ru-release-notes-1.9.0rc2"] h2 { counter-reset: counter-7-6-4-h3 counter-7-6-4-h4; counter-increment: counter-7-6-4-h2 }
+.print-site-enumerate-headings [id="ru-release-notes-1.9.0rc2"] h3:before { content: '7.6.4.' counter(counter-7-6-4-h2) '.' counter(counter-7-6-4-h3) ' ' }
+.print-site-enumerate-headings [id="ru-release-notes-1.9.0rc2"] h3 { counter-reset: counter-7-6-4-h4; counter-increment: counter-7-6-4-h3 }
+.print-site-enumerate-headings [id="ru-release-notes-1.9.0rc2"] h4:before { content: '7.6.4.' counter(counter-7-6-4-h2) '.' counter(counter-7-6-4-h3) '.' counter(counter-7-6-4-h4) ' ' }
+.print-site-enumerate-headings [id="ru-release-notes-1.9.0rc2"] h4 { counter-increment: counter-7-6-4-h4 }
+.print-site-enumerate-headings [id="ru-1.9.0rc1-release-status"] h2:before { content: '7.6.5.' counter(counter-7-6-5-h2) ' ' }
+.print-site-enumerate-headings [id="ru-1.9.0rc1-release-status"] h2 { counter-reset: counter-7-6-5-h3 counter-7-6-5-h4; counter-increment: counter-7-6-5-h2 }
+.print-site-enumerate-headings [id="ru-1.9.0rc1-release-status"] h3:before { content: '7.6.5.' counter(counter-7-6-5-h2) '.' counter(counter-7-6-5-h3) ' ' }
+.print-site-enumerate-headings [id="ru-1.9.0rc1-release-status"] h3 { counter-reset: counter-7-6-5-h4; counter-increment: counter-7-6-5-h3 }
+.print-site-enumerate-headings [id="ru-1.9.0rc1-release-status"] h4:before { content: '7.6.5.' counter(counter-7-6-5-h2) '.' counter(counter-7-6-5-h3) '.' counter(counter-7-6-5-h4) ' ' }
+.print-site-enumerate-headings [id="ru-1.9.0rc1-release-status"] h4 { counter-increment: counter-7-6-5-h4 }
+.print-site-enumerate-headings [id="ru-release-notes-1.9.0rc1"] h2:before { content: '7.6.6.' counter(counter-7-6-6-h2) ' ' }
+.print-site-enumerate-headings [id="ru-release-notes-1.9.0rc1"] h2 { counter-reset: counter-7-6-6-h3 counter-7-6-6-h4; counter-increment: counter-7-6-6-h2 }
+.print-site-enumerate-headings [id="ru-release-notes-1.9.0rc1"] h3:before { content: '7.6.6.' counter(counter-7-6-6-h2) '.' counter(counter-7-6-6-h3) ' ' }
+.print-site-enumerate-headings [id="ru-release-notes-1.9.0rc1"] h3 { counter-reset: counter-7-6-6-h4; counter-increment: counter-7-6-6-h3 }
+.print-site-enumerate-headings [id="ru-release-notes-1.9.0rc1"] h4:before { content: '7.6.6.' counter(counter-7-6-6-h2) '.' counter(counter-7-6-6-h3) '.' counter(counter-7-6-6-h4) ' ' }
+.print-site-enumerate-headings [id="ru-release-notes-1.9.0rc1"] h4 { counter-increment: counter-7-6-6-h4 }</style><style>.md-sidebar--primary, .md-tabs, .md-search, .navbar { display: none !important; }</style>
 </div>
 </div>
 </div>
@@ -5958,4 +6214,4 @@ read-only, allowlisted и ограниченным; сводки provider/transp
         });
     </script>
 </body>
-</html><!--Generated by HTMLArk 2027-01-01 16:10:40.413302. Original URL /home/runner/work/agent-paranoid-android/agent-paranoid-android/.apa-docs-0kq45jwy/source/site/handbook/attachment.html-->
+</html><!--Generated by HTMLArk 2027-01-01 18:56:53.224259. Original URL /home/runner/work/agent-paranoid-android/agent-paranoid-android/.apa-docs-hs34vra4/source/site/handbook/attachment.html-->

@@ -5,7 +5,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc3/1.9.0rc3-release-status/" />
       <link rel="shortcut icon" href="../img/favicon.ico" />
-    <title>1.9.0rc3 release status - Agent Paranoid Android</title>
+    <title>1.9.0rc3 Status - Agent Paranoid Android</title>
     <link rel="stylesheet" href="../css/theme.css" />
     <link rel="stylesheet" href="../css/theme_extra.css" />
         <link href="../css/print-site.css" rel="stylesheet" />
@@ -15,7 +15,7 @@
     
       <script>
         // Current page data
-        var mkdocs_page_name = "1.9.0rc3 release status";
+        var mkdocs_page_name = "1.9.0rc3 Status";
         var mkdocs_page_input_path = "1.9.0rc3-release-status.md";
         var mkdocs_page_url = "/agent-paranoid-android/versions/1.9.0rc3/1.9.0rc3-release-status/";
       </script>
@@ -141,13 +141,25 @@
     
 
 <p class="caption"><span class="caption-text">Documentation</span></p>
-<ul>
+<ul class="current">
   
   <li class="toctree-l1"><a class="reference internal" href="../downloads/">Downloads</a></li>
   
   <li class="toctree-l1"><a class="reference internal" href="../versions/">Versions</a></li>
   
   <li class="toctree-l1"><a class="reference internal" href="../roadmap/">Roadmap</a></li>
+  
+  <li class="toctree-l1 current"><a class="reference internal current" href="#">1.9.0rc3 Status</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#fixed-scope">Fixed scope</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#completed-acceptance-and-publication">Completed acceptance and publication</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#separate-documentation-identity-and-retained-limits">Separate documentation identity and retained limits</a>
+    </li>
+    </ul></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../release-notes-1.9.0rc3/">1.9.0rc3 Release Notes</a></li>
   
   <li class="toctree-l1"><a class="reference internal" href="../1.9.0rc2-release-status/">1.9.0rc2 Status</a></li>
   
@@ -192,7 +204,8 @@
         <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
   <ul class="wy-breadcrumbs">
     <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
-      <li class="breadcrumb-item active">1.9.0rc3 release status</li>
+          <li class="breadcrumb-item">Documentation</li>
+      <li class="breadcrumb-item active">1.9.0rc3 Status</li>
     <li class="wy-breadcrumbs-aside">
           <a href="https://github.com/wa-pis/agent-paranoid-android/edit/main/docs/1.9.0rc3-release-status.md">Edit on wa-pis/agent-paranoid-android</a>
     </li>
@@ -209,7 +222,7 @@
 <nav class="language-switch" aria-label="Language / Язык">
   
     <strong lang="en" aria-current="true">English</strong> ·
-    <a href="../ru/" hreflang="ru" lang="ru">Русский (главная)</a>
+    <a href="../ru/1.9.0rc3-release-status/" hreflang="ru" lang="ru">Русский</a>
   
 </nav>
 
@@ -218,75 +231,99 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Release candidate / not stable</strong> · Package 1.9.0rc3
   <br>Package source 2059d8a58045b148a0f4d2fc82295ffc83e44974
-  <br>Documentation 2059d8a58045b148a0f4d2fc82295ffc83e44974
+  <br>Documentation 03f1929a36f67fbd02fb3e4f041724054d8040e6
   <br><a href="../../../versions/stable/">Stable version selector</a> · <a href="../downloads/">Downloads</a>
 </aside>
 
 
 
                 <h1 id="190rc3-release-status">1.9.0rc3 release status<a class="headerlink" href="#190rc3-release-status" title="Permanent link">&para;</a></h1>
-<p><strong>Unpublished candidate preparation.</strong> Stable
-<a href="../1.8.2-release-status/">1.8.2 remains recommended</a>. The owner selected a minimal
-RC3 guard correction, preparation and checks, without publication. See the
-<a href="../release-evidence-1.9.0rc3/">acceptance checklist</a> for pending qualification.
-The separately <a href="../1.9.0rc2-release-status/">published RC2</a> retains its own source,
-artifacts and successful acceptance.</p>
+<p>English · <a href="../ru/1.9.0rc3-release-status/">Русский</a></p>
+<p><strong>Published candidate; public artifacts verified.</strong> Stable
+<a href="../1.8.2-release-status/">1.8.2 remains recommended</a>. The owner separately
+authorized signed acceptance and candidate publication on 2027-01-01.
+Signed annotated <code>v1.9.0rc3</code> identifies package source
+<code>2059d8a58045b148a0f4d2fc82295ffc83e44974</code>, tree
+<code>77f441cb85dc45f6951f58443f0cb7c580b1d63a</code>. The
+<a href="../release-evidence-1.9.0rc3/">release evidence</a> records exact-source, artifact
+and public checks; the <a href="../release-notes-1.9.0rc3/">release notes</a> explain scope.</p>
 <h2 id="fixed-scope">Fixed scope<a class="headerlink" href="#fixed-scope" title="Permanent link">&para;</a></h2>
 <p><code>BLOCKED_STABLE-DOC-GUARD-1</code> reproduced during stable planning: the entrypoint
 check required an RC suffix whenever the active package version differed from
 the verified stable recommendation. Numeric stable preparation therefore
-failed while the public pins correctly remained on 1.8.2. Advancing those pins
-would misrepresent an unpublished release.</p>
-<p>RC3 corrects this release-documentation guard and adds focused preparation
-regressions. A numeric stable preparation must have consistent, explicitly
-unpublished README/status/evidence, while the verified stable guidance remains
-unchanged. Candidate preparation keeps its existing distinct markers. The
-change uses a new candidate because it changes validation behavior; it is not
-silently included in a version/documentation-only stable promotion.</p>
-<p>The application runtime remains the accepted RC2 runtime except <code>__version__</code>.
+failed while the public pins correctly remained on 1.8.2.</p>
+<p><a href="https://github.com/wa-pis/agent-paranoid-android/pull/868">PR #868</a> corrects the
+release-documentation guard and adds focused preparation regressions.
+<a href="https://github.com/wa-pis/agent-paranoid-android/pull/869">PR #869</a> closes the
+independently identified exact-pin gap, including equivalent normalized package
+names, extras and compound specifiers. All sixty new guard regressions ran in
+the successful local and Ubuntu scopes. Numeric stable preparation requires
+consistent, explicitly unpublished README/status/evidence, while the verified
+stable guidance stays unchanged. This validation change requires a new
+candidate; it is not silently included in a version-only stable promotion.</p>
+<p>Application runtime remains the accepted RC2 runtime except <code>__version__</code>.
 Dependency ranges, extras, lockfile resolution, workflows, schemas, tracked
-fixtures and transformation activation are retained. The candidate version is
-<code>1.9.0rc3</code> with Beta maturity. Existing user-facing features and migration
-remain those in the <a href="../release-notes-1.9.0rc2/">RC2 release notes</a>; no new runtime
-migration is introduced. Python 3.11 remains the minimum.</p>
-<h2 id="source-and-acceptance-boundary">Source and acceptance boundary<a class="headerlink" href="#source-and-acceptance-boundary" title="Permanent link">&para;</a></h2>
-<p>The accepted comparison is signed <code>v1.9.0rc2</code>, source
-<code>7cc406b3481a0d0dc915b5b1aecd23410db7321d</code>, tree
-<code>8b5edeeffaa7d5738f45f42cf4ba6798c46f06de</code>. Preparation starts from main
-<code>94c95f4f7ddcd8525e6ad6dacc87d02c76898b0f</code>, the merge of
-<a href="https://github.com/wa-pis/agent-paranoid-android/pull/867">PR #867</a>. This is a
-preparation base, not an accepted final RC3 source identity.</p>
-<p>Fresh frozen-head checks and independent review, exact final-main gates,
-Ubuntu distributions and actual installed-artifact acceptance must keep their
-own source, environment and artifact identities. Final RC3 SHA/tree, epoch,
-gate results and hashes remain to be accepted. After freezing the source,
-record actual head results externally or in the PR body; do not mutate the
-qualified source just to embed its own SHA/results. A later main merge needs
-its own binding and commit-derived artifact qualification.</p>
-<p>RC2 approvals, hashes, workflow URLs, test counts and publication results are
-historical comparison evidence. They are not RC3 acceptance. The
-guard proposal at <code>openspec/changes/fix-unpublished-stable-documentation-guard/</code>
-retains the remaining implementation and acceptance tasks. The six pre-existing
-OpenSpec proposals and their unfinished numerical/external work remain open.</p>
-<h2 id="publication-and-stable-promotion">Publication and stable promotion<a class="headerlink" href="#publication-and-stable-promotion" title="Permanent link">&para;</a></h2>
-<p>No RC3 tag, accepted-commit setting, GitHub Release, PyPI or GHCR publication is
-authorized by this preparation. Formal release-documentation publication and
-public artifact/full verification require their separate release decision and
-actual results. A labelled routine CI preview is not proof of a published or
-accepted package. The stable catalog, root/default and installation pins stay
-on 1.8.2; RC2 evaluation pins remain available separately. No RC3 installation
-command is offered before publication.</p>
-<p>The <a href="../development/stable-release-1.9.0-plan/">stable 1.9.0 plan</a> remains
-<strong>NO-GO</strong>. RC2 remains the last accepted candidate until a later candidate earns
-its own acceptance and public verification and is explicitly selected. Technical
-AI checks do not complete human audit, participant pilot or external provenance
-tasks. Preparation grants no dataset consent, real-source access, local
-preservation approval or new transformation activation.</p>
+fixtures and transformation activation are retained. The candidate has Beta
+maturity; Python 3.11 remains the minimum. The
+<a href="../release-notes-1.9.0rc1/#migration-from-182">RC1 migration guidance</a> and
+<a href="../release-notes-1.9.0rc2/">RC2 composition</a> remain applicable; RC3 adds no
+runtime migration step.</p>
+<h2 id="completed-acceptance-and-publication">Completed acceptance and publication<a class="headerlink" href="#completed-acceptance-and-publication" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Independent technical AI review covered the complete final-main source,
+  safety/policy composition, actual Ubuntu distributions, installed acceptance
+  and retained qualification archive, with no unresolved P1/P2 findings.</li>
+<li>CI, Containers, Documentation, Security and Scorecard passed on the exact
+  package SHA; CI executed Python 3.11–3.15 suites and wheel checks.</li>
+<li>The accepted local full gate passed 8,353 tests with 34 skips and 93.14% line
+  coverage. Its first attempt failed one fictional worker-cleanup case; the
+  retained evidence records the undetermined cause and single admitted retry.</li>
+<li>Ubuntu no-publish preflight passed 8,306 tests with 35 conditional skips and
+  93.15% line coverage. Dedicated Documentation jobs covered the docs-group cases.</li>
+<li>Twenty-two installed-artifact profiles passed in one attempt with 220
+  successful commands on macOS/ARM64: Python 3.11–3.14, wheel/extras, two sdist
+  profiles, seven actual MCP profiles and two upgrades from official stable 1.8.2.</li>
+<li>The signed schema-1 tag binds exact source, eighteen finding dispositions,
+  scoped independent approval, four main gates and both actual Ubuntu hashes.
+  Scorecard, Ubuntu and public checks remain separately identified evidence.</li>
+</ul>
+<p><a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/53179763981">Release 53179763981</a>,
+<a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/53181071151">PyPI 53181071151</a>
+and <a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/53179764052">Containers 53179764052</a>
+succeeded. The candidate is public on
+<a href="https://github.com/wa-pis/agent-paranoid-android/releases/tag/v1.9.0rc3">GitHub</a> and
+<a href="https://pypi.org/project/agent-paranoid-android/1.9.0rc3/">PyPI</a>.
+<a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/53182286691">Artifacts verifier 53182286691</a>
+passed all thirteen jobs: release resolution, eight public installation
+profiles, one Python workflow and three signed multi-platform images. Its
+documentation step was skipped for artifacts scope. Public container workloads
+ran on AMD64; the separate pre-publication target/platform gates cover ARM64.</p>
+<h2 id="separate-documentation-identity-and-retained-limits">Separate documentation identity and retained limits<a class="headerlink" href="#separate-documentation-identity-and-retained-limits" title="Permanent link">&para;</a></h2>
+<p>The immutable <a href="https://github.com/wa-pis/agent-paranoid-android/tree/2059d8a58045b148a0f4d2fc82295ffc83e44974">tagged preparation</a>
+and PyPI description retain their historical no-publication checkpoint.
+The later owner decision applies to RC3 only. This factual documentation has
+its own revision: <code>documentation.json</code> exposes <code>documentation_revision</code>
+separately from <code>package_commit</code>. The
+<a href="https://wa-pis.github.io/agent-paranoid-android/versions/1.9.0rc3/">numbered guide</a>
+and <code>next</code> alias are labelled release candidate / not stable. The root, stable
+alias, stable-only catalog and normal installation pins stay on 1.8.2. Older
+RC directories keep their own identities. Documentation publication requires
+separate exact-revision build, deployment, verification, native mike retention
+and retained-build/public-byte checks; artifacts scope supplies none of them.</p>
+<p>Stable 1.9.0 publication remains unauthorized. Human security audit, participant
+ETL pilot, authenticated Trino provenance, competitor comparison, broader
+refactoring goals and larger relational capacity remain open. Technical AI
+review is not human audit or dataset consent. Candidate publication grants no
+real-data access, preservation approval or new transformation activation.</p>
               
 </div>
 
             </div>
           </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../roadmap/" class="btn btn-neutral float-left" title="Roadmap"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../release-notes-1.9.0rc3/" class="btn btn-neutral float-right" title="1.9.0rc3 Release Notes">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
 
   <hr/>
 
@@ -312,6 +349,10 @@ preservation approval or new transformation activation.</p>
         </span>
     
     
+      <span><a href="../roadmap/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../release-notes-1.9.0rc3/" style="color: #fcfcfc">Next &raquo;</a></span>
     
   </span>
 </div>

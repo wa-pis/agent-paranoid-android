@@ -149,6 +149,10 @@
   
   <li class="toctree-l1"><a class="reference internal" href="../../roadmap/">Roadmap</a></li>
   
+  <li class="toctree-l1"><a class="reference internal" href="../../1.9.0rc3-release-status/">1.9.0rc3 Status</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../release-notes-1.9.0rc3/">1.9.0rc3 Release Notes</a></li>
+  
   <li class="toctree-l1"><a class="reference internal" href="../../1.9.0rc2-release-status/">1.9.0rc2 Status</a></li>
   
   <li class="toctree-l1"><a class="reference internal" href="../../release-notes-1.9.0rc2/">1.9.0rc2 Release Notes</a></li>
@@ -218,37 +222,36 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Release candidate / not stable</strong> · Package 1.9.0rc3
   <br>Package source 2059d8a58045b148a0f4d2fc82295ffc83e44974
-  <br>Documentation 2059d8a58045b148a0f4d2fc82295ffc83e44974
+  <br>Documentation 03f1929a36f67fbd02fb3e4f041724054d8040e6
   <br><a href="../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
 </aside>
 
 
 
                 <h1 id="stable-190-release-plan">Stable 1.9.0 release plan<a class="headerlink" href="#stable-190-release-plan" title="Permanent link">&para;</a></h1>
-<p>Updated 2027-01-01. Status: <strong>plan only; stable publication is NO-GO and is not
-authorized</strong>. Signed <code>v1.9.0rc2</code> remains the last accepted candidate. The owner
-selected minimal <code>1.9.0rc3</code> guard correction, preparation and checks, without
-publication; unpublished RC3 is not adopted as the stable baseline. Stable
-1.8.2 remains recommended, with its catalog, public pins and default unchanged.
-No stable <code>1.9.0</code> version metadata or release is created at this checkpoint.
-The <a href="../../release/">release contract</a> and
-<a href="../../adr/0019-release-integrity/">ADR-0019</a> still govern future promotion.</p>
-<h2 id="rc3-guard-prerequisite-unpublished">RC3 guard prerequisite — unpublished<a class="headerlink" href="#rc3-guard-prerequisite-unpublished" title="Permanent link">&para;</a></h2>
-<p><code>BLOCKED_STABLE-DOC-GUARD-1</code> reproduced a release-validation defect: when the
-active project version is numeric stable <code>1.9.0</code> but the verified stable
-recommendation remains <code>1.8.2</code>, the entrypoint test requires an RC suffix.
-Advancing the public recommendation to satisfy the test would misrepresent an
-unpublished release. The correction changes guard behavior and therefore needs
-a new candidate; it is not eligible as a silent version-only stable hunk.</p>
-<p>The <a href="../../1.9.0rc3-release-status/">RC3 status</a> and
-<a href="../../release-evidence-1.9.0rc3/">acceptance checklist</a> cover the correction,
-focused positive/negative preparation regressions and candidate metadata.
-Application runtime remains RC2 except <code>__version__</code>; dependencies, workflows,
-schemas, tracked fixtures, source authority and activation remain unchanged.
-Frozen-head proof belongs in external receipts or the PR body. Final-main
-binding, five fresh workflows, full gates, Ubuntu distributions, installed
-acceptance and eventual public RC3 verification retain their own required
-identities; no RC2 result substitutes for them.</p>
+<p>Updated 2027-01-01. Status: <strong>plan only; stable publication is NO-GO
+and is not authorized</strong>. Candidate <code>1.9.0rc3</code> is separately published and its
+public artifacts are verified at exact source
+<code>2059d8a58045b148a0f4d2fc82295ffc83e44974</code>, tree
+<code>77f441cb85dc45f6951f58443f0cb7c580b1d63a</code>. See its
+<a href="../../1.9.0rc3-release-status/">status</a> and
+<a href="../../release-evidence-1.9.0rc3/">evidence</a>. This candidate decision does not
+select or publish stable 1.9.0. Stable 1.8.2 remains recommended, with catalog,
+public pins, root/stable and default unchanged.</p>
+<h2 id="rc3-guard-prerequisite-and-future-stable-selection">RC3 guard prerequisite and future stable selection<a class="headerlink" href="#rc3-guard-prerequisite-and-future-stable-selection" title="Permanent link">&para;</a></h2>
+<p><code>BLOCKED_STABLE-DOC-GUARD-1</code> reproduced during the original stable planning:
+numeric stable preparation was rejected while verified stable guidance correctly
+remained on 1.8.2. #868 corrects the release guard and #869 closes equivalent
+exact pins. All sixty new guard regressions passed in the successful local
+and Ubuntu scopes. The change earned its own candidate review and acceptance;
+it is not an allowed silent version-only hunk on the RC2 stable baseline.</p>
+<p>Application runtime remains RC2 except <code>__version__</code>; dependencies, workflows,
+schemas, tracked fixtures, source authority and activation are unchanged.
+RC3 source review, five main workflows, full gates, Ubuntu distributions,
+installed acceptance and public artifact verification keep their own exact
+identities. The separate factual documentation has a later revision and needs
+its own publication/retention/public-byte/full-verifier evidence; an
+artifacts-scope pass supplies no documentation acceptance.</p>
 <p>The strict future numeric-stable preparation contract uses paired metadata:</p>
 <ul>
 <li>README: <code>Stable `{version}` is being prepared locally</code>.</li>
@@ -256,19 +259,20 @@ identities; no RC2 result substitutes for them.</p>
 <li>Evidence: both <code>**Unpublished acceptance checklist.**</code> and
   <code>**Release scope: stable promotion preparation.**</code>.</li>
 </ul>
-<p>Those markers distinguish future unpublished stable preparation from candidate
-preparation; they do not label current RC3 as stable or publish either version.
-RC3 keeps its existing candidate markers. The new proposal is
-<code>openspec/changes/fix-unpublished-stable-documentation-guard/</code>; the six proposals
-retained by RC2 reconciliation remain untouched.</p>
-<p>Steps 1–4 below remain future promotion requirements. Do not restart stable
-promotion or replace the accepted candidate table until RC3 earns complete
-acceptance and public verification under a separate publication decision and
-is explicitly selected. Then update the baseline and compare every promotion
-hunk against that accepted tag. The present authorization performs no tagging,
-accepted-commit setting, package/image or formal release-documentation
-publication.</p>
-<h2 id="accepted-starting-point-and-fixed-scope">Accepted starting point and fixed scope<a class="headerlink" href="#accepted-starting-point-and-fixed-scope" title="Permanent link">&para;</a></h2>
+<p>Those markers label only future unpublished stable preparation. RC3 is a
+published candidate, explicitly not stable. The additional
+<code>openspec/changes/fix-unpublished-stable-documentation-guard/</code> proposal does not
+close the six earlier proposals or their external/numerical evidence tasks.</p>
+<p>Steps 1–4 remain future promotion requirements. A separate stable decision
+must explicitly select the accepted candidate and refresh the baseline table,
+complete comparison and permitted-hunk classification before implementation.
+The following table and RC2 results retain the <strong>historical pre-RC3 planning
+baseline</strong>; they are not current stable acceptance or authorization to restart
+promotion. Any future stable package still needs fresh exact-source review,
+gates, distributions, installed acceptance, signed acceptance, publication and
+separate documentation verification. No stable version metadata or release is
+created by this candidate checkpoint.</p>
+<h2 id="historical-rc2-starting-point-and-fixed-scope">Historical RC2 starting point and fixed scope<a class="headerlink" href="#historical-rc2-starting-point-and-fixed-scope" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>

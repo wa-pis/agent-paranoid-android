@@ -176,6 +176,10 @@
   
   <li class="toctree-l1"><a class="reference internal" href="../../roadmap/">Дорожная карта</a></li>
   
+  <li class="toctree-l1"><a class="reference internal" href="../../1.9.0rc3-release-status/">Статус 1.9.0rc3</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../release-notes-1.9.0rc3/">Изменения 1.9.0rc3</a></li>
+  
   <li class="toctree-l1"><a class="reference internal" href="../../1.9.0rc2-release-status/">Статус 1.9.0rc2</a></li>
   
   <li class="toctree-l1"><a class="reference internal" href="../../release-notes-1.9.0rc2/">Изменения 1.9.0rc2</a></li>
@@ -240,7 +244,7 @@
 <aside class="documentation-identity" aria-label="Documentation version">
   <strong>Release candidate / not stable</strong> · Package 1.9.0rc3
   <br>Package source 2059d8a58045b148a0f4d2fc82295ffc83e44974
-  <br>Documentation 2059d8a58045b148a0f4d2fc82295ffc83e44974
+  <br>Documentation 03f1929a36f67fbd02fb3e4f041724054d8040e6
   <br><a href="../../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Скачать</a>
 </aside>
 
@@ -257,15 +261,16 @@
 собственных проверок.</p>
 <p><a href="../../../getting-started/installation/">English</a> · Русский</p>
 <p>Рекомендуемая стабильная версия — <strong>1.8.2</strong>. Нужны Python 3.11+, место для результата и отдельная рабочая папка. CI поддерживает CPython 3.11–3.15.</p>
-<p>Кандидат <code>1.9.0rc3</code> готовится локально и не опубликован. См.
-<a href="../../../1.9.0rc3-release-status/">статус — English</a> и
-<a href="../../../release-evidence-1.9.0rc3/">чеклист — English</a>. Команд установки RC3
-до публикации нет. Основные pins остаются на 1.8.2, оценка кандидата ниже —
-на отдельно опубликованном RC2.</p>
+<p>Кандидат <code>1.9.0rc3</code> опубликован; публичные пакеты и образы проверены. См.
+<a href="../../1.9.0rc3-release-status/">статус</a>, <a href="../../release-notes-1.9.0rc3/">изменения</a>
+и <a href="../../release-evidence-1.9.0rc3/">свидетельства</a>. Для отдельного окружения
+используйте <a href="#candidate-evaluation">точные pins</a> ниже. Основные pins остаются
+на 1.8.2; документация проходит отдельную приёмку.</p>
 <p>Кандидат <code>1.9.0rc2</code> опубликован; публичные пакеты и образы проверены.
-См. <a href="../../1.9.0rc2-release-status/">его статус</a> и
-<a href="#candidate-evaluation">точные pins для отдельного окружения</a> ниже. Последующие
-редакции документации проходят отдельную приёмку. Кандидат <code>1.9.0rc1</code> опубликован;
+Его <a href="../../1.9.0rc2-release-status/">статус</a> и
+<a href="../../release-evidence-1.9.0rc2/">свидетельства</a> сохраняют собственные
+идентификаторы прежнего кандидата. Последующие редакции документации проходят
+отдельную приёмку. Кандидат <code>1.9.0rc1</code> опубликован;
 публичные артефакты проверены. См. <a href="../../1.9.0rc1-release-status/">его статус</a>.
 Основные команды ниже продолжают использовать стабильную <code>1.8.2</code>.</p>
 <p>Перед установкой проверьте <a href="../../../1.8.2-release-status/">статус выпуска</a>.
@@ -297,14 +302,14 @@ test-data-agent doctor
 <p>Проверьте extra локально через test-data-agent doctor --require-extra parquet, заменив имя. Это не проверка сети, credentials или подключения БД/provider. GigaChat и OpenAI adapters остаются experimental. См. <a href="../../reference/support-policy/">поддержку</a> и <a href="../../../reference/dependency-compatibility/#installation-footprint">footprint — English</a>.</p>
 <h2 id="candidate-evaluation">Проверка кандидата<a class="headerlink" href="#candidate-evaluation" title="Permanent link">&para;</a></h2>
 <p>Стабильная 1.8.2 — рекомендуемый публично проверенный выпуск. Для проверки
-<a href="../../1.9.0rc2-release-status/">опубликованного кандидата</a> выберите
+<a href="../../1.9.0rc3-release-status/">опубликованного кандидата</a> выберите
 один точный вариант установки в отдельном окружении:</p>
-<pre><code class="language-bash">python3 -m pip install &quot;agent-paranoid-android==1.9.0rc2&quot;
-python3 -m pip install &quot;agent-paranoid-android[parquet]==1.9.0rc2&quot;
-python3 -m pip install &quot;agent-paranoid-android[mcp]==1.9.0rc2&quot;
-python3 -m pip install &quot;agent-paranoid-android[mcp,trino]==1.9.0rc2&quot;
-python3 -m pip install &quot;agent-paranoid-android[openai]==1.9.0rc2&quot;
-python3 -m pip install &quot;agent-paranoid-android[gigachat]==1.9.0rc2&quot;
+<pre><code class="language-bash">python3 -m pip install &quot;agent-paranoid-android==1.9.0rc3&quot;
+python3 -m pip install &quot;agent-paranoid-android[parquet]==1.9.0rc3&quot;
+python3 -m pip install &quot;agent-paranoid-android[mcp]==1.9.0rc3&quot;
+python3 -m pip install &quot;agent-paranoid-android[mcp,trino]==1.9.0rc3&quot;
+python3 -m pip install &quot;agent-paranoid-android[openai]==1.9.0rc3&quot;
+python3 -m pip install &quot;agent-paranoid-android[gigachat]==1.9.0rc3&quot;
 </code></pre>
 <p>Это альтернативные варианты, а не последовательные шаги. Кандидат не разрешает
 доступ к исходным строкам и не заменяет проверку спецификации и одобрение набора.</p>
