@@ -4,6 +4,29 @@ import re
 from typing import NamedTuple
 
 import pytest
+from packaging.requirements import InvalidRequirement, Requirement
+
+
+def _readme_requirements(readme: str) -> list[Requirement]:
+    requirements = []
+    project = re.compile(
+        r"(?<![A-Za-z0-9._-])agent[-_.]+paranoid[-_.]+android(?![A-Za-z0-9._-])",
+        re.IGNORECASE,
+    )
+    for line in readme.splitlines():
+        for match in project.finditer(line):
+            fragment = re.split(r"[\"'`;]", line[match.start() :], maxsplit=1)[0]
+            # Shell options and prose can follow an unquoted requirement. Prefer
+            # the longest valid prefix so extras and compound specifiers survive.
+            ends = [boundary.start() for boundary in re.finditer(r"\s+", fragment)]
+            for end in [len(fragment), *reversed(ends)]:
+                try:
+                    requirement = Requirement(fragment[:end])
+                except InvalidRequirement:
+                    continue
+                requirements.append(requirement)
+                break
+    return requirements
 
 
 def _assert_readme_release_contract(
@@ -37,12 +60,13 @@ def _assert_readme_release_contract(
                 readme,
                 re.IGNORECASE,
             ) is None
-            assert re.search(
-                r"agent[-_.]+paranoid[-_.]+android(?:\[[^\]\r\n]*\])?\s*==\s*"
-                rf"{re.escape(version)}(?![0-9A-Za-z.+_-])",
-                readme,
-                re.IGNORECASE,
-            ) is None
+            assert not any(
+                specifier.operator in ("==", "===")
+                and "*" not in specifier.version
+                and specifier.contains(version)
+                for requirement in _readme_requirements(readme)
+                for specifier in requirement.specifier
+            )
             return
         assert re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+rc[0-9]+", version)
         unpublished_checklist = evidence is not None and (
@@ -186,13 +210,49 @@ def test_readme_release_contract_rejects_unsupported_versions(version: str) -> N
         _assert_readme_release_contract(*case)
 
 
-def test_unpublished_stable_can_retain_a_published_candidate_evaluation_pin() -> None:
+@pytest.mark.parametrize(
+    "requirement",
+    [
+        "agent-paranoid-android==1.9.0rc2",
+        "agent-paranoid-android [mcp] == v1.9.0rc2",
+        "agent-paranoid-android (==1.9.0rc2)",
+        "agent-paranoid-android>=1.8.2",
+        "agent-paranoid-android==1.*",
+        "other-agent-paranoid-android==1.9.0",
+    ],
+)
+def test_unpublished_stable_can_retain_other_install_requirements(
+    requirement: str,
+) -> None:
     case = _CASES["unpublished-stable"]
     case = case._replace(
-        readme=case.readme + 'pip install "agent-paranoid-android==1.9.0rc2"\n'
+        readme=case.readme + f"pip install {requirement!r}\n"
     )
 
     _assert_readme_release_contract(*case)
+
+
+@pytest.mark.parametrize(
+    "requirement",
+    [
+        "agent-paranoid-android [mcp] == 1.9.0",
+        "agent-paranoid-android===1.9.0",
+        "agent-paranoid-android==1.9.00",
+        "agent-paranoid-android==v1.9.0",
+        "AGENT...PARANOID___ANDROID [all] == 0!1.9.0.0",
+        "agent-paranoid-android (==1.9.0)",
+        "agent-paranoid-android [mcp] >=1.8.2,==1.9.0",
+    ],
+)
+def test_unpublished_stable_rejects_equivalent_pep508_pins(
+    requirement: str,
+) -> None:
+    assert Requirement(requirement).specifier.contains("1.9.0")
+    case = _CASES["unpublished-stable"]
+    case = case._replace(readme=case.readme + f"pip install {requirement!r}\n")
+
+    with pytest.raises(AssertionError):
+        _assert_readme_release_contract(*case)
 
 
 @pytest.mark.parametrize("version", ["1.8.1", "1.08.2"])
