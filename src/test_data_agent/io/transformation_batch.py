@@ -132,9 +132,8 @@ def execute_batch(batch: TransformationBatch, *, expected_snapshot_sha256: str,
                     for part in request.parts if part.kind == "mapping"
                     and isinstance(domain.mapping, CsvMapping) and part.name == domain.mapping.path)
                 identity = (domain.mapping.model_dump_json(), mapping_parts)
-                if domain.name in domains and domains[domain.name] != identity:
+                if domains.setdefault(domain.name, identity) != identity:
                     raise ValueError
-                domains[domain.name] = identity
                 domain_arities[domain.name] = (len(domain.mapping.source_columns)
                     if isinstance(domain.mapping, CsvMapping) else len(domain.mapping.entries[0].original))
             for decision in policy.fields:
@@ -156,9 +155,8 @@ def execute_batch(batch: TransformationBatch, *, expected_snapshot_sha256: str,
                 signature = (field_types[(decision.entity, decision.field)],
                     decision.decimal_type.model_dump_json() if decision.decimal_type else None,
                     decision.temporal_type.model_dump_json() if decision.temporal_type else None)
-                if component in component_types and component_types[component] != signature:
+                if component_types.setdefault(component, signature) != signature:
                     raise ValueError
-                component_types[component] = signature
                 bindings[(decision.entity, decision.field)] = component
         composite_links: dict[tuple[str, str, str], dict[int, tuple[str, str]]] = {}
         composite_types: dict[tuple[str, str, str], str] = {}
@@ -178,9 +176,8 @@ def execute_batch(batch: TransformationBatch, *, expected_snapshot_sha256: str,
             if component_index is None or component_index in composite_links.setdefault(key, {}):
                 raise ValueError
             relationship_type = relationship.relationship_type.value
-            if key in composite_types and composite_types[key] != relationship_type:
+            if composite_types.setdefault(key, relationship_type) != relationship_type:
                 raise ValueError
-            composite_types[key] = relationship_type
             composite_links[key][component_index] = (relationship.parent_field, relationship.child_field)
         for key, components in composite_links.items():
             if set(components) != set(range(domain_arities[key[2]])):
