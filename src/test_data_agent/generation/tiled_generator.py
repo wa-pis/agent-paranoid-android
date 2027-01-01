@@ -9,7 +9,7 @@ from typing import Any
 
 from test_data_agent.core.dataset import DatasetSpec
 from test_data_agent.core.limits import GenerationBudget
-from test_data_agent.generation.entity_generator import create_faker, generate_row
+from test_data_agent.generation.entity_generator import _identifier_domain_ordinals, create_faker, generate_row
 
 
 ENGINE_VERSION = "tiled-v1"
@@ -40,13 +40,7 @@ def generate_tile(
     faker = create_faker(spec.generation_settings.locale)
     faker.seed_instance(int.from_bytes(digest[16:], "big"))
     distributions = [field.typed_distribution for field in entity.fields]
-    identifier_domains = {
-        key: index for index, key in enumerate(sorted(
-            (item.name, field.name)
-            for item in spec.entities for field in item.fields
-            if field.is_identifier
-        ))
-    }
+    identifier_domains = _identifier_domain_ordinals(spec)
     rows: list[dict[str, Any]] = []
     for row_index in range(start, min(start + TILE_ROWS, entity.row_count)):
         budget.check("tile row generation")

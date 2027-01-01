@@ -8,7 +8,7 @@ from test_data_agent.core.dataset import DatasetProfile, DatasetSpec
 from test_data_agent.core.entity import EntitySpec
 from test_data_agent.core.distribution import DecimalRangeDistribution
 from test_data_agent.core.field import FieldSpec, FieldProfile, FieldType
-from test_data_agent.core.inference import FieldInferenceEffect, InferenceEvidence, InferenceOptions
+from test_data_agent.core.inference import FieldInferenceEffect, FieldInferenceRule, InferenceEvidence, InferenceOptions
 from test_data_agent.core.limits import GenerationBudget
 from test_data_agent.core.privacy import is_sensitive_field, validate_local_category_field
 from test_data_agent.safety import assert_profile_safe, assert_spec_safe
@@ -89,15 +89,14 @@ def infer_dataset_spec(
                 and not field.is_identifier and (entity.name, field.name) not in preserved_categories
                 and not (field.sensitive or is_sensitive_field(field.name, field.semantic_type))
             ):
-                matches = [
-                    (index, rule) for index, rule in enumerate(rules)
-                    if (rule.entity is None or rule.entity == entity.name)
-                    and field.name.endswith(rule.field_suffix)
-                ]
+                matches: dict[int, dict[str, tuple[int, FieldInferenceRule]]] = {}
+                for index, rule in enumerate(rules):
+                    if (rule.entity is None or rule.entity == entity.name) and field.name.endswith(rule.field_suffix):
+                        matches.setdefault(rule.priority, {}).setdefault(rule.action, (index, rule))
                 if matches:
-                    index, winner = max(matches, key=lambda pair: pair[1].priority)
-                    if any(rule.priority == winner.priority and rule.action != winner.action for _, rule in matches):
+                    if len(actions := matches[max(matches)]) > 1:
                         raise ValueError("conflicting inference rules; adjust the priority of matching rules")
+                    index, winner = next(iter(actions.values()))
                     custom_identifier = winner.action == "synthetic_identifier"
                     effects.append(FieldInferenceEffect(
                         entity_index=entity_index, field_index=field_index, rule_index=index, action=winner.action,

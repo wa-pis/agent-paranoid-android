@@ -426,14 +426,9 @@ def _transform_row(
                 raise ValueError
             values.append(str(float(result)))
             continue
-        if isinstance(action, PreserveAction):
-            preserved_fields.add(name)
-            values.append(preserved(name, row[name], action))
-            continue
-        if isinstance(action, SynthesizeAction):
-            values.append(synthesized(action, row_index, name, row[name]))
-            continue
-        if isinstance(action, SubstituteAction):
+        if isinstance(action, (PreserveAction, SynthesizeAction)):
+            fallback: PreserveAction | SynthesizeAction | RejectUnmatched = action
+        elif isinstance(action, SubstituteAction):
             key = tuple(None if row[column] == policy.csv_nulls.input_token else
                         format(scalar(column, row[column]), "f") if column in decimal_types
                         else scalar(column, row[column])
@@ -447,23 +442,22 @@ def _transform_row(
                     null_fields.add(name)
                     replacement = policy.csv_nulls.output_token or ""
                 values.append(replacement)
-            elif isinstance(action.unmatched, PreserveAction):
-                preserved_fields.add(name)
-                values.append(preserved(name, row[name], action.unmatched))
-            elif isinstance(action.unmatched, SynthesizeAction):
-                values.append(synthesized(action.unmatched, row_index, name, row[name]))
-            else:
+                continue
+            fallback = action.unmatched
+        else:
+            match = (match_scoped_text(matching_text(policy, name, row[name]), name, file_table, column_tables) if row[name] is not None else None)
+            if match is not None:
+                mapped_fields.add(name)
+                values.append(match.replacement)
+                continue
+            if not isinstance(action, ReplaceTextAction):
                 raise ValueError
-            continue
-        match = (match_scoped_text(matching_text(policy, name, row[name]), name, file_table, column_tables) if row[name] is not None else None)
-        if match is not None:
-            mapped_fields.add(name)
-            values.append(match.replacement)
-        elif isinstance(action, ReplaceTextAction) and isinstance(action.unmatched, PreserveAction):
+            fallback = action.unmatched
+        if isinstance(fallback, PreserveAction):
             preserved_fields.add(name)
-            values.append(preserved(name, row[name], action.unmatched))
-        elif isinstance(action, ReplaceTextAction) and isinstance(action.unmatched, SynthesizeAction):
-            values.append(synthesized(action.unmatched, row_index, name, row[name]))
+            values.append(preserved(name, row[name], fallback))
+        elif isinstance(fallback, SynthesizeAction):
+            values.append(synthesized(fallback, row_index, name, row[name]))
         else:
             raise ValueError
     transformed = dict(zip(execution_names, values, strict=True))

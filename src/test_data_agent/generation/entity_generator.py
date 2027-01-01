@@ -49,6 +49,15 @@ from test_data_agent.safety import assert_spec_safe
 from test_data_agent.validation.reconciliation import assert_generated_dataset_valid
 
 
+def _identifier_domain_ordinals(spec: DatasetSpec) -> dict[tuple[str, str], int]:
+    """Assign lexical ordinals to synthetic identifier fields."""
+    keys = sorted(
+        (entity.name, field.name)
+        for entity in spec.entities for field in entity.fields if field.is_identifier
+    )
+    return {key: index for index, key in enumerate(keys)}
+
+
 def generate_dataset(
     spec: DatasetSpec,
     seed: int,
@@ -106,13 +115,7 @@ def _generate_dataset_candidates(
     faker.seed_instance(seed)
     mode = spec.generation_settings.mode
     invalid_ratio = spec.generation_settings.invalid_ratio
-    identifier_domains = {
-        key: index for index, key in enumerate(sorted(
-            (entity.name, field.name)
-            for entity in spec.entities for field in entity.fields
-            if field.is_identifier
-        ))
-    }
+    identifier_domains = _identifier_domain_ordinals(spec)
     for entity_index, entity in enumerate(spec.entities):
         budget.check(f"entity {entity.name!r} setup")
         enforce_row_count_limit(entity.row_count)

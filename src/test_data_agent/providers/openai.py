@@ -18,6 +18,7 @@ from pydantic import (
 )
 
 from test_data_agent.advisor import (
+    _json_size as _json_size,
     AdvisorContractError,
     AdvisorExchange,
     AdvisorProposal,
@@ -513,17 +514,6 @@ class OpenAIRelationshipDiscoveryAdvisor:
             request.candidates,
             response.value.proposals,
         )
-
-
-def _json_size(value: Any) -> int:
-    return len(
-        json.dumps(
-            value,
-            ensure_ascii=False,
-            separators=(",", ":"),
-            sort_keys=True,
-        ).encode("utf-8")
-    )
 
 
 def _bounded_retry_count(response: _ProviderResponse | None) -> int | None:

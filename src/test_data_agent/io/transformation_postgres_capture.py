@@ -19,7 +19,7 @@ from test_data_agent.core.transformation_limits import (
 from test_data_agent.core.transformation_policy import BehaviorPolicy
 from test_data_agent.core.transformation_snapshot import SnapshotPart
 from test_data_agent.io.transformation_postgres_stream import _postgres_result_stream
-from test_data_agent.io.transformation_query_capture import _capture_authorized_result
+from test_data_agent.io.transformation_query_capture import _capture_authorized_result, _native_capture_schema
 from test_data_agent.sql_query_source import QuerySourceColumn, SqlQueryProfileRequest, ValidatedSqlQuery
 from test_data_agent.postgres_config import PostgresConfig, with_resolved_postgres_columns
 from test_data_agent.postgres_client import PostgresResultColumn
@@ -175,32 +175,6 @@ def _postgres_capture_schema(columns: tuple[PostgresResultColumn, ...]) -> Any:
         "bigint": pa.int64(), "real": pa.float64(), "double precision": pa.float64(),
         "boolean": pa.bool_(), "date": pa.date32(),
         "timestamp with time zone": pa.timestamp("us", tz="UTC")}
-    valid = False
-    try:
-        if (type(columns) is not tuple or not 0 < len(columns) <= DEFAULT_MAX_INPUT_COLUMNS
-                or any(type(item) is not PostgresResultColumn for item in columns)
-                or len({item.name for item in columns}) != len(columns)):
-            raise ValueError
-        fields = []
-        for item in columns:
-            if (type(item.name) is not str or not item.name or len(item.name) > 256
-                    or type(item.data_type) is not str or len(item.data_type) > 128
-                    or type(item.nullable) is not bool):
-                raise ValueError
-            kind = types.get(item.data_type)
-            if kind is None:
-                match = re.fullmatch(r"(?:numeric|decimal)\(([0-9]{1,2}),\s*([0-9]{1,2})\)", item.data_type)
-                if match is None:
-                    raise ValueError
-                precision, scale = map(int, match.groups())
-                if not 1 <= precision <= 38 or not 0 <= scale <= precision:
-                    raise ValueError
-                kind = pa.decimal128(precision, scale)
-            fields.append(pa.field(item.name, kind, nullable=item.nullable))
-        schema = pa.schema(fields)
-        valid = True
-    except Exception:
-        pass
-    if not valid:
-        raise ValueError("unsupported PostgreSQL capture schema") from None
-    return schema
+    return _native_capture_schema(columns, column_type=PostgresResultColumn, types=types,
+        decimal_pattern=r"(?:numeric|decimal)\(([0-9]{1,2}),\s*([0-9]{1,2})\)", regex=re, arrow=pa,
+        max_columns=DEFAULT_MAX_INPUT_COLUMNS, error="unsupported PostgreSQL capture schema")

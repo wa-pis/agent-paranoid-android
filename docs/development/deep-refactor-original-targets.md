@@ -267,3 +267,70 @@ found an unidentified Python process using a full CPU. No benchmark or
 performance PASS is claimed. Fresh exact-composition review and CI, precise
 coverage and eventual full-program performance/artifact qualification remain
 separate gates; the previous checkpoint's receipts are not rebound to this code.
+
+## Actual merged-main checkpoint, 2026-12-30
+
+Regression repair [#844](https://github.com/wa-pis/agent-paranoid-android/pull/844)
+and the complete integration
+[#845](https://github.com/wa-pis/agent-paranoid-android/pull/845) passed independent
+exact-SHA review and fresh CI, each with 51 successful checks and five skipped.
+The integration retains every original commit from #838, #839 and #840. GitHub
+marked #838 merged; #839 and #840 were closed as integrated through #845 after
+GitHub rejected changing their base because no new commits remained. Original
+branches were retained. No separate merge of #839 or #840 is claimed.
+
+A fresh complete census of actual main
+`f99231876089c4b24c5e58fefb0546b99d16731e` used the same tracked
+`audit_package.py`, Radon 6.0.1 and `inventory_imports.py` methods, including all
+helpers and nested functions. It reports 188 production Python files, 42398
+physical lines, 1562 AST functions and total CC10103. Radon A/B/C/D/E/F counts
+are 1013/242/191/67/22/14. There are five exact clone groups, zero eager cycles
+and seven components when deferred imports are included. The production digest
+matches the reviewed #840 checkpoint above; this observation was measured on
+merged main rather than renamed from an earlier receipt.
+
+The original baseline and goals remain unchanged. The remaining gap is 2049
+production lines, 955 CC, six F functions and one E function. Fresh main release
+checks, precise coverage, final comparative benchmarks and installed-artifact
+acceptance remain separate work; integration does not complete the programme.
+
+The #841 escape was caused by documentation-only classification skipping heavy
+tests while the docs job omitted activation composition. The existing docs
+contract step now always runs the complete activation-patch module. Historical
+patches and strict-argument assertions remain unchanged. A separate existing
+TTY test now waits within its original 15-second deadline rather than requiring
+output each second; all 68 assertions and both deadlines were retained, with a
+quiet-start regression case. #842 was updated onto fixed main for fresh CI and
+remains outside the merge authorization.
+
+## Increment 6: one synthetic identifier-domain owner
+
+The existing generation owner now provides the private lexical ordinal map to
+ordinary, tiled, scalable and relational generation and scalable validation.
+Each call stays at the previous expression's evaluation point. Capacity's
+separate list-cardinality semantics are intentionally retained. No RNG draw,
+source read, policy activation, callback or resource checkpoint is added.
+
+Scoped measurements including the new helper give **−6 production LOC, −15
+total CC and +1 AST function**. Scalable validation moves from F44 to E40:
+**F decreases by one while E increases by one**. This is a shared-policy change,
+not elimination of all high-complexity work. Test code is counted separately:
+the two new differential modules add 443 lines and 57 parametrized cases.
+
+A fresh complete candidate census reports 188 production files, 42392 LOC,
+1563 AST functions and CC10088; A/B/C/D/E/F is 1014/243/190/67/23/13. Exact
+clone groups and eager/deferred components remain 5 and 0/7. Production digest:
+`2f1cb6dac1941427f774735382fb31450f2410a52cf4c0699b46945ba5d47a0d`.
+The unchanged targets still require 2043 LOC, 940 CC, five F functions and two
+E functions to be removed from this candidate. This is not a merged-main or
+final programme qualification.
+
+The five-consumer focused suite passed 142 tests, including the new cases.
+Before/after comparisons cover exact rows and reports, RNG/Faker states,
+budget/key/RSS traces, lexical and duplicate-key ordinals, relational bindings,
+CSV/JSON/Parquet, pre-map rejection and live schema/PK changes after callbacks.
+Earlier overlapping 86-test evidence is not added to this count. Final complete
+SHA review, CI and release qualification remain separate gates. The broader
+47-candidate investigation, including every current F/E function, retains
+unproved savings as unknown; its Vulture and Rope alternatives are not treated
+as implemented reductions.
