@@ -6,22 +6,36 @@ The [project-feedback handoff](development/project-feedback-review.md) preserves
 the preparation context. [1.8.2rc2 acceptance](release-evidence-1.8.2rc2.md)
 records the actual signed release, exact-source gates and public artifacts.
 
-## 1.9.0rc3 Unpublished Preparation
+## 1.9.0rc3 Published Candidate
 
-Candidate [1.9.0rc3](1.9.0rc3-release-status.md) corrects the release-only
-documentation guard that rejected numeric stable preparation while public
-recommendations remained on 1.8.2 (`BLOCKED_STABLE-DOC-GUARD-1`). The owner
-selected minimal RC3 preparation and checks, without publication. Version
-metadata and the guard/regressions change; application runtime, dependencies,
-workflows, schemas, fixtures and transformation activation are retained.
+The owner separately authorized signed acceptance and candidate publication of
+[1.9.0rc3](1.9.0rc3-release-status.md) from exact package source
+`2059d8a58045b148a0f4d2fc82295ffc83e44974`, tree
+`77f441cb85dc45f6951f58443f0cb7c580b1d63a`. The signed annotated tag,
+GitHub Release, PyPI distributions and three signed GHCR images are published.
+[Public artifact verification](release-evidence-1.9.0rc3.md#public-artifact-verification)
+passed. Factual documentation has a separate revision and verification;
+stable catalog, root/default and normal installation pins stay on 1.8.2.
 
-The [acceptance checklist](release-evidence-1.9.0rc3.md) requires fresh exact-source
-and actual artifact evidence. The [stable plan](development/stable-release-1.9.0-plan.md)
-remains blocked until the new candidate earns acceptance and public verification
-under a separate publication decision. RC2 remains the last accepted candidate;
-its receipts are historical comparison evidence, not RC3 results. Stable catalog,
-default and installation pins stay on 1.8.2. Labelled routine CI previews do not
-constitute release publication or acceptance.
+The candidate corrects `BLOCKED_STABLE-DOC-GUARD-1`: release validation now
+accepts consistently labelled unpublished numeric-stable preparation while
+retaining verified stable guidance. #868 adds the branch and regressions;
+#869 closes equivalent exact pins. Runtime changes only the version;
+dependencies, workflows, schemas, fixtures and transformation activation are
+retained. [Release notes](release-notes-1.9.0rc3.md) describe scope and migration.
+
+The [evidence](release-evidence-1.9.0rc3.md) binds complete exact-source review,
+five main workflows, strict documentation/OpenSpec, full gates, actual Ubuntu
+distributions and 22 installed-artifact profiles to their own identities. It
+retains the original local worker-cleanup failure with undetermined cause and
+the single independently admitted unchanged successful retry. RC2/head receipts
+remain historical and are not relabelled as final-main qualification.
+
+The immutable tagged preparation and its no-publication authority remain
+historical; the later decision authorizes RC3 only. The
+[stable plan](development/stable-release-1.9.0-plan.md) remains future work:
+this candidate publication does not select or publish stable 1.9.0, complete
+open numerical/external programs, approve a dataset or activate a new extension.
 
 ## 1.9.0rc2 Published Candidate
 

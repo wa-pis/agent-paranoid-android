@@ -14,16 +14,17 @@
 
 Рекомендуемая стабильная версия — **1.8.2**. Нужны Python 3.11+, место для результата и отдельная рабочая папка. CI поддерживает CPython 3.11–3.15.
 
-Кандидат `1.9.0rc3` готовится локально и не опубликован. См.
-[статус — English](../../1.9.0rc3-release-status.md) и
-[чеклист — English](../../release-evidence-1.9.0rc3.md). Команд установки RC3
-до публикации нет. Основные pins остаются на 1.8.2, оценка кандидата ниже —
-на отдельно опубликованном RC2.
+Кандидат `1.9.0rc3` опубликован; публичные пакеты и образы проверены. См.
+[статус](../1.9.0rc3-release-status.md), [изменения](../release-notes-1.9.0rc3.md)
+и [свидетельства](../release-evidence-1.9.0rc3.md). Для отдельного окружения
+используйте [точные pins](#candidate-evaluation) ниже. Основные pins остаются
+на 1.8.2; документация проходит отдельную приёмку.
 
 Кандидат `1.9.0rc2` опубликован; публичные пакеты и образы проверены.
-См. [его статус](../1.9.0rc2-release-status.md) и
-[точные pins для отдельного окружения](#candidate-evaluation) ниже. Последующие
-редакции документации проходят отдельную приёмку. Кандидат `1.9.0rc1` опубликован;
+Его [статус](../1.9.0rc2-release-status.md) и
+[свидетельства](../release-evidence-1.9.0rc2.md) сохраняют собственные
+идентификаторы прежнего кандидата. Последующие редакции документации проходят
+отдельную приёмку. Кандидат `1.9.0rc1` опубликован;
 публичные артефакты проверены. См. [его статус](../1.9.0rc1-release-status.md).
 Основные команды ниже продолжают использовать стабильную `1.8.2`.
 
@@ -74,16 +75,16 @@ Base поддерживает CSV, JSON и SQL export. Устанавливай�
 ## Проверка кандидата {#candidate-evaluation}
 
 Стабильная 1.8.2 — рекомендуемый публично проверенный выпуск. Для проверки
-[опубликованного кандидата](../1.9.0rc2-release-status.md) выберите
+[опубликованного кандидата](../1.9.0rc3-release-status.md) выберите
 один точный вариант установки в отдельном окружении:
 
 ```bash
-python3 -m pip install "agent-paranoid-android==1.9.0rc2"
-python3 -m pip install "agent-paranoid-android[parquet]==1.9.0rc2"
-python3 -m pip install "agent-paranoid-android[mcp]==1.9.0rc2"
-python3 -m pip install "agent-paranoid-android[mcp,trino]==1.9.0rc2"
-python3 -m pip install "agent-paranoid-android[openai]==1.9.0rc2"
-python3 -m pip install "agent-paranoid-android[gigachat]==1.9.0rc2"
+python3 -m pip install "agent-paranoid-android==1.9.0rc3"
+python3 -m pip install "agent-paranoid-android[parquet]==1.9.0rc3"
+python3 -m pip install "agent-paranoid-android[mcp]==1.9.0rc3"
+python3 -m pip install "agent-paranoid-android[mcp,trino]==1.9.0rc3"
+python3 -m pip install "agent-paranoid-android[openai]==1.9.0rc3"
+python3 -m pip install "agent-paranoid-android[gigachat]==1.9.0rc3"
 ```
 
 Это альтернативные варианты, а не последовательные шаги. Кандидат не разрешает

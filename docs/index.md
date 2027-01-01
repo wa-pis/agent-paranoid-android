@@ -10,11 +10,11 @@ explicit specification, then review the plan before generating fresh values.
 
 Stable `1.8.2` is the recommended release.
 
-Candidate `1.9.0rc3` is being prepared locally for a release-documentation guard
-correction. Its [status](1.9.0rc3-release-status.md) and
-[acceptance checklist](release-evidence-1.9.0rc3.md) keep final-source review,
-gates and actual artifact acceptance pending. Publication is not authorized;
-stable 1.8.2 guidance and the published RC2 evaluation remain available.
+Candidate `1.9.0rc3` is published; public packages and images are verified.
+Its [status](1.9.0rc3-release-status.md), [release notes](release-notes-1.9.0rc3.md)
+and [evidence](release-evidence-1.9.0rc3.md) bind the release-documentation guard
+correction and exact-pin regressions to accepted source and actual checks.
+Stable 1.8.2 remains recommended; later documentation has separate acceptance.
 
 Candidate `1.9.0rc2` is published; public packages and images are verified.
 Its [status](1.9.0rc2-release-status.md), [release notes](release-notes-1.9.0rc2.md)

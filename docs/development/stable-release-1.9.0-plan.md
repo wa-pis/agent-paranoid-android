@@ -1,32 +1,31 @@
 # Stable 1.9.0 release plan
 
-Updated 2027-01-01. Status: **plan only; stable publication is NO-GO and is not
-authorized**. Signed `v1.9.0rc2` remains the last accepted candidate. The owner
-selected minimal `1.9.0rc3` guard correction, preparation and checks, without
-publication; unpublished RC3 is not adopted as the stable baseline. Stable
-1.8.2 remains recommended, with its catalog, public pins and default unchanged.
-No stable `1.9.0` version metadata or release is created at this checkpoint.
-The [release contract](../release.md) and
-[ADR-0019](../adr/0019-release-integrity.md) still govern future promotion.
+Updated 2027-01-01. Status: **plan only; stable publication is NO-GO
+and is not authorized**. Candidate `1.9.0rc3` is separately published and its
+public artifacts are verified at exact source
+`2059d8a58045b148a0f4d2fc82295ffc83e44974`, tree
+`77f441cb85dc45f6951f58443f0cb7c580b1d63a`. See its
+[status](../1.9.0rc3-release-status.md) and
+[evidence](../release-evidence-1.9.0rc3.md). This candidate decision does not
+select or publish stable 1.9.0. Stable 1.8.2 remains recommended, with catalog,
+public pins, root/stable and default unchanged.
 
-## RC3 guard prerequisite — unpublished
+## RC3 guard prerequisite and future stable selection
 
-`BLOCKED_STABLE-DOC-GUARD-1` reproduced a release-validation defect: when the
-active project version is numeric stable `1.9.0` but the verified stable
-recommendation remains `1.8.2`, the entrypoint test requires an RC suffix.
-Advancing the public recommendation to satisfy the test would misrepresent an
-unpublished release. The correction changes guard behavior and therefore needs
-a new candidate; it is not eligible as a silent version-only stable hunk.
+`BLOCKED_STABLE-DOC-GUARD-1` reproduced during the original stable planning:
+numeric stable preparation was rejected while verified stable guidance correctly
+remained on 1.8.2. #868 corrects the release guard and #869 closes equivalent
+exact pins. All sixty new guard regressions passed in the successful local
+and Ubuntu scopes. The change earned its own candidate review and acceptance;
+it is not an allowed silent version-only hunk on the RC2 stable baseline.
 
-The [RC3 status](../1.9.0rc3-release-status.md) and
-[acceptance checklist](../release-evidence-1.9.0rc3.md) cover the correction,
-focused positive/negative preparation regressions and candidate metadata.
 Application runtime remains RC2 except `__version__`; dependencies, workflows,
-schemas, tracked fixtures, source authority and activation remain unchanged.
-Frozen-head proof belongs in external receipts or the PR body. Final-main
-binding, five fresh workflows, full gates, Ubuntu distributions, installed
-acceptance and eventual public RC3 verification retain their own required
-identities; no RC2 result substitutes for them.
+schemas, tracked fixtures, source authority and activation are unchanged.
+RC3 source review, five main workflows, full gates, Ubuntu distributions,
+installed acceptance and public artifact verification keep their own exact
+identities. The separate factual documentation has a later revision and needs
+its own publication/retention/public-byte/full-verifier evidence; an
+artifacts-scope pass supplies no documentation acceptance.
 
 The strict future numeric-stable preparation contract uses paired metadata:
 
@@ -35,21 +34,22 @@ The strict future numeric-stable preparation contract uses paired metadata:
 - Evidence: both `**Unpublished acceptance checklist.**` and
   `**Release scope: stable promotion preparation.**`.
 
-Those markers distinguish future unpublished stable preparation from candidate
-preparation; they do not label current RC3 as stable or publish either version.
-RC3 keeps its existing candidate markers. The new proposal is
-`openspec/changes/fix-unpublished-stable-documentation-guard/`; the six proposals
-retained by RC2 reconciliation remain untouched.
+Those markers label only future unpublished stable preparation. RC3 is a
+published candidate, explicitly not stable. The additional
+`openspec/changes/fix-unpublished-stable-documentation-guard/` proposal does not
+close the six earlier proposals or their external/numerical evidence tasks.
 
-Steps 1–4 below remain future promotion requirements. Do not restart stable
-promotion or replace the accepted candidate table until RC3 earns complete
-acceptance and public verification under a separate publication decision and
-is explicitly selected. Then update the baseline and compare every promotion
-hunk against that accepted tag. The present authorization performs no tagging,
-accepted-commit setting, package/image or formal release-documentation
-publication.
+Steps 1–4 remain future promotion requirements. A separate stable decision
+must explicitly select the accepted candidate and refresh the baseline table,
+complete comparison and permitted-hunk classification before implementation.
+The following table and RC2 results retain the **historical pre-RC3 planning
+baseline**; they are not current stable acceptance or authorization to restart
+promotion. Any future stable package still needs fresh exact-source review,
+gates, distributions, installed acceptance, signed acceptance, publication and
+separate documentation verification. No stable version metadata or release is
+created by this candidate checkpoint.
 
-## Accepted starting point and fixed scope
+## Historical RC2 starting point and fixed scope
 
 | Identity | Value |
 | --- | --- |

@@ -5,6 +5,11 @@ post-publication verification. Pending candidates are labelled separately from
 accepted releases; historical releases remain available without occupying the
 main navigation.
 
+Candidate `1.9.0rc3` is published with verified public packages and images.
+Its [evidence](release-evidence-1.9.0rc3.md) binds the guard correction, exact
+source and actual checks, retaining the initial local failure and accepted
+single retry. Later documentation needs separate verification.
+
 Candidate `1.9.0rc2` is published with verified public packages and images.
 Its [evidence](release-evidence-1.9.0rc2.md) records exact-source, Ubuntu and
 installed-artifact acceptance separately from public checks and later
@@ -18,6 +23,7 @@ runtime baseline with its original [campaign evidence](acceptance-evidence-1.6.0
 
 | Version | Evidence |
 | --- | --- |
+| `1.9.0rc3` | [Published guard-correction candidate; exact-source and public packages/images verified](release-evidence-1.9.0rc3.md) |
 | `1.9.0rc2` | [Published candidate, exact-source qualification and public packages/images verified](release-evidence-1.9.0rc2.md) |
 | `1.9.0rc1` | [Published candidate, exact-source qualification and public artifacts verified](release-evidence-1.9.0rc1.md) |
 | `1.8.2` | [Stable promotion, public artifacts and first C1 documentation checkpoint verified](release-evidence-1.8.2.md) |
