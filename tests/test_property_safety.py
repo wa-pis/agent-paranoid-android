@@ -21,6 +21,10 @@ from test_data_agent.mcp_trino_server import (
     validate_safe_select,
 )
 from test_data_agent.trino_config import TrinoConfig
+from test_data_agent.trino_sql_policy import (
+    parse_select_ast,
+    selected_sensitive_identifier_names,
+)
 from test_data_agent.trino_work_budget import (
     DEFAULT_QUERY_WORK_LIMITS,
     MIN_TRANSPORT_RESPONSE_BYTES,
@@ -46,12 +50,34 @@ ERROR_TEXT = st.text(
 
 
 @given(field=SENSITIVE_FIELD, alias=IDENTIFIER)
+@example(field="email", alias="phone_number")
 def test_safe_select_rejects_likely_pii_under_any_alias(field: str, alias: str) -> None:
     sql = (
         f'SELECT "{field}" AS "{alias}" '
         'FROM analytics.safe_schema.users LIMIT 1'
     )
 
+    with pytest.raises(SqlSafetyError):
+        validate_safe_select(sql)
+
+
+@pytest.mark.parametrize(
+    ("field", "alias", "expected"),
+    [
+        ("synthetic_value", "email", {"email"}),
+        ("email", "synthetic_value", {"email"}),
+        ("email", "phone_number", {"email", "phone_number"}),
+    ],
+)
+def test_safe_select_preserves_source_and_alias_sensitivity(
+    field: str, alias: str, expected: set[str],
+) -> None:
+    sql = (
+        f'SELECT "{field}" AS "{alias}" '
+        'FROM analytics.safe_schema.synthetic_records LIMIT 1'
+    )
+
+    assert selected_sensitive_identifier_names(parse_select_ast(sql)) == expected
     with pytest.raises(SqlSafetyError):
         validate_safe_select(sql)
 
