@@ -92,6 +92,8 @@ nav:
       - Downloads: downloads.md
       - Versions: versions.md
       - Roadmap: roadmap.md
+      - 1.9.0 Preparation: 1.9.0-release-status.md
+      - 1.9.0 Release Notes: release-notes-1.9.0.md
       - 1.9.0rc3 Status: 1.9.0rc3-release-status.md
       - 1.9.0rc3 Release Notes: release-notes-1.9.0rc3.md
       - 1.9.0rc2 Status: 1.9.0rc2-release-status.md
@@ -127,6 +129,8 @@ nav:
         - Скачать: ru/downloads.md
         - Версии: ru/versions.md
         - Дорожная карта: ru/roadmap.md
+        - Подготовка 1.9.0: ru/1.9.0-release-status.md
+        - Изменения 1.9.0: ru/release-notes-1.9.0.md
         - Статус 1.9.0rc3: ru/1.9.0rc3-release-status.md
         - Изменения 1.9.0rc3: ru/release-notes-1.9.0rc3.md
         - Статус 1.9.0rc2: ru/1.9.0rc2-release-status.md

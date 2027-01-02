@@ -4,6 +4,16 @@ All notable changes to this project are documented here.
 
 ## Unreleased
 
+## [1.9.0] - Unpublished preparation
+
+Version and release-documentation promotion of publicly verified 1.9.0rc3.
+The accepted runtime, dependencies, public contracts and safety boundaries are
+unchanged. No additional refactoring or feature is included. This entry is a
+preparation record, not publication evidence; stable 1.8.2 remains recommended.
+See [status](docs/1.9.0-release-status.md),
+[release notes](docs/release-notes-1.9.0.md) and
+[acceptance checklist](docs/release-evidence-1.9.0.md).
+
 ## [1.9.0rc3] - 2027-01-01
 
 Published candidate; exact-source qualification and public package/image acceptance passed.
