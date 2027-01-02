@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wa-pis.github.io/agent-paranoid-android/versions/next/development/after824-code-reduction-plan/" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>После #824: убрать дубли тестовых схем I/O - Agent Paranoid Android</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link href="../../css/print-site.css" rel="stylesheet" />
+        <link href="../../css/print-site-readthedocs.css" rel="stylesheet" />
+        <link href="../../stylesheets/handbook.css" rel="stylesheet" />
+        <link href="../../css/version-select.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "\u041f\u043e\u0441\u043b\u0435 #824: \u0443\u0431\u0440\u0430\u0442\u044c \u0434\u0443\u0431\u043b\u0438 \u0442\u0435\u0441\u0442\u043e\u0432\u044b\u0445 \u0441\u0445\u0435\u043c I/O";
+        var mkdocs_page_input_path = "development/after824-code-reduction-plan.md";
+        var mkdocs_page_url = "/agent-paranoid-android/versions/next/development/after824-code-reduction-plan/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+ 
+<meta name="robots" content="noindex">
+
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+
+          <a href="../.." class="icon icon-home"> Agent Paranoid Android
+        </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<div lang="en">
+
+  
+    
+
+<p class="caption"><span class="caption-text">Start Here</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../..">Overview</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/installation/">Installation</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/first-csv/">First CSV Dataset</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/related-tables/">Related Tables</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/review-output/">Review The Output</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">How-To Guides</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/business-rules/">Add Business Rules</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/postgresql/">Profile PostgreSQL</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/trino/">Profile Through Trino</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/transformation/">Transform Local Data</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/dataset-capacity/">Forecast And Scale Datasets</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/parallel-generation/">Parallel And Streaming CSV</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Integrations</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../how-to/mcp/">Connect An MCP Client</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../ai_integration/">Connect An AI Client</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../operations/containers/">Containers</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Reference</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../reference/">Reference Index</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../concepts/choosing-an-approach/">Choose An Approach</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../concepts/profiles-and-specs/">Profiles And Specs</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../concepts/safety-model/">Safety Model</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Help</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../operations/troubleshooting/">Troubleshooting</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../known-issues/">Known Issues</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Documentation</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../downloads/">Downloads</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../versions/">Versions</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../roadmap/">Roadmap</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../1.9.0-release-status/">1.9.0 Preparation</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../release-notes-1.9.0/">1.9.0 Release Notes</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../1.9.0rc3-release-status/">1.9.0rc3 Status</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../release-notes-1.9.0rc3/">1.9.0rc3 Release Notes</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../1.9.0rc2-release-status/">1.9.0rc2 Status</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../release-notes-1.9.0rc2/">1.9.0rc2 Release Notes</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../1.9.0rc1-release-status/">1.9.0rc1 Status</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../../release-notes-1.9.0rc1/">1.9.0rc1 Release Notes</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<ul>
+  <li class="toctree-l1">
+    <a class="reference internal" href="../../history/">History And Maintenance</a>
+  </li>
+</ul>
+
+  
+
+  
+    
+  
+
+</div>
+
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+<i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+<a href="../..">Agent Paranoid Android</a>
+
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">После #824: убрать дубли тестовых схем I/O</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/wa-pis/agent-paranoid-android/edit/main/docs/development/after824-code-reduction-plan.md">Edit on wa-pis/agent-paranoid-android</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+
+
+
+
+<nav class="language-switch" aria-label="Language / Язык">
+  
+    <strong lang="en" aria-current="true">English</strong> ·
+    <a href="../../ru/" hreflang="ru" lang="ru">Русский (главная)</a>
+  
+</nav>
+
+<div lang="en">
+
+<aside class="documentation-identity" aria-label="Documentation version">
+  <strong>Development / not stable</strong> · Package 1.9.0
+  <br>Package source 5f30802c4575cd32f57c3f40b2562f93f0fa91ca
+  <br>Documentation 5f30802c4575cd32f57c3f40b2562f93f0fa91ca
+  <br><a href="../../../../versions/stable/">Stable version selector</a> · <a href="../../downloads/">Downloads</a>
+</aside>
+
+
+
+                <h1 id="824-io">После #824: убрать дубли тестовых схем I/O<a class="headerlink" href="#824-io" title="Permanent link">&para;</a></h1>
+<p>Статус: <strong>реализовано и проверено; подготовлено к публикации отдельным draft PR</strong>.
+В <code>tests/test_io_workflows.py</code> восемь одинаковых <code>DatasetProfile</code> и три одинаковых
+<code>DatasetSpec</code> заменены двумя частными типизированными фабриками. Это сокращение
+тестового кода. Рабочий код приложения и его публичное поведение сохранены.</p>
+<h2 id="_1">База и границы<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p>Удалённая default-ветка разрешена как <code>main</code>, fetch выполнен:
+<code>36189ab4b3a432ac54a7676932ea782accdd7154</code> (слияние #824).
+Отдельная ветка плана — <code>codex/plan-code-reduction-after824</code>, начальный HEAD
+равен базе, ahead/behind 0/0. Исходная чистая ветка пользователя
+<code>codex/prepare-1-9-resource-evidence</code> на <code>8579e0abefa830c43aafcb9a7d9dba20cae74597</code>
+сохранена; на момент fetch она отстаёт от main на 27 коммитов.</p>
+<p>Изменены только указанный тестовый файл и этот план.
+Существующие импорты моделей сохранены. Новые модули, зависимости, фикстуры,
+параметризации, публичные API, спецификации и activation patches не добавлены.
+После локальной приёмки разрешены коммит этих двух файлов, push ветки и
+отдельный draft PR. Результаты CI фиксируются в PR; слияние и релиз не входят
+в текущий объём.</p>
+<h2 id="_2">Какие дубли удалены<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<p>Номера строк относятся к базе выше. Все выражения внутри каждой группы имеют
+одинаковый AST, включая аргументы и их порядок.</p>
+<table>
+<thead>
+<tr>
+<th>Группа</th>
+<th>Диапазон</th>
+<th>Тест</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Profile</td>
+<td>258–267</td>
+<td><code>test_validate_generation_bundle_rejects_incomplete_artifacts</code></td>
+</tr>
+<tr>
+<td>Profile</td>
+<td>291–300</td>
+<td><code>test_single_entity_bundle_requires_approval_to_replace_siblings</code></td>
+</tr>
+<tr>
+<td>Profile</td>
+<td>799–808</td>
+<td><code>test_staged_workflows_remove_temp_output_when_time_budget_expires</code></td>
+</tr>
+<tr>
+<td>Profile</td>
+<td>887–896</td>
+<td><code>test_review_bundle_removes_staging_on_cancellation</code></td>
+</tr>
+<tr>
+<td>Profile</td>
+<td>924–933</td>
+<td><code>test_single_entity_bundle_removes_staging_on_cancellation</code></td>
+</tr>
+<tr>
+<td>Profile</td>
+<td>959–968</td>
+<td><code>test_staged_workflows_remove_partial_output_on_disk_exhaustion</code></td>
+</tr>
+<tr>
+<td>Profile</td>
+<td>1040–1049</td>
+<td><code>test_folder_publication_rolls_back_interruption_after_atomic_rename</code></td>
+</tr>
+<tr>
+<td>Profile</td>
+<td>1085–1094</td>
+<td><code>test_single_entity_commit_restores_existing_files_when_interrupted</code></td>
+</tr>
+<tr>
+<td>Spec</td>
+<td>565–573</td>
+<td><code>test_generation_manifest_includes_business_validation_status</code></td>
+</tr>
+<tr>
+<td>Spec</td>
+<td>764–772</td>
+<td><code>test_generate_dataset_bundle_rejects_estimated_oversized_output</code></td>
+</tr>
+<tr>
+<td>Spec</td>
+<td>862–870</td>
+<td><code>test_generate_dataset_bundle_removes_staging_on_cancellation</code></td>
+</tr>
+</tbody>
+</table>
+<p>Перед первым тестом добавлены <code>_status_orders_profile() -&gt; DatasetProfile</code> и
+<code>_status_orders_spec() -&gt; DatasetSpec</code>. Каждая фабрика возвращает прежний
+конструктор целиком: entity <code>orders</code>, <code>row_count=1</code>, поле <code>status</code> типа <code>string</code>;
+профиль также сохраняет <code>source_type="json_profile"</code>. Все вложенные модели,
+списки и generation settings создаются заново при каждом вызове.</p>
+<p>Заменены ровно 11 выражений на соответствующий вызов без аргументов. Другие
+варианты схем, имена тестов, декораторы, assertions, seed/count/format,
+вызовы workflow, точки monkeypatch и порядок действий сохранены. Общие
+изменяемые модели, кэш, module-level instances, фабрики с параметрами и
+обёртки выполнения операций не добавлены. Локальная мутация
+<code>spec.generation_settings.mode</code> в тесте business-validation manifest сохранена.</p>
+<h2 id="_3">Метрики: фактические до и после<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<p>«До» измерено на неизменённом HEAD выше, «после» — на сохранённом изменённом
+файле. Исходный прогноз −71 физическая и −75 непустых строк подтвердился.
+Строки считаются через <code>read_text().splitlines()</code>, непустые — через
+<code>bool(line.strip())</code>; определения функций и <code>assert</code> — по AST.</p>
+<table>
+<thead>
+<tr>
+<th>Метрика</th>
+<th style="text-align: right;">До, факт</th>
+<th style="text-align: right;">После, факт</th>
+<th style="text-align: right;">Разница</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Физические строки файла</td>
+<td style="text-align: right;">1218</td>
+<td style="text-align: right;">1147</td>
+<td style="text-align: right;">−71</td>
+</tr>
+<tr>
+<td>Непустые строки файла</td>
+<td style="text-align: right;">1049</td>
+<td style="text-align: right;">974</td>
+<td style="text-align: right;">−75</td>
+</tr>
+<tr>
+<td>Определения выбранных конструкторов</td>
+<td style="text-align: right;">8 + 3</td>
+<td style="text-align: right;">1 + 1</td>
+<td style="text-align: right;">−9</td>
+</tr>
+<tr>
+<td>Функции, включая вложенные</td>
+<td style="text-align: right;">52</td>
+<td style="text-align: right;">54</td>
+<td style="text-align: right;">+2</td>
+</tr>
+<tr>
+<td>Тестовые функции / собранные pytest-случаи</td>
+<td style="text-align: right;">34 / 41</td>
+<td style="text-align: right;">34 / 41</td>
+<td style="text-align: right;">0 / 0</td>
+</tr>
+<tr>
+<td>Проверки <code>assert</code> / parametrize-декораторы</td>
+<td style="text-align: right;">125 / 5</td>
+<td style="text-align: right;">125 / 5</td>
+<td style="text-align: right;">0 / 0</td>
+</tr>
+<tr>
+<td>Python-файлы / физические строки <code>tests/</code></td>
+<td style="text-align: right;">288 / 78 152</td>
+<td style="text-align: right;">288 / 78 081</td>
+<td style="text-align: right;">0 / −71</td>
+</tr>
+<tr>
+<td>Python-файлы / физические строки <code>src/test_data_agent/</code></td>
+<td style="text-align: right;">184 / 42 473</td>
+<td style="text-align: right;">184 / 42 473</td>
+<td style="text-align: right;">0 / 0</td>
+</tr>
+</tbody>
+</table>
+<p>Бюджет включает обе новые фабрики и их оформление: 25 физических и 21 непустая
+строка. Расчёт: <code>1218 − 8×(10−1) − 3×(9−1) + 25 = 1147</code>;
+непустые: <code>1049 − 8×9 − 3×8 + 21 = 974</code>.
+Документация считается отдельно: уменьшение всего Git-дерева не заявляется.
+Оформление не уплотнялось, комментарии не удалялись.</p>
+<h2 id="_4">Почему выбран этот участок<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<p>В открытых #829–#834 уже идут отдельные изменения моделей результата,
+provider projection, capacity, numeric dispatch, CLI presenter и streaming
+validation. Их файлы не входят в этот план. #829 меняет runtime-владелец
+<code>io.workflows</code>, но не <code>tests/test_io_workflows.py</code>; импорт и вызовы workflow
+в выбранных тестах остаются прежними.</p>
+<p>Ограниченный просмотр альтернатив дал меньший выигрыш: объединение условных
+проверок в <code>rules/contract.py</code> прогнозирует −9 строк, добавляя ветвление;
+объединение отказов в <code>providers/gigachat.py</code> — −8 строк рядом с чувствительной
+логикой восстановления категорий. Они не входят в выбранную задачу.</p>
+<h2 id="_5">Выполненная реализация и приёмка<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Повторно получен main; база не изменилась. До правки сохранены хеш исходника,
+   метрики и collection. Все 11 диапазонов подтверждены независимым чтением HEAD.</li>
+<li>Добавлены две фабрики и 11 замен из таблицы. Вызовы конструкторов остаются
+   на прежних местах выполнения; фабрики разрешают имена моделей при вызове
+   и не имеют заранее созданных объектов в defaults.</li>
+<li>Вызовы фабрик развёрнуты в AST; удалены только два новых определения.
+   <strong>Полный AST модуля совпал с исходным</strong> без учёта координат. Сохранены
+   операции/monkeypatch и все 41 node ID в прежнем порядке.</li>
+<li>Выполнены <code>python -m pytest -q tests/test_io_workflows.py</code>,
+   <code>python -m ruff check tests/test_io_workflows.py</code>, collection до/после и
+   <code>git diff --check</code>. Использовано существующее окружение с закреплёнными
+   зависимостями и явным <code>PYTHONPATH</code>, содержащим <code>src</code> и корень выбранного
+   worktree; происхождение импортированного runtime также проверено.</li>
+<li>Весь файл повторно измерен, включая фабрики. Независимое ревью полного
+   Python diff подтвердило метрики и сохранение поведения без замечаний.</li>
+</ol>
+<h2 id="_6">Результаты проверок<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
+<ul>
+<li>До реализации: collection <strong>41</strong>, focused pytest <strong>41 passed</strong>; исходник
+  совпадает с проверенным baseline по SHA256.</li>
+<li>После реализации: <strong>41 passed</strong>, без пропусков; Ruff и <code>git diff --check</code>
+  проходят. Имена и порядок собранных случаев не изменились.</li>
+<li>Прямым вызовом фабрик проверены непересекающиеся графы изменяемых объектов:
+  по 10 объектов для профиля и по 14 для спецификации. Изменение поля или
+  <code>generation_settings.mode</code> в одном экземпляре не влияет на второй.</li>
+<li>Независимое read-only ревью реализации: замечаний нет; отдельно повторены
+  разворачивание полного AST, фактические метрики и проверки изоляции мутаций.
+  SHA256 проверенного Python-файла:
+  <code>10d2df511a2c242f6c8bc48edd6b4d02ade8aa9659ff90d89715c619754327b9</code>.</li>
+<li>Временные JSON-метрики до/после, collection и JUnit находятся локально в
+  <code>.cache/apa-code-reduction-after824/evidence/</code>. В публикуемые изменения входят
+  только тестовый файл и этот план; временные доказательства не добавляются.</li>
+</ul>
+              
+</div>
+
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/wa-pis/agent-paranoid-android" class="fa fa-code-fork" style="color: #fcfcfc"> wa-pis/agent-paranoid-android</a>
+        </span>
+    
+    
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../search/main.js"></script>
+      <script src="../../js/version-select.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,52 @@
+{
+  "source_commit": "3b33a4a00fd5890a43dc534168f059e874c1ef9a",
+  "archive_date": "2026-12-11",
+  "timezone": "Europe/Samara",
+  "files": [
+    {
+      "previous_path": "openspec/changes/extract-workspace-path-policy/design.md",
+      "archive_path": "openspec/changes/archive/2026-12-11-extract-workspace-path-policy/design.md",
+      "sha256": "2e4415e0f728732afd2e1a442ca6a434abbceb821112b0a2e3fa10c7488881e7"
+    },
+    {
+      "previous_path": "openspec/changes/extract-workspace-path-policy/proposal.md",
+      "archive_path": "openspec/changes/archive/2026-12-11-extract-workspace-path-policy/proposal.md",
+      "sha256": "874c19ac2b4c09e78d9ca0aaca63558055ee95aa4d7cb940f20286136b2f47ae"
+    },
+    {
+      "previous_path": "openspec/changes/extract-workspace-path-policy/public-contract-overlay.patch",
+      "archive_path": "openspec/changes/archive/2026-12-11-extract-workspace-path-policy/public-contract-overlay.patch",
+      "sha256": "1f70b42bedee2feb6d67e8c429d0ce002ff1341a740154f186a6a89c3c49f24e"
+    },
+    {
+      "previous_path": "openspec/changes/extract-workspace-path-policy/specs/agent-orchestration/spec.md",
+      "archive_path": "openspec/changes/archive/2026-12-11-extract-workspace-path-policy/specs/agent-orchestration/spec.md",
+      "sha256": "7b0233b503f88842234ee155068e48a6876d776c19baaad939c62bc8abe7af00"
+    },
+    {
+      "previous_path": "openspec/changes/extract-workspace-path-policy/tasks.md",
+      "archive_path": "openspec/changes/archive/2026-12-11-extract-workspace-path-policy/tasks.md",
+      "sha256": "ff572006104416176b8fa20cdc2579d6b1c9e832e4590fd2977e8d6b86daa9ab"
+    },
+    {
+      "previous_path": "openspec/changes/inject-session-budget-factory/proposal.md",
+      "archive_path": "openspec/changes/archive/2026-12-11-inject-session-budget-factory/proposal.md",
+      "sha256": "477dfd3975cafc403ec0b1968ba9d80e5d40361e29a57903aa9ef81464875a2d"
+    },
+    {
+      "previous_path": "openspec/changes/inject-session-budget-factory/public-contract-overlay.patch",
+      "archive_path": "openspec/changes/archive/2026-12-11-inject-session-budget-factory/public-contract-overlay.patch",
+      "sha256": "c4b07074af78c86bf242de56276fc8d76324bd66254ae0099c04aaa8039c44b1"
+    },
+    {
+      "previous_path": "openspec/changes/inject-session-budget-factory/specs/agent-orchestration/spec.md",
+      "archive_path": "openspec/changes/archive/2026-12-11-inject-session-budget-factory/specs/agent-orchestration/spec.md",
+      "sha256": "01dd865ef7038970e93daca68b2e361c015f01417320904e3b3dc4d3895a947b"
+    },
+    {
+      "previous_path": "openspec/changes/inject-session-budget-factory/tasks.md",
+      "archive_path": "openspec/changes/archive/2026-12-11-inject-session-budget-factory/tasks.md",
+      "sha256": "3179f203773a9d547dd86a56bc12b19f50fbc5fd441dcfaa61be869bbfcd24bd"
+    }
+  ]
+}

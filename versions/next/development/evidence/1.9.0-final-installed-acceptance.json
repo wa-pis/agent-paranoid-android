@@ -1,0 +1,69 @@
+{
+  "integration_sha": "1b76a056c9c023af2c2807288ae6887b5fbc269d",
+  "automated_only": true,
+  "participant_pilot": false,
+  "runs": [
+    {
+      "artifact": "wheel",
+      "first_valid_workflow_seconds": 1.545679625000048,
+      "timing_excludes": "already installed locked dependencies and artifact; build, download, installation and operator review excluded",
+      "seed": 24680,
+      "csv_identical": true,
+      "csv_sha256": {
+        "customers.csv": "221b2da5837e430d98833f1c7087d617ad4dceee33fb7658f0bd887782564987",
+        "orders.csv": "b0a6ca612986cd6ea2107a9c815559dea2275cd28d952fe14c181cf93eeac8af",
+        "order_items.csv": "969bb109a5643e480988b9e588041feffaf8e2131ae6590965b495944f596930"
+      },
+      "revalidation_kept_original_report": true,
+      "etl": {
+        "financial_totals_reconciled": true,
+        "rejected_invalid_mutations": 4,
+        "row_counts": {
+          "customers": 12,
+          "order_items": 12,
+          "orders": 12
+        },
+        "target": "sqlite_memory"
+      },
+      "ddl_seed": 7,
+      "ddl_row_counts": {
+        "catalog_items": 7,
+        "purchases": 7
+      },
+      "ddl_validation_valid": true,
+      "malformed_argument_redacted": true,
+      "scratch_removed": true
+    },
+    {
+      "artifact": "sdist",
+      "first_valid_workflow_seconds": 1.5684423750008136,
+      "timing_excludes": "already installed locked dependencies and artifact; build, download, installation and operator review excluded",
+      "seed": 24680,
+      "csv_identical": true,
+      "csv_sha256": {
+        "customers.csv": "221b2da5837e430d98833f1c7087d617ad4dceee33fb7658f0bd887782564987",
+        "orders.csv": "b0a6ca612986cd6ea2107a9c815559dea2275cd28d952fe14c181cf93eeac8af",
+        "order_items.csv": "969bb109a5643e480988b9e588041feffaf8e2131ae6590965b495944f596930"
+      },
+      "revalidation_kept_original_report": true,
+      "etl": {
+        "financial_totals_reconciled": true,
+        "rejected_invalid_mutations": 4,
+        "row_counts": {
+          "customers": 12,
+          "order_items": 12,
+          "orders": 12
+        },
+        "target": "sqlite_memory"
+      },
+      "ddl_seed": 7,
+      "ddl_row_counts": {
+        "catalog_items": 7,
+        "purchases": 7
+      },
+      "ddl_validation_valid": true,
+      "malformed_argument_redacted": true,
+      "scratch_removed": true
+    }
+  ]
+}

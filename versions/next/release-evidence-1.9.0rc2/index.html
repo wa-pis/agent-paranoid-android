@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://wa-pis.github.io/agent-paranoid-android/versions/next/release-evidence-1.9.0rc2/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>1.9.0rc2 release evidence - Agent Paranoid Android</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link href="../css/print-site.css" rel="stylesheet" />
+        <link href="../css/print-site-readthedocs.css" rel="stylesheet" />
+        <link href="../stylesheets/handbook.css" rel="stylesheet" />
+        <link href="../css/version-select.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "1.9.0rc2 release evidence";
+        var mkdocs_page_input_path = "release-evidence-1.9.0rc2.md";
+        var mkdocs_page_url = "/agent-paranoid-android/versions/next/release-evidence-1.9.0rc2/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+ 
+<meta name="robots" content="noindex">
+
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+
+          <a href=".." class="icon icon-home"> Agent Paranoid Android
+        </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<div lang="en">
+
+  
+    
+
+<p class="caption"><span class="caption-text">Start Here</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="..">Overview</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../getting-started/installation/">Installation</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../getting-started/first-csv/">First CSV Dataset</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../getting-started/related-tables/">Related Tables</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../getting-started/review-output/">Review The Output</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">How-To Guides</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../how-to/business-rules/">Add Business Rules</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../how-to/postgresql/">Profile PostgreSQL</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../how-to/trino/">Profile Through Trino</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../how-to/transformation/">Transform Local Data</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../how-to/dataset-capacity/">Forecast And Scale Datasets</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../how-to/parallel-generation/">Parallel And Streaming CSV</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Integrations</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../how-to/mcp/">Connect An MCP Client</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../ai_integration/">Connect An AI Client</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../operations/containers/">Containers</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Reference</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../reference/">Reference Index</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../concepts/choosing-an-approach/">Choose An Approach</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../concepts/profiles-and-specs/">Profiles And Specs</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../concepts/safety-model/">Safety Model</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Help</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../operations/troubleshooting/">Troubleshooting</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../known-issues/">Known Issues</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<p class="caption"><span class="caption-text">Documentation</span></p>
+<ul>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../downloads/">Downloads</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../versions/">Versions</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../roadmap/">Roadmap</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../1.9.0-release-status/">1.9.0 Preparation</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../release-notes-1.9.0/">1.9.0 Release Notes</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../1.9.0rc3-release-status/">1.9.0rc3 Status</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../release-notes-1.9.0rc3/">1.9.0rc3 Release Notes</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../1.9.0rc2-release-status/">1.9.0rc2 Status</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../release-notes-1.9.0rc2/">1.9.0rc2 Release Notes</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../1.9.0rc1-release-status/">1.9.0rc1 Status</a></li>
+  
+  <li class="toctree-l1"><a class="reference internal" href="../release-notes-1.9.0rc1/">1.9.0rc1 Release Notes</a></li>
+  
+</ul>
+
+  
+
+  
+    
+
+<ul>
+  <li class="toctree-l1">
+    <a class="reference internal" href="../history/">History And Maintenance</a>
+  </li>
+</ul>
+
+  
+
+  
+    
+  
+
+</div>
+
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+<i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+<a href="..">Agent Paranoid Android</a>
+
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">1.9.0rc2 release evidence</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/wa-pis/agent-paranoid-android/edit/main/docs/release-evidence-1.9.0rc2.md">Edit on wa-pis/agent-paranoid-android</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+
+
+
+
+<nav class="language-switch" aria-label="Language / Язык">
+  
+    <strong lang="en" aria-current="true">English</strong> ·
+    <a href="../ru/release-evidence-1.9.0rc2/" hreflang="ru" lang="ru">Русский</a>
+  
+</nav>
+
+<div lang="en">
+
+<aside class="documentation-identity" aria-label="Documentation version">
+  <strong>Historical / maintainer material</strong> · Package 1.9.0
+  <br>Package source 5f30802c4575cd32f57c3f40b2562f93f0fa91ca
+  <br>Documentation 5f30802c4575cd32f57c3f40b2562f93f0fa91ca
+  <br><a href="../../../versions/stable/">Stable version selector</a> · <a href="../downloads/">Downloads</a>
+</aside>
+
+
+
+                <h1 id="190rc2-release-evidence">1.9.0rc2 release evidence<a class="headerlink" href="#190rc2-release-evidence" title="Permanent link">&para;</a></h1>
+<p>English · <a href="../ru/release-evidence-1.9.0rc2/">Русский</a></p>
+<p><strong>Published candidate; public artifacts verified.</strong> The owner authorized signed
+acceptance and publication on 2026-12-31. Stable 1.8.2 remains recommended.
+The <a href="https://github.com/wa-pis/agent-paranoid-android/blob/7cc406b3481a0d0dc915b5b1aecd23410db7321d/docs/release-evidence-1.9.0rc2.md">immutable tagged checklist</a>
+retains the earlier no-publication preparation decision; this later factual
+record does not rewrite it. See <a href="../1.9.0rc2-release-status/">status</a>,
+<a href="../release-notes-1.9.0rc2/">release notes</a> and
+<a href="../release/#190rc2-published-candidate">release process</a>.</p>
+<h2 id="accepted-source-and-signed-identity">Accepted source and signed identity<a class="headerlink" href="#accepted-source-and-signed-identity" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Identity</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Signed annotated tag</td>
+<td><code>v1.9.0rc2</code></td>
+</tr>
+<tr>
+<td>Tag object</td>
+<td><code>5e800b21174db5a434bb7892ce1fcbf48bf42734</code></td>
+</tr>
+<tr>
+<td>Accepted package source</td>
+<td><code>7cc406b3481a0d0dc915b5b1aecd23410db7321d</code></td>
+</tr>
+<tr>
+<td>Accepted tree</td>
+<td><code>8b5edeeffaa7d5738f45f42cf4ba6798c46f06de</code></td>
+</tr>
+<tr>
+<td>Independently reviewed composition</td>
+<td><code>203170e06cc5e9b2cdb17e9d6620d36e8dab1b45</code>; identical complete tree</td>
+</tr>
+<tr>
+<td>Commit-derived SOURCE_DATE_EPOCH</td>
+<td><code>1798664412</code></td>
+</tr>
+<tr>
+<td>Published comparison baseline</td>
+<td><code>v1.9.0rc1</code>, source <code>21e4b9c80f3ee7c5a439bc27222326569c457879</code></td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://github.com/wa-pis/agent-paranoid-android/pull/846#signed-acceptance-for-v190rc2">PR #846 signed acceptance</a>
+records independent technical AI review of complete source, safety/policy
+composition and actual artifacts. The integrated candidate includes #845/main
+<code>f99231876089c4b24c5e58fefb0546b99d16731e</code> and its #838–#840 refactoring
+stack, the three #844 test repairs, the documentation workflow classification
+guard and release metadata. No blocking P1/P2 findings remain. This is technical
+AI review, not a human security audit or dataset approval.</p>
+<p>The schema-1 signed manifest binds this exact source, eighteen findings,
+independent exact-source AI approval, four main gate entries and both Ubuntu
+distribution hashes below. RC6-S1–S4/S7–S19 are closed within their technical
+source/artifact/regression scope. S20 is approved only for the observable GitHub
+controls described below. Tag/package/signature/acceptance validators passed
+before the single remote tag push; <code>RELEASE_ACCEPTED_COMMIT</code> was set and read
+back as the exact package SHA.</p>
+<h2 id="exact-source-qualification">Exact-source qualification<a class="headerlink" href="#exact-source-qualification" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Gate</th>
+<th>Successful run</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CI</td>
+<td><a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/52838933401">52838933401</a></td>
+</tr>
+<tr>
+<td>Containers</td>
+<td><a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/52838933232">52838933232</a></td>
+</tr>
+<tr>
+<td>Documentation</td>
+<td><a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/52838933181">52838933181</a></td>
+</tr>
+<tr>
+<td>Security</td>
+<td><a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/52838933352">52838933352</a></td>
+</tr>
+<tr>
+<td>OpenSSF Scorecard</td>
+<td><a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/52838933491">52838933491</a></td>
+</tr>
+<tr>
+<td>Ubuntu no-publish preflight</td>
+<td><a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/52839828511">52839828511</a></td>
+</tr>
+</tbody>
+</table>
+<p>The five main workflows used the exact package SHA. Scorecard is separate from
+the manifest's four gate keys. Python 3.11–3.15 CI passed 8,246 tests with 35
+conditional skips per interpreter and 93.11–93.15% line coverage. Fictional
+PostgreSQL/Trino, configured security scans, strict docs/OpenSpec and six
+container target/platform build, health and synthetic workload checks passed.
+Configured Trivy checks passed; this is not a zero-vulnerability claim.</p>
+<p>The local full release gate passed 8,293 tests with 34 skips and 93.14% line
+coverage. Ubuntu 26.04.1 LTS/Python 3.12.16 preflight passed 8,246/35 with 93.15%
+line coverage; pytest took 726.37s. Its two docs-group module skips replace 48
+cases run by the dedicated Documentation workflow; one Linux resource case
+explains the remaining local difference (<code>8293 - 48 + 1 = 8246</code>). Source and
+environment identities remain attached to their own results.</p>
+<p>The independently reviewed installed-artifact matrix passed all 22 unique
+profiles in one actual attempt, with 220 successful commands and no failed
+command attempts. It covered Python 3.11–3.14, wheel/extras, two sdist profiles,
+seven actual MCP stdio profiles and two upgrades from the official stable
+1.8.2 wheel. All created environments were removed. The local matrix used
+macOS/ARM64; it is separate from Ubuntu preflight and public-index acceptance.
+Cross-Python byte identity is not claimed.</p>
+<p>Earlier feature-head <code>b80c9a6c764e519943bdd6809d1364b4b505c12e</code> excluded #845;
+its receipts and all RC1 receipts remain historical. They are not reused as
+final-main results. Exact-main evidence was retained outside the frozen source,
+with independent readback of its bounded 384-file archive. Evidence collection
+did not mutate the source being qualified.</p>
+<h2 id="distributions-and-actual-publication">Distributions and actual publication<a class="headerlink" href="#distributions-and-actual-publication" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Distribution</th>
+<th style="text-align: right;">Bytes</th>
+<th>Accepted and public SHA-256</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>agent_paranoid_android-1.9.0rc2-py3-none-any.whl</code></td>
+<td style="text-align: right;">499721</td>
+<td><code>5e738cceaa0c5fd57168d39bc75b966f4c0214cddded5ee3b50c1953b9944269</code></td>
+</tr>
+<tr>
+<td><code>agent_paranoid_android-1.9.0rc2.tar.gz</code></td>
+<td style="text-align: right;">4030783</td>
+<td><code>11bb9b2029f9359633a7b7e58be9bdaceebec6802fe8fc98984c49d7cf4e6dfe</code></td>
+</tr>
+</tbody>
+</table>
+<p>Ubuntu artifact ZIP SHA-256
+<code>164978b4437a1f4a27a5d3434ad47b4623b0a07db04eb107eee604abc79ae1e4</code>
+matched the API artifact digest. All 203 wheel runtime payloads, 208 RECORD
+entries and 1,986 tracked sdist files were independently bound to exact Git
+source. The wheel rebuilt from the sdist matched the Ubuntu wheel bytes.</p>
+<p><a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/52911702508">Release 52911702508</a>,
+automatically dispatched <a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/52913027745">PyPI 52913027745</a>
+and <a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/52911702298">Containers 52911702298</a>
+completed successfully on their first attempts. The public
+<a href="https://github.com/wa-pis/agent-paranoid-android/releases/tag/v1.9.0rc2">GitHub Release</a>
+was published at <code>2026-12-31T06:04:15Z</code>; the package is on
+<a href="https://pypi.org/project/agent-paranoid-android/1.9.0rc2/">PyPI</a>.
+The tagged Release and Containers full gates each passed 8,246/35 on Python
+3.12.16 with 93.15% line coverage (23,109 total lines; 1,584 missing). Their
+pytest times were 552.27s and 525.86s respectively, separate from preflight.</p>
+<p>All five public Release assets matched API digests; all four SHA256SUMS entries
+matched. Wheel and sdist matched the signed acceptance and official PyPI bytes
+and metadata. The portable Sigstore bundle verified with the exact <code>release.yml</code>
+signer, tag source ref, source digest and hosted-runner requirement. These are
+actual public bytes, separate from local build results. The Release API reports
+<code>immutable=false</code>; protected tag refs and signed artifact identities are
+separate controls.</p>
+<h2 id="public-artifact-verification">Public artifact verification<a class="headerlink" href="#public-artifact-verification" title="Permanent link">&para;</a></h2>
+<p><a href="https://github.com/wa-pis/agent-paranoid-android/actions/runs/52915732559">Artifacts verifier 52915732559</a>
+passed all 13 jobs on its first attempt: one immutable release resolution,
+eight public installation profiles (<code>base</code>, <code>trino</code>, <code>mcp</code>, <code>mcp-trino</code>,
+<code>parquet</code>, <code>profiling</code>, <code>openai</code>, <code>all</code>), one Python workflow and three published
+containers. It checked hash-pinned installation, doctor/demo, upgrade from
+public 0.12.0, fictional seeded agent planning, approval, validation and audit
+verification. These public cells are separate from the 22-profile
+pre-publication matrix. The documentation step was skipped for artifacts scope
+and is not counted as a docs pass.</p>
+<p>Each public GHCR index contains linux/amd64, linux/arm64 and attestations:</p>
+<table>
+<thead>
+<tr>
+<th>Target (<code>ghcr.io/wa-pis/agent-paranoid-android-&lt;target&gt;</code>)</th>
+<th>Verified index digest</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cli</code></td>
+<td><code>sha256:cb6379d2a21ec45908c8f4f2395279c2cf9d60efd445dae556dbbfa2d86d8cc9</code></td>
+</tr>
+<tr>
+<td><code>generator-mcp</code></td>
+<td><code>sha256:b1d3288a03d74804f31db4a88d34e45a88023e630434fa6feaacf8339fbe2d8f</code></td>
+</tr>
+<tr>
+<td><code>trino-mcp</code></td>
+<td><code>sha256:1b1a0d47a01ccfaee98145a91fabfbbf3d7d3b3ba6a3fd9dcfa68437bc107d8a</code></td>
+</tr>
+</tbody>
+</table>
+<p>The verifier checked BuildKit SBOM, GitHub provenance and keyless Cosign
+signatures for the immutable indexes, then pulled and ran each on AMD64 under
+hardened settings. This evidence is the successful exact-source workflow and
+retained actual run log, not duplicate local container execution. ARM64 runtime
+evidence belongs to the separate six target/platform pre-publication checks;
+the public verifier did not execute ARM64 workloads.</p>
+<h2 id="control-scope-and-remaining-debt">Control scope and remaining debt<a class="headerlink" href="#control-scope-and-remaining-debt" title="Permanent link">&para;</a></h2>
+<p>Fresh readbacks on 2026-12-31 confirmed active main ruleset 19376395 (signed
+commits, strict checks, PR/thread resolution, zero required approving reviews)
+and tag ruleset 19637531 (no deletion/update/non-FF); neither has configured
+bypass actors. The <code>pypi</code> environment allows main/v*, has no required reviewer
+and permits administrator bypass. Default workflow tokens are read-only and
+cannot approve PRs. Actions policy is <code>allowed_actions=all</code> and
+<code>sha_pinning_required=false</code>. Private PyPI administrator/Trusted Publisher
+settings and human identities were not inspected.</p>
+<p>Deferred #803 changes asset-upload/replacement and immutable-release lifecycle.
+The pinned release uses its reviewed action for first creation with fixed owned
+asset patterns and no pre-existing assets to replace. Historical glob/minimatch
+advisory candidates are not declared fixed. A workflow/runtime correction needs
+a new reviewed source and candidate, never retagging this release.</p>
+<p>The <a href="../development/deep-refactor-original-targets/">refactoring ledger</a> retains
+its bounded measurements and unfinished numerical goals; no general speedup or
+new broad benchmark is claimed. Human security audit, participant ETL pilot,
+authenticated Trino provenance, competitor comparison and larger relational
+capacity remain open. Publication grants no real-source access, dataset
+authorization, local preservation consent or new transformation activation.</p>
+<h2 id="separate-documentation-revision">Separate documentation revision<a class="headerlink" href="#separate-documentation-revision" title="Permanent link">&para;</a></h2>
+<p>Package/tag source is permanently <code>7cc406b3481a0d0dc915b5b1aecd23410db7321d</code>.
+This factual update has its own <code>documentation_revision</code>, exposed separately
+from <code>package_commit</code> in <code>documentation.json</code>. Verify each documentation
+checkpoint separately with exact-revision Pages evidence, retained-build/served-byte
+comparison and full-verifier receipts; the artifacts-only verifier above proves
+no later documentation revision. The numbered RC2 edition and <code>next</code> alias are labelled
+release candidate / not stable. Root/stable, catalog and default pins remain on
+1.8.2. The tagged README and PyPI long description retain the original
+preparation checkpoint. Old RC1 publication records and the immutable
+pre-publication RC2 archive retain their original identities and no-publication
+boundary. The later owner authorization applies to this candidate only;
+it does not authorize stable 1.9.0 or unrelated roadmap completion.</p>
+              
+</div>
+
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/wa-pis/agent-paranoid-android" class="fa fa-code-fork" style="color: #fcfcfc"> wa-pis/agent-paranoid-android</a>
+        </span>
+    
+    
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../search/main.js"></script>
+      <script src="../js/version-select.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
