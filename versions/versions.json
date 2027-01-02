@@ -2,9 +2,7 @@
   {
     "version": "1.9.0rc3",
     "title": "1.9.0rc3 (release candidate)",
-    "aliases": [
-      "next"
-    ]
+    "aliases": []
   },
   {
     "version": "1.9.0rc2",
