@@ -4,6 +4,13 @@ All notable changes to this project are documented here.
 
 ## Unreleased
 
+### Fixed
+
+- Correct the English and Russian MCP walkthroughs to validate generated data
+  with its saved effective DatasetSpec and matching manifest. Clarify stable
+  installation, candidate-only DDL/JSON Schema examples and first-scenario
+  navigation. Application behavior is unchanged.
+
 ## [1.9.0rc3] - 2027-01-01
 
 Published candidate; exact-source qualification and public package/image acceptance passed.

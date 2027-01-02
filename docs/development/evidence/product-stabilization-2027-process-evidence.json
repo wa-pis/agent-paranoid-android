@@ -1,0 +1,3828 @@
+{
+  "schema_version": 1,
+  "fetched_at": "2027-01-02T12:43:50.161422+00:00",
+  "source": "GitHub primary REST workflow-run metadata and latest-attempt jobs API; no logs/reruns",
+  "repository": "wa-pis/agent-paranoid-android",
+  "release": "1.9.0rc3",
+  "package_sha": "2059d8a58045b148a0f4d2fc82295ffc83e44974",
+  "durations_note": "Run duration is run_started_at to last actual job completed_at; API updated_at also recorded. Job duration sum includes overlapping parallel jobs and is not billed runner minutes or elapsed wall time. Steps are nested, not added again.",
+  "runs": [
+    {
+      "id": 53179763981,
+      "name": "Release",
+      "event": "push",
+      "head_branch": "v1.9.0rc3",
+      "head_sha": "2059d8a58045b148a0f4d2fc82295ffc83e44974",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "created_at": "2027-01-01T18:21:15Z",
+      "run_started_at": "2027-01-01T18:21:15Z",
+      "updated_at": "2027-01-01T18:31:50Z",
+      "html_url": "https://github.com/wa-pis/agent-paranoid-android/actions/runs/53179763981",
+      "path": ".github/workflows/release.yml",
+      "workflow_id": 318941614,
+      "last_job_completed_at": "2027-01-01T18:31:49Z",
+      "run_start_to_last_job_seconds": 634.0,
+      "run_start_to_api_updated_seconds": 635.0,
+      "queue_seconds": 0.0,
+      "total_count": 3,
+      "job_duration_sum_seconds": 626.0,
+      "jobs": [
+        {
+          "id": 164680555296,
+          "name": "Build and attest distributions",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2027-01-01T18:21:18Z",
+          "completed_at": "2027-01-01T18:31:29Z",
+          "html_url": "https://github.com/wa-pis/agent-paranoid-android/actions/runs/53179763981/job/164680555296",
+          "runner_name": "GitHub Actions 1000071380",
+          "runner_group_name": "GitHub Actions",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "duration_seconds": 611.0,
+          "steps": [
+            {
+              "name": "Set up job",
+              "number": 1,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:21:18Z",
+              "completed_at": "2027-01-01T18:21:20Z",
+              "duration_seconds": 2.0
+            },
+            {
+              "name": "Check out tagged source",
+              "number": 2,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:21:20Z",
+              "completed_at": "2027-01-01T18:21:37Z",
+              "duration_seconds": 17.0
+            },
+            {
+              "name": "Verify signed accepted release source",
+              "number": 3,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:21:37Z",
+              "completed_at": "2027-01-01T18:21:37Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Set up Python",
+              "number": 4,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:21:37Z",
+              "completed_at": "2027-01-01T18:21:38Z",
+              "duration_seconds": 1.0
+            },
+            {
+              "name": "Set up uv",
+              "number": 5,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:21:38Z",
+              "completed_at": "2027-01-01T18:21:40Z",
+              "duration_seconds": 2.0
+            },
+            {
+              "name": "Install locked release environment",
+              "number": 6,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:21:40Z",
+              "completed_at": "2027-01-01T18:21:42Z",
+              "duration_seconds": 2.0
+            },
+            {
+              "name": "Verify tag matches package version",
+              "number": 7,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:21:42Z",
+              "completed_at": "2027-01-01T18:21:42Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Run release gate",
+              "number": 8,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:21:42Z",
+              "completed_at": "2027-01-01T18:31:00Z",
+              "duration_seconds": 558.0
+            },
+            {
+              "name": "Build wheel and source distribution",
+              "number": 9,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:31:00Z",
+              "completed_at": "2027-01-01T18:31:01Z",
+              "duration_seconds": 1.0
+            },
+            {
+              "name": "Verify installed wheel",
+              "number": 10,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:31:01Z",
+              "completed_at": "2027-01-01T18:31:10Z",
+              "duration_seconds": 9.0
+            },
+            {
+              "name": "Export CycloneDX SBOM from lockfile",
+              "number": 11,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:31:10Z",
+              "completed_at": "2027-01-01T18:31:10Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Attest build provenance",
+              "number": 12,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:31:10Z",
+              "completed_at": "2027-01-01T18:31:12Z",
+              "duration_seconds": 2.0
+            },
+            {
+              "name": "Export and verify portable build provenance",
+              "number": 13,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:31:12Z",
+              "completed_at": "2027-01-01T18:31:18Z",
+              "duration_seconds": 6.0
+            },
+            {
+              "name": "Attest package SBOM",
+              "number": 14,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:31:18Z",
+              "completed_at": "2027-01-01T18:31:25Z",
+              "duration_seconds": 7.0
+            },
+            {
+              "name": "Write artifact checksums",
+              "number": 15,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:31:25Z",
+              "completed_at": "2027-01-01T18:31:25Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Preserve release artifacts",
+              "number": 16,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:31:25Z",
+              "completed_at": "2027-01-01T18:31:26Z",
+              "duration_seconds": 1.0
+            },
+            {
+              "name": "Post Set up uv",
+              "number": 30,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:31:26Z",
+              "completed_at": "2027-01-01T18:31:26Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Post Set up Python",
+              "number": 31,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:31:26Z",
+              "completed_at": "2027-01-01T18:31:26Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Post Check out tagged source",
+              "number": 32,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:31:26Z",
+              "completed_at": "2027-01-01T18:31:26Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Complete job",
+              "number": 33,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:31:26Z",
+              "completed_at": "2027-01-01T18:31:26Z",
+              "duration_seconds": 0.0
+            }
+          ]
+        },
+        {
+          "id": 164684573280,
+          "name": "Create GitHub Release",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2027-01-01T18:31:31Z",
+          "completed_at": "2027-01-01T18:31:43Z",
+          "html_url": "https://github.com/wa-pis/agent-paranoid-android/actions/runs/53179763981/job/164684573280",
+          "runner_name": "GitHub Actions 1000071387",
+          "runner_group_name": "GitHub Actions",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "duration_seconds": 12.0,
+          "steps": [
+            {
+              "name": "Set up job",
+              "number": 1,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:31:32Z",
+              "completed_at": "2027-01-01T18:31:33Z",
+              "duration_seconds": 1.0
+            },
+            {
+              "name": "Download attested release artifacts",
+              "number": 2,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:31:33Z",
+              "completed_at": "2027-01-01T18:31:34Z",
+              "duration_seconds": 1.0
+            },
+            {
+              "name": "Create GitHub Release",
+              "number": 3,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:31:34Z",
+              "completed_at": "2027-01-01T18:31:41Z",
+              "duration_seconds": 7.0
+            },
+            {
+              "name": "Complete job",
+              "number": 4,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:31:41Z",
+              "completed_at": "2027-01-01T18:31:41Z",
+              "duration_seconds": 0.0
+            }
+          ]
+        },
+        {
+          "id": 164684661098,
+          "name": "Request PyPI publication",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2027-01-01T18:31:46Z",
+          "completed_at": "2027-01-01T18:31:49Z",
+          "html_url": "https://github.com/wa-pis/agent-paranoid-android/actions/runs/53179763981/job/164684661098",
+          "runner_name": "GitHub Actions 1000071388",
+          "runner_group_name": "GitHub Actions",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "duration_seconds": 3.0,
+          "steps": [
+            {
+              "name": "Set up job",
+              "number": 1,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:31:46Z",
+              "completed_at": "2027-01-01T18:31:46Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Dispatch trusted PyPI workflow",
+              "number": 2,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:31:46Z",
+              "completed_at": "2027-01-01T18:31:48Z",
+              "duration_seconds": 2.0
+            },
+            {
+              "name": "Complete job",
+              "number": 3,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:31:48Z",
+              "completed_at": "2027-01-01T18:31:48Z",
+              "duration_seconds": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 53179764052,
+      "name": "Containers",
+      "event": "push",
+      "head_branch": "v1.9.0rc3",
+      "head_sha": "2059d8a58045b148a0f4d2fc82295ffc83e44974",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "created_at": "2027-01-01T18:21:15Z",
+      "run_started_at": "2027-01-01T18:21:15Z",
+      "updated_at": "2027-01-01T18:40:37Z",
+      "html_url": "https://github.com/wa-pis/agent-paranoid-android/actions/runs/53179764052",
+      "path": ".github/workflows/containers.yml",
+      "workflow_id": 320945385,
+      "last_job_completed_at": "2027-01-01T18:40:37Z",
+      "run_start_to_last_job_seconds": 1162.0,
+      "run_start_to_api_updated_seconds": 1162.0,
+      "queue_seconds": 0.0,
+      "total_count": 11,
+      "job_duration_sum_seconds": 1716.0,
+      "jobs": [
+        {
+          "id": 164680555997,
+          "name": "Classify changes",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2027-01-01T18:21:18Z",
+          "completed_at": "2027-01-01T18:21:42Z",
+          "html_url": "https://github.com/wa-pis/agent-paranoid-android/actions/runs/53179764052/job/164680555997",
+          "runner_name": "GitHub Actions 1000071381",
+          "runner_group_name": "GitHub Actions",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "duration_seconds": 24.0,
+          "steps": [
+            {
+              "name": "Set up job",
+              "number": 1,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:21:19Z",
+              "completed_at": "2027-01-01T18:21:19Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Check out repository history",
+              "number": 2,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:21:19Z",
+              "completed_at": "2027-01-01T18:21:40Z",
+              "duration_seconds": 21.0
+            },
+            {
+              "name": "Classify changed paths",
+              "number": 3,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:21:40Z",
+              "completed_at": "2027-01-01T18:21:40Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Post Check out repository history",
+              "number": 6,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:21:40Z",
+              "completed_at": "2027-01-01T18:21:40Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Complete job",
+              "number": 7,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:21:40Z",
+              "completed_at": "2027-01-01T18:21:40Z",
+              "duration_seconds": 0.0
+            }
+          ]
+        },
+        {
+          "id": 164680556305,
+          "name": "Verify release tag",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2027-01-01T18:21:18Z",
+          "completed_at": "2027-01-01T18:34:42Z",
+          "html_url": "https://github.com/wa-pis/agent-paranoid-android/actions/runs/53179764052/job/164680556305",
+          "runner_name": "GitHub Actions 1000071382",
+          "runner_group_name": "GitHub Actions",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "duration_seconds": 804.0,
+          "steps": [
+            {
+              "name": "Set up job",
+              "number": 1,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:21:19Z",
+              "completed_at": "2027-01-01T18:21:20Z",
+              "duration_seconds": 1.0
+            },
+            {
+              "name": "Check out tagged source",
+              "number": 2,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:21:20Z",
+              "completed_at": "2027-01-01T18:21:46Z",
+              "duration_seconds": 26.0
+            },
+            {
+              "name": "Verify signed accepted release source",
+              "number": 3,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:21:46Z",
+              "completed_at": "2027-01-01T18:21:46Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Set up Python",
+              "number": 4,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:21:46Z",
+              "completed_at": "2027-01-01T18:21:46Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Set up uv",
+              "number": 5,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:21:46Z",
+              "completed_at": "2027-01-01T18:21:49Z",
+              "duration_seconds": 3.0
+            },
+            {
+              "name": "Install locked release environment",
+              "number": 6,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:21:49Z",
+              "completed_at": "2027-01-01T18:21:52Z",
+              "duration_seconds": 3.0
+            },
+            {
+              "name": "Verify tag and release gate",
+              "number": 7,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:21:52Z",
+              "completed_at": "2027-01-01T18:34:38Z",
+              "duration_seconds": 766.0
+            },
+            {
+              "name": "Post Set up uv",
+              "number": 12,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:34:38Z",
+              "completed_at": "2027-01-01T18:34:39Z",
+              "duration_seconds": 1.0
+            },
+            {
+              "name": "Post Set up Python",
+              "number": 13,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:34:39Z",
+              "completed_at": "2027-01-01T18:34:39Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Post Check out tagged source",
+              "number": 14,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:34:39Z",
+              "completed_at": "2027-01-01T18:34:39Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Complete job",
+              "number": 15,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:34:39Z",
+              "completed_at": "2027-01-01T18:34:39Z",
+              "duration_seconds": 0.0
+            }
+          ]
+        },
+        {
+          "id": 164685809680,
+          "name": "Validate ARM64 trino-mcp",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2027-01-01T18:34:45Z",
+          "completed_at": "2027-01-01T18:35:55Z",
+          "html_url": "https://github.com/wa-pis/agent-paranoid-android/actions/runs/53179764052/job/164685809680",
+          "runner_name": "GitHub Actions 1000071393",
+          "runner_group_name": "GitHub Actions",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "duration_seconds": 70.0,
+          "steps": [
+            {
+              "name": "Set up job",
+              "number": 1,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:34:46Z",
+              "completed_at": "2027-01-01T18:34:48Z",
+              "duration_seconds": 2.0
+            },
+            {
+              "name": "Check out repository",
+              "number": 2,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:34:48Z",
+              "completed_at": "2027-01-01T18:34:50Z",
+              "duration_seconds": 2.0
+            },
+            {
+              "name": "Set up QEMU",
+              "number": 3,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:34:50Z",
+              "completed_at": "2027-01-01T18:34:55Z",
+              "duration_seconds": 5.0
+            },
+            {
+              "name": "Set up Docker Buildx",
+              "number": 4,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:34:55Z",
+              "completed_at": "2027-01-01T18:34:59Z",
+              "duration_seconds": 4.0
+            },
+            {
+              "name": "Read package version",
+              "number": 5,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:34:59Z",
+              "completed_at": "2027-01-01T18:34:59Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Build ARM64 target",
+              "number": 6,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:34:59Z",
+              "completed_at": "2027-01-01T18:35:07Z",
+              "duration_seconds": 8.0
+            },
+            {
+              "name": "Verify ARM64 runtime and health check",
+              "number": 7,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:35:07Z",
+              "completed_at": "2027-01-01T18:35:28Z",
+              "duration_seconds": 21.0
+            },
+            {
+              "name": "Exercise hardened ARM64 workloads",
+              "number": 8,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:35:28Z",
+              "completed_at": "2027-01-01T18:35:48Z",
+              "duration_seconds": 20.0
+            },
+            {
+              "name": "Save ARM64 workload evidence",
+              "number": 9,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:35:48Z",
+              "completed_at": "2027-01-01T18:35:49Z",
+              "duration_seconds": 1.0
+            },
+            {
+              "name": "Post Build ARM64 target",
+              "number": 15,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:35:49Z",
+              "completed_at": "2027-01-01T18:35:51Z",
+              "duration_seconds": 2.0
+            },
+            {
+              "name": "Post Set up Docker Buildx",
+              "number": 16,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:35:51Z",
+              "completed_at": "2027-01-01T18:35:51Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Post Set up QEMU",
+              "number": 17,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:35:51Z",
+              "completed_at": "2027-01-01T18:35:52Z",
+              "duration_seconds": 1.0
+            },
+            {
+              "name": "Post Check out repository",
+              "number": 18,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:35:52Z",
+              "completed_at": "2027-01-01T18:35:52Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Complete job",
+              "number": 19,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:35:52Z",
+              "completed_at": "2027-01-01T18:35:52Z",
+              "duration_seconds": 0.0
+            }
+          ]
+        },
+        {
+          "id": 164685809703,
+          "name": "Validate cli",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2027-01-01T18:34:55Z",
+          "completed_at": "2027-01-01T18:35:41Z",
+          "html_url": "https://github.com/wa-pis/agent-paranoid-android/actions/runs/53179764052/job/164685809703",
+          "runner_name": "GitHub Actions 1000071397",
+          "runner_group_name": "GitHub Actions",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "duration_seconds": 46.0,
+          "steps": [
+            {
+              "name": "Set up job",
+              "number": 1,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:34:56Z",
+              "completed_at": "2027-01-01T18:34:58Z",
+              "duration_seconds": 2.0
+            },
+            {
+              "name": "Check out repository",
+              "number": 2,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:34:58Z",
+              "completed_at": "2027-01-01T18:34:59Z",
+              "duration_seconds": 1.0
+            },
+            {
+              "name": "Set up Docker Buildx",
+              "number": 3,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:34:59Z",
+              "completed_at": "2027-01-01T18:35:09Z",
+              "duration_seconds": 10.0
+            },
+            {
+              "name": "Read package version",
+              "number": 4,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:35:09Z",
+              "completed_at": "2027-01-01T18:35:10Z",
+              "duration_seconds": 1.0
+            },
+            {
+              "name": "Build local target",
+              "number": 5,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:35:10Z",
+              "completed_at": "2027-01-01T18:35:14Z",
+              "duration_seconds": 4.0
+            },
+            {
+              "name": "Verify hardened runtime and health check",
+              "number": 6,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:35:14Z",
+              "completed_at": "2027-01-01T18:35:15Z",
+              "duration_seconds": 1.0
+            },
+            {
+              "name": "Exercise hardened container workloads",
+              "number": 7,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:35:15Z",
+              "completed_at": "2027-01-01T18:35:24Z",
+              "duration_seconds": 9.0
+            },
+            {
+              "name": "Save AMD64 workload evidence",
+              "number": 8,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:35:24Z",
+              "completed_at": "2027-01-01T18:35:25Z",
+              "duration_seconds": 1.0
+            },
+            {
+              "name": "Scan image for release-blocking vulnerabilities",
+              "number": 9,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:35:25Z",
+              "completed_at": "2027-01-01T18:35:34Z",
+              "duration_seconds": 9.0
+            },
+            {
+              "name": "Post Scan image for release-blocking vulnerabilities",
+              "number": 15,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:35:34Z",
+              "completed_at": "2027-01-01T18:35:34Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Post Build local target",
+              "number": 16,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:35:34Z",
+              "completed_at": "2027-01-01T18:35:35Z",
+              "duration_seconds": 1.0
+            },
+            {
+              "name": "Post Set up Docker Buildx",
+              "number": 17,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:35:35Z",
+              "completed_at": "2027-01-01T18:35:40Z",
+              "duration_seconds": 5.0
+            },
+            {
+              "name": "Post Check out repository",
+              "number": 18,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:35:40Z",
+              "completed_at": "2027-01-01T18:35:40Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Complete job",
+              "number": 19,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:35:40Z",
+              "completed_at": "2027-01-01T18:35:40Z",
+              "duration_seconds": 0.0
+            }
+          ]
+        },
+        {
+          "id": 164685809704,
+          "name": "Validate generator-mcp",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2027-01-01T18:35:02Z",
+          "completed_at": "2027-01-01T18:35:59Z",
+          "html_url": "https://github.com/wa-pis/agent-paranoid-android/actions/runs/53179764052/job/164685809704",
+          "runner_name": "GitHub Actions 1000071394",
+          "runner_group_name": "GitHub Actions",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "duration_seconds": 57.0,
+          "steps": [
+            {
+              "name": "Set up job",
+              "number": 1,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:35:02Z",
+              "completed_at": "2027-01-01T18:35:07Z",
+              "duration_seconds": 5.0
+            },
+            {
+              "name": "Check out repository",
+              "number": 2,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:35:07Z",
+              "completed_at": "2027-01-01T18:35:10Z",
+              "duration_seconds": 3.0
+            },
+            {
+              "name": "Set up Docker Buildx",
+              "number": 3,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:35:10Z",
+              "completed_at": "2027-01-01T18:35:21Z",
+              "duration_seconds": 11.0
+            },
+            {
+              "name": "Read package version",
+              "number": 4,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:35:21Z",
+              "completed_at": "2027-01-01T18:35:21Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Build local target",
+              "number": 5,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:35:21Z",
+              "completed_at": "2027-01-01T18:35:32Z",
+              "duration_seconds": 11.0
+            },
+            {
+              "name": "Verify hardened runtime and health check",
+              "number": 6,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:35:32Z",
+              "completed_at": "2027-01-01T18:35:33Z",
+              "duration_seconds": 1.0
+            },
+            {
+              "name": "Exercise hardened container workloads",
+              "number": 7,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:35:33Z",
+              "completed_at": "2027-01-01T18:35:35Z",
+              "duration_seconds": 2.0
+            },
+            {
+              "name": "Save AMD64 workload evidence",
+              "number": 8,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:35:35Z",
+              "completed_at": "2027-01-01T18:35:36Z",
+              "duration_seconds": 1.0
+            },
+            {
+              "name": "Scan image for release-blocking vulnerabilities",
+              "number": 9,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:35:36Z",
+              "completed_at": "2027-01-01T18:35:50Z",
+              "duration_seconds": 14.0
+            },
+            {
+              "name": "Post Scan image for release-blocking vulnerabilities",
+              "number": 15,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:35:50Z",
+              "completed_at": "2027-01-01T18:35:50Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Post Build local target",
+              "number": 16,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:35:50Z",
+              "completed_at": "2027-01-01T18:35:52Z",
+              "duration_seconds": 2.0
+            },
+            {
+              "name": "Post Set up Docker Buildx",
+              "number": 17,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:35:52Z",
+              "completed_at": "2027-01-01T18:35:57Z",
+              "duration_seconds": 5.0
+            },
+            {
+              "name": "Post Check out repository",
+              "number": 18,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:35:57Z",
+              "completed_at": "2027-01-01T18:35:57Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Complete job",
+              "number": 19,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:35:57Z",
+              "completed_at": "2027-01-01T18:35:57Z",
+              "duration_seconds": 0.0
+            }
+          ]
+        },
+        {
+          "id": 164685809732,
+          "name": "Validate ARM64 generator-mcp",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2027-01-01T18:34:45Z",
+          "completed_at": "2027-01-01T18:35:47Z",
+          "html_url": "https://github.com/wa-pis/agent-paranoid-android/actions/runs/53179764052/job/164685809732",
+          "runner_name": "GitHub Actions 1000071395",
+          "runner_group_name": "GitHub Actions",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "duration_seconds": 62.0,
+          "steps": [
+            {
+              "name": "Set up job",
+              "number": 1,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:34:45Z",
+              "completed_at": "2027-01-01T18:34:48Z",
+              "duration_seconds": 3.0
+            },
+            {
+              "name": "Check out repository",
+              "number": 2,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:34:48Z",
+              "completed_at": "2027-01-01T18:34:50Z",
+              "duration_seconds": 2.0
+            },
+            {
+              "name": "Set up QEMU",
+              "number": 3,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:34:50Z",
+              "completed_at": "2027-01-01T18:35:01Z",
+              "duration_seconds": 11.0
+            },
+            {
+              "name": "Set up Docker Buildx",
+              "number": 4,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:35:01Z",
+              "completed_at": "2027-01-01T18:35:07Z",
+              "duration_seconds": 6.0
+            },
+            {
+              "name": "Read package version",
+              "number": 5,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:35:07Z",
+              "completed_at": "2027-01-01T18:35:07Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Build ARM64 target",
+              "number": 6,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:35:07Z",
+              "completed_at": "2027-01-01T18:35:15Z",
+              "duration_seconds": 8.0
+            },
+            {
+              "name": "Verify ARM64 runtime and health check",
+              "number": 7,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:35:15Z",
+              "completed_at": "2027-01-01T18:35:25Z",
+              "duration_seconds": 10.0
+            },
+            {
+              "name": "Exercise hardened ARM64 workloads",
+              "number": 8,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:35:25Z",
+              "completed_at": "2027-01-01T18:35:40Z",
+              "duration_seconds": 15.0
+            },
+            {
+              "name": "Save ARM64 workload evidence",
+              "number": 9,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:35:40Z",
+              "completed_at": "2027-01-01T18:35:41Z",
+              "duration_seconds": 1.0
+            },
+            {
+              "name": "Post Build ARM64 target",
+              "number": 15,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:35:41Z",
+              "completed_at": "2027-01-01T18:35:43Z",
+              "duration_seconds": 2.0
+            },
+            {
+              "name": "Post Set up Docker Buildx",
+              "number": 16,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:35:43Z",
+              "completed_at": "2027-01-01T18:35:43Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Post Set up QEMU",
+              "number": 17,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:35:43Z",
+              "completed_at": "2027-01-01T18:35:45Z",
+              "duration_seconds": 2.0
+            },
+            {
+              "name": "Post Check out repository",
+              "number": 18,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:35:45Z",
+              "completed_at": "2027-01-01T18:35:45Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Complete job",
+              "number": 19,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:35:45Z",
+              "completed_at": "2027-01-01T18:35:45Z",
+              "duration_seconds": 0.0
+            }
+          ]
+        },
+        {
+          "id": 164685809753,
+          "name": "Validate trino-mcp",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2027-01-01T18:34:45Z",
+          "completed_at": "2027-01-01T18:35:38Z",
+          "html_url": "https://github.com/wa-pis/agent-paranoid-android/actions/runs/53179764052/job/164685809753",
+          "runner_name": "GitHub Actions 1000071396",
+          "runner_group_name": "GitHub Actions",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "duration_seconds": 53.0,
+          "steps": [
+            {
+              "name": "Set up job",
+              "number": 1,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:34:45Z",
+              "completed_at": "2027-01-01T18:34:48Z",
+              "duration_seconds": 3.0
+            },
+            {
+              "name": "Check out repository",
+              "number": 2,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:34:48Z",
+              "completed_at": "2027-01-01T18:34:50Z",
+              "duration_seconds": 2.0
+            },
+            {
+              "name": "Set up Docker Buildx",
+              "number": 3,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:34:50Z",
+              "completed_at": "2027-01-01T18:34:56Z",
+              "duration_seconds": 6.0
+            },
+            {
+              "name": "Read package version",
+              "number": 4,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:34:56Z",
+              "completed_at": "2027-01-01T18:34:57Z",
+              "duration_seconds": 1.0
+            },
+            {
+              "name": "Build local target",
+              "number": 5,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:34:57Z",
+              "completed_at": "2027-01-01T18:35:06Z",
+              "duration_seconds": 9.0
+            },
+            {
+              "name": "Verify hardened runtime and health check",
+              "number": 6,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:35:06Z",
+              "completed_at": "2027-01-01T18:35:09Z",
+              "duration_seconds": 3.0
+            },
+            {
+              "name": "Exercise hardened container workloads",
+              "number": 7,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:35:09Z",
+              "completed_at": "2027-01-01T18:35:11Z",
+              "duration_seconds": 2.0
+            },
+            {
+              "name": "Save AMD64 workload evidence",
+              "number": 8,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:35:11Z",
+              "completed_at": "2027-01-01T18:35:12Z",
+              "duration_seconds": 1.0
+            },
+            {
+              "name": "Scan image for release-blocking vulnerabilities",
+              "number": 9,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:35:12Z",
+              "completed_at": "2027-01-01T18:35:27Z",
+              "duration_seconds": 15.0
+            },
+            {
+              "name": "Post Scan image for release-blocking vulnerabilities",
+              "number": 15,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:35:27Z",
+              "completed_at": "2027-01-01T18:35:28Z",
+              "duration_seconds": 1.0
+            },
+            {
+              "name": "Post Build local target",
+              "number": 16,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:35:28Z",
+              "completed_at": "2027-01-01T18:35:29Z",
+              "duration_seconds": 1.0
+            },
+            {
+              "name": "Post Set up Docker Buildx",
+              "number": 17,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:35:29Z",
+              "completed_at": "2027-01-01T18:35:36Z",
+              "duration_seconds": 7.0
+            },
+            {
+              "name": "Post Check out repository",
+              "number": 18,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:35:36Z",
+              "completed_at": "2027-01-01T18:35:36Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Complete job",
+              "number": 19,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:35:36Z",
+              "completed_at": "2027-01-01T18:35:36Z",
+              "duration_seconds": 0.0
+            }
+          ]
+        },
+        {
+          "id": 164685809758,
+          "name": "Validate ARM64 cli",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2027-01-01T18:34:45Z",
+          "completed_at": "2027-01-01T18:37:16Z",
+          "html_url": "https://github.com/wa-pis/agent-paranoid-android/actions/runs/53179764052/job/164685809758",
+          "runner_name": "GitHub Actions 1000071398",
+          "runner_group_name": "GitHub Actions",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "duration_seconds": 151.0,
+          "steps": [
+            {
+              "name": "Set up job",
+              "number": 1,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:34:46Z",
+              "completed_at": "2027-01-01T18:34:49Z",
+              "duration_seconds": 3.0
+            },
+            {
+              "name": "Check out repository",
+              "number": 2,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:34:49Z",
+              "completed_at": "2027-01-01T18:34:50Z",
+              "duration_seconds": 1.0
+            },
+            {
+              "name": "Set up QEMU",
+              "number": 3,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:34:50Z",
+              "completed_at": "2027-01-01T18:34:59Z",
+              "duration_seconds": 9.0
+            },
+            {
+              "name": "Set up Docker Buildx",
+              "number": 4,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:34:59Z",
+              "completed_at": "2027-01-01T18:35:04Z",
+              "duration_seconds": 5.0
+            },
+            {
+              "name": "Read package version",
+              "number": 5,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:35:04Z",
+              "completed_at": "2027-01-01T18:35:04Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Build ARM64 target",
+              "number": 6,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:35:04Z",
+              "completed_at": "2027-01-01T18:35:12Z",
+              "duration_seconds": 8.0
+            },
+            {
+              "name": "Verify ARM64 runtime and health check",
+              "number": 7,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:35:12Z",
+              "completed_at": "2027-01-01T18:35:23Z",
+              "duration_seconds": 11.0
+            },
+            {
+              "name": "Exercise hardened ARM64 workloads",
+              "number": 8,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:35:23Z",
+              "completed_at": "2027-01-01T18:37:10Z",
+              "duration_seconds": 107.0
+            },
+            {
+              "name": "Save ARM64 workload evidence",
+              "number": 9,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:37:10Z",
+              "completed_at": "2027-01-01T18:37:11Z",
+              "duration_seconds": 1.0
+            },
+            {
+              "name": "Post Build ARM64 target",
+              "number": 15,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:37:11Z",
+              "completed_at": "2027-01-01T18:37:13Z",
+              "duration_seconds": 2.0
+            },
+            {
+              "name": "Post Set up Docker Buildx",
+              "number": 16,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:37:13Z",
+              "completed_at": "2027-01-01T18:37:13Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Post Set up QEMU",
+              "number": 17,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:37:13Z",
+              "completed_at": "2027-01-01T18:37:13Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Post Check out repository",
+              "number": 18,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:37:13Z",
+              "completed_at": "2027-01-01T18:37:14Z",
+              "duration_seconds": 1.0
+            },
+            {
+              "name": "Complete job",
+              "number": 19,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:37:14Z",
+              "completed_at": "2027-01-01T18:37:14Z",
+              "duration_seconds": 0.0
+            }
+          ]
+        },
+        {
+          "id": 164686804340,
+          "name": "Publish trino-mcp",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2027-01-01T18:37:19Z",
+          "completed_at": "2027-01-01T18:39:29Z",
+          "html_url": "https://github.com/wa-pis/agent-paranoid-android/actions/runs/53179764052/job/164686804340",
+          "runner_name": "GitHub Actions 1000071401",
+          "runner_group_name": "GitHub Actions",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "duration_seconds": 130.0,
+          "steps": [
+            {
+              "name": "Set up job",
+              "number": 1,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:37:20Z",
+              "completed_at": "2027-01-01T18:37:24Z",
+              "duration_seconds": 4.0
+            },
+            {
+              "name": "Check out tagged source",
+              "number": 2,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:37:24Z",
+              "completed_at": "2027-01-01T18:37:26Z",
+              "duration_seconds": 2.0
+            },
+            {
+              "name": "Verify tag matches package version",
+              "number": 3,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:37:26Z",
+              "completed_at": "2027-01-01T18:37:26Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Set up QEMU",
+              "number": 4,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:37:26Z",
+              "completed_at": "2027-01-01T18:37:34Z",
+              "duration_seconds": 8.0
+            },
+            {
+              "name": "Set up Docker Buildx",
+              "number": 5,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:37:34Z",
+              "completed_at": "2027-01-01T18:37:39Z",
+              "duration_seconds": 5.0
+            },
+            {
+              "name": "Log in to GitHub Container Registry",
+              "number": 6,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:37:39Z",
+              "completed_at": "2027-01-01T18:37:40Z",
+              "duration_seconds": 1.0
+            },
+            {
+              "name": "Read package version",
+              "number": 7,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:37:40Z",
+              "completed_at": "2027-01-01T18:37:40Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Generate immutable image metadata",
+              "number": 8,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:37:40Z",
+              "completed_at": "2027-01-01T18:37:40Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Verify container version matches package",
+              "number": 9,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:37:40Z",
+              "completed_at": "2027-01-01T18:37:40Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Build and push multi-platform image",
+              "number": 10,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:37:40Z",
+              "completed_at": "2027-01-01T18:39:03Z",
+              "duration_seconds": 83.0
+            },
+            {
+              "name": "Attest image provenance",
+              "number": 11,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:39:03Z",
+              "completed_at": "2027-01-01T18:39:08Z",
+              "duration_seconds": 5.0
+            },
+            {
+              "name": "Install Cosign",
+              "number": 12,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:39:08Z",
+              "completed_at": "2027-01-01T18:39:12Z",
+              "duration_seconds": 4.0
+            },
+            {
+              "name": "Sign image with GitHub OIDC",
+              "number": 13,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:39:12Z",
+              "completed_at": "2027-01-01T18:39:17Z",
+              "duration_seconds": 5.0
+            },
+            {
+              "name": "Verify keyless signature",
+              "number": 14,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:39:17Z",
+              "completed_at": "2027-01-01T18:39:19Z",
+              "duration_seconds": 2.0
+            },
+            {
+              "name": "Post Build and push multi-platform image",
+              "number": 24,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:39:19Z",
+              "completed_at": "2027-01-01T18:39:20Z",
+              "duration_seconds": 1.0
+            },
+            {
+              "name": "Post Log in to GitHub Container Registry",
+              "number": 25,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:39:20Z",
+              "completed_at": "2027-01-01T18:39:20Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Post Set up Docker Buildx",
+              "number": 26,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:39:20Z",
+              "completed_at": "2027-01-01T18:39:26Z",
+              "duration_seconds": 6.0
+            },
+            {
+              "name": "Post Set up QEMU",
+              "number": 27,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:39:26Z",
+              "completed_at": "2027-01-01T18:39:27Z",
+              "duration_seconds": 1.0
+            },
+            {
+              "name": "Post Check out tagged source",
+              "number": 28,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:39:27Z",
+              "completed_at": "2027-01-01T18:39:27Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Complete job",
+              "number": 29,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:39:27Z",
+              "completed_at": "2027-01-01T18:39:27Z",
+              "duration_seconds": 0.0
+            }
+          ]
+        },
+        {
+          "id": 164686804342,
+          "name": "Publish cli",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2027-01-01T18:37:20Z",
+          "completed_at": "2027-01-01T18:39:33Z",
+          "html_url": "https://github.com/wa-pis/agent-paranoid-android/actions/runs/53179764052/job/164686804342",
+          "runner_name": "GitHub Actions 1000071400",
+          "runner_group_name": "GitHub Actions",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "duration_seconds": 133.0,
+          "steps": [
+            {
+              "name": "Set up job",
+              "number": 1,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:37:20Z",
+              "completed_at": "2027-01-01T18:37:29Z",
+              "duration_seconds": 9.0
+            },
+            {
+              "name": "Check out tagged source",
+              "number": 2,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:37:29Z",
+              "completed_at": "2027-01-01T18:37:31Z",
+              "duration_seconds": 2.0
+            },
+            {
+              "name": "Verify tag matches package version",
+              "number": 3,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:37:31Z",
+              "completed_at": "2027-01-01T18:37:31Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Set up QEMU",
+              "number": 4,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:37:31Z",
+              "completed_at": "2027-01-01T18:37:41Z",
+              "duration_seconds": 10.0
+            },
+            {
+              "name": "Set up Docker Buildx",
+              "number": 5,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:37:41Z",
+              "completed_at": "2027-01-01T18:37:47Z",
+              "duration_seconds": 6.0
+            },
+            {
+              "name": "Log in to GitHub Container Registry",
+              "number": 6,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:37:47Z",
+              "completed_at": "2027-01-01T18:37:48Z",
+              "duration_seconds": 1.0
+            },
+            {
+              "name": "Read package version",
+              "number": 7,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:37:48Z",
+              "completed_at": "2027-01-01T18:37:48Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Generate immutable image metadata",
+              "number": 8,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:37:48Z",
+              "completed_at": "2027-01-01T18:37:49Z",
+              "duration_seconds": 1.0
+            },
+            {
+              "name": "Verify container version matches package",
+              "number": 9,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:37:49Z",
+              "completed_at": "2027-01-01T18:37:49Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Build and push multi-platform image",
+              "number": 10,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:37:49Z",
+              "completed_at": "2027-01-01T18:39:06Z",
+              "duration_seconds": 77.0
+            },
+            {
+              "name": "Attest image provenance",
+              "number": 11,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:39:06Z",
+              "completed_at": "2027-01-01T18:39:12Z",
+              "duration_seconds": 6.0
+            },
+            {
+              "name": "Install Cosign",
+              "number": 12,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:39:12Z",
+              "completed_at": "2027-01-01T18:39:16Z",
+              "duration_seconds": 4.0
+            },
+            {
+              "name": "Sign image with GitHub OIDC",
+              "number": 13,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:39:16Z",
+              "completed_at": "2027-01-01T18:39:21Z",
+              "duration_seconds": 5.0
+            },
+            {
+              "name": "Verify keyless signature",
+              "number": 14,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:39:21Z",
+              "completed_at": "2027-01-01T18:39:23Z",
+              "duration_seconds": 2.0
+            },
+            {
+              "name": "Post Build and push multi-platform image",
+              "number": 24,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:39:23Z",
+              "completed_at": "2027-01-01T18:39:25Z",
+              "duration_seconds": 2.0
+            },
+            {
+              "name": "Post Log in to GitHub Container Registry",
+              "number": 25,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:39:25Z",
+              "completed_at": "2027-01-01T18:39:25Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Post Set up Docker Buildx",
+              "number": 26,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:39:25Z",
+              "completed_at": "2027-01-01T18:39:30Z",
+              "duration_seconds": 5.0
+            },
+            {
+              "name": "Post Set up QEMU",
+              "number": 27,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:39:30Z",
+              "completed_at": "2027-01-01T18:39:30Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Post Check out tagged source",
+              "number": 28,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:39:30Z",
+              "completed_at": "2027-01-01T18:39:30Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Complete job",
+              "number": 29,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:39:30Z",
+              "completed_at": "2027-01-01T18:39:31Z",
+              "duration_seconds": 1.0
+            }
+          ]
+        },
+        {
+          "id": 164686804364,
+          "name": "Publish generator-mcp",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2027-01-01T18:37:31Z",
+          "completed_at": "2027-01-01T18:40:37Z",
+          "html_url": "https://github.com/wa-pis/agent-paranoid-android/actions/runs/53179764052/job/164686804364",
+          "runner_name": "GitHub Actions 1000071399",
+          "runner_group_name": "GitHub Actions",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "duration_seconds": 186.0,
+          "steps": [
+            {
+              "name": "Set up job",
+              "number": 1,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:37:32Z",
+              "completed_at": "2027-01-01T18:37:37Z",
+              "duration_seconds": 5.0
+            },
+            {
+              "name": "Check out tagged source",
+              "number": 2,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:37:37Z",
+              "completed_at": "2027-01-01T18:37:39Z",
+              "duration_seconds": 2.0
+            },
+            {
+              "name": "Verify tag matches package version",
+              "number": 3,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:37:39Z",
+              "completed_at": "2027-01-01T18:37:39Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Set up QEMU",
+              "number": 4,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:37:39Z",
+              "completed_at": "2027-01-01T18:37:51Z",
+              "duration_seconds": 12.0
+            },
+            {
+              "name": "Set up Docker Buildx",
+              "number": 5,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:37:51Z",
+              "completed_at": "2027-01-01T18:37:56Z",
+              "duration_seconds": 5.0
+            },
+            {
+              "name": "Log in to GitHub Container Registry",
+              "number": 6,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:37:56Z",
+              "completed_at": "2027-01-01T18:37:56Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Read package version",
+              "number": 7,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:37:56Z",
+              "completed_at": "2027-01-01T18:37:56Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Generate immutable image metadata",
+              "number": 8,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:37:56Z",
+              "completed_at": "2027-01-01T18:37:57Z",
+              "duration_seconds": 1.0
+            },
+            {
+              "name": "Verify container version matches package",
+              "number": 9,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:37:57Z",
+              "completed_at": "2027-01-01T18:37:57Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Build and push multi-platform image",
+              "number": 10,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:37:57Z",
+              "completed_at": "2027-01-01T18:40:10Z",
+              "duration_seconds": 133.0
+            },
+            {
+              "name": "Attest image provenance",
+              "number": 11,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:40:10Z",
+              "completed_at": "2027-01-01T18:40:16Z",
+              "duration_seconds": 6.0
+            },
+            {
+              "name": "Install Cosign",
+              "number": 12,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:40:16Z",
+              "completed_at": "2027-01-01T18:40:19Z",
+              "duration_seconds": 3.0
+            },
+            {
+              "name": "Sign image with GitHub OIDC",
+              "number": 13,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:40:19Z",
+              "completed_at": "2027-01-01T18:40:28Z",
+              "duration_seconds": 9.0
+            },
+            {
+              "name": "Verify keyless signature",
+              "number": 14,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:40:28Z",
+              "completed_at": "2027-01-01T18:40:30Z",
+              "duration_seconds": 2.0
+            },
+            {
+              "name": "Post Build and push multi-platform image",
+              "number": 24,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:40:30Z",
+              "completed_at": "2027-01-01T18:40:32Z",
+              "duration_seconds": 2.0
+            },
+            {
+              "name": "Post Log in to GitHub Container Registry",
+              "number": 25,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:40:32Z",
+              "completed_at": "2027-01-01T18:40:32Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Post Set up Docker Buildx",
+              "number": 26,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:40:32Z",
+              "completed_at": "2027-01-01T18:40:33Z",
+              "duration_seconds": 1.0
+            },
+            {
+              "name": "Post Set up QEMU",
+              "number": 27,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:40:33Z",
+              "completed_at": "2027-01-01T18:40:34Z",
+              "duration_seconds": 1.0
+            },
+            {
+              "name": "Post Check out tagged source",
+              "number": 28,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:40:34Z",
+              "completed_at": "2027-01-01T18:40:34Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Complete job",
+              "number": 29,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:40:34Z",
+              "completed_at": "2027-01-01T18:40:34Z",
+              "duration_seconds": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 53163965930,
+      "name": "Release artifact preflight",
+      "event": "workflow_dispatch",
+      "head_branch": "main",
+      "head_sha": "2059d8a58045b148a0f4d2fc82295ffc83e44974",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "created_at": "2027-01-01T16:11:37Z",
+      "run_started_at": "2027-01-01T16:11:37Z",
+      "updated_at": "2027-01-01T16:22:27Z",
+      "html_url": "https://github.com/wa-pis/agent-paranoid-android/actions/runs/53163965930",
+      "path": ".github/workflows/release-preflight.yml",
+      "workflow_id": 339753905,
+      "last_job_completed_at": "2027-01-01T16:22:26Z",
+      "run_start_to_last_job_seconds": 649.0,
+      "run_start_to_api_updated_seconds": 650.0,
+      "queue_seconds": 0.0,
+      "total_count": 1,
+      "job_duration_sum_seconds": 628.0,
+      "jobs": [
+        {
+          "id": 164630662074,
+          "name": "Build candidate artifacts without publication",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2027-01-01T16:11:58Z",
+          "completed_at": "2027-01-01T16:22:26Z",
+          "html_url": "https://github.com/wa-pis/agent-paranoid-android/actions/runs/53163965930/job/164630662074",
+          "runner_name": "GitHub Actions 1000071346",
+          "runner_group_name": "GitHub Actions",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "duration_seconds": 628.0,
+          "steps": [
+            {
+              "name": "Set up job",
+              "number": 1,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T16:11:59Z",
+              "completed_at": "2027-01-01T16:12:01Z",
+              "duration_seconds": 2.0
+            },
+            {
+              "name": "Check out exact candidate source",
+              "number": 2,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T16:12:01Z",
+              "completed_at": "2027-01-01T16:12:25Z",
+              "duration_seconds": 24.0
+            },
+            {
+              "name": "Verify exact candidate source",
+              "number": 3,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T16:12:25Z",
+              "completed_at": "2027-01-01T16:12:25Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Set up Python",
+              "number": 4,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T16:12:25Z",
+              "completed_at": "2027-01-01T16:12:25Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Set up uv",
+              "number": 5,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T16:12:25Z",
+              "completed_at": "2027-01-01T16:12:29Z",
+              "duration_seconds": 4.0
+            },
+            {
+              "name": "Install locked release environment",
+              "number": 6,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T16:12:29Z",
+              "completed_at": "2027-01-01T16:12:32Z",
+              "duration_seconds": 3.0
+            },
+            {
+              "name": "Run release gate",
+              "number": 7,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T16:12:32Z",
+              "completed_at": "2027-01-01T16:22:09Z",
+              "duration_seconds": 577.0
+            },
+            {
+              "name": "Build candidate distributions",
+              "number": 8,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T16:22:09Z",
+              "completed_at": "2027-01-01T16:22:11Z",
+              "duration_seconds": 2.0
+            },
+            {
+              "name": "Verify installed wheel",
+              "number": 9,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T16:22:11Z",
+              "completed_at": "2027-01-01T16:22:20Z",
+              "duration_seconds": 9.0
+            },
+            {
+              "name": "Preserve candidate artifacts",
+              "number": 10,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T16:22:20Z",
+              "completed_at": "2027-01-01T16:22:23Z",
+              "duration_seconds": 3.0
+            },
+            {
+              "name": "Post Set up uv",
+              "number": 18,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T16:22:23Z",
+              "completed_at": "2027-01-01T16:22:23Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Post Set up Python",
+              "number": 19,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T16:22:23Z",
+              "completed_at": "2027-01-01T16:22:23Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Post Check out exact candidate source",
+              "number": 20,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T16:22:23Z",
+              "completed_at": "2027-01-01T16:22:23Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Complete job",
+              "number": 21,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T16:22:23Z",
+              "completed_at": "2027-01-01T16:22:23Z",
+              "duration_seconds": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 53181071151,
+      "name": "Publish PyPI",
+      "event": "workflow_dispatch",
+      "head_branch": "v1.9.0rc3",
+      "head_sha": "2059d8a58045b148a0f4d2fc82295ffc83e44974",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "created_at": "2027-01-01T18:31:48Z",
+      "run_started_at": "2027-01-01T18:31:48Z",
+      "updated_at": "2027-01-01T18:33:36Z",
+      "html_url": "https://github.com/wa-pis/agent-paranoid-android/actions/runs/53181071151",
+      "path": ".github/workflows/publish-pypi.yml",
+      "workflow_id": 319613249,
+      "last_job_completed_at": "2027-01-01T18:33:35Z",
+      "run_start_to_last_job_seconds": 107.0,
+      "run_start_to_api_updated_seconds": 108.0,
+      "queue_seconds": 0.0,
+      "total_count": 3,
+      "job_duration_sum_seconds": 80.0,
+      "jobs": [
+        {
+          "id": 164684705324,
+          "name": "Verify published distributions",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2027-01-01T18:31:52Z",
+          "completed_at": "2027-01-01T18:32:21Z",
+          "html_url": "https://github.com/wa-pis/agent-paranoid-android/actions/runs/53181071151/job/164684705324",
+          "runner_name": "GitHub Actions 1000071389",
+          "runner_group_name": "GitHub Actions",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "duration_seconds": 29.0,
+          "steps": [
+            {
+              "name": "Set up job",
+              "number": 1,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:31:53Z",
+              "completed_at": "2027-01-01T18:31:53Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Check out trusted workflow helpers",
+              "number": 2,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:31:53Z",
+              "completed_at": "2027-01-01T18:32:10Z",
+              "duration_seconds": 17.0
+            },
+            {
+              "name": "Verify signed accepted release source",
+              "number": 3,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:32:10Z",
+              "completed_at": "2027-01-01T18:32:10Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Resolve published release tag",
+              "number": 4,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:32:10Z",
+              "completed_at": "2027-01-01T18:32:10Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Download published release distributions",
+              "number": 5,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:32:10Z",
+              "completed_at": "2027-01-01T18:32:18Z",
+              "duration_seconds": 8.0
+            },
+            {
+              "name": "Verify distribution identity",
+              "number": 6,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:32:18Z",
+              "completed_at": "2027-01-01T18:32:18Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Preserve verified PyPI distributions",
+              "number": 7,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:32:18Z",
+              "completed_at": "2027-01-01T18:32:19Z",
+              "duration_seconds": 1.0
+            },
+            {
+              "name": "Post Check out trusted workflow helpers",
+              "number": 14,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:32:19Z",
+              "completed_at": "2027-01-01T18:32:19Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Complete job",
+              "number": 15,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:32:19Z",
+              "completed_at": "2027-01-01T18:32:19Z",
+              "duration_seconds": 0.0
+            }
+          ]
+        },
+        {
+          "id": 164684905251,
+          "name": "Publish distributions",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2027-01-01T18:32:25Z",
+          "completed_at": "2027-01-01T18:32:45Z",
+          "html_url": "https://github.com/wa-pis/agent-paranoid-android/actions/runs/53181071151/job/164684905251",
+          "runner_name": "GitHub Actions 1000071390",
+          "runner_group_name": "GitHub Actions",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "duration_seconds": 20.0,
+          "steps": [
+            {
+              "name": "Set up job",
+              "number": 1,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:32:25Z",
+              "completed_at": "2027-01-01T18:32:27Z",
+              "duration_seconds": 2.0
+            },
+            {
+              "name": "Download verified PyPI distributions",
+              "number": 2,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:32:27Z",
+              "completed_at": "2027-01-01T18:32:27Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Publish package distributions to PyPI",
+              "number": 3,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:32:27Z",
+              "completed_at": "2027-01-01T18:32:44Z",
+              "duration_seconds": 17.0
+            },
+            {
+              "name": "Post Publish package distributions to PyPI",
+              "number": 6,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:32:44Z",
+              "completed_at": "2027-01-01T18:32:44Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Complete job",
+              "number": 7,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:32:44Z",
+              "completed_at": "2027-01-01T18:32:44Z",
+              "duration_seconds": 0.0
+            }
+          ]
+        },
+        {
+          "id": 164685062283,
+          "name": "Verify public PyPI release",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2027-01-01T18:33:04Z",
+          "completed_at": "2027-01-01T18:33:35Z",
+          "html_url": "https://github.com/wa-pis/agent-paranoid-android/actions/runs/53181071151/job/164685062283",
+          "runner_name": "GitHub Actions 1000071392",
+          "runner_group_name": "GitHub Actions",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "duration_seconds": 31.0,
+          "steps": [
+            {
+              "name": "Set up job",
+              "number": 1,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:33:04Z",
+              "completed_at": "2027-01-01T18:33:07Z",
+              "duration_seconds": 3.0
+            },
+            {
+              "name": "Check out verification helpers",
+              "number": 2,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:33:07Z",
+              "completed_at": "2027-01-01T18:33:09Z",
+              "duration_seconds": 2.0
+            },
+            {
+              "name": "Set up Python",
+              "number": 3,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:33:09Z",
+              "completed_at": "2027-01-01T18:33:09Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Set up uv",
+              "number": 4,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:33:09Z",
+              "completed_at": "2027-01-01T18:33:13Z",
+              "duration_seconds": 4.0
+            },
+            {
+              "name": "Download GitHub Release distributions",
+              "number": 5,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:33:13Z",
+              "completed_at": "2027-01-01T18:33:15Z",
+              "duration_seconds": 2.0
+            },
+            {
+              "name": "Match public PyPI hashes to GitHub Release",
+              "number": 6,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:33:15Z",
+              "completed_at": "2027-01-01T18:33:16Z",
+              "duration_seconds": 1.0
+            },
+            {
+              "name": "Export hash-locked runtime requirements",
+              "number": 7,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:33:16Z",
+              "completed_at": "2027-01-01T18:33:16Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Install exact package from public PyPI",
+              "number": 8,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:33:16Z",
+              "completed_at": "2027-01-01T18:33:23Z",
+              "duration_seconds": 7.0
+            },
+            {
+              "name": "Verify installed public package",
+              "number": 9,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:33:23Z",
+              "completed_at": "2027-01-01T18:33:32Z",
+              "duration_seconds": 9.0
+            },
+            {
+              "name": "Post Set up uv",
+              "number": 16,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:33:32Z",
+              "completed_at": "2027-01-01T18:33:32Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Post Set up Python",
+              "number": 17,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:33:32Z",
+              "completed_at": "2027-01-01T18:33:32Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Post Check out verification helpers",
+              "number": 18,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:33:32Z",
+              "completed_at": "2027-01-01T18:33:32Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Complete job",
+              "number": 19,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T18:33:32Z",
+              "completed_at": "2027-01-01T18:33:32Z",
+              "duration_seconds": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 53184695911,
+      "name": "Verify v1.9.0rc3 2059d8a58045b148a0f4d2fc82295ffc83e44974 (full)",
+      "event": "workflow_dispatch",
+      "head_branch": "v1.9.0rc3",
+      "head_sha": "2059d8a58045b148a0f4d2fc82295ffc83e44974",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "created_at": "2027-01-01T19:01:50Z",
+      "run_started_at": "2027-01-01T19:01:50Z",
+      "updated_at": "2027-01-01T19:03:10Z",
+      "html_url": "https://github.com/wa-pis/agent-paranoid-android/actions/runs/53184695911",
+      "path": ".github/workflows/verify-published-release.yml",
+      "workflow_id": 324951509,
+      "last_job_completed_at": "2027-01-01T19:03:09Z",
+      "run_start_to_last_job_seconds": 79.0,
+      "run_start_to_api_updated_seconds": 80.0,
+      "queue_seconds": 0.0,
+      "total_count": 13,
+      "job_duration_sum_seconds": 348.0,
+      "jobs": [
+        {
+          "id": 164696156781,
+          "name": "Resolve published release",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2027-01-01T19:01:54Z",
+          "completed_at": "2027-01-01T19:02:23Z",
+          "html_url": "https://github.com/wa-pis/agent-paranoid-android/actions/runs/53184695911/job/164696156781",
+          "runner_name": "GitHub Actions 1000071445",
+          "runner_group_name": "GitHub Actions",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "duration_seconds": 29.0,
+          "steps": [
+            {
+              "name": "Set up job",
+              "number": 1,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:01:55Z",
+              "completed_at": "2027-01-01T19:01:55Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Check out published tag",
+              "number": 2,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:01:55Z",
+              "completed_at": "2027-01-01T19:02:20Z",
+              "duration_seconds": 25.0
+            },
+            {
+              "name": "Resolve immutable release identity",
+              "number": 3,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:20Z",
+              "completed_at": "2027-01-01T19:02:21Z",
+              "duration_seconds": 1.0
+            },
+            {
+              "name": "Post Check out published tag",
+              "number": 6,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:21Z",
+              "completed_at": "2027-01-01T19:02:21Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Complete job",
+              "number": 7,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:21Z",
+              "completed_at": "2027-01-01T19:02:21Z",
+              "duration_seconds": 0.0
+            }
+          ]
+        },
+        {
+          "id": 164696360264,
+          "name": "Verify Python package and documentation",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2027-01-01T19:02:25Z",
+          "completed_at": "2027-01-01T19:03:09Z",
+          "html_url": "https://github.com/wa-pis/agent-paranoid-android/actions/runs/53184695911/job/164696360264",
+          "runner_name": "GitHub Actions 1000071449",
+          "runner_group_name": "GitHub Actions",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "duration_seconds": 44.0,
+          "steps": [
+            {
+              "name": "Set up job",
+              "number": 1,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:26Z",
+              "completed_at": "2027-01-01T19:02:27Z",
+              "duration_seconds": 1.0
+            },
+            {
+              "name": "Check out published tag",
+              "number": 2,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:27Z",
+              "completed_at": "2027-01-01T19:02:29Z",
+              "duration_seconds": 2.0
+            },
+            {
+              "name": "Set up Python",
+              "number": 3,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:29Z",
+              "completed_at": "2027-01-01T19:02:29Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Set up uv",
+              "number": 4,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:29Z",
+              "completed_at": "2027-01-01T19:02:32Z",
+              "duration_seconds": 3.0
+            },
+            {
+              "name": "Download and verify GitHub Release assets",
+              "number": 5,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:32Z",
+              "completed_at": "2027-01-01T19:02:37Z",
+              "duration_seconds": 5.0
+            },
+            {
+              "name": "Match public PyPI hashes to GitHub Release",
+              "number": 6,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:37Z",
+              "completed_at": "2027-01-01T19:02:38Z",
+              "duration_seconds": 1.0
+            },
+            {
+              "name": "Install exact public package",
+              "number": 7,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:38Z",
+              "completed_at": "2027-01-01T19:02:44Z",
+              "duration_seconds": 6.0
+            },
+            {
+              "name": "Upgrade from public 0.12.0",
+              "number": 8,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:44Z",
+              "completed_at": "2027-01-01T19:02:52Z",
+              "duration_seconds": 8.0
+            },
+            {
+              "name": "Run README quickstart from public wheel",
+              "number": 9,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:52Z",
+              "completed_at": "2027-01-01T19:03:03Z",
+              "duration_seconds": 11.0
+            },
+            {
+              "name": "Run public agent approval and audit verification",
+              "number": 10,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:03:03Z",
+              "completed_at": "2027-01-01T19:03:06Z",
+              "duration_seconds": 3.0
+            },
+            {
+              "name": "Verify published documentation",
+              "number": 11,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:03:06Z",
+              "completed_at": "2027-01-01T19:03:06Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Post Set up uv",
+              "number": 20,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:03:06Z",
+              "completed_at": "2027-01-01T19:03:06Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Post Set up Python",
+              "number": 21,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:03:06Z",
+              "completed_at": "2027-01-01T19:03:06Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Post Check out published tag",
+              "number": 22,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:03:06Z",
+              "completed_at": "2027-01-01T19:03:06Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Complete job",
+              "number": 23,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:03:06Z",
+              "completed_at": "2027-01-01T19:03:06Z",
+              "duration_seconds": 0.0
+            }
+          ]
+        },
+        {
+          "id": 164696360312,
+          "name": "Verify trino-mcp container",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2027-01-01T19:02:34Z",
+          "completed_at": "2027-01-01T19:03:03Z",
+          "html_url": "https://github.com/wa-pis/agent-paranoid-android/actions/runs/53184695911/job/164696360312",
+          "runner_name": "GitHub Actions 1000071448",
+          "runner_group_name": "GitHub Actions",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "duration_seconds": 29.0,
+          "steps": [
+            {
+              "name": "Set up job",
+              "number": 1,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:35Z",
+              "completed_at": "2027-01-01T19:02:36Z",
+              "duration_seconds": 1.0
+            },
+            {
+              "name": "Set up Docker Buildx",
+              "number": 2,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:36Z",
+              "completed_at": "2027-01-01T19:02:42Z",
+              "duration_seconds": 6.0
+            },
+            {
+              "name": "Install Cosign",
+              "number": 3,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:42Z",
+              "completed_at": "2027-01-01T19:02:46Z",
+              "duration_seconds": 4.0
+            },
+            {
+              "name": "Resolve and verify immutable image",
+              "number": 4,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:46Z",
+              "completed_at": "2027-01-01T19:02:56Z",
+              "duration_seconds": 10.0
+            },
+            {
+              "name": "Pull and run published image",
+              "number": 5,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:56Z",
+              "completed_at": "2027-01-01T19:03:01Z",
+              "duration_seconds": 5.0
+            },
+            {
+              "name": "Post Set up Docker Buildx",
+              "number": 10,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:03:01Z",
+              "completed_at": "2027-01-01T19:03:01Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Complete job",
+              "number": 11,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:03:01Z",
+              "completed_at": "2027-01-01T19:03:01Z",
+              "duration_seconds": 0.0
+            }
+          ]
+        },
+        {
+          "id": 164696360366,
+          "name": "Verify cli container",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2027-01-01T19:02:26Z",
+          "completed_at": "2027-01-01T19:02:56Z",
+          "html_url": "https://github.com/wa-pis/agent-paranoid-android/actions/runs/53184695911/job/164696360366",
+          "runner_name": "GitHub Actions 1000071447",
+          "runner_group_name": "GitHub Actions",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "duration_seconds": 30.0,
+          "steps": [
+            {
+              "name": "Set up job",
+              "number": 1,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:27Z",
+              "completed_at": "2027-01-01T19:02:28Z",
+              "duration_seconds": 1.0
+            },
+            {
+              "name": "Set up Docker Buildx",
+              "number": 2,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:28Z",
+              "completed_at": "2027-01-01T19:02:34Z",
+              "duration_seconds": 6.0
+            },
+            {
+              "name": "Install Cosign",
+              "number": 3,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:34Z",
+              "completed_at": "2027-01-01T19:02:38Z",
+              "duration_seconds": 4.0
+            },
+            {
+              "name": "Resolve and verify immutable image",
+              "number": 4,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:38Z",
+              "completed_at": "2027-01-01T19:02:47Z",
+              "duration_seconds": 9.0
+            },
+            {
+              "name": "Pull and run published image",
+              "number": 5,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:47Z",
+              "completed_at": "2027-01-01T19:02:54Z",
+              "duration_seconds": 7.0
+            },
+            {
+              "name": "Post Set up Docker Buildx",
+              "number": 10,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:54Z",
+              "completed_at": "2027-01-01T19:02:54Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Complete job",
+              "number": 11,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:54Z",
+              "completed_at": "2027-01-01T19:02:54Z",
+              "duration_seconds": 0.0
+            }
+          ]
+        },
+        {
+          "id": 164696360376,
+          "name": "Verify public install / profiling",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2027-01-01T19:02:26Z",
+          "completed_at": "2027-01-01T19:02:50Z",
+          "html_url": "https://github.com/wa-pis/agent-paranoid-android/actions/runs/53184695911/job/164696360376",
+          "runner_name": "GitHub Actions 1000071450",
+          "runner_group_name": "GitHub Actions",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "duration_seconds": 24.0,
+          "steps": [
+            {
+              "name": "Set up job",
+              "number": 1,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:27Z",
+              "completed_at": "2027-01-01T19:02:28Z",
+              "duration_seconds": 1.0
+            },
+            {
+              "name": "Check out published tag",
+              "number": 2,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:28Z",
+              "completed_at": "2027-01-01T19:02:30Z",
+              "duration_seconds": 2.0
+            },
+            {
+              "name": "Set up Python",
+              "number": 3,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:30Z",
+              "completed_at": "2027-01-01T19:02:30Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Set up uv",
+              "number": 4,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:30Z",
+              "completed_at": "2027-01-01T19:02:33Z",
+              "duration_seconds": 3.0
+            },
+            {
+              "name": "Install exact public profile",
+              "number": 5,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:33Z",
+              "completed_at": "2027-01-01T19:02:46Z",
+              "duration_seconds": 13.0
+            },
+            {
+              "name": "Post Set up uv",
+              "number": 8,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:46Z",
+              "completed_at": "2027-01-01T19:02:47Z",
+              "duration_seconds": 1.0
+            },
+            {
+              "name": "Post Set up Python",
+              "number": 9,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:47Z",
+              "completed_at": "2027-01-01T19:02:47Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Post Check out published tag",
+              "number": 10,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:47Z",
+              "completed_at": "2027-01-01T19:02:47Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Complete job",
+              "number": 11,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:47Z",
+              "completed_at": "2027-01-01T19:02:47Z",
+              "duration_seconds": 0.0
+            }
+          ]
+        },
+        {
+          "id": 164696360399,
+          "name": "Verify public install / base",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2027-01-01T19:02:26Z",
+          "completed_at": "2027-01-01T19:02:47Z",
+          "html_url": "https://github.com/wa-pis/agent-paranoid-android/actions/runs/53184695911/job/164696360399",
+          "runner_name": "GitHub Actions 1000071446",
+          "runner_group_name": "GitHub Actions",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "duration_seconds": 21.0,
+          "steps": [
+            {
+              "name": "Set up job",
+              "number": 1,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:27Z",
+              "completed_at": "2027-01-01T19:02:29Z",
+              "duration_seconds": 2.0
+            },
+            {
+              "name": "Check out published tag",
+              "number": 2,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:29Z",
+              "completed_at": "2027-01-01T19:02:31Z",
+              "duration_seconds": 2.0
+            },
+            {
+              "name": "Set up Python",
+              "number": 3,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:31Z",
+              "completed_at": "2027-01-01T19:02:31Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Set up uv",
+              "number": 4,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:31Z",
+              "completed_at": "2027-01-01T19:02:34Z",
+              "duration_seconds": 3.0
+            },
+            {
+              "name": "Install exact public profile",
+              "number": 5,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:34Z",
+              "completed_at": "2027-01-01T19:02:43Z",
+              "duration_seconds": 9.0
+            },
+            {
+              "name": "Post Set up uv",
+              "number": 8,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:43Z",
+              "completed_at": "2027-01-01T19:02:44Z",
+              "duration_seconds": 1.0
+            },
+            {
+              "name": "Post Set up Python",
+              "number": 9,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:44Z",
+              "completed_at": "2027-01-01T19:02:44Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Post Check out published tag",
+              "number": 10,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:44Z",
+              "completed_at": "2027-01-01T19:02:44Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Complete job",
+              "number": 11,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:44Z",
+              "completed_at": "2027-01-01T19:02:44Z",
+              "duration_seconds": 0.0
+            }
+          ]
+        },
+        {
+          "id": 164696360402,
+          "name": "Verify public install / parquet",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2027-01-01T19:02:26Z",
+          "completed_at": "2027-01-01T19:02:47Z",
+          "html_url": "https://github.com/wa-pis/agent-paranoid-android/actions/runs/53184695911/job/164696360402",
+          "runner_name": "GitHub Actions 1000071451",
+          "runner_group_name": "GitHub Actions",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "duration_seconds": 21.0,
+          "steps": [
+            {
+              "name": "Set up job",
+              "number": 1,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:27Z",
+              "completed_at": "2027-01-01T19:02:28Z",
+              "duration_seconds": 1.0
+            },
+            {
+              "name": "Check out published tag",
+              "number": 2,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:28Z",
+              "completed_at": "2027-01-01T19:02:30Z",
+              "duration_seconds": 2.0
+            },
+            {
+              "name": "Set up Python",
+              "number": 3,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:30Z",
+              "completed_at": "2027-01-01T19:02:30Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Set up uv",
+              "number": 4,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:30Z",
+              "completed_at": "2027-01-01T19:02:33Z",
+              "duration_seconds": 3.0
+            },
+            {
+              "name": "Install exact public profile",
+              "number": 5,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:33Z",
+              "completed_at": "2027-01-01T19:02:43Z",
+              "duration_seconds": 10.0
+            },
+            {
+              "name": "Post Set up uv",
+              "number": 8,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:43Z",
+              "completed_at": "2027-01-01T19:02:44Z",
+              "duration_seconds": 1.0
+            },
+            {
+              "name": "Post Set up Python",
+              "number": 9,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:44Z",
+              "completed_at": "2027-01-01T19:02:44Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Post Check out published tag",
+              "number": 10,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:44Z",
+              "completed_at": "2027-01-01T19:02:44Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Complete job",
+              "number": 11,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:44Z",
+              "completed_at": "2027-01-01T19:02:44Z",
+              "duration_seconds": 0.0
+            }
+          ]
+        },
+        {
+          "id": 164696360423,
+          "name": "Verify public install / mcp",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2027-01-01T19:02:26Z",
+          "completed_at": "2027-01-01T19:02:49Z",
+          "html_url": "https://github.com/wa-pis/agent-paranoid-android/actions/runs/53184695911/job/164696360423",
+          "runner_name": "GitHub Actions 1000071452",
+          "runner_group_name": "GitHub Actions",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "duration_seconds": 23.0,
+          "steps": [
+            {
+              "name": "Set up job",
+              "number": 1,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:27Z",
+              "completed_at": "2027-01-01T19:02:28Z",
+              "duration_seconds": 1.0
+            },
+            {
+              "name": "Check out published tag",
+              "number": 2,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:28Z",
+              "completed_at": "2027-01-01T19:02:30Z",
+              "duration_seconds": 2.0
+            },
+            {
+              "name": "Set up Python",
+              "number": 3,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:30Z",
+              "completed_at": "2027-01-01T19:02:30Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Set up uv",
+              "number": 4,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:30Z",
+              "completed_at": "2027-01-01T19:02:33Z",
+              "duration_seconds": 3.0
+            },
+            {
+              "name": "Install exact public profile",
+              "number": 5,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:33Z",
+              "completed_at": "2027-01-01T19:02:45Z",
+              "duration_seconds": 12.0
+            },
+            {
+              "name": "Post Set up uv",
+              "number": 8,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:45Z",
+              "completed_at": "2027-01-01T19:02:46Z",
+              "duration_seconds": 1.0
+            },
+            {
+              "name": "Post Set up Python",
+              "number": 9,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:46Z",
+              "completed_at": "2027-01-01T19:02:46Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Post Check out published tag",
+              "number": 10,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:46Z",
+              "completed_at": "2027-01-01T19:02:46Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Complete job",
+              "number": 11,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:46Z",
+              "completed_at": "2027-01-01T19:02:46Z",
+              "duration_seconds": 0.0
+            }
+          ]
+        },
+        {
+          "id": 164696360428,
+          "name": "Verify public install / mcp-trino",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2027-01-01T19:02:26Z",
+          "completed_at": "2027-01-01T19:02:51Z",
+          "html_url": "https://github.com/wa-pis/agent-paranoid-android/actions/runs/53184695911/job/164696360428",
+          "runner_name": "GitHub Actions 1000071456",
+          "runner_group_name": "GitHub Actions",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "duration_seconds": 25.0,
+          "steps": [
+            {
+              "name": "Set up job",
+              "number": 1,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:27Z",
+              "completed_at": "2027-01-01T19:02:28Z",
+              "duration_seconds": 1.0
+            },
+            {
+              "name": "Check out published tag",
+              "number": 2,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:28Z",
+              "completed_at": "2027-01-01T19:02:30Z",
+              "duration_seconds": 2.0
+            },
+            {
+              "name": "Set up Python",
+              "number": 3,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:30Z",
+              "completed_at": "2027-01-01T19:02:30Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Set up uv",
+              "number": 4,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:30Z",
+              "completed_at": "2027-01-01T19:02:32Z",
+              "duration_seconds": 2.0
+            },
+            {
+              "name": "Install exact public profile",
+              "number": 5,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:32Z",
+              "completed_at": "2027-01-01T19:02:48Z",
+              "duration_seconds": 16.0
+            },
+            {
+              "name": "Post Set up uv",
+              "number": 8,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:48Z",
+              "completed_at": "2027-01-01T19:02:48Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Post Set up Python",
+              "number": 9,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:48Z",
+              "completed_at": "2027-01-01T19:02:48Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Post Check out published tag",
+              "number": 10,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:48Z",
+              "completed_at": "2027-01-01T19:02:49Z",
+              "duration_seconds": 1.0
+            },
+            {
+              "name": "Complete job",
+              "number": 11,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:49Z",
+              "completed_at": "2027-01-01T19:02:49Z",
+              "duration_seconds": 0.0
+            }
+          ]
+        },
+        {
+          "id": 164696360435,
+          "name": "Verify public install / all",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2027-01-01T19:02:26Z",
+          "completed_at": "2027-01-01T19:02:54Z",
+          "html_url": "https://github.com/wa-pis/agent-paranoid-android/actions/runs/53184695911/job/164696360435",
+          "runner_name": "GitHub Actions 1000071455",
+          "runner_group_name": "GitHub Actions",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "duration_seconds": 28.0,
+          "steps": [
+            {
+              "name": "Set up job",
+              "number": 1,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:27Z",
+              "completed_at": "2027-01-01T19:02:28Z",
+              "duration_seconds": 1.0
+            },
+            {
+              "name": "Check out published tag",
+              "number": 2,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:28Z",
+              "completed_at": "2027-01-01T19:02:30Z",
+              "duration_seconds": 2.0
+            },
+            {
+              "name": "Set up Python",
+              "number": 3,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:30Z",
+              "completed_at": "2027-01-01T19:02:30Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Set up uv",
+              "number": 4,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:30Z",
+              "completed_at": "2027-01-01T19:02:33Z",
+              "duration_seconds": 3.0
+            },
+            {
+              "name": "Install exact public profile",
+              "number": 5,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:33Z",
+              "completed_at": "2027-01-01T19:02:51Z",
+              "duration_seconds": 18.0
+            },
+            {
+              "name": "Post Set up uv",
+              "number": 8,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:51Z",
+              "completed_at": "2027-01-01T19:02:51Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Post Set up Python",
+              "number": 9,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:51Z",
+              "completed_at": "2027-01-01T19:02:51Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Post Check out published tag",
+              "number": 10,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:51Z",
+              "completed_at": "2027-01-01T19:02:51Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Complete job",
+              "number": 11,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:51Z",
+              "completed_at": "2027-01-01T19:02:51Z",
+              "duration_seconds": 0.0
+            }
+          ]
+        },
+        {
+          "id": 164696360439,
+          "name": "Verify generator-mcp container",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2027-01-01T19:02:25Z",
+          "completed_at": "2027-01-01T19:02:51Z",
+          "html_url": "https://github.com/wa-pis/agent-paranoid-android/actions/runs/53184695911/job/164696360439",
+          "runner_name": "GitHub Actions 1000071454",
+          "runner_group_name": "GitHub Actions",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "duration_seconds": 26.0,
+          "steps": [
+            {
+              "name": "Set up job",
+              "number": 1,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:26Z",
+              "completed_at": "2027-01-01T19:02:27Z",
+              "duration_seconds": 1.0
+            },
+            {
+              "name": "Set up Docker Buildx",
+              "number": 2,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:27Z",
+              "completed_at": "2027-01-01T19:02:33Z",
+              "duration_seconds": 6.0
+            },
+            {
+              "name": "Install Cosign",
+              "number": 3,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:33Z",
+              "completed_at": "2027-01-01T19:02:36Z",
+              "duration_seconds": 3.0
+            },
+            {
+              "name": "Resolve and verify immutable image",
+              "number": 4,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:36Z",
+              "completed_at": "2027-01-01T19:02:42Z",
+              "duration_seconds": 6.0
+            },
+            {
+              "name": "Pull and run published image",
+              "number": 5,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:42Z",
+              "completed_at": "2027-01-01T19:02:49Z",
+              "duration_seconds": 7.0
+            },
+            {
+              "name": "Post Set up Docker Buildx",
+              "number": 10,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:49Z",
+              "completed_at": "2027-01-01T19:02:49Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Complete job",
+              "number": 11,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:49Z",
+              "completed_at": "2027-01-01T19:02:49Z",
+              "duration_seconds": 0.0
+            }
+          ]
+        },
+        {
+          "id": 164696360456,
+          "name": "Verify public install / trino",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2027-01-01T19:02:37Z",
+          "completed_at": "2027-01-01T19:03:02Z",
+          "html_url": "https://github.com/wa-pis/agent-paranoid-android/actions/runs/53184695911/job/164696360456",
+          "runner_name": "GitHub Actions 1000071453",
+          "runner_group_name": "GitHub Actions",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "duration_seconds": 25.0,
+          "steps": [
+            {
+              "name": "Set up job",
+              "number": 1,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:38Z",
+              "completed_at": "2027-01-01T19:02:40Z",
+              "duration_seconds": 2.0
+            },
+            {
+              "name": "Check out published tag",
+              "number": 2,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:40Z",
+              "completed_at": "2027-01-01T19:02:42Z",
+              "duration_seconds": 2.0
+            },
+            {
+              "name": "Set up Python",
+              "number": 3,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:42Z",
+              "completed_at": "2027-01-01T19:02:42Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Set up uv",
+              "number": 4,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:42Z",
+              "completed_at": "2027-01-01T19:02:46Z",
+              "duration_seconds": 4.0
+            },
+            {
+              "name": "Install exact public profile",
+              "number": 5,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:46Z",
+              "completed_at": "2027-01-01T19:02:57Z",
+              "duration_seconds": 11.0
+            },
+            {
+              "name": "Post Set up uv",
+              "number": 8,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:57Z",
+              "completed_at": "2027-01-01T19:02:57Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Post Set up Python",
+              "number": 9,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:57Z",
+              "completed_at": "2027-01-01T19:02:58Z",
+              "duration_seconds": 1.0
+            },
+            {
+              "name": "Post Check out published tag",
+              "number": 10,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:58Z",
+              "completed_at": "2027-01-01T19:02:58Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Complete job",
+              "number": 11,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:58Z",
+              "completed_at": "2027-01-01T19:02:58Z",
+              "duration_seconds": 0.0
+            }
+          ]
+        },
+        {
+          "id": 164696360531,
+          "name": "Verify public install / openai",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2027-01-01T19:02:26Z",
+          "completed_at": "2027-01-01T19:02:49Z",
+          "html_url": "https://github.com/wa-pis/agent-paranoid-android/actions/runs/53184695911/job/164696360531",
+          "runner_name": "GitHub Actions 1000071457",
+          "runner_group_name": "GitHub Actions",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "duration_seconds": 23.0,
+          "steps": [
+            {
+              "name": "Set up job",
+              "number": 1,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:27Z",
+              "completed_at": "2027-01-01T19:02:28Z",
+              "duration_seconds": 1.0
+            },
+            {
+              "name": "Check out published tag",
+              "number": 2,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:28Z",
+              "completed_at": "2027-01-01T19:02:31Z",
+              "duration_seconds": 3.0
+            },
+            {
+              "name": "Set up Python",
+              "number": 3,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:31Z",
+              "completed_at": "2027-01-01T19:02:31Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Set up uv",
+              "number": 4,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:31Z",
+              "completed_at": "2027-01-01T19:02:34Z",
+              "duration_seconds": 3.0
+            },
+            {
+              "name": "Install exact public profile",
+              "number": 5,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:34Z",
+              "completed_at": "2027-01-01T19:02:45Z",
+              "duration_seconds": 11.0
+            },
+            {
+              "name": "Post Set up uv",
+              "number": 8,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:45Z",
+              "completed_at": "2027-01-01T19:02:46Z",
+              "duration_seconds": 1.0
+            },
+            {
+              "name": "Post Set up Python",
+              "number": 9,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:46Z",
+              "completed_at": "2027-01-01T19:02:46Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Post Check out published tag",
+              "number": 10,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:46Z",
+              "completed_at": "2027-01-01T19:02:46Z",
+              "duration_seconds": 0.0
+            },
+            {
+              "name": "Complete job",
+              "number": 11,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2027-01-01T19:02:46Z",
+              "completed_at": "2027-01-01T19:02:46Z",
+              "duration_seconds": 0.0
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "source_inputs": [
+    {
+      "path": "docs/release.md",
+      "rc3_sha256": "847a2509b1d71354812f58b742ee99d493546674ed805c9567484552c995d557",
+      "fresh_main_sha256": "5028ebc62de7f3857dd914f81b3c6ab0e936853bf465e8bbd7569630d28c0d5b",
+      "identical": false
+    },
+    {
+      "path": "scripts/check_release.sh",
+      "rc3_sha256": "709d1b542841726524c23a75c10d5b8db0019e1ff3ec0547c6f39954c4dd829b",
+      "fresh_main_sha256": "709d1b542841726524c23a75c10d5b8db0019e1ff3ec0547c6f39954c4dd829b",
+      "identical": true
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "rc3_sha256": "73f88c72a4e5747cb98ca979facc39ab2c269cf0d9cf1102aad47013561e99bd",
+      "fresh_main_sha256": "73f88c72a4e5747cb98ca979facc39ab2c269cf0d9cf1102aad47013561e99bd",
+      "identical": true
+    },
+    {
+      "path": ".github/workflows/security.yml",
+      "rc3_sha256": "7616678cfd0db0137685fb27d0824d9c88265090343e5493087d676286ff8928",
+      "fresh_main_sha256": "7616678cfd0db0137685fb27d0824d9c88265090343e5493087d676286ff8928",
+      "identical": true
+    },
+    {
+      "path": ".github/workflows/scorecard.yml",
+      "rc3_sha256": "01201d3fba9915f39c2d7263129dbeb7b3698025661fa9cae43009db62f3934e",
+      "fresh_main_sha256": "01201d3fba9915f39c2d7263129dbeb7b3698025661fa9cae43009db62f3934e",
+      "identical": true
+    },
+    {
+      "path": ".github/workflows/docs.yml",
+      "rc3_sha256": "a5c7025eb59d0a4293c00cafff7fd343a207f94454925492a8182537f577fb31",
+      "fresh_main_sha256": "a5c7025eb59d0a4293c00cafff7fd343a207f94454925492a8182537f577fb31",
+      "identical": true
+    },
+    {
+      "path": ".github/workflows/release-preflight.yml",
+      "rc3_sha256": "0ed8e2acbd1466e466daeafe7262680801c8eb75396f9fcb281ae80bf41cc677",
+      "fresh_main_sha256": "0ed8e2acbd1466e466daeafe7262680801c8eb75396f9fcb281ae80bf41cc677",
+      "identical": true
+    },
+    {
+      "path": ".github/workflows/release.yml",
+      "rc3_sha256": "bf6b522d4c8dcaedfacd7479e7cf0920e51638a94af43d1f7e9ec84ad1b46891",
+      "fresh_main_sha256": "bf6b522d4c8dcaedfacd7479e7cf0920e51638a94af43d1f7e9ec84ad1b46891",
+      "identical": true
+    },
+    {
+      "path": ".github/workflows/containers.yml",
+      "rc3_sha256": "cf435b04724bff330c3288a75ea6426f14d561b4aec0d3df5a7ec01b126d219a",
+      "fresh_main_sha256": "cf435b04724bff330c3288a75ea6426f14d561b4aec0d3df5a7ec01b126d219a",
+      "identical": true
+    },
+    {
+      "path": ".github/workflows/publish-pypi.yml",
+      "rc3_sha256": "21a5c90e8d5fe5b1c917b40a35b9be5f46891fe5ede1be86e891e8dc068ee82e",
+      "fresh_main_sha256": "21a5c90e8d5fe5b1c917b40a35b9be5f46891fe5ede1be86e891e8dc068ee82e",
+      "identical": true
+    },
+    {
+      "path": ".github/workflows/verify-published-release.yml",
+      "rc3_sha256": "cc138cd7ce22e93f235dd198f2f6b18d6035a26d3fc676fe97277a513e9ead99",
+      "fresh_main_sha256": "cc138cd7ce22e93f235dd198f2f6b18d6035a26d3fc676fe97277a513e9ead99",
+      "identical": true
+    }
+  ],
+  "fresh_default_main": "03f1929a36f67fbd02fb3e4f041724054d8040e6",
+  "selected_five_run_job_seconds": 3398.0,
+  "gate_step_seconds": [
+    {
+      "run_id": 53179763981,
+      "job": "Build and attest distributions",
+      "step": "Run release gate",
+      "duration_seconds": 558.0
+    },
+    {
+      "run_id": 53179764052,
+      "job": "Verify release tag",
+      "step": "Verify tag and release gate",
+      "duration_seconds": 766.0
+    },
+    {
+      "run_id": 53163965930,
+      "job": "Build candidate artifacts without publication",
+      "step": "Run release gate",
+      "duration_seconds": 577.0
+    }
+  ],
+  "gate_step_seconds_sum": 1901.0,
+  "triage_process_input": {
+    "path": "/private/tmp/apa-product-pr-triage/report.md",
+    "sha256": "f9b1d103460e341efc28a8d9010004d3cb964e032fe1d8360c423f36f0418d55",
+    "attribution": "Inventory agent existing open-head check-run census; not recounted here",
+    "open_heads": 24,
+    "distinct_check_contexts": 1356,
+    "job_minutes": 2218.8,
+    "not_elapsed_or_billed": true
+  },
+  "source_comparison_note": "Release script and all nine examined workflows identical RC3 to fresh main. docs/release.md differs in factual RC3 publication status; reviewed diff does not change mandatory gate policy."
+}

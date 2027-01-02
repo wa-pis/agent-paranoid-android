@@ -4,14 +4,19 @@
 
 The refactoring program SHALL retain its original baseline and measurement
 methods and SHALL distinguish a passing increment from program completion.
+Under the owner direction dated 2027-01-02, numerical LOC, Radon CC and F/E
+targets SHALL be advisory and SHALL NOT be release or program-completion gates.
+Metric-only automatic work SHALL remain paused; targeted work SHALL require a
+confirmed defect, security risk, measured bottleneck, substantial maintenance
+cost, agreed feature or demonstrated architectural obstacle.
 
 #### Scenario: A partial extraction passes its tests
 
 - **GIVEN** an internal extraction passes focused tests and independent review
 - **WHEN** whole-package production metrics still exceed the original thresholds
-- **THEN** the program remains in progress
+- **THEN** unmet original targets remain reported as unmet advisory objectives
 - **AND** a smaller old function is not reported as lower total complexity
-- **AND** historical technical GO does not stop the remaining authorized work
+- **AND** historical technical GO does not authorize new metric-only work
 
 #### Scenario: Similar configuration policies are consolidated
 
@@ -21,11 +26,12 @@ methods and SHALL distinguish a passing increment from program completion.
 - **AND** allowlists, limits, explicit opt-ins and credential-resolution order remain enforced
 - **AND** regression evidence exercises each source adapter without a live database
 
-#### Scenario: The original program completes
+#### Scenario: The owner changes priorities before numerical targets are met
 
-- **GIVEN** comparable whole-package measurements meet the original reduction,
-  complexity, duplication and cycle criteria
-- **WHEN** the exact complete source passes applicable compatibility, safety,
+- **GIVEN** original reduction and complexity targets remain unmet
+- **WHEN** the owner prioritizes accepted-RC stable preparation and usefulness
+- **THEN** the metric-driven program is paused without declaring targets achieved
+- **AND** confirmed useful changes retain applicable compatibility, safety,
   coverage, performance, artifact, independent-review and CI gates
-- **THEN** a new GO/NO-GO identifies that exact source and evidence limitations
+- **AND** a release GO/NO-GO identifies exact source and evidence limitations
 - **AND** publication remains prohibited until a separate owner decision

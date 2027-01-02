@@ -6,7 +6,19 @@
 
 ## Какие входы подходят
 
-CLI 1.6.0 принимает CSV, папку CSV, безопасные профили и DatasetSpec; с extra parquet доступен profile-parquet. PostgreSQL и Trino читаются через ограниченные профили. DDL, Django и SQLAlchemy не являются самостоятельными CLI-адаптерами: сначала сформулируйте проверенный контракт.
+Стабильная 1.8.2 принимает CSV, папку CSV, безопасные профили и авторский DatasetSpec;
+с extra parquet доступен profile-parquet для одного файла. PostgreSQL и Trino
+читаются через ограниченные профили. Django и SQLAlchemy не являются
+самостоятельными CLI-адаптерами: сначала сформулируйте проверенный контракт.
+
+Опубликованный кандидат `1.9.0rc3` дополнительно принимает ограниченное подмножество
+локальных [метаданных PostgreSQL CREATE TABLE — English](../../reference/cli.md#import-postgres-ddl-local-unreleased)
+и [плоской JSON Schema — English](../../reference/cli.md#import-json-schema-local-unreleased).
+Импорт сохраняет спецификацию для ревью; генерация и валидация выполняются отдельно.
+Он не исполняет SQL, не выводит отсутствующие бизнес-правила и не поддерживает
+произвольные возможности DDL/JSON Schema. Используйте
+[точный pin кандидата](installation.md#candidate-evaluation) в отдельном окружении.
+Стабильная 1.8.2 остаётся рекомендованной и не содержит этих импортёров.
 
 Unknown null-статистика Parquet требует авторского spec. Для точного DECIMAL нужны явно проверенные границы, а не исходные min/max. См. [матрицу входов и выходов](../reference/source-output-matrix.md).
 

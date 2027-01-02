@@ -18,17 +18,26 @@ evidence inputs include:
 - a bounded sample or safe profile with representative distributions;
 - a short description of the business invariants that must reconcile.
 
-CSV files or folders, validated safe profiles and optional PostgreSQL and Trino
-integrations are available in stable `1.5.0`. Stable `1.6.0` retains
-these and the accepted RC5 `profile-parquet` route for one Parquet file with the
-optional `parquet` extra, followed by reviewed spec inference or an authored
-`DatasetSpec`; see [release status](../1.6.0-release-status.md). Unknown null
+Stable `1.8.2` accepts CSV files or folders, validated safe profiles and authored
+`DatasetSpec` inputs, with optional PostgreSQL and Trino profiling integrations.
+The `profile-parquet` route profiles one Parquet file with the optional `parquet`
+extra, followed by reviewed spec inference or an authored `DatasetSpec`.
+Unknown null
 statistics require an authored spec; exact DECIMAL inference requires reviewed
 bounds. PostgreSQL uses mandatory schema/table/column
 allowlists and bounded aggregate profiling; see the
 [PostgreSQL workflow](../how-to/postgresql.md) and
-[source/output matrix](../reference/source-output-matrix.md). SQL DDL, Django
-models and SQLAlchemy models are not first-class CLI inputs.
+[source/output matrix](../reference/source-output-matrix.md). Django and
+SQLAlchemy models are not first-class CLI inputs.
+
+Published candidate `1.9.0rc3` additionally accepts a bounded subset of local
+[PostgreSQL CREATE TABLE metadata](../reference/cli.md#import-postgres-ddl-local-unreleased)
+and [flat JSON Schema](../reference/cli.md#import-json-schema-local-unreleased).
+These commands save a reviewable specification; generation and validation are
+separate steps. They do not execute SQL, infer missing business rules, or accept
+arbitrary DDL/JSON Schema features. Use the
+[exact candidate pin](installation.md#candidate-evaluation) in a separate
+environment. Stable `1.8.2` remains recommended and has neither importer.
 
 The output is a fresh synthetic dataset for development, integration tests,
 analytics changes, forecasting, or budgeting experiments. It is not a masked

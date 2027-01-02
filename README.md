@@ -8,7 +8,10 @@ a `DatasetSpec`, generate reproducible datasets, and validate the result.
 
 Stable `1.8.2` is the recommended release. See [publication status](docs/1.8.2-release-status.md) before installing; if publication is pending, use the verified stable release listed there.
 
-Candidate `1.9.0rc3` is published with verified public packages and images; its [status](docs/1.9.0rc3-release-status.md), [release notes](docs/release-notes-1.9.0rc3.md) and [evidence](docs/release-evidence-1.9.0rc3.md) bind the release-documentation guard correction to exact source and actual checks. Candidate `1.9.0rc2` is published with verified public packages and images; see its [status](docs/1.9.0rc2-release-status.md), [release notes](docs/release-notes-1.9.0rc2.md) and [evidence](docs/release-evidence-1.9.0rc2.md). Later documentation revisions have their own acceptance. Stable `1.8.2` remains recommended.
+Candidate `1.9.0rc3` is published with verified public packages and images; see its
+[status](docs/1.9.0rc3-release-status.md) and [release notes](docs/release-notes-1.9.0rc3.md).
+Evaluate it in a separate environment using the
+[exact candidate pin](docs/getting-started/installation.md#candidate-evaluation).
 
 Read the [documentation](https://wa-pis.github.io/agent-paranoid-android/)
 for task guides, [offline downloads](docs/downloads.md), and
@@ -53,7 +56,8 @@ those properties.
 | PostgreSQL | [PostgreSQL Workflow](https://wa-pis.github.io/agent-paranoid-android/how-to/postgresql/) |
 | Trino | [Trino Workflow](https://wa-pis.github.io/agent-paranoid-android/how-to/trino/) |
 | Existing `DatasetSpec` | [Profiles And Specs](https://wa-pis.github.io/agent-paranoid-android/concepts/profiles-and-specs/) |
-| JSON Schema (1.9.0rc1 candidate) | [Review-only import](docs/reference/cli.md#import-json-schema-local-unreleased) |
+| PostgreSQL CREATE TABLE metadata (1.9.0rc3 candidate) | [Bounded DDL import](docs/reference/cli.md#import-postgres-ddl-local-unreleased) |
+| JSON Schema (1.9.0rc3 candidate) | [Review-only import](docs/reference/cli.md#import-json-schema-local-unreleased) |
 
 CSV and JSON workflows are included in the base package. Install optional
 database, Parquet, MCP, or AI support only when you need it; see
@@ -77,8 +81,7 @@ database, Parquet, MCP, or AI support only when you need it; see
 The project does not certify statistical anonymity, protection from every
 re-identification attack, or cross-environment byte identity.
 
-Stable `1.6.0` introduced the accepted RC1–RC5 generation, validation and business-rule
-changes. Read the [migration notes](docs/reference/generation-contract-migration.md)
+Read the [migration notes](docs/reference/generation-contract-migration.md)
 before regenerating existing fixtures.
 
 ## Choose A Guide
@@ -134,7 +137,3 @@ approved agent workspaces and every output format. DECIMAL formulas and aggregat
 use exact arithmetic with one target-scale HALF_UP rounding. See
 [business rules](docs/how-to/business-rules.md) and the
 [source/output contract](docs/reference/source-output-matrix.md).
-
-Reviewed [relational scenarios](docs/concepts/relational-synthesis-contract.md#explicit-relational-scenarios-unreleased)
-can specify exact synthetic missing-parent counts and generated parent fan-out
-in DatasetSpec (1.7.0rc1); expected invalid references remain explicitly invalid.

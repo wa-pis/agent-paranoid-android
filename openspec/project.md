@@ -41,3 +41,22 @@ The MVP SHALL NOT require:
 Use `openspec/changes/<change-id>/` for larger behavior changes before coding.
 Small documentation, test, and bug-fix changes may update `openspec/specs/`
 directly when they only clarify current behavior.
+
+## Product Stabilization Direction — 2027-01-02
+
+The owner prioritizes stable 1.9.0 preparation from accepted 1.9.0rc3,
+practical onboarding and external product validation. Production LOC, Radon
+complexity and F/E counts are advisory diagnostics, not mandatory program or
+release completion thresholds. Preserve historical measurements and report
+unmet original targets honestly; do not mark them achieved through this decision.
+
+Pause metric-only extraction/deduplication tasks and automatic creation of new
+deep-refactoring work. Targeted refactoring requires a confirmed defect, safety
+risk, measured bottleneck, substantial maintenance cost, agreed feature or
+demonstrated architectural obstacle. Existing CI, security, independent
+monitoring, compatibility and publication gates remain unchanged.
+
+Product improvements remain separate from version/documentation-only stable
+promotion. Stable publication, external participant contact and implementation
+of 1.10.0 each require their own owner decision. Automated fictional acceptance
+and AI review are not real participant pilots or human security-audit evidence.

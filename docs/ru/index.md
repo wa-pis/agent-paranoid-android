@@ -1,8 +1,5 @@
 # Agent Paranoid Android
 
-Кандидат `1.8.2rc2` опубликован; публичные артефакты проверены.
-Точные идентификаторы и проверка документации после публикации записаны в
-[статусе кандидата — English](../1.8.2rc2-release-status.md).
 Стабильная `1.8.2` опубликована; публичные пакеты и три контейнерных образа
 проверены. См. [статус — English](../1.8.2-release-status.md) и первую принятую
 контрольную точку стабильной документации — [C1 (`e6269d2`) — English](../release-evidence-1.8.2.md#first-accepted-documentation-checkpoint-c1).
@@ -22,16 +19,9 @@ Agent Paranoid Android создаёт воспроизводимые синте�
 документации и точных pins с принятыми исходниками и фактическими проверками.
 Рекомендация 1.8.2 сохранена; поздняя документация проходит отдельную приёмку.
 
-Кандидат `1.9.0rc2` опубликован; публичные пакеты и образы проверены.
-[Статус](1.9.0rc2-release-status.md), [изменения](release-notes-1.9.0rc2.md) и
-[свидетельства](release-evidence-1.9.0rc2.md) фиксируют принятый состав #845/
-рефакторинга и #844/тестов, точные исходники и публичные проверки. Каждая
-последующая редакция документации проходит отдельную приёмку.
-
-Кандидат `1.9.0rc1` опубликован; публичные артефакты проверены. См.
-[статус](1.9.0rc1-release-status.md) и [изменения](release-notes-1.9.0rc1.md).
-[Свидетельства выпуска](release-evidence-1.9.0rc1.md) отделяют квалификацию
-точных исходников от проверок публичных пакетов, образов и документации.
+Для отдельной проверки используйте [точный pin кандидата](getting-started/installation.md#candidate-evaluation).
+Идентификаторы и свидетельства предыдущих кандидатов сохранены в
+[истории и сопровождении](history.md).
 
 Для команд и примеров с `examples/` используйте опубликованную 1.8.2 и checkout той же версии.
 
@@ -46,6 +36,14 @@ Agent Paranoid Android создаёт воспроизводимые синте�
 | Trino | [Профилирование через Trino](how-to/trino.md) |
 | Безопасный профиль или DatasetSpec | [Профили и спецификации](concepts/profiles-and-specs.md) |
 
+Для `1.9.0rc3` начните с [ограниченного импорта PostgreSQL DDL — English](../reference/cli.md#import-postgres-ddl-local-unreleased)
+или [импорта JSON Schema для ревью — English](../reference/cli.md#import-json-schema-local-unreleased).
+
+Для законченной вымышленной задачи попробуйте [e-commerce и SQLite](getting-started/related-tables.md)
+или [banking с точными денежными суммами — English](https://github.com/wa-pis/agent-paranoid-android/tree/v1.8.2/examples/banking).
+Обоим примерам нужны checkout и установленный пакет; это автоматические
+репетиции, а не свидетельства пользовательских пилотов.
+
 Для первого знакомства: [установка и встроенное демо](getting-started/installation.md). Демо не требует базы, AI или копии репозитория. Примерам с `examples/` нужен checkout версии 1.8.2.
 
 ## Основной процесс
@@ -57,6 +55,9 @@ Agent Paranoid Android создаёт воспроизводимые синте�
 5. Прочитайте generation_manifest.json перед принятием набора.
 
 Manifest синтетического набора содержит synthetic=true, source_rows_copied=false, seed и validation_valid. Эти поля не заменяют проверку самого spec и не подтверждают статистическую анонимность.
+
+Явные [relational scenarios — English](../concepts/relational-synthesis-contract.md#explicit-relational-scenarios-unreleased)
+задают синтетические orphan counts и parent fan-out; ожидаемые неверные ссылки остаются неверными.
 
 ## Интеграции
 

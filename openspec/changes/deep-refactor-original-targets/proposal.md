@@ -1,5 +1,27 @@
 # Change Proposal: deep-refactor-original-targets
 
+## Current owner disposition — 2027-01-02
+
+**Paused as a metric-driven program; original numerical targets remain unmet.**
+The owner supersedes the earlier continuous-refactoring instruction with product
+stabilization, accepted-RC3 stable preparation and practical usefulness testing.
+LOC, total Radon CC and F/E counts are advisory diagnostics, not completion or
+release gates. Do not start new PRs merely to meet those numbers, extract helpers
+or remove minor duplication. Preserve all prior measurements and evidence.
+
+Any targeted resumption needs a confirmed defect, security risk, measured
+bottleneck, substantial maintenance cost, agreed feature or demonstrated
+architectural obstacle, with applicable independent review and existing gates.
+CI, security, release checks and independent monitoring remain enabled.
+Unmerged increments are evaluated individually; prior investment does not
+require integration. Do not add them automatically to stable 1.9.0.
+
+The following charter is retained as historical authorization and measurement
+context. Its hourly continuation and mandatory numerical thresholds are
+superseded by this disposition; its safety/compatibility boundaries remain.
+
+## Historical charter — 2026-12-30
+
 ## Summary
 
 Resume the original production-code refactoring program authorized by the owner

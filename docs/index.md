@@ -16,25 +16,14 @@ and [evidence](release-evidence-1.9.0rc3.md) bind the release-documentation guar
 correction and exact-pin regressions to accepted source and actual checks.
 Stable 1.8.2 remains recommended; later documentation has separate acceptance.
 
-Candidate `1.9.0rc2` is published; public packages and images are verified.
-Its [status](1.9.0rc2-release-status.md), [release notes](release-notes-1.9.0rc2.md)
-and [evidence](release-evidence-1.9.0rc2.md) record the accepted #845/refactoring
-and #844/test composition, exact source and public checks. Each later
-documentation revision has separate acceptance.
-
-Candidate `1.9.0rc1` is published; public artifacts are verified. See its
-[status](1.9.0rc1-release-status.md) and [release notes](release-notes-1.9.0rc1.md).
-The [release evidence](release-evidence-1.9.0rc1.md) records exact-source
-qualification separately from public package, image and documentation checks.
+Use the [exact candidate pin](getting-started/installation.md#candidate-evaluation)
+in a separate environment. Earlier candidate identities and evidence remain in
+[History And Maintenance](history.md).
 
 The stable package and all three container images passed
 [public artifact verification](1.8.2-release-status.md). The first accepted stable
 documentation checkpoint is [C1 (`e6269d2`)](release-evidence-1.8.2.md#first-accepted-documentation-checkpoint-c1).
 Later revisions require their own publication, retention and public-byte checks.
-
-Candidate `1.8.2rc2` is published with publicly verified artifacts.
-See [candidate status](1.8.2rc2-release-status.md) for exact identities and
-post-publication documentation verification.
 
 Use the CLI below or the runnable
 [Python API example](https://github.com/wa-pis/agent-paranoid-android/tree/v1.8.2/examples/python_api).
@@ -67,6 +56,14 @@ doctor passed
 | Trino | [Trino Workflow](how-to/trino.md) |
 | A safe profile or a plan | [Profiles And Specs](concepts/profiles-and-specs.md) |
 
+For `1.9.0rc3`, start with [bounded PostgreSQL DDL import](reference/cli.md#import-postgres-ddl-local-unreleased)
+or [review-only JSON Schema import](reference/cli.md#import-json-schema-local-unreleased).
+
+For complete fictional tasks, try the [e-commerce and SQLite walkthrough](getting-started/related-tables.md)
+or the [exact-money banking example](https://github.com/wa-pis/agent-paranoid-android/tree/v1.8.2/examples/banking).
+Both examples require a source checkout and an installed package; they are
+automated rehearsals, not participant-pilot evidence.
+
 <a id="the-safe-workflow"></a>
 
 ## Generation Or Transformation?
@@ -88,6 +85,8 @@ Use [business rules](how-to/business-rules.md) for formulas, field conditions,
 foreign keys and aggregate checks. The
 [source/output matrix](reference/source-output-matrix.md) shows routes to CSV,
 JSON, Parquet and generated SQL. SQL export writes a file, not a database.
+Explicit [relational scenarios](concepts/relational-synthesis-contract.md#explicit-relational-scenarios-unreleased)
+can request synthetic orphan counts and parent fan-out; expected invalid references remain invalid.
 
 ## Advanced Integrations
 

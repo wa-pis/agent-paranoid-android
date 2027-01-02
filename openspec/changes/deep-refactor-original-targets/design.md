@@ -1,5 +1,10 @@
 # Design: preserve semantics while reducing repeated implementation
 
+Current disposition 2027-01-02: the techniques below are historical/conditional,
+not an automatic implementation queue. The metric-driven program is paused;
+targeted work requires the practical-need criteria in `openspec/project.md`.
+Measurements and prior independent evidence remain unchanged.
+
 Use the existing package owners and dependency direction. A shared helper belongs
 below both callers, receives explicit inputs and retains source-specific checks
 at the adapter. Do not replace small, meaningful typed adapters with a generic

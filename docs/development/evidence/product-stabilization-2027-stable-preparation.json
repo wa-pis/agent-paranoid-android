@@ -1,0 +1,226 @@
+{
+  "schema_version": 1,
+  "observed_at": "2027-01-02T13:07:59.986537+00:00",
+  "scope": "Technical preparation of draft release PR only; no final-main, publication or participant acceptance",
+  "source_sha": "a67156e51e0c39789444f819392a555f85fc5769",
+  "source_tree": "543726aa3ac7f808ec552786b054a7d9afc2a431",
+  "source_date_epoch": 1798893648,
+  "accepted_rc3_source": "2059d8a58045b148a0f4d2fc82295ffc83e44974",
+  "release_pr": "https://github.com/wa-pis/agent-paranoid-android/pull/871",
+  "release_pr_draft": true,
+  "merge_performed": false,
+  "source_review": {
+    "verdict": "PASS_SOURCE_PREPARATION_ONLY",
+    "p1": 0,
+    "p2": 0,
+    "receipt_sha256": "c26532d51889ac3a30faa2172f7f32b9218c13e284d49a371fe988377e2482c5"
+  },
+  "local_release_gate": {
+    "source_sha": "a67156e51e0c39789444f819392a555f85fc5769",
+    "source_tree": "543726aa3ac7f808ec552786b054a7d9afc2a431",
+    "source_date_epoch": 1798893648,
+    "result": "PASS",
+    "attempt": 2,
+    "platform": "macOS arm64",
+    "python": "Python 3.13.14",
+    "pytest": {
+      "passed": 8353,
+      "skipped": 34,
+      "seconds": 382.47,
+      "coverage_percent": 93.14,
+      "statements": 23109,
+      "missing": 1585
+    },
+    "direct_boundary_tests": 28,
+    "includes": [
+      "ruff",
+      "mypy",
+      "compile",
+      "dependency_licenses",
+      "dependency_compatibility",
+      "direct_API_privacy_SQL",
+      "full_pytest_coverage",
+      "operational_budgets",
+      "schema_freshness",
+      "seeded_quickstart"
+    ],
+    "log_sha256": "92a847598987800db2f912d866cb4bc9bdf2eb50779f2211ffa6edb9af1c638a",
+    "worktree_clean_after": true,
+    "publication_authorized": false,
+    "notes": "Head preparation evidence; not final-main or public stable acceptance."
+  },
+  "ubuntu": {
+    "run": {
+      "conclusion": "success",
+      "event": "workflow_dispatch",
+      "head_branch": "main",
+      "head_sha": "03f1929a36f67fbd02fb3e4f041724054d8040e6",
+      "html_url": "https://github.com/wa-pis/agent-paranoid-android/actions/runs/53298816310",
+      "id": 53298816310,
+      "path": ".github/workflows/release-preflight.yml",
+      "run_attempt": 1,
+      "status": "completed"
+    },
+    "workflow_controller_sha": "03f1929a36f67fbd02fb3e4f041724054d8040e6",
+    "input_commit": "a67156e51e0c39789444f819392a555f85fc5769",
+    "receipt_sha256": "c48c117e232883e2559939408b04c04e65555a6438fb648c5404ae5b0470f000",
+    "actual_log_results": {
+      "coverage": {
+        "display_percent": "93%",
+        "missed": 1584,
+        "precise_percent": "93.15",
+        "statements": 23109
+      },
+      "full_suite": {
+        "passed": 8306,
+        "seconds": 669.35,
+        "skipped": 35,
+        "text": "8306 passed, 35 skipped in 669.35s"
+      },
+      "pytest_runtimes": [
+        {
+          "platform": "linux",
+          "python": "3.12.16"
+        }
+      ],
+      "runner_operating_system": [
+        "Ubuntu",
+        "26.04.1",
+        "LTS"
+      ],
+      "test_summaries": [
+        {
+          "passed": 28,
+          "seconds": 3.3,
+          "skipped": 0,
+          "text": "28 passed in 3.30s"
+        },
+        {
+          "passed": 8306,
+          "seconds": 669.35,
+          "skipped": 35,
+          "text": "8306 passed, 35 skipped in 669.35s"
+        }
+      ]
+    },
+    "fresh_source_payload_comparison": {
+      "all_tracked_sdist_bytes_equal": true,
+      "all_tracked_sdist_modes_equal": true,
+      "application_import_or_install_performed": false,
+      "archive_path_extraction_performed": false,
+      "resolved_dependency_graph_unchanged_vs_rc3": true,
+      "scope": "Actual downloaded Ubuntu archives compared with exact stable-preparation Git source; no application import/install",
+      "sdist_tar_and_gzip_epoch_verified": true,
+      "source_date_epoch": 1798893648,
+      "source_inventory_sha256": "74f930a93a6aa21d0a73d952445edc413b7039f7cf3bbe88f28448ad19b5b779",
+      "source_sha": "a67156e51e0c39789444f819392a555f85fc5769",
+      "source_tracked_total_bytes": 16738609,
+      "source_tree": "543726aa3ac7f808ec552786b054a7d9afc2a431",
+      "stable_catalog_retains_1_8_2": true,
+      "tracked_files": 2007,
+      "wheel_metadata_dependencies_entrypoints_classifiers_verified": true,
+      "wheel_payloads": 203,
+      "wheel_record_rows": 208,
+      "wheel_runtime_and_record_verified": true,
+      "wheel_sdist_metadata_matches": true,
+      "wheel_zip_epoch_and_512KiB_ceiling_verified": true
+    }
+  },
+  "distributions": {
+    "sdist": {
+      "bytes": 4063348,
+      "filename": "agent_paranoid_android-1.9.0.tar.gz",
+      "sha256": "0e1b90c80ed5daa11bd050fe62e28ec7853319957d96ac581e5f825f0709fd49"
+    },
+    "wheel": {
+      "bytes": 499740,
+      "filename": "agent_paranoid_android-1.9.0-py3-none-any.whl",
+      "sha256": "e13c2d7b08e5a013909b9ed0dd5c8bac9d22a4de6c8211bf1bdacd870c437f1b"
+    }
+  },
+  "installed_acceptance": {
+    "phase": "installed_matrix_terminal_success",
+    "receipt_sha256": "4e10fd3339c7e3fe11cf00b806f4ddae790707324311c06586f0370d298019af",
+    "results_sha256": "cbe2e143689cc8958f1b1bb81e6ad2cb47793e4d403a3b12067de43f2ef0db49",
+    "cells": 13,
+    "all_passed": true,
+    "profiles": [
+      {
+        "name": "wheel-py0-base",
+        "state": "passed"
+      },
+      {
+        "name": "wheel-py0-parquet",
+        "state": "passed"
+      },
+      {
+        "name": "wheel-py0-profiling",
+        "state": "passed"
+      },
+      {
+        "name": "wheel-py0-mcp",
+        "state": "passed"
+      },
+      {
+        "name": "wheel-py0-trino",
+        "state": "passed"
+      },
+      {
+        "name": "wheel-py0-postgres",
+        "state": "passed"
+      },
+      {
+        "name": "wheel-py0-openai",
+        "state": "passed"
+      },
+      {
+        "name": "wheel-py0-gigachat",
+        "state": "passed"
+      },
+      {
+        "name": "wheel-py0-all",
+        "state": "passed"
+      },
+      {
+        "name": "sdist-base",
+        "state": "passed"
+      },
+      {
+        "name": "upgrade-stable-base",
+        "state": "passed"
+      },
+      {
+        "name": "sdist-all",
+        "state": "passed"
+      },
+      {
+        "name": "upgrade-stable-all",
+        "state": "passed"
+      }
+    ],
+    "environment": "Darwin arm64 / Python3.13.14 installing the actual Ubuntu-built wheel/sdist; not Linux runtime evidence",
+    "scope": "9 wheel extras profiles, sdist base/all, official PyPI1.8.2 upgrade base/all; CLI, Python API, real MCP where applicable; same-environment seeded repeatability"
+  },
+  "pr_checks": {
+    "counts": {
+      "SUCCESS": 51,
+      "SKIPPED": 5
+    },
+    "all_terminal_non_failing": true,
+    "merge_state": "CLEAN"
+  },
+  "preparation_verdict": "GO_TECHNICAL_PREPARATION_ONLY",
+  "publication_verdict": "NO_GO_PENDING_AUTHORIZED_MERGE_FINAL_MAIN_QUALIFICATION_AND_PUBLICATION_GRANT",
+  "publication_authorized": false,
+  "final_main_accepted": false,
+  "accepted_commit_control_changed": false,
+  "stable_catalog_default_aliases_retain_1_8_2": true,
+  "failed_attempts_retained": [
+    "Initial numeric-stable classifier focused failure before initial freeze",
+    "f2805e27 full gate:8351passed34skipped2documentationfailures; diagnosed and corrected in6release-facing docs",
+    "Cancelled superseded f2805e27 CI/Containers/preflight after known documentation failures; Security completed successfully"
+  ],
+  "historical_receipts_relabelled": false,
+  "human_security_audit_completed": false,
+  "external_pilot_participants": 0
+}

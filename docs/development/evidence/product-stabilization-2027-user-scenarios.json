@@ -1,0 +1,234 @@
+{
+  "schema_version": 1,
+  "recorded_utc": "2027-01-02T12:36:25.666981+00:00",
+  "kind": "automated_operator_rehearsal",
+  "external_participants": 0,
+  "human_reading_review_and_entry_time_measured": false,
+  "base_wheel_download_and_install_seconds": 6.1677,
+  "optional_mcp_install_additional_seconds": 6.7175,
+  "venv_creation_seconds": null,
+  "venv_creation_note": "Creation succeeded; not separately timed by the rehearsal runner.",
+  "all_workflows_share_base_installation": true,
+  "machine_timings_are_not_human_three_or_fifteen_minute_acceptance": true,
+  "scenario_results": [
+    {
+      "id": "quickstart",
+      "result": "PASS",
+      "entities": {
+        "customers": 12
+      },
+      "time_to_generated_result_seconds": 1.0682,
+      "generation_and_validation_command_seconds": 1.341,
+      "documented_workflow_commands": 2,
+      "manual_product_corrections": 0,
+      "consulted_document_paths": [
+        "README.md",
+        "docs/getting-started/installation.md",
+        "docs/getting-started/review-output.md"
+      ],
+      "actual_document_ui_transitions": null,
+      "actual_document_ui_transitions_reason": "Local batch Markdown reads and search; no UI click telemetry. Count of consulted paths is recorded rather than fabricated clicks.",
+      "consulted_document_count": 3
+    },
+    {
+      "id": "postgresql_ddl",
+      "result": "PASS",
+      "entities": {
+        "catalog_items": 20,
+        "purchases": 20
+      },
+      "time_to_generated_result_seconds": 0.5865,
+      "generation_and_validation_command_seconds": 0.8598,
+      "documented_workflow_commands": 3,
+      "manual_product_corrections": 0,
+      "consulted_document_paths": [
+        "docs/release-notes-1.9.0rc1.md",
+        "docs/reference/cli.md",
+        "examples/postgres_ddl/schema.sql"
+      ],
+      "actual_document_ui_transitions": null,
+      "actual_document_ui_transitions_reason": "Local batch Markdown reads and search; no UI click telemetry. Count of consulted paths is recorded rather than fabricated clicks.",
+      "consulted_document_count": 3
+    },
+    {
+      "id": "json_schema",
+      "result": "PASS",
+      "entities": {
+        "widgets": 30
+      },
+      "time_to_generated_result_seconds": 0.559,
+      "generation_and_validation_command_seconds": 0.8257,
+      "documented_workflow_commands": 3,
+      "manual_product_corrections": 0,
+      "manually_authored_supported_fixture_files": 1,
+      "consulted_document_paths": [
+        "README.md",
+        "docs/reference/cli.md",
+        "docs/reference/cli-workflows.md"
+      ],
+      "actual_document_ui_transitions": null,
+      "actual_document_ui_transitions_reason": "Local batch Markdown reads and search; no UI click telemetry. Count of consulted paths is recorded rather than fabricated clicks.",
+      "consulted_document_count": 3
+    },
+    {
+      "id": "ecommerce",
+      "result": "PASS",
+      "entities": {
+        "customers": 12,
+        "orders": 12,
+        "order_items": 12
+      },
+      "time_to_generated_result_upper_bound_seconds": 1.383,
+      "generation_and_validation_command_seconds": 1.6277,
+      "documented_workflow_commands": 2,
+      "underlying_workflow_commands": 6,
+      "manual_product_corrections": 0,
+      "consulted_document_paths": [
+        "README.md",
+        "examples/relational_csv/README.md",
+        "docs/getting-started/related-tables.md",
+        "docs/getting-started/product-validation-pilot.md"
+      ],
+      "actual_document_ui_transitions": null,
+      "actual_document_ui_transitions_reason": "Local batch Markdown reads and search; no UI click telemetry. Count of consulted paths is recorded rather than fabricated clicks.",
+      "consulted_document_count": 4
+    },
+    {
+      "id": "banking",
+      "result": "PASS",
+      "entities": {
+        "accounts": 4,
+        "transactions": 24
+      },
+      "time_to_generated_result_seconds": 0.2707,
+      "generation_and_validation_command_seconds": 0.503,
+      "documented_workflow_commands": 2,
+      "manual_product_corrections": 0,
+      "consulted_document_paths": [
+        "docs/roadmap.md",
+        "examples/banking/README.md"
+      ],
+      "actual_document_ui_transitions": null,
+      "actual_document_ui_transitions_reason": "Local batch Markdown reads and search; no UI click telemetry. Count of consulted paths is recorded rather than fabricated clicks.",
+      "consulted_document_count": 2
+    },
+    {
+      "id": "mcp",
+      "result": "PASS_AFTER_DOCUMENTED_CONTRACT_CORRECTION",
+      "entities": {
+        "customers": 4
+      },
+      "time_to_generated_result_upper_bound_seconds": 1.0506,
+      "corrected_clean_full_workflow_seconds": 1.0506,
+      "all_initial_execution_and_correction_seconds": 4.2115,
+      "target_tool_calls": 4,
+      "actual_tool_calls": 9,
+      "successful_tool_calls": 8,
+      "failed_tool_calls": 1,
+      "manual_product_corrections": 1,
+      "manual_harness_corrections": 1,
+      "mcp_sdk_version": "2.4.1",
+      "mcp_sdk_declared_range": ">=1.28.1,<3.0.0",
+      "tool_count": 16,
+      "human_approval_calls": 0,
+      "consulted_document_paths": [
+        "docs/getting-started/installation.md",
+        "docs/how-to/mcp.md",
+        "docs/mcp_examples.md",
+        "docs/reference/mcp-permissions.md",
+        "docs/reference/cli-workflows.md"
+      ],
+      "actual_document_ui_transitions": null,
+      "actual_document_ui_transitions_reason": "Local batch Markdown reads and search; no UI click telemetry. Count of consulted paths is recorded rather than fabricated clicks.",
+      "consulted_document_count": 5
+    }
+  ],
+  "reproducibility": {
+    "scope": "same package/environment/seed/serializer only; no cross-version promise",
+    "file_count": 11,
+    "comparisons": [
+      {
+        "scenario": "demo",
+        "file": "customers.csv",
+        "byte_identical": true,
+        "sha256": "77b9717b4e8c15a6eae2eeebaf42e1960722d21020859397f2c20244da60a4a8",
+        "bytes": 902
+      },
+      {
+        "scenario": "ddl",
+        "file": "catalog_items.csv",
+        "byte_identical": true,
+        "sha256": "d6b7966e15231703e263db19b62fbe8159197771b01c380158364375b38aa935",
+        "bytes": 1464
+      },
+      {
+        "scenario": "ddl",
+        "file": "purchases.csv",
+        "byte_identical": true,
+        "sha256": "318839729c2ad0a7b4c35d9b02681354ecfec832f5977d8ca6a207b84043728e",
+        "bytes": 805
+      },
+      {
+        "scenario": "json_schema",
+        "file": "widgets.json",
+        "byte_identical": true,
+        "sha256": "69d406c42a790139501215bfb770b997790be021fac2186861c4cf612c73172e",
+        "bytes": 2229
+      },
+      {
+        "scenario": "ecommerce",
+        "file": "customers.csv",
+        "byte_identical": true,
+        "sha256": "221b2da5837e430d98833f1c7087d617ad4dceee33fb7658f0bd887782564987",
+        "bytes": 838
+      },
+      {
+        "scenario": "ecommerce",
+        "file": "orders.csv",
+        "byte_identical": true,
+        "sha256": "b0a6ca612986cd6ea2107a9c815559dea2275cd28d952fe14c181cf93eeac8af",
+        "bytes": 1359
+      },
+      {
+        "scenario": "ecommerce",
+        "file": "order_items.csv",
+        "byte_identical": true,
+        "sha256": "969bb109a5643e480988b9e588041feffaf8e2131ae6590965b495944f596930",
+        "bytes": 788
+      },
+      {
+        "scenario": "banking",
+        "file": "accounts.csv",
+        "byte_identical": true,
+        "sha256": "2a3aa80c043d3554f5a97f77661a67dbe5b3355ed516c7e7344dbc518ebdffed",
+        "bytes": 191
+      },
+      {
+        "scenario": "banking",
+        "file": "transactions.csv",
+        "byte_identical": true,
+        "sha256": "1b000b784b986161575843933a1e92423800c85fddda12520d54a567a1323440",
+        "bytes": 718
+      },
+      {
+        "scenario": "mcp",
+        "file": "customers.csv",
+        "byte_identical": true,
+        "sha256": "42d1b590a2f9e414e777f62244f56dcbc3a7b62c7b6d680c1ec0c27a0301ff33",
+        "bytes": 208
+      },
+      {
+        "scenario": "first_csv",
+        "file": "customers.csv",
+        "byte_identical": true,
+        "sha256": "9ad3a4fe09588c118574a1d7bc47d43290bb3f378cec57087fdf9be10c9e68bc",
+        "bytes": 2447
+      }
+    ]
+  },
+  "python_api_example": {
+    "result": "PASS",
+    "rows": 16,
+    "command_seconds": 0.2527
+  }
+}

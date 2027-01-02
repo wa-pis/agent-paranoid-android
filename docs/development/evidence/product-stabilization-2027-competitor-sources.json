@@ -1,0 +1,324 @@
+{
+  "checked_date_utc": "2027-01-02",
+  "checked_at_utc": "2027-01-02T12:30:40.538305+00:00",
+  "apa_source": "03f1929a36f67fbd02fb3e4f041724054d8040e6",
+  "method": "Official sources browsed through web tool plus fresh read-only GitHub repository API metadata. No competitor installation, paid service access, comparative benchmark or external pilot.",
+  "legend": {
+    "D": "Documented feature; not our runtime verification",
+    "K": "User code or serialization required for compared task",
+    "NP": "Not confirmed in inspected sources, not absence",
+    "I": "Historical archived product",
+    "P": "Vendor assertion without independent experiment"
+  },
+  "sources": [
+    {
+      "id": "faker",
+      "url": "https://faker.readthedocs.io/en/stable/",
+      "accessed_utc": "2027-01-02",
+      "source_type": "primary",
+      "scope": "Python/CLI, seed version limits, MIT"
+    },
+    {
+      "id": "mimesis-install",
+      "url": "https://mimesis.name/latest/installation.html",
+      "accessed_utc": "2027-01-02",
+      "source_type": "primary",
+      "scope": "Python compatibility, dependencies, installation"
+    },
+    {
+      "id": "mimesis-repo",
+      "url": "https://github.com/lk-geimfari/mimesis",
+      "accessed_utc": "2027-01-02",
+      "source_type": "primary",
+      "scope": "MIT, project scope"
+    },
+    {
+      "id": "mimesis-relational",
+      "url": "https://mimesis.name/latest/relational.html",
+      "accessed_utc": "2027-01-02",
+      "source_type": "primary",
+      "scope": "SchemaBuilder/ref/dependency resolution, introduced20.0.0"
+    },
+    {
+      "id": "mimesis-seed",
+      "url": "https://mimesis.name/latest/random_and_seed.html",
+      "accessed_utc": "2027-01-02",
+      "source_type": "primary",
+      "scope": "RNG seed semantics"
+    },
+    {
+      "id": "mimesis-quickstart",
+      "url": "https://mimesis.name/latest/quickstart.html",
+      "accessed_utc": "2027-01-02",
+      "source_type": "primary",
+      "scope": "Local Python providers"
+    },
+    {
+      "id": "sdv-overview",
+      "url": "https://docs.sdv.dev/sdv",
+      "accessed_utc": "2027-01-02",
+      "source_type": "primary",
+      "scope": "On-prem ML fitted synthesis and Python SDK"
+    },
+    {
+      "id": "sdv-license",
+      "url": "https://github.com/sdv-dev/SDV/blob/main/LICENSE",
+      "accessed_utc": "2027-01-02",
+      "source_type": "primary",
+      "scope": "BSL1.1, additional grant, per-version change date/license"
+    },
+    {
+      "id": "sdv-enterprise",
+      "url": "https://docs.sdv.dev/sdv/explore/sdv-enterprise",
+      "accessed_utc": "2027-01-02",
+      "source_type": "primary",
+      "scope": "Licensed Python SDK, quote pricing"
+    },
+    {
+      "id": "sdv-bundles",
+      "url": "https://docs.sdv.dev/sdv/explore/sdv-bundles",
+      "accessed_utc": "2027-01-02",
+      "source_type": "primary",
+      "scope": "Connectors, DP and CAG are product-specific bundles"
+    },
+    {
+      "id": "sdv-cag",
+      "url": "https://docs.sdv.dev/sdv/explore/sdv-bundles/cag",
+      "accessed_utc": "2027-01-02",
+      "source_type": "primary",
+      "scope": "Complex multi-table constraints bundle"
+    },
+    {
+      "id": "sdv-hma",
+      "url": "https://docs.sdv.dev/sdv/modeling/multi-table-synthesizers/hmasynthesizer.md",
+      "accessed_utc": "2027-01-02",
+      "source_type": "primary",
+      "scope": "HMA algorithm, documented small-schema guidance, docs-only MCP"
+    },
+    {
+      "id": "sdv-reset",
+      "url": "https://github.com/sdv-dev/SDV/blob/main/sdv/single_table/base.py",
+      "accessed_utc": "2027-01-02",
+      "source_type": "primary",
+      "scope": "reset_sampling implementation; no cross-training byte guarantee inferred"
+    },
+    {
+      "id": "datafaker-repo",
+      "url": "https://github.com/datafaker-net/datafaker",
+      "accessed_utc": "2027-01-02",
+      "source_type": "primary",
+      "scope": "JVM, Java requirement, Apache2"
+    },
+    {
+      "id": "datafaker-site",
+      "url": "https://www.datafaker.net/",
+      "accessed_utc": "2027-01-02",
+      "source_type": "primary",
+      "scope": "Seeded Random, SQL/CSV/JSON/YAML/XML exports"
+    },
+    {
+      "id": "datafaker-usage",
+      "url": "https://www.datafaker.net/documentation/usage/",
+      "accessed_utc": "2027-01-02",
+      "source_type": "primary",
+      "scope": "Seeded Random examples"
+    },
+    {
+      "id": "mockaroo-pricing",
+      "url": "https://www.mockaroo.com/pricing",
+      "accessed_utc": "2027-01-02",
+      "source_type": "primary",
+      "scope": "Public USD tiers and Enterprise Docker"
+    },
+    {
+      "id": "mockaroo-docs",
+      "url": "https://www.mockaroo.com/docs",
+      "accessed_utc": "2027-01-02",
+      "source_type": "primary",
+      "scope": "API formats, formula and saved schemas"
+    },
+    {
+      "id": "mockaroo-site",
+      "url": "https://www.mockaroo.com/",
+      "accessed_utc": "2027-01-02",
+      "source_type": "primary",
+      "scope": "Web workflow, AI field suggestions, SQL/CSV"
+    },
+    {
+      "id": "mockaroo-scenarios",
+      "url": "https://www.mockaroo.com/scenarios",
+      "accessed_utc": "2027-01-02",
+      "source_type": "primary",
+      "scope": "Unauthenticated content insufficient: mark relationships unknown"
+    },
+    {
+      "id": "tonic-pricing",
+      "url": "https://www.tonic.ai/pricing",
+      "accessed_utc": "2027-01-02",
+      "source_type": "primary",
+      "scope": "Fabricate/Structural tiers, MCP and deployment distinction"
+    },
+    {
+      "id": "tonic-guide",
+      "url": "https://docs.tonic.ai/fabricate",
+      "accessed_utc": "2027-01-02",
+      "source_type": "primary",
+      "scope": "AI from scratch and enterprise rule-based databases"
+    },
+    {
+      "id": "tonic-consistency",
+      "url": "https://docs.tonic.ai/app/generation/generators/generator-characteristics/consistency",
+      "accessed_utc": "2027-01-02",
+      "source_type": "primary",
+      "scope": "Structural statistics seed; warns consistency is not privacy guarantee"
+    },
+    {
+      "id": "tonic-fk",
+      "url": "https://docs.tonic.ai/app/generation/foreign-keys",
+      "accessed_utc": "2027-01-02",
+      "source_type": "primary",
+      "scope": "FK sync, virtual keys and plan scope"
+    },
+    {
+      "id": "tonic-files",
+      "url": "https://docs.tonic.ai/app/setting-up-your-database/file-connector/file-connector-file-content-types",
+      "accessed_utc": "2027-01-02",
+      "source_type": "primary",
+      "scope": "Structural CSV/Parquet file restrictions"
+    },
+    {
+      "id": "tonic-spark",
+      "url": "https://docs.tonic.ai/app/setting-up-your-database/spark-sdk/using-spark-to-run-de-identification-of-the-data",
+      "accessed_utc": "2027-01-02",
+      "source_type": "primary",
+      "scope": "Spark Parquet workflow"
+    },
+    {
+      "id": "gretel-site",
+      "url": "https://gretel.ai/",
+      "accessed_utc": "2027-01-02",
+      "source_type": "primary",
+      "scope": "Redirect observed to NVIDIA SDG use-case"
+    },
+    {
+      "id": "gretel-sdk",
+      "url": "https://github.com/gretelai/gretel-python-client",
+      "accessed_utc": "2027-01-02",
+      "source_type": "primary",
+      "scope": "Archived status, historical SDK/CLI and Apache2"
+    },
+    {
+      "id": "gretel-org",
+      "url": "https://github.com/gretelai",
+      "accessed_utc": "2027-01-02",
+      "source_type": "primary",
+      "scope": "Org archive notice; no current service inferred"
+    },
+    {
+      "id": "nvidia-repo",
+      "url": "https://github.com/NVIDIA-NeMo/DataDesigner",
+      "accessed_utc": "2027-01-02",
+      "source_type": "primary",
+      "scope": "Current Python project, Apache2, MCP consumer and validators"
+    },
+    {
+      "id": "nvidia-deploy",
+      "url": "https://docs.nvidia.com/nemo/datadesigner/latest/concepts/deployment-options",
+      "accessed_utc": "2027-01-02",
+      "source_type": "primary",
+      "scope": "Library/provider/gateway/microservice distinction"
+    },
+    {
+      "id": "nvidia-columns",
+      "url": "https://docs.nvidia.com/nemo/datadesigner/latest/concepts/columns",
+      "accessed_utc": "2027-01-02",
+      "source_type": "primary",
+      "scope": "JSON Schema field annotations, CSV/Parquet encoding"
+    },
+    {
+      "id": "nvidia-seeds",
+      "url": "https://docs.nvidia.com/nemo/datadesigner/v0.9.5/concepts/seed-datasets",
+      "accessed_utc": "2027-01-02",
+      "source_type": "primary",
+      "scope": "Versioned local CSV/JSON/Parquet seed inputs"
+    },
+    {
+      "id": "mostly-repo",
+      "url": "https://github.com/mostly-ai/mostlyai",
+      "accessed_utc": "2027-01-02",
+      "source_type": "primary",
+      "scope": "SDK local/client/air-gap, Apache2, model scope"
+    },
+    {
+      "id": "mostly-domain",
+      "url": "https://mostly-ai.github.io/mostlyai/api_domain/",
+      "accessed_utc": "2027-01-02",
+      "source_type": "primary",
+      "scope": "PK/FK config, parquet/csv/json downloads"
+    },
+    {
+      "id": "mostly-client",
+      "url": "https://mostly-ai.github.io/mostlyai/api_client/",
+      "accessed_utc": "2027-01-02",
+      "source_type": "primary",
+      "scope": "Inputs/outputs, seed conditional input and extra-column retention"
+    },
+    {
+      "id": "mostly-mock-repo",
+      "url": "https://github.com/mostly-ai/mostlyai-mock",
+      "accessed_utc": "2027-01-02",
+      "source_type": "primary",
+      "scope": "Separate Apache2 mock package"
+    },
+    {
+      "id": "mostly-mock-docs",
+      "url": "https://mostly-ai.github.io/mostlyai-mock/",
+      "accessed_utc": "2027-01-02",
+      "source_type": "primary",
+      "scope": "LLM prompt tables, PK/FK, MCP server"
+    },
+    {
+      "id": "neosync-readme",
+      "url": "https://github.com/nucleuscloud/neosync/blob/main/README.md",
+      "accessed_utc": "2027-01-02",
+      "source_type": "primary",
+      "scope": "Archived, acquisition by Grow Therapy, no maintenance"
+    },
+    {
+      "id": "neosync-license",
+      "url": "https://github.com/nucleuscloud/neosync/blob/main/LICENSE.md",
+      "accessed_utc": "2027-01-02",
+      "source_type": "primary",
+      "scope": "MIT outside ee with separate commercial/third-party terms"
+    },
+    {
+      "id": "neosync-cli",
+      "url": "https://github.com/nucleuscloud/neosync/blob/main/docs/docs/cli/sync.md",
+      "accessed_utc": "2027-01-02",
+      "source_type": "primary",
+      "scope": "Historical sync CLI"
+    },
+    {
+      "id": "jsf-repo",
+      "url": "https://github.com/json-schema-faker/json-schema-faker",
+      "accessed_utc": "2027-01-02",
+      "source_type": "primary",
+      "scope": "JSON Schema generation and seeded CLI"
+    },
+    {
+      "id": "jsf-license",
+      "url": "https://github.com/json-schema-faker/json-schema-faker/blob/master/LICENSE",
+      "accessed_utc": "2027-01-02",
+      "source_type": "primary",
+      "scope": "MIT"
+    }
+  ],
+  "limitations": [
+    "docs.gretel.ai inaccessible through browsing tool",
+    "mostly.ai/pricing inaccessible through browsing tool; no current paid price inferred",
+    "Some guessed SDV/Mimesis deep links inaccessible; accessible official references substituted",
+    "Mockaroo Scenarios/Functions without login insufficient for relationship or seed conclusions",
+    "No independently comparable competitor performance or reproducibility results",
+    "Live commercial plan terms and licensing of a selected version require separate evaluation"
+  ]
+}

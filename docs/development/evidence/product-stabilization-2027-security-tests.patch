@@ -1,0 +1,51 @@
+diff --git a/tests/test_property_safety.py b/tests/test_property_safety.py
+index 256d5b977..08e3ae780 100644
+--- a/tests/test_property_safety.py
++++ b/tests/test_property_safety.py
+@@ -21,6 +21,10 @@ from test_data_agent.mcp_trino_server import (
+     validate_safe_select,
+ )
+ from test_data_agent.trino_config import TrinoConfig
++from test_data_agent.trino_sql_policy import (
++    parse_select_ast,
++    selected_sensitive_identifier_names,
++)
+ from test_data_agent.trino_work_budget import (
+     DEFAULT_QUERY_WORK_LIMITS,
+     MIN_TRANSPORT_RESPONSE_BYTES,
+@@ -46,6 +50,7 @@ ERROR_TEXT = st.text(
+ 
+ 
+ @given(field=SENSITIVE_FIELD, alias=IDENTIFIER)
++@example(field="email", alias="phone_number")
+ def test_safe_select_rejects_likely_pii_under_any_alias(field: str, alias: str) -> None:
+     sql = (
+         f'SELECT "{field}" AS "{alias}" '
+@@ -56,6 +61,27 @@ def test_safe_select_rejects_likely_pii_under_any_alias(field: str, alias: str)
+         validate_safe_select(sql)
+ 
+ 
++@pytest.mark.parametrize(
++    ("field", "alias", "expected"),
++    [
++        ("synthetic_value", "email", {"email"}),
++        ("email", "synthetic_value", {"email"}),
++        ("email", "phone_number", {"email", "phone_number"}),
++    ],
++)
++def test_safe_select_preserves_source_and_alias_sensitivity(
++    field: str, alias: str, expected: set[str],
++) -> None:
++    sql = (
++        f'SELECT "{field}" AS "{alias}" '
++        'FROM analytics.safe_schema.synthetic_records LIMIT 1'
++    )
++
++    assert selected_sensitive_identifier_names(parse_select_ast(sql)) == expected
++    with pytest.raises(SqlSafetyError):
++        validate_safe_select(sql)
++
++
+ @given(keyword=st.sampled_from(["DROP TABLE", "DELETE FROM", "CALL"]), name=IDENTIFIER)
+ def test_safe_select_rejects_statement_injection_tails(keyword: str, name: str) -> None:
+     sql = f"SELECT id FROM users LIMIT 1; {keyword} {name}"

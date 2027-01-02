@@ -15,7 +15,70 @@ forecasts, CPython 3.11–3.15, MCP, configurable inference and shared profiling
 privacy. See the [release history](history.md) and supported scope before
 planning new features.
 
-## Now
+## Active priorities — 2027-01-02
+
+The owner changes the focus to product stabilization, accepted-RC3 stable
+preparation and practical usefulness. This section supersedes the older planning
+windows below; their measurements and delivery history remain retained.
+See the [management report](development/product-stabilization-2027.md) for all
+open PR decisions, six fictional rehearsals, competitor evidence, pilot kit,
+process proposals and owner decisions.
+
+- Prepare [stable 1.9.0](development/stable-release-1.9.0-plan.md) from publicly
+  verified [RC3](1.9.0rc3-release-status.md), with only permitted release changes.
+  New refactoring/dependencies/features and product documentation improvements
+  stay separate. Preparation and a release PR are authorized; publication is not.
+- Pause automatic metric-only refactoring. LOC, Radon CC and F/E counts are
+  advisory; unmet historical goals remain unmet. Targeted work needs a confirmed
+  defect, security risk, measured bottleneck, substantial maintenance cost,
+  agreed feature or demonstrated architectural obstacle. Retain all CI, security,
+  independent monitoring and release gates.
+- Triage the existing queue by practical benefit and total maintenance cost;
+  do not merge #866 or other refactors merely because work was invested.
+  Preserve reviewed heads and historical evidence. Recommend closures separately
+  from executing them under owner authority.
+- Verify onboarding on fictional inputs and fix observed EN/RU instruction
+  gaps separately. Automated operator rehearsals do not establish human
+  usability, demand or participant-pilot success.
+- Prepare 3–5 external pilots for backend, ETL, analytics/BI, database testing
+  and MCP. Contact participants only after owner permission; record failed
+  attempts, help, time to useful valid output and reuse after 30 days.
+
+### Priority and effort guide
+
+| Priority | Admission and intended outcome |
+| --- | --- |
+| P0 | Reproduced blocking defect or security risk; fix and independently verify the supported route. |
+| P1 | Confirmed user obstacle; initially the observed onboarding/effective-spec documentation gaps. |
+| P2 | Requested functionality supported by pilot evidence, with audience, support cost, safety, alternative and measurable acceptance. |
+| P3 | Technical debt with measured maintenance/performance effect; metrics alone do not admit work. |
+| P4 | Bounded research with an explicit product question and stop condition. |
+
+Planning attention: 35% pilots/feedback, 25% useful functionality, 20% reliability
+and safety, 10% measured performance, 10% justified refactoring. These are guides,
+not quotas or release gates. Product targets are a simple demo within 3 minutes
+and a useful valid dataset within 15 minutes; automated runtime and real-user
+time, installation/network and documentation-reading time are reported separately.
+
+### Proposed 1.10.0 — owner decision required before implementation
+
+Start with confirmed onboarding and diagnostic problems, then only small
+existing-DatasetSpec recipes or improvements with demonstrated demand. Each
+proposal must name the problem, demand evidence (including absent evidence),
+audience, development/maintenance cost, safety impact, no-feature alternative
+and success metric. The report contains the candidate-by-candidate assessment.
+No Web UI, REST API, distributed generation, new integration or Plugin SDK is
+automatically included. Do not start 1.10.0 implementation before the separate
+product-plan decision. Keep source-free generation, read-only allowlisted SQL,
+finite budgets, deterministic seed scope and local transformation approval.
+
+## Historical planning checkpoints — retained, superseded as current priorities
+
+The following dated plans and results preserve their original scope. Their old
+next-task instructions and provisional windows are historical, not permission
+to resume metric-only work or add unaccepted changes to stable.
+
+### Now
 
 - Prepare the [stable 1.9.0 promotion](development/stable-release-1.9.0-plan.md)
   from publicly verified [1.9.0rc1](1.9.0rc1-release-status.md). The
