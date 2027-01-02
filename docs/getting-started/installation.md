@@ -4,6 +4,8 @@ English · [Русский](../ru/getting-started/installation.md)
 
 Stable `1.8.2` is the recommended default.
 
+Stable `1.9.0` is being prepared locally; it is not published or installable from the public index. See [preparation status](../1.9.0-release-status.md). Keep the stable 1.8.2 installation pins below.
+
 Candidate `1.9.0rc3` is published with verified public packages and images. See
 [its status](../1.9.0rc3-release-status.md), [release notes](../release-notes-1.9.0rc3.md)
 and [evidence](../release-evidence-1.9.0rc3.md). Evaluate it in a separate

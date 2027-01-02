@@ -6,6 +6,17 @@ The [project-feedback handoff](development/project-feedback-review.md) preserves
 the preparation context. [1.8.2rc2 acceptance](release-evidence-1.8.2rc2.md)
 records the actual signed release, exact-source gates and public artifacts.
 
+## 1.9.0 Stable Preparation
+
+The owner authorized local version/documentation-only stable `1.9.0`
+preparation and a separate release PR from accepted RC3 on 2027-01-02.
+See the [current plan](development/stable-release-1.9.0-plan.md),
+[unpublished status](1.9.0-release-status.md) and
+[acceptance checklist](release-evidence-1.9.0.md). Fresh exact-source/artifact
+review, applicable gates and a separate owner publication decision remain
+required. No tag, Release, PyPI or images are authorized here; stable catalog,
+root/default and public installation pins stay on verified 1.8.2.
+
 ## 1.9.0rc3 Published Candidate
 
 The owner separately authorized signed acceptance and candidate publication of

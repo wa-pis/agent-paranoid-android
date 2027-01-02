@@ -10,6 +10,8 @@ explicit specification, then review the plan before generating fresh values.
 
 Stable `1.8.2` is the recommended release.
 
+Stable `1.9.0` is being prepared locally from accepted RC3; it is not published. See [preparation status](1.9.0-release-status.md). Stable 1.8.2 remains recommended.
+
 Candidate `1.9.0rc3` is published; public packages and images are verified.
 Its [status](1.9.0rc3-release-status.md), [release notes](release-notes-1.9.0rc3.md)
 and [evidence](release-evidence-1.9.0rc3.md) bind the release-documentation guard
