@@ -1,55 +1,149 @@
 # Stable 1.9.0 release plan
 
-Updated 2027-01-01. Status: **plan only; stable publication is NO-GO
-and is not authorized**. Candidate `1.9.0rc3` is separately published and its
-public artifacts are verified at exact source
-`2059d8a58045b148a0f4d2fc82295ffc83e44974`, tree
-`77f441cb85dc45f6951f58443f0cb7c580b1d63a`. See its
-[status](../1.9.0rc3-release-status.md) and
-[evidence](../release-evidence-1.9.0rc3.md). This candidate decision does not
-select or publish stable 1.9.0. Stable 1.8.2 remains recommended, with catalog,
-public pins, root/stable and default unchanged.
+Updated 2027-01-02. **Stable preparation authorized; publication not authorized.**
+The owner selected the publicly verified RC3 for version/documentation-only
+promotion. Stable 1.8.2 remains recommended; catalog, public installation pins,
+root/stable/default and published aliases remain unchanged during preparation.
 
-## RC3 guard prerequisite and future stable selection
+## Selected baseline and fixed scope
 
-`BLOCKED_STABLE-DOC-GUARD-1` reproduced during the original stable planning:
-numeric stable preparation was rejected while verified stable guidance correctly
-remained on 1.8.2. #868 corrects the release guard and #869 closes equivalent
-exact pins. All sixty new guard regressions passed in the successful local
-and Ubuntu scopes. The change earned its own candidate review and acceptance;
-it is not an allowed silent version-only hunk on the RC2 stable baseline.
+| Identity | Value |
+| --- | --- |
+| Accepted signed tag | `v1.9.0rc3` |
+| Tag object | `15fa6784a599bb7300107ea41f1d5dc23dbadced` |
+| Accepted package source | `2059d8a58045b148a0f4d2fc82295ffc83e44974` |
+| Accepted package tree | `77f441cb85dc45f6951f58443f0cb7c580b1d63a` |
+| Freshly fetched main / preparation base | `03f1929a36f67fbd02fb3e4f041724054d8040e6` |
+| Separate published RC3 documentation revision | `03f1929a36f67fbd02fb3e4f041724054d8040e6` |
 
-Application runtime remains RC2 except `__version__`; dependencies, workflows,
-schemas, tracked fixtures, source authority and activation are unchanged.
-RC3 source review, five main workflows, full gates, Ubuntu distributions,
-installed acceptance and public artifact verification keep their own exact
-identities. The separate factual documentation has a later revision and needs
-its own publication/retention/public-byte/full-verifier evidence; an
-artifacts-scope pass supplies no documentation acceptance.
+RC3 [status](../1.9.0rc3-release-status.md) and
+[evidence](../release-evidence-1.9.0rc3.md) bind signed acceptance, source,
+Ubuntu distributions, installed acceptance and public packages/images/docs.
+The separate documentation checkpoint passed
+[full verification](https://github.com/wa-pis/agent-paranoid-android/actions/runs/53184695911).
+Its receipts retain their original identities and do not accept stable bytes.
 
-The strict future numeric-stable preparation contract uses paired metadata:
+The stable preparation branch starts from the fresh main above, separately
+from strategic planning and product documentation improvements. No open
+refactoring/dependency PR is selected. `BLOCKED_STABLE-DOC-GUARD-1` is already
+corrected in accepted RC3 (#868/#869); no further executable guard change is
+eligible here. Cosmetic release documentation alone does not require another RC
+under the existing [version-only exception](../release.md).
 
-- README: ``Stable `{version}` is being prepared locally``.
-- Status: `**Unpublished stable promotion preparation.**`.
-- Evidence: both `**Unpublished acceptance checklist.**` and
-  `**Release scope: stable promotion preparation.**`.
+## 1. Classify the complete promotion diff
 
-Those markers label only future unpublished stable preparation. RC3 is a
-published candidate, explicitly not stable. The additional
-`openspec/changes/fix-unpublished-stable-documentation-guard/` proposal does not
-close the six earlier proposals or their external/numerical evidence tasks.
+Compare every hunk directly with signed `v1.9.0rc3`, including the sixteen
+post-candidate factual documentation paths merged by #870:
 
-Steps 1–4 remain future promotion requirements. A separate stable decision
-must explicitly select the accepted candidate and refresh the baseline table,
-complete comparison and permitted-hunk classification before implementation.
-The following table and RC2 results retain the **historical pre-RC3 planning
-baseline**; they are not current stable acceptance or authorization to restart
-promotion. Any future stable package still needs fresh exact-source review,
-gates, distributions, installed acceptance, signed acceptance, publication and
-separate documentation verification. No stable version metadata or release is
-created by this candidate checkpoint.
+```bash
+git diff --name-status v1.9.0rc3 HEAD
+git diff v1.9.0rc3 HEAD
+```
 
-## Historical RC2 starting point and fixed scope
+Eligible hunks are root project version in `pyproject.toml`/`uv.lock`,
+`__version__` in `src/test_data_agent/version.py`, release-status classifier
+only if needed, changelog/release notes/status/evidence, paired release-facing
+notices/navigation and release-planning metadata. File membership alone is
+insufficient: classify actual content. Dependency records/hashes, entry points,
+build, workflows/containers, schemas, fixtures and runtime/policy remain RC3.
+Existing tests need no change unless the narrow version-only assertion
+exception in release policy actually applies; no test scenario or runtime/safety
+assertion may change.
+
+A new functional defect, executable change, dependency or public-contract
+change stops this composition. Keep it separate and qualify a new numbered RC
+only when the existing release policy requires it. Do not mix the open
+refactoring queue, onboarding corrections or future 1.10.0 functions into stable.
+
+## 2. Qualify source and distributions
+
+Freeze a focused signed preparation commit after focused checks. Retain
+external receipts instead of changing its source to embed its own SHA/results.
+Run the full `scripts/check_release.sh` once for that unchanged head: Ruff,
+mypy, compilation, licenses/compatibility, direct safety boundaries, full
+pytest/coverage, resource budgets, schema freshness and seeded smoke. Also run
+strict MkDocs and all strict OpenSpec validation. Keep failed attempts and
+diagnose them; do not silently retry or relabel historical candidate proof.
+
+Build wheel and sdist using the exact frozen commit epoch. Independently compare
+their tracked payloads, metadata, RECORD and dependency graph with source.
+Execute clean installation, official stable 1.8.2 upgrade, applicable supported
+profiles, CLI, Python API and real local MCP on fictional inputs. Record actual
+environments, commands, reproducibility scope and failures. Candidate hashes
+cannot qualify stable distributions. Reuse sufficient unchanged-SHA evidence
+within its actual scope, without duplicating expensive gates for reporting.
+
+Create a separate draft release PR and obtain independent exact-SHA complete
+source/policy/artifact review and green applicable CI. This task authorizes
+preparation and the release PR; do not infer publication authority. A future
+authorized merge needs head/merge identity binding and fresh final-main CI,
+Containers, Documentation, Security and Scorecard evidence. The no-publish
+Ubuntu preflight may qualify an exact reachable preparation SHA but a head run
+does not replace final-main acceptance:
+
+```bash
+gh workflow run release-preflight.yml --ref main --field commit=<exact-reviewed-sha>
+```
+
+Retain the actual Ubuntu wheel/sdist, sizes, SHA-256, epoch and run URL, inspect
+their source binding and run applicable actual-artifact installed acceptance.
+Technical AI review is labelled as such; it does not close a human-audit task.
+
+## 3. Decision and future publication boundary
+
+Report local technical readiness separately from final-main/publication GO.
+Any blocking defect, disallowed hunk, missing exact-source/artifact review,
+required gate or installed acceptance is NO-GO. A separate owner publication
+decision remains mandatory. This preparation does not update
+`RELEASE_ACCEPTED_COMMIT`, create a public tag/Release, upload PyPI or publish
+release containers.
+
+After the separate authorization and complete final-main gates, prepare the
+existing schema-1 signed annotated manifest binding exact stable main/tree,
+eighteen RC6-S1–S4/S7–S20 finding dispositions, scoped approvals, actual Ubuntu
+distribution names/hashes and four named gate keys (CI, Containers,
+Documentation, Security). Record Scorecard separately. Never manufacture human
+approval, private PyPI control inspection or dataset consent. Read back the
+accepted-commit control, validate signature/manifest and tag identity, and
+publish immutable `v1.9.0` only from accepted main. The tag build must reproduce
+accepted Ubuntu bytes before publication. Verify actual GitHub/PyPI assets,
+attestations, SBOM, source-bound signatures/provenance and all three multiarch
+images, then run artifacts-scope public verification.
+
+## 4. Future stable documentation checkpoint
+
+Only after stable artifact verification, prepare a separate independently
+reviewed documentation revision and update the stable-only catalog with the
+actual package commit and verifier run. Follow [native mike publication](documentation.md): deploy, verify served identities, retain matching native
+state, compare EN/RU entry/navigation and all four exports with that retained
+build, preserve historical versions and the existing next state, then run the
+full public verifier. Advance stable/root only at this stage; do not create an
+extra default alias or run `mike set-default`. Each later documentation revision
+has its own applicable acceptance. No preparation document claims these future
+steps succeeded.
+
+## Remaining evidence and product priorities
+
+The owner paused metric-only deep refactoring on 2027-01-02. Historical LOC,
+Radon and F/E measurements remain unchanged and unmet targets are not marked
+achieved; these metrics are advisory, not stable-release completion gates.
+Targeted maintenance remains possible for confirmed defects, security risks,
+measured bottlenecks, substantial support cost or an agreed feature obstacle.
+CI, security, independent monitoring and release gates remain active.
+
+The seven current OpenSpec items retain their individual disposition pending
+baseline reconciliation. Human security audit, actual external ETL pilots and
+external Trino/profile provenance cannot be supplied by AI or fictional tests.
+Their absence must be disclosed honestly; do not silently make them completed
+or invent a new release waiver. No preservation approval, real-source access or
+new transformation activation is granted.
+
+## Historical RC2 planning evidence — retained, superseded as active baseline
+
+The following text retains the earlier RC2 measurements and identities as
+history. Its references to a current base/future selection are relative to that
+earlier checkpoint; the active RC3 table and steps above take precedence.
+
 
 | Identity | Value |
 | --- | --- |
@@ -121,188 +215,3 @@ five exact-stable main gate results, fresh Ubuntu hashes or installed-artifact
 matrix, independent stable approvals, explicit stable publication grant,
 stable artifacts/full verification or stable documentation checkpoint has
 been recorded by this plan.
-
-## 1. Review the complete promotion diff
-
-When stable preparation is authorized, start a focused branch from freshly
-fetched main and preserve unrelated work. Compare every hunk directly with
-signed `v1.9.0rc2`, including post-candidate changes already on main:
-
-```bash
-git diff --name-status v1.9.0rc2 HEAD
-git diff v1.9.0rc2 HEAD
-```
-
-The permitted promotion changes are limited to:
-
-- `pyproject.toml`: version `1.9.0` and release-status classifier only.
-- `src/test_data_agent/version.py`: `__version__` only.
-- `uv.lock`: root project version only; resolved dependency versions and hashes
-  remain unchanged.
-- `CHANGELOG.md`: dated stable promotion and links, retaining candidate history.
-- Release-facing version references, release notes/evidence, roadmap and
-  OpenSpec baseline/completion/archive metadata describing only behavior
-  already accepted in RC2.
-- Any necessary release-validation assertion change must meet the existing
-  version-only metadata exception exactly; no scenario, fixture, runtime/safety
-  assertion or product coverage may change.
-
-File names do not establish eligibility. The #838/#839/#840 refactoring
-integrated through #845 and the #844 test repairs are already part of accepted
-RC2; they are not unmerged work or extra stable-promotion hunks. Any further
-runtime/API, dependency, packaging/build, workflow/container, security-boundary,
-schema, fixture or runtime/safety-test change beyond RC2 requires a **fresh
-numbered RC**, its own acceptance and public verification before stable
-promotion. An ordinary merge to main does not make a new executable change
-eligible. Keep unrelated improvements in their own development cycle; stop this
-promotion if main no longer meets the permitted diff or a blocking defect needs
-correction.
-
-Exit: complete hunk classification against RC2, no blocking findings and an
-independent review bound to the complete final stable SHA/tree. Any later
-source change requires fresh applicable review; a reviewed branch head alone
-does not accept a different merge commit.
-
-## 2. Accept the exact stable source and new distributions
-
-Run the full `scripts/check_release.sh`, strict OpenSpec, strict MkDocs and all
-applicable release checks on the promotion head. Merge only the reviewed,
-conflict-free result after green required checks, when that merge is
-authorized. Repeat exact-source acceptance on final main and record any
-reviewed-head/merge tree equivalence. Require successful **CI, Containers,
-Documentation, Security and OpenSSF Scorecard** runs for that exact main SHA.
-Handle missing dispatches through the existing release process while the
-reviewed SHA remains main's tip; do not substitute a run on another commit.
-
-Run the existing no-publish Ubuntu preflight for that exact reviewed main SHA:
-
-```bash
-gh workflow run release-preflight.yml \
-  --ref main \
-  --field commit=<reviewed-stable-main-sha>
-```
-
-Retain its actual environment, full-gate results, pass/skip reasons, commit
-epoch, wheel, sdist and `ARTIFACT_SHA256`, with run URL and actual sizes/hashes.
-The stable version and commit epoch produce new distributions; RC2 hashes
-cannot qualify them. Independently inspect the actual wheel/sdist contents and
-their source binding, then rerun the applicable isolated installed-artifact
-acceptance, including wheel and sdist, supported optional/CLI/MCP profiles and
-upgrade from official stable 1.8.2. Record executed cells and failures without
-normalizing them into historical RC2 counts. Use fictional fixtures only; no
-real database/source or local preservation approval is created by this gate.
-
-Obtain fresh independent technical source/policy and artifact/evidence review
-of the complete stable SHA/tree and actual Ubuntu distributions. Name the
-reviewer and scope accurately; technical AI review does not close a human
-security-audit or explicit human-review task.
-
-Exit: exact stable main SHA/tree, no blocking findings, independent final
-source/artifact acceptance, five successful main workflow URLs, fresh Ubuntu
-wheel/sdist hashes and fresh installed-artifact results. Until these exist,
-stable publication is **NO-GO**.
-
-## 3. Obtain the stable decision, sign and publish
-
-Prepare the existing schema-version-1 signed annotated-tag manifest for the
-accepted stable source. Bind release identity, the eighteen required finding
-dispositions (RC6-S1–S4 and RC6-S7–S20), scoped approvals and exact wheel/sdist
-names and SHA-256 hashes to that main SHA. Every finding must be closed or
-explicitly approved with actual HTTPS evidence. The manifest has exactly four
-named gate entries: CI, Containers, Documentation and Security. Record
-Scorecard separately in release evidence; do not add an unsupported fifth key.
-Retain the actual scope of observable-control approvals, including any private
-PyPI administration evidence that remains unavailable.
-
-Only after exact-source/artifact acceptance and a separate explicit stable
-publication decision, set and read back `RELEASE_ACCEPTED_COMMIT`, validate the
-complete manifest and signatures, and create signed immutable `v1.9.0` at the
-verified main SHA. Do not move or replace any candidate or stable tag. The tag
-build must reproduce the accepted Ubuntu wheel/sdist hashes before attestation
-or publication. Require successful Release, PyPI and three-target container
-publication; record actual public hashes, SBOM/provenance, attestations,
-signatures and image digests/platforms. A correction to workflows, dependencies
-or runtime first requires a new accepted RC.
-
-Run the public-release verifier with **artifacts** scope for stable `v1.9.0`
-and its exact commit before advancing stable documentation. Inspect the actual
-public GitHub/PyPI bytes against accepted hashes and the signatures,
-attestations, installed-package workflows and images covered by the verifier.
-Retain its actual run URL, job results and platform limits. No RC2 publication
-receipt substitutes for these observations.
-
-Exit: explicitly authorized signed stable publication, matching public
-distributions/images and successful stable artifacts-scope verification.
-Failure or missing evidence keeps documentation promotion **NO-GO**.
-
-## 4. Publish stable documentation as a separate checkpoint
-
-Only after stable artifacts verification succeeds, prepare a reviewed
-documentation revision with stable status/evidence, EN/RU entry points and
-active installation references. Add stable `1.9.0`, its exact package commit
-and successful stable artifacts-verification run to the stable-only
-`docs/releases.json`; advance its stable pointer only then. Preserve 1.8.2 and
-all historical catalog entries. Keep RC2 and RC1 numbered editions, evidence and
-identities intact.
-
-Use the existing [Pages/mike process](documentation.md). Record the
-documentation revision independently from the stable package SHA. Promote the
-stable alias and compatibility root to 1.9.0 at this stage, retain historical
-mike editions and verify the preceding `next` state is preserved. Do not add a
-separate default alias or run `mike set-default`.
-
-Require successful deployment and public documentation verification, followed
-by the separate successful native mike-state retention job. Independently
-check selected-edition EN/RU entry points and metadata, root/stable identities,
-historical versions and all four downloadable formats: PDF, standalone HTML,
-Markdown source ZIP and selected-version site ZIP. Compare downloaded bytes,
-embedded identities and source inventory with the matching retained native
-build/export manifest, not a newly constructed baseline from the live site.
-If retention fails after deployment, recover the matching retained mike-state
-artifact before another publication, as the documentation procedure requires.
-
-Then run the public-release verifier with **full** scope and retain its actual
-documentation version/entry/quickstart results separately. An artifacts-scope
-pass has no documentation acceptance; a full verifier or Pages/root pass alone
-does not prove every export hash or retained historical edition. Each later
-documentation revision needs its own applicable publication, retention and
-public-byte checks.
-
-Exit: accepted stable catalog, verified EN/RU edition, stable alias/root,
-retained history and `next`, four matching exports, successful native retention
-and full-scope public verification, all bound to the separate package and
-documentation identities.
-
-## Retained OpenSpec work and final decision
-
-The six proposals retained by the RC2 reconciliation remain open. The
-[current inventory](roadmap-2027-openspec-inventory-current.json) additionally
-tracks the new RC3 guard proposal as a seventh item. Its own candidate checks
-remain separate; no existing task is closed or archived through this preparation:
-
-
-| Change | Remaining evidence |
-| --- | --- |
-| `deep-refactor-original-targets` | Unfinished production LOC/complexity targets, duplication disposition and full-program compatibility, deterministic/performance and independent acceptance evidence; bounded accepted increments do not complete the program. |
-| `bounded-profile-statistics` | External profile provenance/version; any adapter gap must be independently reproduced. |
-| `external-feedback-1-6` | Historical Trino application authentication configuration and the external 401 cause. |
-| `port-local-improvements-1-7-1` | A human review decision against an explicit SHA. |
-| `project-evidence-and-onboarding` | Independent human security review and an actual participant ETL pilot with approved summaries. |
-| `trino-authenticated-profiling` | Version/configuration evidence for the external failure; any correction requires separate reproduction. |
-
-Fictional ETL demonstrations, automated gates, AI reviews, candidate publication
-and stable version metadata cannot replace these inputs. No dataset approval,
-real-source acceptance, new transformation activation or preservation consent
-is granted by this plan or a package release. Other deferred comparison,
-capacity and refactoring goals keep their own evidence and delivery scope.
-
-Stable is **GO** only after the permitted complete diff, independent exact-SHA
-source/artifact acceptance, five main gates, new Ubuntu distributions and
-installed acceptance, signed manifest and explicit stable publication decision
-are recorded. Public package acceptance and stable documentation completion
-then require their own observed gates in steps 3–4. A disallowed hunk, blocking
-defect, failed gate, missing approval or identity/hash mismatch is **NO-GO**;
-correct the cause through the release contract rather than reusing RC2 proof.
-The final stable record must retain each actual SHA/tree/tag, review, workflow,
-artifact digest, publication and documentation checkpoint separately. None of
-those future stable steps has been executed by this plan.

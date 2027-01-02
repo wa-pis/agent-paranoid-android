@@ -8,7 +8,7 @@ a `DatasetSpec`, generate reproducible datasets, and validate the result.
 
 Stable `1.8.2` is the recommended release. See [publication status](docs/1.8.2-release-status.md) before installing; if publication is pending, use the verified stable release listed there.
 
-Candidate `1.9.0rc3` is published with verified public packages and images; its [status](docs/1.9.0rc3-release-status.md), [release notes](docs/release-notes-1.9.0rc3.md) and [evidence](docs/release-evidence-1.9.0rc3.md) bind the release-documentation guard correction to exact source and actual checks. Candidate `1.9.0rc2` is published with verified public packages and images; see its [status](docs/1.9.0rc2-release-status.md), [release notes](docs/release-notes-1.9.0rc2.md) and [evidence](docs/release-evidence-1.9.0rc2.md). Later documentation revisions have their own acceptance. Stable `1.8.2` remains recommended.
+Stable `1.9.0` is being prepared locally from the accepted RC3 runtime. It is not published or recommended. See the [preparation status](docs/1.9.0-release-status.md), [scope](docs/release-notes-1.9.0.md) and [acceptance checklist](docs/release-evidence-1.9.0.md). Stable publication requires a separate owner decision. Candidate `1.9.0rc3` is published with verified public packages and images; see its [status](docs/1.9.0rc3-release-status.md) and [evidence](docs/release-evidence-1.9.0rc3.md). Earlier candidate records remain in the release history. Stable `1.8.2` remains recommended.
 
 Read the [documentation](https://wa-pis.github.io/agent-paranoid-android/)
 for task guides, [offline downloads](docs/downloads.md), and
