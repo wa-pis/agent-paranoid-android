@@ -96,6 +96,7 @@ test-data-agent doctor --require-extra mcp
 | `Tool arguments failed validation` | Аргументы не соответствуют схеме | Запросите tools/list; исправьте типы, не повторяйте чувствительный payload в чате. |
 | `Invalid request parameters` | Некорректный MCP/JSON-RPC запрос | Используйте совместимый SDK и корректную схему. |
 | `unsafe filesystem path` | Путь вне workspace или symlink | Перенесите разрешённый файл в обычную папку workspace. |
+| `Tool execution failed` при повторной валидации после override | Ранний spec может отличаться от manifest | Проверьте effective spec из созданного bundle; см. пример ниже. Не удаляйте manifest и не ослабляйте проверки. |
 
 ## Безопасная последовательность инструментов
 
@@ -106,6 +107,58 @@ test-data-agent doctor --require-extra mcp
 5. Проверить manifest и validation; сообщить только сводку и пути.
 
 Для Trino сначала `profile_table_safe`, затем `plan_trino_dataset` и тот же review. Другие этапы доступны отдельно: `profile_csv`, `profile_parquet`, `infer_dataset_spec`, `generate_dataset`, `validate_dataset`. Наличие низкоуровневого инструмента не отменяет согласованную политику review.
+
+### Отдельные инструменты и effective spec
+
+Используйте этот маршрут только после разрешения оператором низкоуровневых
+инструментов записи. Он не создаёт planning approval или preservation receipt.
+Для вымышленной репетиции положите `customers.csv` внутрь workspace:
+
+```csv
+customer_id,email,status
+1,alice@example.com,active
+2,bob@example.com,paused
+```
+
+Вызовите инструменты по очереди. Все пути относительны workspace; назначения
+профиля, spec, bundle и отчёта должны быть новыми.
+
+1. `profile_csv`:
+
+   ```json
+   {"input_path":"customers.csv","output_path":"profile.json","table_name":"customers"}
+   ```
+
+2. `infer_dataset_spec`:
+
+   ```json
+   {"profile_path":"profile.json","output_path":"dataset_spec.json","count":4}
+   ```
+
+Перед разрешением генерации проверьте записанную спецификацию, включая явный
+seed и формат следующего вызова. Inference предлагает контракт, а не одобряет
+новую предметную область.
+
+3. `generate_dataset`:
+
+   ```json
+   {"spec_path":"dataset_spec.json","output_folder":"generated","output_format":"csv","seed":81}
+   ```
+
+4. `validate_dataset`:
+
+   ```json
+   {"spec_path":"generated/dataset_spec.yaml","rows_folder":"generated","output_path":"revalidation.json"}
+   ```
+
+Генерация сохраняет **effective spec** в `generated/dataset_spec.yaml`, включая
+переопределённые seed и формат. MCP-валидации нужен spec, соответствующий
+созданному manifest; используйте этот файл вместо раннего результата inference.
+При несовпадении возможна фиксированная ошибка `Tool execution failed`.
+Не удаляйте manifest и не ослабляйте его проверки. После валидации требуйте
+`validation.valid: true`; локально проверьте `synthetic: true` и
+`source_rows_copied: false` в manifest. Сообщайте только сводки и пути.
+Для повтора выберите новые пути, сохранив проверенные настройки и seed.
 
 Trino **default aggregate-only** инструменты возвращают метаданные без исходных литералов. Отдельный **explicit opt-in** `run_safe_select` включается через `TRINO_ENABLE_SAFE_SELECT`; он маскирует строки, но может сохранять нечувствительные нестроковые значения источника. Такой результат не является анонимным или source-free; его нельзя передавать LLM или использовать как сгенерированные данные. Не включайте этот инструмент для описанного workflow.
 

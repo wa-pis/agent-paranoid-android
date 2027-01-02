@@ -1,0 +1,182 @@
+{
+  "checked_at_utc": "2027-01-02T12:26:22.138595+00:00",
+  "repositories": [
+    {
+      "full_name": "joke2k/faker",
+      "html_url": "https://github.com/joke2k/faker",
+      "archived": false,
+      "disabled": false,
+      "default_branch": "master",
+      "pushed_at": "2026-12-17T18:08:12Z",
+      "updated_at": "2027-01-01T15:21:17Z",
+      "license": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit",
+        "node_id": "MDc6TGljZW5zZTEz"
+      }
+    },
+    {
+      "full_name": "lk-geimfari/mimesis",
+      "html_url": "https://github.com/lk-geimfari/mimesis",
+      "archived": false,
+      "disabled": false,
+      "default_branch": "master",
+      "pushed_at": "2026-12-30T08:24:55Z",
+      "updated_at": "2027-01-01T11:24:32Z",
+      "license": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit",
+        "node_id": "MDc6TGljZW5zZTEz"
+      }
+    },
+    {
+      "full_name": "sdv-dev/SDV",
+      "html_url": "https://github.com/sdv-dev/SDV",
+      "archived": false,
+      "disabled": false,
+      "default_branch": "main",
+      "pushed_at": "2026-12-28T00:28:14Z",
+      "updated_at": "2027-01-01T15:43:43Z",
+      "license": {
+        "key": "other",
+        "name": "Other",
+        "spdx_id": "NOASSERTION",
+        "url": null,
+        "node_id": "MDc6TGljZW5zZTA="
+      }
+    },
+    {
+      "full_name": "datafaker-net/datafaker",
+      "html_url": "https://github.com/datafaker-net/datafaker",
+      "archived": false,
+      "disabled": false,
+      "default_branch": "main",
+      "pushed_at": "2027-01-02T12:01:54Z",
+      "updated_at": "2026-12-25T21:07:25Z",
+      "license": {
+        "key": "apache-2.0",
+        "name": "Apache License 2.0",
+        "spdx_id": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0",
+        "node_id": "MDc6TGljZW5zZTI="
+      }
+    },
+    {
+      "full_name": "mostly-ai/mostlyai",
+      "html_url": "https://github.com/mostly-ai/mostlyai",
+      "archived": false,
+      "disabled": false,
+      "default_branch": "main",
+      "pushed_at": "2027-01-01T19:57:05Z",
+      "updated_at": "2027-01-01T10:02:13Z",
+      "license": {
+        "key": "apache-2.0",
+        "name": "Apache License 2.0",
+        "spdx_id": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0",
+        "node_id": "MDc6TGljZW5zZTI="
+      }
+    },
+    {
+      "full_name": "mostly-ai/mostlyai-mock",
+      "html_url": "https://github.com/mostly-ai/mostlyai-mock",
+      "archived": false,
+      "disabled": false,
+      "default_branch": "main",
+      "pushed_at": "2027-01-01T15:56:06Z",
+      "updated_at": "2026-07-09T10:36:35Z",
+      "license": {
+        "key": "apache-2.0",
+        "name": "Apache License 2.0",
+        "spdx_id": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0",
+        "node_id": "MDc6TGljZW5zZTI="
+      }
+    },
+    {
+      "full_name": "nucleuscloud/neosync",
+      "html_url": "https://github.com/nucleuscloud/neosync",
+      "archived": true,
+      "disabled": false,
+      "default_branch": "main",
+      "pushed_at": "2025-08-30T18:22:04Z",
+      "updated_at": "2027-01-01T00:52:48Z",
+      "license": {
+        "key": "other",
+        "name": "Other",
+        "spdx_id": "NOASSERTION",
+        "url": null,
+        "node_id": "MDc6TGljZW5zZTA="
+      }
+    },
+    {
+      "full_name": "gretelai/gretel-python-client",
+      "html_url": "https://github.com/gretelai/gretel-python-client",
+      "archived": true,
+      "disabled": false,
+      "default_branch": "main",
+      "pushed_at": "2025-08-13T02:01:21Z",
+      "updated_at": "2026-07-17T01:56:55Z",
+      "license": {
+        "key": "apache-2.0",
+        "name": "Apache License 2.0",
+        "spdx_id": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0",
+        "node_id": "MDc6TGljZW5zZTI="
+      }
+    },
+    {
+      "full_name": "gretelai/gretel-synthetics",
+      "html_url": "https://github.com/gretelai/gretel-synthetics",
+      "archived": true,
+      "disabled": false,
+      "default_branch": "master",
+      "pushed_at": "2025-06-24T21:44:06Z",
+      "updated_at": "2026-12-28T18:58:00Z",
+      "license": {
+        "key": "other",
+        "name": "Other",
+        "spdx_id": "NOASSERTION",
+        "url": null,
+        "node_id": "MDc6TGljZW5zZTA="
+      }
+    },
+    {
+      "full_name": "NVIDIA-NeMo/DataDesigner",
+      "html_url": "https://github.com/NVIDIA-NeMo/DataDesigner",
+      "archived": false,
+      "disabled": false,
+      "default_branch": "main",
+      "pushed_at": "2027-01-01T15:33:20Z",
+      "updated_at": "2027-01-02T06:52:09Z",
+      "license": {
+        "key": "apache-2.0",
+        "name": "Apache License 2.0",
+        "spdx_id": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0",
+        "node_id": "MDc6TGljZW5zZTI="
+      }
+    },
+    {
+      "full_name": "json-schema-faker/json-schema-faker",
+      "html_url": "https://github.com/json-schema-faker/json-schema-faker",
+      "archived": false,
+      "disabled": false,
+      "default_branch": "master",
+      "pushed_at": "2027-01-02T04:24:23Z",
+      "updated_at": "2026-12-19T01:32:53Z",
+      "license": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit",
+        "node_id": "MDc6TGljZW5zZTEz"
+      }
+    }
+  ],
+  "scope": "Fresh read-only GitHub repository metadata; no service runtime, benchmark or paid plan verification"
+}

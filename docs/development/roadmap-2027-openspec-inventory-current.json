@@ -23,9 +23,9 @@
       "completed": 11,
       "open_tasks": [
         "Independently review the capacity forecast increment and obtain its exact-SHA CI and timing evidence.",
-        "Reduce production physical LOC to at most 40349 without metric-only rewriting.",
-        "Reduce total Radon function complexity to at most 9148.",
-        "Reduce F functions to at most eight and E functions to at most 21.",
+        "Advisory historical target, unmet: production physical LOC at most 40349.",
+        "Advisory historical target, unmet: total Radon function complexity at most 9148.",
+        "Advisory historical target, unmet: F functions at most eight and E functions at most 21.",
         "Eliminate confirmed business-logic duplication and independently disposition intentional adapters.",
         "Confirm no new eager/deferred import cycles with the same census method.",
         "Preserve coverage of at least 92.99% and investigate differences from qualified main93.00693%.",

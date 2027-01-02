@@ -1,5 +1,23 @@
 # Original deep-refactoring targets: resumed program
 
+## Current disposition — 2027-01-02
+
+The owner paused continuous metric-driven refactoring in favor of product
+stabilization, stable 1.9.0 preparation from accepted RC3 and practical pilots.
+Original LOC/Radon/F/E targets remain unmet advisory metrics. They no longer
+require more extraction PRs or block a release. Targeted maintenance remains
+available for a confirmed defect, security risk, measured bottleneck,
+substantial support cost, agreed feature or proven architectural obstacle.
+CI, security, independent monitoring and release gates are unchanged.
+
+The [product stabilization report](product-stabilization-2027.md) records the
+current PR decisions, user rehearsals and proposed roadmap. The following
+ledger retains its original measurements and execution claims as history;
+its earlier automatic-continuation/completion instructions are superseded.
+No original target is marked achieved and no previous receipt is relabelled.
+
+## Historical program ledger — retained
+
 The owner explicitly resumed this program on 2026-12-30, with hourly checks and
 one summary per Europe/Samara date. Release, tags and packages remain prohibited.
 The existing technical GO covers only qualified main

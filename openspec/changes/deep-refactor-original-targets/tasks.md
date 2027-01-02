@@ -1,5 +1,12 @@
 # Tasks: deep-refactor-original-targets
 
+Owner disposition 2027-01-02: pause the metric-driven program. Original unchecked
+targets below remain unmet historical objectives, now advisory and not release
+or program-completion gates. They are intentionally not checked off. Further
+work requires documented practical need under `openspec/project.md`.
+Earlier checked tasks retain their historical execution scope and are not
+claims about current PR merge state or current automation status.
+
 - [x] Resolve/fetch authoritative main and preserve existing worktrees.
 - [x] Reproduce the exact-main census with the historical methods and Radon version.
 - [x] Renew task claims and hourly automation under the direct owner instruction.
@@ -12,9 +19,9 @@
 - [x] Independently review the four-increment composition and obtain fresh applicable gates.
 - [x] Extract the typed per-entity capacity forecast with ordered-error and immutable-baseline evidence.
 - [ ] Independently review the capacity forecast increment and obtain its exact-SHA CI and timing evidence.
-- [ ] Reduce production physical LOC to at most 40349 without metric-only rewriting.
-- [ ] Reduce total Radon function complexity to at most 9148.
-- [ ] Reduce F functions to at most eight and E functions to at most 21.
+- [ ] Advisory historical target, unmet: production physical LOC at most 40349.
+- [ ] Advisory historical target, unmet: total Radon function complexity at most 9148.
+- [ ] Advisory historical target, unmet: F functions at most eight and E functions at most 21.
 - [ ] Eliminate confirmed business-logic duplication and independently disposition intentional adapters.
 - [ ] Confirm no new eager/deferred import cycles with the same census method.
 - [ ] Preserve coverage of at least 92.99% and investigate differences from qualified main93.00693%.

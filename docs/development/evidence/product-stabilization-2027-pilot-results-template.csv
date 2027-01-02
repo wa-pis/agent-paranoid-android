@@ -1,0 +1,1 @@
+participant_id,role,task,date,package_version,platform,install_seconds,first_useful_result_seconds,commands,manual_edits,doc_transitions,hints,install_success,task_success,required_rules_valid,target_load_success,quality_1_to_5,would_recommend,reused_at_day_30,issues,limitations

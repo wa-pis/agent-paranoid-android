@@ -176,6 +176,10 @@ does not itself approve a dataset or authorize preservation. See the
 - Fixed argument-validation or transport-limit error: correct arguments against
   the discovered tool schema or reduce request size. Do not disable budgets or
   expect rejected values to be reflected in error messages.
+- Revalidation after changing generation options: use the effective saved
+  specification inside the generated bundle, as shown
+  [below](#direct-tools-and-effective-specifications). An earlier inferred spec
+  can differ from the manifest even when its fields look the same.
 
 Add Trino only for database profiling, using the separate configuration and
 [Safe Trino Sequence](#safe-trino-sequence) below. Keep database credentials in
@@ -314,6 +318,52 @@ For the planning/approval workflow, embed `business_rules` in the reviewed
 DatasetSpec. Direct `generate_dataset` and `export_dataset` calls can instead
 provide `business_rules_path` or a bounded structured `business_rules_payload`.
 Use one rule source: external rules cannot be combined with embedded rules.
+
+### Direct Tools And Effective Specifications
+
+Use this route only when the operator has authorized the lower-level writing
+tools. It does not create a planning approval or a preservation receipt.
+Using the fictional `customers.csv` fixture from the quickstart, call the
+following tools in order. Paths are relative to the configured workspace;
+profile, specification, bundle and report destinations must be fresh.
+
+1. `profile_csv`:
+
+   ```json
+   {"input_path":"customers.csv","output_path":"profile.json","table_name":"customers"}
+   ```
+
+2. `infer_dataset_spec`:
+
+   ```json
+   {"profile_path":"profile.json","output_path":"dataset_spec.json","count":4}
+   ```
+
+Review the written specification before authorizing generation, including the
+explicit seed and format selected for the next call. Inference is a proposal,
+not approval of a new domain.
+
+3. `generate_dataset`:
+
+   ```json
+   {"spec_path":"dataset_spec.json","output_folder":"generated","output_format":"csv","seed":81}
+   ```
+
+4. `validate_dataset`:
+
+   ```json
+   {"spec_path":"generated/dataset_spec.yaml","rows_folder":"generated","output_path":"revalidation.json"}
+   ```
+
+The generation call saves its **effective** specification as
+`generated/dataset_spec.yaml`, including the seed and format overrides. MCP
+revalidation requires the specification matching the generated manifest; use
+that saved file instead of the earlier inference artifact. A mismatch may
+return the fixed `Tool execution failed` error. Do not remove the manifest or
+weaken its checks. After validation, require `validation.valid: true` and inspect
+the manifest's `synthetic: true` and `source_rows_copied: false` locally; return
+only summaries and paths. For a repeat, choose fresh artifact paths and retain
+the same reviewed settings and seed.
 
 ### Local Parquet profiles { #local-parquet-profiles }
 
