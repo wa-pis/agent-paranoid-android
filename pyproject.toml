@@ -55,7 +55,7 @@ mcp = [
 trino = [
     "requests>=2.32.4",
     "sqlglot>=30.0.0",
-    "trino>=0.330.0,<0.336.0",
+    "trino>=0.330.0,<0.342.0",
 ]
 postgres = [
     "psycopg>=3.2.0",
@@ -76,7 +76,7 @@ all = [
     "psycopg>=3.2.0",
     "requests>=2.32.4",
     "sqlglot>=30.0.0",
-    "trino>=0.330.0,<0.336.0",
+    "trino>=0.330.0,<0.342.0",
 ]
 dev = [
     "hatchling==1.33.0",
